@@ -1,0 +1,1300 @@
+{
+ "rodzaje": {
+  "region": {
+   "ordynacja": "sejmik",
+   "nazwa": "województwo",
+   "mnoga": "województwa",
+   "rada": "sejmik",
+   "radaD": "sejmiku",
+   "szef": [
+    "marszałkini",
+    "marszałek"
+   ],
+   "szefD": "marszałka województwa",
+   "tura": false
+  },
+  "powiat": {
+   "ordynacja": "rada-powiatu",
+   "nazwa": "powiat",
+   "mnoga": "powiaty",
+   "rada": "rada powiatu",
+   "radaD": "rady powiatu",
+   "szef": [
+    "starościna",
+    "starosta"
+   ],
+   "szefD": "starosty",
+   "tura": false
+  },
+  "miasto": {
+   "ordynacja": "rada-miasta",
+   "nazwa": "miasto na prawach powiatu",
+   "mnoga": "miasta",
+   "rada": "rada miasta",
+   "radaD": "rady miasta",
+   "szef": [
+    "prezydentka",
+    "prezydent"
+   ],
+   "szefD": "prezydenta miasta",
+   "tura": true
+  }
+ },
+ "koniecKadencji": "2029-04-07",
+ "ordynacjaSzefa": "prezydent-miasta",
+ "referendum": "referendum-odwolawcze",
+ "poparcie": "sejmik",
+ "namiestnik": {
+  "nazwa": "wojewoda",
+  "nazwaD": "wojewody",
+  "izba": "regionalna izba obrachunkowa"
+ },
+ "pochodzenie": {
+  "ko": "ko",
+  "pis": "pis",
+  "rozwoj_plus": "pis",
+  "konfederacja": "konfederacja",
+  "kkp": "konfederacja",
+  "lewica": "lewica",
+  "razem": "lewica",
+  "psl": "td",
+  "pl2050": "td",
+  "inne": "inne"
+ },
+ "rozdrobnienie": {
+  "region": 0.35,
+  "powiat": 0.85,
+  "miasto": 0.85
+ },
+ "tradycja": {
+  "region": 0,
+  "powiat": 0.6,
+  "miasto": 0.5
+ },
+ "kierunki": [
+  {
+   "id": "rownowaga",
+   "nazwa": "Równy podział",
+   "opis": "Po trochu na wszystko. Bez zachwytów i bez awantur.",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "problemy": {
+    "transport": 0.2,
+    "zdrowie": 0.2,
+    "edukacja": 0.2
+   },
+   "koszt": 0,
+   "ocena": 0
+  },
+  {
+   "id": "transport",
+   "nazwa": "Transport",
+   "opis": "Nowe połączenia, remonty dróg i tańsze bilety.",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "problemy": {
+    "transport": 1,
+    "srodowisko": 0.2
+   },
+   "koszt": 1.2,
+   "ocena": 2
+  },
+  {
+   "id": "zdrowie",
+   "nazwa": "Szpitale i przychodnie",
+   "opis": "Dopłaty do szpitali, sprzęt i dodatki dla lekarzy.",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "problemy": {
+    "zdrowie": 1,
+    "demografia": 0.2
+   },
+   "koszt": 1.5,
+   "ocena": 2
+  },
+  {
+   "id": "szkoly",
+   "nazwa": "Szkoły",
+   "opis": "Mniejsze klasy, zajęcia dodatkowe i remonty.",
+   "rodzaje": [
+    "powiat",
+    "miasto"
+   ],
+   "problemy": {
+    "edukacja": 1,
+    "demografia": 0.2
+   },
+   "koszt": 1.2,
+   "ocena": 1.5
+  },
+  {
+   "id": "mieszkania",
+   "nazwa": "Mieszkania komunalne",
+   "opis": "Miasto buduje i remontuje puste lokale.",
+   "rodzaje": [
+    "miasto"
+   ],
+   "problemy": {
+    "mieszkania": 1,
+    "demografia": 0.2
+   },
+   "koszt": 1.6,
+   "ocena": 1.5
+  },
+  {
+   "id": "zielen",
+   "nazwa": "Czyste powietrze i zieleń",
+   "opis": "Wymiana pieców, parki i oszczędne ogrzewanie.",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "problemy": {
+    "srodowisko": 1,
+    "energia": 0.5
+   },
+   "koszt": 1,
+   "ocena": 1
+  },
+  {
+   "id": "praca",
+   "nazwa": "Praca i inwestorzy",
+   "opis": "Uzbrojone działki, kursy zawodowe i wsparcie firm.",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "problemy": {
+    "praca": 1,
+    "technologia": 0.4
+   },
+   "koszt": 0.8,
+   "ocena": 1
+  },
+  {
+   "id": "bezpieczenstwo",
+   "nazwa": "Bezpieczne ulice",
+   "opis": "Straż miejska, oświetlenie i pomoc dla rodzin w kryzysie.",
+   "rodzaje": [
+    "powiat",
+    "miasto"
+   ],
+   "problemy": {
+    "bezpieczenstwo_wew": 1
+   },
+   "koszt": 0.7,
+   "ocena": 1
+  },
+  {
+   "id": "wies",
+   "nazwa": "Wieś i małe miejscowości",
+   "opis": "Drogi do pól, melioracja i dowóz do lekarza.",
+   "rodzaje": [
+    "region",
+    "powiat"
+   ],
+   "problemy": {
+    "rolnictwo": 0.8,
+    "transport": 0.4
+   },
+   "koszt": 1,
+   "ocena": 1.5
+  },
+  {
+   "id": "inwestycje",
+   "nazwa": "Wielka inwestycja",
+   "opis": "Hala, obwodnica albo stadion. Efekt widać od razu, dług też.",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "problemy": {
+    "praca": 0.4,
+    "transport": 0.4
+   },
+   "koszt": 3.2,
+   "ocena": 5
+  },
+  {
+   "id": "oszczednosci",
+   "nazwa": "Oszczędności",
+   "opis": "Mniej wydatków, spłata długu i niezadowoleni mieszkańcy.",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "problemy": {
+    "finanse": 0.3,
+    "edukacja": -0.4,
+    "transport": -0.4,
+    "zdrowie": -0.2
+   },
+   "koszt": -3,
+   "ocena": -6
+  }
+ ],
+ "dylematy": [
+  {
+   "id": "szpital",
+   "rodzaje": [
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Szpital przynosi straty",
+   "tekst": "Oddział położniczy ma mało porodów i duży dług. {szef} pyta, co robić.",
+   "opcje": [
+    {
+     "tekst": "Dopłacamy i utrzymujemy oddział",
+     "opis": "Drogo, ale mieszkańcy tego chcą.",
+     "wynik": "Oddział zostaje. Dyrekcja dostaje pieniądze na rok.",
+     "ocena": 4,
+     "koszt": 1.5,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "zdrowie",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Łączymy z sąsiednim szpitalem",
+     "opis": "Taniej, ale trzeba dalej jeździć.",
+     "wynik": "Umowa podpisana. Część personelu przechodzi do sąsiadów.",
+     "ocena": -3,
+     "koszt": -0.8,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "zdrowie",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "tekst": "Szukamy pieniędzy w ministerstwie",
+     "opis": "Zależy od relacji z rządem.",
+     "wynik": "Wniosek poszedł. Odpowiedź przyjdzie za kilka miesięcy.",
+     "ocena": 1,
+     "koszt": 0.4,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "szkola",
+   "rodzaje": [
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Mała szkoła bez uczniów",
+   "tekst": "W szkole uczy się 38 osób. Utrzymanie kosztuje więcej niż w całej reszcie sieci.",
+   "opcje": [
+    {
+     "tekst": "Zostaje",
+     "opis": "Rodzice odetchną, kasa mniej.",
+     "wynik": "Szkoła działa dalej.",
+     "ocena": 3,
+     "koszt": 0.7,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Zamykamy z dowozem do większej",
+     "opis": "Oszczędność i protesty.",
+     "wynik": "Uchwała przeszła przy pełnej galerii.",
+     "ocena": -5,
+     "koszt": -1,
+     "relacja": -3,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "edukacja",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "tekst": "Oddajemy ją stowarzyszeniu",
+     "opis": "Nauczyciele stracą część uprawnień.",
+     "wynik": "Szkołę przejmują rodzice i nauczyciele.",
+     "ocena": -1,
+     "koszt": -0.5,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "bilety",
+   "rodzaje": [
+    "region",
+    "miasto"
+   ],
+   "tytul": "Ceny biletów",
+   "tekst": "Paliwo i prąd zdrożały. Przewoźnik chce podwyżki o jedną piątą.",
+   "opcje": [
+    {
+     "tekst": "Podnosimy ceny",
+     "opis": "Budżet się domknie, pasażerowie nie wybaczą szybko.",
+     "wynik": "Nowy cennik wisi na przystankach.",
+     "ocena": -4,
+     "koszt": -0.6,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Dopłacamy z budżetu",
+     "opis": "Ceny stoją, dług rośnie.",
+     "wynik": "Ceny zostają bez zmian.",
+     "ocena": 2,
+     "koszt": 1,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Darmowe przejazdy dla młodzieży, reszta drożej",
+     "opis": "Kompromis z pomysłem na przyszłość.",
+     "wynik": "Uczniowie jeżdżą za darmo. Dorośli narzekają.",
+     "ocena": 1,
+     "koszt": 0.4,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "mlodzi",
+       "delta": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wiatraki",
+   "rodzaje": [
+    "region",
+    "powiat"
+   ],
+   "tytul": "Spór o wiatraki",
+   "tekst": "Inwestor chce postawić farmę. Połowa mieszkańców liczy na podatki, druga połowa na ciszę.",
+   "opcje": [
+    {
+     "tekst": "Popieramy budowę",
+     "opis": "Pieniądze i prąd, ale też spór.",
+     "wynik": "Pierwsze wieże staną za dwa lata.",
+     "ocena": -1,
+     "koszt": -1,
+     "relacja": 2,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "energia",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Stajemy po stronie przeciwników",
+     "opis": "Spokój na wsi, mniej wpływów.",
+     "wynik": "Inwestor wycofuje wniosek.",
+     "ocena": 1,
+     "koszt": 0.3,
+     "relacja": -2,
+     "skutki": []
+    },
+    {
+     "tekst": "Ogłaszamy konsultacje",
+     "opis": "Pół roku rozmów. Nikt nie wychodzi obrażony.",
+     "wynik": "Zebrania trwają do późna, ale bez krzyków.",
+     "ocena": 2,
+     "koszt": 0.1,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "deweloper",
+   "rodzaje": [
+    "miasto"
+   ],
+   "tytul": "Deweloper chce kupić park",
+   "tekst": "Firma proponuje dobrą cenę za skraj parku i obiecuje przedszkole.",
+   "opcje": [
+    {
+     "tekst": "Sprzedajemy",
+     "opis": "Milionowy wpływ i awantura.",
+     "wynik": "Umowa podpisana. Pod ratuszem stoją namioty protestu.",
+     "ocena": -6,
+     "koszt": -1.8,
+     "relacja": -3,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "tekst": "Nie sprzedajemy",
+     "opis": "Zieleń zostaje.",
+     "wynik": "Park zostaje w całości.",
+     "ocena": 4,
+     "koszt": 0.2,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Zamieniamy na działkę przy obwodnicy",
+     "opis": "Dłużej, ale bez strat.",
+     "wynik": "Zamiana zajmie rok. Obie strony są zadowolone.",
+     "ocena": 2,
+     "koszt": -0.4,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "stadion",
+   "rodzaje": [
+    "miasto"
+   ],
+   "tytul": "Klub prosi o nowy stadion",
+   "tekst": "Drużyna awansowała. Kibice i zarząd klubu chcą obiektu na piętnaście tysięcy miejsc.",
+   "opcje": [
+    {
+     "tekst": "Budujemy",
+     "opis": "Wielki rozmach, wielki rachunek.",
+     "wynik": "Architekci zaczynają pracę.",
+     "ocena": 6,
+     "koszt": 4,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Remontujemy stary",
+     "opis": "Rozsądny środek.",
+     "wynik": "Nowe krzesełka i oświetlenie za rok.",
+     "ocena": 2,
+     "koszt": 1,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Odmawiamy",
+     "opis": "Pieniądze idą na szkoły.",
+     "wynik": "Kibice wywieszają transparenty.",
+     "ocena": -3,
+     "koszt": 0,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "powodz",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Woda przerwała wał",
+   "tekst": "Zalane są domy i pola. Ludzie potrzebują noclegu, wody i kogoś, kto powie, co dalej.",
+   "opcje": [
+    {
+     "tekst": "Uruchamiamy całą rezerwę",
+     "opis": "Najważniejsza jest szybka pomoc.",
+     "wynik": "Pierwsze zasiłki wypłacono po trzech dniach.",
+     "ocena": 6,
+     "koszt": 2,
+     "relacja": 3,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "srodowisko",
+       "delta": 3
+      }
+     ]
+    },
+    {
+     "tekst": "Prosimy rząd o pieniądze",
+     "opis": "Wolniej i zależnie od Warszawy.",
+     "wynik": "Pieniądze przyszły po dwóch tygodniach.",
+     "ocena": 0,
+     "koszt": 0.4,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "srodowisko",
+       "delta": 3
+      }
+     ]
+    },
+    {
+     "tekst": "Organizujemy zbiórkę i wolontariat",
+     "opis": "Partia pomaga własnymi rękami.",
+     "wynik": "Do pomocy zgłosiły się setki osób.",
+     "ocena": 4,
+     "koszt": 0.6,
+     "relacja": 1,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -120000
+      },
+      {
+       "co": "poparcie",
+       "kto": "gracz",
+       "sila": 0.004
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "przetarg",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Dziwny przetarg",
+   "tekst": "Wygrała jedyna oferta, a firmę prowadzi znajomy członka zarządu. Prawnicy twierdzą, że formalnie wszystko gra.",
+   "opcje": [
+    {
+     "tekst": "Unieważniamy i zaczynamy od nowa",
+     "opis": "Pół roku opóźnienia, czyste ręce.",
+     "wynik": "Nowy przetarg ściągnął cztery firmy.",
+     "ocena": 1,
+     "koszt": 0.3,
+     "relacja": -4,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Podpisujemy umowę",
+     "opis": "Szybko, ale ktoś to w końcu opisze.",
+     "wynik": "Prace ruszają. Lokalny portal pyta o powiązania.",
+     "ocena": 2,
+     "koszt": 0,
+     "relacja": 3,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -2
+      },
+      {
+       "co": "antysystem",
+       "delta": 0.4
+      }
+     ]
+    },
+    {
+     "tekst": "Oddajemy sprawę kontroli",
+     "opis": "Niech oceni ktoś z zewnątrz.",
+     "wynik": "Kontrola znalazła błędy, ale nie przestępstwo.",
+     "ocena": 0,
+     "koszt": 0.2,
+     "relacja": -2,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nagrody",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Nagrody w urzędzie",
+   "tekst": "Najbliżsi współpracownicy dostali wysokie premie. Wysokość opisała gazeta.",
+   "opcje": [
+    {
+     "tekst": "Każemy je oddać",
+     "opis": "Boli, ale zamyka sprawę.",
+     "wynik": "Pieniądze wróciły do kasy.",
+     "ocena": 1,
+     "koszt": -0.05,
+     "relacja": -5,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    {
+     "tekst": "Bronimy: ciężko pracowali",
+     "opis": "Urząd wdzięczny, mieszkańcy mniej.",
+     "wynik": "Tłumaczenia trwają tydzień.",
+     "ocena": -5,
+     "koszt": 0,
+     "relacja": 4,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "tekst": "Ujawniamy wszystkie zarobki",
+     "opis": "Odwaga, po której nic nie da się ukryć.",
+     "wynik": "Tabela płac jest w internecie.",
+     "ocena": 3,
+     "koszt": 0,
+     "relacja": -2,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "smieci",
+   "rodzaje": [
+    "miasto"
+   ],
+   "tytul": "Drożeją śmieci",
+   "tekst": "Nowa umowa na wywóz jest droższa o jedną trzecią.",
+   "opcje": [
+    {
+     "tekst": "Podnosimy opłatę",
+     "opis": "Zgodnie z rachunkiem.",
+     "wynik": "Mieszkańcy dostają nowe stawki.",
+     "ocena": -5,
+     "koszt": -0.2,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Budujemy własną sortownię",
+     "opis": "Drogo dziś, taniej za kilka lat.",
+     "wynik": "Wmurowano kamień węgielny.",
+     "ocena": 1,
+     "koszt": 1.6,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "srodowisko",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Dopłacamy przez rok",
+     "opis": "Kupujemy czas.",
+     "wynik": "Stawki bez zmian do następnego budżetu.",
+     "ocena": 1,
+     "koszt": 1,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "strajk",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Pracownicy socjalni chcą podwyżek",
+   "tekst": "Grożą odejściem. Zarabiają niewiele ponad minimum, a mają coraz więcej rodzin pod opieką.",
+   "opcje": [
+    {
+     "tekst": "Podwyżka od razu",
+     "opis": "Uczciwie i drogo.",
+     "wynik": "Nikt nie odchodzi z pracy.",
+     "ocena": 3,
+     "koszt": 1.1,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Podwyżka w ratach",
+     "opis": "Dwie raty w dwa lata.",
+     "wynik": "Porozumienie podpisane po nocy rozmów.",
+     "ocena": 1,
+     "koszt": 0.6,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Nie ma pieniędzy",
+     "opis": "Ktoś te rodziny musi odwiedzać.",
+     "wynik": "Odeszła jedna piąta zespołu.",
+     "ocena": -5,
+     "koszt": 0,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fabryka",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Zakład zwalnia ludzi",
+   "tekst": "Największy pracodawca w okolicy przenosi produkcję. Pracę straci czterysta osób.",
+   "opcje": [
+    {
+     "tekst": "Program przekwalifikowania",
+     "opis": "Kursy, doradcy i bony dla firm.",
+     "wynik": "Połowa zwolnionych znalazła pracę w kwartał.",
+     "ocena": 3,
+     "koszt": 1,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "praca",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Ulga podatkowa, żeby zostali",
+     "opis": "Tanio nie będzie, efekt niepewny.",
+     "wynik": "Firma zostaje na dwa lata.",
+     "ocena": 2,
+     "koszt": 1.6,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Pomaga urząd pracy, jak zwykle",
+     "opis": "Bez dodatkowych kosztów.",
+     "wynik": "W urzędzie tworzą się kolejki.",
+     "ocena": -4,
+     "koszt": 0,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "praca",
+       "delta": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "swieto",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Wielka rocznica",
+   "tekst": "Komitet obchodów chce koncertu, pokazu i transmisji. Opozycja pyta, kto za to zapłaci.",
+   "opcje": [
+    {
+     "tekst": "Robimy z rozmachem",
+     "opis": "Tłumy i rachunek.",
+     "wynik": "Na koncert przyszło kilkanaście tysięcy osób.",
+     "ocena": 3,
+     "koszt": 0.7,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Skromnie i lokalnie",
+     "opis": "Orkiestra, szkoły, stowarzyszenia.",
+     "wynik": "Było ciepło i bez zadęcia.",
+     "ocena": 2,
+     "koszt": 0.1,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Pieniądze dajemy na hospicjum",
+     "opis": "Święto odbędzie się bez fajerwerków.",
+     "wynik": "Decyzję chwalą nawet przeciwnicy.",
+     "ocena": 3,
+     "koszt": 0.4,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kolej",
+   "rodzaje": [
+    "region"
+   ],
+   "tytul": "Zapomniana linia kolejowa",
+   "tekst": "Od lat nie jeździ tędy żaden pociąg. Samorządowcy proszą o powrót połączeń.",
+   "opcje": [
+    {
+     "tekst": "Przywracamy połączenia",
+     "opis": "Małe miasta wreszcie z pociągiem.",
+     "wynik": "Pierwszy kurs witała orkiestra.",
+     "ocena": 5,
+     "koszt": 1.8,
+     "relacja": 2,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "transport",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "tekst": "Autobus zamiast pociągu",
+     "opis": "Dużo taniej, mniej wygodnie.",
+     "wynik": "Autobus jeździ pięć razy dziennie.",
+     "ocena": 2,
+     "koszt": 0.6,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Nie teraz",
+     "opis": "Są pilniejsze wydatki.",
+     "wynik": "Petycja z podpisami trafia do szuflady.",
+     "ocena": -3,
+     "koszt": 0,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "fundusze",
+   "rodzaje": [
+    "region"
+   ],
+   "tytul": "Podział pieniędzy z Unii",
+   "tekst": "Zostało jeszcze kilkaset milionów. Każdy chce czegoś innego.",
+   "opcje": [
+    {
+     "tekst": "Duże miasta",
+     "opis": "Tam żyje i pracuje najwięcej ludzi.",
+     "wynik": "Metropolia dostaje tramwaje.",
+     "ocena": 1,
+     "koszt": -0.5,
+     "relacja": -1,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "male_miasta",
+       "delta": -0.4
+      }
+     ]
+    },
+    {
+     "tekst": "Małe miejscowości",
+     "opis": "Drogi, żłobki, kanalizacja.",
+     "wynik": "Wójtowie chwalą podział.",
+     "ocena": 3,
+     "koszt": -0.5,
+     "relacja": 2,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "male_miasta",
+       "delta": 0.4
+      }
+     ]
+    },
+    {
+     "tekst": "Według punktów, bez polityki",
+     "opis": "Uczciwie, ale nikt nie podziękuje.",
+     "wynik": "Komisja ogłosiła jawny ranking.",
+     "ocena": 2,
+     "koszt": -0.6,
+     "relacja": -1,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadzor",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Wojewoda unieważnia uchwałę",
+   "tekst": "Wojewoda z innego obozu twierdzi, że uchwała łamie prawo. Wasi prawnicy są innego zdania.",
+   "opcje": [
+    {
+     "tekst": "Skarga do sądu administracyjnego",
+     "opis": "Rok czekania, ale z podniesioną głową.",
+     "wynik": "Sąd wyznaczył termin rozprawy.",
+     "ocena": 1,
+     "koszt": 0.1,
+     "relacja": 1,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 0.2
+      }
+     ]
+    },
+    {
+     "tekst": "Poprawiamy uchwałę",
+     "opis": "Szybciej i spokojniej.",
+     "wynik": "Nowa wersja przeszła bez uwag.",
+     "ocena": 0,
+     "koszt": 0,
+     "relacja": -1,
+     "skutki": []
+    },
+    {
+     "tekst": "Nagłaśniamy sprawę w całym kraju",
+     "opis": "Mocne nagłówki po obu stronach.",
+     "wynik": "O sporze mówią wieczorne serwisy.",
+     "ocena": 2,
+     "koszt": 0,
+     "relacja": 1,
+     "skutki": [
+      {
+       "co": "poparcie",
+       "kto": "gracz",
+       "sila": 0.004
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 0.5
+      }
+     ]
+    }
+   ],
+   "warunek": "obcyNadzor"
+  },
+  {
+   "id": "uchodzcy",
+   "rodzaje": [
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Ośrodek dla cudzoziemców",
+   "tekst": "Rząd chce otworzyć ośrodek w pustym internacie. Na zebranie przyszło pół osiedla.",
+   "opcje": [
+    {
+     "tekst": "Zgadzamy się i tłumaczymy",
+     "opis": "Trudne spotkania, ale na końcu spokój.",
+     "wynik": "Pierwsze miesiące minęły bez incydentów.",
+     "ocena": -2,
+     "koszt": 0.2,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      },
+      {
+       "co": "uwaga",
+       "id": "migracja",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "tekst": "Nie zgadzamy się",
+     "opis": "Mieszkańcy biją brawo, rząd szuka dalej.",
+     "wynik": "Ośrodek powstanie gdzie indziej.",
+     "ocena": 2,
+     "koszt": 0,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "migracja",
+       "delta": 3
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Mniejszy ośrodek i pieniądze na osiedle",
+     "opis": "Targowanie się na chłodno.",
+     "wynik": "W umowie jest nowy plac zabaw.",
+     "ocena": 1,
+     "koszt": -0.2,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "migracja",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radni",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Koalicjant żąda stanowiska",
+   "tekst": "Partner chce fotela w spółce komunalnej dla swojego człowieka. Kandydat ma dyplom, ale nie z tej dziedziny.",
+   "opcje": [
+    {
+     "tekst": "Dajemy",
+     "opis": "Spokój w koalicji, szepty na mieście.",
+     "wynik": "Nominacja przeszła jednym głosem.",
+     "ocena": -3,
+     "koszt": 0.1,
+     "relacja": 8,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1
+      },
+      {
+       "co": "antysystem",
+       "delta": 0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Konkurs dla wszystkich",
+     "opis": "Zasady ponad umowy.",
+     "wynik": "Wygrała osoba spoza polityki.",
+     "ocena": 3,
+     "koszt": 0,
+     "relacja": -7,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Dajemy inne, mniej ważne stanowisko",
+     "opis": "Pół na pół.",
+     "wynik": "Partner bierze, co jest.",
+     "ocena": -1,
+     "koszt": 0,
+     "relacja": 2,
+     "skutki": []
+    }
+   ],
+   "warunek": "koalicja"
+  },
+  {
+   "id": "piece",
+   "rodzaje": [
+    "miasto",
+    "powiat"
+   ],
+   "tytul": "Smog nad miastem",
+   "tekst": "Trzeci dzień z rzędu powietrze jest niezdrowe. Szkoły odwołują wyjścia na dwór.",
+   "opcje": [
+    {
+     "tekst": "Kontrole i mandaty",
+     "opis": "Skuteczne, ale nielubiane.",
+     "wynik": "Sprawdzono osiemset pieców.",
+     "ocena": -2,
+     "koszt": 0.1,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "srodowisko",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "tekst": "Dopłata do każdego nowego ogrzewania",
+     "opis": "Kosztownie i skutecznie.",
+     "wynik": "Kolejka po dopłaty ma dwa tysiące nazwisk.",
+     "ocena": 4,
+     "koszt": 1.3,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "srodowisko",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "tekst": "Darmowa komunikacja w dni smogu",
+     "opis": "Gest, który coś daje.",
+     "wynik": "Autobusy są pełne.",
+     "ocena": 2,
+     "koszt": 0.3,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Urząd bez komputerów",
+   "tekst": "Ktoś zablokował systemy i żąda okupu. Nie działają wypłaty zasiłków ani rejestracja aut.",
+   "opcje": [
+    {
+     "tekst": "Nie płacimy, odtwarzamy z kopii",
+     "opis": "Dwa tygodnie na papierze.",
+     "wynik": "Systemy wróciły po dwunastu dniach.",
+     "ocena": -1,
+     "koszt": 0.6,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.3
+      },
+      {
+       "co": "uwaga",
+       "id": "technologia",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "tekst": "Wzywamy zewnętrznych specjalistów",
+     "opis": "Szybciej i dużo drożej.",
+     "wynik": "Po czterech dniach działa wszystko.",
+     "ocena": 1,
+     "koszt": 1.3,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "technologia",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Najpierw zasiłki, reszta poczeka",
+     "opis": "Ludzie przed procedurami.",
+     "wynik": "Zasiłki wypłacono w kasie, gotówką.",
+     "ocena": 3,
+     "koszt": 0.7,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "technologia",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "rodzaje": [
+    "miasto"
+   ],
+   "tytul": "Wysokie bloki przy starym mieście",
+   "tekst": "Miasto potrzebuje mieszkań. Konserwator zabytków łapie się za głowę.",
+   "opcje": [
+    {
+     "tekst": "Zgoda na wysoką zabudowę",
+     "opis": "Więcej mieszkań, inny widok.",
+     "wynik": "Za trzy lata wprowadzą się tu dwa tysiące osób.",
+     "ocena": -1,
+     "koszt": -1,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "mieszkania",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Tylko cztery piętra",
+     "opis": "Ładniej i mniej.",
+     "wynik": "Architekci rysują od nowa.",
+     "ocena": 2,
+     "koszt": -0.3,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Najpierw konkurs i głosowanie mieszkańców",
+     "opis": "Długo, ale wspólnie.",
+     "wynik": "W głosowaniu wzięło udział dwanaście tysięcy osób.",
+     "ocena": 3,
+     "koszt": 0.2,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  }
+ ]
+}

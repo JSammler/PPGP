@@ -32,6 +32,8 @@ export * from './gra/kampania.ts';
 export * from './gra/zarzad.ts';
 export * from './gra/interakcje.ts';
 export * from './gra/debaty.ts';
+export * from './gra/samorzad.ts';
+export * from './gra/widokSamorzadu.ts';
 export * from './gra/komputer.ts';
 export * from './gra/gra.ts';
 export * from './gra/widok.ts';

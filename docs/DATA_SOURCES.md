@@ -49,6 +49,7 @@ PE 2024 i sejmików 2024 jeszcze nie przeliczono.
 | ISAP | ⚠️ | Strona główna przekierowuje; niepotrzebny przy działającym ELI |
 | Parlament Europejski, `data.europarl.europa.eu/api/v2` | ✅ | |
 | Rada UE, `consilium.europa.eu` | ❌ | 403 dla automatów. Zamiast tego tekst traktatu z EUR-Lex (wymaga odblokowania hosta) |
+| Koalicje w sejmikach, Wikipedia „Voivodeship sejmik” | ✅ | Źródło wtórne, CC BY-SA, stan na 1.10.2025 |
 | Komisja, `commission.europa.eu` | ❓ | Nie sprawdzono po odblokowaniu sieci |
 
 ## Opinia publiczna

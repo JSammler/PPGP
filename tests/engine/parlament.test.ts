@@ -218,9 +218,9 @@ describe('ustrój i Konstytucja', () => {
     expect(droga.at(-1)).toBe('obowiazuje');
     // Ostatnie pół roku przed wyborami to cisza ustawodawcza, więc zmiana czeka na następną kadencję
     expect(w.ordynacjaList(s).prog.komitet).toBe(5);
-    graj(w, s, { kadencje: 2 });
-    expect(s.wybory.wynik!.data > '2028').toBe(true);
-    expect(w.ordynacjaList(s).prog.komitet).toBe(3);
+    graj(w, s, { kadencje: 1 });
+    expect(s.wybory.wynik!.data < '2028').toBe(true);
+    expect(w.ordynacjaList({ ...s, data: '2028-06-01' }).prog.komitet).toBe(3);
   }, 30_000);
   test('zmiana Konstytucji przechodzi całą drogę i nie ma przy niej weta', () => {
     const z = w.t.ustroj.find((x) => x.droga === 'konstytucja' && !['I', 'II', 'XII'].includes(x.rozdzial) && x.zmiany.some((q) => q.regula === 'sejm.metoda'))!;

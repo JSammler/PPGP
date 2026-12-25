@@ -2,11 +2,11 @@
 
 Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 
-**Kontrole: 45 z 45 zaliczone.**
+**Kontrole: 47 z 47 zaliczone.**
 
 | Wynik | Kontrola | Szczegóły |
 |---|---|---|
-| ✅ | Każdy plik i kolumna mają źródło i status | 43 plików |
+| ✅ | Każdy plik i kolumna mają źródło i status | 44 plików |
 | ✅ | sejm2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 1955; 10 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | sejm2023: suma powiatów = obwieszczenie PKW | Dz.U. 2023 poz. 2234; 11 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | pe2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 989; 9 komitetów, uprawnieni, głosy ważne i nieważne |
@@ -47,6 +47,8 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 | ✅ | Pięciolatki: suma = ludność powiatów (±0,5%) |  |
 | ✅ | Umieralność z Eurostatu daje zgony blisko GUS (2 × I półrocze 2026, ±8%) | 425 929 rocznie |
 | ✅ | Okręgi senackie: części 4 podzielonych miast sumują się do 1 |  |
+| ✅ | Samorząd na starcie: 16 + 314 + 66 jednostek i komplet radnych | {'region': 552, 'powiat': 6170, 'miasto': 1685} |
+| ✅ | Samorząd na starcie: okręgi sumują się do rad, a koalicje województw mają większość |  |
 | ✅ | Test prognozy, PE 2024, przy znanym wyniku krajowym: model lepszy od równego przesunięcia | średni błąd 1.773 wobec 1.956 pkt proc. |
 | ✅ | Test prognozy, PE 2024, z sondaży: model lepszy od równego przesunięcia | średni błąd 2.744 wobec 2.826 pkt proc. |
 | ✅ | Test prognozy, sejmiki 2024, przy znanym wyniku krajowym: model lepszy od równego przesunięcia | średni błąd 2.863 wobec 3.423 pkt proc. |
@@ -120,3 +122,4 @@ Silnik przeliczył 16 wyborów z lat 2018-2025 i porównał je z protokołami. R
 | model/poparcie_start_powiaty.csv | OSZACOWANE | data-pipeline/ppgp_data/build_model.py | Szacowane poparcie w powiatach w styczniu 2027 r.; metoda w docs/MODEL.md. |
 | spoleczenstwo/wiek_pieciolatki.csv | ZMIERZONE | GUS, Ludność według wieku, 30.06.2026 (tabela06.xls) | Pięcioletnie grupy wieku; 85 oznacza 85 lat i więcej. |
 | model/swiat.json | OSZACOWANE | data-pipeline/ppgp_data/build_swiat.py: GUS, Eurostat (umieralność 2024), PKW (Senat 2023), Sejm | Wskaźniki województw, ludność i umieralność do gry. Roczne urodzenia i migracje to podwojone pierwsze półrocze 2026 r. Podział Wrocławia, Łodzi, Krakowa i Warszawy na okręgi senackie z wyników 2023 r. |
+| model/samorzad.json | OSZACOWANE | data-pipeline/ppgp_data/build_samorzad.py: PKW (rady i prezydenci miast 2018 i 2024), GUS (budżety 2025, ludność), en.wikipedia.org/wiki/Voivodeship_sejmik (koalicje i składy klubów, 1.10.2025) | Składy rad z wyborów 2024 r. (ZMIERZONE), a w sejmikach dolnośląskim i podlaskim po późniejszych zmianach klubów. Komitety lokalne, Bezpartyjni Samorządowcy i mniejszość niemiecka tworzą grupę „inne”. Podział Trzeciej Drogi na PSL (80%) i Polskę 2050 to ZAŁOŻENIE. Budżety województw to suma krajowa rozłożona według ludności. Przejścia radnych PiS do Rozwoju Plus są nieznane, więc zostają w PiS. |

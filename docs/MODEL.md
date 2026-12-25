@@ -174,3 +174,15 @@ Wszystkie siły poniżej to ZAŁOŻENIA dobrane tak, żeby głosowania i koalicj
 - **Koalicja**: różnica programów, relacje, umiejętności kandydata, podział ministerstw i postulaty. Dwie największe partie o odległych programach mają dodatkową karę. Skłonność do kompromisu rośnie z każdym nieudanym krokiem.
 - **Minister** z kompetencjami powyżej 30 co tydzień zmniejsza problem wybrany jako priorytet, proporcjonalnie do wagi resortu.
 - **Ustrój**: uchwalona zmiana dopisuje nową wersję reguły, z której korzysta ten sam kod, co przy wyborach historycznych.
+
+## 10. Samorząd (etap 6)
+Składy rad, głosy, okręgi, dochody i wydatki są ZMIERZONE (PKW, GUS). Budżety województw to krajowa suma podzielona według ludności: OSZACOWANE. Koalicje w sejmikach pochodzą z Wikipedii (stan na 1.10.2025), w powiatach i miastach układa je algorytm: OSZACOWANE. Siły poniżej to ZAŁOŻENIA, jeśli nie podano inaczej.
+- **Ocena mieszkańców** (0-100, start 50) dąży do wartości wynikającej z kierunku wydatków, kompetencji na szczycie, pieniędzy i większości w radzie.
+- **Wpływ na kraj**: partia zyskuje albo traci tylko tam, gdzie rządzi. Koalicjant dostaje 40% tego efektu.
+- **Problemy**: kierunek wydatków zmienia problemy w regionie względem innych regionów; poziom krajowy zostaje sprawą rządu.
+- **Koalicje**: różnica programów, relacje kierownictw, wspólny rząd, zakaz lidera i kara dla dwóch głównych rywali.
+- **Rady**: dawny wynik w tym samym miejscu ma w powiatach wagę 0,6, w miastach 0,5 (OSZACOWANE regresją 2018-2024), resztę daje dzisiejsze poparcie. W sejmikach liczy się samo dzisiejsze poparcie.
+- **Komitety lokalne** startują osobno, więc przy podziale mandatów ich głosy ważą mniej: 0,85 w powiatach i miastach, 0,35 w sejmikach.
+- **Prezydent miasta** w drugiej turze przejmuje głosy odpadłych według odległości programowej. Najwyżej dwie kadencje.
+- **Odwołania**: rada powiatu i sejmik głosują 3/5 składu; w mieście decyduje referendum z progiem frekwencji z ustawy.
+- **Pieniądze**: zależą od wzrostu gospodarczego i czterech ustaw o dochodach samorządów.

@@ -16,6 +16,7 @@ import { Ludzie, OknoOsoby } from './ekrany/Ludzie.tsx';
 import { Parlament } from './ekrany/Parlament.tsx';
 import { Ustroj } from './ekrany/Ustroj.tsx';
 import { Rzad } from './ekrany/Rzad.tsx';
+import { Samorzad } from './ekrany/Samorzad.tsx';
 import { Media } from './ekrany/Media.tsx';
 import { Kronika } from './ekrany/Kronika.tsx';
 import { Pomoc } from './ekrany/Pomoc.tsx';
@@ -23,9 +24,9 @@ import { Wieczor } from './ekrany/Wieczor.tsx';
 
 const EKRANY: readonly [Ekran, string, string][] = [
   ['pulpit', 'Pulpit', '1'], ['dzialania', 'Działania', '2'], ['partia', 'Moja partia', '3'], ['mapa', 'Mapa', '4'], ['sondaze', 'Sondaże', '5'], ['spoleczenstwo', 'Społeczeństwo', '6'],
-  ['partie', 'Partie i rozmowy', '7'], ['parlament', 'Sejm i Senat', 'S'], ['rzad', 'Rząd', '8'], ['ustroj', 'Ustrój', 'U'], ['ludzie', 'Ludzie', 'L'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
+  ['partie', 'Partie i rozmowy', '7'], ['parlament', 'Sejm i Senat', 'S'], ['rzad', 'Rząd', '8'], ['samorzad', 'Samorząd', 'W'], ['ustroj', 'Ustrój', 'U'], ['ludzie', 'Ludzie', 'L'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
 ];
-const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, parlament: Parlament, rzad: Rzad, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
+const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, parlament: Parlament, rzad: Rzad, samorzad: Samorzad, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
 
 export function App() {
   const [sl, ustawSl] = useState<Slowniki | null>(null);

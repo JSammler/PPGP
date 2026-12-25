@@ -2,6 +2,7 @@
 import { normalna, strumien } from '../losowosc.ts';
 import type { Dodatek, Nastroje } from '../nastroje.ts';
 import { spelniony, zastosuj } from './skutki.ts';
+import { wplywSamorzadu } from './samorzad.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, naTydzien, ogranicz, szansaTygodniowa, zapisz, znajdz, type FalaTrwajaca, type StanGry, type Swiat } from './stan.ts';
 import type { Fala } from './tresc.ts';
@@ -199,6 +200,7 @@ export function nastrojeZeStanu(w: Swiat, s: StanGry): Nastroje {
     if (p.wycofana !== undefined) dodatki.push({ przyczyna: 'wydarzenie', partia: p.id, sila: NIE_STARTUJE });
     if (p.nowa) dodatki.push({ przyczyna: 'rozpoznawalnosc', partia: p.id, sila: (par.rozpoznawalnoscMax - par.rozpoznawalnoscMin) * (p.znajomosc / 100) ** 0.7 });
   }
+  for (const [p, t] of wplywSamorzadu(w, s)) dodatki.push({ przyczyna: 'samorzad', partia: p, teren: t });
   for (const k of s.porozumienia) {
     for (const id of k.czlonkowie) {
       const inni = k.czlonkowie.filter((x) => x !== id);

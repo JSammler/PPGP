@@ -11,7 +11,7 @@ import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul
 import { hareNiemeyer } from '../podzial.ts';
 import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 3;
+export const WERSJA_STANU = 4;
 export { CECHY, type Cecha } from './cechy.ts';
 /** Tyle o liderze podaje gracz przy zakładaniu partii. */
 export interface DaneLidera { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
@@ -129,7 +129,7 @@ export interface Sprawa { klucz: string; typ: string; tytul: string; tekst: stri
 export interface ZmianaReguly { zbior: 'wybory' | 'ustroj'; regula: string; od: string; wartosc: unknown; podstawa: string }
 export interface WydarzenieAktywne { klucz: string; id: string; partia: string; tydzien: number; termin: number }
 export interface Naglowek { medium: string; tekst: string; ton: -1 | 0 | 1; partia?: string; problem?: string }
-export type RodzajWpisu = 'parlament' | 'wydarzenie' | 'decyzja' | 'partie' | 'spoleczenstwo' | 'rzad' | 'wybory';
+export type RodzajWpisu = 'parlament' | 'wydarzenie' | 'decyzja' | 'partie' | 'spoleczenstwo' | 'rzad' | 'wybory' | 'samorzad';
 export interface Wpis { tydzien: number; data: string; rodzaj: RodzajWpisu; tekst: string; partia?: string; wazne?: boolean }
 export interface KomitetWyborczy { id: string; nazwa: string; rodzaj: 'komitet' | 'koalicja'; czlonkowie: string[]; kolor: string }
 export interface Porozumienie { forma: 'koalicja' | 'lista'; czlonkowie: string[]; gospodarz: string; nazwa: string }
@@ -169,7 +169,21 @@ export interface WynikWyborow {
 }
 export interface Wybory { data: string | null; komitety: KomitetWyborczy[]; niezarejestrowane: string[]; bloki: string[][]; /** Czy gracz zgadza się na wspólnych kandydatów w okręgach jednomandatowych. */ pakt: boolean; wynik: WynikWyborow | null; przedterminowe?: boolean; /** Słowa lidera wieczorem po wyborach. */ przemowienie?: string }
 
+/** Samorząd: rady, zarządy i ludzie, którzy nimi kierują. */
+export interface SzefJednostki { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; partia: string; kadencje: number; kompetencje: number; /** Znana osoba z partii, jeśli to ona objęła urząd. */ osoba?: string }
+export interface JednostkaGry {
+  sklad: Record<string, number>; /** Partie rządzące; przy szefie z wyboru: jego zaplecze w radzie. */ zarzad: string[]; szef: SzefJednostki | null;
+  kierunek: string; ocena: number; /** % rocznych dochodów */ dlug: number; /** Tydzień, do którego trwa program naprawczy. */ naprawczy: number; /** Budżet ustaliła izba obrachunkowa, bo rada go nie uchwaliła. */ izba: boolean; glosowalo: number; /** Udziały w ostatnich wyborach do rady. */ udzialy: Record<string, number>; odTygodnia: number;
+}
+export interface TerminSamorzadu { typ: 'odwolanie' | 'referendum' | 'szef' | 'druga-tura' | 'rada'; id: string; data: string; kto?: string; sposob?: 'rada' | 'podpisy'; kandydaci?: { partia: string; szef: SzefJednostki; glosy: number }[] }
+export interface WynikiSamorzadu { data: string; frekwencja: number; partie: Record<string, { procent: number; region: number; powiat: number; miasto: number; szefowie: number }>; przed: Record<string, { region: number; powiat: number; miasto: number; szefowie: number }> }
+export interface Samorzad {
+  koniec: string; data: string | null; jednostki: Record<string, JednostkaGry>; namiestnicy: Record<string, { nazwa: string; plec: 'k' | 'm'; partia: string; osoba?: string }>; szefRzadu: string;
+  /** Jednostki, którymi gracz kieruje osobiście. */ opieka: string[]; kandydaci: Record<string, string>; /** Partie, z którymi ludzie gracza nie wchodzą w lokalne koalicje. */ bezKoalicji: string[];
+  kampania: number; terminy: TerminSamorzadu[]; wyniki: WynikiSamorzadu | null; /** Dochody wobec dnia startu. */ indeks: number; historia: Record<string, { data: string; tekst: string }[]>;
+}
 export interface StanGry {
+  samorzad: Samorzad;
   wersja: number; ziarno: string; data: string; tydzien: number;
   /** Dzień tygodnia tury dziennej, 0-6; poza kampanią zawsze 0. */
   dzien: number;
@@ -212,8 +226,13 @@ export class Swiat {
   private pole_: ((los: Los) => Float64Array) | undefined;
   private modele: { klucz: string; wiek: unknown; m: Model } | undefined;
 
+  readonly samorzady: ReadonlyMap<string, Tresc['samorzad']['jednostki'][number]>;
+  readonly nrJednostki: ReadonlyMap<string, number>;
+
   constructor(t: Tresc) {
     this.t = t;
+    this.samorzady = new Map(t.samorzad.jednostki.map((j) => [j.id, j]));
+    this.nrJednostki = new Map(t.model.jednostki.map((j, d) => [j.id, d]));
     this.wieki = [...new Set(t.model.komorki.map((k) => k.split('|')[0]!))];
     this.uczniowie = t.model.komorki.length / this.wieki.length;
     this.jednostkiWoj = new Map(t.swiat.wojewodztwa.map((w) => [w.id, t.model.jednostki.flatMap((j, d) => (j.woj === w.id ? [d] : []))]));

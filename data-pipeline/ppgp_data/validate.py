@@ -177,6 +177,11 @@ def kontrole():
     zg = float((kraj.values * sw["umieralnosc"]).sum())
     yield "Umieralność z Eurostatu daje zgony blisko GUS (2 × I półrocze 2026, ±8%)", abs(zg / (2 * wczytaj("spoleczenstwo/powiaty.csv").zgony.sum()) - 1) < .08, f"{zg:,.0f} rocznie".replace(",", " ")
     yield "Okręgi senackie: części 4 podzielonych miast sumują się do 1", all(abs(sum(c["udzial"] for c in m.values()) - 1) < .001 for m in sw["podzieloneJednostki"].values()) and len(sw["podzieloneJednostki"]) == 4, ""
+    sam = json.loads((OUT / "model/samorzad.json").read_text())
+    ile = {r: [x for x in sam if x["rodzaj"] == r] for r in ("region", "powiat", "miasto")}
+    radni = {r: sum(sum(x["sklad"].values()) for x in v) for r, v in ile.items()}
+    yield "Samorząd na starcie: 16 + 314 + 66 jednostek i komplet radnych", [len(v) for v in ile.values()] == [16, 314, 66] and radni == dict(region=552, powiat=6170, miasto=1685), str(radni)
+    yield "Samorząd na starcie: okręgi sumują się do rad, a koalicje województw mają większość", all(sum(o["m"] for o in x["okregi"]) == sum(x["sklad"].values()) for x in sam) and all(2 * sum(x["sklad"][p] for p in x["zarzad"]) > sum(x["sklad"].values()) for x in ile["region"]), ""
     t = json.loads((OUT / "model/test_prognozy.json").read_text())
     for w, n in (("pe2024", "PE 2024"), ("sejmik2024", "sejmiki 2024")):
         for c, cn in (("znany_wynik_krajowy", "przy znanym wyniku krajowym"), ("z_sondazy", "z sondaży")):

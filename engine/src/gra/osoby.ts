@@ -58,6 +58,9 @@ function nowa(w: Swiat, s: StanGry, id: string, partiaId: string, zajete: Set<st
 }
 const zajeteNazwiska = (s: StanGry): Set<string> => new Set(wszyscy(s).map((x) => pelne(x.o)));
 const ZAPLECZE = 7;
+/** Znane osoby, które rządzą miastem albo reprezentują rząd w regionie. Tych funkcji nie łączy się z mandatem. */
+const lokalni = (s: StanGry): string[] => [...Object.values(s.samorzad.jednostki).map((j) => j.szef?.osoba), ...Object.values(s.samorzad.namiestnicy).map((n) => n.osoba)].filter((x): x is string => x !== undefined);
+export const naUrzedzieLokalnym = (s: StanGry, id: string): boolean => lokalni(s).includes(id);
 
 /** Obsadza izbę: wraca część dotychczasowych parlamentarzystów, resztę miejsc biorą nowi ludzie. */
 export function obsadzIzbe(w: Swiat, s: StanGry, izba: Izba, miejsca: Readonly<Record<string, number>>, od: string, etykieta: string): void {
@@ -73,14 +76,14 @@ export function obsadzIzbe(w: Swiat, s: StanGry, izba: Izba, miejsca: Readonly<R
     const wracaja = dawni.slice(0, Math.min(zostalo, Math.ceil(dawni.length * 0.78)));
     for (const o of dawni) if (!wracaja.includes(o)) dajMandat(w, o, null, od);
     zostalo -= wracaja.length;
-    const zaplecze = swoi.filter((o) => o.izba === null && !dawni.includes(o)).sort((a, b) => b.ambicja - a.ambicja);
+    const zaplecze = swoi.filter((o) => o.izba === null && !naUrzedzieLokalnym(s, o.id) && !dawni.includes(o)).sort((a, b) => b.ambicja - a.ambicja);
     while (zostalo > 0) { dajMandat(w, zaplecze.shift() ?? nowa(w, s, `${etykieta}/${izba}/${id}/${zostalo}`, id, zajete), izba, od); zostalo--; }
   }
   // Poza parlamentem partia trzyma tylko małe zaplecze
   for (const p of s.partie) {
     const wolni = s.osoby.filter((o) => o.partia === p.id && o.izba === null).sort((a, b) => b.ambicja + b.cechy.kompetencje - a.ambicja - a.cechy.kompetencje);
     const zostaja = new Set(wolni.slice(0, p.id === w.t.kraj.zbiorcza ? 0 : 14));
-    const potrzebni = new Set([s.rzad.premier, ...Object.values(s.rzad.ministrowie), ...s.parlament.marszalkowie]);
+    const potrzebni = new Set([s.rzad.premier, ...Object.values(s.rzad.ministrowie), ...s.parlament.marszalkowie, ...lokalni(s)]);
     s.osoby = s.osoby.filter((o) => o.partia !== p.id || o.izba !== null || zostaja.has(o) || potrzebni.has(o.id));
   }
   uzupelnijZaplecze(w, s);
@@ -98,10 +101,21 @@ export const nazwaPlus = (s: StanGry, x: Czlowiek): string => `${nazwaOsoby(x.o)
 export function odejscie(w: Swiat, s: StanGry, x: Czlowiek): void {
   const { o } = x;
   s.osoby = s.osoby.filter((y) => y.id !== o.id);
+  obsadzPo(w, s, x);
+}
+/** Osoba zostaje w polityce, ale oddaje mandat, bo obejmuje urząd, którego nie wolno z nim łączyć. */
+export function zlozMandat(w: Swiat, s: StanGry, x: Czlowiek): void {
+  if (x.o.izba === null) return;
+  obsadzPo(w, s, x);
+  dajMandat(w, x.o, null, s.data);
+}
+/** Mandat w pierwszej izbie przechodzi na następną osobę z listy, a w drugiej odbywają się wybory uzupełniające. */
+function obsadzPo(w: Swiat, s: StanGry, x: Czlowiek): void {
+  const { o } = x;
   if (o.izba === null) return;
   const nastepca = `nastepca/${s.tydzien}/${o.id}`;
   if (o.izba === 0) { dajMandat(w, nowa(w, s, nastepca, x.partia, zajeteNazwiska(s)), 0, s.data); return; }
-  // Wybory uzupełniające w okręgu: partia zmarłego ma przewagę, ale nie pewność
+  // Wybory uzupełniające w okręgu: dotychczasowa partia ma przewagę, ale nie pewność
   const sr = srednia(w, s);
   const los = strumien(s.ziarno, `uzupelniajace/${s.tydzien}/${o.id}`);
   const szanse = grajace(w, s).map((p) => [((sr[p.id] ?? 0) ** 2) * (p.id === x.partia ? 4 : 1), p.id] as const);
@@ -171,7 +185,7 @@ export function tydzienLudzi(w: Swiat, s: StanGry): Osoba[] {
 
 /** Kandydat na ministra: kompetencje, potem ambicja; ma już funkcję = odpada. */
 export function kandydatNaUrzad(s: StanGry, partiaId: string, zajeci: ReadonlySet<string>, los: Los): string | null {
-  const k = wszyscy(s).filter((x) => x.partia === partiaId && !x.lider && !zajeci.has(x.o.id)).map((x) => [x.o.cechy.kompetencje + 0.3 * x.o.ambicja + 0.2 * x.o.lojalnosc + 14 * los.ulamek(), x.o.id] as const).sort((a, b) => b[0] - a[0])[0];
+  const k = wszyscy(s).filter((x) => x.partia === partiaId && !x.lider && !zajeci.has(x.o.id) && !naUrzedzieLokalnym(s, x.o.id)).map((x) => [x.o.cechy.kompetencje + 0.3 * x.o.ambicja + 0.2 * x.o.lojalnosc + 14 * los.ulamek(), x.o.id] as const).sort((a, b) => b[0] - a[0])[0];
   return k?.[1] ?? null;
 }
 

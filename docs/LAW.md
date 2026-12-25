@@ -87,6 +87,16 @@ Skróty: USG, USP, USW to ustawy o samorządzie gminnym (Dz.U. 2026 poz. 662), p
 - Weto odrzuca Sejm większością 3/5 głosów. Ustawy uznanej przez Trybunał za zgodną z Konstytucją prezydent musi podpisać.
 - Trybunał Konstytucyjny, K 31/06: istotnych zmian prawa wyborczego nie wprowadza się w ostatnich sześciu miesiącach przed wyborami.
 
+### Użyte w etapach 5b i 6
+- Regulamin Sejmu (MP 2026 poz. 573): wybór marszałka (art. 4, kandydata zgłasza 15 posłów), jego odwołanie (10a: wniosek 46 posłów z nazwiskiem następcy, głosowanie po 7-45 dniach), komisje z obecnością jednej trzeciej (163a).
+- Regulamin Senatu (MP 2025 poz. 1251): kandydat na marszałka od 10 senatorów (6), klub od 7, koło od 3 (21). Zmiany MP 2026 poz. 787, 1014 i 1208 niesprawdzone.
+- Kodeks wyborczy (Dz.U. 2026 poz. 1261): debaty (120), mandat po zrzeczeniu przechodzi na kolejną osobę z listy (251), wybory do rad w dzień wolny 30-7 dni przed końcem kadencji (371), wybór prezydenta miasta (474), wygaśnięcie jego mandatu po wyborze do parlamentu (492).
+- Ustawa o samorządzie powiatowym (Dz.U. 2025 poz. 1684): zarząd, starosta, absolutorium, odwołanie na wniosek 1/4 rady większością 3/5 po miesiącu (27-31). Województwo: Dz.U. 2026 poz. 720 (32-37).
+- Ustawa o samorządzie gminnym (Dz.U. 2026 poz. 662): referendum po nieudzieleniu absolutorium i z innych przyczyn (28a, 28b).
+- Ustawa o referendum lokalnym (Dz.U. 2025 poz. 472): podpisy 10% uprawnionych, ważność przy 3/5 głosujących w wyborach tego organu (55), skutki (67).
+- Ustawa o finansach publicznych (Dz.U. 2026 poz. 1447): budżet do 31 stycznia (239-240), program naprawczy do 3 lat (240a), limit spłat (243). W grze limit jest uproszczony.
+- Ustawa o wojewodzie (Dz.U. 2025 poz. 428): powołuje i odwołuje premier (6), nadzór nad samorządem (12).
+
 ## Trzy ustawy czekające na prezydenta
 
 Termin liczony jako 21 dni od przekazania.

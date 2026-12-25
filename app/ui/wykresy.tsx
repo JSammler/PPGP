@@ -68,7 +68,7 @@ export function Wklady({ dane }: { dane: readonly { nazwa: string; ile: number; 
 /** Półkole miejsc na sali. Kolejność według pozycji gospodarczej nic by nie znaczyła, więc od największej partii. */
 export function Sala({ kluby, razem }: { kluby: readonly { id: string; nazwa: string; kolor: string; ile: number }[]; razem: number }) {
   // Mała izba dostaje mniej rzędów i większe kropki
-  const rzedy = Math.max(4, Math.min(10, Math.round(Math.sqrt(razem / 4.6))));
+  const rzedy = Math.max(razem < 60 ? 3 : 4, Math.min(10, Math.round(Math.sqrt(razem / 4.6))));
   const odstep = 153 / (rzedy - 1);
   const pr = Array.from({ length: rzedy }, (_, i) => 90 + i * odstep);
   const suma = pr.reduce((a, b) => a + b, 0);
@@ -78,7 +78,7 @@ export function Sala({ kluby, razem }: { kluby: readonly { id: string; nazwa: st
   miejsca.sort((x, y) => y.a - x.a || x.r - y.r);
   const kolory = kluby.flatMap((k) => Array.from({ length: k.ile }, () => k));
   return <svg viewBox="-262 -258 524 268" className="sala" role="img" aria-label={`Podział miejsc: ${kluby.map((k) => `${k.nazwa} ${k.ile}`).join(', ')}`}>
-    {miejsca.map((m, i) => { const k = kolory[i]; return <circle key={i} cx={-m.r * Math.cos(Math.PI - m.a) * 1} cy={-m.r * Math.sin(m.a)} r={Math.min(10, odstep * 0.35)} fill={k?.kolor ?? 'var(--linia)'}><title>{k?.nazwa ?? 'nieobsadzone'}</title></circle>; })}
+    {miejsca.map((m, i) => { const k = kolory[i]; return <circle key={i} cx={-m.r * Math.cos(Math.PI - m.a) * 1} cy={-m.r * Math.sin(m.a)} r={Math.min(razem < 60 ? 15 : 10, odstep * 0.35)} fill={k?.kolor ?? 'var(--linia)'}><title>{k?.nazwa ?? 'nieobsadzone'}</title></circle>; })}
     <text x={0} y={-14} textAnchor="middle" className="srodek">{razem}</text>
   </svg>;
 }

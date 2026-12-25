@@ -4222,5 +4222,90 @@
     "delta": 2.0
    }
   ]
+ },
+ {
+  "id": "udzial_pit_samorzady",
+  "problem": "transport",
+  "nazwa": "Większa część podatków dla samorządów",
+  "opis": "Miasta, powiaty i województwa dostają większy udział w podatkach. Budżet państwa ma mniej.",
+  "kosztMld": 18,
+  "opoznienie": 8,
+  "czas": 52,
+  "efekt": -4,
+  "os": "gospodarka",
+  "kierunek": 4.4,
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": -2,
+    "opoznienie": 26
+   }
+  ],
+  "tryb": "ustawa",
+  "samorzad": 7
+ },
+ {
+  "id": "fundusz_lokalny",
+  "problem": "transport",
+  "nazwa": "Rządowy fundusz inwestycji lokalnych",
+  "opis": "O pieniądzach dla samorządów decydują ministerstwa. Można nimi nagradzać i karać.",
+  "kosztMld": 9,
+  "opoznienie": 6,
+  "czas": 39,
+  "efekt": -4,
+  "os": "gospodarka",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": 1
+   }
+  ],
+  "tryb": "rozporzadzenie",
+  "samorzad": 3
+ },
+ {
+  "id": "nauczyciele_z_budzetu",
+  "problem": "edukacja",
+  "nazwa": "Pensje nauczycieli płaci państwo",
+  "opis": "Samorządy przestają dopłacać do szkół. Więcej o szkołach decyduje ministerstwo.",
+  "kosztMld": 26,
+  "opoznienie": 10,
+  "czas": 52,
+  "efekt": -6,
+  "os": "gospodarka",
+  "kierunek": 2.2,
+  "skutki": [],
+  "tryb": "ustawa",
+  "samorzad": 8
+ },
+ {
+  "id": "danina_samorzadow",
+  "problem": "finanse",
+  "nazwa": "Zamrożenie dochodów samorządów",
+  "opis": "Budżet państwa zatrzymuje część pieniędzy samorządów. Dziura znika w Warszawie, a pojawia się w powiatach.",
+  "kosztMld": -12,
+  "opoznienie": 4,
+  "czas": 26,
+  "efekt": -5,
+  "os": "gospodarka",
+  "kierunek": 5,
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "transport",
+    "delta": 3,
+    "opoznienie": 20
+   },
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": 2,
+    "opoznienie": 26
+   }
+  ],
+  "tryb": "ustawa",
+  "samorzad": -6
  }
 ]

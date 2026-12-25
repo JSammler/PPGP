@@ -10,7 +10,7 @@ export function Wydarzenia() {
   const partia = uzyjPartii();
   return <>
     {decyzje.map((d, i) => <Karta key={`d${i}`} tytul={d.tytul} klasa="rozstrzygniete"><p className="drobne">Twoja decyzja: {d.wybor}</p><p>{d.opis}</p></Karta>)}
-    {v.sprawy.map((w) => <Karta key={w.klucz} tytul={w.tytul} klasa="wydarzenie" dodatek={<span className="termin">{{ glosowanie: 'Sejm', dlug: 'Sejm', posel: 'klub', zarzad: 'zarząd partii', miedzy: 'inne partie', debata: 'debata' }[w.typ] ?? 'rząd i parlament'} · {w.tygodni <= 1 ? 'ostatni tydzień na decyzję' : `${ile(w.tygodni, TYGODNIE)} na decyzję`}</span>}>
+    {v.sprawy.map((w) => <Karta key={w.klucz} tytul={w.tytul} klasa="wydarzenie" dodatek={<span className="termin">{{ glosowanie: 'Sejm', dlug: 'Sejm', posel: 'klub', zarzad: 'zarząd partii', miedzy: 'inne partie', debata: 'debata', lokalna: 'samorząd', 'koalicja-lokalna': 'samorząd' }[w.typ] ?? 'rząd i parlament'} · {w.tygodni <= 1 ? 'ostatni tydzień na decyzję' : `${ile(w.tygodni, TYGODNIE)} na decyzję`}</span>}>
       <p>{w.tekst}</p>
       <div className="opcje">{w.opcje.map((o) => <button type="button" key={o.id} disabled={zajete} onClick={() => { void rob('sprawa', { klucz: w.klucz, opcja: o.id }).then((x) => { if (x.ok && w.typ === 'misja' && o.id === 'sam') idz('rzad'); }); }}><b>{o.tekst}</b><span>{o.opis}</span></button>)}</div>
     </Karta>)}
@@ -30,7 +30,7 @@ function Zadania() {
   const { v, idz } = uzyjGry();
   const m = v.moja;
   const w = v.wybory;
-  const z: { tekst: string; ekran?: 'dzialania' | 'partia' | 'partie' | 'rzad'; pilne?: boolean }[] = [];
+  const z: { tekst: string; ekran?: 'dzialania' | 'partia' | 'partie' | 'rzad' | 'samorzad'; pilne?: boolean }[] = [];
   if (!m.zarejestrowana) z.push(m.rejestracja.tygodniDoDecyzji === null ? { tekst: `Rejestracja partii: ${liczba(m.rejestracja.podpisy)} z ${liczba(m.rejestracja.potrzeba)} podpisów.`, ekran: 'dzialania', pilne: true } : { tekst: `Sąd rozpatruje wniosek o rejestrację, jeszcze ok. ${ile(m.rejestracja.tygodniDoDecyzji, TYGODNIE)}.` });
   if (w.data && v.faza === 'kampania') {
     const gotowe = m.listy.okregi.filter((o) => o.podpisy >= m.listy.potrzeba).length;
@@ -40,6 +40,8 @@ function Zadania() {
     } else if (w.niezarejestrowane.includes(v.gracz)) z.push({ tekst: 'Twoja lista nie została zarejestrowana. Nie wystartujesz w tych wyborach.', pilne: true });
     z.push({ tekst: `${dataDluga(w.data)}: wybory (${ile(w.dni!, DNI)}).` });
   } else if (v.faza === 'przed') z.push({ tekst: `Kadencja trwa do ${dataDluga(v.koniecKadencji)}. Data wyborów będzie znana ok. trzy miesiące wcześniej.` });
+  z.push({ tekst: v.samorzad.data ? `${dataDluga(v.samorzad.data)}: wybory samorządowe.` : `Kadencja samorządów trwa do ${dataDluga(v.samorzad.koniec)}.`, ekran: 'samorzad' });
+  if (!v.samorzad.opieka && v.samorzad.rzadzimy) z.push({ tekst: 'Możesz osobiście pokierować trzema samorządami.', ekran: 'samorzad' });
   if (v.tworzeRzad) z.push({ tekst: 'Tworzysz rząd. Zbierz koalicję.', ekran: 'rzad', pilne: true });
   if (m.kasa < 0) z.push({ tekst: 'Kasa jest pusta. Partia zwalnia ludzi i traci struktury.', ekran: 'partia', pilne: true });
   if (v.rzad.mozliwe.some((x) => x.przeszkoda === null)) z.push({ tekst: 'Rząd może uruchomić nowy program.', ekran: 'rzad' });

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Kropka, uzyjGry, uzyjPartii } from '../czesci.tsx';
 import { dataDluga } from '../format.ts';
 
-const RODZAJE = [['', 'Wszystko'], ['wazne', 'Najważniejsze'], ['decyzja', 'Moje decyzje'], ['partie', 'Partie'], ['wydarzenie', 'Wydarzenia'], ['spoleczenstwo', 'Społeczeństwo'], ['parlament', 'Parlament'], ['rzad', 'Rząd'], ['wybory', 'Wybory']] as const;
+const RODZAJE = [['', 'Wszystko'], ['wazne', 'Najważniejsze'], ['decyzja', 'Moje decyzje'], ['partie', 'Partie'], ['wydarzenie', 'Wydarzenia'], ['spoleczenstwo', 'Społeczeństwo'], ['parlament', 'Parlament'], ['rzad', 'Rząd'], ['samorzad', 'Samorząd'], ['wybory', 'Wybory']] as const;
 export function Kronika() {
   const { v } = uzyjGry();
   const partia = uzyjPartii();

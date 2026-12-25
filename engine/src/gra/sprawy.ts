@@ -12,6 +12,7 @@ import { drukId, KONCOWE, ocenaDruku, prognozaDruku, spelnij, szefRzadu, wniesPr
 
 import { rozstrzygnijDebate } from './debaty.ts';
 import { rozstrzygnijInterakcje } from './interakcje.ts';
+import { rozstrzygnijKoalicjeLokalna, rozstrzygnijLokalna } from './samorzad.ts';
 import { rozstrzygnijZarzad } from './zarzad.ts';
 
 type Opcja = Sprawa['opcje'][number];
@@ -143,6 +144,8 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
   const ja = partia(s, s.gracz);
   const tekst = (k: string): string => String(x.dane[k]);
   switch (x.typ) {
+    case 'lokalna': return rozstrzygnijLokalna(w, s, x, opcja);
+    case 'koalicja-lokalna': return rozstrzygnijKoalicjeLokalna(w, s, x, opcja);
     case 'glosowanie': case 'dlug': {
       const d = drukId(s, Number(x.dane['druk']));
       if (KONCOWE.has(d.etap)) return { ok: true, opis: 'Głosowanie już się odbyło.' };

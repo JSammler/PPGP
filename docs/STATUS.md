@@ -1,6 +1,6 @@
 # Status
 
-**Etap 5 (Sejm, Senat, rząd, Konstytucja): gotowy, czeka na akceptację.** Po wyborach zaczyna się nowa kadencja i gra toczy się dalej, w rządzie albo w opozycji. Zapisy z etapu 4 nie działają w tej wersji.
+**Etap 6 (samorząd) i poprawki po etapie 5: gotowe, czekają na akceptację.** Województwa, powiaty i miasta na prawach powiatu mają rady, rządzących, budżety i własne wybory. Zapisy z wcześniejszych etapów nie działają w tej wersji.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - Plan i ryzyka: `docs/PLAN.md`
@@ -62,11 +62,12 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
 
-## Co sprawdzono w etapie 5
-- Testy: 209 silnika i sesji, 57 danych, 45 kontroli danych. Każda droga powołania rządu ma własny test: trzy kroki, konstruktywne wotum nieufności, rząd mniejszościowy, nowe wybory po trzech porażkach.
-- Zmiana Konstytucji i nowa Konstytucja przechodzą drogę od projektu do ogłoszenia, także z referendum. Po każdej z 15 zmian ordynacji rozgrywane są pełne wybory.
-- 140 ustaw i 15 rozporządzeń, 33 linie ideowe, 45 zmian ustroju, 31 komisji Sejmu i 16 Senatu, 87 wydarzeń, 40 fal społecznych.
-- W 24 grach po dwie kadencje trzy próby powołania rządu zawiodły 6 razy.
+## Co sprawdzono w etapie 6
+- Testy silnika i sesji, testy danych (59) i kontrole danych (47 z 47) przechodzą.
+- Skład rad na starcie zgadza się z PKW: 552 mandaty w sejmikach, 6170 w powiatach, 1685 w miastach, 66 prezydentów miast.
+- Na starcie samorząd nie przesuwa poparcia w kraju. Zaczyna działać dopiero, gdy oceny mieszkańców odejdą od 50.
+- W 6 próbach wybory w 2029 r. wygrywało 79% prezydentów miast w pierwszej kadencji (przed ostatnią poprawką koalicji). W 2024 r. wygrało 30 z 41 (73%).
+- Etap 5b: sztab i lider działają bez poleceń, widać salę, głosowania, komisje i podpisy, są kluby, zarząd partii, debaty i sprawy między partiami.
 
 ### Czy mała partia może dojść do 20%?
 Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wyborach do 12% (49 mandatów), chwilowe poparcie do 16-20%, ale część gier kończy się na 2-7%. Program był uproszczony: nie prowadził rozmów w Sejmie, a cechy jego lidera rosły z czasem. 20% w wyborach nie padło w żadnej próbie. Strojenie w etapie 9.
@@ -75,7 +76,10 @@ Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wybora
 - Ustawa budżetowa: jest limit wydatków na programy, nie ma corocznego głosowania nad budżetem.
 - Poprawki do ustaw: gracz może projekt złagodzić, ale nie pisze własnych poprawek.
 - Rozprawy komisji śledczej i jawne przesłuchania są opisane skrótowo, jako decyzje.
-- Samorząd: etap 6. Unia Europejska, budżet UE i zasady głosowania w Radzie: etap 7.
+- Samorząd: gminy są poza grą (decyzja gracza). Nie ma sesji rady miasta głosowanie po głosowaniu ani własnych uchwał gracza; rządzi się kierunkiem wydatków i decyzjami w sporach.
+- Przejścia radnych z PiS do Rozwoju Plus po rozłamie nie są znane, więc radni zostali w PiS. Podział radnych Trzeciej Drogi na PSL i Polskę 2050 jest szacunkowy.
+- Dług samorządów na starcie to założenie: brakuje danych o długu poszczególnych jednostek.
+- Unia Europejska, budżet UE i zasady głosowania w Radzie: etap 7.
 - Młodzieżówka, biuro prasowe, eksperci i frakcje w partii: etap 8.
 - Instalator dla Windows. Aplikację sprawdzono na Linuksie, na Windows jeszcze nie.
 - Siła lidera, rządu, gospodarki i kampanii to założenia; strojenie w etapie 9.
@@ -88,4 +92,4 @@ Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wybora
 - Sondaże i dane miesięczne odświeżyć po 1.01.2027, żeby start odpowiadał zamrożonej dacie.
 
 ## Następny krok
-Etap 6 (samorząd) po akceptacji.
+Etap 7 (Unia Europejska) po akceptacji.

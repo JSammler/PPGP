@@ -58,3 +58,13 @@
 | 54 | 2026-12-25 | Wszyscy posłowie, senatorowie i ministrowie są zmyśleni, także ich życiorysy | Nie przypisujemy prawdziwym osobom zmyślonych czynów |
 | 55 | 2026-12-25 | Stan zapisu ma numer 2; zapisy z etapu 4 nie są przenoszone | Brakuje w nich parlamentu, ludzi i rządu, a odtworzenie dałoby inną grę |
 | 56 | 2026-12-25 | Projekt nowej Konstytucji musi rozstrzygać co najmniej 6 spraw, zmiana najwyżej 5 | ZAŁOŻENIE gry, nie przepis: oddziela nowelizację od nowej ustawy zasadniczej |
+| 57 | 2026-12-25 | Sztab i lider pracują sami od pierwszego tygodnia i zostawiają raport; gracz może wyłączyć lidera albo ograniczyć budżet | Uwaga gracza po etapie 5: nic się nie działo, a rutyna ma nie wymagać klikania |
+| 58 | 2026-12-25 | Zarząd partii ma sześć funkcji i zbiera się co siedem tygodni | Prośba gracza; każda funkcja działa na inną część partii |
+| 59 | 2026-12-25 | Sondaże nowych partii mają taki sam błąd jak pozostałych, a przy wspólnych listach widać łączne poparcie | Błąd znaleziony po pytaniu gracza: sondaże nowych partii były zawyżone, a wspólny start mylił |
+| 60 | 2026-12-25 | Gracz może osobiście prowadzić najwyżej 3 samorządy, reszta działa sama | 396 jednostek nie da się prowadzić bez klikania |
+| 61 | 2026-12-25 | Wynik do rady powiatu zależy w 60% (miasta: 50%) od poprzedniego wyniku w tym miejscu | Regresja wyników rad z 2024 na 2018 i na głosy do sejmiku |
+| 62 | 2026-12-25 | Na starcie ocena każdego samorządu wynosi 50 | Nie ma jednolitych badań dla wszystkich jednostek; zmyślone różnice przesuwałyby poparcie |
+| 63 | 2026-12-25 | Próg programu naprawczego to dług równy 60% dochodów | Uproszczenie: ustawa liczy limit od spłaty rat (art. 243 ufp), a danych o ratach nie ma |
+| 64 | 2026-12-25 | Marszałkowie, starostowie, prezydenci miast i wojewodowie są zmyśleni; prawdziwa jest partia, w miastach także płeć, wiek i liczba kadencji | Ta sama zasada co w decyzji 54 |
+| 65 | 2026-12-25 | Polityk obejmujący miasto lub urząd wojewody oddaje mandat w parlamencie | Tych funkcji nie łączy się z mandatem |
+| 66 | 2026-12-25 | Stan zapisu ma numer 4; starsze zapisy nie są przenoszone | Brakuje w nich zarządu, raportów i samorządu |

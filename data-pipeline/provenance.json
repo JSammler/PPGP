@@ -218,5 +218,10 @@
   "zrodlo": "data-pipeline/ppgp_data/build_swiat.py: GUS, Eurostat (umieralność 2024), PKW (Senat 2023), Sejm",
   "status": "OSZACOWANE",
   "uwaga": "Wskaźniki województw, ludność i umieralność do gry. Roczne urodzenia i migracje to podwojone pierwsze półrocze 2026 r. Podział Wrocławia, Łodzi, Krakowa i Warszawy na okręgi senackie z wyników 2023 r."
+ },
+ "model/samorzad.json": {
+  "zrodlo": "data-pipeline/ppgp_data/build_samorzad.py: PKW (rady i prezydenci miast 2018 i 2024), GUS (budżety 2025, ludność), en.wikipedia.org/wiki/Voivodeship_sejmik (koalicje i składy klubów, 1.10.2025)",
+  "status": "OSZACOWANE",
+  "uwaga": "Składy rad z wyborów 2024 r. (ZMIERZONE), a w sejmikach dolnośląskim i podlaskim po późniejszych zmianach klubów. Komitety lokalne, Bezpartyjni Samorządowcy i mniejszość niemiecka tworzą grupę „inne”. Podział Trzeciej Drogi na PSL (80%) i Polskę 2050 to ZAŁOŻENIE. Budżety województw to suma krajowa rozłożona według ludności. Przejścia radnych PiS do Rozwoju Plus są nieznane, więc zostają w PiS."
  }
 }

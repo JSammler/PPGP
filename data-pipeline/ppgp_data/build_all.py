@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-KROKI = ["clean_pkw", "build_units", "clean_gus", "clean_politics", "clean_polls", "clean_opinia", "build_model", "build_swiat", "validate"]
+KROKI = ["clean_pkw", "build_units", "clean_gus", "clean_politics", "clean_polls", "clean_opinia", "build_model", "build_swiat", "build_samorzad", "validate"]
 
 if __name__ == "__main__":
     if "--bez-pobierania" not in sys.argv:

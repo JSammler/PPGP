@@ -22,6 +22,7 @@ import { faleNaStart, tydzienSpoleczenstwa } from './spoleczenstwo.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, WERSJA_STANU, zapisz, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
 import { dzienDebat, probyDebaty } from './debaty.ts';
 import { tydzienInterakcji } from './interakcje.ts';
+import { samorzadNaStart, tydzienSamorzadu } from './samorzad.ts';
 import { obsadzZarzad, posiedzeniaZarzadow } from './zarzad.ts';
 import { noweWydarzenia, poTerminie } from './wydarzenia.ts';
 
@@ -45,6 +46,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
     });
   }
   const s: StanGry = {
+    samorzad: { koniec: '', data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {} },
     wersja: WERSJA_STANU, ziarno, data: t.kraj.start, tydzien: 0, dzien: 0, gracz: start.rodzaj === 'istniejaca' ? start.partia : ID_NOWEJ, tytulStartu: start.rodzaj, partie,
     nastroje: nastrojeStartowe(m, t.kraj.rzad, m.partie.map((p) => branza[p]!), t.kraj.listy), branza,
     spoleczenstwo: {
@@ -61,6 +63,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   };
   for (const p of s.partie) for (const q of s.partie) if (p !== q) p.relacje[q.id] = relacjaStartowa(w, s, p.id, q.id);
   parlamentNaStart(w, s);
+  samorzadNaStart(w, s);
   if (start.rodzaj === 'nowa') {
     const bledy = bledyNowejPartii(w, s.partie, start.partia);
     if (bledy.length) throw new Error(bledy.join(' '));
@@ -173,6 +176,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienSpoleczenstwa(w, s);
   if (s.tydzien % 13 === 0) s.ludnosc = przesunLudnosc(w, s.ludnosc, 0.25);
   noweRuchy(w, s);
+  tydzienSamorzadu(w, s, (x) => dodajSprawe(s, x));
   tydzienInterakcji(w, s, (x) => dodajSprawe(s, x));
   posiedzeniaZarzadow(w, s, (x) => dodajSprawe(s, x));
   const chetni = tydzienLudzi(w, s);
