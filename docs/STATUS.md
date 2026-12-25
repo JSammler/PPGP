@@ -64,7 +64,7 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 
 ## Co sprawdzono w etapie 5
 - Testy: 209 silnika i sesji, 57 danych, 45 kontroli danych. Każda droga powołania rządu ma własny test: trzy kroki, konstruktywne wotum nieufności, rząd mniejszościowy, nowe wybory po trzech porażkach.
-- Zmiana Konstytucji i nowa Konstytucja przechodzą drogę od projektu do ogłoszenia, także z referendum. Po każdej z 16 zmian ordynacji rozgrywane są pełne wybory.
+- Zmiana Konstytucji i nowa Konstytucja przechodzą drogę od projektu do ogłoszenia, także z referendum. Po każdej z 15 zmian ordynacji rozgrywane są pełne wybory.
 - 140 ustaw i 15 rozporządzeń, 33 linie ideowe, 45 zmian ustroju, 31 komisji Sejmu i 16 Senatu, 87 wydarzeń, 40 fal społecznych.
 - W 24 grach po dwie kadencje trzy próby powołania rządu zawiodły 6 razy.
 
