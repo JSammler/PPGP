@@ -106,8 +106,8 @@ Przejęcie istniejącej partii i założenie nowej powstają równolegle, na tyc
 | 1 Dane | Sumy z powiatów równe wynikom krajowym; raport luk; każda kolumna ma pochodzenie |
 | 2 Silnik wyborczy | Zgodność mandatów co do jednego: Sejm 2023, PE 2024, sejmiki 2024; testy remisów i progów |
 | 3 Wyborcy | Raport błędu względem równego przesunięcia; `docs/MODEL.md` |
-| 4 Grywalność | Pełna rozgrywka od stycznia 2027 do nocy wyborczej obiema ścieżkami: istniejąca i nowa partia; 30 wydarzeń; Twoja ocena, czy to wciąga |
-| 5 Rząd i parlament | Każda ścieżka powołania rządu przetestowana; 60 ustaw; gra w opozycji |
+| 4 Grywalność i społeczeństwo | Pełna rozgrywka od stycznia 2027 do nocy wyborczej obiema ścieżkami: istniejąca i nowa partia; 30 wydarzeń; Twoja ocena, czy to wciąga |
+| 5 Rząd, parlament i Konstytucja | Każda ścieżka powołania rządu przetestowana; co najmniej 120 ustaw; gra w opozycji; zmiana Konstytucji i nowa Konstytucja przeprowadzone od projektu do ogłoszenia; zakres w sekcji 7 |
 | 6 Samorząd | Sejmiki, powiaty i 66 miast; wybrane jednostki grywalne |
 | 7 UE | Test jednej decyzji widocznej na trzech poziomach |
 | 8 Treść | 200 wydarzeń, wywiady, debaty, frakcje |
@@ -126,3 +126,28 @@ Etap 4 jest punktem decyzji: jeśli gra nie wciąga, poprawiamy ją przed etapem
 | Zakres większy niż gra zdoła unieść | Trzy płytkie minigry | Pionowy przekrój w etapie 4, bramka jakości po każdym etapie |
 | Fikcyjni ludzie w prawdziwych partiach | Skojarzenia z prawdziwymi osobami | Lista zakazanych nazwisk, stała informacja o fikcji, tryb w pełni fikcyjny |
 | Ukryta stronniczość parametrów | Gra nieuczciwa | Test zamiany etykiet partii: wynik ma się zamienić tak samo |
+
+## 7. Rozszerzenia uzgodnione 25.12.2026
+
+### Społeczeństwo (etap 4, rozbudowa w 5 i 8)
+Osobny system, równie ważny jak decyzje i wydarzenia losowe:
+- **Problemy** ze stanem, trendem i różnicami regionalnymi, które wpływają na siebie nawzajem.
+- **Fale społeczne**: wielomiesięczne zmiany poglądów i zainteresowań, które mają przyczyny, fazy i koniec.
+- **Grupy społeczne** z zadowoleniem i żądaniami.
+- **Poglądy** wyborców dryfują: przez wydarzenia, przez reakcję na politykę rządu i przez wymianę pokoleń.
+- **Ludność**: wiek, zgony, dorastanie, migracje w każdym powiecie.
+- **Nastrój wobec polityki**: zaufanie i bunt przeciw partiom. Otwiera miejsce dla małych i nowych partii; partie mogą też powstawać z ruchów społecznych.
+
+### Ustawy i głosowania (etap 5)
+- Co najmniej 120 ustaw z wariantami (zamiast 60).
+- Każda partia ma jedną z ok. 20 linii ideowych. O głosie decydują: linia, interes wyborców i grup, umowa koalicyjna, relacja z wnioskodawcą, dyscyplina. Gracz widzi, dlaczego dany klub głosuje tak, a nie inaczej.
+- Pojedynczy posłowie mogą się wyłamać.
+
+### Rząd i izby (etap 5)
+- Panel ministerstwa, posiedzenie Rady Ministrów, wybór marszałków i wicemarszałków Sejmu i Senatu, komisje obu izb i komisje śledcze.
+- Negocjacje umowy koalicyjnej, wotum zaufania, konstruktywne wotum nieufności, wotum nieufności wobec ministra.
+- Koalicje przedwyborcze i pakt senacki: już w etapie 4.
+
+### Zmiana Konstytucji i nowa Konstytucja (etap 5)
+Procedura z art. 235 (szczegóły w `docs/LAW.md`). Katalog zmian: ordynacja i wielkość izb, sposób wyboru prezydenta, prawa obywatela, sądownictwo, samorząd, próg długu, stosunek do prawa UE. Silnik czyta reguły z danych, więc przyjęta zmiana od razu zmienia sposób wyborów.
+Zwykła ustawa wystarcza do zmiany metody liczenia głosów (np. d'Hondt na Sainte-Laguë) i progów. Konstytucji wymagają m.in. liczba posłów, proporcjonalność wyborów do Sejmu i liczba senatorów (art. 96 i 97).

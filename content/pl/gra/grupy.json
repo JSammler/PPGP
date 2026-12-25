@@ -1,0 +1,206 @@
+[
+ {
+  "id": "mlodzi",
+  "nazwa": "Młodzi dorośli",
+  "wiek": [
+   1,
+   0.25,
+   0,
+   0
+  ],
+  "wyksztalcenie": [
+   1,
+   1,
+   1
+  ],
+  "start": 42
+ },
+ {
+  "id": "rodziny",
+  "nazwa": "Rodziny z dziećmi",
+  "wiek": [
+   0.2,
+   0.7,
+   0.45,
+   0
+  ],
+  "wyksztalcenie": [
+   1,
+   1,
+   1
+  ],
+  "start": 50
+ },
+ {
+  "id": "seniorzy",
+  "nazwa": "Seniorzy",
+  "wiek": [
+   0,
+   0,
+   0,
+   0.9
+  ],
+  "wyksztalcenie": [
+   1,
+   1,
+   1
+  ],
+  "start": 50
+ },
+ {
+  "id": "pracownicy",
+  "nazwa": "Pracownicy firm",
+  "wiek": [
+   0.4,
+   0.6,
+   0.55,
+   0.05
+  ],
+  "wyksztalcenie": [
+   1,
+   1,
+   0.7
+  ],
+  "start": 50
+ },
+ {
+  "id": "przedsiebiorcy",
+  "nazwa": "Przedsiębiorcy",
+  "wiek": [
+   0.05,
+   0.15,
+   0.18,
+   0.05
+  ],
+  "wyksztalcenie": [
+   0.6,
+   1,
+   1.4
+  ],
+  "start": 42
+ },
+ {
+  "id": "rolnicy",
+  "nazwa": "Rolnicy",
+  "wiek": [
+   0.05,
+   0.08,
+   0.14,
+   0.08
+  ],
+  "wyksztalcenie": [
+   1.5,
+   1,
+   0.4
+  ],
+  "start": 38,
+  "cecha": "wies"
+ },
+ {
+  "id": "budzetowka",
+  "nazwa": "Pracownicy budżetówki",
+  "wiek": [
+   0.08,
+   0.18,
+   0.22,
+   0.04
+  ],
+  "wyksztalcenie": [
+   0.4,
+   0.9,
+   1.8
+  ],
+  "start": 46
+ },
+ {
+  "id": "mundurowi",
+  "nazwa": "Służby mundurowe",
+  "wiek": [
+   0.04,
+   0.06,
+   0.03,
+   0
+  ],
+  "wyksztalcenie": [
+   0.5,
+   1.4,
+   1
+  ],
+  "start": 50
+ },
+ {
+  "id": "przemysl",
+  "nazwa": "Górnictwo i przemysł ciężki",
+  "wiek": [
+   0.04,
+   0.08,
+   0.1,
+   0.04
+  ],
+  "wyksztalcenie": [
+   1.4,
+   1.1,
+   0.4
+  ],
+  "start": 44,
+  "wojewodztwa": {
+   "24": 3,
+   "12": 1.3,
+   "02": 1.2,
+   "10": 1.2,
+   "06": 1.1,
+   "inne": 0.4
+  }
+ },
+ {
+  "id": "najemcy",
+  "nazwa": "Najemcy mieszkań",
+  "wiek": [
+   0.35,
+   0.25,
+   0.08,
+   0.03
+  ],
+  "wyksztalcenie": [
+   1,
+   1,
+   1
+  ],
+  "start": 38,
+  "cecha": "miasto"
+ },
+ {
+  "id": "male_miasta",
+  "nazwa": "Mieszkańcy małych miast i wsi",
+  "wiek": [
+   0.6,
+   0.6,
+   0.6,
+   0.6
+  ],
+  "wyksztalcenie": [
+   1.1,
+   1,
+   0.7
+  ],
+  "start": 44,
+  "cecha": "wies"
+ },
+ {
+  "id": "kosciol",
+  "nazwa": "Praktykujący katolicy",
+  "wiek": [
+   0.18,
+   0.25,
+   0.38,
+   0.6
+  ],
+  "wyksztalcenie": [
+   1.2,
+   1,
+   0.8
+  ],
+  "start": 50,
+  "cecha": "religijnosc"
+ }
+]

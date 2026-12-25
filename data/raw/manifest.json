@@ -83,6 +83,13 @@
   "sha256": "1c1ec0532afa2a0a13317122cbbe40eb9ff35425191892d1fff24fbef6acc6a8",
   "bajty": 99668
  },
+ "eurostat_demografia/demo_mlifetable_PL.json": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlifetable?geo=PL&indic_de=DEATHRATE&sinceTimePeriod=2023",
+  "licencja": "Eurostat, wykorzystanie z podaniem źródła",
+  "pobrano": "2026-12-25",
+  "sha256": "cbcee901d9e6f9162a6d274efdb29782184df1c160fa0711b1f155fe169ffa93",
+  "bajty": 19767
+ },
  "eurostat_wyksztalcenie/edat_lfse_03_PL_2025.json": {
   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_03?geo=PL&time=2025&sex=T",
   "licencja": "Eurostat, wykorzystanie z podaniem źródła",

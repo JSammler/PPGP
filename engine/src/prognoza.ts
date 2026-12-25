@@ -68,14 +68,14 @@ export function oddajGlosy(m: Model, poparcie: Poparcie, pole: (los: Los) => Flo
 }
 
 /** Zbiera głosy z jednostek w okręgi. */
-export function wOkregach(m: Model, glosy: readonly number[], okregi: ReadonlyMap<string, number>, startuja: ReadonlySet<string>): WynikOkregu[] {
+export function wOkregach(m: Model, glosy: readonly number[], okregi: ReadonlyMap<string, number>, startuja: ReadonlySet<string>, sklady?: ReadonlyMap<string, readonly string[]>): WynikOkregu[] {
   const poOkregu = new Map([...okregi].map(([id]) => [id, new Array<number>(m.P).fill(0)]));
   m.dane.jednostki.forEach((j, d) => {
     const o = poOkregu.get(j.okreg);
     if (!o) throw new Error(`Jednostka ${j.id}: nie ma okręgu ${j.okreg}`);
     for (let p = 0; p < m.P; p++) o[p]! += glosy[d * m.P + p]!;
   });
-  return [...poOkregu].map(([id, g]) => ({ id, mandaty: okregi.get(id)!, listy: m.partie.flatMap((p, i) => (startuja.has(p) ? [{ id: p, glosy: g[i]! }] : [])) }));
+  return [...poOkregu].map(([id, g]) => ({ id, mandaty: okregi.get(id)!, listy: sklady ? [...sklady].map(([k, partie]) => ({ id: k, glosy: partie.reduce((s, p) => s + g[m.indeks.get(p)!]!, 0) })) : m.partie.flatMap((p, i) => (startuja.has(p) ? [{ id: p, glosy: g[i]! }] : [])) }));
 }
 
 export interface PrognozaPartii {
@@ -92,24 +92,10 @@ export interface Prognoza {
   szansaWiekszosci(partie: readonly string[], ile: number): number;
 }
 
-/**
- * „Gdyby wybory były dziś”: wychodzi wyłącznie ze średniej sondaży i znanej geografii poparcia, nigdy z prawdziwego stanu gry.
- * Losuje błąd krajowy, regionalny i lokalny, a każde losowanie przelicza na mandaty prawdziwą ordynacją.
- */
-export function prognozuj(
-  m: Model, sondaze: Readonly<Record<string, number>>, o: {
-    ordynacja: Pick<OrdynacjaTypu<'listy-w-okregach'>, 'prog' | 'progZapasowy' | 'zwolnienieMniejszosci'>;
-    okregi: ReadonlyMap<string, number>; komitety: readonly Komitet[]; rodzaj: string;
-    pole: (los: Los) => Float64Array; ziarno: string | number; losowania?: number;
-  },
-): Prognoza {
-  const N = o.losowania ?? 1000;
-  const baza = policzPoparcie(m, pusteSkutki(m), o.rodzaj).glosy;
+/** Rozkład poparcia po jednostkach dopasowany do średniej sondaży. Korzysta tylko z wiedzy jawnej: sondaży i znanej geografii. */
+function geografiaZSondazy(m: Model, sondaze: Readonly<Record<string, number>>, rodzaj: string) {
+  const baza = policzPoparcie(m, pusteSkutki(m), rodzaj).glosy;
   const cel = m.partie.map((p) => Math.max(sondaze[p] ?? 0, 1e-4));
-  const startuja = new Set(o.komitety.map((k) => k.id));
-  const mandaty = o.komitety.map(() => [] as number[]);
-  const procenty = o.komitety.map(() => [] as number[]);
-  const wejscia = o.komitety.map(() => 0);
   const glosyJednostki = m.dane.jednostki.map((_, d) => { let s = 0; for (let p = 0; p < m.P; p++) s += baza[d * m.P + p]!; return s; });
   const a = m.partie.map(() => 0);
   const przesun = (cele: readonly number[], obroty: number): Float64Array => {
@@ -128,6 +114,33 @@ export function prognozuj(
     }
     return x;
   };
+  return { przesun, cel, a };
+}
+/** Szacowane głosy [jednostka][partia] na podstawie średniej sondaży. */
+export const mapaZSondazy = (m: Model, sondaze: Readonly<Record<string, number>>, rodzaj: string): Float64Array => {
+  const g = geografiaZSondazy(m, sondaze, rodzaj);
+  return g.przesun(g.cel, 60);
+};
+
+/**
+ * „Gdyby wybory były dziś”: wychodzi wyłącznie ze średniej sondaży i znanej geografii poparcia, nigdy z prawdziwego stanu gry.
+ * Losuje błąd krajowy, regionalny i lokalny, a każde losowanie przelicza na mandaty prawdziwą ordynacją.
+ */
+export function prognozuj(
+  m: Model, sondaze: Readonly<Record<string, number>>, o: {
+    ordynacja: Pick<OrdynacjaTypu<'listy-w-okregach'>, 'prog' | 'progZapasowy' | 'zwolnienieMniejszosci'>;
+    okregi: ReadonlyMap<string, number>; komitety: readonly Komitet[]; rodzaj: string;
+    pole: (los: Los) => Float64Array; ziarno: string | number; losowania?: number;
+    /** Wspólne listy: komitet -> partie, których głosy zbiera. Domyślnie każdy komitet to jedna partia o tym samym identyfikatorze. */
+    sklady?: ReadonlyMap<string, readonly string[]>;
+  },
+): Prognoza {
+  const N = o.losowania ?? 1000;
+  const { przesun, cel, a } = geografiaZSondazy(m, sondaze, o.rodzaj);
+  const startuja = new Set(o.komitety.map((k) => k.id));
+  const mandaty = o.komitety.map(() => [] as number[]);
+  const procenty = o.komitety.map(() => [] as number[]);
+  const wejscia = o.komitety.map(() => 0);
   przesun(cel, 60);
   const srodek = [...a];
   for (let i = 0; i < N; i++) {
@@ -135,7 +148,7 @@ export function prognozuj(
     const cele = cel.map((u) => u * Math.exp(naLogarytm(m.dane.bledy.kraj, u) * normalna(losKraj)));
     a.splice(0, a.length, ...srodek);
     const g = calkowite(m, zBledemTerenu(m, przesun(cele, 8), o.pole, (p) => strumien(o.ziarno, `prognoza/teren/${i}/${p}`)));
-    const w = podzielWOkregach(o.ordynacja, o.komitety, wOkregach(m, g, o.okregi, startuja), strumien(o.ziarno, `prognoza/remisy/${i}`));
+    const w = podzielWOkregach(o.ordynacja, o.komitety, wOkregach(m, g, o.okregi, startuja, o.sklady), strumien(o.ziarno, `prognoza/remisy/${i}`));
     w.komitety.forEach((k, j) => { mandaty[j]!.push(k.mandaty); procenty[j]!.push(k.procent); if (k.dopuszczony) wejscia[j]!++; });
   }
   const przedzial = (x: readonly number[]): [number, number, number] => {

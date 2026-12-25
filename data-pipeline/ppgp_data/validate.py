@@ -170,6 +170,13 @@ def kontrole():
     yield "Exit poll: ogółem blisko wyniku PKW (±2 pkt)", r <= 2, f"największa różnica {r:.1f} pkt"
     d = wczytaj("spoleczenstwo/wiek_wyborcy.csv").osoby.sum()
     yield "Dorośli w grupach wieku modelu = dorośli GUS", d == W[W.wiek != "0-17"].osoby.sum(), f"{d:,}".replace(",", " ")
+    pi = wczytaj("spoleczenstwo/wiek_pieciolatki.csv")
+    sw = json.loads((OUT / "model/swiat.json").read_text())
+    kraj = pi.groupby("od_lat").osoby.sum()
+    yield "Pięciolatki: suma = ludność powiatów (±0,5%)", abs(pi.osoby.sum() / wczytaj("spoleczenstwo/powiaty.csv").ludnosc.sum() - 1) < .005, ""
+    zg = float((kraj.values * sw["umieralnosc"]).sum())
+    yield "Umieralność z Eurostatu daje zgony blisko GUS (2 × I półrocze 2026, ±8%)", abs(zg / (2 * wczytaj("spoleczenstwo/powiaty.csv").zgony.sum()) - 1) < .08, f"{zg:,.0f} rocznie".replace(",", " ")
+    yield "Okręgi senackie: części 4 podzielonych miast sumują się do 1", all(abs(sum(c["udzial"] for c in m.values()) - 1) < .001 for m in sw["podzieloneJednostki"].values()) and len(sw["podzieloneJednostki"]) == 4, ""
     t = json.loads((OUT / "model/test_prognozy.json").read_text())
     for w, n in (("pe2024", "PE 2024"), ("sejmik2024", "sejmiki 2024")):
         for c, cn in (("znany_wynik_krajowy", "przy znanym wyniku krajowym"), ("z_sondazy", "z sondaży")):

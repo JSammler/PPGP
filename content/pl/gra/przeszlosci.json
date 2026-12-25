@@ -1,0 +1,113 @@
+[
+ {
+  "id": "samorzad",
+  "nazwa": "Samorząd",
+  "opis": "Lata w radzie miasta i urzędzie. Znasz ludzi w terenie.",
+  "cechy": {
+   "kompetencje": 10,
+   "negocjacje": 5
+  },
+  "skutki": [
+   {
+    "co": "struktury",
+    "kto": "gracz",
+    "delta": 3
+   }
+  ],
+  "strukturyWRegionie": 22
+ },
+ {
+  "id": "biznes",
+  "nazwa": "Biznes",
+  "opis": "Własna firma i dobre kontakty z darczyńcami. Część wyborców pyta o interesy.",
+  "cechy": {
+   "negocjacje": 10
+  },
+  "skutki": [
+   {
+    "co": "kasa",
+    "kto": "gracz",
+    "zl": 1500000
+   },
+   {
+    "co": "wiarygodnosc",
+    "kto": "gracz",
+    "delta": -2
+   }
+  ],
+  "strukturyWRegionie": 10
+ },
+ {
+  "id": "aktywizm",
+  "nazwa": "Ruch społeczny",
+  "opis": "Od protestu do polityki. Masz oddanych ludzi, ale mało pieniędzy.",
+  "cechy": {
+   "charyzma": 8,
+   "uczciwosc": 5
+  },
+  "skutki": [
+   {
+    "co": "czlonkowie",
+    "kto": "gracz",
+    "procent": 120
+   },
+   {
+    "co": "kasa",
+    "kto": "gracz",
+    "zl": -500000
+   }
+  ],
+  "strukturyWRegionie": 16
+ },
+ {
+  "id": "media",
+  "nazwa": "Media",
+  "opis": "Ludzie znają Twoją twarz. Koledzy z branży znają też Twoje potknięcia.",
+  "cechy": {
+   "medialnosc": 14
+  },
+  "skutki": [
+   {
+    "co": "znajomosc",
+    "kto": "gracz",
+    "delta": 22
+   }
+  ],
+  "strukturyWRegionie": 6
+ },
+ {
+  "id": "nauka",
+  "nazwa": "Uczelnia",
+  "opis": "Tytuły i publikacje. Trudniej o emocje na wiecu.",
+  "cechy": {
+   "kompetencje": 16,
+   "charyzma": -6
+  },
+  "skutki": [
+   {
+    "co": "wiarygodnosc",
+    "kto": "gracz",
+    "delta": 4
+   }
+  ],
+  "strukturyWRegionie": 8
+ },
+ {
+  "id": "sport",
+  "nazwa": "Sport",
+  "opis": "Medale i sympatia. Teraz trzeba udowodnić, że znasz się na państwie.",
+  "cechy": {
+   "charyzma": 10,
+   "odpornosc": 10,
+   "kompetencje": -10
+  },
+  "skutki": [
+   {
+    "co": "znajomosc",
+    "kto": "gracz",
+    "delta": 18
+   }
+  ],
+  "strukturyWRegionie": 8
+ }
+]

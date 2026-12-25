@@ -39,7 +39,7 @@ describe('reguły', () => {
   });
   test('silnik nie zna Polski: żadnych nazw instytucji ani liczb mandatów w kodzie', () => {
     const kod = new URL('../../engine/src/', import.meta.url);
-    for (const p of readdirSync(kod).filter((x) => x.endsWith('.ts'))) {
+    for (const p of readdirSync(kod, { recursive: true, encoding: 'utf8' }).filter((x) => x.endsWith('.ts'))) {
       expect(readFileSync(new URL(p, kod), 'utf8'), p).not.toMatch(/sejm|senat|sołtys|warszaw|polsk|\b(460|41|552|53)\b/i);
     }
   });

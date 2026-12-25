@@ -112,12 +112,20 @@ export function regula(zbior: ZbiorRegul, id: string, data: string): z.infer<typ
   return pasujace[0]!;
 }
 
+const gotowe = new WeakMap<ZbiorRegul, Map<string, Ordynacja>>();
 /** Składa wszystkie reguły danego typu wyborów w ordynację obowiązującą danego dnia. */
 export function ordynacja(zbior: ZbiorRegul, typ: string, data: string): Ordynacja {
+  let pamiec = gotowe.get(zbior);
+  if (!pamiec) gotowe.set(zbior, (pamiec = new Map()));
+  const klucz = `${typ}/${data}`;
+  const znana = pamiec.get(klucz);
+  if (znana) return znana;
   const pola = Object.keys(zbior).filter((id) => id.startsWith(`${typ}.`));
   if (!pola.length) throw new Error(`Nieznany typ wyborów: ${typ}`);
   const wartosci = pola.filter((id) => (zbior[id] ?? []).some((w) => w.od <= data)).map((id) => [id.slice(typ.length + 1), regula(zbior, id, data).wartosc]);
-  return Ordynacja.parse(Object.fromEntries(wartosci));
+  const o = Ordynacja.parse(Object.fromEntries(wartosci));
+  pamiec.set(klucz, o);
+  return o;
 }
 
 export function ordynacjaTypu<S extends Ordynacja['system']>(zbior: ZbiorRegul, typ: string, data: string, system: S): OrdynacjaTypu<S> {

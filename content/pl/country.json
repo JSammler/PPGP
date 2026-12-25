@@ -11,5 +11,13 @@
     "lewica": 0.5,
     "psl": 0.5,
     "pl2050": 0.5
+  },
+  "regulyPartii": "reguly/partie.json",
+  "gra": {
+    "listy": "sejm",
+    "jednomandatowe": "senat",
+    "okregiZ": "sejm2023",
+    "koniecKadencji": "2027-11-13",
+    "zbiorcza": "inne"
   }
 }

@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 const liczby = z.array(z.number());
 const tablica = z.array(liczby);
-export const PRZYCZYNY = ['poglady', 'kampania', 'lider', 'wiarygodnosc', 'rzad', 'gospodarka', 'kandydat', 'wydarzenie', 'mobilizacja'] as const;
+export const PRZYCZYNY = ['poglady', 'kampania', 'lider', 'wiarygodnosc', 'rzad', 'gospodarka', 'kandydat', 'wydarzenie', 'mobilizacja', 'spoleczenstwo', 'rozpoznawalnosc', 'koalicja'] as const;
 export type Przyczyna = (typeof PRZYCZYNY)[number];
 
 /** Liczby policzone przez potok danych; opis pól w docs/MODEL.md. */
@@ -73,8 +73,8 @@ export function zbudujModel(dane: DaneModelu, par: Parametry, nowe: readonly Now
 }
 
 /** Średnia ważona kwadratów odległości partii od typu wyborców, w odchyleniach standardowych. */
-export function odleglosc(dane: DaneModelu, typ: number, pozycje: readonly number[], waga: readonly number[] = dane.waznosc[typ]!): number {
-  return dane.osie.reduce((s, _, o) => s + waga[o]! * ((dane.poglady[typ]![o]! - pozycje[o]!) / dane.odchylenieOsi[o]!) ** 2, 0) / dane.osie.length;
+export function odleglosc(dane: DaneModelu, typ: number, pozycje: readonly number[], waga: readonly number[] = dane.waznosc[typ]!, zmianaPogladow?: readonly number[]): number {
+  return dane.osie.reduce((s, _, o) => s + waga[o]! * ((dane.poglady[typ]![o]! + (zmianaPogladow?.[o] ?? 0) - pozycje[o]!) / dane.odchylenieOsi[o]!) ** 2, 0) / dane.osie.length;
 }
 
 /** Suma skutków w skali logarytmu szans. Zera oznaczają stan startowy. */
@@ -87,12 +87,15 @@ export interface Skutki {
   klasa: Float64Array;
   /** Chęć pójścia na wybory zwolenników partii [jednostka][partia]. */
   mobilizacja: Float64Array;
+  /** Zmiana liczebności klas wyborców [klasa], logarytm. */
+  liczebnosc: Float64Array;
 }
 export const pusteSkutki = (m: Model): Skutki => ({
   teren: new Float64Array(m.D * m.P), komorka: new Float64Array(m.C * m.P), klasa: new Float64Array(m.K * m.P), mobilizacja: new Float64Array(m.D * m.P),
+  liczebnosc: new Float64Array(m.K),
 });
 export function dodajSkutki(do_: Skutki, co: Skutki, mnoznik = 1): void {
-  for (const k of ['teren', 'komorka', 'klasa', 'mobilizacja'] as const) for (let i = 0; i < do_[k].length; i++) do_[k][i]! += mnoznik * co[k][i]!;
+  for (const k of ['teren', 'komorka', 'klasa', 'mobilizacja', 'liczebnosc'] as const) for (let i = 0; i < do_[k].length; i++) do_[k][i]! += mnoznik * co[k][i]!;
 }
 
 export interface Poparcie {
@@ -121,6 +124,7 @@ export function policzPoparcie(m: Model, s: Skutki, rodzaj: string): Poparcie {
       eKlasa[k * P + p] = Math.exp(n.rozpoznawalnosc - dane.silaPogladow * odleglosc(dane, dane.typKlasy[k]!, n.pozycje) + s.klasa[k * P + p]!);
     }
   }
+  const eLiczebnosc = s.liczebnosc.map(Math.exp);
   const glosy = new Float64Array(D * P);
   const zwolennicy = new Float64Array(D * P);
   const wiersz = new Float64Array(P);
@@ -131,12 +135,15 @@ export function policzPoparcie(m: Model, s: Skutki, rodzaj: string): Poparcie {
       const i = d * C + c;
       for (let p = 0; p < P; p++) wiersz[p] = (p < B ? p0[i * B + p]! : 1) * eTeren[d * P + p]! * eKomorka[c * P + p]!;
       q.fill(0);
+      let calosc = 0;
+      for (let k = 0; k < K; k++) calosc += klasy[i * K + k]! * eLiczebnosc[k]!;
       for (let k = 0; k < K; k++) {
-        const w = klasy[i * K + k]!;
+        const w0 = klasy[i * K + k]!;
+        const w = (w0 * eLiczebnosc[k]!) / calosc;
         let suma = 0;
-        for (let p = 0; p < P; p++) suma += wiersz[p]! * eKlasa[k * P + p]! * (p < B ? 1 : w);
+        for (let p = 0; p < P; p++) suma += wiersz[p]! * eKlasa[k * P + p]! * (p < B ? 1 : w0);
         if (!(suma > 0)) continue;
-        for (let p = 0; p < P; p++) q[p]! += (w * wiersz[p]! * eKlasa[k * P + p]! * (p < B ? 1 : w)) / suma;
+        for (let p = 0; p < P; p++) q[p]! += (w * wiersz[p]! * eKlasa[k * P + p]! * (p < B ? 1 : w0)) / suma;
       }
       const chec = dane.frekwencja.komorka[c]! + teren[d]!;
       for (let p = 0; p < P; p++) {

@@ -1,0 +1,368 @@
+[
+ {
+  "id": "mieszkania",
+  "nazwa": "Mieszkania",
+  "opis": "Ceny, czynsze i brak mieszkań",
+  "start": 66,
+  "naturalny": 68,
+  "wahanie": 0.5,
+  "winaRzadu": 0.6,
+  "osie": {
+   "gospodarka": 0.3
+  },
+  "regiony": {
+   "nowe_mieszkania": -2,
+   "placa": 4
+  },
+  "grupy": {
+   "mlodzi": 1,
+   "rodziny": 0.6,
+   "najemcy": 1
+  },
+  "sprzezenia": {
+   "demografia": 0.02
+  }
+ },
+ {
+  "id": "zdrowie",
+  "nazwa": "Ochrona zdrowia",
+  "opis": "Kolejki, brak lekarzy, zadłużone szpitale",
+  "start": 70,
+  "naturalny": 72,
+  "wahanie": 0.5,
+  "winaRzadu": 0.8,
+  "osie": {
+   "gospodarka": 0.4
+  },
+  "regiony": {
+   "seniorzy": 4,
+   "wies": 2
+  },
+  "grupy": {
+   "seniorzy": 1,
+   "rodziny": 0.5,
+   "budzetowka": 0.5
+  },
+  "sprzezenia": {}
+ },
+ {
+  "id": "ceny",
+  "nazwa": "Koszty życia",
+  "opis": "Inflacja, rachunki, ceny żywności",
+  "start": 52,
+  "naturalny": 45,
+  "wahanie": 1.0,
+  "winaRzadu": 0.7,
+  "osie": {
+   "gospodarka": 0.5
+  },
+  "regiony": {
+   "placa": -4
+  },
+  "grupy": {
+   "seniorzy": 0.7,
+   "pracownicy": 0.8,
+   "rodziny": 0.7,
+   "najemcy": 0.4
+  },
+  "sprzezenia": {
+   "mieszkania": 0.02
+  },
+  "makro": {
+   "inflacja": 4.5
+  }
+ },
+ {
+  "id": "praca",
+  "nazwa": "Praca i płace",
+  "opis": "Bezrobocie, zwolnienia, niepewne umowy",
+  "start": 34,
+  "naturalny": 38,
+  "wahanie": 0.8,
+  "winaRzadu": 0.6,
+  "osie": {
+   "gospodarka": 0.6
+  },
+  "regiony": {
+   "bezrobocie": 6,
+   "placa": -3
+  },
+  "grupy": {
+   "pracownicy": 1,
+   "mlodzi": 0.6
+  },
+  "sprzezenia": {
+   "ceny": 0.01,
+   "zaufanie_panstwa": 0.02
+  },
+  "makro": {
+   "bezrobocie": 7,
+   "wzrost": -2
+  }
+ },
+ {
+  "id": "finanse",
+  "nazwa": "Finanse państwa",
+  "opis": "Deficyt, dług, ryzyko cięć",
+  "start": 64,
+  "naturalny": 60,
+  "wahanie": 0.5,
+  "winaRzadu": 0.9,
+  "osie": {
+   "gospodarka": 0.6
+  },
+  "regiony": {},
+  "grupy": {
+   "przedsiebiorcy": 0.7,
+   "budzetowka": 0.4
+  },
+  "sprzezenia": {
+   "ceny": 0.02
+  },
+  "makro": {
+   "deficyt": 5,
+   "dlug": 1.2
+  }
+ },
+ {
+  "id": "demografia",
+  "nazwa": "Demografia",
+  "opis": "Mało urodzeń, starzenie się, wyludnianie",
+  "start": 74,
+  "naturalny": 78,
+  "wahanie": 0.15,
+  "winaRzadu": 0.3,
+  "osie": {
+   "migracja": 0.2,
+   "swiatopoglad": 0.2
+  },
+  "regiony": {
+   "ubytek_ludnosci": 5
+  },
+  "grupy": {
+   "rodziny": 0.4,
+   "male_miasta": 0.6
+  },
+  "sprzezenia": {
+   "zdrowie": 0.02,
+   "finanse": 0.03
+  }
+ },
+ {
+  "id": "edukacja",
+  "nazwa": "Szkoły i uczelnie",
+  "opis": "Brak nauczycieli, nierówne szanse, spory o program",
+  "start": 52,
+  "naturalny": 54,
+  "wahanie": 0.5,
+  "winaRzadu": 0.7,
+  "osie": {
+   "swiatopoglad": 0.4
+  },
+  "regiony": {
+   "wies": 2
+  },
+  "grupy": {
+   "rodziny": 0.8,
+   "budzetowka": 0.7,
+   "mlodzi": 0.5
+  },
+  "sprzezenia": {}
+ },
+ {
+  "id": "bezpieczenstwo_wew",
+  "nazwa": "Bezpieczeństwo na ulicach",
+  "opis": "Przestępczość, narkotyki, oszustwa",
+  "start": 34,
+  "naturalny": 36,
+  "wahanie": 0.8,
+  "winaRzadu": 0.6,
+  "osie": {
+   "migracja": 0.4
+  },
+  "regiony": {
+   "placa": 1
+  },
+  "grupy": {
+   "seniorzy": 0.6,
+   "mundurowi": 0.7
+  },
+  "sprzezenia": {
+   "zaufanie_panstwa": 0.02
+  }
+ },
+ {
+  "id": "migracja",
+  "nazwa": "Migracja i integracja",
+  "opis": "Granica, praca i życie cudzoziemców",
+  "start": 48,
+  "naturalny": 46,
+  "wahanie": 1.0,
+  "winaRzadu": 0.6,
+  "osie": {
+   "migracja": 1
+  },
+  "regiony": {
+   "placa": 2
+  },
+  "grupy": {
+   "pracownicy": 0.3,
+   "mundurowi": 0.4
+  },
+  "sprzezenia": {
+   "bezpieczenstwo_wew": 0.02
+  }
+ },
+ {
+  "id": "obronnosc",
+  "nazwa": "Obronność i wojna za granicą",
+  "opis": "Zagrożenie, zbrojenia, sabotaż",
+  "start": 60,
+  "naturalny": 55,
+  "wahanie": 1.2,
+  "winaRzadu": 0.3,
+  "osie": {
+   "ukraina": 1,
+   "europa": 0.2
+  },
+  "regiony": {
+   "bezrobocie": 0
+  },
+  "grupy": {
+   "mundurowi": 1,
+   "seniorzy": 0.3
+  },
+  "sprzezenia": {
+   "ceny": 0.02,
+   "finanse": 0.03
+  }
+ },
+ {
+  "id": "energia",
+  "nazwa": "Energia i ogrzewanie",
+  "opis": "Ceny prądu, bezpieczeństwo dostaw, kopalnie",
+  "start": 54,
+  "naturalny": 52,
+  "wahanie": 0.8,
+  "winaRzadu": 0.6,
+  "osie": {
+   "klimat": 0.8
+  },
+  "regiony": {},
+  "grupy": {
+   "przemysl": 1,
+   "przedsiebiorcy": 0.5,
+   "seniorzy": 0.4
+  },
+  "sprzezenia": {
+   "ceny": 0.04
+  }
+ },
+ {
+  "id": "srodowisko",
+  "nazwa": "Klimat i środowisko",
+  "opis": "Susze, powodzie, smog, woda",
+  "start": 46,
+  "naturalny": 50,
+  "wahanie": 0.9,
+  "winaRzadu": 0.3,
+  "osie": {
+   "klimat": 1
+  },
+  "regiony": {},
+  "grupy": {
+   "rolnicy": 0.6,
+   "mlodzi": 0.3
+  },
+  "sprzezenia": {
+   "rolnictwo": 0.03
+  }
+ },
+ {
+  "id": "rolnictwo",
+  "nazwa": "Rolnictwo i wieś",
+  "opis": "Opłacalność, import żywności, przepisy",
+  "start": 55,
+  "naturalny": 54,
+  "wahanie": 0.9,
+  "winaRzadu": 0.6,
+  "osie": {
+   "europa": 0.3,
+   "klimat": 0.2
+  },
+  "regiony": {
+   "wies": 6
+  },
+  "grupy": {
+   "rolnicy": 1,
+   "male_miasta": 0.3
+  },
+  "sprzezenia": {
+   "ceny": 0.01
+  }
+ },
+ {
+  "id": "transport",
+  "nazwa": "Transport i wykluczenie",
+  "opis": "Brak autobusów i pociągów, drogi",
+  "start": 48,
+  "naturalny": 50,
+  "wahanie": 0.4,
+  "winaRzadu": 0.5,
+  "osie": {},
+  "regiony": {
+   "wies": 5,
+   "ubytek_ludnosci": 2
+  },
+  "grupy": {
+   "male_miasta": 1,
+   "seniorzy": 0.4,
+   "mlodzi": 0.3
+  },
+  "sprzezenia": {
+   "praca": 0.01,
+   "demografia": 0.01
+  }
+ },
+ {
+  "id": "zaufanie_panstwa",
+  "nazwa": "Sądy i uczciwość władzy",
+  "opis": "Spór o sądy, korupcja, kolesiostwo",
+  "start": 62,
+  "naturalny": 60,
+  "wahanie": 0.8,
+  "winaRzadu": 0.7,
+  "osie": {
+   "europa": 0.3,
+   "swiatopoglad": 0.2
+  },
+  "regiony": {},
+  "grupy": {
+   "przedsiebiorcy": 0.5,
+   "budzetowka": 0.3
+  },
+  "sprzezenia": {},
+  "bunt": 0.4
+ },
+ {
+  "id": "technologia",
+  "nazwa": "Nowe technologie i AI",
+  "opis": "Zanikające zawody, dezinformacja, uzależnienie dzieci",
+  "start": 40,
+  "naturalny": 55,
+  "wahanie": 0.4,
+  "winaRzadu": 0.3,
+  "osie": {},
+  "regiony": {
+   "placa": 1
+  },
+  "grupy": {
+   "pracownicy": 0.4,
+   "mlodzi": 0.5,
+   "rodziny": 0.4
+  },
+  "sprzezenia": {
+   "praca": 0.02
+  }
+ }
+]

@@ -1,0 +1,456 @@
+[
+ {
+  "id": "liberalizm",
+  "nazwa": "Liberalizm",
+  "opis": "Wolny rynek, prawa jednostki, ścisła współpraca w UE",
+  "rodzina": "liberalna",
+  "pozycje": [
+   5.5,
+   2.5,
+   1.8,
+   3.2,
+   4.0,
+   2.2
+  ],
+  "centralizacja": 3,
+  "elity": 2,
+  "antysystem": 0.05,
+  "stanowcze": [
+   "swiatopoglad",
+   "europa"
+  ]
+ },
+ {
+  "id": "socjalliberalizm",
+  "nazwa": "Socjalliberalizm",
+  "opis": "Rynek z mocnym państwem opiekuńczym i swobodami obyczajowymi",
+  "rodzina": "liberalna",
+  "pozycje": [
+   3.6,
+   2.3,
+   1.6,
+   2.6,
+   3.8,
+   2.2
+  ],
+  "centralizacja": 3,
+  "elity": 2,
+  "antysystem": 0.05,
+  "stanowcze": [
+   "swiatopoglad"
+  ]
+ },
+ {
+  "id": "liberalizm_konserwatywny",
+  "nazwa": "Liberalizm konserwatywny",
+  "opis": "Niskie podatki, ostrożność w sprawach obyczajowych",
+  "rodzina": "liberalna",
+  "pozycje": [
+   5.8,
+   4.6,
+   2.8,
+   4.2,
+   5.2,
+   2.6
+  ],
+  "centralizacja": 3,
+  "elity": 2.5,
+  "antysystem": 0.05,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "libertarianizm",
+  "nazwa": "Libertarianizm",
+  "opis": "Minimalne państwo, minimum podatków i zakazów",
+  "rodzina": "wolnosciowa",
+  "pozycje": [
+   6.9,
+   3.6,
+   5.2,
+   6.0,
+   4.6,
+   4.2
+  ],
+  "centralizacja": 1.5,
+  "elity": 6,
+  "antysystem": 0.6,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "centryzm",
+  "nazwa": "Centryzm ekspercki",
+  "opis": "Rozwiązania według dowodów, bez wojny ideologicznej",
+  "rodzina": "centrowa",
+  "pozycje": [
+   4.2,
+   3.6,
+   2.4,
+   3.4,
+   4.8,
+   2.6
+  ],
+  "centralizacja": 3.5,
+  "elity": 1.8,
+  "antysystem": 0,
+  "stanowcze": []
+ },
+ {
+  "id": "socjaldemokracja",
+  "nazwa": "Socjaldemokracja",
+  "opis": "Usługi publiczne, prawa pracownicze, wyższe podatki dla bogatych",
+  "rodzina": "lewicowa",
+  "pozycje": [
+   2.3,
+   2.1,
+   1.4,
+   2.4,
+   3.2,
+   2.8
+  ],
+  "centralizacja": 4,
+  "elity": 3.2,
+  "antysystem": 0.1,
+  "stanowcze": [
+   "gospodarka",
+   "swiatopoglad"
+  ]
+ },
+ {
+  "id": "socjalizm",
+  "nazwa": "Socjalizm demokratyczny",
+  "opis": "Własność publiczna w kluczowych branżach, silne związki",
+  "rodzina": "lewicowa",
+  "pozycje": [
+   1.3,
+   1.7,
+   2.2,
+   2.0,
+   2.6,
+   3.6
+  ],
+  "centralizacja": 5,
+  "elity": 5.5,
+  "antysystem": 0.5,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "lewica_patriotyczna",
+  "nazwa": "Lewica narodowa",
+  "opis": "Państwo opiekuńcze i tradycyjne wartości, dystans do globalizacji",
+  "rodzina": "ludowa",
+  "pozycje": [
+   1.7,
+   5.2,
+   4.8,
+   5.4,
+   5.8,
+   4.4
+  ],
+  "centralizacja": 5.5,
+  "elity": 5.2,
+  "antysystem": 0.4,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "progresywizm",
+  "nazwa": "Progresywizm",
+  "opis": "Prawa mniejszości, równość, świeckie państwo",
+  "rodzina": "lewicowa",
+  "pozycje": [
+   3.0,
+   1.2,
+   1.6,
+   1.8,
+   2.2,
+   2.6
+  ],
+  "centralizacja": 3.5,
+  "elity": 3.8,
+  "antysystem": 0.2,
+  "stanowcze": [
+   "swiatopoglad"
+  ]
+ },
+ {
+  "id": "zielona",
+  "nazwa": "Zielona polityka",
+  "opis": "Szybka transformacja energetyczna i ochrona przyrody",
+  "rodzina": "lewicowa",
+  "pozycje": [
+   2.9,
+   2.0,
+   1.5,
+   1.1,
+   2.8,
+   2.6
+  ],
+  "centralizacja": 2.5,
+  "elity": 3.6,
+  "antysystem": 0.15,
+  "stanowcze": [
+   "klimat"
+  ]
+ },
+ {
+  "id": "chadecja",
+  "nazwa": "Chrześcijańska demokracja",
+  "opis": "Umiarkowany konserwatyzm, rodzina, samorząd, Europa ojczyzn",
+  "rodzina": "centroprawicowa",
+  "pozycje": [
+   3.9,
+   5.0,
+   2.6,
+   4.3,
+   5.0,
+   2.4
+  ],
+  "centralizacja": 2.8,
+  "elity": 2.6,
+  "antysystem": 0,
+  "stanowcze": []
+ },
+ {
+  "id": "konserwatyzm",
+  "nazwa": "Konserwatyzm",
+  "opis": "Tradycja, rodzina, ostrożne zmiany, silne instytucje",
+  "rodzina": "prawicowa",
+  "pozycje": [
+   4.6,
+   5.9,
+   3.9,
+   5.0,
+   5.8,
+   2.8
+  ],
+  "centralizacja": 4,
+  "elity": 3,
+  "antysystem": 0.1,
+  "stanowcze": [
+   "swiatopoglad"
+  ]
+ },
+ {
+  "id": "konserwatyzm_narodowy",
+  "nazwa": "Konserwatyzm narodowy",
+  "opis": "Suwerenność, wartości narodowe, aktywne państwo",
+  "rodzina": "prawicowa",
+  "pozycje": [
+   2.8,
+   6.1,
+   5.0,
+   5.8,
+   6.3,
+   2.8
+  ],
+  "centralizacja": 6,
+  "elity": 5,
+  "antysystem": 0.25,
+  "stanowcze": [
+   "swiatopoglad",
+   "migracja"
+  ]
+ },
+ {
+  "id": "konserwatyzm_wolnosciowy",
+  "nazwa": "Konserwatyzm wolnościowy",
+  "opis": "Wolny rynek w gospodarce, tradycja w obyczajach",
+  "rodzina": "wolnosciowa",
+  "pozycje": [
+   6.4,
+   6.0,
+   6.0,
+   6.3,
+   6.6,
+   4.4
+  ],
+  "centralizacja": 2.5,
+  "elity": 6,
+  "antysystem": 0.65,
+  "stanowcze": [
+   "gospodarka",
+   "europa"
+  ]
+ },
+ {
+  "id": "nacjonalizm",
+  "nazwa": "Nacjonalizm",
+  "opis": "Interes narodu ponad współpracą międzynarodową",
+  "rodzina": "narodowa",
+  "pozycje": [
+   3.8,
+   6.4,
+   6.5,
+   6.4,
+   6.9,
+   5.4
+  ],
+  "centralizacja": 5.5,
+  "elity": 6,
+  "antysystem": 0.75,
+  "stanowcze": [
+   "migracja",
+   "europa"
+  ]
+ },
+ {
+  "id": "tradycjonalizm",
+  "nazwa": "Tradycjonalizm katolicki",
+  "opis": "Prawo oparte na nauczaniu Kościoła, sprzeciw wobec UE",
+  "rodzina": "narodowa",
+  "pozycje": [
+   4.6,
+   6.9,
+   6.9,
+   6.5,
+   6.9,
+   6.6
+  ],
+  "centralizacja": 5,
+  "elity": 6.6,
+  "antysystem": 0.9,
+  "stanowcze": [
+   "swiatopoglad",
+   "europa"
+  ]
+ },
+ {
+  "id": "agraryzm",
+  "nazwa": "Agraryzm i ruch ludowy",
+  "opis": "Wieś, rolnicy, samorząd lokalny",
+  "rodzina": "ludowa",
+  "pozycje": [
+   3.3,
+   5.1,
+   3.0,
+   4.9,
+   5.4,
+   3.2
+  ],
+  "centralizacja": 1.8,
+  "elity": 3.4,
+  "antysystem": 0.05,
+  "stanowcze": []
+ },
+ {
+  "id": "populizm_socjalny",
+  "nazwa": "Populizm socjalny",
+  "opis": "„Zwykli ludzie” przeciw elitom, hojne świadczenia",
+  "rodzina": "populistyczna",
+  "pozycje": [
+   1.8,
+   4.4,
+   4.8,
+   5.4,
+   5.8,
+   4.8
+  ],
+  "centralizacja": 5,
+  "elity": 6.8,
+  "antysystem": 0.9,
+  "stanowcze": []
+ },
+ {
+  "id": "populizm_rynkowy",
+  "nazwa": "Populizm antypodatkowy",
+  "opis": "Bunt przeciw podatkom, urzędom i starym partiom",
+  "rodzina": "populistyczna",
+  "pozycje": [
+   6.2,
+   4.4,
+   5.0,
+   5.6,
+   5.6,
+   4.6
+  ],
+  "centralizacja": 2.5,
+  "elity": 6.8,
+  "antysystem": 0.9,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "regionalizm",
+  "nazwa": "Regionalizm",
+  "opis": "Więcej władzy i pieniędzy dla województw i miast",
+  "rodzina": "samorzadowa",
+  "pozycje": [
+   4.1,
+   3.8,
+   2.4,
+   3.6,
+   4.6,
+   2.8
+  ],
+  "centralizacja": 1,
+  "elity": 4,
+  "antysystem": 0.2,
+  "stanowcze": []
+ },
+ {
+  "id": "eurofederalizm",
+  "nazwa": "Eurofederalizm",
+  "opis": "Głęboka integracja i wspólna polityka europejska",
+  "rodzina": "centrowa",
+  "pozycje": [
+   4.0,
+   2.4,
+   1.0,
+   2.4,
+   3.4,
+   1.8
+  ],
+  "centralizacja": 3.5,
+  "elity": 1.8,
+  "antysystem": 0.05,
+  "stanowcze": [
+   "europa"
+  ]
+ },
+ {
+  "id": "suwerenizm",
+  "nazwa": "Suwerenizm",
+  "opis": "Odzyskanie kompetencji od Brukseli, twarda polityka państwa",
+  "rodzina": "narodowa",
+  "pozycje": [
+   4.2,
+   5.6,
+   6.6,
+   6.0,
+   6.5,
+   4.4
+  ],
+  "centralizacja": 5,
+  "elity": 5.6,
+  "antysystem": 0.6,
+  "stanowcze": [
+   "europa"
+  ]
+ },
+ {
+  "id": "techno",
+  "nazwa": "Technoprogresywizm",
+  "opis": "Cyfrowe państwo, nauka, atom, inwestycje w AI",
+  "rodzina": "centrowa",
+  "pozycje": [
+   4.8,
+   2.8,
+   2.4,
+   3.0,
+   4.0,
+   2.6
+  ],
+  "centralizacja": 4.5,
+  "elity": 3,
+  "antysystem": 0.15,
+  "stanowcze": []
+ }
+]

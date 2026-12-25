@@ -1,0 +1,177 @@
+/** Początek gry i przebieg tury. Tura to tydzień, a pod koniec kampanii jeden dzień. */
+import { dodajDni } from '../kalendarz.ts';
+import { ordynacjaTypu } from '../reguly.ts';
+import { zbudujModel } from '../elektorat.ts';
+import { nastepnyTydzien, nastrojeStartowe } from '../nastroje.ts';
+import { policzPoparcie } from '../elektorat.ts';
+import { skutkiLacznie } from '../nastroje.ts';
+import { normalna, strumien } from '../losowosc.ts';
+import { wyjasnijZmiane } from '../wyjasnienie.ts';
+import { dodajPodpisy, podpisyZAkcji } from './akcje.ts';
+import { dzienWyborow, kalendarzWyborow, nastrojeWyborcze, rejestracjaList } from './kampania.ts';
+import { ruchKomputera, ruchRzadu } from './komputer.ts';
+import { ludnoscStartowa, przesunLudnosc } from './ludnosc.ts';
+import { tydzienMediow } from './media.ts';
+import { losujPolityka, nazwiskaZajete, noweRuchy, relacjaStartowa, sztabTygodnia, tydzienPartii, utworzPartie, type NowaPartiaDane } from './partieGry.ts';
+import { premier } from './rzad.ts';
+import { dniDoWyborow, dodajWplyw, faza } from './skutki.ts';
+import { bladPracowni, publikujSondaze, srednia } from './sondazeGry.ts';
+import { faleNaStart, tydzienSpoleczenstwa } from './spoleczenstwo.ts';
+import { grajace, nazwaOsoby, ogranicz, partia, WERSJA_STANU, zapisz, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
+import { noweWydarzenia, poTerminie } from './wydarzenia.ts';
+
+export type Start = { rodzaj: 'istniejaca'; partia: string; lider?: Pick<Polityk, 'imie' | 'nazwisko' | 'plec'> } | { rodzaj: 'nowa'; partia: Omit<NowaPartiaDane, 'id'> };
+export const ID_NOWEJ = 'moja-partia';
+
+export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
+  const { t } = w;
+  const m = zbudujModel(t.model, t.parametryModelu);
+  const branza = Object.fromEntries(m.partie.map((p) => [p, bladPracowni(w, { ziarno }, p)]));
+  const partie: Partia[] = [];
+  for (const d of t.partie) {
+    // Struktury są gęstsze tam, gdzie partia ma więcej wyborców
+    const sila = t.swiat.wojewodztwa.map((v) => { const j = w.jednostkiWoj.get(v.id)!; return j.reduce((a, x) => a + t.model.lokalny[x]![m.indeks.get(d.id)!]!, 0) / j.length; });
+    const sr = sila.reduce((a, b) => a + b, 0) / sila.length;
+    partie.push({
+      id: d.id, nazwa: d.nazwa, skrot: d.skrot, kolor: d.kolor, linia: d.linia, styl: d.styl, lider: losujPolityka(w, ziarno, `start/${d.id}`, nazwiskaZajete(partie)),
+      nowa: false, zarejestrowana: true, wniosek: null, podpisyPartii: 0, podpisy: {}, znajomosc: 100, czlonkowie: d.czlonkowie,
+      struktury: Object.fromEntries(t.swiat.wojewodztwa.map((v, i) => [v.id, ogranicz(Math.round(d.struktury * Math.exp(0.5 * (sila[i]! - sr))), 0, 95)])),
+      kasa: d.kasa, kredyt: 0, subwencja: d.subwencja, wydatkiKampanii: 0, dni: t.parametry.dniLidera, sztab: t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {},
+    });
+  }
+  const s: StanGry = {
+    wersja: WERSJA_STANU, ziarno, data: t.kraj.start, tydzien: 0, dzien: 0, gracz: start.rodzaj === 'istniejaca' ? start.partia : ID_NOWEJ, tytulStartu: start.rodzaj, partie,
+    nastroje: nastrojeStartowe(m, t.kraj.rzad, m.partie.map((p) => branza[p]!), t.kraj.listy), branza,
+    spoleczenstwo: {
+      problemy: Object.fromEntries(t.problemy.map((p) => [p.id, { poziom: p.start, uwaga: 0.35 * p.start, regiony: t.swiat.wojewodztwa.map(() => 0) }])), fale: [], minione: {},
+      grupy: Object.fromEntries(t.grupy.map((g) => [g.id, g.start])), opinie: t.model.typy.map(() => t.model.osie.map(() => 0)), typy: t.model.typy.map(() => 0),
+      antysystem: 50, polaryzacja: 60, makro: Object.fromEntries(Object.entries(t.swiat.makro).map(([k, v]) => [k, v.start])),
+    },
+    ludnosc: ludnoscStartowa(w), rzad: { udzial: { ...t.kraj.rzad }, programy: [], odmowa: null }, sondaze: [], wewnetrzne: [], aktywne: [], kolejka: [], ostatnieWydarzenia: {}, opoznione: [], rozglos: {}, debata: null,
+    media: { temat: t.problemy[0]!.id, naglowki: [] }, kronika: [], porozumienia: [], oferty: [],
+    wybory: { data: null, komitety: [], niezarejestrowane: [], bloki: [], pakt: true, wynik: null }, historia: [], wyjasnienie: [],
+  };
+  for (const p of s.partie) for (const q of s.partie) if (p !== q) p.relacje[q.id] = relacjaStartowa(w, s, p.id, q.id);
+  if (start.rodzaj === 'nowa') {
+    utworzPartie(w, s, { ...start.partia, id: ID_NOWEJ });
+    zapisz(s, 'partie', `${nazwaOsoby(start.partia.lider)} ogłasza powstanie nowej partii: ${start.partia.nazwa}.`, ID_NOWEJ, true);
+  } else {
+    if (!grajace(w, s).some((p) => p.id === start.partia)) throw new Error(`Nie można prowadzić partii ${start.partia}`);
+    const p = partia(s, start.partia);
+    if (start.lider) p.lider = { ...p.lider, ...start.lider };
+    zapisz(s, 'partie', `Na czele partii ${p.nazwa} staje ${nazwaOsoby(p.lider)}.`, p.id, true);
+  }
+  for (const p of s.partie) p.sztab = sztabTygodnia(w, p);
+  faleNaStart(w, s);
+  publikujSondaze(w, s, poparcieTeraz(w, s), 1);
+  tydzienMediow(w, s, {});
+  zapiszHistorie(w, s);
+  return s;
+}
+
+const poparcieTeraz = (w: Swiat, s: StanGry) => {
+  const m = w.model(s);
+  const { n, t } = nastrojeWyborcze(w, s);
+  return policzPoparcie(m, skutkiLacznie(m, n, t), w.t.kraj.listy);
+};
+function zapiszHistorie(w: Swiat, s: StanGry): void {
+  s.historia.push({ tydzien: s.tydzien, data: s.data, sondaze: { ...srednia(w, s) }, problemy: Object.fromEntries(Object.entries(s.spoleczenstwo.problemy).map(([k, v]) => [k, Math.round(v.poziom * 10) / 10])), antysystem: s.spoleczenstwo.antysystem, ocenaRzadu: s.nastroje.ocenaRzadu });
+}
+
+export const turaDzienna = (w: Swiat, s: StanGry): boolean => dniDoWyborow(s) <= w.t.parametry.dniKampaniiCodziennie;
+
+/** Kończy turę. Zwraca nowy stan, a stary zostawia bez zmian. `wyjasniaj` dolicza rozkład zmian na przyczyny. */
+export function tura(w: Swiat, stan: StanGry, o: { wyjasniaj?: boolean } = {}): StanGry {
+  const s = JSON.parse(JSON.stringify(stan)) as StanGry;
+  // Kopia ma nowe tablice, a pamięć podręczna modelu rozpoznaje ludność po tablicy
+  s.ludnosc.uprawnieni = stan.ludnosc.uprawnieni;
+  s.ludnosc.sklad = stan.ludnosc.sklad;
+  przebiegTury(w, s, o);
+  return s;
+}
+
+/** Zmienia podany stan. Dla symulacji, które nie potrzebują poprzedniego. */
+export function przebiegTury(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean } = {}): void {
+  if (faza(s) === 'po') return;
+  const dziennie = turaDzienna(w, s);
+  if (dziennie) {
+    s.data = dodajDni(s.data, 1);
+    s.dzien += 1;
+    const ja = partia(s, s.gracz);
+    ja.dni = Math.min(3, ja.dni + 1);
+    if (s.data >= s.wybory.data!) { dzienWyborow(w, s); return; }
+    if (s.dzien < 7) return;
+    s.dzien = 0;
+  } else {
+    // Nie wolno przeskoczyć początku kampanii codziennej ani dnia wyborów
+    const krok = s.wybory.data ? Math.min(7, Math.max(1, dniDoWyborow(s) - w.t.parametry.dniKampaniiCodziennie)) : 7;
+    s.data = dodajDni(s.data, krok);
+  }
+  tydzien(w, s, o, dziennie);
+}
+
+function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boolean): void {
+  const przed = o.wyjasniaj ? { m: w.model(s), ...nastrojeWyborcze(w, s) } : null;
+  // 1. Partie prowadzone przez komputer i rząd
+  for (const p of grajace(w, s)) if (p.id !== s.gracz) ruchKomputera(w, s, p);
+  const szef = premier(s);
+  if (szef !== s.gracz && s.rzad.udzial[szef]) ruchRzadu(w, s, szef);
+
+  s.tydzien += 1;
+  s.nastroje = nastepnyTydzien(w.model(s), s.nastroje, s.ziarno);
+  // 2. Sprawy bez odpowiedzi, debata, nowe wydarzenia
+  poTerminie(w, s);
+  debata(w, s);
+  noweWydarzenia(w, s);
+  // 3. Społeczeństwo, gospodarka, ludność, nowe ruchy
+  const poziomy = Object.fromEntries(Object.entries(s.spoleczenstwo.problemy).map(([k, v]) => [k, v.poziom]));
+  tydzienSpoleczenstwa(w, s);
+  if (s.tydzien % 13 === 0) s.ludnosc = przesunLudnosc(w, s.ludnosc, 0.25);
+  noweRuchy(w, s);
+  // 4. Kasy i struktury partii, terminy wyborcze
+  for (const p of grajace(w, s)) {
+    tydzienPartii(w, s, p);
+    if (dziennie && p.id === s.gracz) p.dni = Math.min(p.dni, 2);
+    // Zwykła praca kół w kampanii: podpisy zbierają się powoli także bez osobnej akcji
+    if (faza(s) === 'kampania' && p.zarejestrowana && !s.wybory.komitety.length) dodajPodpisy(w, s, p, Math.round(podpisyZAkcji(w, p) * 0.3));
+  }
+  s.oferty = s.oferty.filter((x) => x.termin > s.tydzien);
+  kalendarzWyborow(w, s);
+  rejestracjaList(w, s);
+  // 5. Sondaże i media
+  publikujSondaze(w, s, poparcieTeraz(w, s), faza(s) === 'kampania' ? 0.8 : 0.4);
+  tydzienMediow(w, s, poziomy);
+  zapiszHistorie(w, s);
+  // 6. Skąd się wzięła zmiana poparcia gracza
+  if (przed) {
+    const m = w.model(s);
+    const po = nastrojeWyborcze(w, s);
+    if (m.P === przed.m.P) {
+      const i = m.indeks.get(s.gracz)!;
+      const x = wyjasnijZmiane(m, przed.n, po.n, w.t.kraj.listy, { taktykaA: przed.t, taktykaB: po.t });
+      s.wyjasnienie = [...x.wklady].map(([przyczyna, v]) => ({ przyczyna, punkty: 100 * v[i]! })).filter((y) => Math.abs(y.punkty) >= 0.005).sort((a, b) => Math.abs(b.punkty) - Math.abs(a.punkty));
+    }
+  }
+}
+
+/** Debata: liczą się cechy lidera, przygotowanie i forma dnia. Wygrywa się względem oczekiwań, a nie samym udziałem. */
+function debata(w: Swiat, s: StanGry): void {
+  if (!s.debata || s.debata.tydzien > s.tydzien) return;
+  const wyniki = Object.entries(s.debata.uczestnicy).map(([id, przygotowanie]) => {
+    const { charyzma, kompetencje, medialnosc, odpornosc } = partia(s, id).lider.cechy;
+    return { id, x: 0.3 * charyzma + 0.25 * kompetencje + 0.3 * medialnosc + 0.15 * odpornosc + 8 * przygotowanie + 9 * normalna(strumien(s.ziarno, `debata/${s.tydzien}/${id}`)) };
+  }).sort((a, b) => b.x - a.x);
+  s.debata = null;
+  if (wyniki.length < 2) return;
+  const sr = wyniki.reduce((a, y) => a + y.x, 0) / wyniki.length;
+  for (const { id, x } of wyniki) {
+    dodajWplyw(w, s, { przyczyna: 'wydarzenie', opis: 'Debata liderów', partia: id, sila: ogranicz((x - sr) * 0.006, -0.12, 0.12) });
+    const p = partia(s, id);
+    p.znajomosc = ogranicz(p.znajomosc + 12 * (1 - p.znajomosc / 100), 0, 100);
+    s.rozglos[id] = (s.rozglos[id] ?? 0) + ogranicz((x - sr) / 12, -1.5, 1.5);
+  }
+  const moje = wyniki.findIndex((y) => y.id === s.gracz);
+  zapisz(s, 'wybory', `Debata liderów. Według komentatorów najlepiej: ${nazwaOsoby(partia(s, wyniki[0]!.id).lider)}, najsłabiej: ${nazwaOsoby(partia(s, wyniki.at(-1)!.id).lider)}.${moje >= 0 ? ` ${nazwaOsoby(partia(s, s.gracz).lider)}: miejsce ${moje + 1} z ${wyniki.length}.` : ''}`, undefined, true);
+}
+
+export const mandatyRazem = (w: Swiat, s: StanGry): number => { const x = ordynacjaTypu(w.t.reguly, w.t.kraj.listy, s.data, 'listy-w-okregach').sklad; return x.typ === 'stala' ? x.liczba : [...w.okregi.values()].reduce((a, b) => a + b, 0); };

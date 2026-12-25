@@ -378,6 +378,17 @@
   ]
  },
  {
+  "id": "eurostat_demografia",
+  "baza": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
+  "licencja": "Eurostat, wykorzystanie z podaniem źródła",
+  "pliki": [
+   {
+    "nazwa": "demo_mlifetable_PL.json",
+    "url": "demo_mlifetable?geo=PL&indic_de=DEATHRATE&sinceTimePeriod=2023"
+   }
+  ]
+ },
+ {
   "id": "granice",
   "baza": "https://raw.githubusercontent.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy/HEAD/",
   "licencja": "brak pliku licencji; źródło pierwotne: PRG, GUGiK",

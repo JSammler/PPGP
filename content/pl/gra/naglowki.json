@@ -1,0 +1,31 @@
+{
+ "problemGorzej": [
+  "{problem}: „tak źle jeszcze nie było”",
+  "{problem}. Eksperci ostrzegają",
+  "Reportaż z regionu, w którym jest najgorzej. {problem}"
+ ],
+ "problemLepiej": [
+  "{problem}: pierwsze oznaki poprawy",
+  "{problem}. Coś drgnęło"
+ ],
+ "problemStoi": [
+  "{problem}: co proponują partie?",
+  "{problem}. Sprawdzamy fakty",
+  "{problem} wraca na czołówki"
+ ],
+ "partiaDobrze": [
+  "{partia} łapie wiatr w żagle",
+  "{lider}: dobry tydzień",
+  "{partia} zaskakuje komentatorów"
+ ],
+ "partiaZle": [
+  "{partia} w defensywie",
+  "{lider} pod ostrzałem pytań",
+  "Nerwowo w partii {partia}"
+ ],
+ "partiaNeutralnie": [
+  "{partia}: plan na najbliższe tygodnie",
+  "{lider} w terenie",
+  "Kto stoi za partią {partia}?"
+ ]
+}

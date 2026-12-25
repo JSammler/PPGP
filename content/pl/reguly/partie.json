@@ -1,0 +1,114 @@
+{
+ "kampania.komitetDni": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 48,
+   "podstawa": "KW 204: zawiadomienie o komitecie i koalicji najpóźniej 48. dnia przed wyborami"
+  }
+ ],
+ "kampania.listyDni": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 39,
+   "podstawa": "KW 211: listy najpóźniej 39. dnia przed wyborami"
+  }
+ ],
+ "kampania.ciszaDni": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 1,
+   "podstawa": "KW 104: kampania kończy się 24 godziny przed dniem wyborów"
+  }
+ ],
+ "kampania.limitListyNaWyborce": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 1.24,
+   "podstawa": "KW 199; Dz.U. 2025 poz. 1496"
+  }
+ ],
+ "kampania.limitOkregiNaWyborce": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 0.28,
+   "podstawa": "KW 259; Dz.U. 2025 poz. 1497"
+  }
+ ],
+ "finanse.zwrotDzielnik": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 560,
+   "podstawa": "KW 150: wydatki komitetów z mandatem / 560 × mandaty partii"
+  }
+ ],
+ "finanse.subwencjaOd": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "komitet": 3,
+    "koalicja": 6
+   },
+   "podstawa": "UPP 28"
+  }
+ ],
+ "finanse.subwencjaStawki": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": [
+    [
+     5,
+     5.77
+    ],
+    [
+     10,
+     4.61
+    ],
+    [
+     20,
+     4.04
+    ],
+    [
+     30,
+     2.31
+    ],
+    [
+     100,
+     0.87
+    ]
+   ],
+   "podstawa": "UPP 29: stawka za głos w kolejnych przedziałach poparcia"
+  }
+ ],
+ "finanse.placaMinimalna": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 4950,
+   "podstawa": "Dz.U. 2026 poz. 1213"
+  }
+ ],
+ "finanse.limitWplatyPlac": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 15,
+   "podstawa": "UPP 25: najwyżej 15 płac minimalnych rocznie od osoby"
+  }
+ ],
+ "partia.podpisyRejestracja": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 1000,
+   "podstawa": "UPP 11: zgłoszenie do ewidencji popiera co najmniej 1000 obywateli"
+  }
+ ]
+}

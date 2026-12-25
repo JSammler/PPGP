@@ -1,0 +1,193 @@
+[
+ {
+  "id": "tvk",
+  "nazwa": "Telewizja Krajowa",
+  "typ": "telewizja publiczna",
+  "zasieg": 0.42,
+  "pozycje": null,
+  "wiek": [
+   0.3,
+   0.6,
+   1,
+   1.7
+  ],
+  "styl": "rzeczowy",
+  "ostrosc": 0.35
+ },
+ {
+  "id": "kanal9",
+  "nazwa": "Kanał 9",
+  "typ": "telewizja informacyjna",
+  "zasieg": 0.38,
+  "pozycje": [
+   4.6,
+   2.8,
+   1.8,
+   3,
+   4,
+   2.2
+  ],
+  "wiek": [
+   0.4,
+   0.8,
+   1.1,
+   1.4
+  ],
+  "styl": "dociekliwy",
+  "ostrosc": 0.6
+ },
+ {
+  "id": "orzel",
+  "nazwa": "TV Orzeł",
+  "typ": "telewizja informacyjna",
+  "zasieg": 0.3,
+  "pozycje": [
+   3.4,
+   6,
+   5,
+   5.6,
+   6.2,
+   2.8
+  ],
+  "wiek": [
+   0.3,
+   0.6,
+   1.1,
+   1.6
+  ],
+  "styl": "dociekliwy",
+  "ostrosc": 0.6
+ },
+ {
+  "id": "radio",
+  "nazwa": "Radio Trakt",
+  "typ": "radio",
+  "zasieg": 0.3,
+  "pozycje": [
+   4.4,
+   4,
+   3,
+   4,
+   4.8,
+   2.8
+  ],
+  "wiek": [
+   0.5,
+   1,
+   1.3,
+   0.9
+  ],
+  "styl": "rzeczowy",
+  "ostrosc": 0.45
+ },
+ {
+  "id": "portal",
+  "nazwa": "Portal Wieści.pl",
+  "typ": "portal",
+  "zasieg": 0.45,
+  "pozycje": [
+   4.4,
+   3.6,
+   2.6,
+   3.8,
+   4.6,
+   2.8
+  ],
+  "wiek": [
+   1.2,
+   1.4,
+   1.1,
+   0.6
+  ],
+  "styl": "sensacyjny",
+  "ostrosc": 0.5
+ },
+ {
+  "id": "ekspres",
+  "nazwa": "Kurier Ekspres",
+  "typ": "tabloid",
+  "zasieg": 0.28,
+  "pozycje": [
+   3,
+   4.6,
+   4,
+   4.8,
+   5.6,
+   3.6
+  ],
+  "wiek": [
+   0.4,
+   0.8,
+   1.2,
+   1.4
+  ],
+  "styl": "sensacyjny",
+  "ostrosc": 0.75
+ },
+ {
+  "id": "polemika",
+  "nazwa": "Tygodnik Polemika",
+  "typ": "tygodnik opinii",
+  "zasieg": 0.1,
+  "pozycje": [
+   4.2,
+   2.4,
+   1.6,
+   2.8,
+   3.6,
+   2.4
+  ],
+  "wiek": [
+   0.6,
+   1,
+   1.2,
+   1
+  ],
+  "styl": "ekspercki",
+  "ostrosc": 0.65
+ },
+ {
+  "id": "fundament",
+  "nazwa": "Tygodnik Fundament",
+  "typ": "tygodnik opinii",
+  "zasieg": 0.1,
+  "pozycje": [
+   4.4,
+   6.2,
+   5,
+   5.4,
+   6.2,
+   3
+  ],
+  "wiek": [
+   0.6,
+   0.9,
+   1.2,
+   1.1
+  ],
+  "styl": "ekspercki",
+  "ostrosc": 0.65
+ },
+ {
+  "id": "siec",
+  "nazwa": "Kanał „Bez Cięć”",
+  "typ": "podcast wideo",
+  "zasieg": 0.25,
+  "pozycje": [
+   5.4,
+   4.2,
+   4.4,
+   4.8,
+   5.2,
+   4
+  ],
+  "wiek": [
+   2.2,
+   1.5,
+   0.6,
+   0.15
+  ],
+  "styl": "swobodny",
+  "ostrosc": 0.4
+ }
+]

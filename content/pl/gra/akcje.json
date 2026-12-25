@@ -1,0 +1,205 @@
+[
+ {
+  "id": "objazd",
+  "nazwa": "Objazd województwa",
+  "opis": "Lider spotyka wyborców. Najlepszy sposób na budowę rozpoznawalności w terenie.",
+  "koszt": 60000,
+  "dni": 2,
+  "sztab": 1,
+  "cel": "wojewodztwo",
+  "efekt": 0.05,
+  "cecha": "charyzma"
+ },
+ {
+  "id": "konwencja",
+  "nazwa": "Konwencja krajowa",
+  "opis": "Duże wydarzenie, które na tydzień skupia uwagę mediów. Najwyżej raz na 6 tygodni.",
+  "koszt": 900000,
+  "dni": 2,
+  "sztab": 2,
+  "cel": null,
+  "efekt": 0.03,
+  "cecha": "charyzma",
+  "odstep": 6
+ },
+ {
+  "id": "spot",
+  "nazwa": "Spot w telewizji",
+  "opis": "Dociera głównie do starszych wyborców.",
+  "koszt": 1400000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0.028,
+  "wiek": [
+   0.3,
+   0.6,
+   1.1,
+   1.5
+  ],
+  "cecha": null
+ },
+ {
+  "id": "internet",
+  "nazwa": "Kampania w internecie",
+  "opis": "Dociera głównie do młodszych wyborców.",
+  "koszt": 450000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0.02,
+  "wiek": [
+   2,
+   1.5,
+   0.8,
+   0.3
+  ],
+  "cecha": "medialnosc"
+ },
+ {
+  "id": "plakaty",
+  "nazwa": "Plakaty i ulotki",
+  "opis": "Działają słabo, ale przypominają o partii w regionie.",
+  "koszt": 180000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": "wojewodztwo",
+  "efekt": 0.03,
+  "cecha": null
+ },
+ {
+  "id": "wywiad",
+  "nazwa": "Wywiad",
+  "opis": "Szansa na dotarcie do widowni wybranej redakcji i ryzyko wpadki.",
+  "koszt": 0,
+  "dni": 1,
+  "sztab": 0,
+  "cel": "medium",
+  "efekt": 0.022,
+  "cecha": "medialnosc"
+ },
+ {
+  "id": "atak",
+  "nazwa": "Kampania negatywna",
+  "opis": "Szkodzi rywalowi, ale część wyborców odwróci się także od Ciebie.",
+  "koszt": 500000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": "partia",
+  "efekt": 0.035,
+  "cecha": "odpornosc"
+ },
+ {
+  "id": "mobilizacja",
+  "nazwa": "Mobilizacja zwolenników",
+  "opis": "Telefony, wizyty i transport na wybory. Najlepsza tuż przed głosowaniem.",
+  "koszt": 350000,
+  "dni": 0,
+  "sztab": 2,
+  "cel": null,
+  "efekt": 0.05,
+  "cecha": "kompetencje"
+ },
+ {
+  "id": "struktury",
+  "nazwa": "Budowa struktur",
+  "opis": "Biura i koła w województwie. Bez nich nie ma podpisów ani kandydatów.",
+  "koszt": 120000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": "wojewodztwo",
+  "efekt": 5,
+  "cecha": "kompetencje"
+ },
+ {
+  "id": "werbunek",
+  "nazwa": "Nabór członków",
+  "opis": "Nowi ludzie i składki.",
+  "koszt": 50000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0.05,
+  "cecha": "charyzma"
+ },
+ {
+  "id": "darowizny",
+  "nazwa": "Spotkania z darczyńcami",
+  "opis": "Wpłaty obywateli w granicach ustawowych limitów.",
+  "koszt": 20000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 1,
+  "cecha": "negocjacje"
+ },
+ {
+  "id": "temat",
+  "nazwa": "Narzucenie tematu",
+  "opis": "Raport, konferencje i happening. Media częściej mówią o wybranym problemie.",
+  "koszt": 150000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": "problem",
+  "efekt": 9,
+  "cecha": "medialnosc"
+ },
+ {
+  "id": "korekta",
+  "nazwa": "Korekta programu",
+  "opis": "Przesunięcie stanowiska o pół stopnia. Zbyt częste zmiany niszczą wiarygodność.",
+  "koszt": 80000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": "os",
+  "efekt": 0.5,
+  "cecha": null,
+  "odstep": 2
+ },
+ {
+  "id": "badanie",
+  "nazwa": "Sondaż wewnętrzny",
+  "opis": "Większa próba, wynik tylko dla Ciebie.",
+  "koszt": 45000,
+  "dni": 0,
+  "sztab": 0,
+  "cel": "zasieg",
+  "efekt": 0,
+  "cecha": null
+ },
+ {
+  "id": "podpisy",
+  "nazwa": "Zbieranie podpisów",
+  "opis": "Potrzebne do rejestracji partii, list i kandydatów.",
+  "koszt": 90000,
+  "dni": 0,
+  "sztab": 2,
+  "cel": null,
+  "efekt": 1,
+  "cecha": null
+ },
+ {
+  "id": "szkolenie",
+  "nazwa": "Trening lidera",
+  "opis": "Praca z trenerem nad wybraną cechą.",
+  "koszt": 40000,
+  "dni": 2,
+  "sztab": 0,
+  "cel": "cecha",
+  "efekt": 2,
+  "cecha": null,
+  "odstep": 2
+ },
+ {
+  "id": "obietnica",
+  "nazwa": "Obietnica programowa",
+  "opis": "Zobowiązujesz się do konkretnego programu. Zyskujesz u grup, którym pomaga. Obietnice droższe, niż udźwignie budżet, kosztują wiarygodność.",
+  "koszt": 60000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": "program",
+  "efekt": 0.03,
+  "cecha": "kompetencje",
+  "odstep": 3
+ }
+]

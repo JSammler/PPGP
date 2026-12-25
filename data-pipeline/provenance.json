@@ -208,5 +208,15 @@
   "zrodlo": "data-pipeline/ppgp_data/build_model.py",
   "status": "OSZACOWANE",
   "uwaga": "Szacowane poparcie w powiatach w styczniu 2027 r.; metoda w docs/MODEL.md."
+ },
+ "spoleczenstwo/wiek_pieciolatki.csv": {
+  "zrodlo": "GUS, Ludność według wieku, 30.06.2026 (tabela06.xls)",
+  "status": "ZMIERZONE",
+  "uwaga": "Pięcioletnie grupy wieku; 85 oznacza 85 lat i więcej."
+ },
+ "model/swiat.json": {
+  "zrodlo": "data-pipeline/ppgp_data/build_swiat.py: GUS, Eurostat (umieralność 2024), PKW (Senat 2023), Sejm",
+  "status": "OSZACOWANE",
+  "uwaga": "Wskaźniki województw, ludność i umieralność do gry. Roczne urodzenia i migracje to podwojone pierwsze półrocze 2026 r. Podział Wrocławia, Łodzi, Krakowa i Warszawy na okręgi senackie z wyników 2023 r."
  }
 }

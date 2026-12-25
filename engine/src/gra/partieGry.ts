@@ -1,0 +1,160 @@
+/** Powstawanie partii, ich liderzy, pieniądze i struktury. */
+import { bladPracowni, srednia } from './sondazeGry.ts';
+import { liczbaRegulyPartii } from './akcje.ts';
+import { dniDoWyborow, faza, zastosuj } from './skutki.ts';
+import { normalna, strumien, type Los } from '../losowosc.ts';
+import { CECHY, grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
+import { roznicaPogladow } from './spoleczenstwo.ts';
+
+const wybierz = <T>(l: readonly T[], los: Los): T => l[los.calkowita(l.length)]!;
+
+/** Fikcyjny polityk. Imię i nazwisko nie powtarzają się w jednej grze. */
+export function losujPolityka(w: Swiat, ziarno: string, nazwa: string, zajete: ReadonlySet<string>): Polityk {
+  const los = strumien(ziarno, `polityk/${nazwa}`);
+  const { imiona, nazwiska } = w.t.nazwy;
+  for (;;) {
+    const plec = los.ulamek() < 0.45 ? 'k' : 'm';
+    const [imie, nazwisko] = [wybierz(imiona[plec], los), wybierz(nazwiska, los)];
+    if (zajete.has(nazwisko)) continue;
+    return {
+      imie, nazwisko, plec, wiek: 36 + los.calkowita(30), przeszlosc: wybierz(w.t.przeszlosci, los).id,
+      cechy: Object.fromEntries(CECHY.map((c) => [c, Math.round(ogranicz(55 + 13 * normalna(los), 25, 88))])) as Record<Cecha, number>,
+    };
+  }
+}
+export const nazwiskaZajete = (partie: readonly Partia[]): Set<string> => new Set(partie.map((p) => p.lider.nazwisko));
+
+export interface NowaPartiaDane {
+  id: string; nazwa: string; skrot: string; kolor: string; linia: string; lider: Polityk;
+  /** Własne stanowiska; bez nich partia bierze stanowiska swojej linii. */
+  pozycje?: readonly number[];
+  region?: string;
+  styl?: string;
+  /** Ruch społeczny daje partii rozgłos na starcie. */
+  rozped?: number;
+}
+
+export function utworzPartie(w: Swiat, s: StanGry, d: NowaPartiaDane): Partia {
+  if (s.partie.some((p) => p.id === d.id)) throw new Error(`Partia ${d.id} już istnieje`);
+  const p: Partia = {
+    id: d.id, nazwa: d.nazwa, skrot: d.skrot, kolor: d.kolor, linia: d.linia, styl: d.styl ?? 'internetowy', lider: d.lider, nowa: true, zarejestrowana: false, wniosek: null, podpisyPartii: 0, podpisy: {},
+    znajomosc: 8 + (d.rozped ?? 0), czlonkowie: 300, struktury: Object.fromEntries(w.t.swiat.wojewodztwa.map((x) => [x.id, 3])), kasa: w.t.parametry.startNowejKasa, kredyt: 0, subwencja: 0, wydatkiKampanii: 0,
+    dni: w.t.parametry.dniLidera, sztab: w.t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {},
+  };
+  s.partie.push(p);
+  s.branza[p.id] = bladPracowni(w, s, p.id);
+  s.nastroje = {
+    ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { lider: (d.lider.cechy.charyzma - 55) / 5, wiarygodnosc: 0 } },
+    pozycje: { ...s.nastroje.pozycje, [p.id]: [...(d.pozycje ?? w.linia(d.linia).pozycje)] }, szum: { ...s.nastroje.szum, [p.id]: 0 },
+  };
+  const przeszlosc = znajdz(w.t.przeszlosci, d.lider.przeszlosc, 'przeszłość');
+  zastosuj(w, s, przeszlosc.skutki, p.id, przeszlosc.nazwa);
+  if (d.region) {
+    if (p.struktury[d.region] === undefined) throw new Error(`Nieznane województwo: ${d.region}`);
+    p.struktury[d.region]! += przeszlosc.strukturyWRegionie;
+  }
+  for (const q of s.partie) if (q !== p) q.relacje[p.id] = p.relacje[q.id] = relacjaStartowa(w, s, q.id, p.id);
+  return p;
+}
+
+export function relacjaStartowa(w: Swiat, s: StanGry, a: string, b: string): number {
+  const [x, y] = [s.rzad.udzial[a] ?? 0, s.rzad.udzial[b] ?? 0];
+  return Math.round(ogranicz(25 - 20 * roznicaPogladow(w, s, a, b) + (x && y ? 30 : x || y ? -15 : 0), -80, 80));
+}
+
+/** Tydzień w kasie i biurach partii. */
+export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
+  const { parametry: par } = w.t;
+  const u = srednia(w, s)[p.id] ?? 0;
+  p.kasa += bilansTygodnia(w, s, p).razem;
+  p.wydatkiKampanii = faza(s) === 'kampania' ? p.wydatkiKampanii : 0;
+  // Bez pracy organizacyjnej struktury i członkowie powoli się wykruszają, a partie z sondażowym wiatrem same rosną
+  for (const v of Object.keys(p.struktury)) p.struktury[v] = ogranicz(p.struktury[v]! * 0.998 + 0.12 * Math.min(1, u * 8), 0, 100);
+  p.czlonkowie = Math.max(100, Math.round(p.czlonkowie * 0.998 + 700 * u));
+  p.znajomosc = ogranicz(p.znajomosc + (p.nowa ? 8 * u * (1 - p.znajomosc / 100) - 0.2 : 0), 0, 100);
+  for (const [id, r] of Object.entries(p.relacje)) p.relacje[id] = r * 0.995;
+  if (p.kasa < 0) {
+    // Brak pieniędzy: partia zwalnia ludzi i traci struktury
+    for (const v of Object.keys(p.struktury)) p.struktury[v]! *= 0.97;
+    s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...s.nastroje.oceny[p.id]!, wiarygodnosc: s.nastroje.oceny[p.id]!.wiarygodnosc - 0.3 } } };
+  }
+  p.dni = Math.min(par.dniLidera, par.dniLidera + Math.min(0, p.dni));
+  p.sztab = sztabTygodnia(w, p);
+  rejestracja(w, s, p);
+  smiercLidera(w, s, p);
+}
+export const sztabTygodnia = (w: Swiat, p: Partia): number => w.t.parametry.sztabBaza + Math.floor(wielkoscStruktur(p) / 20) + (p.czlonkowie > 10000 ? 1 : 0);
+
+export function bilansTygodnia(w: Swiat, s: StanGry, p: Partia) {
+  const { parametry: par } = w.t;
+  const x = {
+    skladki: Math.round(p.czlonkowie * par.skladka),
+    darowizny: Math.round((srednia(w, s)[p.id] ?? 0) * 100 * par.darowiznyTydzien),
+    subwencja: Math.round(p.subwencja / 52),
+    biura: -Math.round(par.pensjaSztabu * (0.35 + p.czlonkowie / 40000) + wielkoscStruktur(p) * par.kosztStruktury),
+    odsetki: -Math.round((p.kredyt * 0.09) / 52),
+  };
+  return { ...x, razem: Object.values(x).reduce((a, b) => a + b, 0) };
+}
+
+function rejestracja(w: Swiat, s: StanGry, p: Partia): void {
+  if (p.zarejestrowana) return;
+  if (p.wniosek === null) {
+    if (p.podpisyPartii >= liczbaRegulyPartii(w, s, 'partia.podpisyRejestracja')) {
+      p.wniosek = s.tydzien;
+      zapisz(s, 'partie', `${p.nazwa}: wniosek o rejestrację trafia do sądu.`, p.id);
+    }
+  } else if (s.tydzien - p.wniosek >= w.t.parametry.rejestracjaTygodnie) {
+    p.zarejestrowana = true;
+    zapisz(s, 'partie', `Sąd zarejestrował partię ${p.nazwa}.`, p.id, true);
+  }
+}
+
+/** Politycy się starzeją i umierają z takim samym prawdopodobieństwem jak inni ludzie w ich wieku. */
+function smiercLidera(w: Swiat, s: StanGry, p: Partia): void {
+  const { umieralnosc } = w.t.swiat;
+  const q = umieralnosc[Math.min(umieralnosc.length - 1, Math.floor(p.lider.wiek / 5))]!;
+  if (s.tydzien % 52 === 0) p.lider.wiek++;
+  if (strumien(s.ziarno, `smierc/${s.tydzien}/${p.id}`).ulamek() >= q / 52) return;
+  zmianaLidera(w, s, p, `Zmarł${p.lider.plec === 'k' ? 'a' : ''} ${nazwaOsoby(p.lider)}, lat ${p.lider.wiek}. Partie zawiesiły na kilka dni spór.`);
+  s.spoleczenstwo.polaryzacja = Math.max(0, s.spoleczenstwo.polaryzacja - 4);
+}
+export function zmianaLidera(w: Swiat, s: StanGry, p: Partia, powod: string): void {
+  p.lider = losujPolityka(w, s.ziarno, `${p.id}/${s.tydzien}`, nazwiskaZajete(s.partie));
+  const o = s.nastroje.oceny[p.id]!;
+  s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...o, lider: o.lider * 0.2 + (p.lider.cechy.charyzma - 55) / 6 } } };
+  zapisz(s, 'partie', `${powod} ${p.nazwa}: na czele staje ${nazwaOsoby(p.lider)}.`, p.id, true);
+}
+
+/** Z fali społecznej może wyrosnąć nowa partia prowadzona przez komputer. */
+export function noweRuchy(w: Swiat, s: StanGry): void {
+  if (s.wybory.data && dniDoWyborow(s) < 100) return;
+  for (const f of s.spoleczenstwo.fale) {
+    const d = znajdz(w.t.fale, f.id, 'fala');
+    const x = (s.tydzien - f.od) / f.tygodni;
+    if (!d.ruch || f.ruchPowstal || x < 0.25 || x > 0.7) continue;
+    const komputerowe = s.partie.filter((p) => p.nowa && p.id !== s.gracz && p.wycofana === undefined);
+    if (komputerowe.length >= 3 || s.partie.some((p) => p.linia === d.ruch && p.wycofana === undefined)) continue;
+    const los = strumien(s.ziarno, `ruch/${s.tydzien}/${f.id}`);
+    if (los.ulamek() >= ((w.t.parametry.ruchProg / (0.45 * f.tygodni)) * s.spoleczenstwo.antysystem) / 50) continue;
+    f.ruchPowstal = true;
+    const linia = w.linia(d.ruch);
+    const wolne = w.t.nazwy.partie[linia.rodzina]!.filter((n) => !s.partie.some((p) => p.nazwa === n));
+    if (!wolne.length) continue;
+    const nazwa = wybierz(wolne, los);
+    const kolory = w.t.nazwy.kolory.filter((k) => !s.partie.some((p) => p.kolor === k));
+    const p = utworzPartie(w, s, {
+      id: `ruch-${s.tydzien}-${f.id}`, nazwa, skrot: skrotNazwy(nazwa, s.partie), kolor: kolory.length ? wybierz(kolory, los) : '#666666', linia: linia.id,
+      lider: losujPolityka(w, s.ziarno, `ruch/${s.tydzien}/${f.id}`, nazwiskaZajete(s.partie)), rozped: 22, styl: wybierz(['internetowy', 'terenowy', 'radykalny'], los), region: wybierz(w.t.swiat.wojewodztwa, los).id,
+    });
+    zapisz(s, 'partie', `Powstaje nowa partia: ${nazwa} (${linia.nazwa.toLowerCase()}). Wyrosła ze zjawiska „${d.nazwa}”. Prowadzi ją ${nazwaOsoby(p.lider)}.`, p.id, true);
+  }
+}
+function skrotNazwy(nazwa: string, partie: readonly Partia[]): string {
+  const slowa = nazwa.replace(/[^\p{L} ]/gu, '').split(' ').filter((x) => x.length > 1);
+  let x = slowa.length > 1 ? slowa.map((y) => y[0]!.toUpperCase()).join('') : nazwa.toUpperCase();
+  while (partie.some((p) => p.skrot === x)) x += '2';
+  return x;
+}
+export const przeciwnicy = (w: Swiat, s: StanGry, id: string): Partia[] => grajace(w, s).filter((p) => p.id !== id);
+export const szefPartii = (s: StanGry, id: string): string => nazwaOsoby(partia(s, id).lider);

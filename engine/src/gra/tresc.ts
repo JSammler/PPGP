@@ -1,0 +1,126 @@
+/** Kształt treści gry. Silnik zna tylko te pola, a nie konkretny kraj, partie ani wydarzenia. */
+import { z } from 'zod';
+import { DniWolne } from '../kalendarz.ts';
+import { ZbiorRegul } from '../reguly.ts';
+import { DaneModelu, Parametry } from '../elektorat.ts';
+import { Pracownia } from '../sondaze.ts';
+
+const T = z.string().min(1);
+const N = z.number();
+const Kto = z.enum(['gracz', 'rzad', 'najblizszy_rywal']);
+const Wiek = z.array(N);
+export const Skutek = z.discriminatedUnion('co', [
+  z.strictObject({ co: z.literal('poparcie'), kto: Kto, sila: N, wiek: Wiek.optional(), przyczyna: z.literal('wydarzenie').optional() }),
+  z.strictObject({ co: z.literal('mobilizacja'), kto: Kto, sila: N }),
+  z.strictObject({ co: z.enum(['lider', 'wiarygodnosc']), kto: Kto, delta: N }),
+  z.strictObject({ co: z.enum(['znajomosc', 'struktury']), kto: z.literal('gracz'), delta: N }),
+  z.strictObject({ co: z.literal('kasa'), kto: z.literal('gracz'), zl: N }),
+  z.strictObject({ co: z.literal('czlonkowie'), kto: z.literal('gracz'), procent: N }),
+  z.strictObject({ co: z.enum(['rzad', 'antysystem', 'polaryzacja', 'dni']), delta: N }),
+  z.strictObject({ co: z.enum(['uwaga', 'problem', 'grupa', 'typ']), id: T, delta: N, opoznienie: N.optional() }),
+  z.strictObject({ co: z.literal('opinia'), os: T, delta: N, typ: T.optional() }),
+  z.strictObject({ co: z.literal('wydarzenie'), id: T, zaTygodni: N, szansa: N }),
+  z.strictObject({ co: z.literal('debata'), przygotowanie: N }),
+]);
+export type Skutek = z.infer<typeof Skutek>;
+export const Warunek = z.strictObject({ pole: T, op: z.enum(['>=', '<=', '=']), wartosc: z.union([N, T]) });
+export type Warunek = z.infer<typeof Warunek>;
+
+export const Linia = z.strictObject({ id: T, nazwa: T, opis: T, rodzina: T, pozycje: z.array(N), centralizacja: N, elity: N, antysystem: N, stanowcze: z.array(T) });
+export type Linia = z.infer<typeof Linia>;
+export const PartiaStartowa = z.strictObject({
+  id: T, nazwa: T, skrot: T, kolor: z.string().regex(/^#[0-9a-f]{6}$/i), linia: T, czlonkowie: N, struktury: N, kasa: N, subwencja: N, styl: T, klub: z.string(),
+});
+export const Problem = z.strictObject({
+  id: T, nazwa: T, opis: T, start: N, naturalny: N, wahanie: N, winaRzadu: N, osie: z.record(T, N), regiony: z.record(T, N), grupy: z.record(T, N), sprzezenia: z.record(T, N),
+  /** O ile rośnie równowaga problemu, gdy wskaźnik gospodarki rośnie o 1 wobec startu. */
+  makro: z.record(T, N).default({}),
+  /** Jak mocno problem budzi bunt przeciw całej klasie politycznej. */
+  bunt: N.default(0),
+});
+export const Grupa = z.strictObject({ id: T, nazwa: T, wiek: z.array(N), wyksztalcenie: z.array(N), start: N, cecha: T.optional(), wojewodztwa: z.record(T, N).optional() });
+export const Fala = z.strictObject({
+  id: T, nazwa: T, opis: T, szansaRoczna: N, tygodnie: z.tuple([N, N]), warunki: z.array(Warunek), skutki: z.array(Skutek), ruch: T.optional(), wyklucza: z.array(T),
+});
+export type Fala = z.infer<typeof Fala>;
+export const Program = z.strictObject({
+  id: T, problem: T, nazwa: T, opis: T, kosztMld: N, opoznienie: N, czas: N, efekt: N, os: T, kierunek: N, skutki: z.array(Skutek),
+});
+export type Program = z.infer<typeof Program>;
+export const Akcja = z.strictObject({
+  id: T, nazwa: T, opis: T, koszt: N, dni: N, sztab: N, cel: z.enum(['wojewodztwo', 'medium', 'partia', 'problem', 'os', 'zasieg', 'cecha', 'program']).nullable(),
+  efekt: N, cecha: T.nullable().optional(), wiek: Wiek.optional(), odstep: N.optional(),
+});
+export type Akcja = z.infer<typeof Akcja>;
+export const Medium = z.strictObject({ id: T, nazwa: T, typ: T, zasieg: N, pozycje: z.array(N).nullable(), wiek: Wiek, styl: T, ostrosc: N });
+const Wynik = z.strictObject({ szansa: N, opis: z.string(), skutki: z.array(Skutek) });
+export const Opcja = z.strictObject({ tekst: T, ryzyko: T, wyniki: z.array(Wynik).min(1), styl: T.optional() })
+  .refine((o) => Math.abs(o.wyniki.reduce((s, w) => s + w.szansa, 0) - 1) < 1e-9, 'Szanse wyników muszą dawać razem 1');
+export const Wydarzenie = z.strictObject({
+  id: T, kategoria: T, tytul: T, tekst: T, zasieg: z.enum(['partia', 'kraj']), szansaRoczna: N, szansaTygodniowa: N.optional(), pewne: z.boolean().optional(), tylkoZLancucha: z.boolean().optional(),
+  warunki: z.array(Warunek), skutkiNaStart: z.array(Skutek), odstepTygodni: N, terminTygodni: N, opcje: z.array(Opcja).min(2).max(5), brakReakcji: z.strictObject({ opis: T, skutki: z.array(Skutek) }),
+});
+export type Wydarzenie = z.infer<typeof Wydarzenie>;
+export const Naglowki = z.strictObject({ problemGorzej: z.array(T), problemLepiej: z.array(T), problemStoi: z.array(T), partiaDobrze: z.array(T), partiaZle: z.array(T), partiaNeutralnie: z.array(T) });
+/** Kim był lider przed polityką: co daje na start. */
+export const Przeszlosc = z.strictObject({ id: T, nazwa: T, opis: T, cechy: z.record(T, N), skutki: z.array(Skutek), strukturyWRegionie: N });
+export const Nazwy = z.strictObject({ imiona: z.strictObject({ k: z.array(T), m: z.array(T) }), nazwiska: z.array(T), partie: z.record(T, z.array(T)), kolory: z.array(T) });
+
+export const NAZWY_PARAMETROW = [
+  'dniLidera', 'sztabBaza', 'pensjaSztabu', 'kosztStruktury', 'skladka', 'darowiznyTydzien', 'darowiznyAkcja', 'dryfWygasanie', 'uwagaWygasanie', 'grupaPowrot', 'termostat', 'cenaRzadzenia',
+  'grupaSila', 'antysystemSila', 'rozpoznawalnoscMin', 'rozpoznawalnoscMax', 'ruchProg', 'karaKoalicji', 'karaRoznicy', 'podpisyAkcja', 'podpisyStruktury', 'rejestracjaTygodnie', 'startNowejKasa',
+  'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu',
+] as const;
+type Nazwa = (typeof NAZWY_PARAMETROW)[number];
+const ParametryGry = z.looseObject({ uwaga: z.string() }).transform((p, ctx): Record<Nazwa, number> => {
+  const wynik = {} as Record<Nazwa, number>;
+  for (const n of NAZWY_PARAMETROW) {
+    const w = (p[n] as { wartosc?: unknown } | undefined)?.wartosc;
+    if (typeof w === 'number') wynik[n] = w;
+    else ctx.addIssue({ code: 'custom', message: `Brak parametru gry: ${n}` });
+  }
+  for (const n of Object.keys(p)) if (n !== 'uwaga' && !(NAZWY_PARAMETROW as readonly string[]).includes(n)) ctx.addIssue({ code: 'custom', message: `Nieznany parametr gry: ${n}` });
+  return wynik;
+});
+
+/** Liczby o świecie policzone przez potok danych. */
+export const DaneSwiata = z.strictObject({
+  wojewodztwa: z.array(z.strictObject({ id: T, nazwa: T })), nazwy: z.record(T, T), wskazniki: z.record(T, z.array(N)), cechy: z.record(T, z.array(N)),
+  wiek: z.array(z.array(N)), umieralnosc: z.array(N), migracja: z.array(N), urodzenia: z.array(N),
+  makro: z.record(T, z.strictObject({ start: N, miesieczneWahanie: N.optional() })),
+  podzieloneJednostki: z.record(T, z.record(T, z.record(T, N))), okregJednomandatowy: z.record(T, T), kluby: z.record(T, N),
+});
+
+export const Tresc = z.strictObject({
+  kraj: z.strictObject({
+    nazwa: T, start: T, rzad: z.record(T, N), listy: T, jednomandatowe: T, koniecKadencji: T, zbiorcza: T,
+    okregi: z.record(T, z.strictObject({ mandaty: N, nazwa: T })),
+  }),
+  reguly: ZbiorRegul, regulyPartii: ZbiorRegul, dniWolne: DniWolne, model: DaneModelu, parametryModelu: Parametry, pracownie: z.array(Pracownia), swiat: DaneSwiata,
+  linie: z.array(Linia), partie: z.array(PartiaStartowa), problemy: z.array(Problem), grupy: z.array(Grupa), fale: z.array(Fala), programy: z.array(Program), akcje: z.array(Akcja),
+  media: z.array(Medium), wydarzenia: z.array(Wydarzenie), naglowki: Naglowki, nazwy: Nazwy, przeszlosci: z.array(Przeszlosc).min(1), parametry: ParametryGry,
+}).superRefine((t, ctx) => {
+  // Każde odwołanie w treści musi do czegoś prowadzić
+  const idki = (x: readonly { id: string }[]): Set<string> => new Set(x.map((y) => y.id));
+  const zbiory = { problem: idki(t.problemy), uwaga: idki(t.problemy), grupa: idki(t.grupy), typ: new Set(t.model.typy) };
+  const os = new Set(t.model.osie);
+  const wymagaj = (ok: boolean, message: string): void => { if (!ok) ctx.addIssue({ code: 'custom', message }); };
+  const skutki = (s: readonly Skutek[], gdzie: string): void => s.forEach((x) => {
+    if (x.co === 'uwaga' || x.co === 'problem' || x.co === 'grupa' || x.co === 'typ') wymagaj(zbiory[x.co].has(x.id), `${gdzie}: nieznane ${x.co} ${x.id}`);
+    if (x.co === 'opinia') wymagaj(os.has(x.os) && (!x.typ || zbiory.typ.has(x.typ)), `${gdzie}: nieznana oś ${x.os}`);
+    if (x.co === 'wydarzenie') wymagaj(idki(t.wydarzenia).has(x.id), `${gdzie}: nieznane wydarzenie ${x.id}`);
+  });
+  for (const e of t.wydarzenia) { skutki([...e.skutkiNaStart, ...e.brakReakcji.skutki, ...e.opcje.flatMap((o) => o.wyniki.flatMap((w) => w.skutki))], e.id); }
+  for (const f of t.fale) { skutki(f.skutki, f.id); wymagaj(!f.ruch || idki(t.linie).has(f.ruch), `${f.id}: nieznana linia`); f.wyklucza.forEach((w) => wymagaj(idki(t.fale).has(w), `${f.id}: nieznana fala ${w}`)); }
+  for (const p of t.programy) { skutki(p.skutki, p.id); wymagaj(zbiory.problem.has(p.problem) && os.has(p.os), `${p.id}: zły problem lub oś`); }
+  for (const p of t.partie) wymagaj(idki(t.linie).has(p.linia) && t.model.partie.includes(p.id), `${p.id}: zła linia lub brak w modelu`);
+  for (const p of t.problemy) {
+    Object.keys(p.grupy).forEach((g) => wymagaj(zbiory.grupa.has(g), `${p.id}: nieznana grupa ${g}`));
+    Object.keys(p.sprzezenia).forEach((g) => wymagaj(zbiory.problem.has(g), `${p.id}: nieznany problem ${g}`));
+    Object.keys(p.regiony).forEach((g) => wymagaj(g in t.swiat.wskazniki, `${p.id}: nieznany wskaźnik ${g}`));
+    Object.keys(p.osie).forEach((o) => wymagaj(os.has(o), `${p.id}: nieznana oś ${o}`));
+  }
+  for (const [nazwa, lista] of Object.entries({ linie: t.linie, problemy: t.problemy, grupy: t.grupy, fale: t.fale, programy: t.programy, akcje: t.akcje, media: t.media, wydarzenia: t.wydarzenia })) wymagaj(idki(lista).size === lista.length, `${nazwa}: powtórzony identyfikator`);
+  for (const l of t.linie) wymagaj(l.rodzina in t.nazwy.partie && l.pozycje.length === os.size, `${l.id}: brak nazw partii dla rodziny albo zła liczba osi`);
+});
+export type Tresc = z.infer<typeof Tresc>;

@@ -1,0 +1,5351 @@
+[
+ {
+  "id": "drozyzna_swieta",
+  "kategoria": "gospodarka",
+  "tytul": "Paragon tygodnia",
+  "tekst": "Zdjęcie paragonu za podstawowe zakupy obiega sieć. Dziennikarze pytają wszystkie partie, co z tym zrobią.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.8,
+  "warunki": [
+   {
+    "pole": "problem.ceny",
+    "op": ">=",
+    "wartosc": 50
+   }
+  ],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "ceny",
+    "delta": 14
+   }
+  ],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Obiecaj niższe podatki na żywność",
+    "ryzyko": "Obietnica zostanie zapamiętana.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Propozycja jest prosta i nośna, choć ekonomiści pytają o koszt.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.012
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.5
+       },
+       {
+        "co": "uwaga",
+        "id": "finanse",
+        "delta": 5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Pokaż wyliczenia i plan na dwa lata",
+    "ryzyko": "Może znudzić.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Eksperci chwalą, wyborcy zapamiętują niewiele.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Wykres staje się memem, ale w dobrym sensie.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.012
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Oskarż rząd o bezczynność",
+    "ryzyko": "Działa słabiej, jeśli sam rządzisz.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Konferencja przed dyskontem trafia do wieczornych wiadomości.",
+      "skutki": [
+       {
+        "co": "rzad",
+        "delta": -1.5
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 1
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.006
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "zwolnienia",
+  "kategoria": "gospodarka",
+  "tytul": "Fabryka zapowiada zwolnienia grupowe",
+  "tekst": "Jeden z największych zakładów w regionie zwolni ponad tysiąc osób. Związkowcy zapraszają polityków pod bramę.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.6,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": 1.5
+   },
+   {
+    "co": "uwaga",
+    "id": "praca",
+    "delta": 12
+   }
+  ],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Jedź pod bramę zakładu",
+    "ryzyko": "Tłum bywa nieprzewidywalny.",
+    "wyniki": [
+     {
+      "szansa": 0.75,
+      "opis": "{lider} rozmawia z załogą dwie godziny. To widać.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.014,
+        "przyczyna": "wydarzenie"
+       },
+       {
+        "co": "grupa",
+        "id": "pracownicy",
+        "delta": 2
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.25,
+      "opis": "Część załogi gwiżdże: „Gdzie byliście wcześniej?”.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.02
+       }
+      ]
+     }
+    ],
+    "styl": "terenowy"
+   },
+   {
+    "tekst": "Zaproponuj fundusz na zmianę zawodu",
+    "ryzyko": "Mało efektowne.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rozmowy z samorządem i firmami idą powoli, ale rzeczowo.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "problem",
+        "id": "praca",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Powiedz, że państwo nie powinno ratować firm",
+    "ryzyko": "Zrazi zwalnianych.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Przedsiębiorcy kiwają głowami, związki organizują pikietę.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "grupa",
+        "id": "pracownicy",
+        "delta": -2
+       },
+       {
+        "co": "grupa",
+        "id": "przedsiebiorcy",
+        "delta": 2
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.01
+       }
+      ]
+     }
+    ],
+    "styl": "rynkowy"
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "kolejki_szpital",
+  "kategoria": "zdrowie",
+  "tytul": "Oddział zamknięty z dnia na dzień",
+  "tekst": "Szpital powiatowy zamyka porodówkę. Najbliższa jest teraz 60 km dalej.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.7,
+  "warunki": [
+   {
+    "pole": "problem.zdrowie",
+    "op": ">=",
+    "wartosc": 55
+   }
+  ],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "zdrowie",
+    "delta": 14
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -2
+   }
+  ],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zażądaj ponownego otwarcia",
+    "ryzyko": "Brakuje lekarzy, a nie decyzji.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Mieszkańcy dziękują. Dyrektor pyta, skąd wziąć anestezjologa.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "grupa",
+        "id": "male_miasta",
+        "delta": 1
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Przedstaw plan transportu i mniejszej liczby lepszych oddziałów",
+    "ryzyko": "Trudna prawda.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Lekarze popierają, burmistrzowie nie.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.006
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Reportaż pokazuje, że w sąsiednim regionie to działa.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zorganizuj zbiórkę i dyżury wolontariuszy",
+    "ryzyko": "Pomaga dziesiątkom, nie tysiącom.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Mały gest zostaje zapamiętany lokalnie.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ],
+    "styl": "terenowy"
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "awaria_pradu",
+  "kategoria": "gospodarka",
+  "tytul": "Awaria sieci: kilka powiatów bez prądu",
+  "tekst": "Po wichurze tysiące domów są bez prądu trzeci dzień.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.5,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "problem",
+    "id": "energia",
+    "delta": 2
+   },
+   {
+    "co": "uwaga",
+    "id": "energia",
+    "delta": 12
+   }
+  ],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Wyślij ludzi z partii z agregatami",
+    "ryzyko": "Może wyglądać na reklamę.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Pomoc jest prawdziwa i ludzie to doceniają.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -60000
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Zdjęcie z logo na agregacie budzi niesmak.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -60000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zażądaj wyjaśnień od operatora",
+    "ryzyko": "Bezpieczne.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Interpelacja krąży po gabinetach.",
+      "skutki": [
+       {
+        "co": "uwaga",
+        "id": "energia",
+        "delta": 6
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj przebudowę sieci",
+    "ryzyko": "Koszt w miliardach.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Temat wraca do ekspertów i na chwilę do telewizji.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "uwaga",
+        "id": "energia",
+        "delta": 8
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "powodz",
+  "kategoria": "klęski żywiołowe",
+  "tytul": "Fala powodziowa",
+  "tekst": "Rzeki przekraczają stany alarmowe. Ewakuowano kilka miejscowości.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.35,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": 4
+   },
+   {
+    "co": "uwaga",
+    "id": "srodowisko",
+    "delta": 28
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 1
+   }
+  ],
+  "odstepTygodni": 80,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zawieś kampanię i pomagaj",
+    "ryzyko": "Tracisz tydzień działań.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Działacze układają worki z piaskiem obok strażaków.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Krytykuj przygotowanie służb",
+    "ryzyko": "Teraz liczy się pomoc, a nie spór.",
+    "wyniki": [
+     {
+      "szansa": 0.4,
+      "opis": "Pytania są trafne i trzeba na nie odpowiedzieć.",
+      "skutki": [
+       {
+        "co": "rzad",
+        "delta": -3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       }
+      ]
+     },
+     {
+      "szansa": 0.6,
+      "opis": "„Nie teraz” — mówią nawet zwolennicy.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2.5
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.02
+       }
+      ]
+     }
+    ],
+    "styl": "ofensywny"
+   },
+   {
+    "tekst": "Zaproponuj wspólny fundusz odbudowy wszystkich partii",
+    "ryzyko": "Zasługi trzeba będzie dzielić.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rzadki obrazek: politycy różnych partii przy jednym stole.",
+      "skutki": [
+       {
+        "co": "polaryzacja",
+        "delta": -3
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "antysystem",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "susza",
+  "kategoria": "klęski żywiołowe",
+  "tytul": "Pęka ziemia na polach",
+  "tekst": "Trzeci tydzień bez deszczu. Rolnicy szacują straty.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": 3
+   },
+   {
+    "co": "problem",
+    "id": "rolnictwo",
+    "delta": 2
+   },
+   {
+    "co": "uwaga",
+    "id": "srodowisko",
+    "delta": 14
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -3
+   }
+  ],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Domagaj się szybkich odszkodowań",
+    "ryzyko": "Budżet jest napięty.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Na wsi mówi się o tym z uznaniem.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "rolnicy",
+        "delta": 2
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       },
+       {
+        "co": "problem",
+        "id": "finanse",
+        "delta": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Powiąż suszę ze zmianą klimatu",
+    "ryzyko": "Podzieli słuchaczy.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Młodzi udostępniają, część wsi się irytuje.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "klimat",
+        "delta": -0.04
+       },
+       {
+        "co": "uwaga",
+        "id": "srodowisko",
+        "delta": 8
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.006
+       }
+      ]
+     }
+    ],
+    "styl": "zielony"
+   },
+   {
+    "tekst": "Zwróć uwagę na małą retencję",
+    "ryzyko": "Rozsądne i nudne.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Kilka gmin prosi o szczegóły.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "import_zywnosci",
+  "kategoria": "gospodarka",
+  "tytul": "Tanie zboże i traktory na drogach",
+  "tekst": "Rolnicy blokują drogi krajowe. Domagają się ograniczenia importu żywności.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.7,
+  "warunki": [
+   {
+    "pole": "grupa.rolnicy",
+    "op": "<=",
+    "wartosc": 46
+   }
+  ],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "rolnictwo",
+    "delta": 24
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -3
+   }
+  ],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Poprzyj blokady",
+    "ryzyko": "Kierowcy będą źli.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Na blokadzie dostajesz herbatę i mikrofon.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "rolnicy",
+        "delta": 2
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "problem",
+        "id": "ceny",
+        "delta": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Skrytykuj blokady, ale poprzyj rozmowy",
+    "ryzyko": "Obie strony mogą być niezadowolone.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rozmowa trwa, traktory też.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wskaż korzyści konsumentów z tańszej żywności",
+    "ryzyko": "Na wsi tego nie zapomną.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "W miastach głosy rozsądku, na wsi kukła z Twoim nazwiskiem.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "rolnicy",
+        "delta": -3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.004
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ]
+     }
+    ],
+    "styl": "rynkowy"
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "strajk_nauczycieli",
+  "kategoria": "protesty",
+  "tytul": "Nauczyciele grożą strajkiem przed egzaminami",
+  "tekst": "Związki dają rządowi dwa tygodnie.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.4,
+  "warunki": [
+   {
+    "pole": "grupa.budzetowka",
+    "op": "<=",
+    "wartosc": 50
+   }
+  ],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "edukacja",
+    "delta": 22
+   },
+   {
+    "co": "rzad",
+    "delta": -1
+   }
+  ],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Stań po stronie nauczycieli",
+    "ryzyko": "Rodzice obawiają się o egzaminy.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "W pokojach nauczycielskich rośnie sympatia.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "budzetowka",
+        "delta": 2
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "problem",
+        "id": "finanse",
+        "delta": 0.3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Stań po stronie uczniów i egzaminów",
+    "ryzyko": "Nauczyciele poczują się zostawieni.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rodzice oddychają z ulgą.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "rodziny",
+        "delta": 2
+       },
+       {
+        "co": "grupa",
+        "id": "budzetowka",
+        "delta": -2
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj mediatora",
+    "ryzyko": "Wymaga autorytetu.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Obie strony przyjmują propozycję.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 4
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "uwaga",
+        "id": "edukacja",
+        "delta": -5
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Nikt nie odpowiada na zaproszenie.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "gornicy",
+  "kategoria": "protesty",
+  "tytul": "Górnicy jadą do Warszawy",
+  "tekst": "Plan zamykania kopalń wywołał marsz. W stolicy mają się pojawić tysiące ludzi w kaskach.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.4,
+  "warunki": [
+   {
+    "pole": "grupa.przemysl",
+    "op": "<=",
+    "wartosc": 50
+   }
+  ],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "energia",
+    "delta": 22
+   },
+   {
+    "co": "rzad",
+    "delta": -1
+   }
+  ],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Wyjdź do protestujących z poparciem",
+    "ryzyko": "Zwolennicy transformacji będą zawiedzeni.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rękaw przy rękawie z załogą. Zdjęcie obiega kraj.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "przemysl",
+        "delta": 3
+       },
+       {
+        "co": "opinia",
+        "os": "klimat",
+        "delta": 0.03
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Powiedz wprost, że kopalnie będą zamykane, i pokaż osłony",
+    "ryzyko": "Trudne spotkanie.",
+    "wyniki": [
+     {
+      "szansa": 0.55,
+      "opis": "Szacunek za odwagę, bez entuzjazmu.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 4
+       }
+      ]
+     },
+     {
+      "szansa": 0.45,
+      "opis": "Krzyk zagłusza argumenty.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Nie zabieraj głosu, obserwuj",
+    "ryzyko": "Ktoś inny zajmie to miejsce.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Temat przejmują konkurenci.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.01
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "marsz",
+  "kategoria": "protesty",
+  "tytul": "Wielki marsz w obronie wartości",
+  "tekst": "Setki tysięcy ludzi zapowiadają przyjazd. Organizatorzy zapraszają przedstawicieli partii.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.45,
+  "warunki": [
+   {
+    "pole": "polaryzacja",
+    "op": ">=",
+    "wartosc": 45
+   }
+  ],
+  "skutkiNaStart": [
+   {
+    "co": "polaryzacja",
+    "delta": 2
+   },
+   {
+    "co": "uwaga",
+    "id": "zaufanie_panstwa",
+    "delta": 10
+   }
+  ],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Przyjmij zaproszenie i przemawiaj",
+    "ryzyko": "Będziesz kojarzyć się z każdym transparentem.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Plac skanduje. Zwolennicy są gotowi na wszystko.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.05
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Obok sceny ktoś trzyma haniebny transparent. Kamera go widzi.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.03
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Weź udział bez przemówienia",
+    "ryzyko": "Umiarkowany zysk.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Kilka zdjęć, kilka rozmów.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.02
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Nie idź i wytłumacz dlaczego",
+    "ryzyko": "Twardzi zwolennicy będą rozczarowani.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Umiarkowani doceniają, że ktoś nie krzyczy.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.02
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "polaryzacja",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "afera_wewnetrzna",
+  "kategoria": "afery",
+  "tytul": "Faktury na znajomych",
+  "tekst": "Dziennikarze pytają o umowy podpisane z firmą związaną z działaczem Twojej partii.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.45,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 30,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Ujawnij wszystkie umowy",
+    "ryzyko": "Może wyjść więcej.",
+    "wyniki": [
+     {
+      "szansa": 0.65,
+      "opis": "Dokumenty pokazują bałagan, a nie przestępstwo.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.01
+       }
+      ]
+     },
+     {
+      "szansa": 0.35,
+      "opis": "W papierach jest też druga firma.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.035
+       },
+       {
+        "co": "wydarzenie",
+        "id": "afera_ciag_dalszy",
+        "zaTygodni": 4,
+        "szansa": 0.6
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zawieś działacza",
+    "ryzyko": "Lokalne struktury mogą się obrazić.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Szybka decyzja ucina temat w tydzień.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.008
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaprzecz i zaatakuj dziennikarzy",
+    "ryzyko": "Ryzyko, że sprawa urośnie.",
+    "wyniki": [
+     {
+      "szansa": 0.4,
+      "opis": "Zwolennicy wierzą, temat gaśnie.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.01
+       }
+      ]
+     },
+     {
+      "szansa": 0.6,
+      "opis": "Pojawia się nagranie. Zaprzeczenie wygląda fatalnie.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -6
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.05
+       },
+       {
+        "co": "wydarzenie",
+        "id": "afera_ciag_dalszy",
+        "zaTygodni": 3,
+        "szansa": 0.8
+       }
+      ]
+     }
+    ],
+    "styl": "ofensywny"
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie trwa tydzień, a artykułów jest coraz więcej.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -4
+    },
+    {
+     "co": "poparcie",
+     "kto": "gracz",
+     "sila": -0.03
+    },
+    {
+     "co": "wydarzenie",
+     "id": "afera_ciag_dalszy",
+     "zaTygodni": 4,
+     "szansa": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "afera_ciag_dalszy",
+  "kategoria": "afery",
+  "tytul": "Afera wraca: prokuratura wszczyna śledztwo",
+  "tekst": "Sprawa umów, o którą pytali dziennikarze, trafiła do prokuratury.",
+  "zasieg": "partia",
+  "szansaRoczna": 0,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 20,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Przeproś i zwróć pieniądze",
+    "ryzyko": "Kosztuje, ale zamyka sprawę.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "„Zawiedliśmy” to słowo, które rzadko pada w polityce.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -900000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.012
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Mów o sprawie politycznej",
+    "ryzyko": "Część ludzi uwierzy.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Twardy elektorat się mobilizuje, reszta odchodzi.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.03
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.03
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Kolejny świadek zmienia zeznania.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -7
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.05
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Oddaj sprawę zewnętrznemu audytorowi",
+    "ryzyko": "Wynik poznasz za kilka tygodni.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Audyt oczyszcza kierownictwo.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 5
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -250000
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Audyt potwierdza nieprawidłowości.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.02
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -250000
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  },
+  "tylkoZLancucha": true
+ },
+ {
+  "id": "afera_rzadowa",
+  "kategoria": "afery",
+  "tytul": "Nagrania z gabinetu ministra",
+  "tekst": "Do redakcji trafiły nagrania rozmów o obsadzaniu stanowisk w państwowych spółkach.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "rzad",
+    "delta": -3
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 3
+   },
+   {
+    "co": "uwaga",
+    "id": "zaufanie_panstwa",
+    "delta": 26
+   },
+   {
+    "co": "antysystem",
+    "delta": 2
+   }
+  ],
+  "odstepTygodni": 40,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zażądaj dymisji ministra",
+    "ryzyko": "Jeśli rządzisz, uderzasz w swoich.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Żądanie trafia na pierwsze strony.",
+      "skutki": [
+       {
+        "co": "rzad",
+        "delta": -3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.012
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj ustawę o konkursach w spółkach",
+    "ryzyko": "Zwiąże ręce także Tobie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Organizacje strażnicze chwalą projekt.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "problem",
+        "id": "zaufanie_panstwa",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Apeluj o spokój do wyjaśnienia sprawy",
+    "ryzyko": "Może wyglądać na krycie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Głos rozsądku albo głos układu, zależy kto słucha.",
+      "skutki": [
+       {
+        "co": "polaryzacja",
+        "delta": -1
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "haki",
+  "kategoria": "afery",
+  "tytul": "Anonimowa koperta",
+  "tekst": "Na biurku {lider} leży koperta z kompromitującymi materiałami o konkurencie. Nadawca nieznany.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.3,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 60,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zniszcz materiały i milcz",
+    "ryzyko": "Nikt się nie dowie. Nadawca może wysłać drugą kopertę komu innemu.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Sprawa znika. Ty śpisz spokojnie.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Przekaż materiały służbom",
+    "ryzyko": "Wolno i bez rozgłosu.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Urzędnik spisuje protokół. Po kilku miesiącach ktoś o tym wspomni.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Podrzuć materiały dziennikarzom",
+    "ryzyko": "Jeśli wyjdzie na jaw, zapłacisz Ty.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Rywal ma bardzo zły tydzień.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "najblizszy_rywal",
+        "sila": -0.04
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 3
+       },
+       {
+        "co": "antysystem",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Redakcja opisuje także to, skąd ma materiały.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "najblizszy_rywal",
+        "sila": -0.02
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -8
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.04
+       },
+       {
+        "co": "wydarzenie",
+        "id": "afera_ciag_dalszy",
+        "zaTygodni": 5,
+        "szansa": 0.3
+       }
+      ]
+     }
+    ],
+    "styl": "ofensywny"
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "darczynca",
+  "kategoria": "afery",
+  "tytul": "Hojny darczyńca",
+  "tekst": "Znany biznesmen zbierze dla Ciebie wpłaty od pracowników. Prosi tylko o „otwarte drzwi”.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Odmów",
+    "ryzyko": "Kasa zostaje, jaka była.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Zaproszenie na golfa się nie powtórzy.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Przyjmij pod warunkiem pełnej jawności",
+    "ryzyko": "Mniej pieniędzy, mniej kłopotów.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Lista wpłat trafia do internetu, zanim ktoś o nią zapyta.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": 500000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Przyjmij wszystko",
+    "ryzyko": "Komisja wyborcza może zapytać, kto naprawdę zapłacił.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Konto rośnie, nikt nie pyta.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": 2200000
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Pracownicy mówią dziennikarzom, że zwrócono im pieniądze.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": 2200000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -7
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.04
+       },
+       {
+        "co": "wydarzenie",
+        "id": "kontrola_pkw",
+        "zaTygodni": 6,
+        "szansa": 0.8
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "kontrola_pkw",
+  "kategoria": "afery",
+  "tytul": "Komisja wyborcza pyta o wpłaty",
+  "tekst": "Państwowa Komisja Wyborcza wzywa partię do wyjaśnienia pochodzenia pieniędzy.",
+  "zasieg": "partia",
+  "szansaRoczna": 0,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zwróć zakwestionowane środki",
+    "ryzyko": "Boli, ale ratuje subwencję.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Komisja przyjmuje sprawozdanie z zastrzeżeniami.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -2600000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Walcz w sądzie",
+    "ryzyko": "Wynik niepewny.",
+    "wyniki": [
+     {
+      "szansa": 0.45,
+      "opis": "Sąd przyznaje Ci rację.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -300000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "szansa": 0.55,
+      "opis": "Sprawozdanie odrzucone. Kwota do zwrotu rośnie.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -4200000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.02
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  },
+  "tylkoZLancucha": true
+ },
+ {
+  "id": "bunt_regionu",
+  "kategoria": "wnętrze partii",
+  "tytul": "Region stawia ultimatum",
+  "tekst": "Szefowie jednego z regionów grożą odejściem, jeśli nie dostaną lepszych miejsc na listach.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.6,
+  "warunki": [
+   {
+    "pole": "partia.struktury",
+    "op": ">=",
+    "wartosc": 15
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 30,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Ustąp",
+    "ryzyko": "Inni też się zgłoszą.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Region wraca do pracy. Pozostałe patrzą i liczą.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Postaw na swoim",
+    "ryzyko": "Część działaczy odejdzie.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Kończy się na groźbach.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Odchodzi kilkudziesięciu ludzi i dwa biura.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": -4
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.02
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj prawybory",
+    "ryzyko": "Nie wiadomo, kto wygra.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Prawybory ożywiają partię i męczą sztab.",
+      "skutki": [
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": 3
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -120000
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "mlodziowka",
+  "kategoria": "wnętrze partii",
+  "tytul": "Młodzieżówka publikuje własny program",
+  "tekst": "Młodzi działacze ogłosili postulaty dalej idące niż linia partii.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.45,
+  "warunki": [
+   {
+    "pole": "partia.czlonkowie",
+    "op": ">=",
+    "wartosc": 2000
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Przyjmij część postulatów",
+    "ryzyko": "Starsi będą narzekać.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Młodzi czują się słuchani.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "mlodzi",
+        "delta": 0.5
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Upomnij młodzież",
+    "ryzyko": "Zniechęcisz najaktywniejszych.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Kilka osób oddaje legitymacje.",
+      "skutki": [
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": -2
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.01
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Potraktuj to jako głos w dyskusji",
+    "ryzyko": "Nikogo nie zadowoli w pełni.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Dyskusja trwa i to nawet ciekawa.",
+      "skutki": [
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "rywal_wewnetrzny",
+  "kategoria": "wnętrze partii",
+  "tytul": "Ktoś inny chce prowadzić partię",
+  "tekst": "Popularna postać z partii mówi w wywiadzie, że „czas na nową energię”.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.4,
+  "warunki": [
+   {
+    "pole": "partia.lider",
+    "op": "<=",
+    "wartosc": 58
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 40,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zaproponuj stanowisko w sztabie",
+    "ryzyko": "Rywal zostaje blisko.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Uścisk dłoni przed kamerami wygląda prawie szczerze.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.015
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.005
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zwołaj kongres i poproś o zaufanie",
+    "ryzyko": "Możesz przegrać twarz.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Kongres kończy się owacją.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 4
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.03
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -200000
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Wygrana jest tak niska, że wygląda jak porażka.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.02
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -200000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Usuń z partii",
+    "ryzyko": "Ryzyko rozłamu.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Reszta milknie.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": -2
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Odchodzą kolejni.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": -6
+       },
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": -8
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.02
+       }
+      ]
+     }
+    ],
+    "styl": "radykalny"
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "transfer",
+  "kategoria": "wnętrze partii",
+  "tytul": "Rozmowa o transferze",
+  "tekst": "Rozpoznawalny samorządowiec daje do zrozumienia, że mógłby przejść do {partia}.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.6,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 20,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zaproponuj wysokie miejsce na liście",
+    "ryzyko": "Obecni kandydaci będą źli.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Nowa twarz przyciąga media i lokalnych wyborców.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.012
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.008
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproś do współpracy bez obietnic",
+    "ryzyko": "Może wybrać kogo innego.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Zgadza się na próbę.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Tydzień później ogłasza start z inną partią.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Podziękuj",
+    "ryzyko": "Nic nie ryzykujesz.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Struktury doceniają lojalność.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.008
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "list_kobiet",
+  "kategoria": "wnętrze partii",
+  "tytul": "Spór o miejsca kobiet na listach",
+  "tekst": "Działaczki pytają, dlaczego większość pierwszych miejsc przypada mężczyznom.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Ustal równy podział pierwszych miejsc",
+    "ryzyko": "Część mężczyzn straci pozycje.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Zmiana jest zauważona, a w partii trwa liczenie szans.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.012
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.008
+       },
+       {
+        "co": "opinia",
+        "os": "swiatopoglad",
+        "delta": -0.02
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zostaw decyzję regionom",
+    "ryzyko": "Każdy region zrobi inaczej.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Sprawa rozchodzi się po kraju i traci impet.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.005
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Powiedz, że liczą się tylko wyniki",
+    "ryzyko": "Działaczki zapamiętają.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Jedni biją brawo, inne pakują biurka.",
+      "skutki": [
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": -1.5
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.004
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "zdrowie_lidera",
+  "kategoria": "prywatne życie lidera",
+  "tytul": "Badania kontrolne",
+  "tekst": "Lekarz zaleca {lider} dwa tygodnie odpoczynku. Kalendarz jest pełny.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.35,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Odpocznij i powiedz o tym otwarcie",
+    "ryzyko": "Tracisz tempo.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Życzenia zdrowia przychodzą nawet od rywali.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2.5
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.01
+       },
+       {
+        "co": "dni",
+        "delta": -3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Pracuj dalej",
+    "ryzyko": "Organizm wystawi rachunek.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Nikt niczego nie zauważa.",
+      "skutki": []
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Zasłabnięcie na konferencji trafia do wszystkich mediów.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "dni",
+        "delta": -5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zniknij bez wyjaśnień",
+    "ryzyko": "Plotki pojawią się od razu.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Portale zgadują, gdzie jest lider.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1.5
+       },
+       {
+        "co": "dni",
+        "delta": -3
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "stare_zdjecie",
+  "kategoria": "prywatne życie lidera",
+  "tytul": "Zdjęcie sprzed lat",
+  "tekst": "W sieci krąży zdjęcie {lider} z bardzo studenckiej imprezy.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zażartuj z siebie",
+    "ryzyko": "Zależy od wyczucia.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "„Fryzury też żałuję”. Internet jest zachwycony.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Żart nie wychodzi.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zignoruj",
+    "ryzyko": "Rozejdzie się po kościach albo nie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Po trzech dniach nikt nie pamięta.",
+      "skutki": [
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zagroź pozwami",
+    "ryzyko": "Efekt odwrotny do zamierzonego.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Teraz zdjęcie widzieli już wszyscy.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 4
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "majatek",
+  "kategoria": "prywatne życie lidera",
+  "tytul": "Pytania o majątek",
+  "tekst": "Dziennikarze porównują oświadczenie majątkowe {lider} z księgami wieczystymi.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.3,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Pokaż wszystkie dokumenty",
+    "ryzyko": "Trochę wstydu, dużo spokoju.",
+    "wyniki": [
+     {
+      "szansa": 0.8,
+      "opis": "Brakowało jednej działki, sprawa wyjaśniona.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.2,
+      "opis": "Brakuje znacznie więcej.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -6
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.03
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Powołaj się na prywatność rodziny",
+    "ryzyko": "Połowa ludzi zrozumie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Pytania nie znikają, ale cichną.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wyzwij wszystkich liderów do ujawnienia majątków",
+    "ryzyko": "Ty też musisz.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Przez tydzień to inni się tłumaczą.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "uwaga",
+        "id": "zaufanie_panstwa",
+        "delta": 8
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "falszywe_nagranie",
+  "kategoria": "media",
+  "tytul": "Fałszywe nagranie",
+  "tekst": "W sieci pojawiło się nagranie, na którym {lider} rzekomo obraża emerytów. Głos wygenerowała maszyna.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.5,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 40,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Natychmiast opublikuj dowody fałszerstwa",
+    "ryzyko": "Część ludzi i tak uwierzy.",
+    "wyniki": [
+     {
+      "szansa": 0.75,
+      "opis": "Dziennikarze potwierdzają fałszerstwo.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "uwaga",
+        "id": "technologia",
+        "delta": 8
+       }
+      ]
+     },
+     {
+      "szansa": 0.25,
+      "opis": "Sprostowanie dociera do co dziesiątego widza.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.015
+       },
+       {
+        "co": "uwaga",
+        "id": "technologia",
+        "delta": 8
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zgłoś sprawę na policję i milcz",
+    "ryzyko": "Długo to potrwa.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Nagranie krąży jeszcze tydzień.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.02
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Odpowiedz własnym fałszywym nagraniem rywala",
+    "ryzyko": "Granica zostanie przekroczona.",
+    "wyniki": [
+     {
+      "szansa": 0.3,
+      "opis": "Śmiech w sieci, nikt nie szuka autora.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "najblizszy_rywal",
+        "sila": -0.015
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "szansa": 0.7,
+      "opis": "Autor odnaleziony po dwóch dniach.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -7
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.03
+       }
+      ]
+     }
+    ],
+    "styl": "radykalny"
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "wpadka",
+  "kategoria": "media",
+  "tytul": "Włączony mikrofon",
+  "tekst": "Po konferencji mikrofon nagrał, co {lider} naprawdę myśli o wyborcach z mniejszych miast.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.35,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 40,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Przeproś od razu",
+    "ryzyko": "Przyznajesz, że słowa padły.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Przeprosiny brzmią szczerze. Rysa zostaje mniejsza.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1.5
+       },
+       {
+        "co": "grupa",
+        "id": "male_miasta",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Tłumacz, że to wyrwane z kontekstu",
+    "ryzyko": "Kontekst też jest nagrany.",
+    "wyniki": [
+     {
+      "szansa": 0.35,
+      "opis": "Pełne nagranie rzeczywiście łagodzi sprawę.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "szansa": 0.65,
+      "opis": "Pełne nagranie jest gorsze.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -5
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.02
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Jedź tam i wysłuchaj ludzi",
+    "ryzyko": "Będzie nieprzyjemnie.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Po trzech godzinach ktoś podaje rękę.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "grupa",
+        "id": "male_miasta",
+        "delta": 0.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Gwizdy na żywo w trzech stacjach.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -3
+       }
+      ]
+     }
+    ],
+    "styl": "terenowy"
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "viral",
+  "kategoria": "sprawy zabawne i absurdalne",
+  "tytul": "Kot na konferencji",
+  "tekst": "Podczas poważnej konferencji {lider} na pulpit wskakuje kot. Film ma cztery miliony odsłon.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.35,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Adoptuj kota",
+    "ryzyko": "Zostaje na długo.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Kot dostaje własny profil. Ma więcej obserwujących niż partia.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Użyj filmu do rozmowy o schroniskach",
+    "ryzyko": "Łagodny temat.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Schroniska dziękują, poważni komentatorzy wzdychają.",
+      "skutki": [
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Mów tylko o ustawie, o której była konferencja",
+    "ryzyko": "Nikt o niej nie napisze.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Nikt o niej nie napisał.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "pierogi",
+  "kategoria": "sprawy zabawne i absurdalne",
+  "tytul": "Wojna o pierogi",
+  "tekst": "{lider} mówi na festynie, że najlepsze pierogi są z jagodami. Połowa kraju jest oburzona.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.3,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zorganizuj wielką degustację",
+    "ryzyko": "Kuchnia łączy albo dzieli.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Festyn staje się wydarzeniem tygodnia.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -40000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wycofaj się: ruskie są najlepsze",
+    "ryzyko": "Zmiana zdania w ważnej sprawie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "„Nawet w pierogach zmienia poglądy” — pisze konkurencja.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj komisję śledczą do spraw farszu",
+    "ryzyko": "Żart może się udać.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Śmieją się nawet przeciwnicy.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2.5
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "polaryzacja",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Ktoś potraktował to poważnie.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "influencer",
+  "kategoria": "media",
+  "tytul": "Zaproszenie do popularnego twórcy",
+  "tekst": "Twórca z trzema milionami widzów proponuje trzygodzinną rozmowę bez cięć.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.6,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 26,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Przyjmij",
+    "ryzyko": "Trzy godziny to dużo czasu na błąd.",
+    "wyniki": [
+     {
+      "szansa": 0.65,
+      "opis": "Młodzi widzowie słyszą Cię po raz pierwszy bez krzyku.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.02,
+        "wiek": [
+         2.2,
+         1.4,
+         0.5,
+         0.1
+        ]
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 6
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "szansa": 0.35,
+      "opis": "Jedno zdanie z drugiej godziny żyje własnym życiem.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wyślij młodszego działacza",
+    "ryzyko": "Mniejszy zysk, mniejsze ryzyko.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rozmowa wypada świeżo.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008,
+        "wiek": [
+         2,
+         1.2,
+         0.5,
+         0.1
+        ]
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Odmów",
+    "ryzyko": "Zaproszą kogoś innego.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Zaproszenie przyjmuje rywal.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "najblizszy_rywal",
+        "sila": 0.008,
+        "wiek": [
+         2,
+         1.2,
+         0.5,
+         0.1
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "incydent_granica",
+  "kategoria": "bezpieczeństwo",
+  "tytul": "Incydent na granicy",
+  "tekst": "Wojsko zatrzymało grupę, która próbowała siłą przekroczyć granicę. Jest ranny żołnierz.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.55,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "migracja",
+    "delta": 24
+   },
+   {
+    "co": "problem",
+    "id": "migracja",
+    "delta": 2
+   },
+   {
+    "co": "problem",
+    "id": "obronnosc",
+    "delta": 1
+   }
+  ],
+  "odstepTygodni": 26,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Domagaj się zaostrzenia ochrony",
+    "ryzyko": "Organizacje pomocowe zaprotestują.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Ton jest stanowczy. Mundurowi dziękują.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "migracja",
+        "delta": 0.03
+       },
+       {
+        "co": "grupa",
+        "id": "mundurowi",
+        "delta": 1
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Domagaj się ochrony granicy i procedur zgodnych z prawem",
+    "ryzyko": "Trudno zmieścić w jednym zdaniu.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Prawnicy chwalą, nagłówki skracają.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zwróć uwagę na los uwięzionych ludzi",
+    "ryzyko": "Narażasz się na ostre ataki.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Część wyborców jest poruszona, część wściekła.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "migracja",
+        "delta": -0.03
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.006
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.01
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "sabotaz",
+  "kategoria": "bezpieczeństwo",
+  "tytul": "Pożar w magazynie: podejrzenie sabotażu",
+  "tekst": "Służby mówią o zleceniu z zagranicy. Nikt nie zginął.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "obronnosc",
+    "delta": 26
+   },
+   {
+    "co": "problem",
+    "id": "obronnosc",
+    "delta": 4
+   }
+  ],
+  "odstepTygodni": 30,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zaproponuj wspólne stanowisko wszystkich partii",
+    "ryzyko": "Nie wszyscy podpiszą.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Podpisy zbierają się powoli, ale się zbierają.",
+      "skutki": [
+       {
+        "co": "polaryzacja",
+        "delta": -3
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zażądaj dymisji szefa służb",
+    "ryzyko": "W kryzysie to ryzykowne.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Okazuje się, że ostrzeżenia były.",
+      "skutki": [
+       {
+        "co": "rzad",
+        "delta": -3
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.012
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Służby łapią sprawców następnego dnia.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2.5
+       }
+      ]
+     }
+    ],
+    "styl": "ofensywny"
+   },
+   {
+    "tekst": "Zaproponuj program obrony cywilnej",
+    "ryzyko": "Kosztowny.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Gminy pytają o pieniądze i szkolenia.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "uwaga",
+        "id": "obronnosc",
+        "delta": 5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "rozmowy_pokojowe",
+  "kategoria": "sprawy międzynarodowe",
+  "tytul": "Rozmowy o zawieszeniu broni za wschodnią granicą",
+  "tekst": "Wielkie stolice negocjują. Polska nie siedzi przy stole.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.35,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "obronnosc",
+    "delta": 18
+   },
+   {
+    "co": "problem",
+    "id": "obronnosc",
+    "delta": -2
+   }
+  ],
+  "odstepTygodni": 40,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Poprzyj warunki strony napadniętej",
+    "ryzyko": "Część wyborców chce szybkiego końca.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Jasne stanowisko w niejasnym czasie.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "ukraina",
+        "delta": -0.03
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Mów przede wszystkim o interesie Polski",
+    "ryzyko": "Sojusznicy mogą się dziwić.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Zdanie trafia w nastrój wielu domów.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "ukraina",
+        "delta": 0.03
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Domagaj się miejsca Polski przy stole",
+    "ryzyko": "Łatwo powiedzieć.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Wszyscy się zgadzają, nic z tego nie wynika.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.005
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "dyrektywa",
+  "kategoria": "UE",
+  "tytul": "Bruksela proponuje nowe normy",
+  "tekst": "Projekt przepisów podniesie koszty ogrzewania części domów, a innym da dopłaty.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.55,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "energia",
+    "delta": 14
+   },
+   {
+    "co": "uwaga",
+    "id": "srodowisko",
+    "delta": 8
+   }
+  ],
+  "odstepTygodni": 26,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zapowiedz sprzeciw",
+    "ryzyko": "Pieniądze mogą przepaść.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "„Nie pozwolimy” brzmi mocno w każdym wydaniu wiadomości.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "europa",
+        "delta": 0.03
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.01
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Poprzyj i pokaż, kto dostanie dopłaty",
+    "ryzyko": "Liczby nie zawsze przekonują.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Samorządy pytają o szczegóły.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "europa",
+        "delta": -0.02
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj poprawki i dłuższe terminy",
+    "ryzyko": "Kompromis nie ma fanów.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Europosłowie dostają konkretną listę.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "fundusze",
+  "kategoria": "UE",
+  "tytul": "Spór o unijne pieniądze",
+  "tekst": "Część wypłat się opóźnia. Samorządy wstrzymują inwestycje.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "transport",
+    "delta": 8
+   },
+   {
+    "co": "uwaga",
+    "id": "finanse",
+    "delta": 8
+   }
+  ],
+  "odstepTygodni": 30,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Obwiń rząd o bałagan",
+    "ryzyko": "Jeśli rządzisz, uderza w Ciebie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Burmistrzowie dostarczają przykładów.",
+      "skutki": [
+       {
+        "co": "rzad",
+        "delta": -2
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Obwiń Komisję",
+    "ryzyko": "Zadziała na część wyborców.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Temat suwerenności wraca na pierwsze strony.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "europa",
+        "delta": 0.03
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj pomost z budżetu krajowego",
+    "ryzyko": "Dziura budżetowa urośnie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Samorządowcy oddychają z ulgą.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "problem",
+        "id": "finanse",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "smieci",
+  "kategoria": "samorząd",
+  "tytul": "Wysypisko, którego nikt nie chce",
+  "tekst": "Mieszkańcy trzech gmin blokują budowę sortowni. Pytają, gdzie są politycy.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.45,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Stań z mieszkańcami",
+    "ryzyko": "Śmieci gdzieś muszą trafić.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Budowa wstrzymana, problem przesunięty.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "problem",
+        "id": "srodowisko",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj rekompensaty dla gmin",
+    "ryzyko": "Zostaniesz oskarżony o kupowanie zgody.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Dwie z trzech gmin się zgadzają.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "„Nie jesteśmy na sprzedaż” — transparent wisi na ratuszu.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Odeślij sprawę do samorządu",
+    "ryzyko": "Prawidłowo i zimno.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Mieszkańcy zapamiętają, że nie przyjechałeś lub nie przyjechałaś.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "prezydent_miasta",
+  "kategoria": "samorząd",
+  "tytul": "Popularny prezydent miasta szuka partnera",
+  "tekst": "Prezydent dużego miasta chce poprzeć w wyborach jedną z partii.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 40,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zaoferuj wspólny program dla miast",
+    "ryzyko": "Wieś zapyta, co z nią.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Wspólna konferencja w pełnym słońcu.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.016
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Wybiera neutralność.",
+      "skutki": []
+     }
+    ]
+   },
+   {
+    "tekst": "Zaoferuj miejsce na liście jego ludziom",
+    "ryzyko": "Struktury będą kręcić nosem.",
+    "wyniki": [
+     {
+      "szansa": 0.75,
+      "opis": "Umowa zawarta.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.014
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.008
+       }
+      ]
+     },
+     {
+      "szansa": 0.25,
+      "opis": "Druga strona chce więcej.",
+      "skutki": []
+     }
+    ]
+   },
+   {
+    "tekst": "Nie zabiegaj",
+    "ryzyko": "Zrobi to ktoś inny.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Poparcie dostaje ktoś inny.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "najblizszy_rywal",
+        "sila": 0.008
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "mieszkania_patodeweloper",
+  "kategoria": "gospodarka",
+  "tytul": "Kawalerka 12 metrów za pół miliona",
+  "tekst": "Ogłoszenie z łóżkiem nad kuchenką wywołuje burzę.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.6,
+  "warunki": [
+   {
+    "pole": "problem.mieszkania",
+    "op": ">=",
+    "wartosc": 55
+   }
+  ],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "mieszkania",
+    "delta": 24
+   }
+  ],
+  "odstepTygodni": 26,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zapowiedz normy i kary",
+    "ryzyko": "Deweloperzy ostrzegą przed wzrostem cen.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Najemcy klaszczą.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "najemcy",
+        "delta": 2
+       },
+       {
+        "co": "opinia",
+        "os": "gospodarka",
+        "delta": -0.02
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj więcej gruntów pod budowę",
+    "ryzyko": "Efekt po latach.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Ekonomiści się zgadzają, internet mniej.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "przedsiebiorcy",
+        "delta": 1
+       },
+       {
+        "co": "opinia",
+        "os": "gospodarka",
+        "delta": 0.02
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj budowę mieszkań na wynajem",
+    "ryzyko": "Skąd pieniądze?",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Pytanie o koszt wraca w każdym wywiadzie.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "mlodzi",
+        "delta": 1.5
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.012
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "spis_ludnosci",
+  "kategoria": "społeczeństwo",
+  "tytul": "Najmniej urodzeń w historii",
+  "tekst": "Nowe dane pokazują kolejny rekordowo niski rok.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "demografia",
+    "delta": 24
+   }
+  ],
+  "odstepTygodni": 48,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Mów o żłobkach i pracy kobiet",
+    "ryzyko": "Tradycjonaliści odpowiedzą.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rozmowa schodzi na konkrety.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "swiatopoglad",
+        "delta": -0.02
+       },
+       {
+        "co": "grupa",
+        "id": "rodziny",
+        "delta": 1
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Mów o wsparciu rodziny i wartościach",
+    "ryzyko": "Liberałowie odpowiedzą.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rozmowa schodzi na zasady.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "swiatopoglad",
+        "delta": 0.02
+       },
+       {
+        "co": "grupa",
+        "id": "kosciol",
+        "delta": 1
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Mów o migracji zarobkowej jako części rozwiązania",
+    "ryzyko": "Najbardziej ryzykowna odpowiedź.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Pracodawcy kiwają głowami, telefony w studiu się urywają.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "migracja",
+        "delta": -0.03
+       },
+       {
+        "co": "grupa",
+        "id": "przedsiebiorcy",
+        "delta": 1.5
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": -0.004
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "przestepstwo",
+  "kategoria": "bezpieczeństwo",
+  "tytul": "Brutalne przestępstwo wstrząsa krajem",
+  "tekst": "Opinia publiczna żąda odpowiedzi.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.4,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "bezpieczenstwo_wew",
+    "delta": 28
+   },
+   {
+    "co": "problem",
+    "id": "bezpieczenstwo_wew",
+    "delta": 3
+   }
+  ],
+  "odstepTygodni": 30,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zapowiedz surowsze kary",
+    "ryzyko": "Prawnicy wskażą, że nie w tym problem.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Gniew znajduje ujście.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "opinia",
+        "os": "swiatopoglad",
+        "delta": 0.02
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Poproś o niewykorzystywanie tragedii",
+    "ryzyko": "Możesz oddać pole innym.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rodzina ofiary dziękuje za te słowa.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "polaryzacja",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Mów o brakach w policji i opiece psychiatrycznej",
+    "ryzyko": "Trudny przekaz.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Eksperci pogłębiają temat w kolejnych dniach.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "uwaga",
+        "id": "zdrowie",
+        "delta": 5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "zdjecie_szkoly",
+  "kategoria": "społeczeństwo",
+  "tytul": "Spór o lekcje w szkołach",
+  "tekst": "Rodzice z dwóch stron konfliktu spotykają się pod kuratorium.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.45,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "edukacja",
+    "delta": 16
+   }
+  ],
+  "odstepTygodni": 26,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Poprzyj stronę, której bliżej do Twojego programu",
+    "ryzyko": "Druga strona się zmobilizuje.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Zwolennicy wiedzą, na czym stoją.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.025
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj wybór dla rodziców",
+    "ryzyko": "Obie strony chcą wygrać, a nie wybierać.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Spór cichnie, choć nie znika.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "polaryzacja",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zajmij się dachem w tej szkole",
+    "ryzyko": "Brzmi jak unik, ale dach naprawdę przecieka.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Dyrektorka płacze ze szczęścia.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -30000
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "ksiadz",
+  "kategoria": "społeczeństwo",
+  "tytul": "List biskupów o wyborach",
+  "tekst": "List czytany w niedzielę można zrozumieć jako poparcie dla części partii.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.3,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "uwaga",
+    "id": "edukacja",
+    "delta": 4
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 1
+   }
+  ],
+  "odstepTygodni": 48,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zaapeluj o rozdział Kościoła i polityki",
+    "ryzyko": "Wierzący mogą poczuć się urażeni.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Dyskusja o granicach trwa tydzień.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "swiatopoglad",
+        "delta": -0.02
+       },
+       {
+        "co": "grupa",
+        "id": "kosciol",
+        "delta": -1.5
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.012
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Podziękuj za głos w ważnej sprawie",
+    "ryzyko": "Świeccy wyborcy się skrzywią.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Serdeczne spotkanie w kurii.",
+      "skutki": [
+       {
+        "co": "opinia",
+        "os": "swiatopoglad",
+        "delta": 0.02
+       },
+       {
+        "co": "grupa",
+        "id": "kosciol",
+        "delta": 1.5
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.012
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Nie komentuj kazań",
+    "ryzyko": "Bezpieczne.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Dziennikarze szybko tracą zainteresowanie.",
+      "skutki": []
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "debata_zaproszenie",
+  "kategoria": "media",
+  "tytul": "Zaproszenie na debatę liderów",
+  "tekst": "Telewizje chcą debaty wszystkich liderów.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0,
+  "warunki": [
+   {
+    "pole": "dniDoWyborow",
+    "op": "<=",
+    "wartosc": 42
+   },
+   {
+    "pole": "dniDoWyborow",
+    "op": ">=",
+    "wartosc": 10
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 200,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Przygotuj się i idź",
+    "ryzyko": "Liczą się cechy lidera.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "",
+      "skutki": [
+       {
+        "co": "debata",
+        "przygotowanie": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Idź bez przygotowania, trwa objazd",
+    "ryzyko": "Oszczędzasz czas, ryzykujesz więcej.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "",
+      "skutki": [
+       {
+        "co": "debata",
+        "przygotowanie": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Odmów udziału",
+    "ryzyko": "Puste krzesło też mówi.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Kamera co kwadrans pokazuje puste miejsce.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.03
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Puste krzesło opisują wszystkie redakcje.",
+   "skutki": [
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": -3
+    },
+    {
+     "co": "mobilizacja",
+     "kto": "gracz",
+     "sila": -0.03
+    },
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -2
+    }
+   ]
+  },
+  "pewne": true
+ },
+ {
+  "id": "proces_wyborczy",
+  "kategoria": "kampania",
+  "tytul": "Pozew w trybie wyborczym",
+  "tekst": "Konkurent żąda sprostowania słów {lider} z ostatniego wiecu. Sąd ma 24 godziny.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.0,
+  "warunki": [
+   {
+    "pole": "faza",
+    "op": "=",
+    "wartosc": "kampania"
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 8,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Sprostuj od razu",
+    "ryzyko": "Przyznajesz się do błędu.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Jedno zdanie sprostowania i dalej.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Broń się w sądzie",
+    "ryzyko": "Pół na pół.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Sąd oddala pozew.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.006
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Nakaz sprostowania i przeprosin w telewizji.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1.5
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -150000
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  },
+  "szansaTygodniowa": 0.08
+ },
+ {
+  "id": "zniszczone_plakaty",
+  "kategoria": "kampania",
+  "tytul": "Pocięte plakaty",
+  "tekst": "W kilku miastach ktoś zniszczył Twoje banery.",
+  "zasieg": "partia",
+  "szansaRoczna": 0,
+  "warunki": [
+   {
+    "pole": "faza",
+    "op": "=",
+    "wartosc": "kampania"
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 12,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Powieś nowe z hasłem „Wrócimy”",
+    "ryzyko": "Koszt.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Hasło się przyjmuje.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -70000
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.015
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zgłoś i zapomnij",
+    "ryzyko": "Zwyczajna sprawa.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Policja prowadzi czynności.",
+      "skutki": []
+     }
+    ]
+   },
+   {
+    "tekst": "Oskarż konkretnego rywala",
+    "ryzyko": "Nie masz dowodów.",
+    "wyniki": [
+     {
+      "szansa": 0.3,
+      "opis": "Sprawcą okazuje się jego działacz.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "najblizszy_rywal",
+        "sila": -0.015
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.02
+       }
+      ]
+     },
+     {
+      "szansa": 0.7,
+      "opis": "Sprawcą okazuje się znudzony nastolatek.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2.5
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.5
+       }
+      ]
+     }
+    ],
+    "styl": "ofensywny"
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  },
+  "szansaTygodniowa": 0.06
+ },
+ {
+  "id": "sondaz_zly",
+  "kategoria": "kampania",
+  "tytul": "Fatalny sondaż na pierwszej stronie",
+  "tekst": "Jedna z pracowni daje {partia} wynik dużo gorszy od pozostałych. Działacze dzwonią z pytaniami.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.5,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 26,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Pokaż średnią wszystkich badań",
+    "ryzyko": "Trzeba mówić prawdę także przy dobrych wynikach.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Spokój wraca w dwa dni.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.005
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaatakuj pracownię",
+    "ryzyko": "Wyjdzie na to, że boli.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Zwolennicy się śmieją, dziennikarze nie.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wykorzystaj to do mobilizacji",
+    "ryzyko": "„Każdy głos się liczy”.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Wolontariuszy przybywa.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.02
+       },
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "rocznica",
+  "kategoria": "społeczeństwo",
+  "tytul": "Okrągła rocznica",
+  "tekst": "Uroczystości państwowe. Protokół posadził Cię obok największego rywala.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.35,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 48,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Podaj rękę",
+    "ryzyko": "Część zwolenników tego nie znosi.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Zdjęcie dnia. Komentatorzy nie wiedzą, co napisać.",
+      "skutki": [
+       {
+        "co": "polaryzacja",
+        "delta": -3
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.008
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Usiądź gdzie indziej",
+    "ryzyko": "Zauważą wszyscy.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "O rocznicy nikt nie mówi, o krześle wszyscy.",
+      "skutki": [
+       {
+        "co": "polaryzacja",
+        "delta": 2
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.01
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Skup się na przemówieniu",
+    "ryzyko": "Trzeba mieć coś do powiedzenia.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Fragment cytują szkoły.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Poprawnie i do zapomnienia.",
+      "skutki": []
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ },
+ {
+  "id": "rolnicza_wizyta",
+  "kategoria": "samorząd",
+  "tytul": "Dożynki",
+  "tekst": "Starosta zaprasza na dożynki. Będzie kilka tysięcy ludzi i kapela.",
+  "zasieg": "partia",
+  "szansaRoczna": 0,
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 8
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 9
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Przyjedź i zatańcz",
+    "ryzyko": "Zależy jak tańczysz.",
+    "wyniki": [
+     {
+      "szansa": 0.8,
+      "opis": "Kapela gra bis.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "grupa",
+        "id": "rolnicy",
+        "delta": 0.5
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "szansa": 0.2,
+      "opis": "Film z potknięciem jest wszędzie.",
+      "skutki": [
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wyślij kosz i życzenia",
+    "ryzyko": "Tanio.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Kosz stoi z boku.",
+      "skutki": []
+     }
+    ]
+   },
+   {
+    "tekst": "Ogłoś tam program dla wsi",
+    "ryzyko": "Przerywasz zabawę.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Słuchają uprzejmie, potem wracają do tańca.",
+      "skutki": [
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       },
+       {
+        "co": "grupa",
+        "id": "rolnicy",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  },
+  "szansaTygodniowa": 0.12
+ },
+ {
+  "id": "cyberatak",
+  "kategoria": "bezpieczeństwo",
+  "tytul": "Atak na rejestry państwowe",
+  "tekst": "Przez dwa dni nie działają recepty i urzędy.",
+  "zasieg": "kraj",
+  "szansaRoczna": 0.3,
+  "warunki": [],
+  "skutkiNaStart": [
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": 3
+   },
+   {
+    "co": "uwaga",
+    "id": "technologia",
+    "delta": 24
+   },
+   {
+    "co": "rzad",
+    "delta": -1
+   }
+  ],
+  "odstepTygodni": 40,
+  "terminTygodni": 1,
+  "opcje": [
+   {
+    "tekst": "Zaoferuj pomoc ekspertów partii",
+    "ryzyko": "Rząd może odmówić.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Oferta przyjęta z ostrożną wdzięcznością.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Pytaj, na co poszły pieniądze",
+    "ryzyko": "Uderza w rządzących.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Lista przetargów jest ciekawą lekturą.",
+      "skutki": [
+       {
+        "co": "rzad",
+        "delta": -2.5
+       },
+       {
+        "co": "poparcie",
+        "kto": "gracz",
+        "sila": 0.008
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj wydzielony fundusz na cyberobronę",
+    "ryzyko": "Kolejny wydatek.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Branża popiera, minister finansów wzdycha.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "problem",
+        "id": "finanse",
+        "delta": 0.4
+       },
+       {
+        "co": "problem",
+        "id": "technologia",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Milczenie też jest odpowiedzią. Media zauważają, że {partia} nie zabrała głosu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,997 @@
+[
+ {
+  "id": "fala_konserwatywna",
+  "nazwa": "Zwrot ku tradycji",
+  "opis": "Coraz więcej ludzi mówi, że zmiany obyczajowe idą za szybko.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   26,
+   70
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "swiatopoglad",
+    "delta": 0.68
+   },
+   {
+    "co": "typ",
+    "id": "konserwatysci",
+    "delta": 0.18
+   },
+   {
+    "co": "uwaga",
+    "id": "edukacja",
+    "delta": 10
+   }
+  ],
+  "wyklucza": [
+   "fala_progresywna"
+  ]
+ },
+ {
+  "id": "fala_progresywna",
+  "nazwa": "Przyspieszona zmiana obyczajów",
+  "opis": "Młodsze pokolenie mówi głośniej o prawach i świeckim państwie.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   26,
+   70
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "swiatopoglad",
+    "delta": -0.68
+   },
+   {
+    "co": "typ",
+    "id": "progresywisci",
+    "delta": 0.18
+   },
+   {
+    "co": "uwaga",
+    "id": "edukacja",
+    "delta": 10
+   }
+  ],
+  "wyklucza": [
+   "fala_konserwatywna"
+  ]
+ },
+ {
+  "id": "wolny_rynek",
+  "nazwa": "Moda na przedsiębiorczość",
+  "opis": "Rosną chęć do pracy na własny rachunek i niechęć do podatków.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "gospodarka",
+    "delta": 0.6
+   },
+   {
+    "co": "typ",
+    "id": "liberalowie",
+    "delta": 0.15
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -6
+   }
+  ],
+  "ruch": "populizm_rynkowy",
+  "wyklucza": [
+   "powrot_panstwa"
+  ]
+ },
+ {
+  "id": "powrot_panstwa",
+  "nazwa": "Powrót państwa opiekuńczego",
+  "opis": "Ludzie oczekują, że państwo ich ochroni przed niepewnością.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "gospodarka",
+    "delta": -0.6
+   },
+   {
+    "co": "typ",
+    "id": "centrysci",
+    "delta": 0.15
+   },
+   {
+    "co": "uwaga",
+    "id": "praca",
+    "delta": 10
+   }
+  ],
+  "ruch": "populizm_socjalny",
+  "wyklucza": [
+   "wolny_rynek"
+  ]
+ },
+ {
+  "id": "eurosceptycyzm",
+  "nazwa": "Znużenie Brukselą",
+  "opis": "Unijne przepisy stają się symbolem wszystkiego, co przeszkadza.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "europa",
+    "delta": 0.75
+   },
+   {
+    "co": "uwaga",
+    "id": "rolnictwo",
+    "delta": 8
+   }
+  ],
+  "ruch": "suwerenizm",
+  "wyklucza": [
+   "euroentuzjazm"
+  ]
+ },
+ {
+  "id": "euroentuzjazm",
+  "nazwa": "Europa daje bezpieczeństwo",
+  "opis": "Wspólna Europa kojarzy się z ochroną i pieniędzmi.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "europa",
+    "delta": -0.75
+   },
+   {
+    "co": "uwaga",
+    "id": "obronnosc",
+    "delta": 8
+   }
+  ],
+  "ruch": "eurofederalizm",
+  "wyklucza": [
+   "eurosceptycyzm"
+  ]
+ },
+ {
+  "id": "zielone_przebudzenie",
+  "nazwa": "Zielone przebudzenie",
+  "opis": "Susze i smog przestają być abstrakcją.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   20,
+   50
+  ],
+  "warunki": [
+   {
+    "pole": "problem.srodowisko",
+    "op": ">=",
+    "wartosc": 45
+   }
+  ],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "klimat",
+    "delta": -0.75
+   },
+   {
+    "co": "uwaga",
+    "id": "srodowisko",
+    "delta": 25
+   }
+  ],
+  "ruch": "zielona",
+  "wyklucza": [
+   "bunt_klimatyczny"
+  ]
+ },
+ {
+  "id": "bunt_klimatyczny",
+  "nazwa": "Bunt przeciw kosztom transformacji",
+  "opis": "Rachunki i zakazy budzą złość większą niż zmiany klimatu.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   20,
+   50
+  ],
+  "warunki": [
+   {
+    "pole": "problem.energia",
+    "op": ">=",
+    "wartosc": 48
+   }
+  ],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "klimat",
+    "delta": 0.75
+   },
+   {
+    "co": "uwaga",
+    "id": "energia",
+    "delta": 22
+   },
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": -6
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -4
+   }
+  ],
+  "ruch": "populizm_rynkowy",
+  "wyklucza": [
+   "zielone_przebudzenie"
+  ]
+ },
+ {
+  "id": "lek_migracyjny",
+  "nazwa": "Lęk przed migracją",
+  "opis": "Rozmowy w sklepach i w sieci krążą wokół jednego tematu.",
+  "szansaRoczna": 0.25,
+  "tygodnie": [
+   14,
+   44
+  ],
+  "warunki": [
+   {
+    "pole": "problem.migracja",
+    "op": ">=",
+    "wartosc": 42
+   }
+  ],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "migracja",
+    "delta": 0.6
+   },
+   {
+    "co": "uwaga",
+    "id": "migracja",
+    "delta": 30
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 5
+   }
+  ],
+  "ruch": "nacjonalizm",
+  "wyklucza": [
+   "otwartosc"
+  ]
+ },
+ {
+  "id": "otwartosc",
+  "nazwa": "Oswojenie z sąsiadami z zagranicy",
+  "opis": "Dzieci z jednej klasy, koledzy z jednej zmiany. Emocje słabną.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   26,
+   60
+  ],
+  "warunki": [
+   {
+    "pole": "problem.migracja",
+    "op": "<=",
+    "wartosc": 58
+   }
+  ],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "migracja",
+    "delta": -0.68
+   },
+   {
+    "co": "uwaga",
+    "id": "migracja",
+    "delta": -15
+   },
+   {
+    "co": "polaryzacja",
+    "delta": -3
+   }
+  ],
+  "wyklucza": [
+   "lek_migracyjny"
+  ]
+ },
+ {
+  "id": "zmeczenie_wojna",
+  "nazwa": "Zmęczenie wojną za granicą",
+  "opis": "Współczucie zostaje, ale cierpliwość do kosztów maleje.",
+  "szansaRoczna": 0.28,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "ukraina",
+    "delta": 0.83
+   },
+   {
+    "co": "uwaga",
+    "id": "ceny",
+    "delta": 8
+   }
+  ],
+  "wyklucza": [
+   "solidarnosc"
+  ]
+ },
+ {
+  "id": "solidarnosc",
+  "nazwa": "Fala solidarności",
+  "opis": "Obrazy zza wschodniej granicy znów poruszają ludzi.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   12,
+   36
+  ],
+  "warunki": [
+   {
+    "pole": "problem.obronnosc",
+    "op": ">=",
+    "wartosc": 50
+   }
+  ],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "ukraina",
+    "delta": -0.75
+   },
+   {
+    "co": "uwaga",
+    "id": "obronnosc",
+    "delta": 22
+   }
+  ],
+  "wyklucza": [
+   "zmeczenie_wojna"
+  ]
+ },
+ {
+  "id": "mlodzi_przeciw",
+  "nazwa": "Młodzi przeciw układowi",
+  "opis": "Najmłodsi wyborcy uważają, że wszystkie duże partie są takie same.",
+  "szansaRoczna": 0.35,
+  "tygodnie": [
+   16,
+   48
+  ],
+  "warunki": [
+   {
+    "pole": "grupa.mlodzi",
+    "op": "<=",
+    "wartosc": 48
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": 13
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -8
+   },
+   {
+    "co": "uwaga",
+    "id": "mieszkania",
+    "delta": 15
+   }
+  ],
+  "ruch": "populizm_rynkowy",
+  "wyklucza": []
+ },
+ {
+  "id": "bunt_czynszowy",
+  "nazwa": "Bunt lokatorów",
+  "opis": "Pikiety pod urzędami i mapy pustostanów w sieci.",
+  "szansaRoczna": 0.3,
+  "tygodnie": [
+   12,
+   36
+  ],
+  "warunki": [
+   {
+    "pole": "problem.mieszkania",
+    "op": ">=",
+    "wartosc": 60
+   }
+  ],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "mieszkania",
+    "delta": 35
+   },
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": -10
+   },
+   {
+    "co": "antysystem",
+    "delta": 6
+   },
+   {
+    "co": "opinia",
+    "os": "gospodarka",
+    "delta": -0.22
+   }
+  ],
+  "ruch": "socjalizm",
+  "wyklucza": []
+ },
+ {
+  "id": "ruch_wiejski",
+  "nazwa": "Wieś się organizuje",
+  "opis": "Blokady dróg przeradzają się w stałą sieć komitetów.",
+  "szansaRoczna": 0.3,
+  "tygodnie": [
+   10,
+   30
+  ],
+  "warunki": [
+   {
+    "pole": "grupa.rolnicy",
+    "op": "<=",
+    "wartosc": 42
+   }
+  ],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "rolnictwo",
+    "delta": 35
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -6
+   },
+   {
+    "co": "antysystem",
+    "delta": 6
+   },
+   {
+    "co": "opinia",
+    "os": "europa",
+    "delta": 0.22
+   }
+  ],
+  "ruch": "agraryzm",
+  "wyklucza": []
+ },
+ {
+  "id": "ruch_miejski",
+  "nazwa": "Ruchy miejskie w natarciu",
+  "opis": "Mieszkańcy dużych miast tworzą własne listy spraw i kandydatów.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   20,
+   50
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "transport",
+    "delta": 18
+   },
+   {
+    "co": "uwaga",
+    "id": "mieszkania",
+    "delta": 12
+   },
+   {
+    "co": "antysystem",
+    "delta": 4
+   }
+  ],
+  "ruch": "regionalizm",
+  "wyklucza": []
+ },
+ {
+  "id": "sekularyzacja",
+  "nazwa": "Szybsza sekularyzacja",
+  "opis": "Kościoły pustoszeją szybciej, a spór o konkordat wraca.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   40,
+   90
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "swiatopoglad",
+    "delta": -0.45
+   },
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": -8
+   },
+   {
+    "co": "typ",
+    "id": "progresywisci",
+    "delta": 0.08
+   }
+  ],
+  "wyklucza": [
+   "odrodzenie_religijne"
+  ]
+ },
+ {
+  "id": "odrodzenie_religijne",
+  "nazwa": "Odrodzenie wspólnot religijnych",
+  "opis": "Wspólnoty i pielgrzymki przyciągają także młodych.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   40,
+   90
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "swiatopoglad",
+    "delta": 0.45
+   },
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": 4
+   },
+   {
+    "co": "typ",
+    "id": "konserwatysci",
+    "delta": 0.08
+   }
+  ],
+  "ruch": "chadecja",
+  "wyklucza": [
+   "sekularyzacja"
+  ]
+ },
+ {
+  "id": "lek_technologiczny",
+  "nazwa": "Strach przed maszynami",
+  "opis": "Zwolnienia tłumaczone automatyzacją trafiają na pierwsze strony.",
+  "szansaRoczna": 0.3,
+  "tygodnie": [
+   16,
+   50
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "technologia",
+    "delta": 35
+   },
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": 8
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": -5
+   },
+   {
+    "co": "opinia",
+    "os": "gospodarka",
+    "delta": -0.18
+   }
+  ],
+  "wyklucza": []
+ },
+ {
+  "id": "optymizm_techno",
+  "nazwa": "Technologiczny optymizm",
+  "opis": "Polskie firmy AI stają się powodem do dumy.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   16,
+   44
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "technologia",
+    "delta": 18
+   },
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -6
+   },
+   {
+    "co": "opinia",
+    "os": "gospodarka",
+    "delta": 0.22
+   }
+  ],
+  "ruch": "techno",
+  "wyklucza": []
+ },
+ {
+  "id": "kryzys_zaufania",
+  "nazwa": "Kryzys zaufania do państwa",
+  "opis": "Każda afera potwierdza to, co ludzie i tak myśleli.",
+  "szansaRoczna": 0.35,
+  "tygodnie": [
+   12,
+   40
+  ],
+  "warunki": [
+   {
+    "pole": "problem.zaufanie_panstwa",
+    "op": ">=",
+    "wartosc": 58
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": 16
+   },
+   {
+    "co": "uwaga",
+    "id": "zaufanie_panstwa",
+    "delta": 22
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 5
+   }
+  ],
+  "ruch": "populizm_socjalny",
+  "wyklucza": [
+   "odbudowa_zaufania"
+  ]
+ },
+ {
+  "id": "odbudowa_zaufania",
+  "nazwa": "Odbudowa zaufania",
+  "opis": "Urzędy działają sprawniej, a ludzie to zauważają.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   20,
+   50
+  ],
+  "warunki": [
+   {
+    "pole": "problem.zaufanie_panstwa",
+    "op": "<=",
+    "wartosc": 62
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -12
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -6
+   }
+  ],
+  "wyklucza": [
+   "kryzys_zaufania"
+  ]
+ },
+ {
+  "id": "polaryzacja_rosnie",
+  "nazwa": "Dwa plemiona",
+  "opis": "Przy świątecznym stole coraz trudniej o rozmowę.",
+  "szansaRoczna": 0.3,
+  "tygodnie": [
+   16,
+   50
+  ],
+  "warunki": [
+   {
+    "pole": "polaryzacja",
+    "op": "<=",
+    "wartosc": 85
+   }
+  ],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": 12
+   },
+   {
+    "co": "antysystem",
+    "delta": -4
+   }
+  ],
+  "wyklucza": [
+   "zmeczenie_sporem"
+  ]
+ },
+ {
+  "id": "zmeczenie_sporem",
+  "nazwa": "Zmęczenie sporem",
+  "opis": "Coraz więcej ludzi wyłącza wiadomości. Chcą spokoju.",
+  "szansaRoczna": 0.3,
+  "tygodnie": [
+   16,
+   50
+  ],
+  "warunki": [
+   {
+    "pole": "polaryzacja",
+    "op": ">=",
+    "wartosc": 50
+   }
+  ],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": -12
+   },
+   {
+    "co": "antysystem",
+    "delta": 6
+   },
+   {
+    "co": "typ",
+    "id": "centrysci",
+    "delta": 0.15
+   }
+  ],
+  "ruch": "centryzm",
+  "wyklucza": [
+   "polaryzacja_rosnie"
+  ]
+ },
+ {
+  "id": "powroty",
+  "nazwa": "Powroty z emigracji",
+  "opis": "Rodziny wracają z zachodu z nowymi oczekiwaniami.",
+  "szansaRoczna": 0.18,
+  "tygodnie": [
+   30,
+   80
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "demografia",
+    "delta": -4
+   },
+   {
+    "co": "problem",
+    "id": "mieszkania",
+    "delta": 3
+   },
+   {
+    "co": "opinia",
+    "os": "europa",
+    "delta": -0.15
+   }
+  ],
+  "wyklucza": []
+ },
+ {
+  "id": "odplyw_mlodych",
+  "nazwa": "Młodzi wyjeżdżają",
+  "opis": "Kolejne roczniki wybierają większe miasta albo zagranicę.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   30,
+   80
+  ],
+  "warunki": [
+   {
+    "pole": "problem.mieszkania",
+    "op": ">=",
+    "wartosc": 62
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "demografia",
+    "delta": 5
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -7
+   },
+   {
+    "co": "uwaga",
+    "id": "demografia",
+    "delta": 14
+   }
+  ],
+  "wyklucza": []
+ },
+ {
+  "id": "srebrna_fala",
+  "nazwa": "Głos seniorów",
+  "opis": "Emeryci coraz lepiej się organizują i pilnują obietnic.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "zdrowie",
+    "delta": 20
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": -5
+   },
+   {
+    "co": "opinia",
+    "os": "gospodarka",
+    "delta": -0.15
+   }
+  ],
+  "wyklucza": []
+ },
+ {
+  "id": "bezpieczenstwo_najpierw",
+  "nazwa": "Bezpieczeństwo ponad wszystko",
+  "opis": "Ludzie są gotowi oddać część swobód za spokój.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   14,
+   44
+  ],
+  "warunki": [
+   {
+    "pole": "problem.obronnosc",
+    "op": ">=",
+    "wartosc": 52
+   }
+  ],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "obronnosc",
+    "delta": 20
+   },
+   {
+    "co": "uwaga",
+    "id": "bezpieczenstwo_wew",
+    "delta": 14
+   },
+   {
+    "co": "opinia",
+    "os": "migracja",
+    "delta": 0.22
+   },
+   {
+    "co": "typ",
+    "id": "konserwatysci",
+    "delta": 0.08
+   }
+  ],
+  "wyklucza": []
+ },
+ {
+  "id": "duma_lokalna",
+  "nazwa": "Renesans małych ojczyzn",
+  "opis": "Rośnie duma z regionu i niechęć do decyzji z Warszawy.",
+  "szansaRoczna": 0.18,
+  "tygodnie": [
+   26,
+   70
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -3
+   },
+   {
+    "co": "antysystem",
+    "delta": 5
+   },
+   {
+    "co": "uwaga",
+    "id": "transport",
+    "delta": 12
+   }
+  ],
+  "ruch": "regionalizm",
+  "wyklucza": []
+ },
+ {
+  "id": "nowy_ruch_pracowniczy",
+  "nazwa": "Odrodzenie związków",
+  "opis": "Strajki w magazynach i dyskontach kończą się wygraną załóg.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   14,
+   44
+  ],
+  "warunki": [
+   {
+    "pole": "grupa.pracownicy",
+    "op": "<=",
+    "wartosc": 48
+   }
+  ],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "gospodarka",
+    "delta": -0.38
+   },
+   {
+    "co": "uwaga",
+    "id": "praca",
+    "delta": 25
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": -4
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -4
+   }
+  ],
+  "ruch": "socjaldemokracja",
+  "wyklucza": []
+ }
+]

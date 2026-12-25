@@ -1,0 +1,798 @@
+[
+ {
+  "id": "doplaty_kredyty",
+  "problem": "mieszkania",
+  "nazwa": "Dopłaty do kredytów",
+  "opis": "Szybka ulga dla kupujących. Po pół roku ceny rosną.",
+  "kosztMld": 4,
+  "opoznienie": 2,
+  "czas": 14,
+  "efekt": -7,
+  "os": "gospodarka",
+  "kierunek": 3.5,
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "mieszkania",
+    "delta": 9,
+    "opoznienie": 26
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 5
+   },
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": -3
+   }
+  ]
+ },
+ {
+  "id": "budowa_czynszowa",
+  "problem": "mieszkania",
+  "nazwa": "Budowa mieszkań na wynajem",
+  "opis": "Drogo i długo, ale trwale. Efekty zbierze może już następny rząd.",
+  "kosztMld": 10,
+  "opoznienie": 60,
+  "czas": 60,
+  "efekt": -22,
+  "os": "gospodarka",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": 6
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -2
+   }
+  ]
+ },
+ {
+  "id": "uwolnienie_gruntow",
+  "problem": "mieszkania",
+  "nazwa": "Łatwiejsze budowanie",
+  "opis": "Mniej zgód i więcej gruntów. Tanio, ale z ryzykiem chaosu w przestrzeni.",
+  "kosztMld": 0.5,
+  "opoznienie": 30,
+  "czas": 50,
+  "efekt": -12,
+  "os": "gospodarka",
+  "kierunek": 5.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 4
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": 3,
+    "opoznienie": 30
+   }
+  ]
+ },
+ {
+  "id": "wiecej_na_zdrowie",
+  "problem": "zdrowie",
+  "nazwa": "Więcej pieniędzy na leczenie",
+  "opis": "Krótsze kolejki, większa dziura w budżecie.",
+  "kosztMld": 15,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -13,
+  "os": "gospodarka",
+  "kierunek": 2.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 5
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 4
+   }
+  ]
+ },
+ {
+  "id": "siec_szpitali",
+  "problem": "zdrowie",
+  "nazwa": "Łączenie szpitali",
+  "opis": "Mniej małych oddziałów, lepsze duże. Protesty w powiatach.",
+  "kosztMld": 1,
+  "opoznienie": 20,
+  "czas": 60,
+  "efekt": -14,
+  "os": "gospodarka",
+  "kierunek": 4.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -9
+   },
+   {
+    "co": "antysystem",
+    "delta": 1.5
+   }
+  ]
+ },
+ {
+  "id": "prywatna_sciezka",
+  "problem": "zdrowie",
+  "nazwa": "Dodatkowe ubezpieczenia",
+  "opis": "Prywatne pieniądze w systemie. Kto płaci, czeka krócej.",
+  "kosztMld": 0.5,
+  "opoznienie": 15,
+  "czas": 40,
+  "efekt": -9,
+  "os": "gospodarka",
+  "kierunek": 6.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": -6
+   }
+  ]
+ },
+ {
+  "id": "mrozenie_cen",
+  "problem": "ceny",
+  "nazwa": "Zamrożenie cen energii",
+  "opis": "Natychmiastowa ulga, koszt przejmuje budżet.",
+  "kosztMld": 12,
+  "opoznienie": 1,
+  "czas": 16,
+  "efekt": -9,
+  "os": "gospodarka",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 5
+   },
+   {
+    "co": "problem",
+    "id": "energia",
+    "delta": 4,
+    "opoznienie": 20
+   }
+  ]
+ },
+ {
+  "id": "nizszy_vat",
+  "problem": "ceny",
+  "nazwa": "Niższy VAT na żywność",
+  "opis": "Widać na paragonie, choć część zostaje w sklepach.",
+  "kosztMld": 10,
+  "opoznienie": 3,
+  "czas": 30,
+  "efekt": -6,
+  "os": "gospodarka",
+  "kierunek": 4.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 3
+   }
+  ]
+ },
+ {
+  "id": "oszczednosci",
+  "problem": "finanse",
+  "nazwa": "Pakiet oszczędności",
+  "opis": "Mniejszy deficyt kosztem usług i popularności.",
+  "kosztMld": -20,
+  "opoznienie": 4,
+  "czas": 40,
+  "efekt": -16,
+  "os": "gospodarka",
+  "kierunek": 5.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -10
+   },
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": 4,
+    "opoznienie": 10
+   },
+   {
+    "co": "rzad",
+    "delta": -3
+   }
+  ]
+ },
+ {
+  "id": "podatek_najbogatsi",
+  "problem": "finanse",
+  "nazwa": "Wyższe podatki dla najbogatszych",
+  "opis": "Wpływy do budżetu i spór z biznesem.",
+  "kosztMld": -10,
+  "opoznienie": 12,
+  "czas": 50,
+  "efekt": -9,
+  "os": "gospodarka",
+  "kierunek": 1.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -12
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 3
+   }
+  ]
+ },
+ {
+  "id": "ochrona_pracy",
+  "problem": "praca",
+  "nazwa": "Mocniejsza ochrona pracowników",
+  "opis": "Pewniejsze umowy, droższe zatrudnienie.",
+  "kosztMld": 1,
+  "opoznienie": 10,
+  "czas": 40,
+  "efekt": -7,
+  "os": "gospodarka",
+  "kierunek": 2.0,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 6
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -6
+   }
+  ]
+ },
+ {
+  "id": "ulgi_zatrudnienie",
+  "problem": "praca",
+  "nazwa": "Niższe składki dla firm",
+  "opis": "Tańsze etaty, mniej pieniędzy na emerytury.",
+  "kosztMld": 9,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -8,
+  "os": "gospodarka",
+  "kierunek": 5.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 8
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 3
+   }
+  ]
+ },
+ {
+  "id": "zlobki",
+  "problem": "demografia",
+  "nazwa": "Żłobki i przedszkola",
+  "opis": "Pomaga łączyć pracę z rodziną.",
+  "kosztMld": 5,
+  "opoznienie": 30,
+  "czas": 60,
+  "efekt": -5,
+  "os": "swiatopoglad",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 7
+   },
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": -2,
+    "opoznienie": 20
+   }
+  ]
+ },
+ {
+  "id": "swiadczenie_rodzinne",
+  "problem": "demografia",
+  "nazwa": "Wyższe świadczenie na dzieci",
+  "opis": "Lubiane, kosztowne, słaby wpływ na liczbę urodzeń.",
+  "kosztMld": 16,
+  "opoznienie": 2,
+  "czas": 60,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 2.0,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 9
+   },
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": -2
+   }
+  ]
+ },
+ {
+  "id": "podwyzki_nauczyciele",
+  "problem": "edukacja",
+  "nazwa": "Podwyżki dla nauczycieli",
+  "opis": "Mniej odejść ze szkół.",
+  "kosztMld": 9,
+  "opoznienie": 4,
+  "czas": 50,
+  "efekt": -10,
+  "os": "gospodarka",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 8
+   }
+  ]
+ },
+ {
+  "id": "bon_oswiatowy",
+  "problem": "edukacja",
+  "nazwa": "Bon oświatowy",
+  "opis": "Pieniądze idą za uczniem, także do szkół prywatnych.",
+  "kosztMld": 2,
+  "opoznienie": 25,
+  "czas": 50,
+  "efekt": -7,
+  "os": "gospodarka",
+  "kierunek": 6.0,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -6
+   }
+  ]
+ },
+ {
+  "id": "wiecej_policji",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Więcej policjantów",
+  "opis": "Patrole i podwyżki.",
+  "kosztMld": 3,
+  "opoznienie": 14,
+  "czas": 40,
+  "efekt": -9,
+  "os": "swiatopoglad",
+  "kierunek": 5.0,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 8
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "profilaktyka",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Profilaktyka i terapia",
+  "opis": "Mniej uzależnień i powrotów do więzień, efekty po czasie.",
+  "kosztMld": 1.5,
+  "opoznienie": 35,
+  "czas": 60,
+  "efekt": -10,
+  "os": "swiatopoglad",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 3
+   }
+  ]
+ },
+ {
+  "id": "szczelna_granica",
+  "problem": "migracja",
+  "nazwa": "Zaostrzenie przepisów migracyjnych",
+  "opis": "Mniej przyjazdów, część firm traci pracowników.",
+  "kosztMld": 2,
+  "opoznienie": 4,
+  "czas": 40,
+  "efekt": -11,
+  "os": "migracja",
+  "kierunek": 6.6,
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": 2,
+    "opoznienie": 15
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -3
+   }
+  ]
+ },
+ {
+  "id": "integracja",
+  "problem": "migracja",
+  "nazwa": "Program integracji",
+  "opis": "Język, szkoły, legalna praca.",
+  "kosztMld": 1.5,
+  "opoznienie": 20,
+  "czas": 50,
+  "efekt": -10,
+  "os": "migracja",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 3
+   },
+   {
+    "co": "problem",
+    "id": "demografia",
+    "delta": -1,
+    "opoznienie": 30
+   }
+  ]
+ },
+ {
+  "id": "zbrojenia",
+  "problem": "obronnosc",
+  "nazwa": "Przyspieszenie zbrojeń",
+  "opis": "Większe bezpieczeństwo, ogromny koszt.",
+  "kosztMld": 25,
+  "opoznienie": 16,
+  "czas": 60,
+  "efekt": -12,
+  "os": "ukraina",
+  "kierunek": 2.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 7
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 4
+   }
+  ]
+ },
+ {
+  "id": "obrona_cywilna",
+  "problem": "obronnosc",
+  "nazwa": "Obrona cywilna",
+  "opis": "Schrony, szkolenia, zapasy.",
+  "kosztMld": 4,
+  "opoznienie": 12,
+  "czas": 50,
+  "efekt": -7,
+  "os": "ukraina",
+  "kierunek": 4.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "atom_oze",
+  "problem": "energia",
+  "nazwa": "Atom i odnawialne źródła",
+  "opis": "Tańszy prąd za lata, spory na Śląsku.",
+  "kosztMld": 14,
+  "opoznienie": 50,
+  "czas": 70,
+  "efekt": -18,
+  "os": "klimat",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": -7
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -4,
+    "opoznienie": 40
+   }
+  ]
+ },
+ {
+  "id": "wsparcie_gornictwa",
+  "problem": "energia",
+  "nazwa": "Wsparcie dla górnictwa",
+  "opis": "Spokój w kopalniach i więcej własnego węgla.",
+  "kosztMld": 7,
+  "opoznienie": 2,
+  "czas": 40,
+  "efekt": -7,
+  "os": "klimat",
+  "kierunek": 6.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 12
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": 3,
+    "opoznienie": 10
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "retencja",
+  "problem": "srodowisko",
+  "nazwa": "Ochrona przed suszą i powodzią",
+  "opis": "Zbiorniki, mokradła, wały.",
+  "kosztMld": 4,
+  "opoznienie": 30,
+  "czas": 60,
+  "efekt": -10,
+  "os": "klimat",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 3
+   }
+  ]
+ },
+ {
+  "id": "mniej_regulacji",
+  "problem": "srodowisko",
+  "nazwa": "Dopłaty do pieców zamiast zakazów",
+  "opis": "Wolniej, ale bez kar.",
+  "kosztMld": 5,
+  "opoznienie": 15,
+  "czas": 40,
+  "efekt": -6,
+  "os": "klimat",
+  "kierunek": 4.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 4
+   }
+  ]
+ },
+ {
+  "id": "doplaty_rolne",
+  "problem": "rolnictwo",
+  "nazwa": "Dopłaty dla rolników",
+  "opis": "Szybki spokój na drogach.",
+  "kosztMld": 5,
+  "opoznienie": 1,
+  "czas": 24,
+  "efekt": -10,
+  "os": "gospodarka",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 10
+   }
+  ]
+ },
+ {
+  "id": "nowoczesna_wies",
+  "problem": "rolnictwo",
+  "nazwa": "Przetwórstwo i spółdzielnie",
+  "opis": "Rolnik zarabia więcej na własnym produkcie.",
+  "kosztMld": 3,
+  "opoznienie": 28,
+  "czas": 60,
+  "efekt": -12,
+  "os": "gospodarka",
+  "kierunek": 4.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 4
+   }
+  ]
+ },
+ {
+  "id": "autobusy",
+  "problem": "transport",
+  "nazwa": "Autobus w każdej gminie",
+  "opis": "Dopłaty do połączeń.",
+  "kosztMld": 2.5,
+  "opoznienie": 10,
+  "czas": 50,
+  "efekt": -12,
+  "os": "gospodarka",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 7
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "drogi",
+  "problem": "transport",
+  "nazwa": "Program budowy dróg",
+  "opis": "Dużo wstęg do przecięcia.",
+  "kosztMld": 8,
+  "opoznienie": 24,
+  "czas": 50,
+  "efekt": -9,
+  "os": "klimat",
+  "kierunek": 5.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "jawnosc",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Pakiet jawności",
+  "opis": "Otwarte rejestry i konkursy. Uderza też we własnych ludzi.",
+  "kosztMld": 0.2,
+  "opoznienie": 8,
+  "czas": 60,
+  "efekt": -9,
+  "os": "europa",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -4
+   },
+   {
+    "co": "mobilizacja",
+    "kto": "rzad",
+    "sila": -0.03
+   }
+  ]
+ },
+ {
+  "id": "reforma_sadow",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Przebudowa sądów",
+  "opis": "Szybsze procesy za cenę ostrego sporu.",
+  "kosztMld": 2,
+  "opoznienie": 25,
+  "czas": 60,
+  "efekt": -9,
+  "os": "swiatopoglad",
+  "kierunek": 4.6,
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": 5
+   },
+   {
+    "co": "uwaga",
+    "id": "zaufanie_panstwa",
+    "delta": 15
+   }
+  ]
+ },
+ {
+  "id": "ochrona_dzieci",
+  "problem": "technologia",
+  "nazwa": "Ochrona dzieci w sieci",
+  "opis": "Ograniczenia dla platform.",
+  "kosztMld": 0.3,
+  "opoznienie": 14,
+  "czas": 50,
+  "efekt": -8,
+  "os": "swiatopoglad",
+  "kierunek": 4.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -3
+   }
+  ]
+ },
+ {
+  "id": "szkolenia_ai",
+  "problem": "technologia",
+  "nazwa": "Szkolenia i fundusz AI",
+  "opis": "Pomoc w zmianie zawodu.",
+  "kosztMld": 3,
+  "opoznienie": 24,
+  "czas": 60,
+  "efekt": -10,
+  "os": "gospodarka",
+  "kierunek": 4.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 3
+   }
+  ]
+ }
+]

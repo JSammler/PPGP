@@ -38,6 +38,22 @@ export interface Nastroje {
   szum: Readonly<Record<string, number>>;
   /** Stała różnica między prawdziwym poparciem na starcie a sondażami, z których je znamy. */
   ukryte: Readonly<Record<string, number>>;
+  /** Zmiana poglądów typów wyborców wobec startu [typ][oś]. */
+  opinie?: readonly (readonly number[])[];
+  /** Zmiana liczebności typów wyborców [typ], logarytm. */
+  typy?: readonly number[];
+  /** Skutki liczone przez grę z jej stanu: grupy społeczne, rozpoznawalność, wspólne listy. */
+  dodatki?: readonly Dodatek[];
+}
+export interface Dodatek {
+  przyczyna: Przyczyna;
+  partia: string;
+  /** Skutek jednakowy wszędzie. */
+  sila?: number;
+  /** [komórka] */
+  komorki?: ArrayLike<number>;
+  /** [jednostka] */
+  teren?: ArrayLike<number>;
 }
 
 /** `bladSondazy` to wspólny błąd pracowni: skoro start znamy tylko z sondaży, prawdziwe poparcie jest o ten błąd inne. */
@@ -123,13 +139,25 @@ export function skutkiWedlugPrzyczyn(m: Model, n: Nastroje, taktyka?: Taktyka): 
   m.partie.forEach((id, p) => {
     const teraz = n.pozycje[id];
     const dawniej = m.dane.pozycje[id] ?? m.nowe.find((x) => x.id === id)?.pozycje;
-    if (!teraz || !dawniej || (teraz.every((x, i) => x === dawniej[i]) && n.waznosc.every((w) => w === 0))) return;
+    if (!teraz || !dawniej || (teraz.every((x, i) => x === dawniej[i]) && n.waznosc.every((w) => w === 0) && !n.opinie)) return;
     for (let k = 0; k < m.K; k++) {
       const t = m.dane.typKlasy[k]!;
       const waga = m.dane.waznosc[t]!.map((w, o) => Math.max(0, w + n.waznosc[o]!));
-      dla('poglady').klasa[k * m.P + p]! += beta * (odleglosc(m.dane, t, dawniej) - odleglosc(m.dane, t, teraz, waga));
+      const start = odleglosc(m.dane, t, dawniej);
+      const nowe = odleglosc(m.dane, t, teraz, waga);
+      // Zmiana stanowiska partii przekonuje tylko część wyborców, a zmiana poglądów samych wyborców działa w pełni
+      const poZmianiePogladow = n.opinie ? odleglosc(m.dane, t, teraz, waga, n.opinie[t]) : nowe;
+      dla('poglady').klasa[k * m.P + p]! += beta * (start - nowe) + m.dane.silaPogladow * (nowe - poZmianiePogladow);
     }
   });
+  if (n.typy?.some((x) => x !== 0)) m.dane.typKlasy.forEach((t, k) => (dla('poglady').liczebnosc[k] = n.typy![t]!));
+  for (const x of n.dodatki ?? []) {
+    const p = m.indeks.get(x.partia);
+    if (p === undefined) throw new Error(`Nieznana partia: ${x.partia}`);
+    if (x.sila) wszedzie(x.przyczyna, p, x.sila);
+    if (x.komorki) for (let c = 0; c < m.C; c++) dla(x.przyczyna).komorka[c * m.P + p]! += x.komorki[c]!;
+    if (x.teren) for (let d = 0; d < m.D; d++) dla(x.przyczyna).teren[d * m.P + p]! += x.teren[d]!;
+  }
 
   m.partie.forEach((id, p) => {
     const o = n.oceny[id];

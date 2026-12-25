@@ -2,11 +2,11 @@
 
 Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 
-**Kontrole: 42 z 42 zaliczone.**
+**Kontrole: 45 z 45 zaliczone.**
 
 | Wynik | Kontrola | Szczegóły |
 |---|---|---|
-| ✅ | Każdy plik i kolumna mają źródło i status | 41 plików |
+| ✅ | Każdy plik i kolumna mają źródło i status | 43 plików |
 | ✅ | sejm2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 1955; 10 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | sejm2023: suma powiatów = obwieszczenie PKW | Dz.U. 2023 poz. 2234; 11 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | pe2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 989; 9 komitetów, uprawnieni, głosy ważne i nieważne |
@@ -44,6 +44,9 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 | ✅ | Exit poll: udziały w każdej grupie sumują się do 88-100,5% | 68 grup, najmniej 92.5; reszta to mniejsze komitety |
 | ✅ | Exit poll: ogółem blisko wyniku PKW (±2 pkt) | największa różnica 0.7 pkt |
 | ✅ | Dorośli w grupach wieku modelu = dorośli GUS | 30 745 877 |
+| ✅ | Pięciolatki: suma = ludność powiatów (±0,5%) |  |
+| ✅ | Umieralność z Eurostatu daje zgony blisko GUS (2 × I półrocze 2026, ±8%) | 425 929 rocznie |
+| ✅ | Okręgi senackie: części 4 podzielonych miast sumują się do 1 |  |
 | ✅ | Test prognozy, PE 2024, przy znanym wyniku krajowym: model lepszy od równego przesunięcia | średni błąd 1.773 wobec 1.956 pkt proc. |
 | ✅ | Test prognozy, PE 2024, z sondaży: model lepszy od równego przesunięcia | średni błąd 2.744 wobec 2.826 pkt proc. |
 | ✅ | Test prognozy, sejmiki 2024, przy znanym wyniku krajowym: model lepszy od równego przesunięcia | średni błąd 2.863 wobec 3.423 pkt proc. |
@@ -115,3 +118,5 @@ Silnik przeliczył 16 wyborów z lat 2018-2025 i porównał je z protokołami. R
 | model/kalibracja.json | OSZACOWANE | data-pipeline/ppgp_data/build_model.py | Dokładność dopasowania i parametry błędów sondaży. |
 | model/test_prognozy.json | OSZACOWANE | data-pipeline/ppgp_data/backtest.py | Błędy modelu i równego przesunięcia w wyborach z 2024 r. |
 | model/poparcie_start_powiaty.csv | OSZACOWANE | data-pipeline/ppgp_data/build_model.py | Szacowane poparcie w powiatach w styczniu 2027 r.; metoda w docs/MODEL.md. |
+| spoleczenstwo/wiek_pieciolatki.csv | ZMIERZONE | GUS, Ludność według wieku, 30.06.2026 (tabela06.xls) | Pięcioletnie grupy wieku; 85 oznacza 85 lat i więcej. |
+| model/swiat.json | OSZACOWANE | data-pipeline/ppgp_data/build_swiat.py: GUS, Eurostat (umieralność 2024), PKW (Senat 2023), Sejm | Wskaźniki województw, ludność i umieralność do gry. Roczne urodzenia i migracje to podwojone pierwsze półrocze 2026 r. Podział Wrocławia, Łodzi, Krakowa i Warszawy na okręgi senackie z wyników 2023 r. |

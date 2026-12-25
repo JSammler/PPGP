@@ -1,0 +1,166 @@
+/** To, co widzi gracz: sondaże, dane publiczne i sprawy własnej partii. Prawdziwego poparcia tu nie ma i nie wolno go dodać. */
+import { mapaZSondazy, prognozuj } from '../prognoza.ts';
+import { dodajDni } from '../kalendarz.ts';
+import { ordynacjaTypu, ordynacja } from '../reguly.ts';
+import { kosztObietnic, liczbaRegulyPartii, limitWydatkow, maksKredyt, progPodpisow, przeszkoda } from './akcje.ts';
+import { turaDzienna, mandatyRazem } from './gra.ts';
+import { bloki, komitety, ocenPropozycje, przeszkodaPorozumienia, tydzienKoncaListy, zgloszenia } from './kampania.ts';
+import { bilansTygodnia } from './partieGry.ts';
+import { kosztProgramow, premier, programyRzadu } from './rzad.ts';
+import { dniDoWyborow, faza, wagaGlosu } from './skutki.ts';
+import { srednia } from './sondazeGry.ts';
+import { fazaFali, poziomRegionu, roznicaPogladow } from './spoleczenstwo.ts';
+import { CECHY, grajace, nazwaOsoby, partia, wielkoscStruktur, znajdz, type StanGry, type Swiat } from './stan.ts';
+import { wstawNazwy } from './wydarzenia.ts';
+import type { Skutek, Wydarzenie } from './tresc.ts';
+
+const zaokr = (x: number, n = 1): number => Math.round(x * 10 ** n) / 10 ** n;
+export type Kierunek = 'plus' | 'minus' | 'ryzyko';
+export interface Wskazowka { tekst: string; kierunek: Kierunek }
+
+/** Zapowiada, czego dotyczą możliwe skutki, bez podawania szans i dokładnych liczb. */
+export function wskazowki(w: Swiat, o: Pick<Wydarzenie['opcje'][number], 'wyniki'>): Wskazowka[] {
+  const x = new Map<string, Set<number>>();
+  const dodaj = (nazwa: string, znak: number): void => { if (znak) (x.get(nazwa) ?? x.set(nazwa, new Set()).get(nazwa)!).add(Math.sign(znak)); };
+  const opisz = (q: Skutek): void => {
+    switch (q.co) {
+      case 'poparcie': dodaj(q.kto === 'najblizszy_rywal' ? 'poparcie rywala' : 'poparcie', q.sila); break;
+      case 'mobilizacja': dodaj('zapał zwolenników', q.sila); break;
+      case 'lider': dodaj('ocena lidera', q.delta); break;
+      case 'wiarygodnosc': dodaj('wiarygodność', q.delta); break;
+      case 'znajomosc': dodaj('rozpoznawalność', q.delta); break;
+      case 'struktury': dodaj('struktury', q.delta); break;
+      case 'kasa': dodaj('kasa', q.zl); break;
+      case 'czlonkowie': dodaj('członkowie', q.procent); break;
+      case 'rzad': dodaj('ocena rządu', q.delta); break;
+      case 'polaryzacja': dodaj('polaryzacja', q.delta); break;
+      case 'antysystem': dodaj('nastroje antysystemowe', q.delta); break;
+      case 'grupa': dodaj(znajdz(w.t.grupy, q.id, 'grupa').nazwa.toLowerCase(), q.delta); break;
+      case 'problem': dodaj(`problem: ${znajdz(w.t.problemy, q.id, 'problem').nazwa.toLowerCase()}`, q.delta); break;
+      case 'dni': dodaj('czas lidera', q.delta); break;
+      case 'opinia': dodaj('poglądy wyborców', 1); break;
+      default: break;
+    }
+  };
+  for (const y of o.wyniki) y.skutki.forEach(opisz);
+  // Skutek, który może nie wystąpić albo pójść w obie strony, to ryzyko
+  return [...x].map(([tekst, z]) => ({ tekst, kierunek: z.size > 1 ? 'ryzyko' : z.has(1) ? 'plus' : 'minus' }));
+}
+
+const mapy = new WeakMap<object, { P: number; wynik: number[][] }>();
+/** Szacowane udziały [jednostka][partia]: średnia sondaży rozłożona według znanej geografii poparcia. */
+export function mapaSondazowa(w: Swiat, s: StanGry): number[][] {
+  const m = w.model(s);
+  const stare = mapy.get(s.sondaze);
+  if (stare?.P === m.P) return stare.wynik;
+  const g = mapaZSondazy(m, srednia(w, s), w.t.kraj.listy);
+  const wynik = m.dane.jednostki.map((_, d) => {
+    let razem = 0;
+    for (let p = 0; p < m.P; p++) razem += g[d * m.P + p]!;
+    return Array.from({ length: m.P }, (_x, p) => zaokr(g[d * m.P + p]! / razem, 4));
+  });
+  mapy.set(s.sondaze, { P: m.P, wynik });
+  return wynik;
+}
+
+export function widok(w: Swiat, s: StanGry) {
+  const { t } = w;
+  const ja = partia(s, s.gracz);
+  const sr = srednia(w, s);
+  const dawniej = (n: number) => s.historia[Math.max(0, s.historia.length - 1 - n)];
+  const sp = s.spoleczenstwo;
+  const f = faza(s);
+  const dni = dniDoWyborow(s);
+  const mandaty = mandatyRazem(w, s);
+  const lista = ordynacjaTypu(t.reguly, t.kraj.listy, s.data, 'listy-w-okregach');
+  const potrzebaPodpisow = progPodpisow(w, s);
+  const moja = zgloszenia(w, [ja]);
+  // Udział typów wyborców w całym kraju potrzebny tylko do średniej poglądów
+  const osie = t.model.osie.map((os, o) => ({ id: os, zmiana: zaokr(sp.opinie.reduce((a, x) => a + x[o]!, 0) / sp.opinie.length, 2), srednia: zaokr(t.model.poglady.reduce((a, x, i) => a + x[o]! + sp.opinie[i]![o]!, 0) / t.model.typy.length, 2) }));
+  const ocenaRzadu = (x: number): number => zaokr(50 + x);
+  return {
+    data: s.data, tydzien: s.tydzien, dzien: s.dzien, dzienna: turaDzienna(w, s), faza: f, gracz: s.gracz, ziarno: s.ziarno, kraj: t.kraj.nazwa,
+    izby: { listy: { nazwa: lista.nazwa, mandaty }, jednomandatowe: { nazwa: ordynacja(t.reguly, t.kraj.jednomandatowe, s.data).nazwa } }, prog: lista.prog,
+    wybory: {
+      data: s.wybory.data, dni: s.wybory.data ? dni : null, komitety: s.wybory.komitety, niezarejestrowane: s.wybory.niezarejestrowane, wynik: s.wybory.wynik,
+      terminKomitetu: s.wybory.data ? dodajDni(s.wybory.data, -liczbaRegulyPartii(w, s, 'kampania.komitetDni')) : null, terminList: s.wybory.data ? dodajDni(s.wybory.data, -liczbaRegulyPartii(w, s, 'kampania.listyDni')) : null,
+      bloki: s.wybory.bloki.length ? s.wybory.bloki : bloki(w, s), pakt: s.wybory.pakt, planowane: komitety(w, s), otwarteNegocjacje: tydzienKoncaListy(w, s) > 0 && f !== 'po',
+    },
+    partie: s.partie.map((p) => ({
+      id: p.id, nazwa: p.nazwa, skrot: p.skrot, kolor: p.kolor, linia: p.linia, liniaNazwa: w.linia(p.linia).nazwa, lider: nazwaOsoby(p.lider), wiekLidera: p.lider.wiek, zbiorcza: p.id === t.kraj.zbiorcza,
+      nowa: p.nowa, zarejestrowana: p.zarejestrowana, rzadzi: s.rzad.udzial[p.id] ?? 0, wycofana: p.wycofana ?? null,
+      sondaz: zaokr((sr[p.id] ?? 0) * 100), zmiana: zaokr(((sr[p.id] ?? 0) - (dawniej(4)?.sondaze[p.id] ?? 0)) * 100),
+      pozycje: (s.nastroje.pozycje[p.id] ?? w.linia(p.linia).pozycje).map((x) => zaokr(x, 2)), obietnice: p.obietnice.map((o) => o.program), relacja: Math.round(ja.relacje[p.id] ?? 0),
+      roznica: p.id === s.gracz ? 0 : zaokr(roznicaPogladow(w, s, s.gracz, p.id), 2),
+      rozmowa: p.id === s.gracz || p.id === t.kraj.zbiorcza ? null : {
+        przeszkoda: przeszkodaPorozumienia(w, s, s.gracz, p.id),
+        // Własna ocena doradców: jak wspólna lista wygląda z naszej strony
+        lista: ocenPropozycje(w, s, s.gracz, p.id, 'lista', s.gracz), koalicja: ocenPropozycje(w, s, s.gracz, p.id, 'koalicja', s.gracz),
+      },
+    })),
+    moja: {
+      ...ja, liderNazwa: nazwaOsoby(ja.lider), znajomosc: Math.round(ja.znajomosc), relacje: undefined, struktury: Object.fromEntries(Object.entries(ja.struktury).map(([k, v]) => [k, Math.round(v)])), strukturySrednio: Math.round(wielkoscStruktur(ja)),
+      bilans: bilansTygodnia(w, s, ja), ocenaLidera: Math.round(50 + s.nastroje.oceny[ja.id]!.lider), wiarygodnosc: Math.round(50 + s.nastroje.oceny[ja.id]!.wiarygodnosc), kosztObietnic: kosztObietnic(w, ja), budzetObietnic: t.parametry.budzetNaProgramy,
+      maksKredyt: Math.round(maksKredyt(w, s, ja)), limitWydatkow: Math.round(limitWydatkow(w, s)), wplywNaKraj: zaokr(wagaGlosu(w, s, ja.id), 2),
+      rejestracja: { podpisy: ja.podpisyPartii, potrzeba: liczbaRegulyPartii(w, s, 'partia.podpisyRejestracja'), tygodniDoDecyzji: ja.wniosek === null || ja.zarejestrowana ? null : Math.max(0, t.parametry.rejestracjaTygodnie - (s.tydzien - ja.wniosek)) },
+      listy: { potrzeba: potrzebaPodpisow, okregi: moja.map((z) => ({ okreg: z.okreg, podpisy: z.podpisy, kandydaci: z.kobiety + z.mezczyzni, mandaty: w.okregi.get(z.okreg)! })), zwolnienie: lista.podpisy.zwolnieniePoCzesciOkregow ?? null },
+      wyjasnienie: s.wyjasnienie.map((x) => ({ ...x, punkty: zaokr(x.punkty, 2) })),
+    },
+    akcje: t.akcje.map((a) => ({ ...a, przeszkoda: przeszkoda(w, s, ja, a) })),
+    sondaze: s.sondaze.slice(-60).map((x) => ({ ...x, nazwa: t.pracownie.find((p) => p.id === x.pracownia)?.nazwa ?? x.pracownia })), wewnetrzne: s.wewnetrzne,
+    historia: s.historia,
+    spoleczenstwo: {
+      problemy: t.problemy.map((p) => {
+        const x = sp.problemy[p.id]!;
+        return { id: p.id, nazwa: p.nazwa, opis: p.opis, poziom: Math.round(x.poziom), zmiana: zaokr(x.poziom - (dawniej(8)?.problemy[p.id] ?? x.poziom)), uwaga: Math.round(x.uwaga), start: p.start, regiony: t.swiat.wojewodztwa.map((_, i) => Math.round(poziomRegionu(w, s, p.id, i))) };
+      }),
+      grupy: t.grupy.map((g) => ({ id: g.id, nazwa: g.nazwa, zadowolenie: Math.round(sp.grupy[g.id]!), start: g.start, problemy: t.problemy.filter((p) => p.grupy[g.id]).sort((a, b) => b.grupy[g.id]! * sp.problemy[b.id]!.poziom - a.grupy[g.id]! * sp.problemy[a.id]!.poziom).slice(0, 3).map((p) => p.nazwa) })),
+      fale: sp.fale.map((x) => { const d = znajdz(t.fale, x.id, 'fala'); return { id: d.id, nazwa: d.nazwa, opis: d.opis, faza: fazaFali(x, s.tydzien), skutki: wskazowki(w, { wyniki: [{ szansa: 1, opis: '', skutki: d.skutki }] }), osie: d.skutki.flatMap((q) => (q.co === 'opinia' ? [{ os: q.os, kierunek: Math.sign(q.delta) }] : [])) }; }),
+      osie, antysystem: Math.round(sp.antysystem), polaryzacja: Math.round(sp.polaryzacja), makro: Object.fromEntries(Object.entries(sp.makro).map(([k, v]) => [k, zaokr(v)])),
+      ludnosc: { zgony: Math.round(s.ludnosc.zgony), dorosli: Math.round(s.ludnosc.dorosli), wyborcy: Math.round(s.ludnosc.uprawnieni.reduce((a, b) => a + b, 0)) },
+    },
+    rzad: {
+      premier: premier(s), udzial: s.rzad.udzial, ocena: ocenaRzadu(s.nastroje.ocenaRzadu), zmiana: zaokr(s.nastroje.ocenaRzadu - (dawniej(4)?.ocenaRzadu ?? 0)), koszt: kosztProgramow(w, s), budzet: t.parametry.budzetNaProgramy,
+      programy: s.rzad.programy.map((p) => { const d = znajdz(t.programy, p.id, 'program'); const wiek = s.tydzien - p.od; return { id: p.id, od: p.od, kto: p.kto, postep: Math.round(100 * Math.min(1, Math.max(0, wiek - d.opoznienie) / d.czas)), zaTygodni: Math.max(0, d.opoznienie - wiek) }; }),
+      mozliwe: programyRzadu(w, s, s.gracz),
+    },
+    wydarzenia: s.aktywne.map((a) => {
+      const d = znajdz(t.wydarzenia, a.id, 'wydarzenie');
+      return { klucz: a.klucz, id: d.id, kategoria: d.kategoria, tytul: d.tytul, tekst: wstawNazwy(s, d.tekst, a.partia), termin: a.termin - s.tydzien, opcje: d.opcje.map((o) => ({ tekst: wstawNazwy(s, o.tekst, a.partia), ryzyko: o.ryzyko, skutki: wskazowki(w, o), losowe: o.wyniki.length > 1 })) };
+    }),
+    oferty: s.oferty.map((o) => ({ ...o, tygodni: o.termin - s.tydzien })), porozumienia: s.porozumienia,
+    media: s.media, kronika: s.kronika,
+  };
+}
+export type Widok = ReturnType<typeof widok>;
+
+/** Niezmienne w trakcie gry: opisy, geografia i słowniki. Interfejs pobiera je raz. */
+export function slowniki(w: Swiat) {
+  const { t } = w;
+  return {
+    kraj: t.kraj.nazwa, start: t.kraj.start, cechy: CECHY, osie: t.model.osie, typy: t.model.typy, linie: t.linie, programy: t.programy, wojewodztwa: t.swiat.wojewodztwa, przeszlosci: t.przeszlosci,
+    media: t.media, jednostki: t.model.jednostki.map((j) => ({ id: j.id, woj: j.woj, okreg: j.okreg, nazwa: t.swiat.nazwy[j.id] ?? 'Głosujący za granicą' })), okregi: t.kraj.okregi, koloryPartii: t.nazwy.kolory,
+    partie: t.partie.filter((p) => p.id !== t.kraj.zbiorcza).map((p) => ({ ...p, sondaz: zaokr((t.model.start[p.id] ?? 0) * 100), rzadzi: t.kraj.rzad[p.id] ?? 0 })), problemy: t.problemy.map((p) => ({ id: p.id, nazwa: p.nazwa })), parametry: t.parametry,
+  };
+}
+export type Slowniki = ReturnType<typeof slowniki>;
+
+/** „Gdyby wybory były dziś”: liczone z sondaży i planowanych komitetów. */
+export function prognozaGracza(w: Swiat, s: StanGry, losowania = 200) {
+  const o = ordynacjaTypu(w.t.reguly, w.t.kraj.listy, s.data, 'listy-w-okregach');
+  const lista = s.wybory.komitety.length ? s.wybory.komitety : komitety(w, s);
+  const poId = new Map(lista.map((k) => [k.id, k]));
+  const m = w.model(s);
+  const pr = prognozuj(m, srednia(w, s), {
+    ordynacja: o, okregi: w.okregi, rodzaj: w.t.kraj.listy, pole: w.pole, ziarno: `${s.ziarno}/${s.tydzien}`, losowania,
+    komitety: lista.map((k) => ({ id: k.id, rodzaj: k.rodzaj })), sklady: new Map(lista.map((k) => [k.id, k.czlonkowie])),
+  });
+  const wiekszosc = Math.floor(mandatyRazem(w, s) / 2) + 1;
+  const rzadzace = lista.filter((k) => k.czlonkowie.some((id) => s.rzad.udzial[id])).map((k) => k.id);
+  return {
+    losowania, wiekszosc, partie: pr.partie.map((p) => ({ ...p, nazwa: poId.get(p.id)!.nazwa, kolor: poId.get(p.id)!.kolor })),
+    rzad: pr.szansaWiekszosci(rzadzace, wiekszosc), opozycja: pr.szansaWiekszosci(lista.filter((k) => !rzadzace.includes(k.id) && k.id !== w.t.kraj.zbiorcza).map((k) => k.id), wiekszosc),
+  };
+}
+export type PrognozaGracza = ReturnType<typeof prognozaGracza>;
+export const grajaceId = (w: Swiat, s: StanGry): string[] => grajace(w, s).map((p) => p.id);

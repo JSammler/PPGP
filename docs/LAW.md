@@ -46,7 +46,37 @@ Skróty: USG, USP, USW to ustawy o samorządzie gminnym (Dz.U. 2026 poz. 662), p
 
 **Uproszczenia zapisane jako reguły gry:** „6 miesięcy” i „3 miesiące” na zarządzenie wyborów to 180 i 90 dni. Przepis o podziale mandatów PE nie mówi, co przy równych resztach: decyduje liczba głosów listy, potem los. Liczby mandatów PE (52 i 53) sprawdzone w protokołach PKW, bez czytania decyzji Rady Europejskiej.
 
-**Do sprawdzenia później:** limity wpłat i zwrot kosztów kampanii (etap 4), Konstytucja art. 154 (skan nieczytelny dla programu, etap 5), większość kwalifikowana w Radzie UE i zasady grup w PE (etap 7).
+### Sprawdzone w etapie 4
+
+| Reguła | Podstawa |
+|---|---|
+| Limit wydatków na kampanię: Sejm 1,24 zł, Senat 0,28 zł na wyborcę w kraju (przy listach i kandydatach wszędzie) | KW 199, 259; Dz.U. 2025 poz. 1496 i 1497 |
+| Pieniądze komitetu partii tylko z jej funduszu wyborczego | KW 132 |
+| Wpłata obywatela na partię: do 15 płac minimalnych rocznie (płaca minimalna w 2027 r.: 4950 zł) | UPP 25; Dz.U. 2026 poz. 1213 |
+| Partia nie może prowadzić zbiórek publicznych ani działalności gospodarczej; może brać kredyt | UPP 24 |
+| Zwrot kosztów: suma wydatków komitetów z mandatem / 560 × mandaty partii, nie więcej niż wydała; wypłata do 9 miesięcy | KW 150 |
+| Subwencja koalicji dzielona według umowy koalicyjnej; bez zapisanych proporcji nie przysługuje | UPP 28 |
+| Partia może być tylko w jednej koalicji wyborczej | KW 87 |
+| Zawiadomienie o komitecie i koalicji do 48. dnia, listy do 39. dnia przed wyborami | KW 204, 211 |
+| Kampania trwa od ogłoszenia postanowienia o wyborach do 24 godzin przed głosowaniem; wtedy też zakaz publikacji sondaży | KW 104, 115 |
+
+### Sprawdzone na potrzeby etapu 5 (Konstytucja, tekst ujednolicony)
+
+| Reguła | Podstawa |
+|---|---|
+| Rząd, krok 1: prezydent powołuje w 14 dni, w kolejnych 14 dniach wotum zaufania bezwzględną większością | 154 |
+| Krok 2: Sejm sam wybiera premiera w 14 dni, bezwzględna większość | 154 |
+| Krok 3: prezydent powołuje w 14 dni, wystarczy zwykła większość; porażka = skrócenie kadencji | 155 |
+| Wniosek o wotum nieufności wobec rządu: 46 posłów, wobec ministra: 69; głosowanie po 7 dniach, powtórka po 3 miesiącach (wcześniej przy 115 posłach); potrzeba 231 głosów | 158, 159 |
+| Sejm może sam skrócić kadencję: 2/3 ustawowej liczby posłów | 98 |
+| Marszałka i wicemarszałków wybiera każda izba ze swojego grona | 110, 124 |
+| Senat ma 30 dni na ustawę; jego poprawki Sejm odrzuca bezwzględną większością | 121 |
+| **Zmiana Konstytucji:** projekt 92 posłów, Senatu albo prezydenta; pierwsze czytanie najwcześniej 30 dni po złożeniu; Sejm 2/3 głosów, Senat bezwzględna większość w 60 dni, w jednakowym brzmieniu | 235 |
+| Zmiana rozdziałów I, II lub XII: uchwalenie najwcześniej 60 dni po pierwszym czytaniu; w 45 dni można zażądać referendum zatwierdzającego, decyduje większość głosujących | 235 |
+| Prezydent podpisuje zmianę Konstytucji w 21 dni; przepis nie daje mu tu weta | 235 |
+| **Nowa Konstytucja:** ten sam tryb. Konstytucja nie ma osobnej procedury uchwalenia całkiem nowej ustawy zasadniczej, a prawnicy spierają się, czy art. 235 na to pozwala. W grze będzie to ryzyko polityczne, a nie zakaz | 235 |
+
+**Do sprawdzenia później:** większość kwalifikowana w Radzie UE i zasady grup w PE (etap 7).
 
 **Już uchwalona zmiana:** Dz.U. 2026 poz. 178 wprowadza od **18 lutego 2027** nowy sposób popierania list i kandydatów (KW 210, 265). Poprzedni stosuje się do wyborów zarządzonych wcześniej.
 

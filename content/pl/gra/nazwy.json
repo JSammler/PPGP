@@ -1,0 +1,154 @@
+{
+ "imiona": {
+  "k": [
+   "Alicja",
+   "Beata",
+   "Celina",
+   "Dorota",
+   "Edyta",
+   "Felicja",
+   "Grażyna",
+   "Halina",
+   "Irena",
+   "Justyna",
+   "Kamila",
+   "Lidia",
+   "Marta",
+   "Natalia",
+   "Olga",
+   "Patrycja",
+   "Renata",
+   "Sylwia",
+   "Urszula",
+   "Weronika",
+   "Zofia",
+   "Bogna",
+   "Liliana",
+   "Nina"
+  ],
+  "m": [
+   "Adrian",
+   "Bartosz",
+   "Cezary",
+   "Dawid",
+   "Emil",
+   "Filip",
+   "Grzegorz",
+   "Hubert",
+   "Igor",
+   "Jacek",
+   "Konrad",
+   "Leon",
+   "Maciej",
+   "Norbert",
+   "Oskar",
+   "Patryk",
+   "Remigiusz",
+   "Sebastian",
+   "Tadeusz",
+   "Wiktor",
+   "Zenon",
+   "Borys",
+   "Ludwik",
+   "Tymon"
+  ]
+ },
+ "nazwiska": [
+  "Brzezik",
+  "Chmielak",
+  "Dolniak",
+  "Fijał",
+  "Gawrosz",
+  "Hebda",
+  "Jaskólny",
+  "Kądziela",
+  "Leśnik",
+  "Mroczek",
+  "Niedbał",
+  "Olszar",
+  "Piekut",
+  "Rakowicz",
+  "Sowiński-Dąb",
+  "Tarkowicz",
+  "Ulas",
+  "Wrzosek",
+  "Zawilec",
+  "Żurawik",
+  "Bednarz",
+  "Cisłak",
+  "Dębiak",
+  "Gołąbek",
+  "Jurga",
+  "Krzemyk",
+  "Lipnik",
+  "Modrzyk",
+  "Orzeszek",
+  "Pawelec",
+  "Rębacz",
+  "Stolarek",
+  "Topola",
+  "Warchoł",
+  "Zięba-Rolnik",
+  "Żmijan",
+  "Bukowiec",
+  "Czajor",
+  "Grzybek",
+  "Klon",
+  "Marzec",
+  "Pasternak-Lis",
+  "Śnieżek",
+  "Wilga"
+ ],
+ "partie": {
+  "liberalna": [
+   "Nowa Rzeczpospolita Obywateli",
+   "Wolność i Rozwój"
+  ],
+  "wolnosciowa": [
+   "Mniej Państwa",
+   "Ruch Wolnych Ludzi"
+  ],
+  "centrowa": [
+   "Porozumienie Rozsądku",
+   "Polska Jutra"
+  ],
+  "lewicowa": [
+   "Wspólna Sprawa",
+   "Równość i Praca"
+  ],
+  "centroprawicowa": [
+   "Dom i Wspólnota",
+   "Solidarne Centrum"
+  ],
+  "prawicowa": [
+   "Odnowa Rzeczypospolitej",
+   "Straż Tradycji"
+  ],
+  "narodowa": [
+   "Suwerenna Polska Jutro",
+   "Front Granicy"
+  ],
+  "ludowa": [
+   "Zryw Ludowy",
+   "Ziemia i Praca"
+  ],
+  "populistyczna": [
+   "Dość!",
+   "Głos Zwykłych Ludzi"
+  ],
+  "samorzadowa": [
+   "Polska Regionów",
+   "Mała Ojczyzna"
+  ]
+ },
+ "kolory": [
+  "#d1495b",
+  "#00798c",
+  "#7b8f2a",
+  "#9c6644",
+  "#3d5a80",
+  "#b5179e",
+  "#588157",
+  "#ca6702"
+ ]
+}

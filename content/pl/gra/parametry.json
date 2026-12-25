@@ -1,0 +1,139 @@
+{
+ "uwaga": "Wszystkie wartości to ZAŁOŻENIE do strojenia balansu (etap 9), chyba że opis mówi inaczej.",
+ "dniLidera": {
+  "wartosc": 5,
+  "opis": "Dni pracy lidera w tygodniu"
+ },
+ "sztabBaza": {
+  "wartosc": 3,
+  "opis": "Podstawowa liczba zadań sztabu w tygodniu"
+ },
+ "pensjaSztabu": {
+  "wartosc": 55000,
+  "opis": "Tygodniowy koszt biur i pracowników małej partii, w zł"
+ },
+ "kosztStruktury": {
+  "wartosc": 2600,
+  "opis": "Tygodniowy koszt jednego punktu średnich struktur, w zł"
+ },
+ "skladka": {
+  "wartosc": 1.6,
+  "opis": "Średnia tygodniowa składka członka, w zł"
+ },
+ "darowiznyTydzien": {
+  "wartosc": 9000,
+  "opis": "Zwykłe wpłaty na tydzień na 1 pkt proc. poparcia w sondażach, w zł"
+ },
+ "darowiznyAkcja": {
+  "wartosc": 190000,
+  "opis": "Podstawowy efekt spotkania z darczyńcami, w zł"
+ },
+ "dryfWygasanie": {
+  "wartosc": 130,
+  "opis": "Po ilu tygodniach zmiana poglądów cofa się o połowę, jeśli nic jej nie podtrzymuje"
+ },
+ "uwagaWygasanie": {
+  "wartosc": 6,
+  "opis": "Po ilu tygodniach uwaga mediów słabnie o połowę"
+ },
+ "grupaPowrot": {
+  "wartosc": 30,
+  "opis": "Po ilu tygodniach nastrój grupy wraca w połowie do wartości wynikającej z problemów"
+ },
+ "termostat": {
+  "wartosc": 0.0012,
+  "opis": "Tygodniowa reakcja poglądów przeciw kierunkowi programów rządu: społeczeństwo przesuwa się w stronę przeciwną do polityki"
+ },
+ "cenaRzadzenia": {
+  "wartosc": 0.12,
+  "opis": "Tygodniowy spadek oceny rządu z samego upływu czasu, w punktach"
+ },
+ "grupaSila": {
+  "wartosc": 0.011,
+  "opis": "Skutek 1 punktu niezadowolenia grupy dla partii rządzących (logarytm szans)"
+ },
+ "antysystemSila": {
+  "wartosc": 0.017,
+  "opis": "Skutek 1 punktu buntu dla partii w pełni antysystemowej (logarytm szans)"
+ },
+ "rozpoznawalnoscMin": {
+  "wartosc": -6.5,
+  "opis": "Logarytm szans nowej partii, której nikt nie zna"
+ },
+ "rozpoznawalnoscMax": {
+  "wartosc": -1.7,
+  "opis": "To samo, gdy znają ją wszyscy"
+ },
+ "ruchProg": {
+  "wartosc": 0.4,
+  "opis": "Szansa w ciągu całej fali, że wyrośnie z niej nowa partia"
+ },
+ "karaKoalicji": {
+  "wartosc": 0.05,
+  "opis": "Strata partii wchodzącej na wspólną listę, niezależnie od partnera (logarytm szans)"
+ },
+ "karaRoznicy": {
+  "wartosc": 0.05,
+  "opis": "Dodatkowa strata za każdą jednostkę różnicy poglądów z partnerem"
+ },
+ "podpisyAkcja": {
+  "wartosc": 16000,
+  "opis": "Podpisy z jednej akcji partii bez struktur"
+ },
+ "podpisyStruktury": {
+  "wartosc": 1500,
+  "opis": "Dodatkowe podpisy z akcji za każdy punkt średnich struktur"
+ },
+ "rejestracjaTygodnie": {
+  "wartosc": 6,
+  "opis": "Ile tygodni sąd rozpatruje wniosek o rejestrację partii"
+ },
+ "startNowejKasa": {
+  "wartosc": 1500000,
+  "opis": "Wkład założycieli nowej partii, w zł"
+ },
+ "skalaWydarzen": {
+  "wartosc": 3,
+  "opis": "Mnożnik skutków wydarzeń dla poparcia"
+ },
+ "czestoscWydarzen": {
+  "wartosc": 1.5,
+  "opis": "Mnożnik częstości wydarzeń"
+ },
+ "waznoscTematu": {
+  "wartosc": 4,
+  "opis": "O ile rośnie waga osi poglądów, gdy uwaga na związany z nią problem rośnie o 100 punktów"
+ },
+ "polaryzacjaSila": {
+  "wartosc": 0.007,
+  "opis": "Skutek 1 punktu polaryzacji ponad stan startowy: dwie największe partie zyskują, reszta traci (logarytm szans)"
+ },
+ "budzetNaProgramy": {
+  "wartosc": 45,
+  "opis": "Ile mld zł rocznie rząd może dołożyć w kadencji, zanim rynki i wyborcy uznają to za nieodpowiedzialne"
+ },
+ "mediaSila": {
+  "wartosc": 0.045,
+  "opis": "Skutek jednej wyraźnie przychylnej okładki w medium o pełnym zasięgu (logarytm szans)"
+ },
+ "dniKampaniiCodziennie": {
+  "wartosc": 28,
+  "opis": "Od ilu dni przed wyborami tura trwa jeden dzień"
+ },
+ "kandydaciBaza": {
+  "wartosc": 170,
+  "opis": "Ilu kandydatów znajdzie partia bez struktur"
+ },
+ "kandydaciStruktury": {
+  "wartosc": 22,
+  "opis": "Ilu kandydatów dochodzi za punkt średnich struktur"
+ },
+ "podpisyWazne": {
+  "wartosc": 0.88,
+  "opis": "Jaka część zebranych podpisów jest ważna"
+ },
+ "glosyPaktu": {
+  "wartosc": 0.8,
+  "opis": "Jak chętnie wyborcy partii z paktu popierają wspólnego kandydata w okręgu jednomandatowym (1 = wszyscy)"
+ }
+}
