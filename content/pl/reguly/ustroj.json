@@ -365,5 +365,66 @@
    "wartosc": true,
    "podstawa": "Konstytucja art. 122 ust. 5"
   }
+ ],
+ "glosowania.absolutorium": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "zwykla"
+   },
+   "podstawa": "Konstytucja art. 226 ust. 2 i art. 120"
+  }
+ ],
+ "terminy.budzetPrzedlozenie": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": [
+    9,
+    30
+   ],
+   "podstawa": "Konstytucja art. 222: najpóźniej 3 miesiące przed rozpoczęciem roku budżetowego"
+  }
+ ],
+ "terminy.budzetDruga": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 20,
+   "podstawa": "Konstytucja art. 223: 20 dni na poprawki; ustawy budżetowej druga izba nie może odrzucić"
+  }
+ ],
+ "terminy.budzetGlowa": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 7,
+   "podstawa": "Konstytucja art. 224 ust. 1: 7 dni na podpis, bez prawa weta"
+  }
+ ],
+ "terminy.budzetTrybunal": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 2,
+   "podstawa": "Konstytucja art. 224 ust. 2: Trybunał orzeka w 2 miesiące"
+  }
+ ],
+ "terminy.budzetMiesiace": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 4,
+   "podstawa": "Konstytucja art. 225: 4 miesiące od przedłożenia projektu, potem głowa państwa może skrócić kadencję"
+  }
+ ],
+ "terminy.sprawozdanie": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 5,
+   "podstawa": "Konstytucja art. 226 ust. 1: 5 miesięcy na sprawozdanie z wykonania budżetu"
+  }
  ]
 }

@@ -1,4 +1,5 @@
 /** Parlament, rząd, ustrój i ludzie: to, co gracz widzi na ekranach. Liczone na żądanie, bo obejmuje setki ocen. */
+import { mowcy, pokrycieExpose, przeszkodaMowy } from './wystapienia.ts';
 import { glosOsoby, opisWiekszosci, prognozaGlosowania, type Stanowisko } from './glosowania.ts';
 import { progKlubu, TONY } from './kadencja.ts';
 import { mandaty, osoba, wIzbie, wszyscy, zyciorys, type Czlowiek } from './osoby.ts';
@@ -43,7 +44,7 @@ export function widokParlamentu(w: Swiat, s: StanGry) {
     const izba = d.etap === 'druga' ? 1 : 0;
     const komisja = komisjaDruku(w, d);
     return {
-      przebieg: d.przebieg, decyzja: d.decyzja ?? null,
+      budzet: d.budzet ?? null, przebieg: d.przebieg, decyzja: d.decyzja ?? null,
       id: d.id, rodzaj: d.rodzaj, nazwa: d.nazwa, nowa: !!d.nowa, tresc: d.tresc, skala: d.skala, kto: d.kto, tryb: opisTrybu(w, s, d), etap: d.etap, data: d.data, tygodni: d.termin - s.tydzien, izba, trwa, moj: d.kto === ja, rozmowy: d.rozmowy,
       komisja: { nazwa: znajdz(t.komisje, komisja, 'komisja').nazwa, partia: s.parlament.komisje[komisja] ?? null }, referendum: d.referendum ?? null,
       glosowania: d.glosowania.map(pokazGlosowanie),
@@ -72,6 +73,46 @@ export function widokParlamentu(w: Swiat, s: StanGry) {
   };
 }
 export type WidokParlamentu = ReturnType<typeof widokParlamentu>;
+
+/** Kto dziś kieruje państwem: karta na pulpicie i galeria nad salą. */
+export function widokPanstwa(w: Swiat, s: StanGry) {
+  const u = w.t.kraj.ustroj;
+  const g = s.glowa;
+  const swoj = !!s.rzad.udzial[g.partia];
+  return {
+    glowa: { tytul: u.glowa, id: g.id, nazwa: nazwaOsoby(g), partia: g.partia, do: g.do, od: g.kariera.find((e) => e.funkcja === u.glowa && !e.do)?.od ?? null, swoj, wybory: g.wybory?.data ?? null },
+    kancelaria: u.kancelaria.flatMap((x) => { const o = g.kancelaria[x.id]; return o ? [{ stanowisko: x.nazwa, id: o.id, nazwa: nazwaOsoby(o) }] : []; }),
+    szef: krotko(s, s.rzad.premier), ustepuje: s.rzad.ustepuje, marszalkowie: ([0, 1] as const).map((i) => ({ izba: izbaPl(w, i).marszalek, osoba: krotko(s, s.parlament.marszalkowie[i]) })),
+    ministrowie: w.t.resorty.flatMap((r) => { const o = krotko(s, s.rzad.ministrowie[r.id] ?? null); return o ? [{ ...o, resort: r.nazwa }] : []; }),
+  };
+}
+/** Relacja z jednego głosowania: ludzie na sali albo w komisji i głos każdego z nich. */
+export function transmisja(w: Swiat, s: StanGry, id: number) {
+  const x = wszystkieGlosowania(s).find((y) => y.g.id === id);
+  if (!x) return null;
+  const { g } = x;
+  const znaki = znakiOsoby(s);
+  const start = s.parlament.od;
+  const ludzie = g.sklad ? g.sklad.map((i) => osoba(s, i)).filter((o) => !!o) : wIzbie(s, g.izba);
+  const glosy = Object.fromEntries(ludzie.flatMap((o) => { const k = glosOsoby(g, o, mandatOd(w, o, g.izba, start)); return k === null ? [] : [[o.o.id, k] as const]; }));
+  const m = mandaty(s, g.izba);
+  return {
+    g: { ...pokazGlosowanie(g), druk: x.druk ?? null }, glosy, komisja: g.komisja ? znajdz(w.t.komisje, g.komisja, 'komisja').nazwa : null, izba: izbaPl(w, g.izba).m, razem: g.sklad ? ludzie.length : s.parlament.pelnySklad[g.izba],
+    sala: ludzie.map((o) => ({ id: o.o.id, nazwa: nazwaOsoby(o.o), partia: o.partia, znaki: znaki(o.o.id) })).sort((a, b) => (m[b.partia] ?? 0) - (m[a.partia] ?? 0) || (a.partia < b.partia ? -1 : a.partia > b.partia ? 1 : 0) || b.znaki.length - a.znaki.length || (a.id < b.id ? -1 : 1)),
+  };
+}
+export type Transmisja = NonNullable<ReturnType<typeof transmisja>>;
+/** Mównica: co wolno powiedzieć w tym tygodniu, kto może to zrobić i co już padło. */
+export function widokMownicy(w: Swiat, s: StanGry) {
+  const ja = s.gracz;
+  return {
+    okazje: w.t.wystapienia.okazje.filter((o) => o.kto !== 'glowa' && o.id !== 'debata').map((o) => ({ ...o, przeszkoda: przeszkodaMowy(w, s, ja, o.id) })),
+    mowcy: mowcy(s, ja).slice(0, 12).map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), lider: x.lider, cechy: x.o.cechy })),
+    mowy: [...s.mowy].reverse().slice(0, 40).map((m) => ({ ...m, okazja: m.okazja === 'expose' ? 'Exposé' : znajdz(w.t.wystapienia.okazje, m.okazja, 'wystąpienie').nazwa, ton: znajdz(w.t.wystapienia.tony, m.ton, 'ton').nazwa })),
+    expose: s.rzad.expose ? { ...s.rzad.expose, priorytety: s.rzad.expose.priorytety.map((p) => ({ id: p, nazwa: znajdz(w.t.problemy, p, 'problem').nazwa, wtedy: Math.round(s.rzad.expose!.poziomy[p]!), teraz: Math.round(s.spoleczenstwo.problemy[p]!.poziom), wBudzecie: pokrycieExpose(s, s.rzad.expose!).includes(p) })), rozliczenieZa: Math.max(0, 52 - (s.tydzien - s.rzad.expose.tydzien)) } : null,
+  };
+}
+export type WidokMownicy = ReturnType<typeof widokMownicy>;
 
 /** Katalog projektów z przewidywanym wynikiem, zanim gracz cokolwiek złoży. */
 export function katalogProjektow(w: Swiat, s: StanGry, rodzaj: Druk['rodzaj']) {
@@ -167,7 +208,8 @@ export function widokLudzi(w: Swiat, s: StanGry, id?: string) {
 export type OsobaNaLiscie = ReturnType<typeof widokLudzi>[number];
 export function widokOsoby(w: Swiat, s: StanGry, id: string) {
   const g = s.glowa;
-  const x: Czlowiek | undefined = g.id === id ? { o: g, partia: g.partia, lider: false, zaRzadem: false } : osoba(s, id);
+  const urzednik = Object.values(g.kancelaria).find((o) => o.id === id);
+  const x: Czlowiek | undefined = g.id === id || urzednik ? { o: urzednik ?? g, partia: g.partia, lider: false, zaRzadem: false } : osoba(s, id);
   if (!x) return null;
   const { o } = x;
   return {

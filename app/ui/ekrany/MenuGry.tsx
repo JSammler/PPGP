@@ -5,8 +5,8 @@ import { wolaj } from '../klient.ts';
 import { Kropka, Okno } from '../czesci.tsx';
 import { dataDluga } from '../format.ts';
 
-export interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean }
-const DOMYSLNE: Ustawienia = { motyw: 'auto', kontrast: false, tekst: 100, ruch: true };
+export interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean; /** Które głosowania otwierają salę obrad. */ transmisje: 'wszystkie' | 'wazne' | 'nigdy' }
+const DOMYSLNE: Ustawienia = { motyw: 'auto', kontrast: false, tekst: 100, ruch: true, transmisje: 'wazne' };
 export function uzyjUstawien(): [Ustawienia, (u: Partial<Ustawienia>) => void] {
   const [u, ustaw] = useState<Ustawienia>(() => { try { return { ...DOMYSLNE, ...(JSON.parse(localStorage.getItem('ustawienia') ?? '{}') as Partial<Ustawienia>) }; } catch { return DOMYSLNE; } });
   useEffect(() => {
@@ -27,6 +27,7 @@ export function PanelUstawien({ ustawienia: [u, zmien] }: { ustawienia: ReturnTy
   return <div className="pola">
     <label>Motyw<select value={u.motyw} onChange={(e) => zmien({ motyw: e.target.value as Ustawienia['motyw'] })}><option value="auto">Jak w systemie</option><option value="jasny">Jasny</option><option value="ciemny">Ciemny</option></select></label>
     <label>Wielkość tekstu<select value={u.tekst} onChange={(e) => zmien({ tekst: Number(e.target.value) as Ustawienia['tekst'] })}>{[90, 100, 115, 130].map((x) => <option key={x} value={x}>{x}%</option>)}</select></label>
+    <label>Głosowania na żywo<select value={u.transmisje} onChange={(e) => zmien({ transmisje: e.target.value as Ustawienia['transmisje'] })}><option value="wazne">Tylko ważne</option><option value="wszystkie">Wszystkie</option><option value="nigdy">Nie otwieraj sali</option></select></label>
     <label className="tak"><input type="checkbox" checked={u.kontrast} onChange={(e) => zmien({ kontrast: e.target.checked })} />Wysoki kontrast</label>
     <label className="tak"><input type="checkbox" checked={u.ruch} onChange={(e) => zmien({ ruch: e.target.checked })} />Animacje</label>
   </div>;

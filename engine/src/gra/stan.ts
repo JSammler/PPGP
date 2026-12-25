@@ -11,7 +11,7 @@ import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul
 import { hareNiemeyer } from '../podzial.ts';
 import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 4;
+export const WERSJA_STANU = 5;
 export { CECHY, type Cecha } from './cechy.ts';
 /** Tyle o liderze podaje gracz przy zakładaniu partii. */
 export interface DaneLidera { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
@@ -86,8 +86,10 @@ export interface Glosowanie {
   kandydaci?: { id: string; nazwa: string; partia: string; glosy: number }[]; wybor?: Record<string, number>; runda?: number;
 }
 export type EtapDruku = 'podpisy' | 'komisja' | 'czytanie' | 'druga' | 'ponownie' | 'glowa' | 'trybunal' | 'weto' | 'wniosek' | 'referendum' | 'obowiazuje' | 'odrzucony' | 'wycofany' | 'zawetowany' | 'niekonstytucyjny' | 'wygasl';
+/** Dziedziny to problemy społeczne: na te pierwsze idzie więcej, na drugie mniej. */
+export interface Budzet { rok: number; deficyt: -1 | 0 | 1; wiecej: string[]; mniej: string[]; /** Data złożenia w pierwszej izbie: od niej biegną cztery miesiące. */ przedlozony: string; /** Głowa państwa już rozważyła skrócenie kadencji. */ poTerminie?: boolean }
 export interface Druk {
-  id: number; rodzaj: 'program' | 'uchylenie' | 'ustroj' | 'konstytucja';
+  id: number; rodzaj: 'program' | 'uchylenie' | 'ustroj' | 'konstytucja' | 'budzet'; /** Treść ustawy budżetowej. */ budzet?: Budzet;
   /** Program albo zmiany ustroju, których dotyczy projekt. */
   tresc: string[]; nazwa: string; nowa?: boolean;
   skala: number; kto: string; tryb: 'rzadowy' | 'poselski' | 'obywatelski' | 'drugiej-izby';
@@ -113,16 +115,20 @@ export interface Parlament {
   glosowania: Glosowanie[];
   /** Ostatni wniosek danego rodzaju: tydzień. */
   wnioski: Record<string, number>;
+  /** Głosowanie nad absolutorium dla rządu, który wykonywał budżet. */
+  absolutorium: { rok: number; termin: number; partie: string[] } | null;
 }
 export interface Przydzial { teki: string[]; postulaty: string[] }
-export interface Proces { krok: 1 | 2 | 3; kandydat: string | null; termin: number; probowali: string[]; oferty: Record<string, Przydzial>; odpowiedzi: Record<string, boolean>; /** Konstruktywne wotum nieufności zamiast zwykłego trybu. */ nieufnosc?: boolean }
+export interface Proces { krok: 1 | 2 | 3; kandydat: string | null; termin: number; probowali: string[]; oferty: Record<string, Przydzial>; odpowiedzi: Record<string, boolean>; /** Konstruktywne wotum nieufności zamiast zwykłego trybu. */ nieufnosc?: boolean; expose?: Expose }
+/** Program działania przedstawiony przed wotum zaufania i to, jak wyglądały wtedy wybrane sprawy. */
+export interface Expose { data: string; tydzien: number; premier: string; partia: string; priorytety: string[]; ton: string; opis: string; poziomy: Record<string, number>; /** Rozliczenie po roku: ile priorytetów się poprawiło. */ rozliczone?: number }
 export interface Rzad {
   /** Partia -> waga: 1 partia premiera, 0,5 pozostałe. */
   udzial: Record<string, number>; programy: ProgramTrwajacy[];
   premier: string; ministrowie: Record<string, string>; priorytety: Record<string, string>;
   postulaty: { partia: string; program: string; spelniony: boolean }[];
   zadowolenie: Record<string, number>; od: number; /** Podał się do dymisji i tylko administruje. */ ustepuje: boolean;
-  proces: Proces | null;
+  proces: Proces | null; expose: Expose | null; /** Kto rządził na koniec roku budżetowego. */ wykonawcy: { rok: number; partie: string[] } | null;
 }
 /** Sprawa parlamentarna albo rządowa, w której gracz ma podjąć decyzję. */
 export interface Sprawa { klucz: string; typ: string; tytul: string; tekst: string; termin: number; opcje: { id: string; tekst: string; opis: string }[]; domyslna: string; dane: Record<string, string | number | string[]> }
@@ -138,7 +144,11 @@ export interface GlowaPanstwa extends Polityk {
   /** Partia -> osoba, którą wystawia; partia -> partia, której kandydata popiera. */
   wybory?: { data: string; kandydaci: Record<string, string>; poparcia: Record<string, string> };
   ostatnie?: { data: string; tury: Record<string, number>[]; kandydaci: Record<string, string> };
+  /** Współpracownicy: stanowisko -> osoba. */
+  kancelaria: Record<string, Polityk>;
 }
+/** Wystąpienie na sali. */
+export interface Mowa { data: string; tydzien: number; okazja: string; ton: string; osoba: string; nazwa: string; partia: string; temat: string; ocena: number; opis: string }
 export interface WpisRaportu { akcja: string; nazwa: string; kto: 'lider' | 'sztab'; dni: number; koszt: number; opis: string; cel?: string }
 /** Co partia zrobiła w tygodniu bez pytania gracza. */
 export interface Raport { tydzien: number; data: string; wpisy: WpisRaportu[]; kasa: number; czlonkowie: number; struktury: number }
@@ -154,6 +164,8 @@ export interface Debata {
 export interface Oferta { od: string; forma: 'koalicja' | 'lista'; termin: number }
 
 export interface WynikWyborow {
+  /** Ostatnia średnia sondaży i nastroje w dniu głosowania, w procentach: żeby po wyborach wyjaśnić rozjazd. */
+  przed: Record<string, { sondaz: number; nastroje: number }>;
   data: string;
   uprawnieni: number; glosyWazne: number;
   komitety: { id: string; glosy: number; procent: number; prog: number; mandaty: number; dopuszczony: boolean; drugaIzba: number }[];
@@ -197,7 +209,7 @@ export interface StanGry {
   /** Stałe zlecenie dla sztabu. `budzet: null` = sztab sam ustala wydatki; `lider`: także czas lidera planuje sztab. */
   plan: { id: string; budzet: number | null; lider: boolean };
   raporty: Raport[];
-  archiwum: { kadencja: number; data: string; frekwencja: number; partie: Record<string, { procent: number; mandaty: number; drugaIzba: number }>; premier: string }[];
+  archiwum: { kadencja: number; data: string; frekwencja: number; partie: Record<string, { procent: number; mandaty: number; drugaIzba: number }>; premier: string; przed: WynikWyborow['przed'] }[];
   sondaze: Sondaz[]; wewnetrzne: Sondaz[];
   aktywne: WydarzenieAktywne[]; kolejka: { id: string; partia: string; tydzien: number; szansa: number }[]; ostatnieWydarzenia: Record<string, number>;
   opoznione: { skutek: import('./tresc.ts').Skutek; tydzien: number; partia: string }[];
@@ -205,6 +217,7 @@ export interface StanGry {
   rozglos: Record<string, number>;
   debaty: Debata[];
   media: { temat: string; naglowki: Naglowek[] };
+  mowy: Mowa[];
   kronika: Wpis[];
   porozumienia: Porozumienie[]; oferty: Oferta[];
   wybory: Wybory;

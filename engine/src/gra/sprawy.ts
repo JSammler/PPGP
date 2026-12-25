@@ -11,6 +11,8 @@ import { nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Druk, type Glos, typ
 import { drukId, KONCOWE, ocenaDruku, prognozaDruku, spelnij, szefRzadu, wniesProjekt, wToku } from './ustawy.ts';
 
 import { rozstrzygnijDebate } from './debaty.ts';
+import { drukBudzetu, propozycjaBudzetu } from './budzet.ts';
+import { zlozBudzet } from './posiedzenie.ts';
 import { rozstrzygnijInterakcje } from './interakcje.ts';
 import { rozstrzygnijKoalicjeLokalna, rozstrzygnijLokalna } from './samorzad.ts';
 import { rozstrzygnijZarzad } from './zarzad.ts';
@@ -203,6 +205,13 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
       const kand = s.rzad.proces?.kandydat;
       if (kand) { const q = partia(s, kand); q.relacje[ja.id] = ogranicz((q.relacje[ja.id] ?? 0) + (opcja === 'za' ? 22 : opcja === 'wstrzymuje' ? 10 : -3), -100, 100); if (opcja === 'za') zmienOcene(s, ja.id, 'wiarygodnosc', -1.5); }
       return { ok: true, opis: `Decyzja klubu: ${NAZWA_GLOSU[opcja as Glos]}.` };
+    }
+    case 'budzet': {
+      if (opcja === 'sam') return { ok: true, opis: 'Priorytety ustawisz na ekranie „Rząd”, w zakładce „Budżet”.' };
+      const sklad = Object.keys(s.rzad.udzial).sort((a, b) => s.rzad.udzial[b]! - s.rzad.udzial[a]! || (a < b ? -1 : 1));
+      const rok = Number(x.dane['rok']);
+      if (szefRzadu(s) !== ja.id || s.rzad.ustepuje || drukBudzetu(s, rok)) return { ok: true, opis: 'Ta sprawa jest już nieaktualna.' };
+      return zlozBudzet(w, s, propozycjaBudzetu(w, s, rok, sklad, Number(opcja) as -1 | 0 | 1));
     }
     case 'rm': return opcja === 'nic' ? { ok: true, opis: 'Rząd nie przyjmuje nowych projektów.' } : uruchomProgram(w, s, ja.id, opcja);
     case 'zadanie': {

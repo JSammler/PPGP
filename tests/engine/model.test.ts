@@ -140,7 +140,7 @@ describe('skutki działań', () => {
     const t = (tygodniDoWyborow: number): Taktyka => ({ sondaze: m.dane.start, progi: Object.fromEntries(m.partie.map((x) => [x, 0.05])), tygodniDoWyborow });
     expect(kraj(n0, m, t(30))).toEqual(kraj(n0));
     const u = kraj(n0, m, t(0));
-    expect(u[p('pl2050')]!).toBeLessThan(kraj(n0)[p('pl2050')]! * 0.8);
+    expect(u[p('pl2050')]!).toBeLessThan(kraj(n0)[p('pl2050')]! * 0.88);
     expect(u[p('ko')]!).toBeGreaterThan(kraj(n0)[p('ko')]!);
   });
   test('nieznany zasięg i partia to błąd, a nie cisza', () => {

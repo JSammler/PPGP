@@ -47,6 +47,7 @@
   ],
   "trybunal": "Trybunał Konstytucyjny",
   "glowa": "prezydent",
+  "glowaD": "prezydenta",
   "wyboryGlowy": "prezydent",
   "rada": "Rada Ministrów",
   "poczatek": "2023-11-13",
@@ -98,6 +99,44 @@
    15,
    10
   ],
+  "kancelaria": [
+   {
+    "id": "szef",
+    "nazwa": "szef Kancelarii Prezydenta"
+   },
+   {
+    "id": "zastepca",
+    "nazwa": "zastępca szefa Kancelarii Prezydenta"
+   },
+   {
+    "id": "gabinet",
+    "nazwa": "szef Gabinetu Prezydenta"
+   },
+   {
+    "id": "zagraniczne",
+    "nazwa": "szef Biura Polityki Międzynarodowej"
+   },
+   {
+    "id": "rzecznik",
+    "nazwa": "rzecznik Prezydenta"
+   },
+   {
+    "id": "bezpieczenstwo",
+    "nazwa": "szef Biura Bezpieczeństwa Narodowego"
+   }
+  ],
+  "budzetStart": {
+   "rok": 2027,
+   "kto": "ko",
+   "data": "2026-09-30",
+   "deficyt": 1,
+   "wiecej": [
+    "obronnosc",
+    "zdrowie"
+   ],
+   "mniej": [],
+   "uwaga": "ZAŁOŻENIE: na początku stycznia 2027 r. projekt budżetu jest po głosowaniach w Sejmie i czeka na Senat, tak jak rok wcześniej (ustawa budżetowa na 2026 r. nosi datę 9 stycznia 2026 r.). Priorytety projektu to założenie gry."
+  },
   "glowaPanstwa": {
    "partia": "pis",
    "koniec": "2030-08-06",

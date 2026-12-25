@@ -38,3 +38,6 @@ export * from './gra/komputer.ts';
 export * from './gra/gra.ts';
 export * from './gra/widok.ts';
 export * from './gra/wieczor.ts';
+export * from './gra/budzet.ts';
+export * from './gra/wystapienia.ts';
+export * from './gra/posiedzenie.ts';

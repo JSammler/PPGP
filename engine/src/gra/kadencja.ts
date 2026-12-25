@@ -1,4 +1,5 @@
 /** Życie dłuższe niż jedna kampania: nowa kadencja, wybory głowy państwa, komisje śledcze, rozłamy i koniec partii. */
+import { obsadzKancelarie } from './kancelaria.ts';
 import { dniWolneWOknie, dodajDni, dodajMiesiace, niedziela, oknoZwykle } from '../kalendarz.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import { ordynacjaTypu } from '../reguly.ts';
@@ -131,6 +132,7 @@ export function nowaKadencja(w: Swiat, s: StanGry): void {
   const x = s.wybory.wynik!;
   const poprzednie = s.archiwum.at(-1)?.partie;
   s.archiwum.push({
+    przed: x.przed,
     kadencja: s.parlament.kadencja + 1, data: x.data, frekwencja: (100 * x.glosyWazne) / x.uprawnieni, premier: nazwaOsoby(osoba(s, s.rzad.premier)?.o ?? partia(s, szefRzadu(s) || s.gracz).lider),
     partie: Object.fromEntries(Object.entries(x.partie).map(([p, y]) => [p, { procent: y.procentSzacowany, mandaty: y.mandaty, drugaIzba: y.drugaIzba }])),
   });
@@ -164,7 +166,7 @@ export function nowaKadencja(w: Swiat, s: StanGry): void {
   const lat = w.ordynacjaList(s).kadencjaLat;
   const stary = s.parlament;
   for (const o of [0, 1] as const) { const m = osoba(s, stary.marszalkowie[o]); if (m) zakoncz(m.o, izbaPl(w, o).marszalek, s.data); }
-  s.parlament = { ...stary, kadencja: stary.kadencja + 1, od: s.data, koniec: dodajMiesiace(s.data, 12 * lat), marszalkowie: [null, null], wicemarszalkowie: [[], []], komisje: {}, przewodniczacy: {}, grupy: {}, sledcza: null, stanowiska: {}, wnioski: {} };
+  s.parlament = { ...stary, kadencja: stary.kadencja + 1, od: s.data, koniec: dodajMiesiace(s.data, 12 * lat), marszalkowie: [null, null], wicemarszalkowie: [[], []], komisje: {}, przewodniczacy: {}, grupy: {}, sledcza: null, absolutorium: null, stanowiska: {}, wnioski: {} };
   s.sprawy = [];
   for (const o of s.osoby) o.zaRzadem = false;
   obsadzIzbe(w, s, 0, Object.fromEntries(Object.entries(x.partie).map(([p, y]) => [p, y.mandaty])), s.data, `k${s.parlament.kadencja}`);
@@ -352,10 +354,11 @@ function wyboryGlowy(w: Swiat, s: StanGry): void {
   for (const x of lista) { const u = tury[0]![x.p]! / 100; const r = u - (prawda[x.p] ?? 0); zmienOcene(s, x.p, 'lider', ogranicz(r * 25, -3, 3)); dodajWplyw(w, s, { przyczyna: 'wydarzenie', opis: 'Wybory głowy państwa', partia: x.p, sila: ogranicz(0.6 * r, -0.05, 0.08) + (x.p === kto ? 0.06 : 0) }); const q = partia(s, x.p); q.znajomosc = ogranicz(q.znajomosc + 25 * (1 - q.znajomosc / 100), 0, 100); }
   const poprzednia = zwyciezca.id === g.id;
   const nowa = JSON.parse(JSON.stringify(zwyciezca.o)) as StanGry['glowa'];
-  s.glowa = { ...nowa, izba: null, partia: zwyciezca.p, do: dodajMiesiace(od, 12 * lat), kadencja: poprzednia ? g.kadencja + 1 : 1, ostatnie: { data: plan.data, tury, kandydaci: Object.fromEntries(lista.map((x) => [x.p, nazwaOsoby(x.o)])) } };
+  s.glowa = { ...nowa, izba: null, partia: zwyciezca.p, do: dodajMiesiace(od, 12 * lat), kadencja: poprzednia ? g.kadencja + 1 : 1, ostatnie: { data: plan.data, tury, kandydaci: Object.fromEntries(lista.map((x) => [x.p, nazwaOsoby(x.o)])) }, kancelaria: poprzednia ? g.kancelaria : {} };
   delete s.glowa.wybory;
   if (poprzednia) return;
   zacznij(s.glowa, glowa, od);
+  obsadzKancelarie(w, s);
   const p = partia(s, zwyciezca.p);
   if (p.lider.id === zwyciezca.id) { zmianaLidera(w, s, p, `${nazwaOsoby(p.lider)} obejmuje najwyższy urząd i oddaje partię.`, false); if (s.rzad.premier === zwyciezca.id) s.rzad.premier = p.lider.id; } else s.osoby = s.osoby.filter((x) => x.id !== zwyciezca.id);
 }

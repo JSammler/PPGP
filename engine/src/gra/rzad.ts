@@ -1,4 +1,5 @@
 /** Rząd: umowa koalicyjna, trzy kroki powołania, wota zaufania i nieufności, ministrowie i decyzje Rady Ministrów. */
+import { exposeDomyslne } from './wystapienia.ts';
 import { dodajMiesiace } from '../kalendarz.ts';
 import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
@@ -280,11 +281,15 @@ export function wotumZaufania(w: Swiat, s: StanGry): Odpowiedz {
   const p = s.rzad.proces;
   if (!p?.kandydat) return { ok: false, powod: 'Nie ma kandydata.' };
   const sklad = zebranySklad(s);
+  // Bez programu działania nie ma głosowania nad zaufaniem
+  exposeDomyslne(w, s);
+  const expose = p.expose ?? null;
   const g = glosowanieRzadu(w, s, sklad, wiekszoscKroku(w, s, p.krok), `Wotum zaufania: ${nazwaOsoby(partia(s, p.kandydat).lider)}`);
   delete s.parlament.stanowiska['rzad'];
   zapisz(s, 'rzad', `Wotum zaufania, kandydat ${nazwaOsoby(partia(s, p.kandydat).lider)}: ${wynikTekst(g)}. ${g.przyjete ? 'Rząd powołany.' : 'Rząd nie powstał.'}`, p.kandydat, true);
-  if (g.przyjete) { const oferty = p.oferty; powolajRzad(w, s, sklad, oferty); wymianaMarszalka(w, s); return { ok: true, opis: `Rząd powołany: ${wynikTekst(g)}.` }; }
+  if (g.przyjete) { const oferty = p.oferty; powolajRzad(w, s, sklad, oferty); s.rzad.expose = expose; wymianaMarszalka(w, s); return { ok: true, opis: `Rząd powołany: ${wynikTekst(g)}.` }; }
   p.probowali.push(p.kandydat);
+  delete p.expose;
   if (p.krok === 3) { skrocKadencje(w, s, `Trzy próby powołania rządu zawiodły. ${duza(w.t.kraj.ustroj.glowa)} skraca kadencję.`); return { ok: false, powod: 'Rząd nie powstał. Będą nowe wybory.' }; }
   p.krok = (p.krok + 1) as 2 | 3;
   wyznaczKandydata(w, s);

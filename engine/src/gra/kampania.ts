@@ -9,7 +9,7 @@ import { ordynacja, regula } from '../reguly.ts';
 import { rejestrujListy, type Zgloszenie } from '../rejestracja.ts';
 import { podzielWOkregach, wiekszosciowo, type Komitet } from '../wybory.ts';
 import { liczbaRegulyPartii, type Odpowiedz } from './akcje.ts';
-import { dniDoWyborow, faza } from './skutki.ts';
+import { dniDoWyborow, faza, udzialyPrawdziwe } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { NIE_STARTUJE, nastrojeZeStanu, roznicaPogladow } from './spoleczenstwo.ts';
 import { grajace, ogranicz, partia, wielkoscStruktur, zapisz, type KomitetWyborczy, type Partia, type StanGry, type Swiat, type WynikWyborow } from './stan.ts';
@@ -338,7 +338,10 @@ export function dzienWyborow(w: Swiat, s: StanGry): void {
   const razemExit = surowy.reduce((a, [, x]) => a + x, 0);
   const losCzas = strumien(s.ziarno, `wybory/kolejnosc/${s.wybory.data}`);
   const kolejnosc = m.dane.jednostki.map((_, d) => [Math.log(1 + m.dane.uprawnieni[d]!) + 0.45 * normalna(losCzas), d] as const).sort((a, b) => a[0] - b[0]).map(([, d]) => d);
+  const nastrojeDnia = udzialyPrawdziwe(w, s);
+  const sondaz = srednia(w, s);
   s.wybory.wynik = {
+    przed: Object.fromEntries(Object.keys(nastrojeDnia).map((id) => [id, { sondaz: 100 * (sondaz[id] ?? 0), nastroje: 100 * nastrojeDnia[id]! }])),
     data: s.wybory.data!, uprawnieni: Math.round(m.dane.uprawnieni.reduce((a, b) => a + b, 0)), glosyWazne: wynik.glosyWazne,
     komitety: wynik.komitety.map((k) => ({ id: k.id, glosy: k.glosy, procent: k.procent, prog: k.prog, mandaty: k.mandaty, dopuszczony: k.dopuszczony, drugaIzba: listy.find((l) => l.id === k.id)!.czlonkowie.reduce((a, id) => a + partie[id]!.drugaIzba, 0) })),
     exitPoll: Object.fromEntries(surowy.map(([id, x]) => [id, x / razemExit])), glosy, kolejnosc,

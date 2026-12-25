@@ -3,13 +3,26 @@ import type { PrognozaGracza } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
 import { Info, Karta, Kropka, Tabela, uzyjGry } from '../czesci.tsx';
 import { Linie, Slupki } from '../wykresy.tsx';
-import { dataKrotka, dziesiate, liczba } from '../format.ts';
+import { dataDluga, dataKrotka, dziesiate, liczba, zeZnakiem } from '../format.ts';
 
 /** Wspólne listy liczą się w wyborach razem, a pracownie pytają o partie osobno. */
 export function WspolneListy() {
   const { v } = uzyjGry();
   if (!v.komitetySondaz.length) return null;
   return <div className="wspolne"><h3>Wspólne listy razem</h3><ul>{v.komitetySondaz.map((k) => <li key={k.nazwa}><span>{k.czlonkowie.map((id) => <Kropka key={id} kolor={v.partie.find((p) => p.id === id)?.kolor ?? '#888'} />)}{k.nazwa}</span><b>{dziesiate(k.sondaz)}%</b></li>)}</ul><p className="drobne">W dniu wyborów ich wynik podamy łącznie. Próg: {v.prog.komitet}% dla listy jednej partii, {v.prog.koalicja}% dla koalicji.</p></div>;
+}
+/** Po wyborach: o ile pomyliły się pracownie, a co zmieniło się w samym dniu głosowania. */
+export function SondazeAWynik() {
+  const { v } = uzyjGry();
+  const [ktore, ustaw] = useState(0);
+  const lista = [...v.sondazeAWynik].reverse();
+  const a = lista[ktore];
+  if (!a) return null;
+  const p = (id: string) => v.partie.find((x) => x.id === id);
+  return <Karta tytul="Sondaże a wynik" dodatek={lista.length > 1 ? <select aria-label="Wybory" value={ktore} onChange={(e) => ustaw(Number(e.target.value))}>{lista.map((x, i) => <option key={x.data} value={i}>{dataDluga(x.data)}</option>)}</select> : <span className="drobne">{dataDluga(a.data)}</span>}>
+    <p>Rozjazd ma dwie części. Pierwsza to błąd pracowni: źle dobrane próby i wyborcy, którzy nie przyznają się do wyboru. Druga to sam dzień głosowania: część ludzi porzuca partie pod progiem, a w innych elektoratach więcej osób zostaje w domu.</p>
+    <Tabela opis="Sondaże a wynik wyborów" glowka={['Partia', 'Ostatnia średnia', 'Wynik', 'Różnica', 'w tym błąd sondaży', 'w tym dzień głosowania']} wiersze={a.partie.map((x) => [<><Kropka kolor={p(x.id)?.kolor ?? '#888'} />{p(x.id)?.skrot ?? x.id}</>, `${dziesiate(x.sondaz)}%`, `${dziesiate(x.wynik)}%`, <b>{zeZnakiem(x.wynik - x.sondaz)}</b>, zeZnakiem(x.nastroje - x.sondaz), zeZnakiem(x.wynik - x.nastroje)])} />
+    <p className="drobne">Partie ze wspólnych list pokazujemy osobno: ich udział to szacunek z głosów, które przyniosły liście. Dlatego partia z wynikiem poniżej progu może mieć mandaty, jeśli startowała ze wspólnej listy.</p></Karta>;
 }
 export function Sondaze() {
   const { v, sl } = uzyjGry();
@@ -37,6 +50,7 @@ export function Sondaze() {
         {v.wewnetrzne.length ? <Tabela opis="Badania własne" glowka={['Data i obszar', ...partie.slice(0, 7).map((p) => p.skrot)]} wiersze={[...v.wewnetrzne].reverse().slice(0, 8).map((s) => [`${data(s.tydzien)}, ${obszar(s, sl)}`, ...partie.slice(0, 7).map((p) => dziesiate(100 * (s.wyniki[p.id] ?? 0)))])} /> : <p className="drobne">Nie masz jeszcze własnych badań.</p>}
       </Karta>
     </div>
+    <SondazeAWynik />
     <Karta tytul="Ostatnie badania"><Tabela opis="Ostatnie opublikowane sondaże" glowka={['Pracownia', 'Data', 'Próba', ...partie.slice(0, 10).map((p) => p.skrot)]} wiersze={[...v.sondaze].reverse().slice(0, 14).map((s) => [s.nazwa, data(s.tydzien), liczba(s.proba), ...partie.slice(0, 10).map((p) => (s.wyniki[p.id] === undefined ? '·' : dziesiate(100 * s.wyniki[p.id]!)))])} /></Karta>
   </>;
 }

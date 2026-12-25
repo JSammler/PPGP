@@ -2,6 +2,7 @@ import { Info, Karta, Wskazowki, uzyjGry, uzyjPartii, Kropka } from '../czesci.t
 import type { Widok } from '../../../engine/src/index.ts';
 import { RaportSztabu } from './Dzialania.tsx';
 import { WspolneListy } from './Sondaze.tsx';
+import { KtoRzadzi, NaPosiedzeniu } from '../panstwo.tsx';
 import { Wklady } from '../wykresy.tsx';
 import { dataDluga, dataKrotka, DNI, GLOS, ile, liczba, mala, PRZYCZYNA, PRZYCZYNA_OPIS, setne, TYGODNIE, zeZnakiem } from '../format.ts';
 
@@ -12,7 +13,7 @@ export function Wydarzenia() {
     {decyzje.map((d, i) => <Karta key={`d${i}`} tytul={d.tytul} klasa="rozstrzygniete"><p className="drobne">Twoja decyzja: {d.wybor}</p><p>{d.opis}</p></Karta>)}
     {v.sprawy.map((w) => <Karta key={w.klucz} tytul={w.tytul} klasa="wydarzenie" dodatek={<span className="termin">{{ glosowanie: 'Sejm', dlug: 'Sejm', posel: 'klub', zarzad: 'zarząd partii', miedzy: 'inne partie', debata: 'debata', lokalna: 'samorząd', 'koalicja-lokalna': 'samorząd' }[w.typ] ?? 'rząd i parlament'} · {w.tygodni <= 1 ? 'ostatni tydzień na decyzję' : `${ile(w.tygodni, TYGODNIE)} na decyzję`}</span>}>
       <p>{w.tekst}</p>
-      <div className="opcje">{w.opcje.map((o) => <button type="button" key={o.id} disabled={zajete} onClick={() => { void rob('sprawa', { klucz: w.klucz, opcja: o.id }).then((x) => { if (x.ok && w.typ === 'misja' && o.id === 'sam') idz('rzad'); }); }}><b>{o.tekst}</b><span>{o.opis}</span></button>)}</div>
+      <div className="opcje">{w.opcje.map((o) => <button type="button" key={o.id} disabled={zajete} onClick={() => { void rob('sprawa', { klucz: w.klucz, opcja: o.id }).then((x) => { if (x.ok && (w.typ === 'misja' || w.typ === 'budzet') && o.id === 'sam') idz('rzad'); }); }}><b>{o.tekst}</b><span>{o.opis}</span></button>)}</div>
     </Karta>)}
     {v.oferty.map((o) => { const p = partia(o.od)!; return <Karta key={o.od} tytul={`${p.nazwa} proponuje ${o.forma === 'lista' ? 'wspólną listę' : 'koalicję wyborczą'}`} klasa="wydarzenie" dodatek={<span className="termin">{ile(o.tygodni, TYGODNIE)} na odpowiedź</span>}>
       <p>{p.nazwa} ma w sondażach {p.sondaz.toLocaleString('pl-PL')}%. {o.forma === 'lista' ? `Kandydaci obu partii wystartują z listy silniejszego partnera. Próg to ${v.prog.komitet}%.` : `Koalicja zachowuje obie nazwy, ale jej próg to ${v.prog.koalicja}%.`} Część wyborców obu partii takiego układu nie zaakceptuje.</p>
@@ -42,6 +43,8 @@ function Zadania() {
   } else if (v.faza === 'przed') z.push({ tekst: `Kadencja trwa do ${dataDluga(v.koniecKadencji)}. Data wyborów będzie znana ok. trzy miesiące wcześniej.` });
   z.push({ tekst: v.samorzad.data ? `${dataDluga(v.samorzad.data)}: wybory samorządowe.` : `Kadencja samorządów trwa do ${dataDluga(v.samorzad.koniec)}.`, ekran: 'samorzad' });
   if (!v.samorzad.opieka && v.samorzad.rzadzimy) z.push({ tekst: 'Możesz osobiście pokierować trzema samorządami.', ekran: 'samorzad' });
+  const nasze = v.partie.find((p) => p.id === v.gracz)!.sondaz;
+  if (v.faza !== 'po' && !w.komitety.length && nasze < v.prog.komitet + 1 && !v.porozumienia.some((k) => k.czlonkowie.includes(v.gracz))) z.push({ tekst: `Sondaże dają nam ${nasze.toLocaleString('pl-PL')}%, a próg to ${v.prog.komitet}%. Część wyborców boi się zmarnować głos. Wspólna lista rozwiązuje ten problem.`, ekran: 'partie' });
   if (v.tworzeRzad) z.push({ tekst: 'Tworzysz rząd. Zbierz koalicję.', ekran: 'rzad', pilne: true });
   if (m.kasa < 0) z.push({ tekst: 'Kasa jest pusta. Partia zwalnia ludzi i traci struktury.', ekran: 'partia', pilne: true });
   if (v.rzad.mozliwe.some((x) => x.przeszkoda === null)) z.push({ tekst: 'Rząd może uruchomić nowy program.', ekran: 'rzad' });
@@ -83,6 +86,7 @@ export function Pulpit() {
   const spokojnie = !v.wydarzenia.length && !v.sprawy.length && !v.oferty.length;
   return <div className="pulpit"><h1 className="ukryte">Pulpit</h1>
     <div className="kolumna">
+      <NaPosiedzeniu />
       <Wydarzenia />
       {spokojnie && <Karta tytul={v.faza === 'po' ? 'Wyniki są znane' : 'Nic nie czeka na decyzję'}><p>{v.faza === 'po' ? 'Wyniki znajdziesz w wieczorze wyborczym. Przycisk „Nowa kadencja” przenosi do pierwszego posiedzenia Sejmu.' : 'Sztab pracuje według stałego planu. Możesz zająć się projektami w Sejmie, rozmowami albo przewinąć czas do następnej sprawy.'}</p>{v.faza !== 'po' && <p className="przyciski"><button type="button" onClick={() => idz('parlament')}>Sejm i Senat</button><button type="button" onClick={() => idz('dzialania')}>Działania</button></p>}</Karta>}
       <RaportSztabu tygodni={1} />
@@ -95,6 +99,7 @@ export function Pulpit() {
     </div>
     <div className="kolumna boczna">
       <Zadania />
+      <KtoRzadzi />
       <DebataNaPulpicie />
       <DlaczegoZmiana />
       <Karta tytul="Średnia sondaży" dodatek={<button type="button" className="lacze" onClick={() => idz('sondaze')}>Szczegóły</button>}>

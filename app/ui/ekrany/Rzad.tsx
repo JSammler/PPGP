@@ -3,6 +3,7 @@ import type { WidokRzadu } from '../../../engine/src/index.ts';
 import { Czlowiek, Info, Karta, Kropka, Liczba, Pasek, Stan, uzyjDanych, uzyjGry, uzyjPartii, Zakladki, Zmiana } from '../czesci.tsx';
 import { dziesiate, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
 import { Glosy } from './Parlament.tsx';
+import { Budzet } from './Budzet.tsx';
 
 type Partner = NonNullable<WidokRzadu['proces']>['partnerzy'][number];
 /** Jedna oferta koalicyjna: ministerstwa i postulaty. */
@@ -20,14 +21,14 @@ function Rozmowy({ x, r }: { x: Partner; r: WidokRzadu }) {
     <button type="button" className="glowny" disabled={zajete} onClick={() => void rob('zapros', { partner: x.partia, teki: teki.filter((t) => !zajeteTeki.has(t)), postulaty: post })}>Złóż ofertę</button></details>;
 }
 function Tworzenie({ r }: { r: WidokRzadu }) {
-  const { rob, zajete } = uzyjGry();
+  const { naSale, zajete } = uzyjGry();
   const partia = uzyjPartii();
   const p = r.proces!;
   return <Karta klasa="wydarzenie" tytul="Trwa tworzenie rządu" dodatek={<span className="termin">krok {p.krok} z 3, głosowanie za {ile(Math.max(0, p.tygodni), TYGODNIE)}</span>}>
-    <p>{p.tworze ? 'Misję ma Twoja partia. Zbierz koalicję i poproś Sejm o wotum zaufania.' : `Rząd próbuje złożyć ${partia(p.kandydat)?.nazwa}.`} {p.krok === 2 ? 'W tym kroku kandydata wybiera Sejm.' : p.krok === 3 ? 'To ostatnia próba: wystarczy więcej głosów za niż przeciw. Jeśli się nie uda, będą nowe wybory.' : ''}</p>
+    <p>{p.tworze ? 'Misję ma Twoja partia. Zbierz koalicję, a potem wygłoś exposé i poproś Sejm o wotum zaufania.' : `Rząd próbuje złożyć ${partia(p.kandydat)?.nazwa}.`} {p.krok === 2 ? 'W tym kroku kandydata wybiera Sejm.' : p.krok === 3 ? 'To ostatnia próba: wystarczy więcej głosów za niż przeciw. Jeśli się nie uda, będą nowe wybory.' : ''}</p>
     <p>Skład: {p.sklad.map((x) => partia(x)?.skrot).join(', ')}, razem <b>{ile(p.mandaty, MANDATY)}</b>. Większość to {r.wiekszosc}.</p>
     <Glosy nazwa="Prognoza wotum zaufania" g={p.prognoza} />
-    {p.tworze && <><h3>Z kim rozmawiać</h3>{p.partnerzy.map((x) => <Rozmowy key={`${p.krok}/${x.partia}`} x={x} r={r} />)}{!p.partnerzy.length && <p className="drobne">Wszystkie kluby są już w koalicji.</p>}<p className="przyciski"><button type="button" className="glowny" disabled={zajete} onClick={() => void rob('wotum')}>Poproś o wotum zaufania</button></p></>}
+    {p.tworze && <><h3>Z kim rozmawiać</h3>{p.partnerzy.map((x) => <Rozmowy key={`${p.krok}/${x.partia}`} x={x} r={r} />)}{!p.partnerzy.length && <p className="drobne">Wszystkie kluby są już w koalicji.</p>}<p className="przyciski"><button type="button" className="glowny" disabled={zajete} onClick={() => naSale()}>Exposé i głosowanie</button></p></>}
   </Karta>;
 }
 function Resort({ x, r }: { x: WidokRzadu['resorty'][number]; r: WidokRzadu }) {
@@ -77,7 +78,7 @@ export function Rzad() {
     </dl>
     {r.ustepuje && !r.proces && <p className="wstep">Rząd podał się do dymisji i tylko administruje.</p>}
     {r.proces && <Tworzenie r={r} />}
-    <Zakladki lista={[['koalicja', 'Koalicja'], ['ministerstwa', 'Ministerstwa'], ['programy', 'Programy']]} wybrana={z} wybierz={ustawZ} />
+    <Zakladki lista={[['koalicja', 'Koalicja'], ['ministerstwa', 'Ministerstwa'], ['programy', 'Programy'], ['budzet', 'Budżet']]} wybrana={z} wybierz={ustawZ} />
     {z === 'koalicja' && <div className="dwie">
       <Karta tytul="Partie w rządzie"><ul className="programy">{r.koalicjanci.map((k) => <li key={k.partia}><b><Kropka kolor={partia(k.partia)?.kolor ?? '#888'} />{partia(k.partia)?.nazwa} <small>{ile(k.mandaty, MANDATY)}{k.partia === r.szef.partia ? ' · szef rządu' : ''}</small></b>
         {k.zadowolenie !== null && <small>Zadowolenie z koalicji: {k.zadowolenie} <Pasek ile={k.zadowolenie} znacznik={30} opis={`Zadowolenie: ${k.zadowolenie}`} /> {k.zadowolenie < 30 ? 'grozi wyjściem' : ''}</small>}
@@ -88,6 +89,7 @@ export function Rzad() {
         {!r.wRzadzie && <><p>Wotum nieufności odwołuje rząd i od razu wybiera nowego szefa. Potrzeba większości wszystkich posłów.</p>{r.nieufnosc ? <p className="powod">{r.nieufnosc}</p> : <form className="wiersz" onSubmit={(e) => { e.preventDefault(); void rob('nieufnosc', { kandydat }); }}><label>Kandydat na szefa rządu <select value={kandydat} onChange={(e) => ustawKandydata(e.target.value)}><option value="" disabled>Wybierz…</option>{v.partie.filter((p) => v.mandatyKlubow[p.id] && !p.zbiorcza && p.id !== r.szef.partia).map((p) => <option key={p.id} value={p.id}>{p.lider} ({p.skrot})</option>)}</select></label><button type="submit" disabled={zajete || !kandydat}>Złóż wniosek</button></form>}<p className="drobne">O odwołanie pojedynczego ministra wystąpisz w zakładce „Ministerstwa”.</p></>}
       </Karta></div>}
     {z === 'ministerstwa' && <><p className="drobne">Minister z dużymi kompetencjami z tygodnia na tydzień poprawia sytuację w swojej dziedzinie. Słaby ją pogarsza.</p><ul className="resorty">{r.resorty.map((x) => <Resort key={x.id} x={x} r={r} />)}</ul></>}
+    {z === 'budzet' && <Budzet />}
     {z === 'programy' && <Programy wRzadzie={r.wRzadzie} />}
   </>;
 }

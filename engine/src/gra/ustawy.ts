@@ -9,6 +9,7 @@ import { zmienOcene, zastosuj } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Druk, type Glosowanie, type Izba, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
 import type { Program, Skutek, ZmianaUstroju } from './tresc.ts';
+import { budzetRoku, powodyBudzetu } from './budzet.ts';
 
 export const KONCOWE = new Set<Druk['etap']>(['obowiazuje', 'odrzucony', 'wycofany', 'zawetowany', 'niekonstytucyjny', 'wygasl']);
 export const wToku = (s: StanGry): Druk[] => s.parlament.druki.filter((d) => !KONCOWE.has(d.etap));
@@ -21,10 +22,10 @@ export const programDruku = (w: Swiat, d: Druk): Program => znajdz(w.t.programy,
 /** Kierunek po złagodzeniu przesuwa się w stronę środka skali. */
 export const kierunekSkali = (k: number, skala: number): number => (skala < 1 ? 4 + (k - 4) * 0.6 : k);
 
-type Czesc = Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'> & Partial<Pick<Druk, 'umowy' | 'nowa' | 'id'>>;
+type Czesc = Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'> & Partial<Pick<Druk, 'umowy' | 'nowa' | 'id' | 'budzet'>>;
 const budzet = (w: Swiat, s: StanGry): number => budzetProgramow(w, s) - s.rzad.programy.reduce((a, p) => a + znajdz(w.t.programy, p.id, 'program').kosztMld * (p.skala ?? 1), 0);
 /** Ile rocznie można wydać na nowe programy: zależy od limitu długu i od tego, jak dług rośnie. */
-export const budzetProgramow = (w: Swiat, s: StanGry): number => Math.round(Math.max(5, w.t.parametry.budzetNaProgramy + 1.5 * (w.ustroj<number>(s, 'ustroj.limitDlugu') - 60) - 1.5 * Math.max(0, s.spoleczenstwo.makro['dlug']! - w.t.swiat.makro['dlug']!.start) + 6 * Math.max(0, (s.tydzien / 52) - 1)));
+export const budzetProgramow = (w: Swiat, s: StanGry): number => Math.round(Math.max(5, w.t.parametry.budzetNaProgramy + 1.5 * (w.ustroj<number>(s, 'ustroj.limitDlugu') - 60) - 1.5 * Math.max(0, s.spoleczenstwo.makro['dlug']! - w.t.swiat.makro['dlug']!.start) + 6 * Math.max(0, (s.tydzien / 52) - 1) + 8 * (budzetRoku(s)?.b.deficyt ?? 0)));
 
 function interesGrup(w: Swiat, s: StanGry, id: string, skutki: readonly Skutek[]): number {
   const n = w.sklonnosci(id);
@@ -41,7 +42,8 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
   const rozna = (os: string, k: number): number => ogranicz(1.1 - 0.75 * Math.abs(k - poz[oIndeks(os)]!) * (linia.stanowcze.includes(os) ? 1.3 : 1), -2.2, 1.1);
   let x = 0;
   const wRzadzie = !!s.rzad.udzial[id];
-  if (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') {
+  if (d.budzet) for (const p of powodyBudzetu(w, s, d.budzet, id, srednia(w, s)[id] ?? 0)) { powody.push(p); x += p.sila; }
+  else if (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') {
     const p = znajdz(w.t.programy, d.tresc[0]!, 'program');
     const znak = d.rodzaj === 'uchylenie' ? -1 : 1;
     const os = znajdz(w.t.osie, p.os, 'oś').nazwa.toLowerCase();
@@ -86,6 +88,7 @@ export const NEUTRALNE: Stanowisko = { glos: 'wolne', wynik: 0, powody: [] };
 export const zdanieRzadu = (s: StanGry, f: (id: string) => Stanowisko): Stanowisko => { const p = szefRzadu(s); return p && s.partie.some((x) => x.id === p) ? f(p) : NEUTRALNE; };
 const osobiste = (w: Swiat, d: Druk): DoGlosowania['osobiste'] => {
   const o = (os: string, k: number) => ({ os: w.t.model.osie.indexOf(os), kierunek: k });
+  if (d.budzet) return [];
   if (d.rodzaj === 'program') { const p = programDruku(w, d); return [o(p.os, kierunekSkali(p.kierunek, d.skala))]; }
   if (d.rodzaj === 'uchylenie') { const p = programDruku(w, d); return [o(p.os, 8 - p.kierunek)]; }
   return ustroj(w, d).map((z) => o(z.os, z.kierunek));
@@ -204,7 +207,7 @@ export function wniesProjekt(w: Swiat, s: StanGry, id: string, n: NowyProjekt): 
 export const opisTrybu = (w: Swiat, s: StanGry, d: Pick<Druk, 'tryb' | 'kto'>): string => ({ rzadowy: `projekt rządowy, ${partia(s, d.kto).skrot}`, poselski: `projekt klubu ${partia(s, d.kto).skrot}`, obywatelski: 'projekt obywatelski', 'drugiej-izby': `projekt ${izbaPl(w, 1).d}` })[d.tryb];
 /** Komisja właściwa dla projektu. */
 export function komisjaDruku(w: Swiat, d: Pick<Druk, 'rodzaj' | 'tresc'>, izba: Izba = 0): string {
-  const problem = d.rodzaj === 'program' || d.rodzaj === 'uchylenie' ? znajdz(w.t.programy, d.tresc[0]!, 'program').problem : 'ustroj';
+  const problem = d.rodzaj === 'budzet' ? 'finanse' : d.rodzaj === 'program' || d.rodzaj === 'uchylenie' ? znajdz(w.t.programy, d.tresc[0]!, 'program').problem : 'ustroj';
   return (w.t.komisje.find((k) => k.izba === izba && k.problemy.includes(problem)) ?? w.t.komisje.find((k) => k.izba === izba && k.problemy.includes('ustroj'))!).id;
 }
 /** Marszałek układa porządek obrad, a przewodniczący komisji decyduje o tempie prac. */
@@ -281,14 +284,25 @@ export function tydzienDrukow(w: Swiat, s: StanGry, o: Skrzynka): void {
   for (const d of stare) d.glosowania = [];
   s.parlament.druki = s.parlament.druki.filter((d) => !stare.includes(d) || (d.etap === 'obowiazuje' && s.tydzien - d.termin < 400) || d.rodzaj === 'konstytucja');
 }
+/** Najbliższe głosowanie nad drukiem, zanim skończy się bieżący tydzień. */
+export const GLOSOWANE = new Set<Druk['etap']>(['komisja', 'czytanie', 'druga', 'ponownie', 'weto']);
+export const przedGlosowaniem = (s: StanGry): Druk[] => wToku(s).filter((d) => GLOSOWANE.has(d.etap) && d.termin <= s.tydzien + 1);
+/** Głosowanie w komisji: kto w niej zasiada i jak zapowiadają się głosy. */
+export function prognozaKomisji(w: Swiat, s: StanGry, d: Druk, izba: Izba) {
+  const id = komisjaDruku(w, d, izba);
+  return { id, ...prognozaGlosowania(w, s, przygotuj(w, s, d, izba, { typ: 'zwykla' }), skladKomisji(s, id, izba)) };
+}
+/** Przeprowadza najbliższy krok druku od razu, na oczach gracza. */
+export const krokNaZywo = (w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void => krok(w, s, d, o);
 const koniec = (s: StanGry, d: Druk, etap: Druk['etap']): void => { d.etap = etap; d.termin = s.tydzien; };
 
 function krok(w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void {
   const [i0, i1] = [izbaPl(w, 0), izbaPl(w, 1)];
   const konst = d.rodzaj === 'konstytucja';
-  const doDrugiej = (): void => { d.etap = 'druga'; d.termin = s.tydzien + 1 + strumien(s.ziarno, `druga/${d.id}`).calkowita(Math.min(4, tygodnie(w.ustroj<number>(s, konst ? 'terminy.konstytucjaDruga' : 'terminy.drugaIzba')))); };
-  const doGlowy = (): void => { d.etap = 'glowa'; d.termin = s.tydzien + Math.max(1, tygodnie(w.ustroj<number>(s, 'terminy.glowa')) - strumien(s.ziarno, `podpis/${d.id}`).calkowita(3)); };
-  const wazne = d.kto === s.gracz || konst;
+  const budz = d.rodzaj === 'budzet';
+  const doDrugiej = (): void => { d.etap = 'druga'; d.termin = s.tydzien + 1 + strumien(s.ziarno, `druga/${d.id}`).calkowita(Math.min(budz ? 2 : 4, tygodnie(w.ustroj<number>(s, budz ? 'terminy.budzetDruga' : konst ? 'terminy.konstytucjaDruga' : 'terminy.drugaIzba')))); };
+  const doGlowy = (): void => { d.etap = 'glowa'; d.termin = budz ? s.tydzien + tygodnie(w.ustroj<number>(s, 'terminy.budzetGlowa')) : s.tydzien + Math.max(1, tygodnie(w.ustroj<number>(s, 'terminy.glowa')) - strumien(s.ziarno, `podpis/${d.id}`).calkowita(3)); };
+  const wazne = d.kto === s.gracz || konst || budz;
   switch (d.etap) {
     case 'podpisy': {
       const cel = w.ustroj<number>(s, 'progi.obywatele');
@@ -332,19 +346,21 @@ function krok(w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void {
         return;
       }
       if (g.przyjete) { doGlowy(); return; }
+      // Ustawy budżetowej druga izba nie może odrzucić: gdy się nie zgadza, zostają jej poprawki
+      if (budz) d.poprawki = true;
       // Gdy złagodzona wersja miałaby większość, druga izba poprawia zamiast odrzucać
       if (d.rodzaj === 'program' && d.skala === 1 && !d.poprawki) {
         const p = prognozaGlosowania(w, s, przygotuj(w, s, { ...d, skala: 0.5 }, 1, { typ: 'zwykla' }));
         if (p.za > p.przeciw) d.poprawki = true;
       }
       d.etap = 'ponownie'; d.termin = s.tydzien + 1;
-      zapisz(s, 'parlament', `${i1.m} ${d.poprawki ? 'łagodzi ustawę poprawkami' : 'odrzuca ustawę'}: ${d.nazwa} (${wynikTekst(g)}). Wraca do ${i0.d}.`, d.kto, wazne);
+      zapisz(s, 'parlament', `${i1.m} ${budz ? 'zgłasza poprawki' : d.poprawki ? 'łagodzi ustawę poprawkami' : 'odrzuca ustawę'}: ${d.nazwa} (${wynikTekst(g)}). Wraca do ${i0.d}.`, d.kto, wazne);
       return;
     }
     case 'ponownie': {
       const g = glosowanieDruku(w, s, d, 0, wymaganaWiekszosc(w, s, d), `${d.nazwa}: odrzucenie stanowiska ${i1.d}`);
       if (!g.przyjete && !d.poprawki) { koniec(s, d, 'odrzucony'); zapisz(s, 'parlament', `${i0.m} nie odrzuca sprzeciwu ${i1.d}. Ustawa „${d.nazwa}” upada.`, d.kto, wazne); return; }
-      if (!g.przyjete) { d.skala = 0.5; zapisz(s, 'parlament', `Zostają poprawki ${i1.d}: ${d.nazwa} w łagodniejszej wersji.`, d.kto, wazne); }
+      if (!g.przyjete) { if (!budz) d.skala = 0.5; zapisz(s, 'parlament', `Zostają poprawki ${i1.d}: ${d.nazwa}${budz ? '' : ' w łagodniejszej wersji'}.`, d.kto, wazne); }
       doGlowy();
       return;
     }
@@ -356,7 +372,7 @@ function krok(w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void {
       return;
     }
     case 'trybunal': {
-      const skrajnosc = osobiste(w, d)!.reduce((a, x) => a + Math.abs(x.kierunek - 4), 0) / osobiste(w, d)!.length;
+      const skrajnosc = osobiste(w, d)!.reduce((a, x) => a + Math.abs(x.kierunek - 4), 0) / Math.max(1, osobiste(w, d)!.length);
       const zgodna = strumien(s.ziarno, `trybunal/${d.id}`).ulamek() > 0.2 + 0.12 * skrajnosc;
       krokDruku(s, d, 'wyrok', `${w.t.kraj.ustroj.trybunal}: ustawa ${zgodna ? 'zgodna' : 'niezgodna'} z Konstytucją`, zgodna);
       zapisz(s, 'parlament', `${w.t.kraj.ustroj.trybunal}: ustawa „${d.nazwa}” jest ${zgodna ? 'zgodna' : 'niezgodna'} z Konstytucją.`, d.kto, true);
@@ -403,6 +419,14 @@ function decyzjaGlowy(w: Swiat, s: StanGry, d: Druk): void {
   if (d.rodzaj === 'konstytucja') { decyzja('podpis'); wejdzWZycie(w, s, d); return; }
   const los = strumien(s.ziarno, `decyzja-glowy/${d.id}`);
   const x = ocenaDruku(w, s, { ...d, umowy: {} }, s.glowa.partia).wynik + 0.35 + 0.45 * normalna(los);
+  // Ustawy budżetowej nie można zawetować: zostaje podpis albo pytanie do trybunału
+  if (d.rodzaj === 'budzet') {
+    if (x > -1.6 || los.ulamek() > 0.3) { decyzja('podpis'); krokDruku(s, d, 'podpis', `${duza(glowa)} podpisuje ustawę budżetową`, true); wejdzWZycie(w, s, d); return; }
+    d.etap = 'trybunal'; decyzja('trybunal'); d.termin = s.tydzien + Math.round(w.ustroj<number>(s, 'terminy.budzetTrybunal') * 4.3);
+    krokDruku(s, d, 'trybunal', `${duza(glowa)} pyta ${trybunal} o ustawę budżetową`, false);
+    zapisz(s, 'parlament', `${duza(glowa)} kieruje budżet do kontroli: ${trybunal}. Do wyroku rząd działa na podstawie projektu.`, d.kto, true);
+    return;
+  }
   if (x > -0.35) { decyzja('podpis'); krokDruku(s, d, 'podpis', `${duza(glowa)} podpisuje ustawę`, true); wejdzWZycie(w, s, d); return; }
   const doTrybunalu = !w.ustroj<boolean>(s, 'ustroj.vetoObecne') || los.ulamek() < 0.28;
   d.etap = doTrybunalu ? 'trybunal' : 'weto';
@@ -415,6 +439,9 @@ const duza = (x: string): string => x[0]!.toUpperCase() + x.slice(1);
 
 function skutkiGlosowania(w: Swiat, s: StanGry, d: Druk, g: Glosowanie): void {
   if (d.tryb === 'rzadowy' && !g.przyjete) { s.nastroje = { ...s.nastroje, ocenaRzadu: ogranicz(s.nastroje.ocenaRzadu - 1.5, -50, 50) }; zmienOcene(s, d.kto, 'lider', -0.8); }
+  // Własny projekt pod głosowaniem pokazuje wyborcom, czego partia chce, nawet gdy przepadnie
+  if (d.tryb !== 'rzadowy' && d.tryb !== 'obywatelski') { zmienOcene(s, d.kto, 'wiarygodnosc', 0.9); s.rozglos[d.kto] = (s.rozglos[d.kto] ?? 0) + 0.7; if (d.rodzaj === 'program') { const q = s.spoleczenstwo.problemy[programDruku(w, d).problem]!; q.uwaga = ogranicz(q.uwaga + 3, 0, 100); } }
+  if (d.rodzaj === 'budzet' && !g.przyjete) { s.nastroje = { ...s.nastroje, ocenaRzadu: ogranicz(s.nastroje.ocenaRzadu - 2, -50, 50) }; }
   if (d.tryb !== 'rzadowy' && g.przyjete && !s.rzad.udzial[d.kto]) { zmienOcene(s, d.kto, 'lider', 1.5); s.rozglos[d.kto] = (s.rozglos[d.kto] ?? 0) + 0.8; }
   // Głosowanie wbrew linii albo danemu słowu kosztuje, i gracza, i komputer
   for (const id of Object.keys(g.kluby)) {
@@ -445,6 +472,12 @@ function wejdzWZycie(w: Swiat, s: StanGry, d: Druk): void {
     // Zyskujący i tracący zamieniają się miejscami, ale słabiej: część skutków już zaszła
     zastosuj(w, s, p.skutki.filter((x) => x.co === 'grupa'), d.kto, d.nazwa, -0.6 * (t?.skala ?? 1));
     zapisz(s, 'rzad', `Uchylono ustawę: ${p.nazwa}.`, d.kto, true);
+  } else if (d.budzet) {
+    // Grupy, które zyskują na podziale pieniędzy, są zadowolone, a te po cięciach nie
+    const grupy = (l: readonly string[], sila: number): void => { for (const p of l) for (const [g, v] of Object.entries(znajdz(w.t.problemy, p, 'problem').grupy)) s.spoleczenstwo.grupy[g] = ogranicz(s.spoleczenstwo.grupy[g]! + sila * v, 0, 100); };
+    grupy(d.budzet.wiecej, 1.3); grupy(d.budzet.mniej, -1.7);
+    s.nastroje = { ...s.nastroje, ocenaRzadu: ogranicz(s.nastroje.ocenaRzadu + 0.8, -50, 50) };
+    zapisz(s, 'rzad', `Ustawa budżetowa na ${d.budzet.rok} r. podpisana.`, d.kto, true);
   } else wprowadzZmiany(w, s, d);
 }
 /** Spełniona obietnica i punkt umowy koalicyjnej. */

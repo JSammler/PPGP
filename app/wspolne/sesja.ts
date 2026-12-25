@@ -6,6 +6,7 @@ import {
   bledyNowejPartii, katalogProjektow, losujPolityka, mapaSondazowa, nazwaOsoby, nieufnoscMinistra, nowaGra, ocenaPakietu, odpowiedzNaOferte, odwolajMarszalka, partia, podajSieDoDymisji, porzadekObrad, powodPauzy, powolajSledcza, prognozaGracza,
   prosbaOZaufanie, przekonaj, przemow, przewin, rozstrzygnijSprawe, samorozwiazanie, slowniki, tura, uruchomProgram, ustawPakt, ustawPriorytet, wezKredyt, WERSJA_STANU, widok, widokLudzi, widokOsoby, widokParlamentu, widokRzadu, widokUstroju, wieczorWyborczy,
   kandydatNaSzefa, odwolajSzefa, powolajNamiestnika, ustawBezKoalicji, ustawKampanie, ustawKierunek, wezPodOpieke, widokJednostki, widokSamorzadu,
+  szefRzadu, glosujTeraz, ocenaBudzetu, transmisja, widokBudzetu, widokMownicy, widokPosiedzenia, wyglosExpose, wystap, zlozBudzet, type Budzet, type Wystapienie,
   glosyNaSali, inicjatywa, powolajDoZarzadu, przygotujDebate, wyznaczSzefaKlubu, wniesProjekt, wotumNieufnosci, wotumZaufania, wycofaj, wyjdzZKoalicji, wykonaj, wymienMinistra, zaproponujListe, zaprosDoRzadu, zdecyduj, zerwij, type Druk, type Glos, type NowyProjekt, type Odpowiedz, type Sposob, type Slowniki, type StanGry, type Start, type Swiat,
 } from '../../engine/src/index.ts';
 
@@ -50,7 +51,15 @@ export class Sesja {
     this.s = kopia;
     return x;
   }
-  private po(odpowiedz: Odpowiedz & { powody?: { tekst: string; za: boolean }[] }) { return { odpowiedz, widok: widok(this.w, this.stan) }; }
+  /** Głosowania z ostatniego polecenia, których gracz jeszcze nie widział: interfejs pokazuje je na sali. */
+  private widziane = 0;
+  private noweGlosowania(): { id: number; ludzie: boolean }[] {
+    const p = this.stan.parlament;
+    const l = [...p.glosowania.map((g) => ({ id: g.id, ludzie: true })), ...p.druki.flatMap((d) => d.glosowania.map((g) => ({ id: g.id, ludzie: false })))].filter((g) => g.id > this.widziane).sort((a, b) => a.id - b.id);
+    this.widziane = p.numer;
+    return l;
+  }
+  private po(odpowiedz: Odpowiedz & { powody?: { tekst: string; za: boolean }[] }) { return { odpowiedz, nowe: this.noweGlosowania(), widok: widok(this.w, this.stan) }; }
   private async utrwal(id: string, nazwa: string): Promise<void> {
     const s = this.stan;
     const p = partia(s, s.gracz);
@@ -62,6 +71,7 @@ export class Sesja {
   async sprawdzPartie(d: Extract<Start, { rodzaj: 'nowa' }>['partia']): Promise<string[]> { return bledyNowejPartii(this.w, this.w.t.partie, d); }
   async nowa(d: { ziarno: string; start: Start }) {
     this.s = nowaGra(this.w, d.ziarno, d.start);
+    this.widziane = this.s.parlament.numer;
     await this.utrwal(AUTOZAPIS, 'Zapis automatyczny');
     return { widok: widok(this.w, this.stan) };
   }
@@ -70,13 +80,13 @@ export class Sesja {
     const przed = this.stan;
     this.s = tura(this.w, przed, { wyjasniaj: true });
     await this.utrwal(AUTOZAPIS, 'Zapis automatyczny');
-    return { powod: powodPauzy(this.w, przed, this.stan), tur: 1, widok: widok(this.w, this.stan) };
+    return { powod: powodPauzy(this.w, przed, this.stan), tur: 1, nowe: this.noweGlosowania(), widok: widok(this.w, this.stan) };
   }
   async przewin() {
     const x = przewin(this.w, this.stan);
     this.s = x.stan;
     await this.utrwal(AUTOZAPIS, 'Zapis automatyczny');
-    return { powod: x.powod, tur: x.tur, widok: widok(this.w, this.stan) };
+    return { powod: x.powod, tur: x.tur, nowe: this.noweGlosowania(), widok: widok(this.w, this.stan) };
   }
   async akcja(d: { id: string; cel?: string }) { return this.po(this.zmien((s) => wykonaj(this.w, s, s.gracz, d.id, d.cel))); }
   async decyzja(d: { klucz: string; opcja: number }) { return this.po({ ok: true, opis: this.zmien((s) => zdecyduj(this.w, s, d.klucz, d.opcja)) }); }
@@ -123,6 +133,18 @@ export class Sesja {
   async kampaniaSamorzadowa(d: { poziom: number }) { return this.po(this.zmien((s) => ustawKampanie(s, d.poziom))); }
   async bezKoalicji(d: { partia: string; zakaz: boolean }) { return this.po(this.zmien((s) => ustawBezKoalicji(s, d.partia, d.zakaz))); }
   async wojewoda(d: { woj: string; kto: string }) { return this.po(this.zmien((s) => powolajNamiestnika(this.w, s, d.woj, d.kto))); }
+  async glosujTeraz(d: { klucz: string }) { return this.po(this.zmien((s) => glosujTeraz(this.w, s, d.klucz))); }
+  async stanowiskoSali(d: { klucz: string; glos: Glos | 'wolne' | null }) {
+    return this.po(this.zmien((s) => { if (d.glos) s.parlament.stanowiska[d.klucz] = d.glos; else delete s.parlament.stanowiska[d.klucz]; return { ok: true as const, opis: d.glos ? 'Klub zna decyzję kierownictwa.' : 'Klub zagłosuje zgodnie z linią partii.' }; }));
+  }
+  async wystap(d: Wystapienie) { return this.po(this.zmien((s) => wystap(this.w, s, s.gracz, d))); }
+  async expose(d: { priorytety: string[]; ton: string }) { return this.po(this.zmien((s) => (s.rzad.proces?.kandydat === s.gracz ? wyglosExpose(this.w, s, d.priorytety, d.ton) : { ok: false as const, powod: 'Teraz nie Ty tworzysz rząd.' }))); }
+  async zlozBudzet(d: Pick<Budzet, 'deficyt' | 'wiecej' | 'mniej'>) { return this.po(this.zmien((s) => (szefRzadu(s) === s.gracz ? zlozBudzet(this.w, s, d) : { ok: false as const, powod: 'Projekt budżetu składa szef rządu.' }))); }
+  async posiedzenie() { return widokPosiedzenia(this.w, this.stan); }
+  async transmisja(d: { id: number }) { return transmisja(this.w, this.stan, d.id); }
+  async mownica() { return widokMownicy(this.w, this.stan); }
+  async budzet() { return widokBudzetu(this.w, this.stan); }
+  async ocenaBudzetu(d: Omit<Budzet, 'przedlozony'>) { return ocenaBudzetu(this.w, this.stan, d); }
   async samorzad() { return widokSamorzadu(this.w, this.stan); }
   async samorzadJednostka(d: { id: string }) { return widokJednostki(this.w, this.stan, d.id); }
   async glosy(d: { id: number }) { return glosyNaSali(this.w, this.stan, d.id); }
@@ -146,6 +168,7 @@ export class Sesja {
     const s = JSON.parse(await rozpakuj(x)) as StanGry;
     if (s.wersja !== WERSJA_STANU) throw new Error(`Zapis pochodzi z innej wersji gry (${s.wersja}, a potrzebna jest ${WERSJA_STANU}).`);
     this.s = s;
+    this.widziane = s.parlament.numer;
     return { widok: widok(this.w, s) };
   }
 }
@@ -153,6 +176,7 @@ export class Sesja {
 export const METODY = [
   'slowniki', 'losujLidera', 'sprawdzPartie', 'nowa', 'widok', 'tura', 'przewin', 'akcja', 'decyzja', 'kredyt', 'lista', 'oferta', 'zerwij', 'pakt', 'program',
   'sprawa', 'plan', 'projekt', 'stanowisko', 'dyscyplina', 'przekonaj', 'tempo', 'wycofaj', 'zapros', 'wotum', 'nieufnosc', 'odwolajMinistra', 'minister', 'priorytet', 'rzadowe', 'marszalek', 'sledcza', 'przemow', 'zarzad', 'szefKlubu', 'probaDebaty', 'inicjatywa', 'glosy', 'opieka', 'kierunekSamorzadu', 'kandydatSamorzadu', 'odwolanieSamorzadu', 'kampaniaSamorzadowa', 'bezKoalicji', 'wojewoda', 'samorzad', 'samorzadJednostka',
+  'glosujTeraz', 'stanowiskoSali', 'wystap', 'expose', 'zlozBudzet', 'posiedzenie', 'transmisja', 'mownica', 'budzet', 'ocenaBudzetu',
   'parlament', 'katalog', 'pakiet', 'ustroj', 'rzad', 'ludzie', 'osoba', 'mapa', 'prognoza', 'wieczor', 'zapisy', 'zapisz', 'usunZapis', 'wczytaj',
 ] as const satisfies readonly (keyof Sesja)[];
 export type Metoda = (typeof METODY)[number];

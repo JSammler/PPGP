@@ -1,0 +1,185 @@
+{
+ "okazje": [
+  {
+   "id": "debata",
+   "nazwa": "Głos w debacie nad projektem",
+   "opis": "Wystąpienie przed głosowaniem. Porusza niezdecydowanych i pokazuje wyborcom, czego chcecie.",
+   "kto": "klub",
+   "dni": 0,
+   "odstep": 0,
+   "sila": 0.8,
+   "uwaga": 2,
+   "temat": false,
+   "minuty": 20,
+   "podstawa": "Regulamin Sejmu art. 180: wystąpienie w imieniu klubu do 20 minut"
+  },
+  {
+   "id": "informacja",
+   "nazwa": "Informacja bieżąca",
+   "opis": "Klub żąda, żeby rząd wytłumaczył się z wybranej sprawy. Minister musi odpowiedzieć na sali.",
+   "kto": "klub",
+   "dni": 1,
+   "odstep": 4,
+   "sila": 1.3,
+   "uwaga": 6,
+   "temat": true,
+   "minuty": 5,
+   "podstawa": "Regulamin Sejmu art. 194: wniosek klubu albo 15 posłów, uzasadnienie do 5 minut, odpowiedź do 10 minut"
+  },
+  {
+   "id": "pytania",
+   "nazwa": "Pytania w sprawach bieżących",
+   "opis": "Krótkie pytanie do ministra. Mały zysk, ale można pytać często i bez udziału lidera.",
+   "kto": "klub",
+   "dni": 0,
+   "odstep": 2,
+   "sila": 0.6,
+   "uwaga": 2,
+   "temat": true,
+   "minuty": 2,
+   "podstawa": "Regulamin Sejmu art. 196: pytanie do 2 minut, odpowiedź do 6 minut"
+  },
+  {
+   "id": "oswiadczenie",
+   "nazwa": "Oświadczenie poselskie",
+   "opis": "Pięć minut na koniec dnia obrad, bez dyskusji. Prawo ma każdy poseł, także spoza klubu.",
+   "kto": "posel",
+   "dni": 0,
+   "odstep": 1,
+   "sila": 0.35,
+   "uwaga": 1,
+   "temat": true,
+   "minuty": 5,
+   "podstawa": "Regulamin Sejmu art. 185: oświadczenie do 5 minut na końcu dnia obrad"
+  },
+  {
+   "id": "premier",
+   "nazwa": "Informacja szefa rządu",
+   "opis": "Szef rządu staje przed Sejmem i mówi, co dalej. Cały kraj słucha, a opozycja odpowiada.",
+   "kto": "premier",
+   "dni": 1,
+   "odstep": 10,
+   "sila": 1.8,
+   "uwaga": 9,
+   "temat": true,
+   "minuty": 30,
+   "podstawa": "Regulamin Sejmu art. 186: szef rządu dostaje głos, ilekroć tego zażąda"
+  },
+  {
+   "id": "oredzie",
+   "nazwa": "Orędzie głowy państwa",
+   "opis": "Uroczyste wystąpienie, nad którym nie ma debaty.",
+   "kto": "glowa",
+   "dni": 0,
+   "odstep": 20,
+   "sila": 1.8,
+   "uwaga": 8,
+   "temat": true,
+   "minuty": 20,
+   "podstawa": "Konstytucja art. 140: orędzia nie czyni się przedmiotem debaty"
+  }
+ ],
+ "tony": [
+  {
+   "id": "liczby",
+   "nazwa": "Liczby i konkrety",
+   "opis": "Przekonuje komentatorów, słabiej porywa salę. Liczą się kompetencje.",
+   "cecha": "kompetencje",
+   "wiarygodnosc": 1.0,
+   "lider": 0.4,
+   "mobilizacja": 0,
+   "polaryzacja": 0,
+   "rzad": 0.8,
+   "relacje": 0
+  },
+  {
+   "id": "historie",
+   "nazwa": "Historie zwykłych ludzi",
+   "opis": "Łatwo zapada w pamięć. Liczy się charyzma.",
+   "cecha": "charyzma",
+   "wiarygodnosc": 0.3,
+   "lider": 1.0,
+   "mobilizacja": 0.01,
+   "polaryzacja": 0,
+   "rzad": 0.7,
+   "relacje": 0
+  },
+  {
+   "id": "atak",
+   "nazwa": "Ostre starcie",
+   "opis": "Nagranie obiegnie internet. Własny elektorat się cieszy, a relacje cierpią.",
+   "cecha": "medialnosc",
+   "wiarygodnosc": -0.5,
+   "lider": 0.7,
+   "mobilizacja": 0.02,
+   "polaryzacja": 0.6,
+   "rzad": 1.2,
+   "relacje": -5
+  },
+  {
+   "id": "zgoda",
+   "nazwa": "Wyciągnięta ręka",
+   "opis": "Propozycja współpracy. Mniej rozgłosu, lepsze relacje. Liczą się negocjacje.",
+   "cecha": "negocjacje",
+   "wiarygodnosc": 0.4,
+   "lider": 0.3,
+   "mobilizacja": -0.005,
+   "polaryzacja": -0.5,
+   "rzad": 0,
+   "relacje": 5
+  }
+ ],
+ "klub": {
+  "za": [
+   "Zagłosujemy za. {powod}.",
+   "Klub popiera ten projekt. {powod}.",
+   "Mówimy „tak”. {powod}."
+  ],
+  "przeciw": [
+   "Zagłosujemy przeciw. {powod}.",
+   "Klub nie poprze tego projektu. {powod}.",
+   "Mówimy „nie”. {powod}."
+  ],
+  "wstrzymuje": [
+   "Wstrzymamy się od głosu. {powod}.",
+   "Nie przekonaliście nas, ale nie będziemy blokować. {powod}."
+  ],
+  "wolne": [
+   "W naszym klubie nie ma dyscypliny. Każdy zagłosuje według sumienia."
+  ],
+  "bezPowodu": "Nie mamy w tej sprawie wyraźnego zdania"
+ },
+ "zdania": {
+  "liczby": [
+   "{mowca} przez {minuty} min przedstawia dane. Temat: {temat}.",
+   "{mowca} rozkłada na mównicy tabele. Temat: {temat}."
+  ],
+  "historie": [
+   "{mowca} zaczyna od listu, który przyszedł do biura poselskiego. Temat: {temat}.",
+   "{mowca} mówi o ludziach, a nie o paragrafach. Temat: {temat}."
+  ],
+  "atak": [
+   "{mowca} idzie na zderzenie. Sala buczy, kamery pracują. Temat: {temat}.",
+   "{mowca} nie oszczędza przeciwników. Temat: {temat}."
+  ],
+  "zgoda": [
+   "{mowca} proponuje wspólną pracę ponad podziałami. Temat: {temat}.",
+   "{mowca} studzi emocje i zaprasza do rozmów. Temat: {temat}."
+  ]
+ },
+ "oceny": {
+  "dobre": [
+   "To było najlepsze wystąpienie dnia.",
+   "Nawet przeciwnicy słuchali w ciszy.",
+   "Fragment trafia do wszystkich serwisów."
+  ],
+  "srednie": [
+   "Poprawne wystąpienie. Media odnotowały je w jednym zdaniu.",
+   "Sala wysłuchała, emocji nie było."
+  ],
+  "slabe": [
+   "Mówca gubi wątek. Internet zapamiętał tylko pomyłkę.",
+   "Słowa giną w hałasie na sali."
+  ]
+ }
+}

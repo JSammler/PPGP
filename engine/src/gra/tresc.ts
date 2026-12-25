@@ -86,8 +86,10 @@ export const ZmianaUstroju = z.strictObject({
 export type ZmianaUstroju = z.infer<typeof ZmianaUstroju>;
 const Izba = z.strictObject({ m: T, d: T, ms: T, czlonek: T, czlonkini: T, czlonkowie: T, dCzlonkow: T, marszalek: T });
 export const Ustroj = z.strictObject({
-  izby: z.tuple([Izba, Izba]), trybunal: T, glowa: T, wyboryGlowy: T, rada: T, poczatek: T, marszalkowie: z.tuple([T, T]), komisje: z.record(T, T), drugaIzba: z.record(T, N), niezrzeszeniZaRzadem: z.tuple([N, N]),
-  glowaPanstwa: z.strictObject({ partia: T, koniec: T, kadencja: N }), zrodla: T,
+  izby: z.tuple([Izba, Izba]), trybunal: T, glowa: T, glowaD: T, wyboryGlowy: T, rada: T, poczatek: T, marszalkowie: z.tuple([T, T]), komisje: z.record(T, T), drugaIzba: z.record(T, N), niezrzeszeniZaRzadem: z.tuple([N, N]),
+  glowaPanstwa: z.strictObject({ partia: T, koniec: T, kadencja: N }), kancelaria: z.array(z.strictObject({ id: T, nazwa: T })), zrodla: T,
+  /** Budżet, nad którym parlament pracuje w dniu startu. */
+  budzetStart: z.strictObject({ rok: N, kto: T, data: T, deficyt: z.union([z.literal(-1), z.literal(0), z.literal(1)]), wiecej: z.array(T), mniej: z.array(T), uwaga: T }),
 });
 /** Szablony życiorysów. Lata i kolejność dobiera silnik. */
 export const Zyciorysy = z.strictObject({
@@ -110,6 +112,13 @@ export const Interakcja = z.strictObject({
   opcje: z.array(z.strictObject({ tekst: T, opis: T, /** 1 przyjaźnie, 0 obojętnie, -1 wrogo */ ton: N, styl: T.optional(), relacja: N, skutki: z.array(Skutek), skutkiA: z.array(Skutek), kronika: T, wynik: T })).min(2).max(4),
 });
 export type Interakcja = z.infer<typeof Interakcja>;
+const Ton = z.strictObject({ id: T, nazwa: T, opis: T, cecha: z.enum(CECHY), wiarygodnosc: N, lider: N, mobilizacja: N, polaryzacja: N, rzad: N, relacje: N });
+const Teksty = z.array(T).min(1);
+/** Wystąpienia w parlamencie: okazje z regulaminu, tony i gotowe zdania. */
+export const Wystapienia = z.strictObject({
+  okazje: z.array(z.strictObject({ id: z.enum(['debata', 'informacja', 'pytania', 'oswiadczenie', 'premier', 'oredzie']), nazwa: T, opis: T, kto: z.enum(['klub', 'posel', 'premier', 'glowa']), dni: N, odstep: N, sila: N, uwaga: N, temat: z.boolean(), minuty: N, podstawa: T })),
+  tony: z.array(Ton), klub: z.strictObject({ za: Teksty, przeciw: Teksty, wstrzymuje: Teksty, wolne: Teksty, bezPowodu: T }), zdania: z.record(T, Teksty), oceny: z.strictObject({ dobre: Teksty, srednie: Teksty, slabe: Teksty }),
+}).refine((x) => x.tony.every((t) => x.zdania[t.id]), 'Każdy ton potrzebuje zdań');
 export const Debaty = z.strictObject({
   lista: z.array(z.strictObject({ id: T, nazwa: T, opis: T, uczestnicy: z.enum(['listy', 'czolowka', 'dwoje']), ile: N, dniPrzed: z.tuple([N, N]), podstawa: T })),
   komentarze: z.strictObject({ przewaga: z.array(T).min(1), remis: z.array(T).min(1), pytania: z.array(T).min(1) }),
@@ -144,7 +153,7 @@ export const NAZWY_PARAMETROW = [
   'dniLidera', 'sztabBaza', 'pensjaSztabu', 'kosztStruktury', 'skladka', 'darowiznyTydzien', 'darowiznyAkcja', 'dryfWygasanie', 'uwagaWygasanie', 'grupaPowrot', 'termostat', 'cenaRzadzenia',
   'grupaSila', 'antysystemSila', 'rozpoznawalnoscMin', 'rozpoznawalnoscMax', 'ruchProg', 'karaKoalicji', 'karaRoznicy', 'podpisyAkcja', 'podpisyStruktury', 'rejestracjaTygodnie', 'startNowejKasa',
   'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu', 'frekwencjaBaza', 'frekwencjaPolaryzacja', 'frekwencjaLos',
-  'zakorzenienie', 'rozlam', 'lojalnoscKlubu',
+  'zakorzenienie', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu',
 ] as const;
 type Nazwa = (typeof NAZWY_PARAMETROW)[number];
 const ParametryGry = z.looseObject({ uwaga: z.string() }).transform((p, ctx): Record<Nazwa, number> => {
@@ -176,7 +185,7 @@ export const Tresc = z.strictObject({
   osie: z.array(z.strictObject({ id: T, nazwa: T, lewy: T, prawy: T })),
   linie: z.array(Linia), partie: z.array(PartiaStartowa), problemy: z.array(Problem), grupy: z.array(Grupa), fale: z.array(Fala), programy: z.array(Program), akcje: z.array(Akcja),
   media: z.array(Medium), wydarzenia: z.array(Wydarzenie), naglowki: Naglowki, nazwy: Nazwy, przeszlosci: z.array(Przeszlosc).min(1),
-  resorty: z.array(Resort), komisje: z.array(Komisja), ustroj: z.array(ZmianaUstroju), zyciorysy: Zyciorysy, plany: z.array(PlanSztabu), zarzad: z.array(PunktZarzadu), interakcje: z.array(Interakcja), debaty: Debaty, samorzad: TrescSamorzadu, parametry: ParametryGry,
+  resorty: z.array(Resort), komisje: z.array(Komisja), ustroj: z.array(ZmianaUstroju), zyciorysy: Zyciorysy, plany: z.array(PlanSztabu), zarzad: z.array(PunktZarzadu), interakcje: z.array(Interakcja), debaty: Debaty, wystapienia: Wystapienia, samorzad: TrescSamorzadu, parametry: ParametryGry,
 }).superRefine((t, ctx) => {
   // Każde odwołanie w treści musi do czegoś prowadzić
   const idki = (x: readonly { id: string }[]): Set<string> => new Set(x.map((y) => y.id));

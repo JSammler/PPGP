@@ -81,16 +81,16 @@ export function glosuj(w: Swiat, s: StanGry, g: DoGlosowania): Glosowanie {
 }
 
 /** Przewidywany wynik, gdyby wszyscy trzymali się klubów. */
-export function prognozaGlosowania(w: Swiat, s: StanGry, g: Omit<DoGlosowania, 'sprawa'>): { za: number; przeciw: number; wstrzymuje: number; potrzeba: number } {
+export function prognozaGlosowania(w: Swiat, s: StanGry, g: Omit<DoGlosowania, 'sprawa'>, komisja?: readonly Czlowiek[]): { za: number; przeciw: number; wstrzymuje: number; potrzeba: number } {
   const r = { za: 0, przeciw: 0, wstrzymuje: 0 };
   const pamiec = new Map<string, Glos>();
-  for (const x of wIzbie(s, g.izba)) {
+  for (const x of komisja ?? wIzbie(s, g.izba)) {
     const klucz = x.zaRzadem ? '/rzad' : x.partia;
     let glos = pamiec.get(klucz);
     if (!glos) { const st = x.zaRzadem ? g.rzad : x.partia === w.t.kraj.zbiorcza ? { glos: 'wstrzymuje' as const, wynik: 0 } : g.klub(x.partia); pamiec.set(klucz, (glos = st.glos === 'wolne' ? glosZWyniku(st.wynik) : st.glos)); }
     r[glos]++;
   }
-  return { ...r, potrzeba: potrzeba(g.wiekszosc, r.za, r.przeciw, r.wstrzymuje, s.parlament.pelnySklad[g.izba]) };
+  return { ...r, potrzeba: potrzeba(g.wiekszosc, r.za, r.przeciw, r.wstrzymuje, komisja?.length ?? s.parlament.pelnySklad[g.izba]) };
 }
 export const wynikTekst = (g: Glosowanie): string => `${g.za} za, ${g.przeciw} przeciw, ${g.wstrzymalo} wstrzymało się`;
 

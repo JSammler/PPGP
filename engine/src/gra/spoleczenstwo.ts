@@ -2,6 +2,7 @@
 import { normalna, strumien } from '../losowosc.ts';
 import type { Dodatek, Nastroje } from '../nastroje.ts';
 import { spelniony, zastosuj } from './skutki.ts';
+import { budzetRoku, skutekBudzetu } from './budzet.ts';
 import { wplywSamorzadu } from './samorzad.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, naTydzien, ogranicz, szansaTygodniowa, zapisz, znajdz, type FalaTrwajaca, type StanGry, type Swiat } from './stan.ts';
@@ -39,7 +40,7 @@ function gospodarka(w: Swiat, s: StanGry): void {
   m['bezrobocie'] = ogranicz(m['bezrobocie']! - 0.006 * (m['wzrost']! - 3) + wahanie('bezrobocie') * los('bezrobocie'), 1.5, 25);
   const koszty = s.rzad.programy.reduce((a, p) => a + znajdz(w.t.programy, p.id, 'program').kosztMld * (p.skala ?? 1), 0);
   // Deficyt i dług w % PKB; PKB ok. 4,5 bln zł, więc 45 mld to 1 punkt
-  m['deficyt'] = m['deficyt']! + 0.02 * (start('deficyt') + koszty / 45 - 0.25 * (m['wzrost']! - 3) - m['deficyt']!);
+  m['deficyt'] = m['deficyt']! + 0.02 * (start('deficyt') + koszty / 45 + 0.5 * (budzetRoku(s)?.b.deficyt ?? 0) - 0.25 * (m['wzrost']! - 3) - m['deficyt']!);
   m['dlug'] = m['dlug']! + (m['deficyt']! - (0.01 * m['dlug']! * (m['wzrost']! + m['inflacja']!))) / 52;
 }
 
@@ -121,7 +122,7 @@ export function tydzienSpoleczenstwa(w: Swiat, s: StanGry): void {
     const x = sp.problemy[p.id]!;
     // Poziomy ciągną się nawzajem: drożyzna i brak mieszkań pogarszają inne problemy
     const od = problemy.reduce((a, q) => a + (q.sprzezenia[p.id] ?? 0) * (przed[q.id]! - q.start), 0);
-    x.poziom = ogranicz(x.poziom + 0.012 * (p.naturalny + celMakro(w, s, p.id) - x.poziom) + od * 0.25 + p.wahanie * 0.45 * los(p.id), 0, 100);
+    x.poziom = ogranicz(x.poziom + skutekBudzetu(s, p.id) + 0.012 * (p.naturalny + celMakro(w, s, p.id) - x.poziom) + od * 0.25 + p.wahanie * 0.45 * los(p.id), 0, 100);
     x.regiony = x.regiony.map((r, i) => r * 0.985 + 0.25 * p.wahanie * los(`${p.id}/${i}`));
     const cel = naturalnaUwaga(x.poziom);
     x.uwaga = ogranicz(cel + (x.uwaga - cel) * zanikUwagi + 6 * Math.max(0, x.poziom - przed[p.id]!), 0, 100);

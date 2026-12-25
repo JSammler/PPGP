@@ -3,6 +3,8 @@ import type { Glos, WidokParlamentu } from '../../../engine/src/index.ts';
 import { Czlowiek, Info, Karta, Kropka, Stan, uzyjDanych, uzyjGry, uzyjPartii, Zakladki } from '../czesci.tsx';
 import { dataDluga, dataKrotka, dziesiate, ETAP, GLOS, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
 import { SalaObrad } from '../sala.tsx';
+import { KtoRzadzi, NaPosiedzeniu } from '../panstwo.tsx';
+import { Mownica } from './Mownica.tsx';
 
 type Druk = WidokParlamentu['druki'][number];
 type Glosowanie = Druk['glosowania'][number];
@@ -49,7 +51,8 @@ function Projekt({ d }: { d: Druk }) {
   return <Karta poziom={3} tytul={<><span className="nr">Druk {d.id}</span> {d.nazwa}</>} klasa={d.moj ? 'wydarzenie' : ''} dodatek={<span className="termin">{ETAP[d.etap]}{d.tygodni > 0 ? `, jeszcze ${ile(d.tygodni, TYGODNIE)}` : ''}</span>}>
     <p className="drobne"><Kropka kolor={partia(d.kto)?.kolor ?? '#888'} />{d.tryb} · {d.komisja.nazwa}{d.komisja.partia ? ` (przewodniczy ${partia(d.komisja.partia)?.skrot})` : ''}{d.skala < 1 ? ' · wersja złagodzona' : ''}</p>
     {program && <p>{program.opis} <span className="drobne">{d.rodzaj === 'program' ? koszt(program.kosztMld) : 'Ustawa przestanie działać.'}</span></p>}
-    {d.rodzaj !== 'program' && d.rodzaj !== 'uchylenie' && <ul className="punkty">{d.tresc.map((t) => { const z = sl.ustroj.find((x) => x.id === t)!; return <li key={t}><b>{z.nazwa}.</b> {z.opis}</li>; })}</ul>}
+    {d.budzet && <p>Więcej pieniędzy: {d.budzet.wiecej.map((x) => sl.problemy.find((y) => y.id === x)?.nazwa).join(', ') || 'bez zmian'}. Mniej: {d.budzet.mniej.map((x) => sl.problemy.find((y) => y.id === x)?.nazwa).join(', ') || 'nikomu'}.</p>}
+    {!d.budzet && d.rodzaj !== 'program' && d.rodzaj !== 'uchylenie' && <ul className="punkty">{d.tresc.map((t) => { const z = sl.ustroj.find((x) => x.id === t)!; return <li key={t}><b>{z.nazwa}.</b> {z.opis}</li>; })}</ul>}
     {d.prognoza && glosujemy && <Glosy nazwa={`Prognoza, ${d.nazwa}`} g={d.prognoza} />}
     <details><summary>Jak głosują kluby i dlaczego</summary>
       <ul className="kluby">{d.stanowiska.map((x) => <li key={x.partia}><b><Kropka kolor={partia(x.partia)?.kolor ?? '#888'} />{partia(x.partia)?.skrot} <small>{x.ile}</small></b><span className={`glos ${x.glos}`}>{GLOS[x.glos]}{x.umowa ? ' (umowa)' : x.niepewny ? ' (waha się)' : ''}</span>
@@ -129,15 +132,16 @@ export function Parlament() {
   const koniec = p.druki.filter((d) => !d.trwa);
   return <><h1>Sejm i Senat</h1>
     <p className="wstep">{p.kadencja}. kadencja, do {dataDluga(p.koniec)}. {v.mandatyKlubow[v.gracz] ? `Wasz klub ma ${ile(v.mandatyKlubow[v.gracz]!, MANDATY)}.` : 'Nie macie nikogo w Sejmie. Możecie zbierać podpisy pod projektami obywatelskimi.'}</p>
-    <Zakladki lista={[['sala', 'Sala i głosowania'], ['obrady', `Projekty w toku (${p.druki.filter((d) => d.trwa).length})`], ['nowy', 'Złóż projekt'], ['glosowania', 'Zakończone'], ['kluby', 'Kluby i koła'], ['izby', 'Izby, marszałkowie, komisje']]} wybrana={z} wybierz={ustawZ} />
+    <Zakladki lista={[['sala', 'Sala i głosowania'], ['mownica', 'Mównica'], ['obrady', `Projekty w toku (${p.druki.filter((d) => d.trwa).length})`], ['nowy', 'Złóż projekt'], ['glosowania', 'Zakończone'], ['kluby', 'Kluby i koła'], ['izby', 'Izby, marszałkowie, komisje']]} wybrana={z} wybierz={ustawZ} />
     {z === 'obrady' && <><div className="filtry"><label>Czyje projekty<select value={kto} onChange={(e) => ustawKto(e.target.value)}><option value="">wszystkie</option><option value="moje">nasze</option>{[...new Set(p.druki.filter((d) => d.trwa && !d.moj).map((d) => d.kto))].map((x) => <option key={x} value={x}>{partia(x)?.nazwa}</option>)}</select></label></div>
       {toczace.length ? <div className="dwie">{toczace.map((d) => <Projekt key={d.id} d={d} />)}</div> : <p className="drobne">Żaden taki projekt nie jest teraz w toku.</p>}</>}
-    {z === 'sala' && <SalaObrad p={p} />}
+    {z === 'sala' && <><NaPosiedzeniu /><SalaObrad p={p} /></>}
+    {z === 'mownica' && <Mownica />}
     {z === 'kluby' && <Kluby p={p} />}
     {z === 'nowy' && <NowyProjekt />}
     {z === 'glosowania' && <div className="dwie"><Karta tytul="Zakończone projekty">{koniec.length ? <ul className="programy">{koniec.map((d) => <li key={d.id}><b><Kropka kolor={partia(d.kto)?.kolor ?? '#888'} />{d.nazwa}</b><small>Druk {d.id} · {ETAP[d.etap]}{d.referendum ? ` · referendum: ${dziesiate(d.referendum.tak)}% za, frekwencja ${dziesiate(d.referendum.frekwencja)}%` : ''}</small>{d.glosowania.map((g) => <WynikGlosowania key={g.id} g={g} />)}</li>)}</ul> : <p className="drobne">Żaden projekt nie zakończył jeszcze drogi.</p>}</Karta>
       <Karta tytul="Głosowania nad rządem i ludźmi">{p.glosowania.some((g) => g.druk === null) ? p.glosowania.filter((g) => g.druk === null).map((g) => <WynikGlosowania key={g.id} g={g} />) : <p className="drobne">Nie było głosowań nad rządem ani nad ludźmi.</p>}</Karta></div>}
-    {z === 'izby' && <Izby p={p} />}
+    {z === 'izby' && <><KtoRzadzi /><Izby p={p} /></>}
     {p.archiwum.length > 0 && z === 'izby' && <Karta tytul="Poprzednie wybory"><div className="przewijana"><table><thead><tr><th scope="col">Data</th><th scope="col">Frekwencja</th><th scope="col">Wyniki</th></tr></thead><tbody>{[...p.archiwum].reverse().map((a) => <tr key={a.data}><th scope="row">{dataDluga(a.data)}</th><td>{dziesiate(a.frekwencja)}%</td><td>{Object.entries(a.partie).filter(([, x]) => x.procent > 1).sort((x, y) => y[1].procent - x[1].procent).map(([id, x]) => `${partia(id)?.skrot ?? id} ${dziesiate(x.procent)}% (${x.mandaty})`).join(', ')}</td></tr>)}</tbody></table></div></Karta>}
   </>;
 }

@@ -159,5 +159,17 @@
  "lojalnoscKlubu": {
   "wartosc": 74,
   "opis": "ZAŁOŻENIE: przeciętna lojalność posła wobec klubu, 0-100; dobrana do zgodności głosowań z sejm_dyscyplina.csv"
+ },
+ "bladSondazyZnanych": {
+  "wartosc": 0.05,
+  "opis": "OSZACOWANE z kalibracja.json: typowy błąd średniej ostatnich sondaży dla KO, PiS, Konfederacji i Lewicy w wyborach 2023 i 2024 (skala: podzielić przez pierwiastek z poparcia); nowe partie mają błąd ze wszystkich komitetów, 0,062"
+ },
+ "bladSondazyGranica": {
+  "wartosc": 1.6,
+  "opis": "Największy błąd pracowni, w odchyleniach standardowych: w danych z trzech wyborów większego u znanych partii nie było"
+ },
+ "sondazeZbieznosc": {
+  "wartosc": 0.45,
+  "opis": "Jaka część wspólnego błędu pracowni znika przez ostatnie 8 tygodni kampanii"
  }
 }
