@@ -109,23 +109,61 @@ def jst():
     zapisz(pd.DataFrame(out, columns=["rodzaj", "rok", "pozycja", "mln_zl"]).round({"mln_zl": 3}), OUT / "makro/samorzady.csv")
 
 
-def budzety_powiatow():
-    """Eksport ręczny z BDL (P2410, P2414), zł na mieszkańca. Tylko 314 powiatów ziemskich, bez budżetów gmin i 66 miast."""
-    def czytaj(plik, nazwy):
-        d = pd.read_csv(ROOT / "data-pipeline/manual" / plik, sep=";", decimal=",", dtype={"Kod": str}).dropna(axis=1, how="all")
-        assert len(d.columns) == 2 + len(nazwy) and all(wz in k and ";2025;" in k for k, wz in zip(d.columns[2:], nazwy.values())), list(d)
-        d.columns = ["teryt", "nazwa", *nazwy]
-        d["teryt"] = d.teryt.str[:4]
-        return d[d.teryt != "0000"].drop(columns="nazwa")
-    p = czytaj("bdl_P2410_dochody_powiatow_2025.csv", {"dochody": "ogółem", "dochody_wlasne": "dochody własne", "udzial_pit": "osób fizycznych", "udzial_cit": "osób prawnych"})
-    w = czytaj("bdl_P2414_wydatki_powiatow_2025.csv", {"wydatki": "ogółem", "wydatki_oswiata": "801", "wydatki_kultura": "921", "wydatki_inwestycyjne": "inwestycyjne"})
-    d = p.merge(w, on="teryt", how="outer", validate="1:1")
-    assert len(d) == 314 and d.notna().all().all()
-    zapisz(d.sort_values("teryt"), OUT / "spoleczenstwo/budzety_powiatow.csv")
+def bdl(plik, rok, kolumny, jednostek):
+    """Eksport ręczny z BDL. kolumny: nazwa -> dokładny początek nagłówka."""
+    d = pd.read_csv(ROOT / "data-pipeline/manual" / plik, sep=";", decimal=",", dtype={"Kod": str}).dropna(axis=1, how="all")
+    out = pd.DataFrame({"teryt": d.Kod.str[:4]})
+    for n, naglowek in kolumny.items():
+        k = [c for c in d if c.startswith(f"{naglowek};{rok};")]
+        assert len(k) == 1, (plik, naglowek, k)
+        out[n] = d[k[0]]
+    kraj, out = out[out.teryt == "0000"].iloc[0], out[out.teryt != "0000"].sort_values("teryt").reset_index(drop=True)
+    assert len(out) == jednostek and out.teryt.is_unique and out.notna().all().all(), plik
+    return out, kraj
+
+
+def budzety():
+    """Złote na mieszkańca. rodzaj: powiat (starostwo), gminy (razem w powiecie ziemskim), miasto (na prawach powiatu)."""
+    pit = "dochody własne - udziały w podatkach stanowiących dochody budżetu państwa podatek dochodowy od osób "
+    doch = {"dochody": "ogółem", "dochody_wlasne": "dochody własne", "udzial_pit": pit + "fizycznych", "udzial_cit": pit + "prawnych"}
+    podatki = {"podatki_lokalne": "dochody własne - dochody podatkowe ustalone i pobierane na podstawie odrębnych ustaw"}
+    wyd = {"wydatki": "ogółem", "wydatki_oswiata": "w Dziale 801- Oświata i wychowanie", "wydatki_kultura": "w Dziale 921 - Kultura i ochrona dziedzictwa narodowego",
+           "wydatki_inwestycyjne": "wydatki inwestycyjne"}
+    p = bdl("bdl_P2410_dochody_powiatow_2025.csv", 2025, doch, 314)[0].merge(bdl("bdl_P2414_wydatki_powiatow_2025.csv", 2025, wyd, 314)[0], on="teryt", validate="1:1")
+    r = "gminy łącznie z miastami na prawach powiatu;"
+    g = bdl("bdl_P2627_dochody_gmin_i_miast_2025.csv", 2025, {k: r + v for k, v in {**doch, **podatki}.items()}, 380)[0].merge(
+        bdl("bdl_P2644_wydatki_gmin_i_miast_2025.csv", 2025, {k: r + v for k, v in wyd.items()}, 380)[0], on="teryt", validate="1:1")
+    p.insert(1, "rodzaj", "powiat")
+    g.insert(1, "rodzaj", g.teryt.str[2:].astype(int).map(lambda n: "miasto" if n > 60 else "gminy"))
+    zapisz(pd.concat([p, g])[list(g)].sort_values(["teryt", "rodzaj"]), OUT / "spoleczenstwo/budzety.csv")
+
+
+def mieszkania():
+    formy = {"indywidualne": "indywidualne", "spoldzielcze": "spółdzielcze", "na_sprzedaz_lub_wynajem": "przeznaczone na sprzedaż lub wynajem", "komunalne": "komunalne",
+             "spoleczne_czynszowe": "społeczne czynszowe", "zakladowe": "zakładowe"}
+    d, kraj = bdl("bdl_P3824_mieszkania_2025.csv", 2025, {"mieszkania": "ogółem;mieszkania", "powierzchnia_m2": "ogółem;powierzchnia użytkowa mieszkań", **{k: v + ";mieszkania" for k, v in formy.items()}}, 380)
+    assert (d.drop(columns="teryt").sum() == kraj.drop("teryt")).all() and (d[list(formy)].sum(axis=1) == d.mieszkania).all()
+    zapisz(d, OUT / "spoleczenstwo/mieszkania.csv")
+
+
+def wyksztalcenie_powiaty():
+    """NSP 2021, osoby 13+."""
+    poziomy = {"ogolem": "ogółem", "wyzsze": "wyższe", "sr": "średnie i policealne - ogółem", "so": "średnie i policealne - średnie ogólnokształcące", "sz": "średnie i policealne - średnie zawodowe",
+               "zawodowe": "zasadnicze zawodowe/branżowe", "gimnazjalne": "gimnazjalne", "podstawowe": "podstawowe ukończone",
+               "bez_podstawowego": "podstawowe nieukończone i bez wykształcenia szkolnego", "nieustalone": "nieustalony"}
+    out = []
+    for m, n in (("ogolem", "ogółem"), ("miasta", "w miastach"), ("wies", "na wsi")):
+        d, kraj = bdl("bdl_P4319_wyksztalcenie_nsp2021.csv", 2021, {k: f"{n};{v}" for k, v in poziomy.items()}, 380)
+        assert (d.drop(columns="teryt").sum() == kraj.drop("teryt")).all()
+        d["srednie"] = d.so + d.sz
+        d["policealne"] = d.sr - d.srednie
+        d = d[["teryt", "ogolem", "wyzsze", "policealne", "srednie", "zawodowe", "gimnazjalne", "podstawowe", "bez_podstawowego", "nieustalone"]]
+        out.append(d.melt("teryt", var_name="poziom", value_name="osoby").assign(miejsce=m))
+    zapisz(pd.concat(out)[["teryt", "miejsce", "poziom", "osoby"]].sort_values(["teryt", "miejsce"], kind="stable"), OUT / "spoleczenstwo/wyksztalcenie_powiaty.csv")
 
 
 def wyksztalcenie():
-    """NSP 2021, osoby 13+. GUS nie publikuje w plikach podziału na powiaty (jest tylko w BDL)."""
+    """NSP 2021, osoby 13+, z podziałem na płeć (powiaty mają tylko miasto/wieś)."""
     d = pd.read_excel(G / "nsp2021_aneks.xlsx", sheet_name="Tabl. 16", header=None, dtype=object)
     kol = {1: "ogolem", 2: "wyzsze", 7: "policealne", 8: "srednie", 11: "zawodowe", 12: "gimnazjalne", 13: "podstawowe", 14: "bez_podstawowego", 15: "nieustalone"}
     out, sekcja, czesc = [], None, "ogolem"
@@ -147,5 +185,7 @@ def wyksztalcenie():
 if __name__ == "__main__":
     powiaty()
     jst()
-    budzety_powiatow()
+    budzety()
+    mieszkania()
+    wyksztalcenie_powiaty()
     wyksztalcenie()

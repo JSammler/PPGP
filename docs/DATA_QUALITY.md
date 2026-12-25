@@ -2,11 +2,11 @@
 
 Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 
-**Kontrole: 30 z 30 zaliczone.**
+**Kontrole: 35 z 35 zaliczone.**
 
 | Wynik | Kontrola | Szczegóły |
 |---|---|---|
-| ✅ | Każdy plik i kolumna mają źródło i status | 30 plików |
+| ✅ | Każdy plik i kolumna mają źródło i status | 32 plików |
 | ✅ | sejm2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 1955; 10 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | sejm2023: suma powiatów = obwieszczenie PKW | Dz.U. 2023 poz. 2234; 11 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | pe2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 989; 9 komitetów, uprawnieni, głosy ważne i nieważne |
@@ -31,17 +31,21 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 | ✅ | Grupy wieku sumują się do ludności powiatu | razem 37 242 958 |
 | ✅ | Uprawnieni do głosowania to 70-115% dorosłych w każdym powiecie | od 85% do 111% |
 | ✅ | Wskaźniki powiatów w sensownych granicach |  |
-| ✅ | Budżety 314 powiatów ziemskich = suma krajowa GUS (±1%) | dochody -0.5%, wydatki -0.5%, dochody_wlasne -0.4%, udzial_pit -0.4%, udzial_cit -0.2%; różnica z innej daty liczby ludności |
-| ✅ | Budżety powiatów: części nie przekraczają całości |  |
+| ✅ | Budżety 2025, powiaty: suma jednostek = suma krajowa GUS (±1%) | 314 jednostek; dochody -0.5%, wydatki -0.5%, dochody_wlasne -0.4%, udzial_pit -0.4%, udzial_cit -0.2%; różnica z innej daty liczby ludności |
+| ✅ | Budżety 2025, gminy: suma jednostek = suma krajowa GUS (±1%) | 314 jednostek; dochody -0.4%, wydatki -0.4%, dochody_wlasne -0.4%, udzial_pit -0.4%, udzial_cit -0.2%; różnica z innej daty liczby ludności |
+| ✅ | Budżety 2025, miasta_na_prawach_powiatu: suma jednostek = suma krajowa GUS (±1%) | 66 jednostek; dochody -0.4%, wydatki -0.4%, dochody_wlasne -0.3%, udzial_pit -0.3%, udzial_cit -0.1%; różnica z innej daty liczby ludności |
+| ✅ | Budżety 2025: części nie przekraczają całości |  |
+| ✅ | Wykształcenie: poziomy oraz miasto i wieś sumują się do ogółu | 380 powiatów |
+| ✅ | Wykształcenie: struktura powiatów = tabela wojewódzka (±0,5 pkt proc.) | największa różnica 0.47 pkt proc.; osób 97.3% tabeli wojewódzkiej |
+| ✅ | Mieszkania 2025: suma powiatów = GUS (208 297) |  |
 | ✅ | Sejm: 460 posłów, kluby i okręgi zgodne |  |
 | ✅ | Sondaże CBOS z zestawienia = oryginały CBOS | 113 liczb |
 | ✅ | Subwencje 2025: pozycje sumują się do wydatków | największa różnica 2 zł (ucięte grosze) |
 
 ## Znane ograniczenia
 
-- **Wykształcenie:** mamy je dla województw z podziałem na miasto i wieś (NSP 2021). Dane powiatowe są tylko w Banku Danych Lokalnych GUS, który odrzuca teraz zapytania.
-- **Budżety 66 miast na prawach powiatu:** brak danych dla poszczególnych miast, mamy tylko ich sumę krajową. Budżety 314 powiatów ziemskich są (BDL, 2025), ale bez budżetów gmin.
-- **Mieszkania w powiatach:** brak, dane są tylko w BDL.
+- **Wykształcenie w powiatach:** tabela BDL obejmuje 32,0 mln osób, a tabela wojewódzka 32,9 mln. Najpewniej pomija osoby przebywające długo za granicą (różnica jest największa w regionach emigracji). W modelu używać odsetków, nie liczb. Brak podziału na płeć i wiek.
+- **Budżety samorządów:** w zł na mieszkańca, za 2025 r. Gminy są zsumowane w granicach powiatu.
 - **Sejmiki 2024:** pliki kandydatów nie zawierają głosów na osoby skreślone, więc 5 list ma tam trochę mniej głosów niż w protokołach. Do podziału mandatów służą protokoły (`glosy_powiaty.csv`).
 - **Warszawa 2018, sejmik:** protokoły dzielą miasto na 3 okręgi, a dane mamy łącznie (okręg 0). Wyniki dla okręgów są w `rady.csv`.
 - **Mapa:** granice pochodzą ze starszej wersji PRG i są uproszczone.
@@ -63,7 +67,9 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 | jednostki/powiaty.topojson | OSZACOWANE | PRG (GUGiK) przez kopię na GitHubie | Granice uproszczone i starsze: Słupsk bez terenów przyłączonych później. Tylko do rysowania mapy. |
 | spoleczenstwo/powiaty.csv | ZMIERZONE | GUS: ludność 30.06.2026, powierzchnia 2026, bezrobocie 10.2026, płace 06.2026, NSP 2021 (wyznania) | Urodzenia, zgony i migracje dotyczą pierwszego półrocza 2026. placa_srednia w Zagłębiu Miedziowym zawyżona czerwcowymi premiami, w modelu używać mediany. `katolicy`: OSZACOWANE. Odsetek wśród osób, które odpowiedziały na dobrowolne pytanie spisu.; `bezwyznaniowi`: OSZACOWANE. Jak wyżej. |
 | spoleczenstwo/wiek.csv | ZMIERZONE | GUS, ludność 30.06.2026, tabela 6 |  |
-| spoleczenstwo/budzety_powiatow.csv | ZMIERZONE | GUS BDL, tabele P2410 i P2414, rok 2025 (eksport ręczny z 25.12.2026) | Złote na mieszkańca. Budżet samego starostwa: bez budżetów gmin w powiecie i bez 66 miast na prawach powiatu. |
+| spoleczenstwo/budzety.csv | ZMIERZONE | GUS BDL, tabele P2410, P2414, P2627 i P2644, rok 2025 (eksport ręczny z 25.12.2026) | Złote na mieszkańca. rodzaj: powiat = samo starostwo, gminy = wszystkie gminy powiatu razem, miasto = miasto na prawach powiatu. podatki_lokalne puste dla starostw, bo GUS nie podaje ich w tabeli powiatów. |
+| spoleczenstwo/mieszkania.csv | ZMIERZONE | GUS BDL, tabela P3824, mieszkania oddane do użytkowania w 2025 r. (eksport ręczny z 25.12.2026) |  |
+| spoleczenstwo/wyksztalcenie_powiaty.csv | ZMIERZONE | GUS BDL, tabela P4319, NSP 2021, osoby od 13 lat (eksport ręczny z 25.12.2026) | Obejmuje o 2,7% mniej osób niż tabela wojewódzka, najpewniej bez długotrwale przebywających za granicą. Używać odsetków. |
 | spoleczenstwo/wyksztalcenie_wojewodztwa.csv | ZMIERZONE | GUS, NSP 2021, osoby od 13 lat |  |
 | makro/samorzady.csv | ZMIERZONE | GUS, Gospodarka finansowa JST 2025 | Sumy krajowe wg rodzaju samorządu, bez podziału na jednostki. |
 | makro/eurostat.csv | ZMIERZONE | Eurostat API | Inflacja od 2026 r. z nowej tabeli HICP. Ludność Polski inna niż w GUS (Eurostat liczy rezydentów). |

@@ -123,15 +123,26 @@ def kontrole():
     zakres = L.stopa_bezrobocia.between(0.5, 30) & L.placa_mediana.between(4806, 15000) & L.katolicy.between(0, 1) & L.udzial_miast.between(0, 1)
     yield "Wskaźniki powiatów w sensownych granicach", bool(zakres.all()), ""
 
-    B, M = wczytaj("spoleczenstwo/budzety_powiatow.csv"), wczytaj("makro/samorzady.csv")
-    ziemskie = {t for t in J.teryt if int(t[2:]) < 61}
+    B, M = wczytaj("spoleczenstwo/budzety.csv"), wczytaj("makro/samorzady.csv")
+    miasta = {t for t in J.teryt if int(t[2:]) > 60}
     lud = L.set_index("teryt").ludnosc
-    kraj = M[(M.rodzaj == "powiaty") & (M.rok == 2025)].set_index("pozycja").mln_zl
-    b = B.set_index("teryt")
-    roz = {k: (b[k] * lud.reindex(b.index)).sum() / 1e6 / kraj[k] - 1 for k in ("dochody", "wydatki", "dochody_wlasne", "udzial_pit", "udzial_cit")}
-    yield "Budżety 314 powiatów ziemskich = suma krajowa GUS (±1%)", set(B.teryt) == ziemskie and B.teryt.is_unique and max(map(abs, roz.values())) < .01, ", ".join(f"{k} {v:+.1%}" for k, v in roz.items()) + "; różnica z innej daty liczby ludności"
-    skl = b.dochody_wlasne.lt(b.dochody) & (b.udzial_pit + b.udzial_cit).le(b.dochody_wlasne) & (b.wydatki_oswiata + b.wydatki_kultura).lt(b.wydatki) & b.wydatki_inwestycyjne.lt(b.wydatki)
-    yield "Budżety powiatów: części nie przekraczają całości", bool(skl.all()), "" if skl.all() else ", ".join(skl.index[~skl])
+    for r, n, maks, jedn in (("powiat", "powiaty", .01, set(J.teryt) - miasta), ("gminy", "gminy", .01, set(J.teryt) - miasta), ("miasto", "miasta_na_prawach_powiatu", .01, miasta)):
+        b = B[B.rodzaj == r].set_index("teryt")
+        kraj = M[(M.rodzaj == n) & (M.rok == 2025)].set_index("pozycja").mln_zl
+        roz = {k: (b[k] * lud.reindex(b.index)).sum() / 1e6 / kraj[k] - 1 for k in ("dochody", "wydatki", "dochody_wlasne", "udzial_pit", "udzial_cit")}
+        yield f"Budżety 2025, {n}: suma jednostek = suma krajowa GUS (±{maks:.0%})", set(b.index) == jedn and b.index.is_unique and max(map(abs, roz.values())) < maks, f"{len(b)} jednostek; " + ", ".join(f"{k} {v:+.1%}" for k, v in roz.items()) + "; różnica z innej daty liczby ludności"
+    skl = B.dochody_wlasne.le(B.dochody) & (B.udzial_pit + B.udzial_cit + B.podatki_lokalne.fillna(0)).le(B.dochody_wlasne) & (B.wydatki_oswiata + B.wydatki_kultura).lt(B.wydatki) & B.wydatki_inwestycyjne.lt(B.wydatki)
+    yield "Budżety 2025: części nie przekraczają całości", bool(skl.all()), "" if skl.all() else ", ".join(B.teryt[~skl])
+    E, V = wczytaj("spoleczenstwo/wyksztalcenie_powiaty.csv"), wczytaj("spoleczenstwo/wyksztalcenie_wojewodztwa.csv")
+    x = E.pivot(index=["teryt", "miejsce"], columns="poziom", values="osoby")
+    y = x.drop(columns="ogolem").sum(axis=1)
+    yield "Wykształcenie: poziomy oraz miasto i wieś sumują się do ogółu", (y == x.ogolem).all() and (x.xs("miasta", level=1) + x.xs("wies", level=1) == x.xs("ogolem", level=1)).all().all() and E.teryt.nunique() == 380, "380 powiatów"
+    a = x.xs("ogolem", level=1).groupby(J.set_index("teryt").wojewodztwo).sum()
+    c = V[(V.plec == "mk") & (V.miejsce == "ogolem")].pivot(index="wojewodztwo", columns="poziom", values="osoby").reindex(a.index)
+    m = (a.div(a.ogolem, axis=0) - c.div(c.ogolem, axis=0)).abs().max().max()
+    yield "Wykształcenie: struktura powiatów = tabela wojewódzka (±0,5 pkt proc.)", m < .005, f"największa różnica {100 * m:.2f} pkt proc.; osób {a.ogolem.sum() / c.ogolem.sum():.1%} tabeli wojewódzkiej"
+    H = wczytaj("spoleczenstwo/mieszkania.csv")
+    yield "Mieszkania 2025: suma powiatów = GUS (208 297)", H.mieszkania.sum() == 208297 and set(H.teryt) == set(J.teryt), ""
 
     kl, po = wczytaj("polityka/sejm_kluby.csv"), wczytaj("polityka/sejm_poslowie_okregi.csv")
     m = O[O.wybory == "sejm2023"].set_index("okreg").mandaty
@@ -148,9 +159,8 @@ def kontrole():
 UWAGI = """
 ## Znane ograniczenia
 
-- **Wykształcenie:** mamy je dla województw z podziałem na miasto i wieś (NSP 2021). Dane powiatowe są tylko w Banku Danych Lokalnych GUS, który odrzuca teraz zapytania.
-- **Budżety 66 miast na prawach powiatu:** brak danych dla poszczególnych miast, mamy tylko ich sumę krajową. Budżety 314 powiatów ziemskich są (BDL, 2025), ale bez budżetów gmin.
-- **Mieszkania w powiatach:** brak, dane są tylko w BDL.
+- **Wykształcenie w powiatach:** tabela BDL obejmuje 32,0 mln osób, a tabela wojewódzka 32,9 mln. Najpewniej pomija osoby przebywające długo za granicą (różnica jest największa w regionach emigracji). W modelu używać odsetków, nie liczb. Brak podziału na płeć i wiek.
+- **Budżety samorządów:** w zł na mieszkańca, za 2025 r. Gminy są zsumowane w granicach powiatu.
 - **Sejmiki 2024:** pliki kandydatów nie zawierają głosów na osoby skreślone, więc 5 list ma tam trochę mniej głosów niż w protokołach. Do podziału mandatów służą protokoły (`glosy_powiaty.csv`).
 - **Warszawa 2018, sejmik:** protokoły dzielą miasto na 3 okręgi, a dane mamy łącznie (okręg 0). Wyniki dla okręgów są w `rady.csv`.
 - **Mapa:** granice pochodzą ze starszej wersji PRG i są uproszczone.

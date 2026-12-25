@@ -22,4 +22,5 @@
 | 18 | 2026-12-25 | Poparcie startowe: po jednym najnowszym badaniu z każdej pracowni z ostatnich 45 dni, równe wagi | Jedna pracownia z wieloma sondażami nie dominuje średniej |
 | 19 | 2026-12-25 | Pochodzenie i status danych w `data-pipeline/provenance.json`; dane bez opisu nie przechodzą kontroli | Zasada: żadnych danych bez źródła |
 | 20 | 2026-12-25 | W płacach używamy mediany, nie średniej | Średnią z czerwca zawyżają premie w Zagłębiu Miedziowym |
-| 21 | 2026-12-25 | Budżet powiatu ziemskiego to budżet starostwa (dane w zł na mieszkańca), bez budżetów gmin | Gra nie schodzi do gmin, a tak liczy to GUS; miasta na prawach powiatu mają osobną tabelę i szerszy budżet, więc nie wolno ich porównywać wprost |
+| 21 | 2026-12-25 | Trzy osobne budżety w zł na mieszkańca: starostwo, gminy powiatu razem, miasto na prawach powiatu | Miasto wykonuje zadania gminy i powiatu; porównywalna z nim jest suma starostwa i gmin. Do pojedynczych gmin gra nie schodzi |
+| 22 | 2026-12-25 | Tabele BDL z eksportu ręcznego trzymane w repozytorium (`data-pipeline/manual`) | API odmawia, a dzięki temu dane da się odtworzyć bez BDL |

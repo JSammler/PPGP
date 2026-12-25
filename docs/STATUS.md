@@ -1,6 +1,6 @@
 # Status
 
-**Etap 1 (dane): gotowy z lukami, czeka na akceptację.** Kodu gry jeszcze nie ma.
+**Etap 1 (dane): gotowy, czeka na akceptację. Dane powiatowe GUS uzupełnione.** Kodu gry jeszcze nie ma.
 
 - Plan i ryzyka: `docs/PLAN.md`
 - Źródła: `docs/DATA_SOURCES.md`; jakość i pochodzenie danych: `docs/DATA_QUALITY.md`
@@ -16,7 +16,6 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 Potrzebny też program `pdftotext` (pakiet poppler-utils). Pobrane pliki nie są ściągane ponownie.
 
 ## Czego brakuje
-- Dla poszczególnych powiatów: wykształcenie i mieszkania; dla 66 miast na prawach powiatu także budżety (BDL odrzuca zapytania). Budżety 314 powiatów ziemskich za 2025 r. są, z eksportu ręcznego.
 - Poglądy wyborców z ESS (wymaga konta) i ważność tematów z CBOS: potrzebne w etapie 2.
 - Budżet UE, fundusze dla Polski i zasady głosowania w Radzie: potrzebne w etapie 7.
 - Pozycje programowe Rozwoju Plus, KKP i Centrum (nie ma ich w CHES).

@@ -74,8 +74,9 @@ Pełna lista pobranych plików z adresami, licencjami i sumami kontrolnymi: `dat
 | PE 2019 | ✅ pliki znalezione, wynik zgodny z obwieszczeniem PKW |
 | Obwieszczenia PKW (Dziennik Ustaw, API Sejmu) | ✅ niezależne źródło do kontroli |
 | GUS: ludność i wiek, powierzchnia, bezrobocie, płace, wyznania | ✅ pliki Excel ze stat.gov.pl zamiast BDL, świeższe |
-| BDL P2410, P2414: dochody i wydatki 314 powiatów ziemskich, 2025 | ✅ eksport ręczny, `data-pipeline/manual/bdl_*.csv` |
-| BDL: budżety 66 miast, wykształcenie i mieszkania w powiatach | ❌ API odrzuca zapytania (wspólny adres sieciowy zużył limit) |
+| BDL P4319: wykształcenie w 380 powiatach (NSP 2021) | ✅ eksport ręczny, `data-pipeline/manual/bdl_*.csv` |
+| BDL P2410, P2414, P2627, P2644: budżety starostw, gmin i 66 miast, 2025 | ✅ jak wyżej |
+| BDL P3824: mieszkania oddane w 2025 r. | ✅ jak wyżej |
 | Sondaże wielu pracowni | ✅ zestawienie z Wikipedii (CC BY-SA), kontrola z oryginałami CBOS |
 | CHES 2024 | ✅ 7 polskich partii; brak Rozwoju Plus, KKP i Centrum |
 | ESS (poglądy wyborców) | ❌ nie pobrano: wymaga konta i akceptacji warunków |
