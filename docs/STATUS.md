@@ -1,7 +1,8 @@
 # Status
 
-**Etap 2 (silnik wyborczy): gotowy, czeka na akceptację.** Silnik liczy wybory z podanych głosów. Samych głosów jeszcze nie przewiduje (etap 3) i nie ma okna gry (etap 4).
+**Etap 3 (model wyborcy i sondaże): gotowy, czeka na akceptację.** Silnik zna poparcie w 380 powiatach, przeprowadza sondaże, prognozuje mandaty i wyjaśnia zmiany. Nie ma jeszcze okna gry, partii gracza ani kampanii (etap 4).
 
+- **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - Plan i ryzyka: `docs/PLAN.md`
 - Źródła: `docs/DATA_SOURCES.md`; jakość i pochodzenie danych: `docs/DATA_QUALITY.md`
 - Prawo, ustawy w toku: `docs/LAW.md`
@@ -14,6 +15,10 @@ npm install
 npm run wybory
 npm run wybory -- sejm2023
 npm run wybory -- sejm2023 --zmien sejm.prog.koalicja=15
+npm run model -- poparcie
+npm run model -- sondaze --ziarno abc
+npm run model -- dzis
+npm run model -- dlaczego --partia ko
 npm test
 ```
 Dane (potrzebne tylko do ich przebudowy; wymagany też program `pdftotext`):
@@ -25,9 +30,17 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 
 ## Gdzie co jest
 - `engine/src`: silnik. Nie zna Polski, dysku, zegara ani okna gry.
-- `engine/node`: wczytywanie danych i polecenie `npm run wybory`.
-- `content/pl`: paczka kraju, na razie reguły wyborcze i dni wolne.
+- `engine/node`: wczytywanie danych, polecenia `npm run wybory` i `npm run model`.
+- `content/pl`: paczka kraju: reguły wyborcze, dni wolne, parametry modelu, pracownie sondażowe.
 - `tests/engine`: testy silnika.
+
+## Test prognozy 2023 → 2024
+Średni błąd w powiecie w punktach procentowych, przy znanym wyniku krajowym (warianty z samych sondaży: `docs/MODEL.md`):
+
+| Wybory | Równe przesunięcie | Model |
+|---|---|---|
+| PE 2024 | 1,96 | 1,77 |
+| Sejmiki 2024 | 3,42 | 2,86 |
 
 ## Zgodność z PKW
 | Wybory | Mandaty | Wynik |
@@ -42,8 +55,9 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
 
 ## Czego brakuje
-- Poglądy wyborców z ESS (wymaga konta) i ważność tematów z CBOS: potrzebne w etapie 3.
-- Pozycje programowe Rozwoju Plus, KKP i Centrum (nie ma ich w CHES): etap 3.
+- Podział Wrocławia, Łodzi, Krakowa i Warszawy między okręgi senackie: potrzebny w etapie 4.
+- Wspólne listy (koalicje) w modelu: etap 4.
+- Siła lidera, rządu, gospodarki i kampanii to założenia; strojenie w etapie 9.
 - Budżet UE, fundusze dla Polski i zasady głosowania w Radzie: etap 7.
 - Zmiana mandatów według druku 2704: jest wzór na mandaty okręgów, reguła dojdzie, gdy ustawa zostanie podpisana.
 
@@ -53,4 +67,4 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 - Sondaże i dane miesięczne odświeżyć po 1.01.2027, żeby start odpowiadał zamrożonej dacie.
 
 ## Następny krok
-Etap 3 (model wyborcy i sondaże) po akceptacji.
+Etap 4 (grywalność: okno gry, dwa starty, kampania 2027) po akceptacji.

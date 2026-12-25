@@ -67,6 +67,13 @@ def mandaty(G, K, O, wybory):
     return suma
 
 
+def clean_wynik(G, K):
+    """Udziały ugrupowań, które exit poll podaje osobno, w głosach ważnych."""
+    g = G[G.wybory.isin(["sejm2019", "sejm2023", "pe2024"])].merge(K, on=["wybory", "komitet"])
+    u = g.groupby(["wybory", "partia"]).glosy.sum() / g.groupby("wybory").glosy.sum() * 100
+    return {i: v for i, v in u.items() if i[1] in ("pis", "ko", "lewica", "konfederacja")}
+
+
 def okregi_sejm(g):
     """Protokoły z 2019 r. nie mają numeru okręgu; okręgi sejmowe nie zmieniły się do 2023 r."""
     f = wczytaj("wybory/frekwencja.csv")
@@ -155,6 +162,20 @@ def kontrole():
     rozn = (u.loc["wydatki_razem"] - u.drop(["wydatki_razem", "otrzymana_subwencja"]).sum()).abs().max()
     yield "Subwencje 2025: pozycje sumują się do wydatków", rozn <= 10, f"największa różnica {rozn} zł (ucięte grosze)"
 
+    e = wczytaj("polityka/exit_poll.csv")
+    x = e[e.partia != "frekwencja"].groupby(["wybory", "grupa", "kategoria"]).proc.sum()
+    yield "Exit poll: udziały w każdej grupie sumują się do 88-100,5%", x.between(88, 100.5).all(), f"{len(x)} grup, najmniej {x.min():.1f}; reszta to mniejsze komitety"
+    k = clean_wynik(G, K)
+    r = max(abs(e[(e.wybory == w) & (e.kategoria == "ogol") & (e.partia == p)].proc.iloc[0] - v) for (w, p), v in k.items())
+    yield "Exit poll: ogółem blisko wyniku PKW (±2 pkt)", r <= 2, f"największa różnica {r:.1f} pkt"
+    d = wczytaj("spoleczenstwo/wiek_wyborcy.csv").osoby.sum()
+    yield "Dorośli w grupach wieku modelu = dorośli GUS", d == W[W.wiek != "0-17"].osoby.sum(), f"{d:,}".replace(",", " ")
+    t = json.loads((OUT / "model/test_prognozy.json").read_text())
+    for w, n in (("pe2024", "PE 2024"), ("sejmik2024", "sejmiki 2024")):
+        for c, cn in (("znany_wynik_krajowy", "przy znanym wyniku krajowym"), ("z_sondazy", "z sondaży")):
+            a, b = t[w][c]["model"]["sredni"], t[w][c]["rowne_przesuniecie"]["sredni"]
+            yield f"Test prognozy, {n}, {cn}: model lepszy od równego przesunięcia", a < b, f"średni błąd {a} wobec {b} pkt proc."
+
 
 UWAGI = """
 ## Znane ograniczenia
@@ -164,8 +185,19 @@ UWAGI = """
 - **Sejmiki 2024:** pliki kandydatów nie zawierają głosów na osoby skreślone, więc 5 list ma tam trochę mniej głosów niż w protokołach. Do podziału mandatów służą protokoły (`glosy_powiaty.csv`).
 - **Warszawa 2018, sejmik:** protokoły dzielą miasto na 3 okręgi, a dane mamy łącznie (okręg 0). Wyniki dla okręgów są w `rady.csv`.
 - **Mapa:** granice pochodzą ze starszej wersji PRG i są uproszczone.
-- **Pozycje partii:** CHES 2024 nie obejmuje Rozwoju Plus, Konfederacji Korony Polskiej ani Centrum. Na etapie 2 dostaną wartości `ZAŁOŻENIE` z opisem.
+- **Pozycje partii:** CHES 2024 nie obejmuje Rozwoju Plus, Konfederacji Korony Polskiej ani Centrum. Rozwój Plus i KKP mają w modelu wartości szacowane (`docs/MODEL.md`), Centrum nie jest osobną partią w modelu.
 - **Wyniki prezydenckie:** kolumna `komitet` zawiera nazwiska kandydatów, zgodnie z oficjalnym wynikiem.
+- **Ważność tematów według elektoratów:** odczytana z położenia punktów na wykresie CBOS, bo komunikat nie podaje tabeli.
+- **Religijność w powiatach:** nie ma pomiaru na tym poziomie; model ujmuje ją pośrednio, przez składnik lokalny dopasowany do wyników wyborów.
+
+## Dane wyborcze: co wykrył silnik (etap 2)
+
+Silnik przeliczył 16 wyborów z lat 2018-2025 i porównał je z protokołami. Różnice pochodzą z danych, a nie z algorytmu:
+
+- **Kandydaci skreśleni.** PKW nie podaje ich głosów, choć zaliczyła je listom. Dla rad i sejmików 2024 odtwarzamy je dokładnie (głosy ważne w okręgu minus reszta). Bez tego rada powiatu ciechanowskiego miałaby inny skład.
+- **Gdańsk 2018, okręg 5.** Ten sam brak, ale plik z 2018 r. nie zawiera głosów ważnych w okręgu, więc luki nie da się uzupełnić. Jeden mandat wychodzi inaczej. To jedyna taka różnica.
+- **Remisy.** W 5 okręgach dwie listy miały równą liczbę głosów. O mandacie decydowała liczba wygranych obwodów albo los, a tego nie ma w danych. W dwóch (Elbląg 2018, okręg 4; Siedlce 2024, okręg 1) nasze losowanie wypada inaczej niż w rzeczywistości.
+- **Liczba radnych.** Dla 5 z 396 rad 2024 ludność z pliku PKW leży tuż przy progu ustawowym i reguła daje sąsiednią wartość. Gra bierze na start prawdziwą liczbę radnych.
 """
 
 

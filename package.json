@@ -7,6 +7,7 @@
   },
   "scripts": {
     "wybory": "node engine/node/wybory.ts",
+    "model": "node engine/node/model.ts",
     "typy": "tsc -p engine/src && tsc -p .",
     "test": "npm run typy && vitest run"
   },

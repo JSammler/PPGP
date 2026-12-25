@@ -71,6 +71,8 @@ Warunki i efekty wydarzeń oraz ustaw to dane w małym, zamkniętym języku (pol
 
 ## 3. Model wyborców
 
+Szkic z etapu 0. Zbudowana wersja: `docs/MODEL.md`.
+
 Użyteczność partii *p* dla segmentu *s* w powiecie *d*:
 
 `U = -Σ waga_tematu · (pogląd_s - pozycja_p)² + lider + wiarygodność + ocena rządu · gospodarka + przyzwyczajenie + kandydat lokalny + kampania - obawa o próg + ξ_d,p`

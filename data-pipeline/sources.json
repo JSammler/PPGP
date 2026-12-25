@@ -171,11 +171,25 @@
   "licencja": "CBOS, wykorzystanie z podaniem źródła",
   "pliki": [
    "fl_005_2026.pdf",
+   "fl_015_2026.pdf",
    "fl_022_2026.pdf",
    "fl_030_2026.pdf",
    "fl_033_2026.pdf",
+   "fl_034_2026.pdf",
+   "fl_037_2026.pdf",
    "fl_039_2026.pdf",
    "fl_044_2026.pdf"
+  ]
+ },
+ {
+  "id": "cbos_2025",
+  "baza": "https://www.cbos.pl/SPISKOM.POL/2025/",
+  "licencja": "CBOS, wykorzystanie z podaniem źródła",
+  "pliki": [
+   {
+    "nazwa": "K_043_25.pdf",
+    "url": "K_043_25.PDF"
+   }
   ]
  },
  {
@@ -318,6 +332,48 @@
    {
     "nazwa": "wikipedia_sondaze.html",
     "url": "Opinion_polling_for_the_next_Polish_parliamentary_election"
+   }
+  ]
+ },
+ {
+  "id": "wikipedia",
+  "baza": "https://en.wikipedia.org/wiki/",
+  "licencja": "CC BY-SA 4.0",
+  "pliki": [
+   {
+    "nazwa": "2019_Polish_parliamentary_election.html",
+    "url": "2019_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "2023_Polish_parliamentary_election.html",
+    "url": "2023_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "2025_Polish_presidential_election.html",
+    "url": "2025_Polish_presidential_election"
+   },
+   {
+    "nazwa": "2024_European_Parliament_election_in_Poland.html",
+    "url": "2024_European_Parliament_election_in_Poland"
+   },
+   {
+    "nazwa": "Opinion_polling_for_the_2023_Polish_parliamentary_election.html",
+    "url": "Opinion_polling_for_the_2023_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "Opinion_polling_for_the_2024_Polish_local_elections.html",
+    "url": "Opinion_polling_for_the_2024_Polish_local_elections"
+   }
+  ]
+ },
+ {
+  "id": "eurostat_wyksztalcenie",
+  "baza": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
+  "licencja": "Eurostat, wykorzystanie z podaniem źródła",
+  "pliki": [
+   {
+    "nazwa": "edat_lfse_03_PL_2025.json",
+    "url": "edat_lfse_03?geo=PL&time=2025&sex=T"
    }
   ]
  },

@@ -43,3 +43,9 @@ export function strumien(ziarno: string | number, nazwa: string): Los {
   for (let i = 0; i < 12; i++) los.ulamek();
   return los;
 }
+
+/** Liczba z rozkładu normalnego o średniej 0 i odchyleniu 1 (Box-Muller; zawsze dwa losowania). */
+export function normalna(los: Los): number {
+  const r = Math.sqrt(-2 * Math.log(1 - los.ulamek()));
+  return r * Math.cos(2 * Math.PI * los.ulamek());
+}

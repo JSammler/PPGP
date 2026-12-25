@@ -6,6 +6,13 @@
   "sha256": "4f28fd176d471d0215cad4a3c64b83518362c458273817d93b18abf4112168ac",
   "bajty": 485879
  },
+ "cbos/fl_015_2026.pdf": {
+  "url": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_015_2026.pdf",
+  "licencja": "CBOS, wykorzystanie z podaniem źródła",
+  "pobrano": "2026-12-25",
+  "sha256": "1d889ee52c44901792130ef1b5000dc842588eb200a0a125fe2c1013b54c25e1",
+  "bajty": 243747
+ },
  "cbos/fl_022_2026.pdf": {
   "url": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_022_2026.pdf",
   "licencja": "CBOS, wykorzystanie z podaniem źródła",
@@ -27,6 +34,20 @@
   "sha256": "7836cee136e379c4709909dc54d089426f929bb58f19c9d396f6dfdbc66e1df9",
   "bajty": 654357
  },
+ "cbos/fl_034_2026.pdf": {
+  "url": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_034_2026.pdf",
+  "licencja": "CBOS, wykorzystanie z podaniem źródła",
+  "pobrano": "2026-12-25",
+  "sha256": "69b110a9e29bfd792216652eb17955b1cfc074becb713801ab518c52d11481ac",
+  "bajty": 326658
+ },
+ "cbos/fl_037_2026.pdf": {
+  "url": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_037_2026.pdf",
+  "licencja": "CBOS, wykorzystanie z podaniem źródła",
+  "pobrano": "2026-12-25",
+  "sha256": "3e19eb417bfa60af77d8cdcbab8cc37c8db640746f299b21b0293199c611133d",
+  "bajty": 262131
+ },
  "cbos/fl_039_2026.pdf": {
   "url": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_039_2026.pdf",
   "licencja": "CBOS, wykorzystanie z podaniem źródła",
@@ -41,6 +62,13 @@
   "sha256": "9d0329bf378f9b141fb4266104b153700674e0e6e31b5f66dc4b98b6ca96fd50",
   "bajty": 628821
  },
+ "cbos_2025/K_043_25.pdf": {
+  "url": "https://www.cbos.pl/SPISKOM.POL/2025/K_043_25.PDF",
+  "licencja": "CBOS, wykorzystanie z podaniem źródła",
+  "pobrano": "2026-12-25",
+  "sha256": "519ad4bb4a820b585d7f946eaca57dab16962295fb31f702670cf7d540825c52",
+  "bajty": 581136
+ },
  "ches/CHES_2024_Codebook.pdf": {
   "url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES.2024.Codebook.pdf",
   "licencja": "CHES, do użytku badawczego z cytowaniem; warunki do sprawdzenia przed publikacją",
@@ -54,6 +82,13 @@
   "pobrano": "2026-12-25",
   "sha256": "1c1ec0532afa2a0a13317122cbbe40eb9ff35425191892d1fff24fbef6acc6a8",
   "bajty": 99668
+ },
+ "eurostat_wyksztalcenie/edat_lfse_03_PL_2025.json": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_03?geo=PL&time=2025&sex=T",
+  "licencja": "Eurostat, wykorzystanie z podaniem źródła",
+  "pobrano": "2026-12-25",
+  "sha256": "02f02e6a163af5908a48e82ca84b170d1e329c8290c0788d68800cf17fe17c90",
+  "bajty": 6393
  },
  "finanse_partii/ko_2025.pdf": {
   "url": "https://pkw.gov.pl/uploaded_files/1777523978_1777492425iewp-131-koalicja-obywatelska.pdf",
@@ -586,5 +621,47 @@
   "pobrano": "2026-12-25",
   "sha256": "ebaa8cb7d15e4cc9c501a488beaf28db53f6e11adaa3715a6768f4f3b30b4b21",
   "bajty": 1103245
+ },
+ "wikipedia/2019_Polish_parliamentary_election.html": {
+  "url": "https://en.wikipedia.org/wiki/2019_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-25",
+  "sha256": "10446a99ecafe30aed3e8e1ca9e28b2a94724290d7caffe70d2797708d1dfbe9",
+  "bajty": 536426
+ },
+ "wikipedia/2023_Polish_parliamentary_election.html": {
+  "url": "https://en.wikipedia.org/wiki/2023_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-25",
+  "sha256": "10f41d09af55750d80f53dbc212c59efa82d93932edd5825a5619b72b3d8307d",
+  "bajty": 1049871
+ },
+ "wikipedia/2024_European_Parliament_election_in_Poland.html": {
+  "url": "https://en.wikipedia.org/wiki/2024_European_Parliament_election_in_Poland",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-25",
+  "sha256": "a3ea8123cdbed4ff9947ead0045622c910099e1a0095282054bf012bf9603dfc",
+  "bajty": 475064
+ },
+ "wikipedia/2025_Polish_presidential_election.html": {
+  "url": "https://en.wikipedia.org/wiki/2025_Polish_presidential_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-25",
+  "sha256": "7d8b4695d1f15d5adc178fe7a176b57f438e85ba7858d2782776f06d716cdd08",
+  "bajty": 2264919
+ },
+ "wikipedia/Opinion_polling_for_the_2023_Polish_parliamentary_election.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2023_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-25",
+  "sha256": "5fe98ba8b37a0833ba6639c73bd777edda24d64f9f3ad1202a68226a585fc60f",
+  "bajty": 2011247
+ },
+ "wikipedia/Opinion_polling_for_the_2024_Polish_local_elections.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2024_Polish_local_elections",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-25",
+  "sha256": "8639b5bc549964d67ac459e57a9722eb78b5f208450a7a7b4ae157ae24b123ad",
+  "bajty": 243619
  }
 }

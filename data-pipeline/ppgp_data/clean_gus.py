@@ -38,11 +38,14 @@ def ludnosc():
                 wiek.append((t, (a, b), liczba(r[3]), liczba(r[4])))
     w = pd.DataFrame(wiek, columns=["teryt", "zakres", "m", "k"])
     assert w.teryt.nunique() == 380
-    out = []
+    out, wyborcy = [], []
     for t, g in w.groupby("teryt"):
         d = {z_: (m, k) for z_, m, k in g[["zakres", "m", "k"]].itertuples(index=False)}
         pieciolatki = {z_: v for z_, v in d.items() if z_ != "ogolem" and (z_[1] - z_[0] == 4 or z_[1] == 200)}
         assert len(pieciolatki) == 18, (t, sorted(pieciolatki))
+        for a, b in ((18, 29), (30, 39), (40, 59), (60, 200)):
+            s = sum(sum(v) for (x, y), v in pieciolatki.items() if a <= x and y <= b) + (sum(d[18, 18]) + sum(d[19, 19]) if a == 18 else 0)
+            wyborcy.append((t, f"{a}-{b}" if b < 200 else f"{a}+", s))
         for i in (0, 1):
             assert sum(v[i] for v in pieciolatki.values()) == d["ogolem"][i], t   # grupy wieku sumują się do ogółu
             for nazwa, (a, b) in {"0-17": (0, 17), **GRUPY}.items():
@@ -53,6 +56,7 @@ def ludnosc():
                     s += sum(d[x, x][i] for x in (18, 19))
                 out.append((t, "mk"[i], nazwa, s))
     zapisz(pd.DataFrame(out, columns=["teryt", "plec", "wiek", "osoby"]), OUT / "spoleczenstwo/wiek.csv")
+    zapisz(pd.DataFrame(wyborcy, columns=["teryt", "wiek", "osoby"]), OUT / "spoleczenstwo/wiek_wyborcy.csv")
 
     d = pd.read_excel(z.open("Tabela_II.xls"), header=None, dtype=object)
     d = d[d[1].map(kod)]

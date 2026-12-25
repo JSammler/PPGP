@@ -1,0 +1,143 @@
+# Model wyborcy, sondaże i prognoza
+
+Kod: kalibracja w `data-pipeline/ppgp_data/{model,build_model,backtest}.py`, obliczenia w grze w `engine/src/{elektorat,nastroje,wyjasnienie,sondaze,prognoza}.ts`. Wynik kalibracji: `data/processed/model/`. Parametry gry: `content/pl/model/`.
+
+## 1. Test prognozy: 2023 → 2024
+
+Model ustawiono tylko na wynikach z lat 2018-2023. Potem przewidział powiaty w wyborach z 2024 r. Tabela podaje średni błąd bezwzględny w punktach procentowych, z 380 powiatów i 6 ugrupowań. W nawiasie średnia ważona liczbą głosów.
+
+| Wybory | Co wiadomo o wyniku krajowym | Równe przesunięcie | Model | Średni zysk (przedział 95%) | Powiaty, w których model jest lepszy |
+|---|---|---|---|---|---|
+| PE 2024 | prawdziwy wynik | 1,96 (1,82) | **1,77 (1,62)** | 0,18 (0,07 do 0,30) | 238 z 380 |
+| PE 2024 | tylko sondaże | 2,83 (2,76) | **2,74 (2,69)** | 0,08 (-0,01 do 0,17) | 225 z 380 |
+| Sejmiki 2024 | prawdziwy wynik | 3,42 (3,11) | **2,86 (2,50)** | 0,56 (0,37 do 0,77) | 249 z 380 |
+| Sejmiki 2024 | tylko sondaże | 3,79 (3,72) | **3,46 (3,20)** | 0,33 (0,13 do 0,54) | 223 z 380 |
+
+Obie metody dostają te same informacje. Przedział liczymy, losując całe województwa, bo sąsiednie powiaty mylą się podobnie.
+
+Jak to czytać:
+
+- **Model jest lepszy w każdym wariancie, ale przewaga jest umiarkowana:** 9% w PE i 16% w sejmikach przy znanym wyniku krajowym. Przy samych sondażach w PE to tylko 3%, a przedział obejmuje zero, więc tam przewaga nie jest pewna.
+- **Skąd przewaga.** W PE niemal cała pochodzi z tego, że partia zmienia się proporcjonalnie do swojej siły, a nie wszędzie o tyle samo punktów. W sejmikach większość daje pamięć lokalnej siły z wyborów 2018 r.
+- **Demografia prawie nie poprawia prognozy powiatów.** Same wiek i wykształcenie dają z wynikami z 2023 r. korelację od 0,51 (Konfederacja) i 0,45 (KO) do zera (Trzecia Droga). W grze służą do czego innego: decydują, do kogo trafia działanie.
+- **Słabe punkty.** Nie każdej partii model przewiduje powiaty lepiej. Najbardziej przegrywa przy PiS w PE (2,11 wobec 1,78). Mniejsze straty ma przy Lewicy w PE, Konfederacji w sejmikach oraz PiS i Lewicy w sejmikach liczonych z sondaży. Błędy każdej partii są w `data/processed/model/test_prognozy.json`.
+- **Główny błąd pochodzi z sondaży, a nie z geografii.** W PE 2024 średnia sondaży zawyżyła Trzecią Drogę o ponad połowę.
+
+Pamięć lokalną (0,5) ustalono przed testem. Wrażliwość przy znanym wyniku krajowym:
+
+| Pamięć | 0 | 0,25 | **0,5** | 0,75 | 1 |
+|---|---|---|---|---|---|
+| PE | 1,78 | 1,76 | **1,77** | 1,81 | 1,87 |
+| Sejmiki | 3,30 | 2,98 | **2,86** | 2,97 | 3,27 |
+
+Dane o ludności (GUS 2026, spis 2021, Eurostat 2025) są nowsze niż 2023 r., ale nie zawierają nic o wyborach. Test w `data-pipeline/tests/test_model.py` pilnuje, że kalibracja nie czyta wyników z 2024 r.
+
+## 2. Jak model liczy głosy
+
+**Jednostki:** 380 powiatów i zagranica (razem ze statkami). **Komórki:** 4 grupy wieku × 3 poziomy wykształcenia. **Klasy poglądów:** 8, po dwie na każdy z czterech typów wyborców CBOS.
+
+Udział partii *p* w komórce *c* powiatu *d* na starcie:
+
+`P0(p | d,c) ∝ exp( S[c,p] + L[d,p] )`
+
+- `S`: jak wiek i wykształcenie wiążą się z partią; dopasowane do exit poll.
+- `L`: reszta lokalna, dobrana tak, że model dokładnie odtwarza poparcie w powiecie. Mieszczą się w niej religijność, tradycja i wszystko, czego nie mierzymy.
+
+Klasa *k* w komórce ma udział `w[k] = Σ_p P0(p | d,c) · R[k | p]`, gdzie `R` to skład elektoratu partii. Gdy coś się wydarzy, dochodzą skutki `E`:
+
+`P(p | d,c,k) ∝ P0(p | d,c) · R[k | p] · exp( E_teren[d,p] + E_komórka[c,p] + E_klasa[k,p] )`
+
+**Frekwencja jest liczona osobno:**
+
+`szansa pójścia na wybory = logit⁻¹( τ[c] + T[d, rodzaj wyborów] + M[d,p] )`
+
+`M` to mobilizacja zwolenników partii. Partia może stracić głosy, choć nikt nie przeszedł do rywala.
+
+Model przyjmuje, że niegłosujący mają podobne sympatie jak głosujący w tej samej komórce i powiecie (`ZAŁOŻENIE`).
+
+### Co wchodzi do decyzji wyborcy
+
+| Czynnik z briefu | Jak działa |
+|---|---|
+| Bliskość poglądów, ważność tematów | `-β · 0,5 · Σ waga[typ,oś] · (pogląd - stanowisko)² / wariancja / 6`, liczona jako zmiana wobec startu |
+| Ocena lidera, wiarygodność | punkty 0-100, zmiana od startu |
+| Ocena rządu, gospodarka | działa na partie rządzące, najmocniej na partię premiera |
+| Przyzwyczajenie | stan startowy (`S`, `L`, `R`), do którego poparcie wraca, gdy skutki słabną |
+| Kandydat lokalny | wpływ na wybrane powiaty |
+| Kampania, wydarzenia | wpływy słabnące o połowę po 4 i 6 tygodniach |
+| Głosowanie taktyczne | kara dla partii, która według **sondaży** nie przekroczy progu; rośnie od 12 tygodni przed wyborami |
+
+Działania o tej samej przyczynie, partii i zasięgu nasycają się razem: `max · (1 - exp(-suma / max))`.
+
+### Osie poglądów
+Gospodarka, światopogląd, Europa, klimat, migracja, Ukraina. W grze każda ma skalę 1-7.
+
+Dwóch osi z briefu, **centralizacji i stosunku do elit, tu nie ma**. CHES opisuje w nich partie, ale nie znaleźliśmy pomiaru poglądów wyborców. Wpisanie liczb byłoby zmyśleniem.
+
+## 3. Skąd są liczby
+
+| Część | Status | Metoda i źródło |
+|---|---|---|
+| Wiek w powiatach | ZMIERZONE | GUS, 30.06.2026 |
+| Wykształcenie w powiatach | ZMIERZONE | spis 2021 |
+| Wiek razem z wykształceniem | OSZACOWANE | dopasowanie proporcjonalne do obu brzegów, związek cech z Eurostatu |
+| `S`, poparcie według wieku i wykształcenia | OSZACOWANE | exit poll 2025 (I tura): kandydat reprezentuje partię; PSL z exit poll 2019 |
+| Poparcie krajowe na starcie | OSZACOWANE | średnia sondaży z końca 2026 r. |
+| Rozkład partii w powiatach | OSZACOWANE | patrz niżej |
+| Frekwencja według wieku / wykształcenia | ZMIERZONE / OSZACOWANE | exit poll 2023 / deklaracje CBOS 127/2023 |
+| Frekwencja w powiatach | ZMIERZONE | Sejm 2023, PE 2024, sejmiki 2024 |
+| Klasy poglądów i ich przepływy | OSZACOWANE | dopasowanie do drugiego wyboru (CBOS Flash 37/2026) i typów wyborców (CBOS 43/2025) |
+| Poglądy typów | OSZACOWANE | najmniejsze kwadraty ze średnich w elektoratach (CBOS 43/2025), średni błąd 0,16 na skali 1-7 |
+| Ważność osi | OSZACOWANE | CBOS Flash 34/2026. Osie nie pokrywają się z pytaniami: oś „Ukraina” dostała wagę obronności, „Europa” wagę pozycji Polski w świecie |
+| Stanowiska partii | ZMIERZONE | CHES 2024 |
+| Stanowisko Rozwoju Plus | OSZACOWANE | 69% PiS i 31% Konfederacji, w proporcji pochodzenia wyborców (CBOS Flash 15/2026) |
+| Stanowisko KKP | ZAŁOŻENIE | jak Konfederacja, ale skrajne w sprawie UE i Ukrainy oraz o 0,5 bardziej konserwatywne |
+| `β` = 1,47 | OSZACOWANE | regresja: odległość tłumaczy 78% różnic poparcia między typami |
+| Połowa `β` dla zmian w czasie | ZAŁOŻENIE | różnice między ludźmi są większe niż skutki zmiany stanowiska |
+| Siła lidera, wiarygodności, rządu, gospodarki, nasycenie, zanik, taktyka | ZAŁOŻENIE | każdy z opisem w `content/pl/model/parametry.json`; do strojenia w etapie 9 |
+
+**Rozkład partii w powiatach (styczeń 2027).** Bierzemy względną siłę partii w powiecie i skalujemy do dzisiejszego poparcia:
+
+- KO, PiS, Konfederacja, Lewica: średnia geometryczna z Sejmu 2023 i pierwszej tury 2025
+- KKP, Razem, Polska 2050: tylko kandydat z 2025 r. (Braun, Zandberg, Hołownia)
+- PSL: Sejm 2019
+- Rozwój Plus: mieszanka PiS (60%) i Konfederacji (27%)
+
+Metodę z kandydatem sprawdziliśmy na przykładzie Bosaka w 2020 r. i Konfederacji w 2023 r.: korelacja 0,75, średni błąd 0,68 pkt. Gdyby założyć wszędzie tyle samo, błąd wyniósłby 0,96. **Rozkład Rozwoju Plus jest najmniej pewną częścią startu**, bo ta partia nigdy nie startowała.
+
+**Drugi wybór:** średni błąd 2,3 pkt, korelacja 0,98. Największa pomyłka: wyborcy KO wybierają w modelu Lewicę częściej (49%) niż w badaniu.
+
+## 4. Losowość i błędy
+
+Błąd partii z poparciem *u* w skali logarytmu to `σ / √u`: mała partia ma większy błąd względny.
+
+| Składnik | Wartość | Źródło |
+|---|---|---|
+| Wspólny błąd wszystkich pracowni | σ = 0,062 (ok. 3 pkt dla partii z 25%) | OSZACOWANE: Sejm 2023, PE 2024, sejmiki 2024 |
+| Błąd regionalny | σ = 0,063, zasięg 60 km | OSZACOWANE: reszty testu PE 2024 |
+| Błąd lokalny | σ = 0,038 | jak wyżej |
+| Tygodniowe wahania | 0,027 w logarytmie, z czego połowa losowa | OSZACOWANE z sondaży 2026; podział na pół to ZAŁOŻENIE |
+| Odchylenie pracowni | typowo 1,1 pkt | OSZACOWANE ze 127 sondaży z 2026 r. |
+| Błąd próby | 1,08 razy większy niż przy zwykłym losowaniu | jak wyżej |
+
+Błędy sąsiednich powiatów są skorelowane: `exp(-odległość / 60 km)`.
+
+## 5. Sondaże w grze
+
+- **Gracz nigdy nie widzi prawdziwego poparcia.** Na starcie sondaże pokazują to samo co prawdziwe sondaże z końca 2026 r., a prawda różni się od nich o losowy, wspólny błąd pracowni. W każdej grze jest inna.
+- Pięć pracowni ma fikcyjne nazwy. Ich odchylenia to zmierzone profile prawdziwych firm, podane bez nazw. Koszt i wielkość próby to ZAŁOŻENIE.
+- Sondaż wewnętrzny można zamówić dla dowolnej grupy powiatów.
+- Prognoza „gdyby wybory były dziś” korzysta tylko ze średniej sondaży i znanej geografii poparcia. Losuje błędy z sekcji 4 i każde losowanie zamienia na mandaty prawdziwą ordynacją.
+
+## 6. Wyjaśnianie zmian
+
+Każdy wpływ ma przyczynę. Zmianę między dwoma tygodniami dzielimy tak: przechodzimy od starego stanu do nowego w 4 krokach, w każdym dokładamy po kolei każdą przyczynę, na przemian w obu kolejnościach. Wkłady sumują się dokładnie do całej zmiany.
+
+## 7. Ograniczenia
+
+- Religijność i sytuacja ekonomiczna nie są osobnymi cechami wyborcy. W powiatach mieszczą się w składniku lokalnym `L`.
+- Wieś i miasto różnią się tylko między powiatami, nie wewnątrz nich.
+- Wrocław, Łódź, Kraków i Warszawa leżą w kilku okręgach senackich. Trzeba je podzielić przed grą o Senat (etap 4).
+- Centrum nie jest osobną partią, mieści się w „innych”.
+- Prognoza zakłada, że każda partia startuje osobno. Wspólne listy dojdą w etapie 4.
+- Test prognozy obejmuje tylko dwa głosowania. Błędu dla wyborów po dłuższym czasie nie znamy.

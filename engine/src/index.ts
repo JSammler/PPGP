@@ -6,3 +6,8 @@ export * from './wybory.ts';
 export * from './rejestracja.ts';
 export * from './referendum.ts';
 export * from './kalendarz.ts';
+export * from './elektorat.ts';
+export * from './nastroje.ts';
+export * from './wyjasnienie.ts';
+export * from './sondaze.ts';
+export * from './prognoza.ts';

@@ -1,35 +1,212 @@
 {
-  "wybory/frekwencja.csv": {"zrodlo": "PKW, protokoły (danewyborcze.kbw.gov.pl i serwisy wyborcze)", "status": "ZMIERZONE"},
-  "wybory/glosy_powiaty.csv": {"zrodlo": "PKW, protokoły", "status": "ZMIERZONE"},
-  "wybory/rady.csv": {"zrodlo": "PKW, listy kandydatów z wynikami 2018 i 2024", "status": "ZMIERZONE", "uwaga": "Sejmiki: głosy list z protokołów. Rady 2024: suma kandydatów, głosy na skreślonych odtworzone z głosów ważnych w okręgu. Rady powiatów i miast 2018: bez głosów na skreślonych, bo PKW ich nie podaje (24 listy z lukami w numeracji; w Gdańsku, okręg 5, brak przesuwa jeden mandat)."},
-  "wybory/kandydaci.csv": {"zrodlo": "PKW, listy kandydatów z wynikami", "status": "ZMIERZONE", "uwaga": "Bez nazwisk. skreslony = 1: PKW nie podaje głosów; odtworzone z głosów ważnych w okręgu. W sejmiku opolskim, okręg 2, suma dwóch skreślonych z jednej listy zapisana przy pierwszym."},
-  "wybory/prezydenci_miast.csv": {"zrodlo": "PKW, kandydaci na prezydentów miast", "status": "ZMIERZONE", "uwaga": "Bez nazwisk."},
-  "wybory/senat.csv": {"zrodlo": "PKW, protokoły", "status": "ZMIERZONE", "uwaga": "Kandydaci jako numery, bez nazwisk."},
-  "wybory/okregi.csv": {"zrodlo": "PKW, wykazy okręgów", "status": "ZMIERZONE", "uwaga": "mandaty = 0 przy PE: liczba mandatów okręgu wynika dopiero z głosów."},
-  "wybory/komitety.csv": {"zrodlo": "PKW; kolumna partia: przypisanie własne", "status": "ZMIERZONE", "kolumny": {"partia": ["ZAŁOŻENIE", "Przypisanie komitetu do ugrupowania po nazwie. Śląscy Samorządowcy 2024 policzeni jako następca Mniejszości Niemieckiej."]}},
-  "jednostki/powiaty.csv": {"zrodlo": "Nazwy i kody: PRG (GUGiK); okręgi: protokoły PKW", "status": "ZMIERZONE"},
-  "jednostki/powiaty.topojson": {"zrodlo": "PRG (GUGiK) przez kopię na GitHubie", "status": "OSZACOWANE", "uwaga": "Granice uproszczone i starsze: Słupsk bez terenów przyłączonych później. Tylko do rysowania mapy."},
-  "spoleczenstwo/powiaty.csv": {"zrodlo": "GUS: ludność 30.06.2026, powierzchnia 2026, bezrobocie 10.2026, płace 06.2026, NSP 2021 (wyznania)", "status": "ZMIERZONE", "uwaga": "Urodzenia, zgony i migracje dotyczą pierwszego półrocza 2026. placa_srednia w Zagłębiu Miedziowym zawyżona czerwcowymi premiami, w modelu używać mediany.", "kolumny": {"katolicy": ["OSZACOWANE", "Odsetek wśród osób, które odpowiedziały na dobrowolne pytanie spisu."], "bezwyznaniowi": ["OSZACOWANE", "Jak wyżej."]}},
-  "spoleczenstwo/wiek.csv": {"zrodlo": "GUS, ludność 30.06.2026, tabela 6", "status": "ZMIERZONE"},
-  "spoleczenstwo/budzety.csv": {"zrodlo": "GUS BDL, tabele P2410, P2414, P2627 i P2644, rok 2025 (eksport ręczny z 25.12.2026)", "status": "ZMIERZONE", "uwaga": "Złote na mieszkańca. rodzaj: powiat = samo starostwo, gminy = wszystkie gminy powiatu razem, miasto = miasto na prawach powiatu. podatki_lokalne puste dla starostw, bo GUS nie podaje ich w tabeli powiatów."},
-  "spoleczenstwo/mieszkania.csv": {"zrodlo": "GUS BDL, tabela P3824, mieszkania oddane do użytkowania w 2025 r. (eksport ręczny z 25.12.2026)", "status": "ZMIERZONE"},
-  "spoleczenstwo/wyksztalcenie_powiaty.csv": {"zrodlo": "GUS BDL, tabela P4319, NSP 2021, osoby od 13 lat (eksport ręczny z 25.12.2026)", "status": "ZMIERZONE", "uwaga": "Obejmuje o 2,7% mniej osób niż tabela wojewódzka, najpewniej bez długotrwale przebywających za granicą. Używać odsetków."},
-  "spoleczenstwo/wyksztalcenie_wojewodztwa.csv": {"zrodlo": "GUS, NSP 2021, osoby od 13 lat", "status": "ZMIERZONE"},
-  "makro/samorzady.csv": {"zrodlo": "GUS, Gospodarka finansowa JST 2025", "status": "ZMIERZONE", "uwaga": "Sumy krajowe wg rodzaju samorządu, bez podziału na jednostki."},
-  "makro/eurostat.csv": {"zrodlo": "Eurostat API", "status": "ZMIERZONE", "uwaga": "Inflacja od 2026 r. z nowej tabeli HICP. Ludność Polski inna niż w GUS (Eurostat liczy rezydentów)."},
-  "makro/budzet_pl.csv": {"zrodlo": "Eurostat, gov_10a_main i gov_10a_exp", "status": "ZMIERZONE", "uwaga": "Cały sektor publiczny (ESA 2010), nie sam budżet państwa. Wydatki wg funkcji kończą się na 2024 r."},
-  "makro/nbp_eur.csv": {"zrodlo": "NBP API, tabela A", "status": "ZMIERZONE"},
-  "polityka/sejm_kluby.csv": {"zrodlo": "API Sejmu", "status": "ZMIERZONE"},
-  "polityka/sejm_poslowie_okregi.csv": {"zrodlo": "API Sejmu", "status": "ZMIERZONE"},
-  "polityka/sejm_dyscyplina.csv": {"zrodlo": "API Sejmu", "status": "OSZACOWANE", "uwaga": "Próba do 6 równo rozłożonych głosowań z każdego posiedzenia. Zgodność to udział głosów zgodnych z większością klubu. Mało głosowań światopoglądowych, więc dyscyplina jest raczej zawyżona."},
-  "polityka/sejm_tempo.csv": {"zrodlo": "API Sejmu", "status": "OSZACOWANE", "uwaga": "Dni od wniesienia do zamknięcia, tylko projekty zakończone. Projekty wciąż leżące w Sejmie nie są liczone, więc rzeczywiste czasy są dłuższe."},
-  "polityka/subwencje.csv": {"zrodlo": "Art. 29 ustawy o partiach politycznych zastosowany do wyniku Sejm 2023", "status": "OSZACOWANE", "uwaga": "Kwota z samego wzoru, bez podziału w koalicji i bez kar."},
-  "polityka/subwencje_wykonanie_2025.csv": {"zrodlo": "PKW, informacje finansowe partii za 2025 r.", "status": "ZMIERZONE", "uwaga": "Odczyt ręczny ze skanów, sumy kontrolne zgodne."},
-  "polityka/sondaze_cbos.csv": {"zrodlo": "CBOS Flash 22, 33 i 44/2026", "status": "ZMIERZONE"},
-  "polityka/sondaze_wszystkie.csv": {"zrodlo": "Wikipedia (CC BY-SA 4.0), zestawienie publikacji pracowni", "status": "ZMIERZONE", "uwaga": "Źródło wtórne. Wyniki CBOS sprawdzone z oryginałami."},
-  "polityka/poparcie_startowe.csv": {"zrodlo": "sondaze_wszystkie.csv", "status": "OSZACOWANE", "uwaga": "Średnia z ostatniego badania każdej pracowni z 45 dni przed 1.01.2027, każda pracownia waży tyle samo, niezdecydowani rozdzieleni proporcjonalnie."},
-  "polityka/cbos_drugi_wybor.csv": {"zrodlo": "CBOS Flash 5/2026, tabela 2", "status": "ZMIERZONE", "uwaga": "Styczeń 2026, przed powstaniem Rozwoju Plus."},
-  "polityka/cbos_elektorat_negatywny.csv": {"zrodlo": "CBOS Flash 5/2026, tabela 3", "status": "ZMIERZONE", "uwaga": "Jak wyżej."},
-  "polityka/ches_partie.csv": {"zrodlo": "Chapel Hill Expert Survey 2024", "status": "ZMIERZONE", "uwaga": "Średnie ocen ekspertów. Brak Rozwoju Plus, Konfederacji Korony Polskiej i Centrum."},
-  "polityka/pe_sklad.csv": {"zrodlo": "API Parlamentu Europejskiego", "status": "ZMIERZONE", "uwaga": "Stan z dnia pobrania: 717 obsadzonych mandatów z 720."}
+ "wybory/frekwencja.csv": {
+  "zrodlo": "PKW, protokoły (danewyborcze.kbw.gov.pl i serwisy wyborcze)",
+  "status": "ZMIERZONE"
+ },
+ "wybory/glosy_powiaty.csv": {
+  "zrodlo": "PKW, protokoły",
+  "status": "ZMIERZONE"
+ },
+ "wybory/rady.csv": {
+  "zrodlo": "PKW, listy kandydatów z wynikami 2018 i 2024",
+  "status": "ZMIERZONE",
+  "uwaga": "Sejmiki: głosy list z protokołów. Rady 2024: suma kandydatów, głosy na skreślonych odtworzone z głosów ważnych w okręgu. Rady powiatów i miast 2018: bez głosów na skreślonych, bo PKW ich nie podaje (24 listy z lukami w numeracji; w Gdańsku, okręg 5, brak przesuwa jeden mandat)."
+ },
+ "wybory/kandydaci.csv": {
+  "zrodlo": "PKW, listy kandydatów z wynikami",
+  "status": "ZMIERZONE",
+  "uwaga": "Bez nazwisk. skreslony = 1: PKW nie podaje głosów; odtworzone z głosów ważnych w okręgu. W sejmiku opolskim, okręg 2, suma dwóch skreślonych z jednej listy zapisana przy pierwszym."
+ },
+ "wybory/prezydenci_miast.csv": {
+  "zrodlo": "PKW, kandydaci na prezydentów miast",
+  "status": "ZMIERZONE",
+  "uwaga": "Bez nazwisk."
+ },
+ "wybory/senat.csv": {
+  "zrodlo": "PKW, protokoły",
+  "status": "ZMIERZONE",
+  "uwaga": "Kandydaci jako numery, bez nazwisk."
+ },
+ "wybory/okregi.csv": {
+  "zrodlo": "PKW, wykazy okręgów",
+  "status": "ZMIERZONE",
+  "uwaga": "mandaty = 0 przy PE: liczba mandatów okręgu wynika dopiero z głosów."
+ },
+ "wybory/komitety.csv": {
+  "zrodlo": "PKW; kolumna partia: przypisanie własne",
+  "status": "ZMIERZONE",
+  "kolumny": {
+   "partia": [
+    "ZAŁOŻENIE",
+    "Przypisanie komitetu do ugrupowania po nazwie. Śląscy Samorządowcy 2024 policzeni jako następca Mniejszości Niemieckiej."
+   ]
+  }
+ },
+ "jednostki/powiaty.csv": {
+  "zrodlo": "Nazwy i kody: PRG (GUGiK); okręgi: protokoły PKW",
+  "status": "ZMIERZONE"
+ },
+ "jednostki/powiaty.topojson": {
+  "zrodlo": "PRG (GUGiK) przez kopię na GitHubie",
+  "status": "OSZACOWANE",
+  "uwaga": "Granice uproszczone i starsze: Słupsk bez terenów przyłączonych później. Tylko do rysowania mapy."
+ },
+ "spoleczenstwo/powiaty.csv": {
+  "zrodlo": "GUS: ludność 30.06.2026, powierzchnia 2026, bezrobocie 10.2026, płace 06.2026, NSP 2021 (wyznania)",
+  "status": "ZMIERZONE",
+  "uwaga": "Urodzenia, zgony i migracje dotyczą pierwszego półrocza 2026. placa_srednia w Zagłębiu Miedziowym zawyżona czerwcowymi premiami, w modelu używać mediany.",
+  "kolumny": {
+   "katolicy": [
+    "OSZACOWANE",
+    "Odsetek wśród osób, które odpowiedziały na dobrowolne pytanie spisu."
+   ],
+   "bezwyznaniowi": [
+    "OSZACOWANE",
+    "Jak wyżej."
+   ]
+  }
+ },
+ "spoleczenstwo/wiek.csv": {
+  "zrodlo": "GUS, ludność 30.06.2026, tabela 6",
+  "status": "ZMIERZONE"
+ },
+ "spoleczenstwo/budzety.csv": {
+  "zrodlo": "GUS BDL, tabele P2410, P2414, P2627 i P2644, rok 2025 (eksport ręczny z 25.12.2026)",
+  "status": "ZMIERZONE",
+  "uwaga": "Złote na mieszkańca. rodzaj: powiat = samo starostwo, gminy = wszystkie gminy powiatu razem, miasto = miasto na prawach powiatu. podatki_lokalne puste dla starostw, bo GUS nie podaje ich w tabeli powiatów."
+ },
+ "spoleczenstwo/mieszkania.csv": {
+  "zrodlo": "GUS BDL, tabela P3824, mieszkania oddane do użytkowania w 2025 r. (eksport ręczny z 25.12.2026)",
+  "status": "ZMIERZONE"
+ },
+ "spoleczenstwo/wyksztalcenie_powiaty.csv": {
+  "zrodlo": "GUS BDL, tabela P4319, NSP 2021, osoby od 13 lat (eksport ręczny z 25.12.2026)",
+  "status": "ZMIERZONE",
+  "uwaga": "Obejmuje o 2,7% mniej osób niż tabela wojewódzka, najpewniej bez długotrwale przebywających za granicą. Używać odsetków."
+ },
+ "spoleczenstwo/wyksztalcenie_wojewodztwa.csv": {
+  "zrodlo": "GUS, NSP 2021, osoby od 13 lat",
+  "status": "ZMIERZONE"
+ },
+ "makro/samorzady.csv": {
+  "zrodlo": "GUS, Gospodarka finansowa JST 2025",
+  "status": "ZMIERZONE",
+  "uwaga": "Sumy krajowe wg rodzaju samorządu, bez podziału na jednostki."
+ },
+ "makro/eurostat.csv": {
+  "zrodlo": "Eurostat API",
+  "status": "ZMIERZONE",
+  "uwaga": "Inflacja od 2026 r. z nowej tabeli HICP. Ludność Polski inna niż w GUS (Eurostat liczy rezydentów)."
+ },
+ "makro/budzet_pl.csv": {
+  "zrodlo": "Eurostat, gov_10a_main i gov_10a_exp",
+  "status": "ZMIERZONE",
+  "uwaga": "Cały sektor publiczny (ESA 2010), nie sam budżet państwa. Wydatki wg funkcji kończą się na 2024 r."
+ },
+ "makro/nbp_eur.csv": {
+  "zrodlo": "NBP API, tabela A",
+  "status": "ZMIERZONE"
+ },
+ "polityka/sejm_kluby.csv": {
+  "zrodlo": "API Sejmu",
+  "status": "ZMIERZONE"
+ },
+ "polityka/sejm_poslowie_okregi.csv": {
+  "zrodlo": "API Sejmu",
+  "status": "ZMIERZONE"
+ },
+ "polityka/sejm_dyscyplina.csv": {
+  "zrodlo": "API Sejmu",
+  "status": "OSZACOWANE",
+  "uwaga": "Próba do 6 równo rozłożonych głosowań z każdego posiedzenia. Zgodność to udział głosów zgodnych z większością klubu. Mało głosowań światopoglądowych, więc dyscyplina jest raczej zawyżona."
+ },
+ "polityka/sejm_tempo.csv": {
+  "zrodlo": "API Sejmu",
+  "status": "OSZACOWANE",
+  "uwaga": "Dni od wniesienia do zamknięcia, tylko projekty zakończone. Projekty wciąż leżące w Sejmie nie są liczone, więc rzeczywiste czasy są dłuższe."
+ },
+ "polityka/subwencje.csv": {
+  "zrodlo": "Art. 29 ustawy o partiach politycznych zastosowany do wyniku Sejm 2023",
+  "status": "OSZACOWANE",
+  "uwaga": "Kwota z samego wzoru, bez podziału w koalicji i bez kar."
+ },
+ "polityka/subwencje_wykonanie_2025.csv": {
+  "zrodlo": "PKW, informacje finansowe partii za 2025 r.",
+  "status": "ZMIERZONE",
+  "uwaga": "Odczyt ręczny ze skanów, sumy kontrolne zgodne."
+ },
+ "polityka/sondaze_cbos.csv": {
+  "zrodlo": "CBOS Flash 22, 33 i 44/2026",
+  "status": "ZMIERZONE"
+ },
+ "polityka/sondaze_wszystkie.csv": {
+  "zrodlo": "Wikipedia (CC BY-SA 4.0), zestawienie publikacji pracowni",
+  "status": "ZMIERZONE",
+  "uwaga": "Źródło wtórne. Wyniki CBOS sprawdzone z oryginałami."
+ },
+ "polityka/poparcie_startowe.csv": {
+  "zrodlo": "sondaze_wszystkie.csv",
+  "status": "OSZACOWANE",
+  "uwaga": "Średnia z ostatniego badania każdej pracowni z 45 dni przed 1.01.2027, każda pracownia waży tyle samo, niezdecydowani rozdzieleni proporcjonalnie."
+ },
+ "polityka/cbos_drugi_wybor.csv": {
+  "zrodlo": "CBOS Flash 5/2026, tabela 2",
+  "status": "ZMIERZONE",
+  "uwaga": "Styczeń 2026, przed powstaniem Rozwoju Plus."
+ },
+ "polityka/cbos_elektorat_negatywny.csv": {
+  "zrodlo": "CBOS Flash 5/2026, tabela 3",
+  "status": "ZMIERZONE",
+  "uwaga": "Jak wyżej."
+ },
+ "polityka/ches_partie.csv": {
+  "zrodlo": "Chapel Hill Expert Survey 2024",
+  "status": "ZMIERZONE",
+  "uwaga": "Średnie ocen ekspertów. Brak Rozwoju Plus, Konfederacji Korony Polskiej i Centrum."
+ },
+ "polityka/pe_sklad.csv": {
+  "zrodlo": "API Parlamentu Europejskiego",
+  "status": "ZMIERZONE",
+  "uwaga": "Stan z dnia pobrania: 717 obsadzonych mandatów z 720."
+ },
+ "spoleczenstwo/wiek_wyborcy.csv": {
+  "zrodlo": "GUS, ludność 30.06.2026, tabela 6",
+  "status": "ZMIERZONE",
+  "uwaga": "Dorośli w czterech grupach wieku zgodnych z exit poll."
+ },
+ "spoleczenstwo/wyksztalcenie_wiek.csv": {
+  "zrodlo": "Eurostat, edat_lfse_03, Polska 2025",
+  "status": "ZMIERZONE",
+  "uwaga": "Odsetki w całym kraju."
+ },
+ "polityka/exit_poll.csv": {
+  "zrodlo": "Wikipedia (CC BY-SA 4.0), exit poll Ipsos: Sejm 2019 i 2023, PE 2024, prezydent 2025 (I tura)",
+  "status": "ZMIERZONE",
+  "uwaga": "Źródło wtórne. PE 2024 nie bierze udziału w kalibracji ani w teście prognozy."
+ },
+ "polityka/sondaze_przed_wyborami.csv": {
+  "zrodlo": "Wikipedia (CC BY-SA 4.0), zestawienia sondaży",
+  "status": "ZMIERZONE",
+  "uwaga": "Sondaże zakończone w ostatnich 14 dniach przed wyborami; niezdecydowani rozdzieleni proporcjonalnie."
+ },
+ "model/model.json": {
+  "zrodlo": "data-pipeline/ppgp_data/build_model.py",
+  "status": "OSZACOWANE",
+  "uwaga": "Skalibrowany model wyborcy; wzory, źródła i status każdej części w docs/MODEL.md."
+ },
+ "model/kalibracja.json": {
+  "zrodlo": "data-pipeline/ppgp_data/build_model.py",
+  "status": "OSZACOWANE",
+  "uwaga": "Dokładność dopasowania i parametry błędów sondaży."
+ },
+ "model/test_prognozy.json": {
+  "zrodlo": "data-pipeline/ppgp_data/backtest.py",
+  "status": "OSZACOWANE",
+  "uwaga": "Błędy modelu i równego przesunięcia w wyborach z 2024 r."
+ },
+ "model/poparcie_start_powiaty.csv": {
+  "zrodlo": "data-pipeline/ppgp_data/build_model.py",
+  "status": "OSZACOWANE",
+  "uwaga": "Szacowane poparcie w powiatach w styczniu 2027 r.; metoda w docs/MODEL.md."
+ }
 }

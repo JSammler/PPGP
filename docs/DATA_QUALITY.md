@@ -2,11 +2,11 @@
 
 Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 
-**Kontrole: 35 z 35 zaliczone.**
+**Kontrole: 42 z 42 zaliczone.**
 
 | Wynik | Kontrola | Szczegóły |
 |---|---|---|
-| ✅ | Każdy plik i kolumna mają źródło i status | 32 plików |
+| ✅ | Każdy plik i kolumna mają źródło i status | 41 plików |
 | ✅ | sejm2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 1955; 10 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | sejm2023: suma powiatów = obwieszczenie PKW | Dz.U. 2023 poz. 2234; 11 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | pe2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 989; 9 komitetów, uprawnieni, głosy ważne i nieważne |
@@ -41,6 +41,13 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 | ✅ | Sejm: 460 posłów, kluby i okręgi zgodne |  |
 | ✅ | Sondaże CBOS z zestawienia = oryginały CBOS | 113 liczb |
 | ✅ | Subwencje 2025: pozycje sumują się do wydatków | największa różnica 2 zł (ucięte grosze) |
+| ✅ | Exit poll: udziały w każdej grupie sumują się do 88-100,5% | 68 grup, najmniej 92.5; reszta to mniejsze komitety |
+| ✅ | Exit poll: ogółem blisko wyniku PKW (±2 pkt) | największa różnica 0.7 pkt |
+| ✅ | Dorośli w grupach wieku modelu = dorośli GUS | 30 745 877 |
+| ✅ | Test prognozy, PE 2024, przy znanym wyniku krajowym: model lepszy od równego przesunięcia | średni błąd 1.773 wobec 1.956 pkt proc. |
+| ✅ | Test prognozy, PE 2024, z sondaży: model lepszy od równego przesunięcia | średni błąd 2.744 wobec 2.826 pkt proc. |
+| ✅ | Test prognozy, sejmiki 2024, przy znanym wyniku krajowym: model lepszy od równego przesunięcia | średni błąd 2.863 wobec 3.423 pkt proc. |
+| ✅ | Test prognozy, sejmiki 2024, z sondaży: model lepszy od równego przesunięcia | średni błąd 3.462 wobec 3.791 pkt proc. |
 
 ## Znane ograniczenia
 
@@ -49,8 +56,19 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 - **Sejmiki 2024:** pliki kandydatów nie zawierają głosów na osoby skreślone, więc 5 list ma tam trochę mniej głosów niż w protokołach. Do podziału mandatów służą protokoły (`glosy_powiaty.csv`).
 - **Warszawa 2018, sejmik:** protokoły dzielą miasto na 3 okręgi, a dane mamy łącznie (okręg 0). Wyniki dla okręgów są w `rady.csv`.
 - **Mapa:** granice pochodzą ze starszej wersji PRG i są uproszczone.
-- **Pozycje partii:** CHES 2024 nie obejmuje Rozwoju Plus, Konfederacji Korony Polskiej ani Centrum. W etapie 3 dostaną wartości `ZAŁOŻENIE` z opisem.
+- **Pozycje partii:** CHES 2024 nie obejmuje Rozwoju Plus, Konfederacji Korony Polskiej ani Centrum. Rozwój Plus i KKP mają w modelu wartości szacowane (`docs/MODEL.md`), Centrum nie jest osobną partią w modelu.
 - **Wyniki prezydenckie:** kolumna `komitet` zawiera nazwiska kandydatów, zgodnie z oficjalnym wynikiem.
+- **Ważność tematów według elektoratów:** odczytana z położenia punktów na wykresie CBOS, bo komunikat nie podaje tabeli.
+- **Religijność w powiatach:** nie ma pomiaru na tym poziomie; model ujmuje ją pośrednio, przez składnik lokalny dopasowany do wyników wyborów.
+
+## Dane wyborcze: co wykrył silnik (etap 2)
+
+Silnik przeliczył 16 wyborów z lat 2018-2025 i porównał je z protokołami. Różnice pochodzą z danych, a nie z algorytmu:
+
+- **Kandydaci skreśleni.** PKW nie podaje ich głosów, choć zaliczyła je listom. Dla rad i sejmików 2024 odtwarzamy je dokładnie (głosy ważne w okręgu minus reszta). Bez tego rada powiatu ciechanowskiego miałaby inny skład.
+- **Gdańsk 2018, okręg 5.** Ten sam brak, ale plik z 2018 r. nie zawiera głosów ważnych w okręgu, więc luki nie da się uzupełnić. Jeden mandat wychodzi inaczej. To jedyna taka różnica.
+- **Remisy.** W 5 okręgach dwie listy miały równą liczbę głosów. O mandacie decydowała liczba wygranych obwodów albo los, a tego nie ma w danych. W dwóch (Elbląg 2018, okręg 4; Siedlce 2024, okręg 1) nasze losowanie wypada inaczej niż w rzeczywistości.
+- **Liczba radnych.** Dla 5 z 396 rad 2024 ludność z pliku PKW leży tuż przy progu ustawowym i reguła daje sąsiednią wartość. Gra bierze na start prawdziwą liczbę radnych.
 
 ## Pochodzenie plików
 
@@ -58,7 +76,8 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 |---|---|---|---|
 | wybory/frekwencja.csv | ZMIERZONE | PKW, protokoły (danewyborcze.kbw.gov.pl i serwisy wyborcze) |  |
 | wybory/glosy_powiaty.csv | ZMIERZONE | PKW, protokoły |  |
-| wybory/rady.csv | ZMIERZONE | PKW, listy kandydatów z wynikami 2018 i 2024 | Głosy to suma kandydatów. Nie obejmują głosów na kandydatów skreślonych, których PKW nie podaje w tym pliku. |
+| wybory/rady.csv | ZMIERZONE | PKW, listy kandydatów z wynikami 2018 i 2024 | Sejmiki: głosy list z protokołów. Rady 2024: suma kandydatów, głosy na skreślonych odtworzone z głosów ważnych w okręgu. Rady powiatów i miast 2018: bez głosów na skreślonych, bo PKW ich nie podaje (24 listy z lukami w numeracji; w Gdańsku, okręg 5, brak przesuwa jeden mandat). |
+| wybory/kandydaci.csv | ZMIERZONE | PKW, listy kandydatów z wynikami | Bez nazwisk. skreslony = 1: PKW nie podaje głosów; odtworzone z głosów ważnych w okręgu. W sejmiku opolskim, okręg 2, suma dwóch skreślonych z jednej listy zapisana przy pierwszym. |
 | wybory/prezydenci_miast.csv | ZMIERZONE | PKW, kandydaci na prezydentów miast | Bez nazwisk. |
 | wybory/senat.csv | ZMIERZONE | PKW, protokoły | Kandydaci jako numery, bez nazwisk. |
 | wybory/okregi.csv | ZMIERZONE | PKW, wykazy okręgów | mandaty = 0 przy PE: liczba mandatów okręgu wynika dopiero z głosów. |
@@ -88,12 +107,11 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 | polityka/cbos_elektorat_negatywny.csv | ZMIERZONE | CBOS Flash 5/2026, tabela 3 | Jak wyżej. |
 | polityka/ches_partie.csv | ZMIERZONE | Chapel Hill Expert Survey 2024 | Średnie ocen ekspertów. Brak Rozwoju Plus, Konfederacji Korony Polskiej i Centrum. |
 | polityka/pe_sklad.csv | ZMIERZONE | API Parlamentu Europejskiego | Stan z dnia pobrania: 717 obsadzonych mandatów z 720. |
-
-## Dane wyborcze: co wykrył silnik (etap 2)
-
-Silnik przeliczył 16 wyborów z lat 2018-2025 i porównał je z protokołami. Różnice pochodzą z danych, a nie z algorytmu:
-
-- **Kandydaci skreśleni.** PKW nie podaje ich głosów, choć zaliczyła je listom. Dla rad i sejmików 2024 odtwarzamy je dokładnie (głosy ważne w okręgu minus reszta). Bez tego rada powiatu ciechanowskiego miałaby inny skład.
-- **Gdańsk 2018, okręg 5.** Ten sam brak, ale plik z 2018 r. nie zawiera głosów ważnych w okręgu, więc luki nie da się uzupełnić. Jeden mandat wychodzi inaczej. To jedyna taka różnica.
-- **Remisy.** W 5 okręgach dwie listy miały równą liczbę głosów. O mandacie decydowała liczba wygranych obwodów albo los, a tego nie ma w danych. W dwóch (Elbląg 2018, okręg 4; Siedlce 2024, okręg 1) nasze losowanie wypada inaczej niż w rzeczywistości.
-- **Liczba radnych.** Dla 5 z 396 rad 2024 ludność z pliku PKW leży tuż przy progu ustawowym i reguła daje sąsiednią wartość. Gra bierze na start prawdziwą liczbę radnych.
+| spoleczenstwo/wiek_wyborcy.csv | ZMIERZONE | GUS, ludność 30.06.2026, tabela 6 | Dorośli w czterech grupach wieku zgodnych z exit poll. |
+| spoleczenstwo/wyksztalcenie_wiek.csv | ZMIERZONE | Eurostat, edat_lfse_03, Polska 2025 | Odsetki w całym kraju. |
+| polityka/exit_poll.csv | ZMIERZONE | Wikipedia (CC BY-SA 4.0), exit poll Ipsos: Sejm 2019 i 2023, PE 2024, prezydent 2025 (I tura) | Źródło wtórne. PE 2024 nie bierze udziału w kalibracji ani w teście prognozy. |
+| polityka/sondaze_przed_wyborami.csv | ZMIERZONE | Wikipedia (CC BY-SA 4.0), zestawienia sondaży | Sondaże zakończone w ostatnich 14 dniach przed wyborami; niezdecydowani rozdzieleni proporcjonalnie. |
+| model/model.json | OSZACOWANE | data-pipeline/ppgp_data/build_model.py | Skalibrowany model wyborcy; wzory, źródła i status każdej części w docs/MODEL.md. |
+| model/kalibracja.json | OSZACOWANE | data-pipeline/ppgp_data/build_model.py | Dokładność dopasowania i parametry błędów sondaży. |
+| model/test_prognozy.json | OSZACOWANE | data-pipeline/ppgp_data/backtest.py | Błędy modelu i równego przesunięcia w wyborach z 2024 r. |
+| model/poparcie_start_powiaty.csv | OSZACOWANE | data-pipeline/ppgp_data/build_model.py | Szacowane poparcie w powiatach w styczniu 2027 r.; metoda w docs/MODEL.md. |

@@ -1,0 +1,121 @@
+{
+  "lider": {
+    "wartosc": 0.06,
+    "status": "ZAŁOŻENIE",
+    "opis": "O ile rośnie logarytm szans partii, gdy ocena lidera (0-100) rośnie o 10 punktów"
+  },
+  "wiarygodnosc": {
+    "wartosc": 0.05,
+    "status": "ZAŁOŻENIE",
+    "opis": "To samo dla wiarygodności partii"
+  },
+  "ocenaRzadu": {
+    "wartosc": 0.08,
+    "status": "ZAŁOŻENIE",
+    "opis": "Skutek wzrostu oceny rządu o 10 punktów dla partii rządzących, mnożony przez ich odpowiedzialność (premier 1, koalicjant mniej)"
+  },
+  "gospodarka": {
+    "wartosc": 0.04,
+    "status": "ZAŁOŻENIE",
+    "opis": "Skutek poprawy odczuwanej sytuacji gospodarczej o 10 punktów dla partii rządzących"
+  },
+  "udzialPogladow": {
+    "wartosc": 0.5,
+    "status": "ZAŁOŻENIE",
+    "opis": "Jaką część wrażliwości na poglądy, zmierzoną jako różnice między grupami, mają zmiany stanowiska partii. Różnice między ludźmi są większe niż skutki zmian w czasie"
+  },
+  "taktykaKara": {
+    "wartosc": 0.5,
+    "status": "ZAŁOŻENIE",
+    "opis": "Największa strata partii, która na pewno nie przekroczy progu, tuż przed wyborami (logarytm szans)"
+  },
+  "taktykaTygodnie": {
+    "wartosc": 12,
+    "status": "ZAŁOŻENIE",
+    "opis": "Ile tygodni przed wyborami zaczyna się głosowanie taktyczne"
+  },
+  "taktykaNiepewnosc": {
+    "wartosc": 0.12,
+    "status": "ZAŁOŻENIE",
+    "opis": "Niepewność wyborców co do sondaży przy ocenie szans na próg (logarytm poparcia)"
+  },
+  "udzialSzumu": {
+    "wartosc": 0.5,
+    "status": "ZAŁOŻENIE",
+    "opis": "Część zmierzonych tygodniowych wahań poparcia, która jest losowa. Resztę mają dawać wydarzenia i działania w grze"
+  },
+  "polowaSzumu": {
+    "wartosc": 26,
+    "status": "ZAŁOŻENIE",
+    "opis": "Po ilu tygodniach losowe wychylenie słabnie o połowę"
+  },
+  "pamiecRodzaju": {
+    "wartosc": 1,
+    "status": "ZAŁOŻENIE",
+    "opis": "Mnożnik lokalnych odchyłek rodzaju wyborów; są już ściągnięte o połowę zgodnie z testem prognozy"
+  },
+  "typowaAkcja": {
+    "wartosc": 0.015,
+    "status": "ZAŁOŻENIE",
+    "opis": "Siła typowej udanej akcji ogólnokrajowej (logarytm szans): kilka dziesiątych punktu dla dużej partii"
+  },
+  "nasycenie": {
+    "kampania": {
+      "wartosc": 0.15,
+      "status": "ZAŁOŻENIE",
+      "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
+    },
+    "lider": {
+      "wartosc": 0.25,
+      "status": "ZAŁOŻENIE",
+      "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
+    },
+    "wiarygodnosc": {
+      "wartosc": 0.25,
+      "status": "ZAŁOŻENIE",
+      "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
+    },
+    "rzad": {
+      "wartosc": 0.35,
+      "status": "ZAŁOŻENIE",
+      "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
+    },
+    "gospodarka": {
+      "wartosc": 0.3,
+      "status": "ZAŁOŻENIE",
+      "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
+    },
+    "kandydat": {
+      "wartosc": 0.35,
+      "status": "ZAŁOŻENIE",
+      "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
+    },
+    "wydarzenie": {
+      "wartosc": 0.2,
+      "status": "ZAŁOŻENIE",
+      "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
+    },
+    "mobilizacja": {
+      "wartosc": 0.5,
+      "status": "ZAŁOŻENIE",
+      "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
+    }
+  },
+  "polowaZaniku": {
+    "kampania": {
+      "wartosc": 4,
+      "status": "ZAŁOŻENIE",
+      "opis": "Po ilu tygodniach skutek słabnie o połowę"
+    },
+    "wydarzenie": {
+      "wartosc": 6,
+      "status": "ZAŁOŻENIE",
+      "opis": "Po ilu tygodniach skutek słabnie o połowę"
+    },
+    "mobilizacja": {
+      "wartosc": 5,
+      "status": "ZAŁOŻENIE",
+      "opis": "Po ilu tygodniach skutek słabnie o połowę"
+    }
+  }
+}

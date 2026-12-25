@@ -57,7 +57,7 @@ PE 2024 i sejmików 2024 jeszcze nie przeliczono.
 |---|---|---|
 | CBOS | ✅ | Strona trendów działa; warunki użycia do sprawdzenia |
 | Chapel Hill Expert Survey | ✅ | Fala 2024 obejmuje 31 krajów. Nie zna Rozwoju Plus, bo ten powstał w 2026 r. |
-| European Social Survey | ⚠️ | Portal działa; warunki pobrania i licencja do sprawdzenia |
+| European Social Survey | – | Niepotrzebne, patrz „Stan po etapach 1 i 3” |
 | Sondaże partyjne | ⚠️ | Tylko publikacje prasowe, brak zbiorczego oficjalnego pliku. Zostaną spisane z podaniem pracowni, dat i próby |
 
 ## Co może wymagać ręcznego pobrania
@@ -65,7 +65,7 @@ PE 2024 i sejmików 2024 jeszcze nie przeliczono.
 1. PRG, jeśli granice zapasowe nie wystarczą: paczka „Państwowy Rejestr Granic, jednostki administracyjne” z geoportal.gov.pl.
 2. Szczegóły budżetu państwa z gov.pl, jeśli Eurostat nie wystarczy.
 
-## Stan po etapie 1
+## Stan po etapach 1 i 3
 
 Pełna lista pobranych plików z adresami, licencjami i sumami kontrolnymi: `data-pipeline/sources.json` i `data/raw/manifest.json`. Wyniki kontroli: `docs/DATA_QUALITY.md`. Zmiany względem tabel powyżej:
 
@@ -79,9 +79,11 @@ Pełna lista pobranych plików z adresami, licencjami i sumami kontrolnymi: `dat
 | BDL P3824: mieszkania oddane w 2025 r. | ✅ jak wyżej |
 | Sondaże wielu pracowni | ✅ zestawienie z Wikipedii (CC BY-SA), kontrola z oryginałami CBOS |
 | CHES 2024 | ✅ 7 polskich partii; brak Rozwoju Plus, KKP i Centrum |
-| ESS (poglądy wyborców) | ❌ nie pobrano: wymaga konta i akceptacji warunków |
+| ESS (poglądy wyborców) | Niepotrzebne: zastąpione badaniem CBOS 43/2025 (12 kwestii, typy wyborców) i exit poll Ipsos |
 | Rada UE, Komisja (wagi głosów, budżet UE, fundusze) | ❌ strony odrzucają połączenie; potrzebne dopiero w etapie 7 |
 | Sprawozdania partii | ⚠️ tylko subwencja za 2025 r. (6 partii); pełne sprawozdania to skany |
 | Stopa referencyjna NBP | ⚠️ 3,75% wg prasy (bank.pl, decyzja z 1-2.12.2026), nie wpisana do danych; w danych jest stopa 3M z Eurostatu |
-| Lista ważnych tematów dla wyborców (CBOS) | ❌ nie zebrano; do uzupełnienia przed modelem wyborcy (etap 3) |
+| Ważność tematów, drugi wybór, elektorat Rozwoju Plus | ✅ CBOS Flash 34, 37 i 15/2026, przepisane ręcznie do `data-pipeline/manual/cbos_*.csv` |
+| Exit poll 2019-2025, sondaże przed wyborami 2023 i 2024 | ✅ z Wikipedii (źródło wtórne, CC BY-SA) |
+| Wykształcenie według wieku | ✅ Eurostat, `edat_lfse_03` |
 

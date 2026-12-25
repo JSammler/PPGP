@@ -1,0 +1,281 @@
+{
+ "klasy": {
+  "drugi_wybor_sredni_blad_pkt": 2.31,
+  "drugi_wybor_korelacja": 0.983,
+  "typy_sredni_blad_pkt": 2.01,
+  "drugi_wybor": {
+   "ko": {
+    "pis": 8.2,
+    "konfederacja": 2.5,
+    "kkp": 1.5,
+    "lewica": 49.4,
+    "razem": 3.3,
+    "rozwoj_plus": 2.7,
+    "psl": 24.8,
+    "pl2050": 6.3,
+    "inne": 1.3
+   },
+   "pis": {
+    "ko": 11.8,
+    "konfederacja": 31.1,
+    "kkp": 14.6,
+    "lewica": 2.1,
+    "razem": 2.2,
+    "rozwoj_plus": 29.5,
+    "psl": 5.0,
+    "pl2050": 1.7,
+    "inne": 2.1
+   },
+   "konfederacja": {
+    "ko": 5.2,
+    "pis": 24.1,
+    "kkp": 45.0,
+    "lewica": 2.1,
+    "razem": 4.0,
+    "rozwoj_plus": 12.6,
+    "psl": 3.2,
+    "pl2050": 1.3,
+    "inne": 2.4
+   },
+   "kkp": {
+    "ko": 2.9,
+    "pis": 14.1,
+    "konfederacja": 71.0,
+    "lewica": 1.3,
+    "razem": 1.6,
+    "rozwoj_plus": 4.3,
+    "psl": 1.8,
+    "inne": 2.1
+   },
+   "lewica": {
+    "ko": 59.0,
+    "pis": 4.2,
+    "konfederacja": 3.9,
+    "kkp": 1.4,
+    "razem": 20.4,
+    "rozwoj_plus": 1.7,
+    "psl": 6.1,
+    "pl2050": 2.4
+   },
+   "razem": {
+    "ko": 12.3,
+    "pis": 8.3,
+    "konfederacja": 14.7,
+    "kkp": 2.9,
+    "lewica": 45.7,
+    "rozwoj_plus": 4.7,
+    "psl": 3.1,
+    "pl2050": 5.4,
+    "inne": 2.8
+   },
+   "rozwoj_plus": {
+    "ko": 9.9,
+    "pis": 44.4,
+    "konfederacja": 27.1,
+    "kkp": 6.0,
+    "lewica": 2.2,
+    "razem": 3.4,
+    "psl": 3.9,
+    "pl2050": 1.4,
+    "inne": 1.8
+   },
+   "psl": {
+    "ko": 54.5,
+    "pis": 14.9,
+    "konfederacja": 7.8,
+    "kkp": 3.0,
+    "lewica": 9.5,
+    "razem": 2.7,
+    "rozwoj_plus": 4.6,
+    "pl2050": 2.0,
+    "inne": 1.0
+   }
+  }
+ },
+ "sila_pogladow": {
+  "beta": 1.473,
+  "r2": 0.78
+ },
+ "blad_pogladow_typow": 0.157,
+ "sondaze": {
+  "odchylenia_firm": {
+   "ARC Rynek i Opinia": {
+    "ko": 1.11,
+    "pis": 2.65,
+    "konfederacja": -1.78,
+    "kkp": -1.03,
+    "lewica": -0.43,
+    "razem": -0.69,
+    "psl": -0.1,
+    "pl2050": -0.12
+   },
+   "CBOS": {
+    "ko": 0.22,
+    "pis": -2.61,
+    "konfederacja": 2.51,
+    "kkp": 1.37,
+    "lewica": -1.46,
+    "razem": 1.0,
+    "psl": -0.25,
+    "pl2050": -0.11
+   },
+   "IBRiS": {
+    "ko": -1.11,
+    "pis": -1.86,
+    "konfederacja": 0.93,
+    "kkp": 0.88,
+    "lewica": 0.9,
+    "razem": -0.7,
+    "psl": 1.44,
+    "pl2050": -0.58
+   },
+   "IPSOS": {
+    "ko": -0.54,
+    "pis": 1.88,
+    "konfederacja": -0.42,
+    "kkp": -0.88,
+    "lewica": -0.48,
+    "razem": 0.45,
+    "psl": 0.27,
+    "pl2050": -0.09
+   },
+   "OGB": {
+    "ko": 3.09,
+    "pis": 1.04,
+    "konfederacja": -0.12,
+    "kkp": 0.69,
+    "lewica": -1.42,
+    "razem": -0.98,
+    "psl": -1.03,
+    "pl2050": -0.26
+   },
+   "Opinia24": {
+    "ko": 1.17,
+    "pis": -1.72,
+    "konfederacja": 0.48,
+    "kkp": -0.49,
+    "lewica": 0.12,
+    "razem": 0.02,
+    "psl": -0.69,
+    "pl2050": 0.73
+   },
+   "Pollster": {
+    "ko": -0.16,
+    "pis": 0.47,
+    "konfederacja": -0.54,
+    "kkp": -1.37,
+    "lewica": 0.27,
+    "razem": 0.56,
+    "psl": 0.36,
+    "pl2050": 0.59
+   },
+   "Research Partner": {
+    "ko": -1.35,
+    "pis": 0.79,
+    "konfederacja": -0.91,
+    "kkp": 0.0,
+    "lewica": 0.57,
+    "razem": 0.03,
+    "psl": -0.9,
+    "pl2050": 0.71
+   },
+   "SW Research": {
+    "ko": 0.23,
+    "pis": -1.03,
+    "konfederacja": 0.27,
+    "kkp": 0.6,
+    "lewica": -0.13,
+    "razem": 0.65,
+    "psl": -0.04,
+    "pl2050": -0.63
+   },
+   "Social Changes": {
+    "ko": -1.84,
+    "pis": 2.64,
+    "konfederacja": -1.15,
+    "kkp": -0.75,
+    "lewica": 1.21,
+    "razem": 0.08,
+    "psl": -0.45,
+    "pl2050": 0.36
+   },
+   "United Surveys": {
+    "ko": -0.82,
+    "pis": -2.25,
+    "konfederacja": 0.71,
+    "kkp": 0.99,
+    "lewica": 0.85,
+    "razem": -0.4,
+    "psl": 1.38,
+    "pl2050": -0.6
+   }
+  },
+  "badan": {
+   "ARC Rynek i Opinia": 1,
+   "CBOS": 12,
+   "IBRiS": 20,
+   "IPSOS": 2,
+   "OGB": 12,
+   "Opinia24": 14,
+   "Pollster": 17,
+   "Research Partner": 6,
+   "SW Research": 1,
+   "Social Changes": 13,
+   "United Surveys": 29
+  },
+  "typowe_odchylenie_firmy_pkt": 1.13,
+  "krotnosc_bledu_proby": 1.08,
+  "tygodniowe_bladzenie_log": 0.0267,
+  "blad_sredniej_sondazy": 0.062,
+  "bledy_przed_wyborami": {
+   "pe2024": {
+    "ko": -0.04,
+    "konfederacja": -0.03,
+    "lewica": 0.07,
+    "pis": -0.06,
+    "td": 0.12
+   },
+   "sejm2023": {
+    "ko": -0.01,
+    "konfederacja": 0.06,
+    "lewica": 0.05,
+    "pis": 0.01,
+    "td": -0.11
+   },
+   "sejmik2024": {
+    "ko": -0.01,
+    "konfederacja": 0.06,
+    "lewica": 0.05,
+    "pis": -0.08,
+    "td": -0.03
+   }
+  }
+ },
+ "teren": {
+  "regionalny_sd": 0.063,
+  "zasieg_km": 60,
+  "lokalny_sd": 0.038,
+  "kowariancja_wg_odleglosci": {
+   "pe2024": [
+    0.003,
+    0.0022,
+    0.0012,
+    0.0002,
+    -0.0002,
+    -0.0003,
+    -0.0001,
+    0.0055
+   ],
+   "sejmik2024": [
+    0.0013,
+    0.0005,
+    0.0001,
+    0.0001,
+    -0.0,
+    -0.0,
+    -0.0001,
+    0.0101
+   ]
+  }
+ }
+}

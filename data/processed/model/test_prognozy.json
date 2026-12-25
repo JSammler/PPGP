@@ -1,0 +1,347 @@
+{
+ "demografia_korelacja": {
+  "ko": 0.45,
+  "pis": 0.36,
+  "td": -0.04,
+  "konfederacja": 0.51,
+  "lewica": 0.13,
+  "inne": 0.08
+ },
+ "pe2024": {
+  "znany_wynik_krajowy": {
+   "rowne_przesuniecie": {
+    "sredni": 1.956,
+    "wazony": 1.822,
+    "partie": {
+     "ko": 3.57,
+     "pis": 1.78,
+     "td": 2.19,
+     "konfederacja": 1.69,
+     "lewica": 1.59,
+     "inne": 0.93
+    }
+   },
+   "model_pamiec_0": {
+    "sredni": 1.784,
+    "wazony": 1.636,
+    "partie": {
+     "ko": 3.19,
+     "pis": 1.99,
+     "td": 1.95,
+     "konfederacja": 1.42,
+     "lewica": 1.68,
+     "inne": 0.47
+    }
+   },
+   "model_pamiec_0.25": {
+    "sredni": 1.764,
+    "wazony": 1.616,
+    "partie": {
+     "ko": 3.12,
+     "pis": 2.02,
+     "td": 1.97,
+     "konfederacja": 1.35,
+     "lewica": 1.67,
+     "inne": 0.46
+    }
+   },
+   "model": {
+    "sredni": 1.773,
+    "wazony": 1.623,
+    "partie": {
+     "ko": 3.07,
+     "pis": 2.11,
+     "td": 2.0,
+     "konfederacja": 1.35,
+     "lewica": 1.66,
+     "inne": 0.45
+    }
+   },
+   "porownanie": {
+    "powiaty_lepsze_od_rownego": 238,
+    "zysk_pkt": 0.183,
+    "zysk_przedzial95": [
+     0.072,
+     0.301
+    ]
+   },
+   "model_pamiec_0.75": {
+    "sredni": 1.806,
+    "wazony": 1.656,
+    "partie": {
+     "ko": 3.06,
+     "pis": 2.25,
+     "td": 2.03,
+     "konfederacja": 1.41,
+     "lewica": 1.65,
+     "inne": 0.44
+    }
+   },
+   "model_pamiec_1": {
+    "sredni": 1.865,
+    "wazony": 1.716,
+    "partie": {
+     "ko": 3.08,
+     "pis": 2.43,
+     "td": 2.06,
+     "konfederacja": 1.54,
+     "lewica": 1.65,
+     "inne": 0.43
+    }
+   }
+  },
+  "z_sondazy": {
+   "rowne_przesuniecie": {
+    "sredni": 2.826,
+    "wazony": 2.762,
+    "partie": {
+     "ko": 3.76,
+     "pis": 3.35,
+     "td": 4.28,
+     "konfederacja": 1.94,
+     "lewica": 2.42,
+     "inne": 1.21
+    }
+   },
+   "model_pamiec_0": {
+    "sredni": 2.781,
+    "wazony": 2.694,
+    "partie": {
+     "ko": 3.65,
+     "pis": 3.4,
+     "td": 4.3,
+     "konfederacja": 1.75,
+     "lewica": 2.52,
+     "inne": 1.06
+    }
+   },
+   "model_pamiec_0.25": {
+    "sredni": 2.754,
+    "wazony": 2.684,
+    "partie": {
+     "ko": 3.61,
+     "pis": 3.37,
+     "td": 4.29,
+     "konfederacja": 1.7,
+     "lewica": 2.51,
+     "inne": 1.05
+    }
+   },
+   "model": {
+    "sredni": 2.744,
+    "wazony": 2.687,
+    "partie": {
+     "ko": 3.59,
+     "pis": 3.34,
+     "td": 4.28,
+     "konfederacja": 1.71,
+     "lewica": 2.5,
+     "inne": 1.05
+    }
+   },
+   "porownanie": {
+    "powiaty_lepsze_od_rownego": 225,
+    "zysk_pkt": 0.083,
+    "zysk_przedzial95": [
+     -0.007,
+     0.169
+    ]
+   },
+   "model_pamiec_0.75": {
+    "sredni": 2.752,
+    "wazony": 2.706,
+    "partie": {
+     "ko": 3.58,
+     "pis": 3.35,
+     "td": 4.27,
+     "konfederacja": 1.77,
+     "lewica": 2.49,
+     "inne": 1.04
+    }
+   },
+   "model_pamiec_1": {
+    "sredni": 2.776,
+    "wazony": 2.738,
+    "partie": {
+     "ko": 3.59,
+     "pis": 3.38,
+     "td": 4.27,
+     "konfederacja": 1.89,
+     "lewica": 2.49,
+     "inne": 1.03
+    }
+   }
+  }
+ },
+ "sejmik2024": {
+  "znany_wynik_krajowy": {
+   "rowne_przesuniecie": {
+    "sredni": 3.423,
+    "wazony": 3.112,
+    "partie": {
+     "ko": 4.71,
+     "pis": 4.09,
+     "td": 5.38,
+     "konfederacja": 1.07,
+     "lewica": 1.72,
+     "inne": 3.57
+    }
+   },
+   "model_pamiec_0": {
+    "sredni": 3.304,
+    "wazony": 3.008,
+    "partie": {
+     "ko": 4.76,
+     "pis": 3.59,
+     "td": 5.34,
+     "konfederacja": 1.07,
+     "lewica": 1.6,
+     "inne": 3.46
+    }
+   },
+   "model_pamiec_0.25": {
+    "sredni": 2.976,
+    "wazony": 2.626,
+    "partie": {
+     "ko": 4.24,
+     "pis": 3.16,
+     "td": 4.68,
+     "konfederacja": 1.09,
+     "lewica": 1.56,
+     "inne": 3.12
+    }
+   },
+   "model": {
+    "sredni": 2.863,
+    "wazony": 2.502,
+    "partie": {
+     "ko": 4.07,
+     "pis": 2.93,
+     "td": 4.53,
+     "konfederacja": 1.13,
+     "lewica": 1.67,
+     "inne": 2.84
+    }
+   },
+   "porownanie": {
+    "powiaty_lepsze_od_rownego": 249,
+    "zysk_pkt": 0.56,
+    "zysk_przedzial95": [
+     0.369,
+     0.767
+    ]
+   },
+   "model_pamiec_0.75": {
+    "sredni": 2.966,
+    "wazony": 2.634,
+    "partie": {
+     "ko": 4.24,
+     "pis": 2.95,
+     "td": 4.83,
+     "konfederacja": 1.17,
+     "lewica": 1.94,
+     "inne": 2.66
+    }
+   },
+   "model_pamiec_1": {
+    "sredni": 3.273,
+    "wazony": 2.968,
+    "partie": {
+     "ko": 4.71,
+     "pis": 3.2,
+     "td": 5.53,
+     "konfederacja": 1.21,
+     "lewica": 2.32,
+     "inne": 2.67
+    }
+   }
+  },
+  "z_sondazy": {
+   "rowne_przesuniecie": {
+    "sredni": 3.791,
+    "wazony": 3.719,
+    "partie": {
+     "ko": 4.7,
+     "pis": 3.77,
+     "td": 5.41,
+     "konfederacja": 2.05,
+     "lewica": 1.93,
+     "inne": 4.88
+    }
+   },
+   "model_pamiec_0": {
+    "sredni": 3.81,
+    "wazony": 3.69,
+    "partie": {
+     "ko": 4.74,
+     "pis": 3.92,
+     "td": 5.37,
+     "konfederacja": 2.03,
+     "lewica": 1.96,
+     "inne": 4.84
+    }
+   },
+   "model_pamiec_0.25": {
+    "sredni": 3.537,
+    "wazony": 3.333,
+    "partie": {
+     "ko": 4.3,
+     "pis": 3.83,
+     "td": 4.71,
+     "konfederacja": 2.0,
+     "lewica": 1.98,
+     "inne": 4.4
+    }
+   },
+   "model": {
+    "sredni": 3.462,
+    "wazony": 3.198,
+    "partie": {
+     "ko": 4.18,
+     "pis": 3.9,
+     "td": 4.5,
+     "konfederacja": 1.98,
+     "lewica": 2.15,
+     "inne": 4.07
+    }
+   },
+   "porownanie": {
+    "powiaty_lepsze_od_rownego": 223,
+    "zysk_pkt": 0.329,
+    "zysk_przedzial95": [
+     0.129,
+     0.541
+    ]
+   },
+   "model_pamiec_0.75": {
+    "sredni": 3.606,
+    "wazony": 3.318,
+    "partie": {
+     "ko": 4.34,
+     "pis": 4.14,
+     "td": 4.81,
+     "konfederacja": 1.96,
+     "lewica": 2.49,
+     "inne": 3.9
+    }
+   },
+   "model_pamiec_1": {
+    "sredni": 3.921,
+    "wazony": 3.609,
+    "partie": {
+     "ko": 4.81,
+     "pis": 4.56,
+     "td": 5.45,
+     "konfederacja": 1.94,
+     "lewica": 2.9,
+     "inne": 3.86
+    }
+   }
+  }
+ },
+ "kandydat_a_partia": {
+  "korelacja": 0.75,
+  "sredni_blad_pkt": 0.68,
+  "blad_gdyby_wszedzie_tak_samo": 0.96
+ }
+}

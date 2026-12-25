@@ -32,3 +32,10 @@
 | 28 | 2026-12-25 | TypeScript uruchamiany wprost przez Node, bez kompilacji; jedyna biblioteka silnika to Zod | Mniej narzędzi |
 | 29 | 2026-12-25 | Test pilnuje, że w kodzie silnika nie ma nazw instytucji ani liczb mandatów | Warunek paczki kraju |
 | 30 | 2026-12-25 | Pakt senacki to po prostu niewystawienie kandydata; dokąd pójdą głosy, policzy model wyborcy (etap 3) | Ordynacja nie zna paktów |
+| 31 | 2026-12-25 | Model: wielomianowy logit z resztą lokalną, 12 komórek i 8 klas poglądów (`docs/MODEL.md`) | Odtwarza wyniki powiatów dokładnie i bije równe przesunięcie w testach z 2024 r. |
+| 32 | 2026-12-25 | Zamiast ESS badania CBOS i exit poll Ipsos | Świeższe, bez zakładania konta, z podziałem na polskie elektoraty |
+| 33 | 2026-12-25 | Osie centralizacja i stosunek do elit poza decyzją wyborcy | Brak pomiaru poglądów wyborców; nie wpisujemy zgadywanych liczb |
+| 34 | 2026-12-25 | Prawdziwe poparcie na starcie różni się od sondaży o losowy, wspólny błąd pracowni | Inaczej gracz znałby prawdę z sondaży z końca 2026 r. |
+| 35 | 2026-12-25 | Pracownie w grze mają fikcyjne nazwy i zmierzone, anonimowe odchylenia | Nie przypisujemy prawdziwym firmom wyników, których nie opublikowały |
+| 36 | 2026-12-25 | Losowe wahania to połowa zmierzonych; resztę mają dać wydarzenia i działania | Inaczej te same zmiany byłyby liczone dwa razy |
+| 37 | 2026-12-25 | Partia Centrum w „innych” | Zbyt małe poparcie, żeby oszacować jej elektorat |

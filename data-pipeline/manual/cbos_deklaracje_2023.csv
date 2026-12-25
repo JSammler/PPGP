@@ -1,0 +1,7 @@
+# CBOS, komunikat 127/2023: odsetek „na pewno wezmę udział” w wyborach do Sejmu według wykształcenia. liczebnosc: liczba badanych w grupie, 0 = nieużywana.
+grupa,proc,liczebnosc
+ogol,87,0
+podstawowe,85,158
+zawodowe,79,244
+srednie,86,0
+wyzsze,94,0

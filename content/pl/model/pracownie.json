@@ -1,0 +1,85 @@
+{
+  "uwaga": "Nazwy są fikcyjne. Odchylenia (punkty proc.) to ZMIERZONE profile prawdziwych pracowni z 2026 r. względem średniej wszystkich, podane bez nazw. Próba i koszt: ZAŁOŻENIE.",
+  "pracownie": [
+    {
+      "id": "pracownia1",
+      "nazwa": "Pracownia Wisła",
+      "proba": 1000,
+      "koszt": 18000,
+      "odchylenie": {
+        "ko": -0.82,
+        "pis": -2.25,
+        "konfederacja": 0.71,
+        "kkp": 0.99,
+        "lewica": 0.85,
+        "razem": -0.4,
+        "psl": 1.38,
+        "pl2050": -0.6
+      }
+    },
+    {
+      "id": "pracownia2",
+      "nazwa": "Sonda Plus",
+      "proba": 1050,
+      "koszt": 16000,
+      "odchylenie": {
+        "ko": -1.84,
+        "pis": 2.64,
+        "konfederacja": -1.15,
+        "kkp": -0.75,
+        "lewica": 1.21,
+        "razem": 0.08,
+        "psl": -0.45,
+        "pl2050": 0.36
+      }
+    },
+    {
+      "id": "pracownia3",
+      "nazwa": "Instytut Miary",
+      "proba": 1050,
+      "koszt": 20000,
+      "odchylenie": {
+        "ko": -0.16,
+        "pis": 0.47,
+        "konfederacja": -0.54,
+        "kkp": -1.37,
+        "lewica": 0.27,
+        "razem": 0.56,
+        "psl": 0.36,
+        "pl2050": 0.59
+      }
+    },
+    {
+      "id": "pracownia4",
+      "nazwa": "Opinia Krajowa",
+      "proba": 1000,
+      "koszt": 24000,
+      "odchylenie": {
+        "ko": 1.17,
+        "pis": -1.72,
+        "konfederacja": 0.48,
+        "kkp": -0.49,
+        "lewica": 0.12,
+        "razem": 0.02,
+        "psl": -0.69,
+        "pl2050": 0.73
+      }
+    },
+    {
+      "id": "pracownia5",
+      "nazwa": "Badania Warta",
+      "proba": 800,
+      "koszt": 12000,
+      "odchylenie": {
+        "ko": 3.09,
+        "pis": 1.04,
+        "konfederacja": -0.12,
+        "kkp": 0.69,
+        "lewica": -1.42,
+        "razem": -0.98,
+        "psl": -1.03,
+        "pl2050": -0.26
+      }
+    }
+  ]
+}

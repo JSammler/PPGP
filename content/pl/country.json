@@ -3,5 +3,13 @@
   "nazwa": "Polska",
   "start": "2027-01-01",
   "reguly": "reguly/wybory.json",
-  "dniWolne": "reguly/dni-wolne.json"
+  "dniWolne": "reguly/dni-wolne.json",
+  "parametry": "model/parametry.json",
+  "pracownie": "model/pracownie.json",
+  "rzad": {
+    "ko": 1,
+    "lewica": 0.5,
+    "psl": 0.5,
+    "pl2050": 0.5
+  }
 }
