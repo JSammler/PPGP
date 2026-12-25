@@ -157,11 +157,11 @@ Próby bez udziału gracza:
 
 | Co mierzymy | Wynik |
 |---|---|
-| Zmiana prawdziwego poparcia KO, PiS, Konfederacji przez ok. 32 tygodnie (48 gier) | średnio -1,1, +0,3, +0,8 pkt; odchylenie 1,2-1,4 pkt |
+| Zmiana prawdziwego poparcia od startu do wyborów (48 gier) | KO średnio -1,6, PiS -0,3, Konfederacja +0,7 pkt; odchylenie między grami około 2 pkt, skrajnie do 8 pkt |
 | Nowe partie rywali (48 gier) | 22; najlepsza około 7,6%, 7 z nich miało co najmniej 5% |
 | Nowa partia prowadzona przez komputer (42 gry) | 0-8,7%, w większości gier poniżej progu |
 | Frekwencja (84 gry) | 56-79%, średnio około 69% |
 
-Poparcie zmierzono przed poprawką frekwencji; po niej nie powtarzaliśmy tego pomiaru.
+KO traci średnio najwięcej, bo jest partią premiera, a rządzenie w modelu kosztuje poparcie każdą partię.
 
 Ograniczenia: brak efektu pokoleń (młodzi nie przenoszą poglądów w starszy wiek), ruch między województwami jest stały, a grupy społeczne nie mają własnych organizacji ani liderów.
