@@ -10,7 +10,9 @@ import { drugaTura, pierwszaTura, podzielWOkregach } from '../wybory.ts';
 import type { Rozstrzyganie } from '../remisy.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { losujPolityka, naUrzedzieLokalnym, osoba, zacznij, zakoncz, zlozMandat } from './osoby.ts';
-import { dodajWplyw, zastosuj } from './skutki.ts';
+import { zastosuj } from './skutki.ts';
+import { funduszeWDochodach, funduszeWOcenie } from './fundusze.ts';
+import { poWyborachPosrednich } from './unia.ts';
 import { srednia } from './sondazeGry.ts';
 import { nastrojeZeStanu, poziomRegionu, roznicaPogladow } from './spoleczenstwo.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type JednostkaGry, type Partia, type Samorzad, type Sprawa, type StanGry, type SzefJednostki, type Swiat, type TerminSamorzadu } from './stan.ts';
@@ -121,7 +123,7 @@ function pozegnaj(w: Swiat, s: StanGry, id: string): void {
   const o = x?.osoba ? osoba(s, x.osoba)?.o : undefined;
   if (o) zakoncz(o, funkcjaWZyciorysie(w, id, o), s.data);
 }
-const funkcjaWZyciorysie = (w: Swiat, id: string, o: Pick<SzefJednostki, 'plec'>): string => `${funkcjaSzefa(w, id, o)}, ${nazwaJednostki(w, id)}`;
+export const funkcjaWZyciorysie = (w: Swiat, id: string, o: Pick<SzefJednostki, 'plec'>): string => `${funkcjaSzefa(w, id, o)}, ${nazwaJednostki(w, id)}`;
 function powolany(w: Swiat, s: StanGry, id: string, kto: string): SzefJednostki {
   return nowySzef(w, s, `${id}/${s.data}`, kto);
 }
@@ -131,7 +133,7 @@ function powolany(w: Swiat, s: StanGry, id: string, kto: string): SzefJednostki 
 export function samorzadNaStart(w: Swiat, s: StanGry): Samorzad {
   const { samorzad: t } = w.t;
   const x: Samorzad = {
-    koniec: t.koniecKadencji, data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {},
+    naListy: [], doGlowy: null, koniec: t.koniecKadencji, data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {},
   };
   const m = w.model(s);
   const pop = { P: m.P, partie: m.partie, glosy: [...policzPoparcie(m, skutkiLacznie(m, s.nastroje), t.poparcie).glosy] };
@@ -177,7 +179,7 @@ export function powolajNamiestnika(w: Swiat, s: StanGry, woj: string, kto: strin
   const o = osoba(s, kto);
   if (szefRzadu(s) !== s.gracz || s.rzad.ustepuje) return { ok: false, powod: 'Powołuje szef rządu, a teraz nie jest nim nikt z Twojej partii.' };
   if (!o || o.lider || o.partia !== s.gracz) return { ok: false, powod: 'Wybierz osobę ze swojej partii, inną niż lider.' };
-  if (naUrzedzieLokalnym(s, kto)) return { ok: false, powod: 'Ta osoba już pełni urząd w terenie.' };
+  if (naUrzedzieLokalnym(s, kto)) return { ok: false, powod: 'Ta osoba już pełni urząd w terenie albo w Brukseli.' };
   if (urzadKrajowy(s, kto)) return { ok: false, powod: 'Ta osoba pełni ważny urząd w kraju. Najpierw musi go oddać.' };
   const mandat = o.o.izba !== null;
   zlozMandat(w, s, o);
@@ -229,7 +231,7 @@ function miesiacJednostki(w: Swiat, s: StanGry, id: string): void {
   const los = strumien(s.ziarno, `samorzad/miesiac/${id}/${s.tydzien}`);
   const k = znajdz(w.t.samorzad.kierunki, j.kierunek, 'kierunek');
   const rozne = los.ulamek();
-  const cel = 50 + k.ocena + ((j.szef?.kompetencje ?? 45) - 55) * 0.55 + (s.samorzad.indeks - 1) * 80 - (j.naprawczy > s.tydzien ? 8 : 0) - (maWiekszosc(j) ? 0 : 5) - (j.izba ? 4 : 0);
+  const cel = 50 + k.ocena + ((j.szef?.kompetencje ?? 45) - 55) * 0.55 + (s.samorzad.indeks - 1) * 80 - (j.naprawczy > s.tydzien ? 8 : 0) - (maWiekszosc(j) ? 0 : 5) - (j.izba ? 4 : 0) + funduszeWOcenie(s, id);
   j.ocena = ogranicz(j.ocena + 0.09 * (cel - j.ocena) + 1.7 * normalna(los), 5, 95);
   j.dlug = ogranicz(j.dlug + (k.koszt - 0.4 - 40 * (s.samorzad.indeks - 1)) / 13, 0, 120);
   if (j.dlug > PROG_NAPRAWY && j.naprawczy <= s.tydzien) {
@@ -315,8 +317,15 @@ export function tydzienSamorzadu(w: Swiat, s: StanGry, dodaj: Dodaj): void {
     j.szef = null; j.zarzad = [];
     if (!x.data) x.terminy.push({ typ: 'szef', id, data: niedzielaPo(s.data, 80) });
   }
-  const cel = 1 + s.rzad.programy.reduce((a, p) => a + (znajdz(w.t.programy, p.id, 'program').samorzad ?? 0) * (p.skala ?? 1), 0) / 100 + 0.012 * (s.spoleczenstwo.makro['wzrost']! - w.t.swiat.makro['wzrost']!.start);
+  const cel = 1 + s.rzad.programy.reduce((a, p) => a + (znajdz(w.t.programy, p.id, 'program').samorzad ?? 0) * (p.skala ?? 1), 0) / 100 + 0.012 * (s.spoleczenstwo.makro['wzrost']! - w.t.swiat.makro['wzrost']!.start) + funduszeWDochodach(w, s);
   x.indeks += 0.04 * (cel - x.indeks);
+  // Samorządowcy reagują na to, co krajowe i unijne decyzje robią z ich pieniędzmi
+  if ((x.indeks < 0.985 || x.indeks > 1.03) && s.tydzien - (s.ostatnieWydarzenia['samorzad/pieniadze'] ?? -99) > 39) {
+    s.ostatnieWydarzenia['samorzad/pieniadze'] = s.tydzien;
+    const malo = x.indeks < 1;
+    s.nastroje = { ...s.nastroje, ocenaRzadu: ogranicz(s.nastroje.ocenaRzadu + (malo ? -1.6 : 0.8), -50, 50) };
+    zapisz(s, 'samorzad', malo ? `Samorządowcy różnych partii protestują: dochody są o ${Math.round(100 * (1 - x.indeks))}% niższe niż na początku 2027 roku. Winią rząd.` : `Samorządy mają o ${Math.round(100 * (x.indeks - 1))}% większe dochody niż na początku 2027 roku i ogłaszają inwestycje.`, undefined, true);
+  }
   const kolejka = Object.keys(x.jednostki);
   kolejka.forEach((id, i) => { if (i % 4 === s.tydzien % 4) miesiacJednostki(w, s, id); });
   pracaDlaProblemow(w, s);
@@ -380,7 +389,7 @@ export function kandydatNaSzefa(w: Swiat, s: StanGry, id: string, kto: string | 
   if (!kto) { delete s.samorzad.kandydaci[id]; return { ok: true, opis: 'Kandydata wybiorą lokalne władze partii.' }; }
   const o = osoba(s, kto);
   if (!o || o.partia !== s.gracz || o.lider) return { ok: false, powod: 'Wybierz osobę ze swojej partii, inną niż lider.' };
-  if (naUrzedzieLokalnym(s, kto) && s.samorzad.jednostki[id]!.szef?.osoba !== kto) return { ok: false, powod: 'Ta osoba już pełni urząd w terenie.' };
+  if (naUrzedzieLokalnym(s, kto) && s.samorzad.jednostki[id]!.szef?.osoba !== kto) return { ok: false, powod: 'Ta osoba już pełni urząd w terenie albo w Brukseli.' };
   if (urzadKrajowy(s, kto)) return { ok: false, powod: 'Ta osoba pełni ważny urząd w kraju. Najpierw musi go oddać.' };
   const gdzie = Object.entries(s.samorzad.kandydaci).find(([x, y]) => y === kto && x !== id);
   if (gdzie) return { ok: false, powod: `Ta osoba startuje już gdzie indziej: ${nazwaJednostki(w, gdzie[0])}.` };
@@ -760,11 +769,13 @@ function wyboryPowszechne(w: Swiat, s: StanGry, dodaj: Dodaj): void {
   zapisz(s, 'wybory', `Wybory samorządowe. ${kolej.slice(0, 4).map(([p, y]) => `${partia(s, p).skrot} ${y.procent.toFixed(1).replace('.', ',')}%`).join(', ')}.${s.samorzad.terminy.length ? ` W ${s.samorzad.terminy.length} miastach będzie druga tura.` : ''}`, undefined, true);
   // Lepszy wynik niż pięć lat wcześniej podnosi nastroje w partii, gorszy je psuje
   const mandaty = (r: 'region' | 'powiat'): number => Object.values(po).reduce((a, y) => a + y[r], 0);
+  const zmiany: Record<string, number> = {};
   for (const p of grajace(w, s)) {
     const [a, b] = [przed[p.id], po[p.id]];
     const zmiana = ((b?.region ?? 0) - (a?.region ?? 0)) / mandaty('region') + ((b?.powiat ?? 0) - (a?.powiat ?? 0)) / mandaty('powiat');
-    dodajWplyw(w, s, { przyczyna: 'wydarzenie', opis: 'Wybory samorządowe', partia: p.id, sila: ogranicz(zmiana * 0.35, -0.04, 0.04) });
+    zmiany[p.id] = 0.7 * zmiana;
   }
+  poWyborachPosrednich(w, s, 'Wybory samorządowe', zmiany);
   const kadencja = ordynacjaTypu(w.reguly(s).wybory, w.t.samorzad.rodzaje.region.ordynacja, s.data, 'listy-w-okregach').kadencjaLat;
   x.koniec = dodajMiesiace(dzien, 12 * kadencja);
   x.data = null;

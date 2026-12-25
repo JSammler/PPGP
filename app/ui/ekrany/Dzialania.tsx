@@ -21,7 +21,7 @@ function uzyjCelow(a: Akcja): readonly { grupa?: string; id: string; nazwa: stri
     case 'problem': return [...v.spoleczenstwo.problemy].sort((x, y) => y.uwaga - x.uwaga).map((p) => ({ id: p.id, nazwa: `${p.nazwa} (uwaga ${p.uwaga})` }));
     case 'os': return sl.osie.flatMap((o, i) => [{ grupa: o.nazwa, id: `${o.id}-`, nazwa: `← ${o.lewy}`, wylaczony: ja.pozycje[i]! <= 1 }, { grupa: o.nazwa, id: `${o.id}+`, nazwa: `→ ${o.prawy}`, wylaczony: ja.pozycje[i]! >= 7 }]);
     case 'cecha': return sl.cechy.map((c) => ({ id: c, nazwa: `${CECHA[c]![0]} (${v.moja.lider.cechy[c]})` }));
-    case 'program': return sl.problemy.flatMap((p) => sl.programy.filter((x) => x.problem === p.id && !v.moja.obietnice.some((o) => o.program === x.id)).map((x) => ({ grupa: p.nazwa, id: x.id, nazwa: `${x.nazwa} (${koszt(x.kosztMld)})` })));
+    case 'program': return sl.problemy.flatMap((p) => sl.programy.filter((x) => x.problem === p.id && !x.ue && !v.moja.obietnice.some((o) => o.program === x.id)).map((x) => ({ grupa: p.nazwa, id: x.id, nazwa: `${x.nazwa} (${koszt(x.kosztMld)})` })));
     default: return [];
   }
 }

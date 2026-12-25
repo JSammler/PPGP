@@ -44,7 +44,7 @@ export function podzialTek(w: Swiat, s: StanGry, sklad: readonly string[]): Reco
 }
 /** Programy, na których partii najbardziej zależy i które jeszcze nie działają. */
 export function postulatyPartii(w: Swiat, s: StanGry, id: string, ile = 5): string[] {
-  return w.t.programy.filter((p) => !s.rzad.programy.some((x) => x.id === p.id)).map((p) => {
+  return w.t.programy.filter((p) => !p.ue && !s.rzad.programy.some((x) => x.id === p.id)).map((p) => {
     const o = ocenaDruku(w, s, { rodzaj: 'program', tresc: [p.id], skala: 1, kto: id, tryb: 'obywatelski' }, id).wynik;
     return [o + (partia(s, id).obietnice.some((x) => x.program === p.id) ? 1 : 0) + 0.4 * strumien(s.ziarno, `postulat/${s.parlament.kadencja}/${id}/${p.id}`).ulamek(), p.id] as const;
   }).sort((a, b) => b[0] - a[0]).slice(0, ile).map(([, p]) => p);
@@ -57,22 +57,25 @@ function nacisk(s: StanGry): number {
   return 0.7 * (p.krok - 1) + (a && b && Date.parse(a) - Date.parse(b) < 365 * 86_400_000 ? 0.7 : 0);
 }
 export interface Chec { wynik: number; powody: { tekst: string; za: boolean }[] }
+/** Mandaty i odległości policzone raz: przy szukaniu koalicji te same liczby wracają setki razy. */
+interface Rachunek { m: Record<string, number>; roznica: (a: string, b: string) => number }
 /** Czy partia wejdzie do rządu tworzonego przez `sklad[0]`. Bez oferty zakłada uczciwy podział. */
-export function checKoalicji(w: Swiat, s: StanGry, id: string, sklad: readonly string[], oferta?: Przydzial): Chec {
+export function checKoalicji(w: Swiat, s: StanGry, id: string, sklad: readonly string[], oferta?: Przydzial, gotowe?: Rachunek): Chec {
   const powody: Chec['powody'] = [];
   const dodaj = (x: number, tak: string, nie: string): number => { if (Math.abs(x) >= 0.1) powody.push({ tekst: x > 0 ? tak : nie, za: x > 0 }); return x; };
   const szef = sklad[0]!;
   const inni = sklad.filter((p) => p !== id);
-  const m = mandaty(s, 0);
+  const m = gotowe?.m ?? mandaty(s, 0);
+  const roznicaDo = (p: string): number => (gotowe ? gotowe.roznica(id, p) : roznicaPogladow(w, s, id, p));
   const razem = sklad.reduce((a, p) => a + (m[p] ?? 0), 0);
-  const roznica = inni.reduce((a, p) => a + roznicaPogladow(w, s, id, p) * (m[p] ?? 0), 0) / Math.max(1, razem - (m[id] ?? 0));
-  const najdalsza = Math.max(0, ...inni.map((p) => roznicaPogladow(w, s, id, p)));
+  const roznica = inni.reduce((a, p) => a + roznicaDo(p) * (m[p] ?? 0), 0) / Math.max(1, razem - (m[id] ?? 0));
+  const najdalsza = Math.max(0, ...inni.map((p) => roznicaDo(p)));
   let x = dodaj(1.15 - 0.85 * roznica, 'Programy da się pogodzić', 'Programy są zbyt odległe');
   x += dodaj(-Math.max(0, najdalsza - 1.9) * 1.4, '', 'Jeden z partnerów jest nie do przyjęcia');
   // Dwie największe siły budują tożsamość na sporze ze sobą, więc wspólny rząd kosztuje je najwięcej
   const izba = suma(m);
   const duzy = (p: string): boolean => (m[p] ?? 0) >= 0.22 * izba;
-  x += dodaj(duzy(id) && inni.some((p) => duzy(p) && roznicaPogladow(w, s, id, p) > 1.6) ? -1 : 0, '', 'To nasz główny rywal: wyborcy by nie wybaczyli');
+  x += dodaj(duzy(id) && inni.some((p) => duzy(p) && roznicaDo(p) > 1.6) ? -1 : 0, '', 'To nasz główny rywal: wyborcy by nie wybaczyli');
   x += dodaj(ogranicz(inni.reduce((a, p) => a + (partia(s, id).relacje[p] ?? 0), 0) / Math.max(1, inni.length) / 70, -1.1, 0.9), 'Dobre relacje', 'Złe relacje');
   x += dodaj(ogranicz((partia(s, szef).lider.cechy.negocjacje - 55) / 110, -0.3, 0.3), 'Kandydat na szefa rządu umie negocjować', 'Kandydat na szefa rządu nie umie negocjować');
   x += dodaj(nacisk(s), 'Nikt nie chce kolejnych wyborów', '');
@@ -94,11 +97,13 @@ export function najlepszaKoalicja(w: Swiat, s: StanGry, szef: string, o: { bez?:
   const prog = o.prog ?? wiekszoscIzby(s);
   const inni = klubyWIzbie(w, s).filter((p) => p !== szef && !o.bez?.includes(p)).slice(0, 10);
   let naj: PomyslNaRzad | null = null;
+  const pary = new Map<string, number>();
+  const gotowe: Rachunek = { m, roznica: (a, b) => { const k = `${a}/${b}`; let x = pary.get(k); if (x === undefined) pary.set(k, x = roznicaPogladow(w, s, a, b)); return x; } };
   for (let maska = 0; maska < 1 << inni.length; maska++) {
     const sklad = [szef, ...inni.filter((_, i) => maska & (1 << i))];
     const n = sklad.reduce((a, p) => a + m[p]!, 0);
     if (n < prog || (sklad.length > 1 && sklad.some((p) => p !== szef && n - m[p]! >= prog && m[p]! < 0.03 * n && sklad.length > 4))) continue;
-    const chec = sklad.length === 1 ? 1 : Math.min(...sklad.map((p) => checKoalicji(w, s, p, sklad).wynik));
+    const chec = sklad.length === 1 ? 1 : Math.min(...sklad.map((p) => checKoalicji(w, s, p, sklad, undefined, gotowe).wynik));
     // Mała, zgodna większość jest lepsza niż wielka i kłótliwa; partia słabsza od koalicjanta rzadko dostaje fotel szefa
     // Większość „na styk” rozpadnie się przy pierwszej grypie
     const wynik = chec - 0.5 * ogranicz((prog + 7 - n) / 7, 0, 1) - 0.12 * (sklad.length - 1) - Math.max(0, Math.max(...sklad.map((p) => m[p]!)) - m[szef]!) / Math.max(1, m[szef]!) * 0.9;
@@ -567,7 +572,7 @@ export function programyRzadu(w: Swiat, s: StanGry, wnioskodawca: string): Mozli
   const rzadzace = grajace(w, s).filter((p) => s.rzad.udzial[p.id]);
   const szef = szefRzadu(s);
   const wspolna = faza(s) === 'po' || s.rzad.ustepuje ? 'Ustępujący rząd tylko administruje.' : !s.rzad.udzial[wnioskodawca] ? 'Twoja partia nie jest w rządzie.' : s.tydzien - ostatni < ODSTEP ? `Następne posiedzenie rządu za ${ODSTEP - (s.tydzien - ostatni)} tyg.` : null;
-  return w.t.programy.map((d) => {
+  return w.programy(s).map((d) => {
     const ocena = (id: string): number => ocenaDruku(w, s, { rodzaj: 'program', tresc: [d.id], skala: 1, kto: wnioskodawca, tryb: 'rzadowy' }, id).wynik;
     const przeciw = rzadzace.filter((p) => p.id !== wnioskodawca && ocena(p.id) < -0.1).map((p) => p.id);
     const waga = (id: string): number => s.rzad.udzial[id]!;

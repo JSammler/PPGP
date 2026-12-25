@@ -50,7 +50,7 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: Zlecen
     medium: () => [...w.t.media].map((m) => [m.zasieg * (1.2 + 0.6 * los.ulamek()) * Math.exp(-(m.pozycje ? poz.reduce((a, x, o) => a + Math.abs(x - m.pozycje![o]!), 0) / poz.length : 1.2) / 2), m.id] as const).sort((a, b) => b[0] - a[0])[0]![1],
     partia: () => najblizszyRywal(w, s, p.id) ?? '',
     problem: () => w.t.problemy.map((x) => [(s.rzad.udzial[p.id] ? -1 : 1) * s.spoleczenstwo.problemy[x.id]!.poziom * x.winaRzadu + 40 * los.ulamek(), x.id] as const).sort((a, b) => b[0] - a[0])[0]![1],
-    program: () => w.t.programy.filter((x) => !p.obietnice.some((o) => o.program === x.id)).map((x) => [s.spoleczenstwo.problemy[x.problem]!.uwaga / 20 - Math.abs(x.kierunek - poz[w.t.model.osie.indexOf(x.os)]!) - Math.max(0, x.kosztMld) / 15 + los.ulamek(), x.id] as const).sort((a, b) => b[0] - a[0])[0]?.[1] ?? '',
+    program: () => w.t.programy.filter((x) => !x.ue && !p.obietnice.some((o) => o.program === x.id)).map((x) => [s.spoleczenstwo.problemy[x.problem]!.uwaga / 20 - Math.abs(x.kierunek - poz[w.t.model.osie.indexOf(x.os)]!) - Math.max(0, x.kosztMld) / 15 + los.ulamek(), x.id] as const).sort((a, b) => b[0] - a[0])[0]?.[1] ?? '',
   };
   const chec = (id: string): number => {
     const struktury = Object.values(p.struktury).reduce((a, b) => a + b, 0) / w.t.swiat.wojewodztwa.length;

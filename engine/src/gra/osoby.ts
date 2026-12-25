@@ -58,8 +58,8 @@ function nowa(w: Swiat, s: StanGry, id: string, partiaId: string, zajete: Set<st
 }
 const zajeteNazwiska = (s: StanGry): Set<string> => new Set(wszyscy(s).map((x) => pelne(x.o)));
 const ZAPLECZE = 7;
-/** Znane osoby, które rządzą miastem albo reprezentują rząd w regionie. Tych funkcji nie łączy się z mandatem. */
-const lokalni = (s: StanGry): string[] => [...Object.values(s.samorzad.jednostki).map((j) => j.szef?.osoba), ...Object.values(s.samorzad.namiestnicy).map((n) => n.osoba)].filter((x): x is string => x !== undefined);
+/** Znane osoby, które rządzą miastem, reprezentują rząd w regionie albo pracują w Brukseli. Tych funkcji nie łączy się z mandatem. */
+const lokalni = (s: StanGry): string[] => [...Object.values(s.samorzad.jednostki).map((j) => j.szef?.osoba), ...Object.values(s.samorzad.namiestnicy).map((n) => n.osoba), ...Object.keys(s.unia.osoby)].filter((x): x is string => x !== undefined);
 export const naUrzedzieLokalnym = (s: StanGry, id: string): boolean => lokalni(s).includes(id);
 
 /** Obsadza izbę: wraca część dotychczasowych parlamentarzystów, resztę miejsc biorą nowi ludzie. */
@@ -76,7 +76,7 @@ export function obsadzIzbe(w: Swiat, s: StanGry, izba: Izba, miejsca: Readonly<R
     const wracaja = dawni.slice(0, Math.min(zostalo, Math.ceil(dawni.length * 0.78)));
     for (const o of dawni) if (!wracaja.includes(o)) dajMandat(w, o, null, od);
     zostalo -= wracaja.length;
-    const zaplecze = swoi.filter((o) => o.izba === null && !naUrzedzieLokalnym(s, o.id) && !dawni.includes(o)).sort((a, b) => b.ambicja - a.ambicja);
+    const zaplecze = swoi.filter((o) => o.izba === null && (!naUrzedzieLokalnym(s, o.id) || (izba === 0 && s.samorzad.naListy.includes(o.id))) && !dawni.includes(o)).sort((a, b) => Number(s.samorzad.naListy.includes(b.id)) - Number(s.samorzad.naListy.includes(a.id)) || b.ambicja - a.ambicja);
     while (zostalo > 0) { dajMandat(w, zaplecze.shift() ?? nowa(w, s, `${etykieta}/${izba}/${id}/${zostalo}`, id, zajete), izba, od); zostalo--; }
   }
   // Poza parlamentem partia trzyma tylko małe zaplecze

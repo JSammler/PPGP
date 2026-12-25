@@ -1,0 +1,2028 @@
+{
+ "kraj": "PL",
+ "ordynacja": "pe",
+ "kadencjaOd": "2024-07-16",
+ "wybory": "2029-06-10",
+ "polowa": "2027-01-19",
+ "grupy": [
+  {
+   "id": "PPE",
+   "nazwa": "Europejska Partia Ludowa",
+   "skrot": "EPL",
+   "kolor": "#3b6fb5",
+   "opis": "Chadecja i centroprawica. Największa grupa, najwięcej stanowisk."
+  },
+  {
+   "id": "S&D",
+   "nazwa": "Socjaliści i Demokraci",
+   "skrot": "S&D",
+   "kolor": "#c8354b",
+   "opis": "Socjaldemokraci. Prawa pracownicze i polityka społeczna."
+  },
+  {
+   "id": "PfE",
+   "nazwa": "Patrioci dla Europy",
+   "skrot": "Patrioci",
+   "kolor": "#2b3f63",
+   "opis": "Narodowa prawica. Mniej władzy Brukseli, twarda granica."
+  },
+  {
+   "id": "ECR",
+   "nazwa": "Europejscy Konserwatyści i Reformatorzy",
+   "skrot": "EKR",
+   "kolor": "#1f8fb0",
+   "opis": "Konserwatyści, którzy chcą Unii państw."
+  },
+  {
+   "id": "Renew",
+   "nazwa": "Odnówmy Europę",
+   "skrot": "Renew",
+   "kolor": "#c9a200",
+   "opis": "Liberałowie. Wolny rynek i głębsza integracja."
+  },
+  {
+   "id": "Verts/ALE",
+   "nazwa": "Zieloni i Wolny Sojusz Europejski",
+   "skrot": "Zieloni",
+   "kolor": "#3f9142",
+   "opis": "Klimat, prawa mniejszości, regiony."
+  },
+  {
+   "id": "The Left",
+   "nazwa": "Lewica w Parlamencie Europejskim",
+   "skrot": "Lewica PE",
+   "kolor": "#8c1c3a",
+   "opis": "Lewica socjalna, krytyczna wobec rynku."
+  },
+  {
+   "id": "ESN",
+   "nazwa": "Europa Suwerennych Narodów",
+   "skrot": "ESN",
+   "kolor": "#6b4b2a",
+   "opis": "Skrajna prawica, przeciw obecnej Unii."
+  },
+  {
+   "id": "NI",
+   "nazwa": "Posłowie bez grupy",
+   "skrot": "bez grupy",
+   "kolor": "#8a8577",
+   "opis": "Mało czasu na mówienie i brak stanowisk.",
+   "bezGrupy": true
+  }
+ ],
+ "akty": [
+  {
+   "id": "woda",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o oszczędzaniu wody",
+   "opis": "Zakłady i miasta mają gubić mniej wody. Na wymianę rur trzeba znaleźć pieniądze.",
+   "os": "klimat",
+   "kierunek": 2.6,
+   "problem": "srodowisko",
+   "interesy": {
+    "ES": 1,
+    "IT": 0.5,
+    "CY": 1,
+    "GR": 1,
+    "PL": -0.3
+   },
+   "skutki": [],
+   "program": "ue_woda",
+   "wdrozenie": 78
+  },
+  {
+   "id": "zdalna",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o prawie do bycia offline",
+   "opis": "Po godzinach pracy szef nie może wymagać odpowiedzi na wiadomości.",
+   "os": "gospodarka",
+   "kierunek": 2.8,
+   "problem": "praca",
+   "interesy": {
+    "FR": 0.7,
+    "ES": 0.6,
+    "NL": -0.4,
+    "EE": -0.6
+   },
+   "skutki": [],
+   "program": "ue_zdalna",
+   "wdrozenie": 65
+  },
+  {
+   "id": "szkoly_cieplo",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o ocieplaniu budynków publicznych",
+   "opis": "Szkoły, szpitale i urzędy mają zużywać mniej energii do 2035 roku.",
+   "os": "klimat",
+   "kierunek": 2.3,
+   "problem": "energia",
+   "interesy": {
+    "DE": 0.4,
+    "SE": 0.4,
+    "PL": -0.7,
+    "BG": -0.7,
+    "RO": -0.5,
+    "CZ": -0.5
+   },
+   "skutki": [],
+   "program": "ue_szkoly_cieplo",
+   "wdrozenie": 91
+  },
+  {
+   "id": "sprzet",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o trwałości sprzętów",
+   "opis": "Pralka i telefon mają działać dłużej, a części mają być dostępne przez dziesięć lat.",
+   "os": "gospodarka",
+   "kierunek": 3,
+   "problem": "ceny",
+   "interesy": {
+    "FR": 0.6,
+    "DE": -0.3,
+    "PL": -0.3
+   },
+   "skutki": [],
+   "program": "ue_sprzet",
+   "wdrozenie": 65
+  },
+  {
+   "id": "algorytmy",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o decyzjach algorytmów",
+   "opis": "Gdy o kredycie albo zasiłku decyduje program, człowiek ma prawo do wyjaśnienia.",
+   "os": "swiatopoglad",
+   "kierunek": 3.2,
+   "problem": "technologia",
+   "interesy": {
+    "EE": -0.4,
+    "IE": -0.8,
+    "DE": 0.4
+   },
+   "skutki": [],
+   "program": "ue_algorytmy",
+   "wdrozenie": 65
+  },
+  {
+   "id": "majatki",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o jawności majątków",
+   "opis": "Oświadczenia majątkowe polityków w jednym rejestrze dla całej Unii.",
+   "os": "europa",
+   "kierunek": 2.9,
+   "problem": "zaufanie_panstwa",
+   "interesy": {
+    "HU": -0.6,
+    "BG": -0.5,
+    "MT": -0.8,
+    "CY": -0.6
+   },
+   "skutki": [],
+   "program": "ue_majatki",
+   "wdrozenie": 52
+  },
+  {
+   "id": "bilety",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o wspólnych biletach kolejowych",
+   "opis": "Jeden bilet na podróż przez kilka krajów. Za spóźnienie płaci przewoźnik.",
+   "os": "europa",
+   "kierunek": 2.3,
+   "problem": "transport",
+   "interesy": {
+    "FR": -0.5,
+    "AT": 0.6,
+    "PL": -0.2
+   },
+   "skutki": [],
+   "program": "ue_bilety",
+   "wdrozenie": 65
+  },
+  {
+   "id": "leki",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o zapasach leków",
+   "opis": "Każde państwo ma mieć zapas najważniejszych leków na trzy miesiące.",
+   "os": "europa",
+   "kierunek": 2.8,
+   "problem": "zdrowie",
+   "interesy": {
+    "DE": -0.3,
+    "MT": 0.7,
+    "CY": 0.7,
+    "PL": 0.4
+   },
+   "skutki": [],
+   "program": "ue_leki",
+   "wdrozenie": 52
+  },
+  {
+   "id": "najem",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o najmie na doby",
+   "opis": "Miasta mogą ograniczać mieszkania wynajmowane turystom.",
+   "os": "gospodarka",
+   "kierunek": 2.9,
+   "problem": "mieszkania",
+   "interesy": {
+    "ES": 0.8,
+    "PT": 0.7,
+    "IT": 0.3,
+    "HR": -0.9,
+    "GR": -0.4
+   },
+   "skutki": [],
+   "program": "ue_najem",
+   "wdrozenie": 65
+  },
+  {
+   "id": "opakowania",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o opakowaniach wielorazowych",
+   "opis": "Sklepy mają przyjmować z powrotem butelki i pojemniki.",
+   "os": "klimat",
+   "kierunek": 2.7,
+   "problem": "srodowisko",
+   "interesy": {
+    "DE": 0.5,
+    "IT": -0.7,
+    "FI": -0.5,
+    "PL": -0.3
+   },
+   "skutki": [],
+   "program": "ue_opakowania",
+   "wdrozenie": 78
+  },
+  {
+   "id": "cyber",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o ochronie wodociągów i szpitali przed hakerami",
+   "opis": "Szpitale, wodociągi i elektrownie muszą mieć zespoły do obrony sieci.",
+   "os": "europa",
+   "kierunek": 2.7,
+   "problem": "bezpieczenstwo_wew",
+   "interesy": {
+    "EE": 0.8,
+    "LV": 0.6,
+    "LT": 0.6,
+    "PL": 0.6
+   },
+   "skutki": [],
+   "program": "ue_cyber",
+   "wdrozenie": 52
+  },
+  {
+   "id": "powroty",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o szybszych powrotach",
+   "opis": "Osoby bez prawa pobytu mają wyjeżdżać szybciej, a decyzja jednego kraju działa w całej Unii.",
+   "os": "migracja",
+   "kierunek": 5.7,
+   "problem": "migracja",
+   "interesy": {
+    "IT": 0.8,
+    "GR": 0.7,
+    "DE": 0.4,
+    "ES": -0.4,
+    "PL": 0.4
+   },
+   "skutki": [],
+   "program": "ue_powroty",
+   "wdrozenie": 52
+  },
+  {
+   "id": "staze",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o płatnych stażach",
+   "opis": "Koniec bezpłatnych staży dłuższych niż miesiąc.",
+   "os": "gospodarka",
+   "kierunek": 2.7,
+   "problem": "praca",
+   "interesy": {
+    "FR": 0.4,
+    "ES": 0.5,
+    "IT": 0.3,
+    "HU": -0.3
+   },
+   "skutki": [],
+   "program": "ue_staze",
+   "wdrozenie": 52
+  },
+  {
+   "id": "opieka",
+   "rodzaj": "dyrektywa",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dyrektywa o urlopach dla opiekunów",
+   "opis": "Pięć dni płatnego urlopu dla każdego, kto opiekuje się bliską osobą.",
+   "os": "gospodarka",
+   "kierunek": 2.9,
+   "problem": "demografia",
+   "interesy": {
+    "SE": 0.3,
+    "DK": -0.5,
+    "NL": -0.4,
+    "IT": 0.4
+   },
+   "skutki": [],
+   "program": "ue_opieka",
+   "wdrozenie": 65
+  },
+  {
+   "id": "ets_ceny",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Limit cen uprawnień do emisji",
+   "opis": "Gdy uprawnienia do emisji drożeją, na rynek trafia ich więcej. Prąd nie skacze, ale emisje spadają wolniej.",
+   "os": "klimat",
+   "kierunek": 5,
+   "problem": "energia",
+   "interesy": {
+    "PL": 1.2,
+    "CZ": 0.8,
+    "BG": 0.8,
+    "SE": -0.8,
+    "DK": -0.6
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "energia",
+     "delta": -4,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "ceny",
+     "delta": -1.5,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "srodowisko",
+     "delta": 1.5,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "rolnik_papiery",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Mniej formularzy dla rolników",
+   "opis": "Mniejsze gospodarstwa bez części kontroli środowiskowych.",
+   "os": "klimat",
+   "kierunek": 5.2,
+   "problem": "rolnictwo",
+   "interesy": {
+    "FR": 0.8,
+    "PL": 1,
+    "IE": 0.7,
+    "DK": -0.5
+   },
+   "skutki": [
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": 5
+    },
+    {
+     "co": "problem",
+     "id": "rolnictwo",
+     "delta": -4,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "srodowisko",
+     "delta": 2,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "pestycydy",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Ograniczenie oprysków",
+   "opis": "O jedną trzecią mniej chemicznych oprysków w dziesięć lat.",
+   "os": "klimat",
+   "kierunek": 2,
+   "problem": "rolnictwo",
+   "interesy": {
+    "FR": -0.4,
+    "PL": -0.8,
+    "RO": -0.7,
+    "AT": 0.5
+   },
+   "skutki": [
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": -6
+    },
+    {
+     "co": "problem",
+     "id": "srodowisko",
+     "delta": -4,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "rolnictwo",
+     "delta": 4,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "wiadomosci",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Skanowanie wiadomości w poszukiwaniu przestępstw",
+   "opis": "Komunikatory mają wykrywać zakazane treści. Obrońcy prywatności mówią o końcu tajemnicy rozmów.",
+   "os": "swiatopoglad",
+   "kierunek": 5,
+   "problem": "bezpieczenstwo_wew",
+   "interesy": {
+    "DE": -1,
+    "NL": -0.6,
+    "DK": 0.7,
+    "PL": -0.4
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "bezpieczenstwo_wew",
+     "delta": -2,
+     "opoznienie": 8
+    },
+    {
+     "co": "antysystem",
+     "delta": 2
+    },
+    {
+     "co": "grupa",
+     "id": "mlodzi",
+     "delta": -2.5
+    }
+   ]
+  },
+  {
+   "id": "wiek_sieci",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Granica wieku w mediach społecznościowych",
+   "opis": "Konto dopiero od piętnastego roku życia. Platforma musi to sprawdzać.",
+   "os": "swiatopoglad",
+   "kierunek": 4.4,
+   "problem": "technologia",
+   "interesy": {
+    "DK": 0.8,
+    "FR": 0.8,
+    "GR": 0.6,
+    "EE": -0.9
+   },
+   "skutki": [
+    {
+     "co": "grupa",
+     "id": "rodziny",
+     "delta": 3
+    },
+    {
+     "co": "grupa",
+     "id": "mlodzi",
+     "delta": -2.5
+    },
+    {
+     "co": "problem",
+     "id": "technologia",
+     "delta": -3,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "straz",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Silniejsza wspólna straż graniczna",
+   "opis": "Trzydzieści tysięcy funkcjonariuszy na granicach Unii, którzy słuchają wspólnego dowództwa.",
+   "os": "europa",
+   "kierunek": 2.2,
+   "problem": "migracja",
+   "interesy": {
+    "GR": 0.8,
+    "IT": 0.6,
+    "PL": 0.3,
+    "HU": -0.5
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "migracja",
+     "delta": -5,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "obronnosc",
+     "delta": -1.5,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "handel",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Umowa handlowa z krajami zza oceanu",
+   "opis": "Fabryki sprzedają więcej, a na półki trafia tania żywność.",
+   "os": "gospodarka",
+   "kierunek": 5.4,
+   "problem": "rolnictwo",
+   "interesy": {
+    "DE": 1,
+    "ES": 0.6,
+    "PT": 0.6,
+    "FR": -1.3,
+    "PL": -0.8,
+    "IE": -1,
+    "AT": -0.7
+   },
+   "skutki": [
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": -6
+    },
+    {
+     "co": "grupa",
+     "id": "przemysl",
+     "delta": 3
+    },
+    {
+     "co": "problem",
+     "id": "ceny",
+     "delta": -2.5,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "rolnictwo",
+     "delta": 4,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "stal",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Cła na tanią stal",
+   "opis": "Huty dostają ochronę, a budowy droższe materiały.",
+   "os": "gospodarka",
+   "kierunek": 2.9,
+   "problem": "praca",
+   "interesy": {
+    "PL": 0.7,
+    "CZ": 0.6,
+    "SK": 0.7,
+    "LU": 0.4,
+    "NL": -0.7,
+    "DK": -0.5
+   },
+   "skutki": [
+    {
+     "co": "grupa",
+     "id": "przemysl",
+     "delta": 4
+    },
+    {
+     "co": "problem",
+     "id": "praca",
+     "delta": -2.5,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "mieszkania",
+     "delta": 1.5,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "azyl",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Podział zadań w sprawach azylu",
+   "opis": "Kraje, które nie przyjmują ludzi, płacą do wspólnego funduszu.",
+   "os": "migracja",
+   "kierunek": 3,
+   "problem": "migracja",
+   "interesy": {
+    "IT": 1,
+    "GR": 1,
+    "ES": 0.7,
+    "MT": 0.9,
+    "CY": 0.8,
+    "PL": -1.2,
+    "HU": -1.2,
+    "SK": -1,
+    "CZ": -0.8
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "migracja",
+     "delta": 3,
+     "opoznienie": 8
+    },
+    {
+     "co": "opinia",
+     "os": "europa",
+     "delta": 0.05
+    }
+   ]
+  },
+  {
+   "id": "atom",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Atom z zielonym światłem do pieniędzy",
+   "opis": "Elektrownie atomowe mogą korzystać z tych samych funduszy co wiatraki.",
+   "os": "klimat",
+   "kierunek": 4.4,
+   "problem": "energia",
+   "interesy": {
+    "FR": 1.2,
+    "PL": 1.2,
+    "CZ": 0.9,
+    "FI": 0.6,
+    "SK": 0.7,
+    "AT": -1.5,
+    "LU": -1.2,
+    "DE": -0.4,
+    "ES": -0.3
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "energia",
+     "delta": -5,
+     "opoznienie": 30
+    }
+   ],
+   "fundusze": 0.01
+  },
+  {
+   "id": "ai_luz",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Luźniejsze zasady dla sztucznej inteligencji",
+   "opis": "Małe firmy bez części obowiązków. Krytycy ostrzegają przed nadużyciami.",
+   "os": "gospodarka",
+   "kierunek": 5.3,
+   "problem": "technologia",
+   "interesy": {
+    "FR": 0.7,
+    "IE": 0.5,
+    "EE": 0.4,
+    "BE": -0.3
+   },
+   "skutki": [
+    {
+     "co": "grupa",
+     "id": "przedsiebiorcy",
+     "delta": 3
+    },
+    {
+     "co": "problem",
+     "id": "technologia",
+     "delta": -2,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "praca",
+     "delta": 1,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "media_wolne",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Ochrona niezależności mediów",
+   "opis": "Rząd nie może po cichu kupować przychylności mediów reklamami.",
+   "os": "europa",
+   "kierunek": 2.4,
+   "problem": "zaufanie_panstwa",
+   "interesy": {
+    "HU": -0.4,
+    "SK": -0.9,
+    "MT": -0.6,
+    "BG": -0.4
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "zaufanie_panstwa",
+     "delta": -4,
+     "opoznienie": 8
+    },
+    {
+     "co": "antysystem",
+     "delta": -1
+    }
+   ]
+  },
+  {
+   "id": "zboze",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Dopłaty do magazynów zboża",
+   "opis": "Unia płaci za przechowanie nadwyżek, zanim ceny się podniosą.",
+   "os": "gospodarka",
+   "kierunek": 2.8,
+   "problem": "rolnictwo",
+   "interesy": {
+    "PL": 1,
+    "RO": 0.9,
+    "BG": 0.8,
+    "HU": 0.6,
+    "SK": 0.5,
+    "NL": -0.6,
+    "SE": -0.6
+   },
+   "skutki": [
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": 5
+    },
+    {
+     "co": "problem",
+     "id": "rolnictwo",
+     "delta": -5,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "cyfrowe_euro",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Cyfrowe euro",
+   "opis": "Pieniądz banku centralnego w telefonie. Część ludzi boi się końca gotówki.",
+   "os": "europa",
+   "kierunek": 2.1,
+   "problem": "technologia",
+   "interesy": {
+    "IT": 0.4,
+    "ES": 0.4,
+    "DE": -0.3
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "technologia",
+     "delta": -2,
+     "opoznienie": 8
+    },
+    {
+     "co": "antysystem",
+     "delta": 1.5
+    }
+   ]
+  },
+  {
+   "id": "chipy",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Fundusz na fabryki układów scalonych",
+   "opis": "Wspólne pieniądze na fabryki, żeby Europa nie czekała na dostawy z Azji.",
+   "os": "gospodarka",
+   "kierunek": 3,
+   "problem": "technologia",
+   "interesy": {
+    "DE": 0.9,
+    "PL": 0.7,
+    "IT": 0.5,
+    "IE": 0.5,
+    "SE": -0.4
+   },
+   "skutki": [
+    {
+     "co": "grupa",
+     "id": "przemysl",
+     "delta": 3
+    },
+    {
+     "co": "problem",
+     "id": "praca",
+     "delta": -2,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "technologia",
+     "delta": -3,
+     "opoznienie": 8
+    }
+   ],
+   "fundusze": 0.015
+  },
+  {
+   "id": "mosty",
+   "rodzaj": "rozporzadzenie",
+   "tryb": "kwalifikowana",
+   "nazwa": "Drogi i mosty dla wojska",
+   "opis": "Unia dokłada się do dróg, po których przejadą czołgi i karetki.",
+   "os": "europa",
+   "kierunek": 2.5,
+   "problem": "transport",
+   "interesy": {
+    "PL": 1.2,
+    "LT": 1,
+    "LV": 1,
+    "EE": 0.9,
+    "RO": 0.7,
+    "IE": -0.3
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "transport",
+     "delta": -4,
+     "opoznienie": 26
+    },
+    {
+     "co": "problem",
+     "id": "obronnosc",
+     "delta": -3,
+     "opoznienie": 8
+    }
+   ],
+   "fundusze": 0.02
+  },
+  {
+   "id": "dlug_obrona",
+   "rodzaj": "decyzja",
+   "tryb": "jednomyslnosc",
+   "nazwa": "Wspólny dług na obronę",
+   "opis": "Unia pożycza pieniądze na wojsko, a spłacają je wszyscy.",
+   "os": "europa",
+   "kierunek": 1.9,
+   "problem": "obronnosc",
+   "interesy": {
+    "PL": 1.6,
+    "EE": 1.4,
+    "LV": 1.4,
+    "LT": 1.4,
+    "FR": 0.9,
+    "IT": 0.8,
+    "ES": 0.6,
+    "DE": -0.8,
+    "NL": -1.2,
+    "SE": -0.7,
+    "AT": -0.8
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "obronnosc",
+     "delta": -7,
+     "opoznienie": 20
+    },
+    {
+     "co": "grupa",
+     "id": "mundurowi",
+     "delta": 3
+    },
+    {
+     "co": "grupa",
+     "id": "przemysl",
+     "delta": 2
+    }
+   ],
+   "fundusze": 0.02
+  },
+  {
+   "id": "sankcje",
+   "rodzaj": "decyzja",
+   "tryb": "jednomyslnosc",
+   "nazwa": "Nowy pakiet sankcji na Rosję",
+   "opis": "Zakaz importu kolejnych towarów i zamrożone majątki.",
+   "os": "ukraina",
+   "kierunek": 2.1,
+   "problem": "obronnosc",
+   "interesy": {
+    "SK": -0.9,
+    "HU": -0.3,
+    "EE": 1,
+    "LT": 1,
+    "LV": 1,
+    "PL": 0.8
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "obronnosc",
+     "delta": -3,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "ceny",
+     "delta": 1,
+     "opoznienie": 8
+    }
+   ]
+  },
+  {
+   "id": "rozszerzenie",
+   "rodzaj": "decyzja",
+   "tryb": "jednomyslnosc",
+   "nazwa": "Następny krok rozszerzenia Unii o Ukrainę",
+   "opis": "Otwarcie kolejnych rozdziałów rozmów. Rolnicy boją się konkurencji.",
+   "os": "ukraina",
+   "kierunek": 1.9,
+   "problem": "obronnosc",
+   "interesy": {
+    "SK": -0.5,
+    "HU": -0.7,
+    "PL": -0.3,
+    "LT": 0.9,
+    "EE": 0.9,
+    "LV": 0.8,
+    "SE": 0.6
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "obronnosc",
+     "delta": -2,
+     "opoznienie": 8
+    },
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": -3
+    }
+   ]
+  },
+  {
+   "id": "podatek_cyfrowy",
+   "rodzaj": "decyzja",
+   "tryb": "jednomyslnosc",
+   "nazwa": "Wspólny podatek od gigantów internetu",
+   "opis": "Wielkie platformy płacą tam, gdzie mają użytkowników.",
+   "os": "gospodarka",
+   "kierunek": 2.7,
+   "problem": "finanse",
+   "interesy": {
+    "IE": -1.6,
+    "LU": -1.4,
+    "MT": -0.7,
+    "FR": 1.1,
+    "ES": 0.9,
+    "IT": 0.8,
+    "PL": 0.4
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "finanse",
+     "delta": -4,
+     "opoznienie": 20
+    }
+   ],
+   "fundusze": 0.01
+  },
+  {
+   "id": "koniec_weta",
+   "rodzaj": "decyzja",
+   "tryb": "jednomyslnosc",
+   "nazwa": "Koniec weta w polityce zagranicznej",
+   "opis": "O sprawach zagranicznych decyduje większość, a nie wszyscy.",
+   "os": "europa",
+   "kierunek": 1.4,
+   "problem": "zaufanie_panstwa",
+   "interesy": {
+    "DE": 0.7,
+    "FR": 0.4,
+    "HU": -0.9,
+    "SK": -0.6,
+    "PL": -0.6,
+    "IE": -0.5,
+    "MT": -0.8
+   },
+   "skutki": [
+    {
+     "co": "opinia",
+     "os": "europa",
+     "delta": 0.06
+    },
+    {
+     "co": "antysystem",
+     "delta": 1
+    }
+   ]
+  },
+  {
+   "id": "paliwa",
+   "rodzaj": "decyzja",
+   "tryb": "jednomyslnosc",
+   "nazwa": "Niższe podatki na paliwa w całej Unii",
+   "opis": "Państwa mogą zejść z akcyzą poniżej dawnego minimum.",
+   "os": "klimat",
+   "kierunek": 5.4,
+   "problem": "ceny",
+   "interesy": {
+    "PL": 0.7,
+    "FR": 0.5,
+    "PT": 0.4,
+    "DK": -0.8,
+    "SE": -0.6
+   },
+   "skutki": [
+    {
+     "co": "problem",
+     "id": "ceny",
+     "delta": -3,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "srodowisko",
+     "delta": 1.5,
+     "opoznienie": 8
+    },
+    {
+     "co": "problem",
+     "id": "finanse",
+     "delta": 1.5,
+     "opoznienie": 8
+    }
+   ]
+  }
+ ],
+ "szczyty": [
+  {
+   "id": "budzet",
+   "temat": "Wieloletni budżet Unii 2028-2034",
+   "tekst": "Płatnicy chcą ciąć, a kraje, które dostają najwięcej, bronią każdej złotówki. Zgodzić muszą się wszyscy. Od tej nocy zależy, ile pieniędzy trafi do województw i powiatów przez siedem lat.",
+   "tryb": "budzet",
+   "problem": "transport",
+   "cele": [
+    {
+     "id": "spojnosc",
+     "nazwa": "Pieniądze dla regionów",
+     "opis": "Drogi, szpitale i szkoły w samorządach.",
+     "os": "gospodarka",
+     "kierunek": 3.2,
+     "skutki": [],
+     "fundusze": 0.12
+    },
+    {
+     "id": "rolnictwo",
+     "nazwa": "Dopłaty dla rolników",
+     "opis": "Wieś na pierwszym miejscu.",
+     "os": "gospodarka",
+     "kierunek": 3,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "rolnicy",
+       "delta": 6
+      },
+      {
+       "co": "problem",
+       "id": "rolnictwo",
+       "delta": -4,
+       "opoznienie": 30
+      }
+     ],
+     "fundusze": 0.05
+    },
+    {
+     "id": "obrona",
+     "nazwa": "Pieniądze na granicę i wojsko",
+     "opis": "Wschodnia granica jako sprawa całej Unii.",
+     "os": "ukraina",
+     "kierunek": 2.5,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "mundurowi",
+       "delta": 4
+      },
+      {
+       "co": "problem",
+       "id": "obronnosc",
+       "delta": -6,
+       "opoznienie": 30
+      }
+     ],
+     "fundusze": 0.05
+    },
+    {
+     "id": "rabat",
+     "nazwa": "Mniejsza składka i mniej warunków",
+     "opis": "Mniej pieniędzy, ale i mniej warunków z Brukseli.",
+     "os": "europa",
+     "kierunek": 5.6,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "finanse",
+       "delta": -3,
+       "opoznienie": 30
+      },
+      {
+       "co": "opinia",
+       "os": "europa",
+       "delta": 0.08
+      }
+     ],
+     "fundusze": -0.06
+    }
+   ]
+  },
+  {
+   "id": "granica",
+   "temat": "Kryzys na wschodniej granicy",
+   "tekst": "Tysiące ludzi stoją przy granicy, a służby mówią o prowokacji. Szczyt ma jedną noc na wspólną odpowiedź.",
+   "tryb": "zwykly",
+   "problem": "migracja",
+   "cele": [
+    {
+     "id": "pieniadze",
+     "nazwa": "Pieniądze na ochronę granicy",
+     "opis": "Unia płaci za ludzi i sprzęt.",
+     "os": "europa",
+     "kierunek": 3,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "migracja",
+       "delta": -5,
+       "opoznienie": 8
+      },
+      {
+       "co": "grupa",
+       "id": "mundurowi",
+       "delta": 2
+      }
+     ],
+     "fundusze": 0.01
+    },
+    {
+     "id": "zawieszenie",
+     "nazwa": "Zgoda na zawieszenie wniosków",
+     "opis": "Czasowo bez wniosków o azyl na granicy.",
+     "os": "migracja",
+     "kierunek": 6,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "migracja",
+       "delta": -6,
+       "opoznienie": 8
+      },
+      {
+       "co": "opinia",
+       "os": "migracja",
+       "delta": 0.08
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "pomoc",
+     "nazwa": "Wspólne ośrodki i szybkie procedury",
+     "opis": "Sprawdzanie wniosków w kilka dni, z udziałem innych krajów.",
+     "os": "migracja",
+     "kierunek": 3.2,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "migracja",
+       "delta": -4,
+       "opoznienie": 8
+      },
+      {
+       "co": "opinia",
+       "os": "migracja",
+       "delta": -0.06
+      }
+     ],
+     "fundusze": 0
+    }
+   ]
+  },
+  {
+   "id": "obrona",
+   "temat": "Obrona Europy",
+   "tekst": "Sojusznik zza oceanu wycofuje część wojsk. Europa pyta, kto zapłaci i kto dowodzi.",
+   "tryb": "zwykly",
+   "problem": "obronnosc",
+   "cele": [
+    {
+     "id": "dlug",
+     "nazwa": "Wspólne pożyczki na sprzęt",
+     "opis": "Kraje przy granicy dostają więcej.",
+     "os": "europa",
+     "kierunek": 2,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "obronnosc",
+       "delta": -7,
+       "opoznienie": 15
+      },
+      {
+       "co": "grupa",
+       "id": "mundurowi",
+       "delta": 3
+      }
+     ],
+     "fundusze": 0.01
+    },
+    {
+     "id": "zakupy",
+     "nazwa": "Zamówienia dla krajowych fabryk",
+     "opis": "Pieniądze zostają u nas.",
+     "os": "gospodarka",
+     "kierunek": 3.2,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "przemysl",
+       "delta": 4
+      },
+      {
+       "co": "problem",
+       "id": "obronnosc",
+       "delta": -4,
+       "opoznienie": 15
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "samodzielnie",
+     "nazwa": "Więcej pieniędzy, żadnej wspólnej armii",
+     "opis": "Dowodzenie zostaje w stolicach.",
+     "os": "europa",
+     "kierunek": 5.5,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "obronnosc",
+       "delta": -3,
+       "opoznienie": 15
+      },
+      {
+       "co": "opinia",
+       "os": "europa",
+       "delta": 0.06
+      }
+     ],
+     "fundusze": 0
+    }
+   ]
+  },
+  {
+   "id": "klimat",
+   "temat": "Cel klimatyczny na 2040 rok",
+   "tekst": "Dziewięćdziesiąt procent mniej emisji. Jedni chcą szybciej, drudzy pytają o rachunki.",
+   "tryb": "zwykly",
+   "problem": "energia",
+   "cele": [
+    {
+     "id": "oslona",
+     "nazwa": "Dłuższy czas i pieniądze na osłony",
+     "opis": "Cel zostaje, ale kraje węglowe dostają więcej czasu.",
+     "os": "klimat",
+     "kierunek": 4.2,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "energia",
+       "delta": -4,
+       "opoznienie": 8
+      },
+      {
+       "co": "grupa",
+       "id": "przemysl",
+       "delta": 3
+      }
+     ],
+     "fundusze": 0.015
+    },
+    {
+     "id": "ambitny",
+     "nazwa": "Ambitny cel z dużym funduszem",
+     "opis": "Szybka zmiana za pieniądze Unii.",
+     "os": "klimat",
+     "kierunek": 2,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "srodowisko",
+       "delta": -6,
+       "opoznienie": 15
+      },
+      {
+       "co": "problem",
+       "id": "energia",
+       "delta": 2,
+       "opoznienie": 8
+      },
+      {
+       "co": "grupa",
+       "id": "przemysl",
+       "delta": -2
+      }
+     ],
+     "fundusze": 0.02
+    },
+    {
+     "id": "rewizja",
+     "nazwa": "Odłożenie celu",
+     "opis": "Najpierw tani prąd.",
+     "os": "klimat",
+     "kierunek": 6,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "energia",
+       "delta": -5,
+       "opoznienie": 8
+      },
+      {
+       "co": "problem",
+       "id": "srodowisko",
+       "delta": 3,
+       "opoznienie": 8
+      },
+      {
+       "co": "opinia",
+       "os": "klimat",
+       "delta": 0.08
+      }
+     ],
+     "fundusze": 0
+    }
+   ]
+  },
+  {
+   "id": "energia",
+   "temat": "Ceny energii",
+   "tekst": "Mróz, mało gazu i drogi prąd. Przemysł grozi zamykaniem hut.",
+   "tryb": "zwykly",
+   "problem": "energia",
+   "cele": [
+    {
+     "id": "zakupy",
+     "nazwa": "Wspólne zakupy gazu",
+     "opis": "Taniej, bo razem.",
+     "os": "europa",
+     "kierunek": 2.3,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "energia",
+       "delta": -5,
+       "opoznienie": 8
+      },
+      {
+       "co": "problem",
+       "id": "ceny",
+       "delta": -3,
+       "opoznienie": 8
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "doplaty",
+     "nazwa": "Zgoda na dopłaty z budżetów państw",
+     "opis": "Każdy ratuje swoich.",
+     "os": "gospodarka",
+     "kierunek": 2.8,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "ceny",
+       "delta": -4,
+       "opoznienie": 8
+      },
+      {
+       "co": "problem",
+       "id": "finanse",
+       "delta": 3,
+       "opoznienie": 8
+      },
+      {
+       "co": "grupa",
+       "id": "przemysl",
+       "delta": 3
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "rynek",
+     "nazwa": "Bez dopłat, za to szybciej sieci",
+     "opis": "Rynek i inwestycje zamiast zapomóg.",
+     "os": "gospodarka",
+     "kierunek": 5.3,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "energia",
+       "delta": -3,
+       "opoznienie": 20
+      },
+      {
+       "co": "grupa",
+       "id": "przedsiebiorcy",
+       "delta": 2.5
+      }
+     ],
+     "fundusze": 0
+    }
+   ]
+  },
+  {
+   "id": "rolnicy",
+   "temat": "Protest rolników przed budynkiem szczytu",
+   "tekst": "Ciągniki blokują Brukselę. W środku trwa spór o import żywności.",
+   "tryb": "zwykly",
+   "problem": "rolnictwo",
+   "cele": [
+    {
+     "id": "limity",
+     "nazwa": "Limity na import żywności",
+     "opis": "Mniej taniego zboża i cukru.",
+     "os": "gospodarka",
+     "kierunek": 2.7,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "rolnicy",
+       "delta": 6
+      },
+      {
+       "co": "problem",
+       "id": "rolnictwo",
+       "delta": -5,
+       "opoznienie": 8
+      },
+      {
+       "co": "problem",
+       "id": "ceny",
+       "delta": 1.5,
+       "opoznienie": 8
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "rekompensaty",
+     "nazwa": "Rekompensaty zamiast limitów",
+     "opis": "Handel trwa, rolnicy dostają pieniądze.",
+     "os": "gospodarka",
+     "kierunek": 4,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "rolnicy",
+       "delta": 4
+      },
+      {
+       "co": "problem",
+       "id": "rolnictwo",
+       "delta": -3,
+       "opoznienie": 8
+      }
+     ],
+     "fundusze": 0.005
+    },
+    {
+     "id": "otwarcie",
+     "nazwa": "Otwarty handel",
+     "opis": "Niższe ceny w sklepach, większa konkurencja.",
+     "os": "gospodarka",
+     "kierunek": 5.8,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "rolnicy",
+       "delta": -4
+      },
+      {
+       "co": "problem",
+       "id": "ceny",
+       "delta": -3,
+       "opoznienie": 8
+      },
+      {
+       "co": "grupa",
+       "id": "przemysl",
+       "delta": 2
+      }
+     ],
+     "fundusze": 0
+    }
+   ]
+  },
+  {
+   "id": "konkurencja",
+   "temat": "Europa zostaje w tyle",
+   "tekst": "Fabryki uciekają na inne kontynenty. Szczyt ma odpowiedzieć, jak zatrzymać je w Europie.",
+   "tryb": "zwykly",
+   "problem": "praca",
+   "cele": [
+    {
+     "id": "fundusz",
+     "nazwa": "Wspólny fundusz przemysłowy",
+     "opis": "Pieniądze na fabryki, także na wschodzie Unii.",
+     "os": "gospodarka",
+     "kierunek": 2.8,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "przemysl",
+       "delta": 4
+      },
+      {
+       "co": "problem",
+       "id": "praca",
+       "delta": -3,
+       "opoznienie": 15
+      }
+     ],
+     "fundusze": 0.01
+    },
+    {
+     "id": "przepisy",
+     "nazwa": "O jedną czwartą mniej przepisów",
+     "opis": "Mniej obowiązków dla firm.",
+     "os": "gospodarka",
+     "kierunek": 5.6,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "przedsiebiorcy",
+       "delta": 5
+      },
+      {
+       "co": "opinia",
+       "os": "gospodarka",
+       "delta": 0.05
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "kompetencje",
+     "nazwa": "Szkolenia i mieszkania dla pracowników",
+     "opis": "Najpierw ludzie, potem fabryki.",
+     "os": "gospodarka",
+     "kierunek": 2.4,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "pracownicy",
+       "delta": 4
+      },
+      {
+       "co": "problem",
+       "id": "praca",
+       "delta": -3,
+       "opoznienie": 15
+      }
+     ],
+     "fundusze": 0
+    }
+   ]
+  },
+  {
+   "id": "powodz",
+   "temat": "Pomoc po wielkiej powodzi",
+   "tekst": "Woda zniszczyła miasta w kilku krajach, także u nas. Fundusz solidarności jest prawie pusty.",
+   "tryb": "zwykly",
+   "problem": "srodowisko",
+   "cele": [
+    {
+     "id": "szybko",
+     "nazwa": "Pieniądze od razu dla samorządów",
+     "opis": "Zaliczki w dwa tygodnie, kontrola później.",
+     "os": "europa",
+     "kierunek": 2.8,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "male_miasta",
+       "delta": 4
+      },
+      {
+       "co": "problem",
+       "id": "transport",
+       "delta": -2,
+       "opoznienie": 8
+      }
+     ],
+     "fundusze": 0.02
+    },
+    {
+     "id": "przesuniecie",
+     "nazwa": "Swoboda w przesuwaniu funduszy",
+     "opis": "Każdy kraj sam decyduje, co odbudować najpierw.",
+     "os": "europa",
+     "kierunek": 5,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "male_miasta",
+       "delta": 2
+      },
+      {
+       "co": "problem",
+       "id": "srodowisko",
+       "delta": -2,
+       "opoznienie": 8
+      }
+     ],
+     "fundusze": 0.01
+    },
+    {
+     "id": "zapory",
+     "nazwa": "Wspólny program ochrony przed wodą",
+     "opis": "Zbiorniki i tereny zalewowe na lata.",
+     "os": "klimat",
+     "kierunek": 2.6,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "srodowisko",
+       "delta": -6,
+       "opoznienie": 30
+      }
+     ],
+     "fundusze": 0.01
+    }
+   ]
+  },
+  {
+   "id": "pokoj",
+   "temat": "Warunki pokoju na wschodzie",
+   "tekst": "Wielkie mocarstwa rozmawiają o zawieszeniu broni nad głową Europy. Szczyt szuka wspólnego głosu.",
+   "tryb": "zwykly",
+   "problem": "obronnosc",
+   "cele": [
+    {
+     "id": "gwarancje",
+     "nazwa": "Twarde gwarancje bezpieczeństwa",
+     "opis": "Wojsko, pieniądze i droga do Unii.",
+     "os": "ukraina",
+     "kierunek": 1.6,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "obronnosc",
+       "delta": -4,
+       "opoznienie": 8
+      },
+      {
+       "co": "opinia",
+       "os": "ukraina",
+       "delta": -0.06
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "miejsce",
+     "nazwa": "Miejsce przy stole dla krajów granicznych",
+     "opis": "Nic o nas bez nas.",
+     "os": "europa",
+     "kierunek": 4,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "obronnosc",
+       "delta": -3,
+       "opoznienie": 8
+      },
+      {
+       "co": "grupa",
+       "id": "mundurowi",
+       "delta": 2
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "koniec",
+     "nazwa": "Szybki rozejm i powrót handlu",
+     "opis": "Najpierw niech przestaną strzelać.",
+     "os": "ukraina",
+     "kierunek": 5.8,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "ceny",
+       "delta": -2,
+       "opoznienie": 8
+      },
+      {
+       "co": "opinia",
+       "os": "ukraina",
+       "delta": 0.08
+      }
+     ],
+     "fundusze": 0
+    }
+   ]
+  },
+  {
+   "id": "prawo",
+   "temat": "Pieniądze za praworządność",
+   "tekst": "Kilka krajów chce mocniej wiązać wypłaty z niezależnością sądów. Inne mówią o szantażu.",
+   "tryb": "zwykly",
+   "problem": "zaufanie_panstwa",
+   "cele": [
+    {
+     "id": "ostrzej",
+     "nazwa": "Ostrzejsze zasady dla wszystkich",
+     "opis": "Kto łamie prawo, nie dostaje pieniędzy.",
+     "os": "europa",
+     "kierunek": 2,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "zaufanie_panstwa",
+       "delta": -4,
+       "opoznienie": 8
+      },
+      {
+       "co": "opinia",
+       "os": "europa",
+       "delta": -0.05
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "jasno",
+     "nazwa": "Jasna lista warunków",
+     "opis": "Te same kryteria dla każdego kraju.",
+     "os": "europa",
+     "kierunek": 3.6,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "zaufanie_panstwa",
+       "delta": -3,
+       "opoznienie": 8
+      }
+     ],
+     "fundusze": 0
+    },
+    {
+     "id": "bez",
+     "nazwa": "Bez nowych warunków",
+     "opis": "Pieniądze to nie narzędzie kary.",
+     "os": "europa",
+     "kierunek": 5.8,
+     "skutki": [
+      {
+       "co": "opinia",
+       "os": "europa",
+       "delta": 0.07
+      },
+      {
+       "co": "antysystem",
+       "delta": 1
+      }
+     ],
+     "fundusze": 0
+    }
+   ]
+  }
+ ],
+ "stanowiska": [
+  {
+   "id": "wice",
+   "nazwa": "wiceprzewodnictwo Parlamentu",
+   "waga": 3,
+   "ile": 14
+  },
+  {
+   "id": "budzety",
+   "nazwa": "przewodnictwo Komisji Budżetowej",
+   "waga": 3,
+   "ile": 1,
+   "problem": "finanse"
+  },
+  {
+   "id": "regiony",
+   "nazwa": "przewodnictwo Komisji Rozwoju Regionalnego",
+   "waga": 3,
+   "ile": 1,
+   "problem": "transport"
+  },
+  {
+   "id": "rolna",
+   "nazwa": "przewodnictwo Komisji Rolnictwa",
+   "waga": 2,
+   "ile": 1,
+   "problem": "rolnictwo"
+  },
+  {
+   "id": "przemysl",
+   "nazwa": "przewodnictwo Komisji Przemysłu i Energii",
+   "waga": 3,
+   "ile": 1,
+   "problem": "energia"
+  },
+  {
+   "id": "srodowisko",
+   "nazwa": "przewodnictwo Komisji Środowiska",
+   "waga": 2,
+   "ile": 1,
+   "problem": "srodowisko"
+  },
+  {
+   "id": "wolnosci",
+   "nazwa": "przewodnictwo Komisji Wolności Obywatelskich",
+   "waga": 2,
+   "ile": 1,
+   "problem": "migracja"
+  },
+  {
+   "id": "zagr",
+   "nazwa": "przewodnictwo Komisji Spraw Zagranicznych",
+   "waga": 3,
+   "ile": 1,
+   "problem": "obronnosc"
+  },
+  {
+   "id": "praca",
+   "nazwa": "przewodnictwo Komisji Zatrudnienia",
+   "waga": 2,
+   "ile": 1,
+   "problem": "praca"
+  },
+  {
+   "id": "zdrowie",
+   "nazwa": "przewodnictwo Komisji Zdrowia",
+   "waga": 2,
+   "ile": 1,
+   "problem": "zdrowie"
+  },
+  {
+   "id": "kultura",
+   "nazwa": "przewodnictwo Komisji Kultury i Edukacji",
+   "waga": 1,
+   "ile": 1,
+   "problem": "edukacja"
+  },
+  {
+   "id": "kwestor",
+   "nazwa": "kwestor",
+   "waga": 1,
+   "ile": 5
+  }
+ ],
+ "teki": [
+  {
+   "id": "budzet",
+   "nazwa": "budżet i fundusze",
+   "fundusze": 0.04,
+   "problem": "transport"
+  },
+  {
+   "id": "rolnictwo",
+   "nazwa": "rolnictwo",
+   "fundusze": 0.01,
+   "problem": "rolnictwo"
+  },
+  {
+   "id": "energia",
+   "nazwa": "energia",
+   "fundusze": 0.01,
+   "problem": "energia"
+  },
+  {
+   "id": "obronnosc",
+   "nazwa": "obronność",
+   "fundusze": 0.01,
+   "problem": "obronnosc"
+  },
+  {
+   "id": "rynek",
+   "nazwa": "rynek wewnętrzny",
+   "fundusze": 0,
+   "problem": "praca"
+  },
+  {
+   "id": "cyfrowa",
+   "nazwa": "technologie",
+   "fundusze": 0,
+   "problem": "technologia"
+  },
+  {
+   "id": "zdrowie",
+   "nazwa": "zdrowie",
+   "fundusze": 0,
+   "problem": "zdrowie"
+  },
+  {
+   "id": "mlodziez",
+   "nazwa": "młodzież i kultura",
+   "fundusze": 0,
+   "problem": "edukacja"
+  }
+ ],
+ "komisarz": {
+  "partia": "ko",
+  "teka": "budzet",
+  "do": "2029-11-30"
+ },
+ "start": {
+  "akty": [
+   [
+    "rolnik_papiery",
+    "rada",
+    3
+   ],
+   [
+    "straz",
+    "parlament",
+    6
+   ],
+   [
+    "staze",
+    "parlament",
+    12
+   ]
+  ],
+  "wdrozenia": [
+   [
+    "cyber",
+    30
+   ],
+   [
+    "leki",
+    56
+   ]
+  ]
+ },
+ "praworzadnosc": {
+  "start": 58,
+  "prog": 40,
+  "odblokowanie": 50,
+  "zmiany": {
+   "trybunal_reforma": -6,
+   "sedziowie_parlament": -14,
+   "sedziowie_sedziom": 12,
+   "wyzszosc_prawa": -22,
+   "zakotwiczenie_ue": 6
+  },
+  "programy": {
+   "jawnosc": 2,
+   "sygnalisci": 2
+  }
+ },
+ "fundusze": {
+  "udzialDochodow": 0.08,
+  "mld": 70
+ },
+ "terminySzczytow": [
+  "03-18",
+  "06-17",
+  "10-21",
+  "12-16"
+ ],
+ "szczytBudzetu": "2027-10-01",
+ "poczatekBudzetu": "2028-01-01"
+}

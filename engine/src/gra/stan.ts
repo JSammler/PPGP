@@ -11,7 +11,7 @@ import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul
 import { hareNiemeyer } from '../podzial.ts';
 import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 5;
+export const WERSJA_STANU = 6;
 export { CECHY, type Cecha } from './cechy.ts';
 /** Tyle o liderze podaje gracz przy zakładaniu partii. */
 export interface DaneLidera { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
@@ -135,7 +135,7 @@ export interface Sprawa { klucz: string; typ: string; tytul: string; tekst: stri
 export interface ZmianaReguly { zbior: 'wybory' | 'ustroj'; regula: string; od: string; wartosc: unknown; podstawa: string }
 export interface WydarzenieAktywne { klucz: string; id: string; partia: string; tydzien: number; termin: number }
 export interface Naglowek { medium: string; tekst: string; ton: -1 | 0 | 1; partia?: string; problem?: string }
-export type RodzajWpisu = 'parlament' | 'wydarzenie' | 'decyzja' | 'partie' | 'spoleczenstwo' | 'rzad' | 'wybory' | 'samorzad';
+export type RodzajWpisu = 'parlament' | 'wydarzenie' | 'decyzja' | 'partie' | 'spoleczenstwo' | 'rzad' | 'wybory' | 'samorzad' | 'unia';
 export interface Wpis { tydzien: number; data: string; rodzaj: RodzajWpisu; tekst: string; partia?: string; wazne?: boolean }
 export interface KomitetWyborczy { id: string; nazwa: string; rodzaj: 'komitet' | 'koalicja'; czlonkowie: string[]; kolor: string }
 export interface Porozumienie { forma: 'koalicja' | 'lista'; czlonkowie: string[]; gospodarz: string; nazwa: string }
@@ -193,8 +193,37 @@ export interface Samorzad {
   koniec: string; data: string | null; jednostki: Record<string, JednostkaGry>; namiestnicy: Record<string, { nazwa: string; plec: 'k' | 'm'; partia: string; osoba?: string }>; szefRzadu: string;
   /** Jednostki, którymi gracz kieruje osobiście. */ opieka: string[]; kandydaci: Record<string, string>; /** Partie, z którymi ludzie gracza nie wchodzą w lokalne koalicje. */ bezKoalicji: string[];
   kampania: number; terminy: TerminSamorzadu[]; wyniki: WynikiSamorzadu | null; /** Dochody wobec dnia startu. */ indeks: number; historia: Record<string, { data: string; tekst: string }[]>;
+  /** Popularni szefowie miast, którzy kandydują do parlamentu albo na głowę państwa. */ naListy: string[]; doGlowy: string | null;
+}
+/** Projekt aktu unijnego w drodze przez Parlament i Radę. `sprawozdawca: '-'` = dostał je ktoś z innego kraju. */
+export interface AktUnii {
+  nr: number; wzor: string; etap: 'parlament' | 'rada' | 'przyjety' | 'odrzucony'; /** Tydzień głosowania, a po nim tydzień rozstrzygnięcia. */ termin: number; data: string;
+  /** Zmiana treści przez sprawozdawcę i siła, jaka została po ustępstwach. */ przesuniecie: number; skala: number; sprawozdawca: string | null;
+  /** Państwa, z którymi uzgodniliśmy głos. */ umowy: Record<string, Glos>; /** Instrukcja szefa rządu i instrukcja dla posłów gracza. */ stanowisko: Glos | null; poslowie: Glos | null;
+  pe: WynikPE | null; rada: WynikRady | null;
+}
+export interface WynikPE { data: string; grupy: Record<string, Record<Glos, number>>; nasi: Record<string, Glos>; za: number; przeciw: number; wstrzymalo: number; przyjete: boolean }
+export interface WynikRady { data: string; glosy: Record<string, Glos>; przyjete: boolean; za: number; /** % ludności państw „za”. */ ludnosc: number; powod: string }
+/** Dyrektywa, którą trzeba wdrożyć ustawą. `krok`: 0 w terminie, 1 wezwanie, 2 opinia, 3 skarga, 4 kary. */
+export interface Wdrozenie { nr: number; akt: string; program: string; termin: number; od: number; krok: number; /** mln zł */ kary: number }
+export interface PanstwoUE { nazwa: string; ludnosc: number; grupa: string; pozycje: number[]; wybory: string; poslowie: Record<string, number>; /** Stosunki z naszym krajem, od -100 do 100. */ relacje: number }
+export interface Unia {
+  numer: number; akty: AktUnii[]; wdrozenia: Wdrozenie[]; panstwa: Record<string, PanstwoUE>;
+  /** Nasi posłowie w Parlamencie: partia -> grupa -> liczba. */ nasi: Record<string, Record<string, number>>; wplyw: Record<string, number>; stanowiska: { id: string; partia: string }[]; zmianyGrup: Record<string, number>;
+  wlasna: { nazwa: string; partia: string } | null; /** „państwo/grupa” */ zaproszone: string[];
+  /** Znani politycy, którzy wyjechali. */ osoby: Record<string, 'posel' | 'komisarz'>;
+  obietnice: { kraj: string; nr: number; glos: Glos }[]; rozmowy: number; glosowania: { nr: number; gdzie: 'parlament' | 'rada'; tydzien: number }[];
+  /** `nowy`: poziom z następnego wieloletniego budżetu. */
+  fundusze: { poziom: number; nowy: number | null; uzgodnione: boolean; zamrozone: number; podzial: 'rowno' | 'slabsze' | 'swoje' }; karyRazem: number;
+  prawoBaza: number; /** Tydzień głosowania nad zamrożeniem. */ warunkowosc: number | null; deficyt: { trwa: boolean; ostatni: number };
+  koniec: string; /** Data najbliższego podziału stanowisk. */ podzial: string | null; dataWyborow: string | null; listy: string[]; kampania: number; wspolna: string | null;
+  wynik: { data: string; frekwencja: number; partie: Record<string, { procent: number; mandaty: number; przed: number; lista: string | null; sondaz: number }>; okregi: Record<string, Record<string, number>> } | null;
+  szczyt: { id: string; data: string; cel: string | null; runda: number; wynik: number; napiecie: number; sytuacja: string; przebieg: string[] } | null;
+  szczyty: { id: string; data: string; cel: string; wynik: number; weto: boolean; kto: string }[];
+  komisarz: { nazwa: string; partia: string; teka: string; do: string; osoba?: string }; nominacja: boolean; odrzuceni: string[];
 }
 export interface StanGry {
+  unia: Unia;
   samorzad: Samorzad;
   wersja: number; ziarno: string; data: string; tydzien: number;
   /** Dzień tygodnia tury dziennej, 0-6; poza kampanią zawsze 0. */
@@ -266,6 +295,8 @@ export class Swiat {
     }
     return this.zbiory.x;
   }
+  /** Programy, które można teraz uchwalić: ustawy wdrażające dyrektywy tylko wtedy, gdy jest co wdrażać. */
+  programy(s: Pick<StanGry, 'unia'>): Tresc['programy'] { return this.t.programy.filter((p) => !p.ue || s.unia.wdrozenia.some((x) => x.program === p.id)); }
   private bazowe: { wybory: ZbiorRegul; ustroj: ZbiorRegul } | undefined;
   ustroj<T>(s: Pick<StanGry, 'zmianyRegul' | 'data'>, id: string): T { return regula(this.reguly(s).ustroj, id, s.data).wartosc as T; }
   ordynacjaList(s: Pick<StanGry, 'zmianyRegul' | 'data'>): OrdynacjaTypu<'listy-w-okregach'> { return ordynacjaTypu(this.reguly(s).wybory, this.t.kraj.listy, s.data, 'listy-w-okregach'); }

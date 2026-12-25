@@ -29,7 +29,7 @@ export function Spoleczenstwo() {
       <div className="kolumna boczna"><Karta tytul={p.nazwa}><p>{p.opis}</p>
         {v.historia.length > 1 && <Linie opis={`${p.nazwa}: poziom w czasie`} wysokosc={130} jednostka="" x={v.historia.map((h) => h.data)} podpisX={dataKrotka} serie={[{ id: p.id, nazwa: '', kolor: 'var(--akcent)', punkty: v.historia.map((h) => h.problemy[p.id] ?? null) }]} />}
         <Mapa mala nazwa={`${p.nazwa} w województwach`} jednostki={sl.jednostki} kolor={kolor} opis={(i) => { const w = sl.wojewodztwa.findIndex((x) => x.id === sl.jednostki[i]!.woj); return { tytul: sl.wojewodztwa[w]!.nazwa, wiersze: [['poziom', String(p.regiony[w])]] }; }} /><Skala od={`najlepiej: ${od}`} do={`najgorzej: ${doo}`} />
-        <h3>Co można z tym zrobić</h3><ul className="programy-krotko">{sl.programy.filter((x) => x.problem === p.id).map((x) => <li key={x.id}><b>{x.nazwa}</b> <span className="drobne">{koszt(x.kosztMld)}, skutki po ok. {x.opoznienie} tyg.</span></li>)}</ul>
+        <h3>Co można z tym zrobić</h3><ul className="programy-krotko">{sl.programy.filter((x) => x.problem === p.id && !x.ue).map((x) => <li key={x.id}><b>{x.nazwa}</b> <span className="drobne">{koszt(x.kosztMld)}, skutki po ok. {x.opoznienie} tyg.</span></li>)}</ul>
         <button type="button" className="lacze" onClick={() => idz(v.rzad.udzial[v.gracz] ? 'rzad' : 'dzialania')}>{v.rzad.udzial[v.gracz] ? 'Programy rządu' : 'Obiecaj to w kampanii'}</button>
       </Karta></div>
     </div>

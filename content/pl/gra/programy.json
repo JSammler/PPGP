@@ -4307,5 +4307,327 @@
   ],
   "tryb": "ustawa",
   "samorzad": -6
+ },
+ {
+  "id": "ue_woda",
+  "problem": "srodowisko",
+  "nazwa": "Wdrożenie przepisów o wodzie",
+  "opis": "Wodociągi muszą ograniczyć wycieki. Rachunki lekko rosną, rzeki mają się lepiej.",
+  "kosztMld": 2,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -5,
+  "os": "klimat",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true,
+  "samorzad": -0.6
+ },
+ {
+  "id": "ue_zdalna",
+  "problem": "praca",
+  "nazwa": "Prawo do bycia offline",
+  "opis": "Pracownik nie musi odbierać telefonu po pracy. Firmy narzekają na sztywność.",
+  "kosztMld": 0.2,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -4,
+  "os": "gospodarka",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -2.5
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true
+ },
+ {
+  "id": "ue_szkoly_cieplo",
+  "problem": "energia",
+  "nazwa": "Ocieplenie budynków publicznych",
+  "opis": "Samorządy ocieplają szkoły i przychodnie. Najpierw płacą, potem oszczędzają.",
+  "kosztMld": 4,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -6,
+  "os": "klimat",
+  "kierunek": 2.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 2
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true,
+  "samorzad": -1.2
+ },
+ {
+  "id": "ue_sprzet",
+  "problem": "ceny",
+  "nazwa": "Dłuższa gwarancja na sprzęt",
+  "opis": "Producent odpowiada za sprzęt dłużej. Na początku ceny trochę rosną.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true
+ },
+ {
+  "id": "ue_algorytmy",
+  "problem": "technologia",
+  "nazwa": "Prawo do wyjaśnienia decyzji algorytmu",
+  "opis": "Bank i urząd muszą wytłumaczyć, dlaczego komputer odmówił.",
+  "kosztMld": 0.3,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -4,
+  "os": "swiatopoglad",
+  "kierunek": 3.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true
+ },
+ {
+  "id": "ue_majatki",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Rejestr majątków osób publicznych",
+  "opis": "Majątki polityków i ich rodzin trafiają do otwartego rejestru.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -5,
+  "os": "europa",
+  "kierunek": 2.9,
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true
+ },
+ {
+  "id": "ue_bilety",
+  "problem": "transport",
+  "nazwa": "Wspólne bilety kolejowe",
+  "opis": "Jeden bilet na wszystkie pociągi. Przewoźnicy odpowiadają za spóźnione przesiadki.",
+  "kosztMld": 0.5,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -4,
+  "os": "europa",
+  "kierunek": 2.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 2
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true
+ },
+ {
+  "id": "ue_leki",
+  "problem": "zdrowie",
+  "nazwa": "Państwowy zapas leków",
+  "opis": "Hurtownie i szpitale utrzymują zapas leków ratujących życie.",
+  "kosztMld": 1.4,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -6,
+  "os": "europa",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2.5
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true
+ },
+ {
+  "id": "ue_najem",
+  "problem": "mieszkania",
+  "nazwa": "Ograniczenia najmu na doby",
+  "opis": "Rada miasta decyduje, gdzie wolno wynajmować mieszkania na doby.",
+  "kosztMld": 0,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -4,
+  "os": "gospodarka",
+  "kierunek": 2.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true,
+  "samorzad": 0.4
+ },
+ {
+  "id": "ue_opakowania",
+  "problem": "srodowisko",
+  "nazwa": "Opakowania wielorazowe",
+  "opis": "Sklepy przyjmują zwroty. Gminy zbierają mniej śmieci, ale tracą na surowcach.",
+  "kosztMld": 0.4,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -4,
+  "os": "klimat",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true,
+  "samorzad": -0.4
+ },
+ {
+  "id": "ue_cyber",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Ochrona sieci szpitali i wodociągów",
+  "opis": "Każdy szpital i wodociąg ma plan na wypadek ataku hakerów.",
+  "kosztMld": 1.2,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -5,
+  "os": "europa",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true,
+  "samorzad": -0.5
+ },
+ {
+  "id": "ue_powroty",
+  "problem": "migracja",
+  "nazwa": "Szybsze powroty cudzoziemców",
+  "opis": "Krótsze terminy odwołań i więcej miejsc w ośrodkach. Organizacje pomocowe protestują.",
+  "kosztMld": 0.8,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -5,
+  "os": "migracja",
+  "kierunek": 5.7,
+  "skutki": [],
+  "tryb": "ustawa",
+  "ue": true
+ },
+ {
+  "id": "ue_staze",
+  "problem": "praca",
+  "nazwa": "Płatne staże",
+  "opis": "Za staż dłuższy niż miesiąc trzeba płacić co najmniej połowę płacy minimalnej.",
+  "kosztMld": 0.3,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true
+ },
+ {
+  "id": "ue_opieka",
+  "problem": "demografia",
+  "nazwa": "Urlop opiekuńczy",
+  "opis": "Pięć płatnych dni w roku na opiekę nad bliskimi.",
+  "kosztMld": 1.6,
+  "opoznienie": 8,
+  "czas": 40,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 2.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa",
+  "ue": true
  }
 ]

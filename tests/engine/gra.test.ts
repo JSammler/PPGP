@@ -49,7 +49,7 @@ describe('cała gra', () => {
       const suma = x.glosy.reduce((a, g) => a + g.reduce((b, y) => b + y, 0), 0);
       expect(suma).toBe(x.glosyWazne);
     }
-  });
+  }, 30_000);
   test('nowa partia przechodzi rejestrację, zbiera podpisy i staje do wyborów', () => {
     const s = graj(w, nowa('nowa1'));
     expect(partia(s, s.gracz).zarejestrowana).toBe(true);

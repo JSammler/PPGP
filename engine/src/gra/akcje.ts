@@ -172,7 +172,7 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
       opis = 'Trening zakończony.';
       break;
     case 'obietnica': {
-      const pr = w.t.programy.find((x) => x.id === cel);
+      const pr = w.t.programy.find((x) => x.id === cel && !x.ue);
       if (!pr) return { ok: false, powod: 'Nie ma takiego programu.' };
       if (p.obietnice.some((o) => o.program === cel)) return { ok: false, powod: 'To już jest w Twoim programie.' };
       p.obietnice.push({ program: pr.id, tydzien: s.tydzien });

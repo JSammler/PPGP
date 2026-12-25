@@ -238,3 +238,15 @@ button.maly { padding: .2rem .55rem; font-size: .8125rem; } .odstep { margin-top
 .mowy li { padding: .5rem 0; border-top: 1px solid var(--linia); display: grid; gap: .1rem; } .mowy p { margin: 0; font-size: .9rem; }
 .dziedziny { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .3rem 1rem; margin: .6rem 0; } .dziedziny li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .25rem .5rem; border-left: 4px solid transparent; } .dziedziny .wiecej { border-color: var(--dobrze); background: var(--tlo-2); } .dziedziny .mniej { border-color: var(--zle); background: var(--tlo-2); }
 @media (max-width: 1100px) { .posiedzenie-siatka { grid-template-columns: 1fr; } }
+
+/* Unia */
+.tekstowa :is(th, td).l { text-align: left; }
+.stol-rady { width: 100%; max-height: 25rem; } .stol-rady .blat { fill: var(--tlo-2); stroke: var(--ramka); }
+.stol-rady .panstwo circle { fill: var(--karta); stroke: var(--ramka); stroke-width: 1.5; } .stol-rady .panstwo text { text-anchor: middle; font: 650 13px system-ui, sans-serif; fill: var(--tekst); } .stol-rady .panstwo .znak { font-size: 12px; }
+.stol-rady .g-za circle { fill: color-mix(in oklab, var(--dobrze) 28%, var(--karta)); stroke: var(--dobrze); } .stol-rady .g-przeciw circle { fill: color-mix(in oklab, var(--zle) 28%, var(--karta)); stroke: var(--zle); } .stol-rady .g-wstrzymuje circle { fill: var(--tlo-2); }
+.stol-rady .nasz circle { stroke-width: 4; }
+.sala-pe { max-height: 23rem; } .sala-pe circle.g-za { fill: var(--dobrze); } .sala-pe circle.g-przeciw { fill: var(--zle); } .sala-pe circle.g-wstrzymuje { fill: var(--ramka); } .sala-pe circle.nasza { stroke: var(--tekst); stroke-width: .9; }
+.tablica dd.maly { font-size: 1rem; }
+.etapy { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0 .6rem; padding: 0 !important; } .etapy li { list-style: none; margin: 0; padding: .15rem .6rem; border: 1px solid var(--linia); border-radius: 99px; font-size: .8125rem; color: var(--tekst-2); } .etapy .bylo::before { content: '✓ '; } .etapy .teraz { border-color: var(--akcent); background: var(--zaznacz); color: var(--tekst); font-weight: 650; }
+.wdrozenia > li { padding: .6rem 0; border-top: 1px solid var(--linia); } .wdrozenia > li:first-child { border-top: 0; } .akt-ue > .wiersz { margin-top: .6rem; } .rozmowy { margin-top: .8rem; border-top: 1px solid var(--linia); padding-top: .8rem; }
+.lancuch { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .6rem; } .lancuch li { display: grid; gap: .15rem; align-content: start; background: var(--tlo-2); border-radius: 8px; padding: .6rem .7rem; } .lancuch span { font-size: .8125rem; color: var(--tekst-2); }

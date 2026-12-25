@@ -3,6 +3,7 @@
  * Ten sam kod działa w aplikacji (zapisy w SQLite) i w przeglądarce (zapisy w localStorage).
  */
 import {
+  glosujUE, kampaniaPE, lokomotywy, negocjujUE, podzialFunduszy, sciagnij, sprawozdanieUE, stanowiskoUE, ustepstwoUE, widokAktu, widokUnii, wspolnaListaPE, zabiegajOStanowisko, zalozGrupe, zaprosDelegacje, zmienGrupe, type SposobUE,
   bledyNowejPartii, katalogProjektow, losujPolityka, mapaSondazowa, nazwaOsoby, nieufnoscMinistra, nowaGra, ocenaPakietu, odpowiedzNaOferte, odwolajMarszalka, partia, podajSieDoDymisji, porzadekObrad, powodPauzy, powolajSledcza, prognozaGracza,
   prosbaOZaufanie, przekonaj, przemow, przewin, rozstrzygnijSprawe, samorozwiazanie, slowniki, tura, uruchomProgram, ustawPakt, ustawPriorytet, wezKredyt, WERSJA_STANU, widok, widokLudzi, widokOsoby, widokParlamentu, widokRzadu, widokUstroju, wieczorWyborczy,
   kandydatNaSzefa, odwolajSzefa, powolajNamiestnika, ustawBezKoalicji, ustawKampanie, ustawKierunek, wezPodOpieke, widokJednostki, widokSamorzadu,
@@ -145,6 +146,22 @@ export class Sesja {
   async mownica() { return widokMownicy(this.w, this.stan); }
   async budzet() { return widokBudzetu(this.w, this.stan); }
   async ocenaBudzetu(d: Omit<Budzet, 'przedlozony'>) { return ocenaBudzetu(this.w, this.stan, d); }
+  async glosujUE(d: { nr: number }) { return this.po(this.zmien((s) => glosujUE(this.w, s, d.nr))); }
+  async stanowiskoUE(d: { nr: number; gdzie: 'kraj' | 'poslowie'; glos: Glos | null }) { return this.po(this.zmien((s) => stanowiskoUE(this.w, s, d.nr, d.gdzie, d.glos))); }
+  async negocjujUE(d: { nr: number; kraj: string; sposob: SposobUE }) { return this.po(this.zmien((s) => negocjujUE(this.w, s, d.nr, d.kraj, d.sposob))); }
+  async ustepstwoUE(d: { nr: number }) { return this.po(this.zmien((s) => ustepstwoUE(this.w, s, d.nr))); }
+  async sprawozdanieUE(d: { nr: number; kierunek: -1 | 0 | 1 }) { return this.po(this.zmien((s) => sprawozdanieUE(this.w, s, d.nr, d.kierunek))); }
+  async stanowiskoPE(d: { id: string }) { return this.po(this.zmien((s) => zabiegajOStanowisko(this.w, s, d.id))); }
+  async grupaPE(d: { grupa: string }) { return this.po(this.zmien((s) => zmienGrupe(this.w, s, d.grupa))); }
+  async zaprosPE(d: { kraj: string; grupa: string }) { return this.po(this.zmien((s) => zaprosDelegacje(this.w, s, d.kraj, d.grupa))); }
+  async zalozPE(d: { nazwa: string }) { return this.po(this.zmien((s) => zalozGrupe(this.w, s, d.nazwa))); }
+  async sciagnijUE(d: { id: string }) { return this.po(this.zmien((s) => sciagnij(this.w, s, d.id))); }
+  async lokomotywa(d: { id: string; tak: boolean }) { return this.po(this.zmien((s) => lokomotywy(s, d.id, d.tak))); }
+  async kampaniaUE(d: { poziom: number }) { return this.po(this.zmien((s) => kampaniaPE(s, d.poziom))); }
+  async listaUE(d: { partia: string | null }) { return this.po(this.zmien((s) => wspolnaListaPE(this.w, s, d.partia))); }
+  async podzialUE(d: { podzial: string }) { return this.po(this.zmien((s) => podzialFunduszy(s, d.podzial))); }
+  async unia() { return widokUnii(this.w, this.stan); }
+  async uniaAkt(d: { nr: number }) { return widokAktu(this.w, this.stan, d.nr); }
   async samorzad() { return widokSamorzadu(this.w, this.stan); }
   async samorzadJednostka(d: { id: string }) { return widokJednostki(this.w, this.stan, d.id); }
   async glosy(d: { id: number }) { return glosyNaSali(this.w, this.stan, d.id); }
@@ -176,6 +193,7 @@ export class Sesja {
 export const METODY = [
   'slowniki', 'losujLidera', 'sprawdzPartie', 'nowa', 'widok', 'tura', 'przewin', 'akcja', 'decyzja', 'kredyt', 'lista', 'oferta', 'zerwij', 'pakt', 'program',
   'sprawa', 'plan', 'projekt', 'stanowisko', 'dyscyplina', 'przekonaj', 'tempo', 'wycofaj', 'zapros', 'wotum', 'nieufnosc', 'odwolajMinistra', 'minister', 'priorytet', 'rzadowe', 'marszalek', 'sledcza', 'przemow', 'zarzad', 'szefKlubu', 'probaDebaty', 'inicjatywa', 'glosy', 'opieka', 'kierunekSamorzadu', 'kandydatSamorzadu', 'odwolanieSamorzadu', 'kampaniaSamorzadowa', 'bezKoalicji', 'wojewoda', 'samorzad', 'samorzadJednostka',
+  'glosujUE', 'stanowiskoUE', 'negocjujUE', 'ustepstwoUE', 'sprawozdanieUE', 'stanowiskoPE', 'grupaPE', 'zaprosPE', 'zalozPE', 'sciagnijUE', 'lokomotywa', 'kampaniaUE', 'listaUE', 'podzialUE', 'unia', 'uniaAkt',
   'glosujTeraz', 'stanowiskoSali', 'wystap', 'expose', 'zlozBudzet', 'posiedzenie', 'transmisja', 'mownica', 'budzet', 'ocenaBudzetu',
   'parlament', 'katalog', 'pakiet', 'ustroj', 'rzad', 'ludzie', 'osoba', 'mapa', 'prognoza', 'wieczor', 'zapisy', 'zapisz', 'usunZapis', 'wczytaj',
 ] as const satisfies readonly (keyof Sesja)[];

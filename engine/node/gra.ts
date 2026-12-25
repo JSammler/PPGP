@@ -8,6 +8,7 @@ import { csv } from './dane.ts';
 const json = (s: string): unknown => JSON.parse(readFileSync(new URL(`../../${s}`, import.meta.url), 'utf8'));
 
 export const wczytajTresc = (id = 'pl'): Tresc => Tresc.parse(surowaTresc(id));
+const unia = (t: unknown): object => { const { grupy, ...dane } = json('data/processed/model/ue.json') as { grupy: unknown }; return { ...(t as object), ...dane, pozycjeGrup: grupy }; };
 /** Treść prosto z plików, przed sprawdzeniem. */
 export function surowaTresc(id = 'pl') {
   type Kraj = { nazwa: string; start: string; rzad: Record<string, number>; reguly: string; regulyPartii: string; regulyUstroju: string; ustroj: unknown; dniWolne: string; parametry: string; pracownie: string; gra: { okregiZ: string } & Record<string, string> };
@@ -22,7 +23,7 @@ export function surowaTresc(id = 'pl') {
     },
     reguly: paczka(kraj.reguly), regulyPartii: paczka(kraj.regulyPartii), regulyUstroju: paczka(kraj.regulyUstroju), dniWolne: paczka(kraj.dniWolne), model: json('data/processed/model/model.json'), parametryModelu: paczka(kraj.parametry),
     pracownie: (paczka(kraj.pracownie) as { pracownie: unknown }).pracownie, swiat: json('data/processed/model/swiat.json'), osie: g('osie'), linie: g('linie'), partie: (g('partie') as { partie: unknown }).partie,
-    problemy: g('problemy'), grupy: g('grupy'), fale: g('trendy'), programy: g('programy'), akcje: g('akcje'), media: g('media'), wydarzenia: g('wydarzenia'), naglowki: g('naglowki'), nazwy: g('nazwy'), przeszlosci: g('przeszlosci'), resorty: g('resorty'), komisje: g('komisje'), ustroj: g('ustroj'), zyciorysy: g('zyciorysy'), plany: g('plany'), zarzad: g('zarzad'), interakcje: g('interakcje'), debaty: g('debaty'), wystapienia: g('wystapienia'), samorzad: { ...(g('samorzad') as object), jednostki: json('data/processed/model/samorzad.json') }, parametry: g('parametry'),
+    problemy: g('problemy'), grupy: g('grupy'), fale: g('trendy'), programy: g('programy'), akcje: g('akcje'), media: g('media'), wydarzenia: g('wydarzenia'), naglowki: g('naglowki'), nazwy: g('nazwy'), przeszlosci: g('przeszlosci'), resorty: g('resorty'), komisje: g('komisje'), ustroj: g('ustroj'), zyciorysy: g('zyciorysy'), plany: g('plany'), zarzad: g('zarzad'), interakcje: g('interakcje'), debaty: g('debaty'), wystapienia: g('wystapienia'), samorzad: { ...(g('samorzad') as object), jednostki: json('data/processed/model/samorzad.json') }, unia: unia(g('unia')), parametry: g('parametry'),
   };
 }
 

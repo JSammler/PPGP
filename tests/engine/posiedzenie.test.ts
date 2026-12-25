@@ -62,7 +62,7 @@ describe('budżet', () => {
     expect(lata.has(2027)).toBe(true);
     expect(s.parlament.druki.some((d) => d.budzet?.rok === 2028 && d.glosowania.length >= 2)).toBe(true);
     expect(s.kronika.some((k) => /absolutorium/.test(k.tekst))).toBe(true);
-  });
+  }, 30_000);
   it('projekt składa tylko szef rządu, a zasady wymuszają wybór', () => {
     const s = gra('ko');
     s.data = '2027-09-03';

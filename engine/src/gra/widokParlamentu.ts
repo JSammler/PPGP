@@ -126,7 +126,7 @@ export function katalogProjektow(w: Swiat, s: StanGry, rodzaj: Druk['rodzaj']) {
   };
   const tryby = rodzaj === 'konstytucja' ? ['poselski', 'drugiej-izby'] as const : ['poselski', 'obywatelski', 'drugiej-izby'] as const;
   const opis = (id: string) => ({ przeszkody: Object.fromEntries(tryby.map((tryb) => [tryb, przeszkodaProjektu(w, s, ja, { rodzaj, tresc: [id], tryb })])) as Partial<Record<Druk['tryb'], string | null>>, ...prognoza({ rodzaj, tresc: [id], tryb: 'poselski' }) });
-  if (rodzaj === 'program') return w.t.programy.filter((p) => p.tryb === 'ustawa' && !s.rzad.programy.some((x) => x.id === p.id)).map((p) => ({ id: p.id, ...opis(p.id) }));
+  if (rodzaj === 'program') return w.programy(s).filter((p) => p.tryb === 'ustawa' && !s.rzad.programy.some((x) => x.id === p.id)).map((p) => ({ id: p.id, ...opis(p.id) }));
   if (rodzaj === 'uchylenie') return s.rzad.programy.map((p) => ({ id: p.id, ...opis(p.id) }));
   return w.t.ustroj.filter((z) => rodzaj === 'konstytucja' || z.droga === 'ustawa').map((z) => ({ id: z.id, ...opis(z.id) }));
 }

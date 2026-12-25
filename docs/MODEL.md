@@ -186,3 +186,32 @@ Składy rad, głosy, okręgi, dochody i wydatki są ZMIERZONE (PKW, GUS). Budże
 - **Prezydent miasta** w drugiej turze przejmuje głosy odpadłych według odległości programowej. Najwyżej dwie kadencje.
 - **Odwołania**: rada powiatu i sejmik głosują 3/5 składu; w mieście decyduje referendum z progiem frekwencji z ustawy.
 - **Pieniądze**: zależą od wzrostu gospodarczego i czterech ustaw o dochodach samorządów.
+
+## 11. Sejm na żywo, budżet i sondaże (etap 6b)
+- **Różnica sondaż-wynik**: typowo około 1,5 punktu na partię (wcześniej 2,1-2,9), najwyżej 4,4 w próbach. Ekran „Sondaże” pokazuje porównanie po wyborach.
+- **Praca w Sejmie**: aktywna partia zyskiwała w próbach 0,9-1,7 punktu w 36 tygodni.
+- **Budżet**: limit wydatków na programy wynika z uchwalonego budżetu. Bez budżetu w terminie prezydent może skrócić kadencję.
+
+## 12. Unia (etap 7)
+Ludność państw, liczba posłów, grupy, rządy i kalendarz wyborów są ZMIERZONE (Eurostat, Parlament Europejski, Wikipedia). Pozycje grup są OSZACOWANE jako średnia pozycji partii z CHES 2024. Siły poniżej to ZAŁOŻENIA.
+- **Głos państwa w Radzie**: zgodność aktu z poglądami rządu, interes kraju, stosunki z nami, obietnice i mały szum. Rząd ma pozycję swoich grup, więc wybory w innym kraju zmieniają układ sił.
+- **Nasz głos** wynika ze składu rządu. Gdy rządzi gracz, może go zmienić.
+- **Rozmowy**: trzy tygodniowo. „Głos za głos” zostawia obietnicę; złamana kosztuje stosunki na lata.
+- **Parlament**: każdy głosuje między linią partii i linią grupy.
+- **Szczyt**: cel, trzy rundy pod presją czasu, słowa dla kraju. Wynik i słowa oceniają wyborcy osobno.
+- **Wdrażanie**: po terminie Komisja przechodzi do wezwania, opinii, skargi i kar. Skarga zmniejsza wypłaty o 2%, kary o 5% za sprawę, razem najwyżej o 30%.
+- **Warunkowość**: gdy praworządność spadnie poniżej 40, Rada głosuje po trzech miesiącach nad zamrożeniem 35% pieniędzy.
+- **Pieniądze a samorząd**: zmiana wypłat dochodzi do dochodów samorządów stopniowo, a dochody do ocen gospodarzy i do głosów.
+- **Wybory do PE**: ten sam model wyborcy z niższą frekwencją (w próbach 33-42%), 53 mandaty, 13 okręgów.
+- **Ludzie**: znana osoba na liście przyciąga głosy, a po wygranej zwalnia mandat w kraju. Popularny prezydent miasta może kandydować do Sejmu, wejść do rządu, startować na prezydenta kraju albo odejść do innej partii.
+
+### Jedna decyzja, trzy poziomy
+Test `tests/engine/unia.test.ts` prowadzi dwa identyczne światy przez 41 tygodni. W jednym wchodzi zmiana Konstytucji o pierwszeństwie prawa krajowego. Trzy próby, różnica między światami:
+
+| Poziom | Skutek |
+|---|---|
+| Unia | praworządność spada z 58 do 36, Rada zamraża 35% funduszy |
+| Samorząd | dochody niższe o 0,5-0,9%, oceny gospodarzy o 0,9-1,6 punktu |
+| Kraj | ocena rządu niższa o 2,3-4,0 punktu, partia premiera traci wyborców |
+
+Dochody samorządów spadają powoli, dlatego po 41 tygodniach widać dopiero część skutku.

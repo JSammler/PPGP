@@ -48,7 +48,8 @@ PE 2024 i sejmików 2024 jeszcze nie przeliczono.
 | Akty prawne, `api.sejm.gov.pl/eli` | ✅ | Teksty w PDF. Konstytucja to skan z błędami rozpoznania tekstu |
 | ISAP | ⚠️ | Strona główna przekierowuje; niepotrzebny przy działającym ELI |
 | Parlament Europejski, `data.europarl.europa.eu/api/v2` | ✅ | |
-| Rada UE, `consilium.europa.eu` | ❌ | 403 dla automatów. Zamiast tego tekst traktatu z EUR-Lex (wymaga odblokowania hosta) |
+| Rada UE, `consilium.europa.eu` | ❌ | 403 dla automatów. Zamiast tego Traktat z Lizbony z Dziennika Ustaw (Dz.U. 2009 nr 203 poz. 1569) |
+| Rządy państw UE i daty wyborów, Wikipedia (skład Rady Europejskiej, terminy wyborów) | ✅ | Źródło wtórne, CC BY-SA; `data-pipeline/manual/ue_rzady.csv` |
 | Koalicje w sejmikach, Wikipedia „Voivodeship sejmik” | ✅ | Źródło wtórne, CC BY-SA, stan na 1.10.2025 |
 | Komisja, `commission.europa.eu` | ❓ | Nie sprawdzono po odblokowaniu sieci |
 
@@ -81,7 +82,8 @@ Pełna lista pobranych plików z adresami, licencjami i sumami kontrolnymi: `dat
 | Sondaże wielu pracowni | ✅ zestawienie z Wikipedii (CC BY-SA), kontrola z oryginałami CBOS |
 | CHES 2024 | ✅ 7 polskich partii; brak Rozwoju Plus, KKP i Centrum |
 | ESS (poglądy wyborców) | Niepotrzebne: zastąpione badaniem CBOS 43/2025 (12 kwestii, typy wyborców) i exit poll Ipsos |
-| Rada UE, Komisja (wagi głosów, budżet UE, fundusze) | ❌ strony odrzucają połączenie; potrzebne dopiero w etapie 7 |
+| Rada UE (wagi głosów) | ✅ liczone z ludności Eurostatu |
+| Komisja (fundusze dla Polski, budżet UE) | ❌ strony odrzucają połączenie; w grze ZAŁOŻENIE 70 mld zł rocznie |
 | Sprawozdania partii | ⚠️ tylko subwencja za 2025 r. (6 partii); pełne sprawozdania to skany |
 | Stopa referencyjna NBP | ⚠️ 3,75% wg prasy (bank.pl, decyzja z 1-2.12.2026), nie wpisana do danych; w danych jest stopa 3M z Eurostatu |
 | Ważność tematów, drugi wybór, elektorat Rozwoju Plus | ✅ CBOS Flash 34, 37 i 15/2026, przepisane ręcznie do `data-pipeline/manual/cbos_*.csv` |

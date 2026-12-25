@@ -5,8 +5,8 @@ import type { Metoda, Argument, Wynik } from '../wspolne/sesja.ts';
 import { wolaj } from './klient.ts';
 import { ZNAK } from './format.ts';
 
-export type Ekran = 'pulpit' | 'dzialania' | 'partia' | 'mapa' | 'sondaze' | 'spoleczenstwo' | 'partie' | 'parlament' | 'rzad' | 'samorzad' | 'ustroj' | 'ludzie' | 'media' | 'kronika' | 'pomoc';
-export type Rozkaz = Extract<Metoda, 'glosujTeraz' | 'stanowiskoSali' | 'wystap' | 'expose' | 'zlozBudzet' | 'opieka' | 'kierunekSamorzadu' | 'kandydatSamorzadu' | 'odwolanieSamorzadu' | 'kampaniaSamorzadowa' | 'bezKoalicji' | 'wojewoda' | 'zarzad' | 'szefKlubu' | 'probaDebaty' | 'inicjatywa' | 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program' | 'sprawa' | 'plan' | 'projekt' | 'stanowisko' | 'dyscyplina' | 'przekonaj' | 'tempo' | 'wycofaj' | 'zapros' | 'wotum' | 'nieufnosc' | 'odwolajMinistra' | 'minister' | 'priorytet' | 'rzadowe' | 'marszalek' | 'sledcza' | 'przemow'>;
+export type Ekran = 'pulpit' | 'dzialania' | 'partia' | 'mapa' | 'sondaze' | 'spoleczenstwo' | 'partie' | 'parlament' | 'rzad' | 'samorzad' | 'unia' | 'ustroj' | 'ludzie' | 'media' | 'kronika' | 'pomoc';
+export type Rozkaz = Extract<Metoda, 'glosujUE' | 'stanowiskoUE' | 'negocjujUE' | 'ustepstwoUE' | 'sprawozdanieUE' | 'stanowiskoPE' | 'grupaPE' | 'zaprosPE' | 'zalozPE' | 'sciagnijUE' | 'lokomotywa' | 'kampaniaUE' | 'listaUE' | 'podzialUE' | 'glosujTeraz' | 'stanowiskoSali' | 'wystap' | 'expose' | 'zlozBudzet' | 'opieka' | 'kierunekSamorzadu' | 'kandydatSamorzadu' | 'odwolanieSamorzadu' | 'kampaniaSamorzadowa' | 'bezKoalicji' | 'wojewoda' | 'zarzad' | 'szefKlubu' | 'probaDebaty' | 'inicjatywa' | 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program' | 'sprawa' | 'plan' | 'projekt' | 'stanowisko' | 'dyscyplina' | 'przekonaj' | 'tempo' | 'wycofaj' | 'zapros' | 'wotum' | 'nieufnosc' | 'odwolajMinistra' | 'minister' | 'priorytet' | 'rzadowe' | 'marszalek' | 'sledcza' | 'przemow'>;
 export interface Powod { tekst: string; za: boolean }
 export interface Odp { ok: boolean; tekst: string; powody?: Powod[]; /** Głosowania, które właśnie się odbyły. */ nowe?: { id: number; ludzie: boolean }[] }
 export interface Kontekst {
@@ -109,7 +109,7 @@ export function Okno({ tytul, zamknij, children, szerokie }: { tytul: string; za
     <div className="okno"><header><h2>{tytul}</h2><button type="button" className="cichy" onClick={zamknij} aria-label="Zamknij">✕</button></header>{children}</div>
   </dialog>;
 }
-export function Tabela({ glowka, wiersze, opis }: { glowka: readonly ReactNode[]; wiersze: readonly (readonly ReactNode[])[]; opis: string }) {
-  return <div className="przewijana"><table aria-label={opis}><thead><tr>{glowka.map((x, i) => <th key={i} scope="col" className={i ? 'l' : ''}>{x}</th>)}</tr></thead>
+export function Tabela({ glowka, wiersze, opis, tekstowa }: { /** Kolumny z tekstem: wszystko do lewej. */ tekstowa?: boolean; glowka: readonly ReactNode[]; wiersze: readonly (readonly ReactNode[])[]; opis: string }) {
+  return <div className="przewijana"><table className={tekstowa ? 'tekstowa' : ''} aria-label={opis}><thead><tr>{glowka.map((x, i) => <th key={i} scope="col" className={i ? 'l' : ''}>{x}</th>)}</tr></thead>
     <tbody>{wiersze.map((w, i) => <tr key={i}>{w.map((x, j) => (j ? <td key={j} className="l">{x}</td> : <th key={j} scope="row">{x}</th>))}</tr>)}</tbody></table></div>;
 }

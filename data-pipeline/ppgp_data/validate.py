@@ -182,6 +182,9 @@ def kontrole():
     radni = {r: sum(sum(x["sklad"].values()) for x in v) for r, v in ile.items()}
     yield "Samorząd na starcie: 16 + 314 + 66 jednostek i komplet radnych", [len(v) for v in ile.values()] == [16, 314, 66] and radni == dict(region=552, powiat=6170, miasto=1685), str(radni)
     yield "Samorząd na starcie: okręgi sumują się do rad, a koalicje województw mają większość", all(sum(o["m"] for o in x["okregi"]) == sum(x["sklad"].values()) for x in sam) and all(2 * sum(x["sklad"][p] for p in x["zarzad"]) > sum(x["sklad"].values()) for x in ile["region"]), ""
+    ue = json.loads((OUT / "model/ue.json").read_text())
+    nasi = {g: sum(v.get(g, 0) for v in ue["delegacja"].values()) for g in ue["grupy"]}
+    yield "Unia na starcie: 27 państw, 710-720 obsadzonych mandatów, delegacja Polski zgodna z grupami PE", len(ue["panstwa"]) == 27 and 710 <= sum(sum(x["poslowie"].values()) for x in ue["panstwa"]) <= 720 and all(nasi[g] == n for g, n in next(x for x in ue["panstwa"] if x["id"] == "PL")["poslowie"].items()), f"posłów {sum(sum(x['poslowie'].values()) for x in ue['panstwa'])}, ludność {sum(x['ludnosc'] for x in ue['panstwa']) / 1e6:.1f} mln"
     t = json.loads((OUT / "model/test_prognozy.json").read_text())
     for w, n in (("pe2024", "PE 2024"), ("sejmik2024", "sejmiki 2024")):
         for c, cn in (("znany_wynik_krajowy", "przy znanym wyniku krajowym"), ("z_sondazy", "z sondaży")):

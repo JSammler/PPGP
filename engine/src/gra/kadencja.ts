@@ -283,7 +283,7 @@ function zapowiedz(w: Swiat, s: StanGry, data: string): void {
   const maks = ordynacjaTypu(w.reguly(s).wybory, wyboryGlowy, s.data, 'dwie-tury').maksKadencji ?? 99;
   const obecna = s.glowa.partia === ja.id && s.glowa.kadencja < maks;
   if (obecna) { s.glowa.wybory.kandydaci[ja.id] = s.glowa.id; return; }
-  const inny = s.osoby.filter((o) => o.partia === ja.id && o.wiek >= 35).sort((a, b) => b.cechy.charyzma + b.cechy.medialnosc - a.cechy.charyzma - a.cechy.medialnosc)[0];
+  const inny = s.osoby.find((o) => o.id === s.samorzad.doGlowy && o.partia === ja.id && o.wiek >= 35) ?? s.osoby.filter((o) => o.partia === ja.id && o.wiek >= 35).sort((a, b) => b.cechy.charyzma + b.cechy.medialnosc - a.cechy.charyzma - a.cechy.medialnosc)[0];
   const sojusznik = grajace(w, s).filter((p) => p !== ja && (sr[p.id] ?? 0) > (sr[ja.id] ?? 0)).sort((a, b) => roznicaPogladow(w, s, ja.id, a.id) - roznicaPogladow(w, s, ja.id, b.id))[0];
   dodajSprawe(s, {
     klucz: `glowa/${data}`, typ: 'glowa', tytul: `Kogo wystawiamy? Urząd: ${glowa}`, termin: s.tydzien + 6, domyslna: inny ? 'inny' : 'nikt', dane: { inny: inny?.id ?? '', sojusznik: sojusznik?.id ?? '' }, tekst: `Głosowanie ${data}. Kampania kandydata pokaże partię całemu krajowi, ale słaby wynik zostanie zapamiętany.`,

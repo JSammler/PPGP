@@ -426,5 +426,37 @@
    "wartosc": 5,
    "podstawa": "Konstytucja art. 226 ust. 1: 5 miesięcy na sprawozdanie z wykonania budżetu"
   }
+ ],
+ "ue.wiekszosc": [
+  {
+   "od": "2014-11-01",
+   "do": null,
+   "wartosc": {"panstwa": 55, "ludnosc": 65, "blokada": 4},
+   "podstawa": "TUE art. 16 ust. 4 (Traktat z Lizbony, Dz.U. 2009 nr 203 poz. 1569): 55% państw, 65% ludności; mniejszość blokująca to co najmniej czterech członków Rady"
+  }
+ ],
+ "ue.grupa": [
+  {
+   "od": "2024-07-16",
+   "do": null,
+   "wartosc": {"poslowie": 23, "czescPanstw": 4},
+   "podstawa": "Regulamin Parlamentu Europejskiego, przepis o tworzeniu grup politycznych: 23 posłów z co najmniej jednej czwartej państw"
+  }
+ ],
+ "ue.deficyt": [
+  {
+   "od": "1993-11-01",
+   "do": null,
+   "wartosc": 3,
+   "podstawa": "TFUE art. 126 i protokół nr 12: 3% PKB"
+  }
+ ],
+ "ue.komisjaLat": [
+  {
+   "od": "2009-12-01",
+   "do": null,
+   "wartosc": 5,
+   "podstawa": "TUE art. 17 ust. 3: kadencja Komisji trwa 5 lat"
+  }
  ]
 }

@@ -1,0 +1,31 @@
+# Rządy państw UE. Źródło: en.wikipedia.org, List_of_members_of_the_European_Council i List_of_next_general_elections, odczyt 25.12.2026.
+# grupa = grupa polityczna partii szefa rządu w UE (NI = bez grupy); partie = nazwy z CHES 2024; wybory = najpóźniejszy termin następnych wyborów (dzień przyjęty, gdy źródło podaje miesiąc).
+# zalozenie = 1, gdy partii rządzącej nie ma w CHES i pozycja jest przybliżona innymi partiami.
+kraj,nazwa,grupa,partie,wybory,zalozenie
+AT,Austria,PPE,OVP|SPO|NEOS,2029-10-24,0
+BE,Belgia,ECR,N-VA|MR|LE|Vooruit|CD&V,2029-07-10,0
+BG,Bułgaria,NI,BSP|ITN,2030-06-30,1
+HR,Chorwacja,PPE,HDZ,2028-04-30,0
+CY,Cypr,NI,DIKO|DIPA|EDEK,2031-05-15,0
+CZ,Czechy,PfE,ANO2011|SPD|MOTO,2029-10-15,0
+DK,Dania,S&D,S|SF|M|RV,2030-03-23,0
+EE,Estonia,Renew,ER|E200,2027-03-07,0
+FI,Finlandia,PPE,KOK|PS|KD|SFP/RKP,2027-04-18,0
+FR,Francja,Renew,RE|MoDem|LR,2029-06-15,0
+DE,Niemcy,PPE,CDU|CSU|SPD,2029-03-25,0
+GR,Grecja,PPE,ND,2027-07-25,0
+HU,Węgry,PPE,Tisza,2030-05-15,0
+IE,Irlandia,Renew,FF|FG,2030-01-15,0
+IT,Włochy,ECR,FDI|Lega|FI,2027-12-22,0
+LV,Łotwa,NI,AS|V|ZZS|Progresivie,2030-10-05,0
+LT,Litwa,NI,LSDP|PPNA|DSVL,2028-10-08,0
+LU,Luksemburg,PPE,,2028-10-08,1
+MT,Malta,S&D,PL,2031-06-15,0
+NL,Holandia,Renew,D66|VVD|CDA,2030-05-15,0
+PL,Polska,PPE,PO|Polska 2050|PSL|Nowa Lewica,2027-11-11,0
+PT,Portugalia,PPE,PPD/PSD|CDS-PP,2029-10-14,0
+RO,Rumunia,NI,PSD|PNL|USR|UDMR,2028-11-30,0
+SK,Słowacja,NI,Smer-SD|Hlas|SNS,2027-09-25,0
+SI,Słowenia,PPE,SDS,2030-03-22,0
+ES,Hiszpania,S&D,PSOE|Sumar,2030-12-29,0
+SE,Szwecja,PPE,M|KD|L,2030-09-08,0

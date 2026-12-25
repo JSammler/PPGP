@@ -55,6 +55,8 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
     x += dodaj(koszt > 0 ? -(koszt / 30) * wrazliwosc : (-koszt / 60) * wrazliwosc, 'Oszczędność dla budżetu', 'Za drogie');
     if (wRzadzie && koszt > Math.max(0, budzet(w, s))) x += dodaj(-1.6, '', 'Minister finansów: brak pieniędzy');
     if (znak > 0 && partia(s, id).obietnice.some((o) => o.program === p.id)) x += dodaj(1, 'To nasza obietnica', '');
+    const termin = p.ue && znak > 0 ? s.unia.wdrozenia.find((q) => q.program === p.id) : undefined;
+    if (termin) x += dodaj((wRzadzie ? 1 : 0.45) + 0.2 * termin.krok, 'Unijny termin: zwłoka kosztuje', '');
     if (wRzadzie && s.rzad.postulaty.some((q) => q.program === p.id) && znak > 0) x += dodaj(1.3, 'Zapisane w umowie koalicyjnej', '');
   } else {
     const z = d.tresc.map((t) => znajdz(w.t.ustroj, t, 'zmiana ustroju'));
@@ -162,6 +164,10 @@ export function przeszkodaProjektu(w: Swiat, s: StanGry, id: string, n: NowyProj
     if (n.rodzaj === 'program' && dziala) return 'To już obowiązuje.';
     if (n.rodzaj === 'uchylenie' && !dziala) return 'Nie ma czego uchylać.';
     if (znajdz(w.t.programy, n.tresc[0]!, 'program').tryb === 'rozporzadzenie' && n.rodzaj === 'program') return 'To decyzja rządu, a nie ustawa.';
+    if (znajdz(w.t.programy, n.tresc[0]!, 'program').ue) {
+      if (n.rodzaj === 'uchylenie') return 'Te przepisy wdrażają prawo unijne. Samo uchylenie łamałoby traktat.';
+      if (!s.unia.wdrozenia.some((x) => x.program === n.tresc[0])) return 'Ta ustawa wdraża dyrektywę, której Unia jeszcze nie przyjęła.';
+    }
     return null;
   }
   const z = n.tresc.map((t) => znajdz(w.t.ustroj, t, 'zmiana ustroju'));

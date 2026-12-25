@@ -17,6 +17,7 @@ import { Parlament } from './ekrany/Parlament.tsx';
 import { Ustroj } from './ekrany/Ustroj.tsx';
 import { Rzad } from './ekrany/Rzad.tsx';
 import { Samorzad } from './ekrany/Samorzad.tsx';
+import { Unia } from './ekrany/Unia.tsx';
 import { Media } from './ekrany/Media.tsx';
 import { Kronika } from './ekrany/Kronika.tsx';
 import { Pomoc } from './ekrany/Pomoc.tsx';
@@ -25,9 +26,9 @@ import { Posiedzenie } from './ekrany/Posiedzenie.tsx';
 
 const EKRANY: readonly [Ekran, string, string][] = [
   ['pulpit', 'Pulpit', '1'], ['dzialania', 'Działania', '2'], ['partia', 'Moja partia', '3'], ['mapa', 'Mapa', '4'], ['sondaze', 'Sondaże', '5'], ['spoleczenstwo', 'Społeczeństwo', '6'],
-  ['partie', 'Partie i rozmowy', '7'], ['parlament', 'Sejm i Senat', 'S'], ['rzad', 'Rząd', '8'], ['samorzad', 'Samorząd', 'W'], ['ustroj', 'Ustrój', 'U'], ['ludzie', 'Ludzie', 'L'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
+  ['partie', 'Partie i rozmowy', '7'], ['parlament', 'Sejm i Senat', 'S'], ['rzad', 'Rząd', '8'], ['samorzad', 'Samorząd', 'W'], ['unia', 'Unia', 'E'], ['ustroj', 'Ustrój', 'U'], ['ludzie', 'Ludzie', 'L'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
 ];
-const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, parlament: Parlament, rzad: Rzad, samorzad: Samorzad, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
+const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, parlament: Parlament, rzad: Rzad, samorzad: Samorzad, unia: Unia, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
 
 export function App() {
   const [sl, ustawSl] = useState<Slowniki | null>(null);
@@ -65,11 +66,11 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   }, []);
   const rob = useCallback<Kontekst['rob']>(async (m, ...d) => {
     const x = await zablokuj(async () => {
-      if (m === 'glosujTeraz') ustawDymek(null);
+      if (m === 'glosujTeraz' || m === 'glosujUE') ustawDymek(null);
       const r = await wolaj(m, ...d);
       const { odpowiedz: o } = r;
       const odp: Odp = { ok: o.ok, tekst: o.ok ? o.opis : o.powod, ...(o.powody ? { powody: o.powody } : {}), nowe: r.nowe };
-      const wSali = m === 'glosujTeraz' || m === 'expose';
+      const wSali = m === 'glosujTeraz' || m === 'glosujUE' || m === 'expose';
       // Wota, wybory marszałka i inne głosowania wywołane decyzją gracza od razu widać na sali
       if (!wSali && r.nowe.length && transmisje !== 'nigdy') ustawSale((x) => x ?? { relacje: r.nowe.map((y) => y.id), koniec: null });
       if (m === 'decyzja') {

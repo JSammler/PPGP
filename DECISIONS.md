@@ -68,3 +68,20 @@
 | 64 | 2026-12-25 | Marszałkowie, starostowie, prezydenci miast i wojewodowie są zmyśleni; prawdziwa jest partia, w miastach także płeć, wiek i liczba kadencji | Ta sama zasada co w decyzji 54 |
 | 65 | 2026-12-25 | Polityk obejmujący miasto lub urząd wojewody oddaje mandat w parlamencie | Tych funkcji nie łączy się z mandatem |
 | 66 | 2026-12-25 | Stan zapisu ma numer 4; starsze zapisy nie są przenoszone | Brakuje w nich zarządu, raportów i samorządu |
+| 67 | 2026-12-25 | (użytkownik) Głosowania na żywo w Sejmie, Senacie i komisjach; Sejm jest najważniejszym miejscem między wyborami | Gracz wchodzi na salę przed końcem tygodnia. Wynik jest taki sam jak wtedy, gdy głosowanie odbywa się bez niego; pilnuje tego test |
+| 68 | 2026-12-25 | (użytkownik) Sala jak w rzeczywistości: marszałek na górze, rząd obok w ławach, komisja przy jednym stole, prezydent na galerii | Schemat, nie plan budynku. W ławach siedzi tylu posłów, ilu nie zajmuje miejsca w rządzie albo prezydium; senator w rządzie jest widoczny w obu miejscach |
+| 69 | 2026-12-25 | Budżet: dochody, wydatki i deficyt w kilku pozycjach, głosowany co roku; budżet na 2027 r. na starcie to ZAŁOŻENIE | Pełna klasyfikacja budżetowa nie dałaby decyzji, tylko tabelę |
+| 70 | 2026-12-25 | Exposé i wystąpienia z mównicy działają słabiej, gdy są zbyt częste | Inaczej najlepszą taktyką byłoby przemawiać co tydzień |
+| 71 | 2026-12-25 | Mniejszy wspólny błąd sondaży i łagodniejsza kara za ryzyko progu | Uwagi gracza: wyniki zbyt odbiegały od sondaży, a mała partia wpadała w spiralę spadków |
+| 72 | 2026-12-25 | Prezydent i jego kancelaria są zmyśleni; prawdziwe są obóz, data objęcia urzędu i nazwy stanowisk | Ta sama zasada co w decyzji 54 |
+| 73 | 2026-12-25 | Akty unijne, dyrektywy i szczyty są zmyślone, a procedury prawdziwe | Akty przyjęte po 1.01.2027 i tak nie istnieją; prawdziwe tytuły sugerowałyby, że gra je opisuje |
+| 74 | 2026-12-25 | Na starcie dwie dyrektywy czekają na wdrożenie, a kilka aktów jest w toku | ZAŁOŻENIE: bez tego Unia ożywałaby dopiero po roku gry |
+| 75 | 2026-12-25 | Kroki postępowania naruszeniowego idą w grze szybciej niż w rzeczywistości | Od terminu do kar mija około 60 tygodni; prawdziwe sprawy trwają kilka lat i skutek wypadałby poza kadencją |
+| 76 | 2026-12-25 | Praworządność to jedna liczba 0-100, na starcie 58; zmieniają ją tylko uchwalone zmiany ustroju i dwa programy | ZAŁOŻENIE. Próg 40 uruchamia Komisję, 50 odblokowuje pieniądze. O zamrożeniu głosują państwa, nie wskaźnik |
+| 77 | 2026-12-25 | Fundusze: 70 mld zł rocznie i 8% wpływu na dochody samorządów | ZAŁOŻENIE. Dokładnych danych nie pobrano, bo strony Rady i Komisji odrzucają połączenia |
+| 78 | 2026-12-25 | Grupa najdalsza od reszty Parlamentu nie dostaje stanowisk (średnia odległość ponad 2,4) | Odtwarza praktykę większości bez wpisywania nazw grup w kod; gdy układ sił się zmieni, zmieni się i to |
+| 79 | 2026-12-25 | Posłowie do PE z Rozwoju Plus: 0 na starcie | Brak danych, kto przeszedł po rozłamie; nie zgadujemy |
+| 80 | 2026-12-25 | Ustawy wdrażającej dyrektywę nie można uchylić, dopóki obowiązuje | Inaczej dałoby się wdrożyć ją na tydzień i uniknąć kar |
+| 81 | 2026-12-25 | Za zamrożone fundusze płacą partie rządzące według udziału w rządzie | Test trzech poziomów pokazał, że bez tego rząd tracił ocenę, ale nie wyborców |
+| 82 | 2026-12-25 | Przy szukaniu koalicji mandaty i odległości programowe liczone są raz | Najwolniejszy tydzień skrócił się z 1,1 s do 0,3 s; wyniki bez zmian |
+| 83 | 2026-12-25 | Stan zapisu ma numer 6; starsze zapisy nie są przenoszone | Brakuje w nich Unii, budżetu i kancelarii |

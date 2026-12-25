@@ -97,6 +97,13 @@ Skróty: USG, USP, USW to ustawy o samorządzie gminnym (Dz.U. 2026 poz. 662), p
 - Ustawa o finansach publicznych (Dz.U. 2026 poz. 1447): budżet do 31 stycznia (239-240), program naprawczy do 3 lat (240a), limit spłat (243). W grze limit jest uproszczony.
 - Ustawa o wojewodzie (Dz.U. 2025 poz. 428): powołuje i odwołuje premier (6), nadzór nad samorządem (12).
 
+### Użyte w etapach 6b i 7
+- Konstytucja: budżet przedłożony do 30 września (222), skrócenie kadencji, gdy ustawa budżetowa nie trafi do podpisu w 4 miesiące (225), exposé i wotum zaufania w 14 dni (154).
+- Traktaty w brzmieniu z Lizbony (Dz.U. 2009 nr 203 poz. 1569): większość w Radzie 55% państw i 65% ludności, mniejszość blokująca co najmniej 4 państwa (16 TUE, 238 TFUE), wstrzymanie się nie przeszkadza jednomyślności (238 TFUE), Rada Europejska (15 TUE), Komisja i komisarze (17 TUE), naruszenia (258-260 TFUE), nadmierny deficyt (126 TFUE).
+- Grupa w Parlamencie: 23 posłów z co najmniej jednej czwartej państw, czyli 7. Liczby podał gracz; regulaminu Parlamentu nie pobrano.
+- Kodeks wyborczy: 53 mandaty dzielone w kraju metodą D'Hondta, potem między okręgi metodą Hare'a-Niemeyera, próg 5%.
+- Mechanizm warunkowości (rozporządzenie 2020/2092): większość kwalifikowana w Radzie. Tekstu nie pobrano, bo EUR-Lex jest zablokowany; kroki w grze są uproszczone.
+
 ## Trzy ustawy czekające na prezydenta
 
 Termin liczony jako 21 dni od przekazania.
