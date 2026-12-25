@@ -165,3 +165,12 @@ Próby bez udziału gracza:
 KO traci średnio najwięcej, bo jest partią premiera, a rządzenie w modelu kosztuje poparcie każdą partię.
 
 Ograniczenia: brak efektu pokoleń (młodzi nie przenoszą poglądów w starszy wiek), ruch między województwami jest stały, a grupy społeczne nie mają własnych organizacji ani liderów.
+
+## 9. Parlament i rząd (etap 5)
+Wszystkie siły poniżej to ZAŁOŻENIA dobrane tak, żeby głosowania i koalicje wyglądały podobnie do rzeczywistych. Skład klubów na starcie jest ZMIERZONY (API Sejmu).
+- **Głos klubu**: zgodność projektu z linią partii, korzyść dla jej wyborców, stosunek do rządu, relacja z wnioskodawcą, umowa koalicyjna, długi wdzięczności. Suma powyżej progu to głos za, poniżej przeciw, pośrodku wstrzymanie się.
+- **Poseł** może się wyłamać. Szansa zależy od lojalności, własnych poglądów i dyscypliny. Punkt odniesienia: zgodność klubów 96-99,8% i obecność 81-94% w głosowaniach Sejmu X kadencji.
+- **Tempo prac**: mediany z Sejmu X kadencji: projekt rządowy 43 dni, poselski 138, obywatelski 361, senacki 105.
+- **Koalicja**: różnica programów, relacje, umiejętności kandydata, podział ministerstw i postulaty. Dwie największe partie o odległych programach mają dodatkową karę. Skłonność do kompromisu rośnie z każdym nieudanym krokiem.
+- **Minister** z kompetencjami powyżej 30 co tydzień zmniejsza problem wybrany jako priorytet, proporcjonalnie do wagi resortu.
+- **Ustrój**: uchwalona zmiana dopisuje nową wersję reguły, z której korzysta ten sam kod, co przy wyborach historycznych.

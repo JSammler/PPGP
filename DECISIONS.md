@@ -48,3 +48,13 @@
 | 44 | 2026-12-25 | Skutki przy decyzjach opisane znakami +, −, ± i • zamiast strzałek | Strzałka w górę przy narastającym problemie wyglądała na dobrą wiadomość |
 | 45 | 2026-12-25 | Programy rządu w etapie 4 uchwala koalicja bez głosowania w Sejmie | Głosowania, ministerstwa i komisje to etap 5 |
 | 46 | 2026-12-25 | Aplikacja nie łączy się z siecią | Gra działa bez internetu; słowniki i aktualizacje Electrona są wyłączone |
+| 47 | 2026-12-25 | Karta decyzji pojawia się tylko, gdy głos gracza może coś zmienić albo sprawa dotyczy jego partii | Inaczej każde z setek głosowań przerywałoby grę |
+| 48 | 2026-12-25 | Rutynowe działania kampanijne wykonuje sztab według stałego planu | Uwaga gracza po etapie 4: od stycznia do września gra zamieniała się w klikanie |
+| 49 | 2026-12-25 | O głosie klubu decyduje suma: linia, interes wyborców, stosunek do rządu, relacje, umowy i długi; gracz widzi powody | Wymaganie gracza: głosy mają wynikać z linii i interesu |
+| 50 | 2026-12-25 | Po wygaśnięciu kadencji gra zaczyna nową bez ograniczenia liczby kadencji | Zmiany ustroju i wzrost małej partii mają sens tylko w długiej grze |
+| 51 | 2026-12-25 | Dwie największe partie o odległych programach mają dodatkową karę za wspólny rząd | Bez niej partie głównego sporu tworzyły koalicję po pierwszej ofercie |
+| 52 | 2026-12-25 | Kolejna próba utworzenia rządu zwiększa skłonność do kompromisu | Bez tego połowa gier zaczynała się od powtórki wyborów |
+| 53 | 2026-12-25 | Zmiana ordynacji uchwalona na mniej niż pół roku przed wyborami działa od następnej kadencji | Trybunał Konstytucyjny, K 31/06: cisza ustawodawcza |
+| 54 | 2026-12-25 | Wszyscy posłowie, senatorowie i ministrowie są zmyśleni, także ich życiorysy | Nie przypisujemy prawdziwym osobom zmyślonych czynów |
+| 55 | 2026-12-25 | Stan zapisu ma numer 2; zapisy z etapu 4 nie są przenoszone | Brakuje w nich parlamentu, ludzi i rządu, a odtworzenie dałoby inną grę |
+| 56 | 2026-12-25 | Projekt nowej Konstytucji musi rozstrzygać co najmniej 6 spraw, zmiana najwyżej 5 | ZAŁOŻENIE gry, nie przepis: oddziela nowelizację od nowej ustawy zasadniczej |

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Info, uzyjGry } from '../czesci.tsx';
+import { Info, Karta, uzyjGry } from '../czesci.tsx';
 import { CECHA, DNI, ile, koszt, zl } from '../format.ts';
 import type { Widok } from '../../../engine/src/index.ts';
 
@@ -44,10 +44,20 @@ function KartaAkcji({ a }: { a: Akcja }) {
     {a.przeszkoda && <p className="powod">{a.przeszkoda}</p>}
   </form>;
 }
+/** Stałe zlecenie: rutynę wykonuje sztab, lider zajmuje się polityką. */
+function PlanSztabu() {
+  const { v, sl, rob, zajete } = uzyjGry();
+  const [budzet, ustaw] = useState(v.plan.budzet);
+  const zapisz = (id: string, b: number): void => { if (id !== v.plan.id || b !== v.plan.budzet) void rob('plan', { id, budzet: b }); };
+  return <Karta tytul="Stały plan sztabu" dodatek={<Info>Co tydzień sztab sam wykonuje zadania z planu, których nie musi pilnować lider. Rejestracji i podpisów pilnuje zawsze. Pozostałe działania zlecasz ręcznie.</Info>}>
+    <div className="opcje">{sl.plany.map((p) => <button key={p.id} type="button" aria-pressed={v.plan.id === p.id} disabled={zajete} onClick={() => zapisz(p.id, budzet)}><b>{p.nazwa}</b><span>{p.opis}</span></button>)}</div>
+    <label className="wiersz odstep">Najwyżej na {v.dzienna ? 'turę' : 'tydzień'}: <b>{zl(budzet)}</b> <input type="range" min={0} max={2_000_000} step={20_000} value={budzet} onChange={(e) => ustaw(Number(e.target.value))} onPointerUp={() => zapisz(v.plan.id, budzet)} onKeyUp={() => zapisz(v.plan.id, budzet)} onBlur={() => zapisz(v.plan.id, budzet)} /></label></Karta>;
+}
 export function Dzialania() {
   const { v } = uzyjGry();
   return <><h1>Działania</h1>
     {v.faza === 'kampania' && <p className="wstep">Wydatki kampanijne: <b>{zl(v.moja.wydatkiKampanii)}</b> z dozwolonych {zl(v.moja.limitWydatkow)}. <Info nazwa="Skąd limit">Limit wynika z Kodeksu wyborczego: stawka za każdego wyborcę w okręgach, w których komitet wystawia kandydatów.</Info></p>}
+    <PlanSztabu />
     {GRUPY.map(([n, opis, id]) => <section key={n} className="grupa-akcji"><h2>{n}</h2><p className="drobne">{opis}</p><div className="siatka-akcji">{id.map((x) => <KartaAkcji key={x} a={v.akcje.find((a) => a.id === x)!} />)}</div></section>)}
   </>;
 }

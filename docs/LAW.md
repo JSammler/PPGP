@@ -80,6 +80,13 @@ Skróty: USG, USP, USW to ustawy o samorządzie gminnym (Dz.U. 2026 poz. 662), p
 
 **Już uchwalona zmiana:** Dz.U. 2026 poz. 178 wprowadza od **18 lutego 2027** nowy sposób popierania list i kandydatów (KW 210, 265). Poprzedni stosuje się do wyborów zarządzonych wcześniej.
 
+### Użyte w etapie 5
+- Regulamin Sejmu (MP 2026 poz. 573): klub od 15 posłów, koło od 3 (art. 8); marszałek i wicemarszałkowie (art. 10a); projekty i komisje (art. 18, 32, 37). Zmiany z 2026 r. ogłoszone później nie są sprawdzone.
+- Komisja śledcza: Dz.U. 2016 poz. 1024.
+- Konstytucja: skład i kadencja izb (art. 96-99, 103, 109), komisje śledcze (111), projekty i tok ustaw (118-123), prezydent, wybory i referendum (125, 127), powołanie rządu (154, 155), wota (158-162), dług publiczny (216), zmiana Konstytucji (235).
+- Weto odrzuca Sejm większością 3/5 głosów. Ustawy uznanej przez Trybunał za zgodną z Konstytucją prezydent musi podpisać.
+- Trybunał Konstytucyjny, K 31/06: istotnych zmian prawa wyborczego nie wprowadza się w ostatnich sześciu miesiącach przed wyborami.
+
 ## Trzy ustawy czekające na prezydenta
 
 Termin liczony jako 21 dni od przekazania.

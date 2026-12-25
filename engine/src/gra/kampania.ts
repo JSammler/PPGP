@@ -144,11 +144,14 @@ export const komitety = (w: Swiat, s: StanGry): KomitetWyborczy[] => {
 /** Lista kandydatów w okręgu: ilu ludzi partia jest w stanie wystawić. */
 export function zgloszenia(w: Swiat, s: StanGry, czlonkowie: readonly Partia[]): Zgloszenie[] {
   const { kandydaciBaza, kandydaciStruktury } = w.t.parametry;
+  const { minUdzialPlci } = w.ordynacjaList(s).lista;
   const ludzi = czlonkowie.reduce((a, p) => a + kandydaciBaza + kandydaciStruktury * wielkoscStruktur(p) + p.czlonkowie / 12, 0);
   const wszystkie = [...w.okregi(s).values()].reduce((a, b) => a + b, 0);
   return [...w.okregi(s)].map(([okreg, mandaty]) => {
-    const n = Math.min(2 * mandaty, Math.floor((ludzi * mandaty) / wszystkie));
-    const kobiety = Math.ceil(n * 0.42);
+    const chetni = Math.min(2 * mandaty, Math.floor((ludzi * mandaty) / wszystkie));
+    // Przy pełnym parytecie lista musi mieć parzystą długość
+    const n = minUdzialPlci >= 50 ? chetni - (chetni % 2) : chetni;
+    const kobiety = Math.ceil(n * Math.max(0.42, minUdzialPlci / 100));
     return { okreg, podpisy: Math.max(...czlonkowie.map((p) => p.podpisy[okreg] ?? 0)), kobiety, mezczyzni: n - kobiety };
   });
 }

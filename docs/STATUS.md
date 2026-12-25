@@ -1,6 +1,6 @@
 # Status
 
-**Etap 4 (pierwsza grywalna wersja): gotowy, czeka na akceptację.** Można przejść grę od 1 stycznia 2027 r. do nocy wyborczej, istniejącą albo własną partią.
+**Etap 5 (Sejm, Senat, rząd, Konstytucja): gotowy, czeka na akceptację.** Po wyborach zaczyna się nowa kadencja i gra toczy się dalej, w rządzie albo w opozycji. Zapisy z etapu 4 nie działają w tej wersji.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - Plan i ryzyka: `docs/PLAN.md`
@@ -62,15 +62,24 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
 
+## Co sprawdzono w etapie 5
+- Testy: 209 silnika i sesji, 57 danych, 45 kontroli danych. Każda droga powołania rządu ma własny test: trzy kroki, konstruktywne wotum nieufności, rząd mniejszościowy, nowe wybory po trzech porażkach.
+- Zmiana Konstytucji i nowa Konstytucja przechodzą drogę od projektu do ogłoszenia, także z referendum. Po każdej z 16 zmian ordynacji rozgrywane są pełne wybory.
+- 140 ustaw i 15 rozporządzeń, 33 linie ideowe, 45 zmian ustroju, 31 komisji Sejmu i 16 Senatu, 87 wydarzeń, 40 fal społecznych.
+- W 24 grach po dwie kadencje trzy próby powołania rządu zawiodły 6 razy.
+
+### Czy mała partia może dojść do 20%?
+Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wyborach do 12% (49 mandatów), chwilowe poparcie do 16-20%, ale część gier kończy się na 2-7%. Program był uproszczony: nie prowadził rozmów w Sejmie, a cechy jego lidera rosły z czasem. 20% w wyborach nie padło w żadnej próbie. Strojenie w etapie 9.
+
 ## Czego brakuje
-- Po wyborach gra się kończy. Rozmowy o rządzie, Sejm i Senat, ustawy, ministerstwa, komisje, marszałkowie, wotum nieufności i Konstytucja: etap 5.
-- Programy rządu przechodzą bez głosowania w Sejmie: do zmiany w etapie 5.
-- Przemówienie lidera w wieczór wyborczy: etap 5, razem z rozmowami o rządzie.
+- Ustawa budżetowa: jest limit wydatków na programy, nie ma corocznego głosowania nad budżetem.
+- Poprawki do ustaw: gracz może projekt złagodzić, ale nie pisze własnych poprawek.
+- Rozprawy komisji śledczej i jawne przesłuchania są opisane skrótowo, jako decyzje.
+- Samorząd: etap 6. Unia Europejska, budżet UE i zasady głosowania w Radzie: etap 7.
 - Młodzieżówka, biuro prasowe, eksperci i frakcje w partii: etap 8.
-- Wydarzeń jest 49; w dłuższej grze zaczną się powtarzać. Rozbudowa w etapie 8.
 - Instalator dla Windows. Aplikację sprawdzono na Linuksie, na Windows jeszcze nie.
 - Siła lidera, rządu, gospodarki i kampanii to założenia; strojenie w etapie 9.
-- Budżet UE, fundusze dla Polski i zasady głosowania w Radzie: etap 7.
+- Regulamin Sejmu sprawdzono w tekście z obwieszczenia MP 2026 poz. 573; późniejszych zmian z 2026 r. (poz. 665, 901, 925, 1175, 1215) jeszcze nie.
 - Zmiana mandatów według druku 2704: jest wzór na mandaty okręgów, reguła dojdzie, gdy ustawa zostanie podpisana.
 
 ## Otwarte
@@ -79,4 +88,4 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 - Sondaże i dane miesięczne odświeżyć po 1.01.2027, żeby start odpowiadał zamrożonej dacie.
 
 ## Następny krok
-Etap 5 (Sejm, Senat, rząd, ustawy, koalicje, Konstytucja) po akceptacji.
+Etap 6 (samorząd) po akceptacji.

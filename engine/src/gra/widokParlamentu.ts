@@ -53,7 +53,7 @@ export function katalogProjektow(w: Swiat, s: StanGry, rodzaj: Druk['rodzaj']) {
     const klub = (p: string): Stanowisko => ocenaDruku(w, s, czesc, p);
     const wiekszosc = wymaganaWiekszosc(w, s, { rodzaj, etap: 'czytanie' });
     const r = prognozaGlosowania(w, s, { izba: 0, wiekszosc, klub, rzad: zdanieRzadu(s, klub) });
-    return { za: r.za, potrzeba: r.potrzeba, chetni: kluby(w, s, 0).filter((p) => p !== ja && klub(p).glos === 'za'), ocena: Math.round(10 * (ocenaDruku(w, s, { ...czesc, kto: '', tryb: 'obywatelski' }, ja).wynik)) / 10 };
+    return { za: r.za, przeciw: r.przeciw, potrzeba: r.potrzeba, chetni: kluby(w, s, 0).filter((p) => p !== ja && klub(p).glos === 'za'), ocena: Math.round(10 * (ocenaDruku(w, s, { ...czesc, kto: '', tryb: 'obywatelski' }, ja).wynik)) / 10 };
   };
   const tryby = rodzaj === 'konstytucja' ? ['poselski', 'drugiej-izby'] as const : ['poselski', 'obywatelski', 'drugiej-izby'] as const;
   const opis = (id: string) => ({ przeszkody: Object.fromEntries(tryby.map((tryb) => [tryb, przeszkodaProjektu(w, s, ja, { rodzaj, tresc: [id], tryb })])) as Partial<Record<Druk['tryb'], string | null>>, ...prognoza({ rodzaj, tresc: [id], tryb: 'poselski' }) });

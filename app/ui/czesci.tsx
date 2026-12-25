@@ -1,17 +1,20 @@
 /** Małe wspólne elementy. */
 import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Slowniki, Widok, Wskazowka } from '../../engine/src/index.ts';
-import type { Metoda, Argument } from '../wspolne/sesja.ts';
+import type { Metoda, Argument, Wynik } from '../wspolne/sesja.ts';
+import { wolaj } from './klient.ts';
 import { ZNAK } from './format.ts';
 
-export type Ekran = 'pulpit' | 'dzialania' | 'partia' | 'mapa' | 'sondaze' | 'spoleczenstwo' | 'partie' | 'rzad' | 'media' | 'kronika' | 'pomoc';
-export type Rozkaz = Extract<Metoda, 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program'>;
+export type Ekran = 'pulpit' | 'dzialania' | 'partia' | 'mapa' | 'sondaze' | 'spoleczenstwo' | 'partie' | 'parlament' | 'rzad' | 'ustroj' | 'ludzie' | 'media' | 'kronika' | 'pomoc';
+export type Rozkaz = Extract<Metoda, 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program' | 'sprawa' | 'plan' | 'projekt' | 'stanowisko' | 'dyscyplina' | 'przekonaj' | 'tempo' | 'wycofaj' | 'zapros' | 'wotum' | 'nieufnosc' | 'odwolajMinistra' | 'minister' | 'priorytet' | 'rzadowe' | 'marszalek' | 'sledcza' | 'przemow'>;
 export interface Powod { tekst: string; za: boolean }
 export interface Odp { ok: boolean; tekst: string; powody?: Powod[] }
 export interface Kontekst {
   v: Widok; sl: Slowniki; idz: (e: Ekran) => void; zajete: boolean;
   /** Wykonuje rozkaz gracza, odświeża widok i pokazuje odpowiedź. */
   rob: <M extends Rozkaz>(m: M, ...d: Argument<M> extends undefined ? [] : [Argument<M>]) => Promise<Odp>;
+  /** Otwiera życiorys. */
+  osoba: (id: string) => void;
   /** Odpowiedzi na decyzje podjęte w tej turze. */
   decyzje: { tytul: string; wybor: string; opis: string }[];
 }
@@ -19,6 +22,29 @@ export const Gra = createContext<Kontekst | null>(null);
 export const uzyjGry = (): Kontekst => useContext(Gra)!;
 export type PartiaWidok = Widok['partie'][number];
 export const uzyjPartii = (): ((id: string) => PartiaWidok | undefined) => { const { v } = uzyjGry(); return (id) => v.partie.find((p) => p.id === id); };
+
+/** Dane liczone na żądanie: odświeżają się po każdej zmianie stanu gry. undefined = jeszcze się wczytują. */
+export function uzyjDanych<M extends Metoda>(m: M, ...d: Argument<M> extends undefined ? [] : [Argument<M>]): Wynik<M> | undefined {
+  const { v } = uzyjGry();
+  const klucz = JSON.stringify(d);
+  const [x, ustaw] = useState<{ klucz: string; dane: Wynik<M> }>();
+  useEffect(() => {
+    let aktualne = true;
+    void wolaj(m, ...d).then((dane) => { if (aktualne) ustaw({ klucz, dane }); });
+    return () => { aktualne = false; };
+    // Argumenty porównujemy po treści
+  }, [m, klucz, v]);
+  return x?.klucz === klucz ? x.dane : undefined;
+}
+export function Czlowiek({ id, nazwa, partia }: { id: string; nazwa: string; partia: string }) {
+  const { osoba } = uzyjGry();
+  const p = uzyjPartii()(partia);
+  return <span className="czlowiek"><Kropka kolor={p?.kolor ?? '#888'} /><button type="button" className="lacze" onClick={() => osoba(id)}>{nazwa}</button>{p && !p.zbiorcza && <small> ({p.skrot})</small>}</span>;
+}
+export const Stan = ({ tytul }: { tytul: string }) => <><h1>{tytul}</h1><p aria-busy>Wczytuję…</p></>;
+export function Zakladki({ lista, wybrana, wybierz }: { lista: readonly (readonly [string, string])[]; wybrana: string; wybierz: (id: string) => void }) {
+  return <div className="zakladki" role="group" aria-label="Widok">{lista.map(([id, n]) => <button key={id} type="button" aria-pressed={wybrana === id} onClick={() => wybierz(id)}>{n}</button>)}</div>;
+}
 
 export function Karta({ tytul, dodatek, children, klasa = '', poziom = 2 }: { tytul?: ReactNode; dodatek?: ReactNode; children: ReactNode; klasa?: string; poziom?: 2 | 3 }) {
   const H = `h${poziom}` as 'h2';

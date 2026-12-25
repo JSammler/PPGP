@@ -993,5 +993,315 @@
   ],
   "ruch": "socjaldemokracja",
   "wyklucza": []
+ },
+ {
+  "id": "chlod_unijny",
+  "nazwa": "Znużenie dyplomacją",
+  "opis": "Ludzie chcą, żeby politycy zajęli się wreszcie sprawami w kraju.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   20,
+   50
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "obronnosc",
+    "delta": -8.0
+   },
+   {
+    "co": "opinia",
+    "os": "ukraina",
+    "delta": -0.25
+   },
+   {
+    "co": "uwaga",
+    "id": "ceny",
+    "delta": 8.0
+   }
+  ],
+  "wyklucza": []
+ },
+ {
+  "id": "oszczedni",
+  "nazwa": "Moda na oszczędzanie",
+  "opis": "Państwo ma wydawać mniej, tak jak domowe budżety.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "gospodarka",
+    "delta": 0.45
+   },
+   {
+    "co": "uwaga",
+    "id": "finanse",
+    "delta": 14.0
+   }
+  ],
+  "wyklucza": [
+   "powrot_panstwa",
+   "hojne_panstwo"
+  ]
+ },
+ {
+  "id": "hojne_panstwo",
+  "nazwa": "„Państwo ma pomagać”",
+  "opis": "Po trudnych miesiącach rośnie oczekiwanie wsparcia.",
+  "szansaRoczna": 0.2,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [
+   {
+    "pole": "problem.ceny",
+    "op": ">=",
+    "wartosc": 45
+   }
+  ],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "gospodarka",
+    "delta": -0.45
+   },
+   {
+    "co": "uwaga",
+    "id": "finanse",
+    "delta": -6.0
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": -3.0
+   }
+  ],
+  "wyklucza": [
+   "wolny_rynek",
+   "oszczedni"
+  ]
+ },
+ {
+  "id": "glod_mieszkan",
+  "nazwa": "Pokolenie bez kluczy",
+  "opis": "Trzydziestolatki wracają do rodziców. Mieszkania wchodzą do każdej rozmowy.",
+  "szansaRoczna": 0.25,
+  "tygodnie": [
+   26,
+   70
+  ],
+  "warunki": [
+   {
+    "pole": "problem.mieszkania",
+    "op": ">=",
+    "wartosc": 50
+   }
+  ],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "mieszkania",
+    "delta": 16.0
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -4.0
+   },
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": -5.0
+   },
+   {
+    "co": "antysystem",
+    "delta": 3.0
+   }
+  ],
+  "wyklucza": []
+ },
+ {
+  "id": "troska_zdrowie",
+  "nazwa": "Kolejki na ustach wszystkich",
+  "opis": "Prawie każdy zna kogoś, kto czeka na badanie.",
+  "szansaRoczna": 0.25,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [
+   {
+    "pole": "problem.zdrowie",
+    "op": ">=",
+    "wartosc": 50
+   }
+  ],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "zdrowie",
+    "delta": 16.0
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": -3.0
+   }
+  ],
+  "wyklucza": []
+ },
+ {
+  "id": "szkola_od_nowa",
+  "nazwa": "Spór o szkołę",
+  "opis": "Rodzice, nauczyciele i uczniowie mają trzy różne pomysły na edukację.",
+  "szansaRoczna": 0.25,
+  "tygodnie": [
+   20,
+   52
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "edukacja",
+    "delta": 15.0
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": -2.0
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 2.0
+   }
+  ],
+  "wyklucza": []
+ },
+ {
+  "id": "znuzenie_rzadem",
+  "nazwa": "Zmęczenie rządzącymi",
+  "opis": "Te same twarze, te same obietnice. Ludzie rozglądają się za zmianą.",
+  "szansaRoczna": 0.5,
+  "tygodnie": [
+   20,
+   60
+  ],
+  "warunki": [
+   {
+    "pole": "rzad.ocena",
+    "op": "<=",
+    "wartosc": 44
+   }
+  ],
+  "skutki": [
+   {
+    "co": "rzad",
+    "delta": -5.0
+   },
+   {
+    "co": "antysystem",
+    "delta": 3.0
+   }
+  ],
+  "wyklucza": [
+   "kredyt_zaufania"
+  ]
+ },
+ {
+  "id": "kredyt_zaufania",
+  "nazwa": "Kredyt zaufania",
+  "opis": "Rządzącym wybacza się więcej niż zwykle.",
+  "szansaRoczna": 0.5,
+  "tygodnie": [
+   15,
+   40
+  ],
+  "warunki": [
+   {
+    "pole": "rzad.ocena",
+    "op": ">=",
+    "wartosc": 55
+   }
+  ],
+  "skutki": [
+   {
+    "co": "rzad",
+    "delta": 4.0
+   },
+   {
+    "co": "antysystem",
+    "delta": -2.0
+   }
+  ],
+  "wyklucza": [
+   "znuzenie_rzadem"
+  ]
+ },
+ {
+  "id": "spokoj_sasiedzki",
+  "nazwa": "Powrót do sąsiadów",
+  "opis": "Kluby, chóry i ogródki. Ludzie wolą działać blisko domu niż kłócić się w sieci.",
+  "szansaRoczna": 0.18,
+  "tygodnie": [
+   26,
+   60
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": -5.0
+   },
+   {
+    "co": "antysystem",
+    "delta": -2.0
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 3.0
+   }
+  ],
+  "wyklucza": [
+   "polaryzacja_rosnie"
+  ]
+ },
+ {
+  "id": "cyfrowa_nieufnosc",
+  "nazwa": "Nieufność wobec ekranów",
+  "opis": "Po serii fałszywych nagrań ludzie mniej wierzą w to, co widzą.",
+  "szansaRoczna": 0.22,
+  "tygodnie": [
+   20,
+   52
+  ],
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "technologia",
+    "delta": 14.0
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 2.0
+   },
+   {
+    "co": "antysystem",
+    "delta": 2.0
+   }
+  ],
+  "wyklucza": [
+   "optymizm_techno"
+  ]
  }
 ]

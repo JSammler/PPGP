@@ -8,8 +8,8 @@ import { dataDluga, dziesiate, ile, liczba, MANDATY, procent, setne, zl } from '
 
 const zegar = (k: number, n: number): string => { const min = 21 * 60 + Math.round((k / n) * 660); return `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`; };
 
-export function Wieczor({ zamknij, menu }: { zamknij: () => void; menu: () => void }) {
-  const { v, sl } = uzyjGry();
+export function Wieczor({ zamknij, dalej, menu }: { zamknij: () => void; dalej: () => void; menu: () => void }) {
+  const { v, sl, rob, zajete } = uzyjGry();
   const partia = uzyjPartii();
   const [d, ustawD] = useState<DaneWieczoru | null>(null);
   const [k, ustawK] = useState(0);
@@ -43,6 +43,7 @@ export function Wieczor({ zamknij, menu }: { zamknij: () => void; menu: () => vo
   const senat = new Map<string, number>();
   for (const j of w.jednomandatowe) if ((d.rozstrzygniete[j.okreg] ?? 999) <= k) senat.set(j.zwyciezca, (senat.get(j.zwyciezca) ?? 0) + 1);
   const senatorowie = [...senat].sort((a, b) => b[1] - a[1]);
+  const polowa = Math.floor(w.jednomandatowe.length / 2) + 1;
   const wiekszosc = Math.floor(razem / 2) + 1;
   const kluby = ranking.filter((x) => x.mandaty > 0).sort((a, b) => b.mandaty - a.mandaty);
   const rzadzace = v.wybory.komitety.filter((x) => x.czlonkowie.some((id) => v.rzad.udzial[id])).map((x) => x.id);
@@ -50,7 +51,7 @@ export function Wieczor({ zamknij, menu }: { zamknij: () => void; menu: () => vo
   return <main className="wieczor">
     <header><div><p className="nadtytul">{dataDluga(w.data)}, {zegar(k, n)}</p><h1>{k === 0 ? 'Exit poll' : koniec ? 'Oficjalne wyniki' : `Policzono ${Math.round(100 * klatka.policzono)}% głosów`}</h1></div>
       <div className="wiersz">{!koniec && <><button type="button" className="glowny" onClick={() => ustawGre(!gra)}>{gra ? 'Zatrzymaj' : k ? 'Licz dalej' : 'Zacznij liczenie'}</button><button type="button" onClick={() => { ustawGre(false); ustawK(Math.min(n, k + 1)); }}>Krok</button><button type="button" onClick={() => { ustawGre(false); ustawK(n); }}>Do końca</button></>}
-        {koniec && <button type="button" onClick={() => ustawK(0)}>Od początku</button>}<button type="button" onClick={menu}>Menu</button><button type="button" className={koniec ? 'glowny' : ''} onClick={zamknij}>Przejdź do gry</button></div>
+        {koniec && <button type="button" onClick={() => ustawK(0)}>Od początku</button>}<button type="button" onClick={menu}>Menu</button><button type="button" onClick={zamknij}>Wróć do gry</button>{koniec && <button type="button" className="glowny" disabled={zajete} onClick={dalej}>Nowa kadencja</button>}</div>
       <progress max={n} value={k} aria-label="Postęp liczenia" /></header>
     <div className="trzy">
       <Karta tytul={v.izby.listy.nazwa} dodatek={<span className="drobne">{koniec ? `frekwencja ${dziesiate((100 * w.glosyWazne) / w.uprawnieni)}%` : k ? 'mandaty: prognoza ze spływających głosów' : 'mandaty: prognoza z exit poll'}</span>}>
@@ -60,14 +61,15 @@ export function Wieczor({ zamknij, menu }: { zamknij: () => void; menu: () => vo
       </Karta>
       <Karta tytul="Mapa zwycięzców"><Mapa nazwa="Zwycięzcy w powiatach, w których policzono głosy" jednostki={sl.jednostki} kolor={kolor} opis={opis} /><ul className="legenda">{[...new Set(w.glosy.map((_, i) => zwyciezca(i)))].map((id) => <li key={id}><Kropka kolor={komitet.get(id)!.kolor} />{nazwa(id)}</li>)}</ul></Karta>
       <Karta tytul={v.izby.jednomandatowe.nazwa} dodatek={<span className="drobne">rozstrzygnięte {klatka.jednomandatowe} ze {w.jednomandatowe.length}</span>}>
-        {senatorowie.length ? <Slupki opis="Mandaty w Senacie" max={Math.max(51, senatorowie[0]![1])} linia={{ ile: 51, tekst: 'większość, 51 mandatów' }} dane={senatorowie.map(([id, x]) => ({ id, nazwa: partia(id)!.skrot, kolor: partia(id)!.kolor, ile: x, tekst: String(x), mocny: id === v.gracz }))} /> : <p className="drobne">Okręgi rozstrzygają się dopiero po policzeniu wszystkich głosów. Exit poll nie obejmuje Senatu.</p>}
+        {senatorowie.length ? <Slupki opis="Mandaty w Senacie" max={Math.max(polowa, senatorowie[0]![1])} linia={{ ile: polowa, tekst: `większość, ${polowa} mandatów` }} dane={senatorowie.map(([id, x]) => ({ id, nazwa: partia(id)!.skrot, kolor: partia(id)!.kolor, ile: x, tekst: String(x), mocny: id === v.gracz }))} /> : <p className="drobne">Okręgi rozstrzygają się dopiero po policzeniu wszystkich głosów. Exit poll nie obejmuje Senatu.</p>}
         {koniec && <div className="podsumowanie"><h3>Twoja partia</h3>
           {moj ? <><p className="wielka-liczba">{moj.mandaty + moj.drugaIzba > 0 ? `${ile(moj.mandaty, MANDATY)} w Sejmie, ${moj.drugaIzba} w Senacie` : 'Bez mandatów'}</p>
             <p>{mojKomitet!.czlonkowie.length > 1 ? `Wspólna lista: ${setne(w.komitety.find((x) => x.id === mojKomitet!.id)!.procent)}%. Wkład Twojej partii to ok. ${dziesiate(moj.procentSzacowany)}% głosów.` : `Wynik: ${setne(moj.procentSzacowany)}% głosów.`}</p>
             <table><tbody><tr><th scope="row">Subwencja co roku</th><td className="l">{zl(moj.subwencja)}</td></tr><tr><th scope="row">Zwrot kosztów kampanii</th><td className="l">{zl(moj.zwrot)}</td></tr></tbody></table></> : <p>Partia nie zarejestrowała list i nie brała udziału w wyborach.</p>}
-          <p className="drobne">Tu kończy się obecna wersja gry. Rozmowy o rządzie i prace nowego parlamentu dojdą w następnym etapie.</p></div>}
+          </div>}
       </Karta>
     </div>
+    {koniec && <Karta tytul="Przemówienie w sztabie" klasa="wydarzenie">{v.przemowienie ? <p>{v.kronika.findLast((x) => x.tekst.startsWith('Noc wyborcza.'))?.tekst}</p> : <><p>Kamery czekają. Co powiesz zwolennikom i całemu krajowi?</p><div className="opcje">{sl.tony.map((t) => <button key={t.id} type="button" disabled={zajete} onClick={() => void rob('przemow', { ton: t.id })}><b>{t.nazwa}</b><span>{t.opis}</span></button>)}</div></>}</Karta>}
     {koniec && <Karta tytul="Pełne wyniki"><Tabela opis="Wyniki komitetów" glowka={['Komitet', 'Głosy', '%', 'Próg', 'Sejm', 'Senat', 'Exit poll']} wiersze={[...w.komitety].sort((a, b) => b.glosy - a.glosy).map((x) => [<span key="n"><Kropka kolor={komitet.get(x.id)!.kolor} />{komitet.get(x.id)!.nazwa}</span>, liczba(x.glosy), setne(x.procent), x.dopuszczony ? 'przekroczony' : 'pod progiem', x.mandaty, x.drugaIzba, dziesiate(100 * w.exitPoll[x.id]!)])} />
       <details><summary>Senat, okręg po okręgu</summary><Tabela opis="Zwycięzcy w okręgach senackich" glowka={['Okręg', 'Zwycięża', '% głosów']} wiersze={w.jednomandatowe.map((j) => [`Nr ${j.okreg}`, partia(j.zwyciezca)?.nazwa ?? j.zwyciezca, dziesiate(j.procent)])} /></details></Karta>}
   </main>;

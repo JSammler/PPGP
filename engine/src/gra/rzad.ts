@@ -53,7 +53,7 @@ function nacisk(s: StanGry): number {
   const p = s.rzad.proces;
   if (!p) return 0;
   const [a, b] = [s.archiwum.at(-1)?.data, s.archiwum.at(-2)?.data];
-  return 0.45 * (p.krok - 1) + (a && b && Date.parse(a) - Date.parse(b) < 365 * 86_400_000 ? 0.7 : 0);
+  return 0.7 * (p.krok - 1) + (a && b && Date.parse(a) - Date.parse(b) < 365 * 86_400_000 ? 0.7 : 0);
 }
 export interface Chec { wynik: number; powody: { tekst: string; za: boolean }[] }
 /** Czy partia wejdzie do rządu tworzonego przez `sklad[0]`. Bez oferty zakłada uczciwy podział. */
@@ -68,14 +68,20 @@ export function checKoalicji(w: Swiat, s: StanGry, id: string, sklad: readonly s
   const najdalsza = Math.max(0, ...inni.map((p) => roznicaPogladow(w, s, id, p)));
   let x = dodaj(1.15 - 0.85 * roznica, 'Programy da się pogodzić', 'Programy są zbyt odległe');
   x += dodaj(-Math.max(0, najdalsza - 1.9) * 1.4, '', 'Jeden z partnerów jest nie do przyjęcia');
+  // Dwie największe siły budują tożsamość na sporze ze sobą, więc wspólny rząd kosztuje je najwięcej
+  const izba = suma(m);
+  const duzy = (p: string): boolean => (m[p] ?? 0) >= 0.22 * izba;
+  x += dodaj(duzy(id) && inni.some((p) => duzy(p) && roznicaPogladow(w, s, id, p) > 1.6) ? -1 : 0, '', 'To nasz główny rywal: wyborcy by nie wybaczyli');
   x += dodaj(ogranicz(inni.reduce((a, p) => a + (partia(s, id).relacje[p] ?? 0), 0) / Math.max(1, inni.length) / 70, -1.1, 0.9), 'Dobre relacje', 'Złe relacje');
   x += dodaj(ogranicz((partia(s, szef).lider.cechy.negocjacje - 55) / 110, -0.3, 0.3), 'Kandydat na szefa rządu umie negocjować', 'Kandydat na szefa rządu nie umie negocjować');
   x += dodaj(nacisk(s), 'Nikt nie chce kolejnych wyborów', '');
   if (oferta) {
+    // Stanowiska pomagają niezdecydowanym, ale nie kupią partii, która nie chce tej koalicji
+    const gorna = x < -0.4 ? 0.45 : 1;
     const wagi = (t: readonly string[]): number => t.reduce((a, r) => a + znajdz(w.t.resorty, r, 'resort').waga, 0);
     const nalezne = wagi(w.t.resorty.map((r) => r.id)) * 0.9 * ((m[id] ?? 0) / Math.max(1, razem));
-    x += dodaj(ogranicz(1.3 * (wagi(oferta.teki) / Math.max(1, nalezne) - 1), -1.2, 0.5), 'Hojny podział stanowisk', 'Za mało ministerstw');
-    x += dodaj(ogranicz(0.28 * oferta.postulaty.length - 0.3, -0.3, 0.7), 'Nasze postulaty są w umowie', 'W umowie nie ma naszych postulatów');
+    x += dodaj(ogranicz(1.3 * (wagi(oferta.teki) / Math.max(1, nalezne) - 1), -1.2, 0.5 * gorna), 'Hojny podział stanowisk', 'Za mało ministerstw');
+    x += dodaj(ogranicz(0.28 * oferta.postulaty.length - 0.3, -0.3, 0.7 * gorna), 'Nasze postulaty są w umowie', 'W umowie nie ma naszych postulatów');
   }
   return { wynik: x, powody };
 }

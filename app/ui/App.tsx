@@ -12,6 +12,9 @@ import { EkranMapy } from './ekrany/EkranMapy.tsx';
 import { Sondaze } from './ekrany/Sondaze.tsx';
 import { Spoleczenstwo } from './ekrany/Spoleczenstwo.tsx';
 import { Partie } from './ekrany/Partie.tsx';
+import { Ludzie, OknoOsoby } from './ekrany/Ludzie.tsx';
+import { Parlament } from './ekrany/Parlament.tsx';
+import { Ustroj } from './ekrany/Ustroj.tsx';
 import { Rzad } from './ekrany/Rzad.tsx';
 import { Media } from './ekrany/Media.tsx';
 import { Kronika } from './ekrany/Kronika.tsx';
@@ -20,9 +23,9 @@ import { Wieczor } from './ekrany/Wieczor.tsx';
 
 const EKRANY: readonly [Ekran, string, string][] = [
   ['pulpit', 'Pulpit', '1'], ['dzialania', 'Działania', '2'], ['partia', 'Moja partia', '3'], ['mapa', 'Mapa', '4'], ['sondaze', 'Sondaże', '5'], ['spoleczenstwo', 'Społeczeństwo', '6'],
-  ['partie', 'Partie i rozmowy', '7'], ['rzad', 'Rząd', '8'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
+  ['partie', 'Partie i rozmowy', '7'], ['parlament', 'Sejm i Senat', 'S'], ['rzad', 'Rząd', '8'], ['ustroj', 'Ustrój', 'U'], ['ludzie', 'Ludzie', 'L'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
 ];
-const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, rzad: Rzad, media: Media, kronika: Kronika, pomoc: Pomoc };
+const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, parlament: Parlament, rzad: Rzad, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
 
 export function App() {
   const [sl, ustawSl] = useState<Slowniki | null>(null);
@@ -44,6 +47,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const [decyzje, ustawDecyzje] = useState<Kontekst['decyzje']>([]);
   const [pominiete, ustawPominiete] = useState(false);
   const [wieczor, ustawWieczor] = useState(v.faza === 'po');
+  const [czlowiek, ustawCzlowieka] = useState<string | null>(null);
   const blokada = useRef(false);
   const main = useRef<HTMLElement>(null);
 
@@ -64,6 +68,11 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
         const { klucz, opcja } = d[0] as { klucz: string; opcja: number };
         const w = v.wydarzenia.find((y) => y.klucz === klucz)!;
         ustawDecyzje((l) => [...l, { tytul: w.tytul, wybor: w.opcje[opcja]!.tekst, opis: odp.tekst }]);
+      } else if (m === 'sprawa') {
+        const { klucz, opcja } = d[0] as { klucz: string; opcja: string };
+        const w = v.sprawy.find((y) => y.klucz === klucz)!;
+        if (r.widok.sprawy.some((y) => y.klucz === klucz)) ustawDymek(odp);
+        else ustawDecyzje((l) => [...l, { tytul: w.tytul, wybor: w.opcje.find((y) => y.id === opcja)?.tekst ?? '', opis: odp.tekst }]);
       } else ustawDymek(odp);
       ustawV(r.widok);
       return odp;
@@ -74,6 +83,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   // Sprawy, o których łatwo zapomnieć przed końcem tury
   const uwagi = useMemo(() => [
     ...v.wydarzenia.filter((w) => w.termin <= 1).map((w) => `Mija termin decyzji: ${w.tytul}.`),
+    ...v.sprawy.filter((w) => w.tygodni <= 1).map((w) => `Mija termin decyzji: ${w.tytul}.`),
     ...(v.moja.dni >= 3 && !v.dzienna ? [`Lider ma jeszcze ${ile(v.moja.dni, DNI)} wolnego czasu.`] : []),
   ], [v]);
   const koniecTury = useCallback((m: 'tura' | 'przewin') => {
@@ -86,11 +96,12 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       if (r.widok.faza === 'po') { ustawDymek(null); ustawWieczor(true); } else idz('pulpit');
     });
   }, [zablokuj, ustawV, idz]);
+  const dalej = useCallback(() => { ustawWieczor(false); koniecTury('tura'); }, [koniecTury]);
   const zakoncz = useCallback((m: 'tura' | 'przewin') => { if (uwagi.length && !pominiete) ustawPominiete(true); else koniecTury(m); }, [uwagi, pominiete, koniecTury]);
 
   useEffect(() => {
     const f = (e: KeyboardEvent): void => {
-      if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (e.target as HTMLElement).closest('input, select, textarea')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (e.target as HTMLElement).closest('input:not([type=checkbox], [type=radio], [type=range]), select, textarea')) return;
       const x = EKRANY.find(([, , k]) => k === e.key.toUpperCase());
       if (x) idz(x[0]);
       else if (e.key === 'Escape') ustawMenu(true);
@@ -104,27 +115,28 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   }, [idz, zakoncz, v.faza]);
 
   const ja = v.partie.find((p) => p.id === v.gracz)!;
-  const kontekst = useMemo<Kontekst>(() => ({ v, sl, idz, rob, zajete, decyzje }), [v, sl, idz, rob, zajete, decyzje]);
+  const doDecyzji = v.wydarzenia.length + v.oferty.length + v.sprawy.length;
+  const kontekst = useMemo<Kontekst>(() => ({ v, sl, idz, rob, zajete, decyzje, osoba: ustawCzlowieka }), [v, sl, idz, rob, zajete, decyzje]);
   const Tresc = TRESC[ekran];
   const menuOkno = menu && <MenuGry v={v} zamknij={() => ustawMenu(false)} wczytaj={(x) => { ustawV(x); ustawMenu(false); }} wyjdz={() => ustawV(null)} ustawienia={ustawienia} />;
-  if (v.faza === 'po' && wieczor) return <Gra.Provider value={kontekst}><Wieczor zamknij={() => ustawWieczor(false)} menu={() => ustawMenu(true)} />{menuOkno}</Gra.Provider>;
+  if (v.faza === 'po' && wieczor) return <Gra.Provider value={kontekst}><Wieczor zamknij={() => ustawWieczor(false)} dalej={dalej} menu={() => ustawMenu(true)} />{menuOkno}</Gra.Provider>;
   return <Gra.Provider value={kontekst}>
     <a className="pomin" href="#tresc">Przejdź do treści</a>
     <div className="uklad" style={{ ['--moj' as string]: ja.kolor }}>
       <nav aria-label="Ekrany">
         <button type="button" className="tozsamosc" onClick={() => idz('partia')}><Znak p={ja} duzy /><span><b>{ja.nazwa}</b><small>{ja.lider}</small></span></button>
-        <ul>{EKRANY.map(([id, nazwa, k]) => <li key={id}><button type="button" aria-current={ekran === id ? 'page' : undefined} onClick={() => idz(id)}><span>{nazwa}</span>{id === 'pulpit' && v.wydarzenia.length + v.oferty.length > 0 ? <em aria-label={`${v.wydarzenia.length + v.oferty.length} do decyzji`}>{v.wydarzenia.length + v.oferty.length}</em> : <kbd>{k}</kbd>}</button></li>)}</ul>
+        <ul>{EKRANY.map(([id, nazwa, k]) => <li key={id}><button type="button" aria-current={ekran === id ? 'page' : undefined} onClick={() => idz(id)}><span>{nazwa}</span>{id === 'pulpit' && doDecyzji > 0 ? <em aria-label={`${doDecyzji} do decyzji`}>{doDecyzji}</em> : <kbd>{k}</kbd>}</button></li>)}</ul>
         <button type="button" className="cichy menu" onClick={() => ustawMenu(true)}>Menu i zapisy <kbd>Esc</kbd></button>
       </nav>
       <header className="gora">
-        <div className="data"><b>{dataDluga(v.data)}</b><small>{v.dzienna ? dzienTygodnia(v.data) : `tydzień ${v.tydzien + 1}`}{v.wybory.dni !== null && v.faza !== 'po' ? ` · do wyborów ${ile(v.wybory.dni, DNI)}` : v.faza === 'po' ? ' · po wyborach' : ' · wybory jesienią'}</small></div>
+        <div className="data"><b>{dataDluga(v.data)}</b><small>{v.dzienna ? dzienTygodnia(v.data) : `tydzień ${v.tydzien + 1}`}{v.wybory.dni !== null && v.faza !== 'po' ? ` · do wyborów ${ile(v.wybory.dni, DNI)}` : v.faza === 'po' ? ' · po wyborach' : ` · ${v.kadencja}. kadencja`}</small></div>
         <dl className="zasoby">
           <div className={v.moja.kasa < 0 ? 'zle' : ''}><dt>Kasa</dt><dd>{zl(v.moja.kasa)}</dd></div>
           <div><dt>Czas lidera <Info>Dni, które lider może w tej turze przeznaczyć na działania. Niewykorzystane przepadają.</Info></dt><dd>{ile(Math.max(0, v.moja.dni), DNI)}</dd></div>
           <div><dt>Sztab <Info>Ile zadań naraz udźwignie sztab. Rośnie razem ze strukturami i liczbą członków.</Info></dt><dd>{Math.max(0, v.moja.sztab)} wolne</dd></div>
           <div><dt>Sondaże</dt><dd>{ja.sondaz.toLocaleString('pl-PL')}%</dd></div>
         </dl>
-        {v.faza === 'po' ? <button type="button" className="glowny" onClick={() => ustawWieczor(true)}>Wieczór wyborczy</button> : <div className="tura">
+        {v.faza === 'po' ? <div className="tura"><button type="button" onClick={() => ustawWieczor(true)}>Wieczór wyborczy</button><button type="button" className="glowny" disabled={zajete} onClick={dalej}>Nowa kadencja</button></div> : <div className="tura">
           <button type="button" onClick={() => zakoncz('przewin')} disabled={zajete} title="Klawisz P. Czas płynie, aż coś się wydarzy.">Przewiń</button>
           <button type="button" className="glowny" onClick={() => zakoncz('tura')} disabled={zajete} title="Klawisz T">{v.dzienna ? 'Następny dzień' : 'Zakończ tydzień'}</button>
         </div>}
@@ -133,6 +145,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
     </div>
     <div className="dymki" aria-live="polite">{dymek && <div className={`komunikat ${dymek.ok ? '' : 'zly'}`}><div><p>{dymek.tekst}</p>{dymek.powody && <ul>{dymek.powody.map((p) => <li key={p.tekst}>{p.za ? '＋' : '−'} {p.tekst}</li>)}</ul>}</div><button type="button" className="cichy" aria-label="Zamknij komunikat" onClick={() => ustawDymek(null)}>✕</button></div>}</div>
     {pominiete && <Okno tytul="Na pewno kończysz turę?" zamknij={() => ustawPominiete(false)}><ul>{uwagi.map((u) => <li key={u}>{u}</li>)}</ul><p className="przyciski"><button type="button" onClick={() => ustawPominiete(false)}>Wróć do gry</button><button type="button" className="glowny" onClick={() => koniecTury('tura')}>Zakończ turę</button></p></Okno>}
+    {czlowiek && <OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} />}
     {menuOkno}
   </Gra.Provider>;
 }

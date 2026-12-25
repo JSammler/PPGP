@@ -17,6 +17,7 @@ const plr = new Intl.PluralRules('pl');
 export const odmien = (n: number, [jeden, kilka, wiele]: readonly [string, string, string]): string => ({ one: jeden, few: kilka } as Record<string, string>)[plr.select(n)] ?? wiele;
 export const ile = (n: number, f: readonly [string, string, string]): string => `${liczba(n)} ${odmien(n, f)}`;
 export const DNI = ['dzień', 'dni', 'dni'] as const;
+export const OSOBY = ['osoba', 'osoby', 'osób'] as const;
 export const TYGODNIE = ['tydzień', 'tygodnie', 'tygodni'] as const;
 export const MANDATY = ['mandat', 'mandaty', 'mandatów'] as const;
 /** Mała pierwsza litera, ale skróty zostają. */
@@ -25,13 +26,19 @@ export const koszt = (x: number): string => (x > 0 ? `${x.toLocaleString('pl-PL'
 export const ZNAK: Record<Kierunek, string> = { plus: '+', minus: '−', ryzyko: '±', zmiana: '•' };
 export const PRZYCZYNA: Record<string, string> = {
   poglady: 'Poglądy i tematy', kampania: 'Kampania', lider: 'Ocena lidera', wiarygodnosc: 'Wiarygodność', rzad: 'Ocena rządu', gospodarka: 'Gospodarka', kandydat: 'Kandydaci', wydarzenie: 'Wydarzenia i media', mobilizacja: 'Zapał zwolenników',
-  spoleczenstwo: 'Nastroje społeczne', rozpoznawalnosc: 'Rozpoznawalność', koalicja: 'Wspólna lista', taktyka: 'Głosowanie taktyczne', wahania: 'Zwykłe wahania', ukryte: 'Inne',
+  spoleczenstwo: 'Nastroje społeczne', rozpoznawalnosc: 'Rozpoznawalność', koalicja: 'Wspólna lista', taktyka: 'Głosowanie taktyczne', wahania: 'Zwykłe wahania', ukryte: 'Stały elektorat',
 };
 export const PRZYCZYNA_OPIS: Record<string, string> = {
   poglady: 'Jak blisko wyborców leżą stanowiska partii i o czym się teraz mówi.', kampania: 'Objazdy, spoty, internet, plakaty, a także ataki rywali.', lider: 'Opinia o liderze.', wiarygodnosc: 'Czy wyborcy wierzą obietnicom.',
   rzad: 'Zadowolenie z rządu działa na partie rządzące.', gospodarka: 'Odczuwalna sytuacja gospodarcza.', wydarzenie: 'Skutki wydarzeń, decyzji i ton artykułów.', mobilizacja: 'Ilu zwolenników naprawdę pójdzie głosować.',
   spoleczenstwo: 'Problemy, zadowolenie grup, bunt i polaryzacja.', rozpoznawalnosc: 'Ilu wyborców w ogóle słyszało o partii.', koalicja: 'Część wyborców nie akceptuje partnera.', taktyka: 'Wyborcy unikają list, które mogą nie przekroczyć progu.', wahania: 'Zmiany bez uchwytnej przyczyny.',
 };
+export const ETAP: Record<string, string> = {
+  podpisy: 'zbiórka podpisów', komisja: 'w komisji', czytanie: 'głosowanie w Sejmie', druga: 'w Senacie', ponownie: 'z powrotem w Sejmie', glowa: 'czeka na podpis prezydenta', trybunal: 'w Trybunale Konstytucyjnym', weto: 'zawetowana, Sejm głosuje ponownie',
+  wniosek: 'czas na wniosek o referendum', referendum: 'referendum', obowiazuje: 'obowiązuje', odrzucony: 'odrzucony', wycofany: 'wycofany', zawetowany: 'zatrzymany przez weto', niekonstytucyjny: 'niezgodny z Konstytucją', wygasl: 'przepadł z końcem kadencji',
+};
+export const GLOS: Record<string, string> = { za: 'za', przeciw: 'przeciw', wstrzymuje: 'wstrzyma się', wolne: 'bez dyscypliny' };
+export const METODA: Record<string, string> = { dhondt: 'metoda D’Hondta', 'sainte-lague': 'metoda Sainte-Laguë', 'hare-niemeyer': 'metoda Hare’a-Niemeyera', krajowa: 'podział na poziomie kraju', wiekszosc: 'okręgi jednomandatowe' };
 export const CECHA: Record<string, readonly [string, string]> = {
   charyzma: ['Charyzma', 'Objazdy, konwencje, nabór członków, debaty'], kompetencje: ['Kompetencje', 'Mobilizacja, struktury, obietnice, debaty'], medialnosc: ['Medialność', 'Wywiady, internet, narzucanie tematu, debaty'],
   negocjacje: ['Negocjacje', 'Rozmowy o wspólnych listach, darczyńcy'], uczciwosc: ['Uczciwość', 'Mniejsze ryzyko kłopotliwych spraw'], odpornosc: ['Odporność', 'Obrona przed atakami i skuteczność własnych'],

@@ -184,6 +184,9 @@ export function zyciorys(w: Swiat, s: StanGry, x: Czlowiek): Zyciorys {
   const f = (t: string): string => t.replaceAll('{woj}', woj).replace(/\{(\p{L}*)\|(\p{L}*)\}/gu, (_, m: string, k: string) => (o.plec === 'k' ? k : m));
   const etapy: { od: number; do: number; funkcja: string }[] = [];
   const poczatkiPartii = [...w.t.partie].find((p) => p.id === x.partia)?.rok ?? rokStart;
+  // Mandatu w parlamencie nie łączy się z mandatem w samorządzie
+  const start = o.kariera.find((e) => e.od < w.t.kraj.start);
+  const mandatOd = start ? Number(start.od.slice(0, 4)) : rokStart;
   let rok = urodzony + 23 + los.calkowita(3);
   const praca = [...(z.praca[o.przeszlosc] ?? [])];
   for (let i = 0; i < 2 && praca.length && rok < rokStart - 3; i++) {
@@ -192,17 +195,17 @@ export function zyciorys(w: Swiat, s: StanGry, x: Czlowiek): Zyciorys {
     etapy.push({ od: rok, do: koniec, funkcja: f(t) });
     rok = koniec;
   }
-  if (los.ulamek() < 0.62 && rok < rokStart - 5) { const koniec = Math.min(rokStart - 3, rok + 4 + los.calkowita(8)); etapy.push({ od: rok, do: koniec, funkcja: f(wybierz(z.lokalne, los)) }); rok = koniec; }
+  if (los.ulamek() < 0.62 && rok < rokStart - 5) { const koniec = Math.min(mandatOd - 1, rokStart - 3, rok + 4 + los.calkowita(8)); if (koniec > rok) etapy.push({ od: rok, do: koniec, funkcja: f(wybierz(z.lokalne, los)) }); rok = Math.max(rok, koniec); }
   // Kadencje parlamentarne przed początkiem gry: tylko dla starszych stażem
-  const start = o.kariera.find((e) => e.od < w.t.kraj.start);
-  if (start) for (const [a, b] of z.kadencje) if (urodzony + 32 <= a && los.ulamek() < 0.13 + (o.wiek - 40) / 90) etapy.push({ od: a, do: b, funkcja: f(z.parlament[los.ulamek() < 0.86 ? 0 : 1]) });
+  if (start) for (const [a, b] of z.kadencje) if (urodzony + 32 <= a && a >= rok && los.ulamek() < 0.13 + (o.wiek - 40) / 90) etapy.push({ od: a, do: b, funkcja: f(z.parlament[los.ulamek() < 0.86 ? 0 : 1]) });
   if (o.wiek > 48 && los.ulamek() < 0.16) { const a = Math.max(urodzony + 35, rokStart - 4 - los.calkowita(14)); etapy.push({ od: a, do: a + 1 + los.calkowita(3), funkcja: f(wybierz(z.urzedy, los)) }); }
   if (o.wiek > 40 && poczatkiPartii > urodzony + 34 && poczatkiPartii <= rokStart && los.ulamek() < 0.7) { const a = Math.max(urodzony + 25, poczatkiPartii - 3 - los.calkowita(8)); etapy.push({ od: a, do: poczatkiPartii, funkcja: f(z.dawniej) }); }
   const wstapil = Math.min(rokStart - (poczatkiPartii >= rokStart ? 0 : 1), Math.max(poczatkiPartii, urodzony + 22, rokStart - 3 - los.calkowita(20)));
   if (x.partia !== w.t.kraj.zbiorcza) etapy.push({ od: wstapil, do: 0, funkcja: f(wybierz(z.partyjne, los)).replaceAll('{partia}', partia(s, x.partia).nazwa) });
   const lista = [...CECHY].sort((a, b) => o.cechy[b] - o.cechy[a]);
   const poziom = (n: number, t: readonly string[]): string => f(t[n < 45 ? 0 : n < 65 ? 1 : 2]!);
-  const wGrze = (e: Etap): string => (e.do === e.od ? e.od : `${e.od.slice(0, 7)} – ${e.do ? e.do.slice(0, 7) : 'nadal'}`);
+  const mies = (d: string): string => `${d.slice(5, 7)}.${d.slice(0, 4)}`;
+  const wGrze = (e: Etap): string => (e.do === e.od ? e.od : `${mies(e.od)} – ${e.do ? mies(e.do) : 'nadal'}`);
   return {
     wyksztalcenie: f(wybierz(z.wyksztalcenie[o.przeszlosc] ?? Object.values(z.wyksztalcenie)[0]!, los)), pasja: f(wybierz(z.pasje, los)),
     etapy: [...etapy.sort((a, b) => a.od - b.od || a.do - b.do).map((e) => ({ lata: e.do === 0 ? `od ${e.od}` : e.od === e.do ? `${e.od}` : `${e.od}–${e.do}`, funkcja: e.funkcja })), ...[...o.kariera].sort((a, b) => (a.od < b.od ? -1 : 1)).map((e) => ({ lata: wGrze(e), funkcja: e.funkcja, wGrze: true }))],
