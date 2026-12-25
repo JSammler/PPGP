@@ -8,9 +8,9 @@
 - Decyzje: `DECISIONS.md`
 
 ## Następny krok
-Po akceptacji i odpowiedziach na pytania: etap 1 (pobranie i kontrola danych).
+Po akceptacji: etap 1 (pobranie i kontrola danych).
 
 ## Otwarte
-- Klucz API BDL od użytkownika.
-- Decyzje prezydenta w sprawie druków 2704, 2705, 2080: sprawdzić po 11.01.2027.
+- Potwierdzenie decyzji 12 i 13 (Electron, SQLite) oraz docelowy system operacyjny.
+- Druki 2704, 2705, 2080: do gry liczy się stan na 1.01.2027 (sprawdzić, czy 2704 rozstrzygnięto do tego dnia).
 - Lista reguł do sprawdzenia w tekście: `docs/LAW.md`.

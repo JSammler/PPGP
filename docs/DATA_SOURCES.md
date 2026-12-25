@@ -31,7 +31,7 @@ PE 2024 i sejmików 2024 jeszcze nie przeliczono.
 
 | Źródło | Status | Uwagi |
 |---|---|---|
-| GUS BDL, `bdl.stat.gov.pl/api/v1/` | ⚠️ | Poziomy: Polska, województwo, powiat, gmina i in. Limit anonimowy: 5/s, 100/15 min, 1 000/12 h, 10 000/7 dni. Z kluczem: 10/s, 500/15 min, 5 000/12 h, 50 000/7 dni. Pierwsze zapytanie dostało błąd 429, mimo że nic wcześniej nie pobrano (prawdopodobnie wspólny adres IP). **Potrzebny darmowy klucz.** |
+| GUS BDL, `bdl.stat.gov.pl/api/v1/` | ⚠️ | Poziomy: Polska, województwo, powiat, gmina i in. Limit anonimowy: 5/s, 100/15 min, 1 000/12 h, 10 000/7 dni. Z kluczem: 10/s, 500/15 min, 5 000/12 h, 50 000/7 dni. Pierwsze zapytanie dostało błąd 429, mimo że nic wcześniej nie pobrano (prawdopodobnie wspólny adres IP). Ponowna próba: 3 z 3 zapytań udane. Jeden wskaźnik dla 380 powiatów to 4 zapytania, więc 100 wskaźników to ok. 400. **Klucz nie jest potrzebny**, wystarczy pamięć podręczna i wolne tempo. |
 | GUS TERYT, `eteryt.stat.gov.pl` | ✅ | Strona plików pełnych działa |
 | GUS, `stat.gov.pl` | ✅ | Przekierowuje na `new.stat.gov.pl` |
 | PRG / GUGiK, `mapy.geoportal.gov.pl`, `integracja.gugik.gov.pl` | ❌ | Host dozwolony, ale połączenie wygasa. Przyczyna nieznana, możliwa blokada ruchu spoza Polski |

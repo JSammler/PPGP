@@ -4,16 +4,26 @@ Stan na 2026-12-25. Reguły prawne i ich sprawdzenie: `docs/LAW.md`. Źródła: 
 
 ## 1. Architektura
 
+Aplikacja desktopowa: Electron, TypeScript, React, Vite. Baza: SQLite wbudowany w Node (`node:sqlite`).
+
 ```
-data-pipeline (Python) ──> data/processed/*.json ──┐
-                           content/*.json ─────────┼──> engine (TS, Web Worker) <──komendy/widoki──> ui (React)
-                           reguły prawne ──────────┘            │
-                                                         zapis (IndexedDB / plik)
+data-pipeline (Python) --> data/processed (CSV/JSON w gicie) --> build --> world.sqlite (tylko odczyt)
+content (JSON) ------------------------------------------------> build ----^
+                                                                           |
+   ui (React, okno) <--widok gracza / komendy--> engine (osobny proces) <--+
+                                                      |
+                                                 zapis gry: jeden plik .sqlite
 ```
 
+### Podział pracy z bazą
+- **`world.sqlite`**: jednostki, okręgi, wyniki, reguły z datami, treść, pochodzenie danych. Powstaje przy budowaniu, więc w gicie zostają czytelne pliki tekstowe.
+- **Zapis gry**: osobny plik na rozgrywkę. Trzyma migawkę stanu i historię tygodni (poparcie, sondaże, przyczyny, głosowania, kronika). Wersja w `PRAGMA user_version`, migracje przy otwarciu.
+- **Silnik liczy w pamięci.** Baza dostaje jedną transakcję na koniec tury i nie bierze udziału w obliczeniach. Silnik nie zna SQLite: używa interfejsu, który w testach zastępuje pamięć.
+- **Tryb ironman** zapisuje po każdej turze w tej samej transakcji.
+
 - **Pipeline** ma trzy kroki: `fetch` (z pamięcią podręczną i sumą SHA-256), `clean`, `validate`. Tylko `fetch` używa sieci. Plik pobrany ręcznie trafia do tego samego katalogu i przechodzi tę samą walidację.
-- **Silnik** to funkcja `(stan, komendy, seed) -> (stan, dziennik)`. Nie importuje Reacta, DOM ani zegara systemowego. Działa w workerze i w Node, więc te same symulacje służą testom.
-- **UI** nigdy nie dostaje pełnego stanu. Worker wysyła widok gracza, w którym nie ma prawdziwego poparcia. To gwarantuje zasadę „gracz widzi tylko sondaże”.
+- **Silnik** to funkcja `(stan, komendy, seed) -> (stan, dziennik)`. Nie importuje Reacta, DOM ani zegara systemowego. Działa w osobnym procesie aplikacji i w samym Node, więc te same symulacje służą testom.
+- **UI** nigdy nie dostaje pełnego stanu. Silnik wysyła widok gracza, w którym nie ma prawdziwego poparcia. To gwarantuje zasadę „gracz widzi tylko sondaże”.
 - **AI partii** dostaje taki sam widok ze swojej perspektywy i wydaje te same komendy co gracz. Test: AI nie ma w typach dostępu do pełnego stanu.
 - **Paczka kraju** = `country.json` + reguły + jednostki + partie + treść. Silnik nie zawiera nazw „Sejm” ani liczb 460 czy 41.
 
@@ -22,7 +32,7 @@ decyzje gracza -> decyzje AI -> wydarzenia -> polityka i gospodarka -> wyborcy -
 
 ### Losowość i powtarzalność
 - Osobny strumień losowy dla każdego podsystemu (wyborcy, wydarzenia, AI, sondaże). Dodanie wydarzenia nie przesuwa losowań w innych modułach.
-- `Math.exp` i `Math.log` mogą dawać różne ostatnie bity w różnych przeglądarkach. Silnik użyje własnych implementacji, a test porówna skrót stanu w Node i Chromium.
+- Gra i testy działają na przypiętej wersji Electrona, czyli na jednym silniku JavaScript. Znika ryzyko różnic między przeglądarkami. Test porówna skrót stanu dla tego samego seeda.
 
 ### Rozliczenie przyczyn
 Każdy efekt ma identyfikator źródła (akcja, wydarzenie, ustawa). Zmianę poparcia dzielimy na źródła przez dodawanie ich w stałej kolejności, uśrednionej z kolejnością odwrotną. Składniki sumują się dokładnie do zmiany.
@@ -76,8 +86,16 @@ Użyteczność partii *p* dla segmentu *s* w powiecie *d*:
 2. **Test prognozy 2023 -> 2024.** Wybory samorządowe i europejskie mają inną frekwencję i inne komitety niż sejmowe. Raport poda dwa błędy: przy znanym wyniku krajowym (jakość przestrzenna) oraz bez niego (prawdziwa prognoza). Równe przesunięcie dostanie te same informacje. Danych z 2024 r. nie użyjemy do kalibracji.
 3. **Religijność w powiatach.** Nie zakładam, że istnieje pomiar powiatowy. Najpewniej będzie `OSZACOWANE` z danych regionalnych lub diecezjalnych.
 4. **Okręgi senackie i duże miasta.** Powiat jest za gruby tam, gdzie okręg obejmuje część miasta. Takie miasta podzielimy na części według danych z gmin, dzielnic lub obwodów.
-5. **Około 2,5 tys. gmin.** Pełna symulacja każdej co tydzień jest kosztowna i niewidoczna dla gracza. Propozycja: pełny model w powiatach, a w gminach wynik liczony w dniu wyborów i szczegółowe rządzenie tylko w wybranych.
+5. **Gminy.** Decyzją użytkownika gra działa od powiatu w górę (zakres niżej).
 6. **Układ sił w trakcie kadencji.** Wynik z 2023 r. nie zawiera Rozwoju Plus ani osobnego Razem. Ich rozkład terytorialny będzie `OSZACOWANE` i to największa niepewność startu 2027.
+
+### Zakres samorządu po rezygnacji z gmin
+- **Zostają:** 16 sejmików, 314 rad powiatów, 66 miast na prawach powiatu z radą i prezydentem (w tym Warszawa), wojewodowie, RIO.
+- **Odpadają:** rady i wójtowie pozostałych gmin oraz rady dzielnic Warszawy. Zniesienie limitu kadencji odczują więc wprost tylko prezydenci 66 miast.
+- **Dane z gmin i obwodów** nadal służą w tle do podziału największych miast na okręgi senackie i do kontroli sum. Gracz ich nie widzi.
+
+### Dwa starty w etapie 4
+Przejęcie istniejącej partii i założenie nowej powstają równolegle, na tych samych mechanikach. Różnią się stanem początkowym, celami i pierwszymi tygodniami (podpisy, rejestracja). Oba mają osobny test balansu. Dla nowej partii sukcesem w 2027 r. może być subwencja, wspólna lista albo wejście do Sejmu.
 
 ## 5. Etapy i warunki zakończenia
 
@@ -86,9 +104,9 @@ Użyteczność partii *p* dla segmentu *s* w powiecie *d*:
 | 1 Dane | Sumy z powiatów równe wynikom krajowym; raport luk; każda kolumna ma pochodzenie |
 | 2 Silnik wyborczy | Zgodność mandatów co do jednego: Sejm 2023, PE 2024, sejmiki 2024; testy remisów i progów |
 | 3 Wyborcy | Raport błędu względem równego przesunięcia; `docs/MODEL.md` |
-| 4 Grywalność | Pełna rozgrywka od stycznia 2027 do nocy wyborczej; 30 wydarzeń; Twoja ocena, czy to wciąga |
+| 4 Grywalność | Pełna rozgrywka od stycznia 2027 do nocy wyborczej obiema ścieżkami: istniejąca i nowa partia; 30 wydarzeń; Twoja ocena, czy to wciąga |
 | 5 Rząd i parlament | Każda ścieżka powołania rządu przetestowana; 60 ustaw; gra w opozycji |
-| 6 Samorząd | Wszystkie organy wybieralne; wybrane jednostki grywalne |
+| 6 Samorząd | Sejmiki, powiaty i 66 miast; wybrane jednostki grywalne |
 | 7 UE | Test jednej decyzji widocznej na trzech poziomach |
 | 8 Treść | 200 wydarzeń, wywiady, debaty, frakcje |
 | 9 Balans | Wszystkie testy z sekcji 13 briefu |
