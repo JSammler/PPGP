@@ -123,6 +123,16 @@ def kontrole():
     zakres = L.stopa_bezrobocia.between(0.5, 30) & L.placa_mediana.between(4806, 15000) & L.katolicy.between(0, 1) & L.udzial_miast.between(0, 1)
     yield "Wskaźniki powiatów w sensownych granicach", bool(zakres.all()), ""
 
+    B, M = wczytaj("spoleczenstwo/budzety_powiatow.csv"), wczytaj("makro/samorzady.csv")
+    ziemskie = {t for t in J.teryt if int(t[2:]) < 61}
+    lud = L.set_index("teryt").ludnosc
+    kraj = M[(M.rodzaj == "powiaty") & (M.rok == 2025)].set_index("pozycja").mln_zl
+    b = B.set_index("teryt")
+    roz = {k: (b[k] * lud.reindex(b.index)).sum() / 1e6 / kraj[k] - 1 for k in ("dochody", "wydatki", "dochody_wlasne", "udzial_pit", "udzial_cit")}
+    yield "Budżety 314 powiatów ziemskich = suma krajowa GUS (±1%)", set(B.teryt) == ziemskie and B.teryt.is_unique and max(map(abs, roz.values())) < .01, ", ".join(f"{k} {v:+.1%}" for k, v in roz.items()) + "; różnica z innej daty liczby ludności"
+    skl = b.dochody_wlasne.lt(b.dochody) & (b.udzial_pit + b.udzial_cit).le(b.dochody_wlasne) & (b.wydatki_oswiata + b.wydatki_kultura).lt(b.wydatki) & b.wydatki_inwestycyjne.lt(b.wydatki)
+    yield "Budżety powiatów: części nie przekraczają całości", bool(skl.all()), "" if skl.all() else ", ".join(skl.index[~skl])
+
     kl, po = wczytaj("polityka/sejm_kluby.csv"), wczytaj("polityka/sejm_poslowie_okregi.csv")
     m = O[O.wybory == "sejm2023"].set_index("okreg").mandaty
     yield "Sejm: 460 posłów, kluby i okręgi zgodne", kl.poslowie.sum() == 460 and (po.groupby("okreg").poslowie.sum() == m).all() and po.groupby("klub").poslowie.sum().to_dict() == kl.set_index("klub").poslowie.to_dict(), ""
@@ -139,7 +149,8 @@ UWAGI = """
 ## Znane ograniczenia
 
 - **Wykształcenie:** mamy je dla województw z podziałem na miasto i wieś (NSP 2021). Dane powiatowe są tylko w Banku Danych Lokalnych GUS, który odrzuca teraz zapytania.
-- **Finanse poszczególnych powiatów i miast oraz mieszkania:** jak wyżej, tylko w BDL. Mamy sumy krajowe według rodzaju samorządu.
+- **Budżety 66 miast na prawach powiatu:** brak danych dla poszczególnych miast, mamy tylko ich sumę krajową. Budżety 314 powiatów ziemskich są (BDL, 2025), ale bez budżetów gmin.
+- **Mieszkania w powiatach:** brak, dane są tylko w BDL.
 - **Sejmiki 2024:** pliki kandydatów nie zawierają głosów na osoby skreślone, więc 5 list ma tam trochę mniej głosów niż w protokołach. Do podziału mandatów służą protokoły (`glosy_powiaty.csv`).
 - **Warszawa 2018, sejmik:** protokoły dzielą miasto na 3 okręgi, a dane mamy łącznie (okręg 0). Wyniki dla okręgów są w `rady.csv`.
 - **Mapa:** granice pochodzą ze starszej wersji PRG i są uproszczone.

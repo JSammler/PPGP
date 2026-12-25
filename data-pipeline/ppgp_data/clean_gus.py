@@ -5,7 +5,7 @@ import zipfile
 
 import pandas as pd
 
-from common import OUT, RAW, zapisz
+from common import OUT, RAW, ROOT, zapisz
 
 warnings.filterwarnings("ignore", message=".*xlrd|Cannot parse header")
 G = RAW / "gus"
@@ -109,6 +109,21 @@ def jst():
     zapisz(pd.DataFrame(out, columns=["rodzaj", "rok", "pozycja", "mln_zl"]).round({"mln_zl": 3}), OUT / "makro/samorzady.csv")
 
 
+def budzety_powiatow():
+    """Eksport ręczny z BDL (P2410, P2414), zł na mieszkańca. Tylko 314 powiatów ziemskich, bez budżetów gmin i 66 miast."""
+    def czytaj(plik, nazwy):
+        d = pd.read_csv(ROOT / "data-pipeline/manual" / plik, sep=";", decimal=",", dtype={"Kod": str}).dropna(axis=1, how="all")
+        assert len(d.columns) == 2 + len(nazwy) and all(wz in k and ";2025;" in k for k, wz in zip(d.columns[2:], nazwy.values())), list(d)
+        d.columns = ["teryt", "nazwa", *nazwy]
+        d["teryt"] = d.teryt.str[:4]
+        return d[d.teryt != "0000"].drop(columns="nazwa")
+    p = czytaj("bdl_P2410_dochody_powiatow_2025.csv", {"dochody": "ogółem", "dochody_wlasne": "dochody własne", "udzial_pit": "osób fizycznych", "udzial_cit": "osób prawnych"})
+    w = czytaj("bdl_P2414_wydatki_powiatow_2025.csv", {"wydatki": "ogółem", "wydatki_oswiata": "801", "wydatki_kultura": "921", "wydatki_inwestycyjne": "inwestycyjne"})
+    d = p.merge(w, on="teryt", how="outer", validate="1:1")
+    assert len(d) == 314 and d.notna().all().all()
+    zapisz(d.sort_values("teryt"), OUT / "spoleczenstwo/budzety_powiatow.csv")
+
+
 def wyksztalcenie():
     """NSP 2021, osoby 13+. GUS nie publikuje w plikach podziału na powiaty (jest tylko w BDL)."""
     d = pd.read_excel(G / "nsp2021_aneks.xlsx", sheet_name="Tabl. 16", header=None, dtype=object)
@@ -132,4 +147,5 @@ def wyksztalcenie():
 if __name__ == "__main__":
     powiaty()
     jst()
+    budzety_powiatow()
     wyksztalcenie()

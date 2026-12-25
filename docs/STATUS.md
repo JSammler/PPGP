@@ -16,7 +16,7 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 Potrzebny też program `pdftotext` (pakiet poppler-utils). Pobrane pliki nie są ściągane ponownie.
 
 ## Czego brakuje
-- Wykształcenie, budżety i mieszkania dla poszczególnych powiatów (BDL nie odpowiada).
+- Dla poszczególnych powiatów: wykształcenie i mieszkania; dla 66 miast na prawach powiatu także budżety (BDL odrzuca zapytania). Budżety 314 powiatów ziemskich za 2025 r. są, z eksportu ręcznego.
 - Poglądy wyborców z ESS (wymaga konta) i ważność tematów z CBOS: potrzebne w etapie 2.
 - Budżet UE, fundusze dla Polski i zasady głosowania w Radzie: potrzebne w etapie 7.
 - Pozycje programowe Rozwoju Plus, KKP i Centrum (nie ma ich w CHES).
