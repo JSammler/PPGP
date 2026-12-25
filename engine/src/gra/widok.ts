@@ -11,8 +11,11 @@ import { dniDoWyborow, faza, wagaGlosu } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { fazaFali, poziomRegionu, roznicaPogladow } from './spoleczenstwo.ts';
 import { CECHY, grajace, nazwaOsoby, partia, wielkoscStruktur, znajdz, type StanGry, type Swiat } from './stan.ts';
-import { budzetProgramow, szefRzadu } from './ustawy.ts';
-import { mandaty as mandatyIzby } from './osoby.ts';
+import { budzetProgramow, KONCOWE, szefRzadu } from './ustawy.ts';
+import { przeszkodaInicjatywy } from './interakcje.ts';
+import { budzetSztabu } from './komputer.ts';
+import { FUNKCJE_ZARZADU, wplywZarzadu } from './zarzad.ts';
+import { mandaty as mandatyIzby, osoba } from './osoby.ts';
 import { TONY } from './kadencja.ts';
 import { wstawNazwy } from './wydarzenia.ts';
 import type { Skutek, Wydarzenie } from './tresc.ts';
@@ -134,7 +137,8 @@ export function widok(w: Swiat, s: StanGry) {
       const d = znajdz(t.wydarzenia, a.id, 'wydarzenie');
       return { klucz: a.klucz, id: d.id, kategoria: d.kategoria, tytul: d.tytul, tekst: wstawNazwy(s, d.tekst, a.partia), termin: a.termin - s.tydzien, opcje: d.opcje.map((o) => ({ tekst: wstawNazwy(s, o.tekst, a.partia), ryzyko: o.ryzyko, skutki: wskazowki(w, o), losowe: o.wyniki.length > 1 })) };
     }),
-    sprawy: s.sprawy.map((x) => ({ klucz: x.klucz, typ: x.typ, tytul: x.tytul, tekst: x.tekst, tygodni: x.termin - s.tydzien, opcje: x.opcje })), plan: s.plan, kadencja: s.parlament.kadencja, koniecKadencji: s.parlament.koniec, przemowienie: s.wybory.przemowienie ?? null, tworzeRzad: s.rzad.proces?.kandydat === s.gracz && !s.wybory.wynik, rzadUstepuje: s.rzad.ustepuje, mandatyKlubow: mandaty0(s), zakonczone: s.archiwum.length,
+    sprawy: s.sprawy.map((x) => ({ klucz: x.klucz, typ: x.typ, tytul: x.tytul, tekst: x.tekst, tygodni: x.termin - s.tydzien, opcje: x.opcje })), plan: s.plan, raporty: s.raporty.slice(-12), budzetSztabu: Math.round(budzetSztabu(s, ja)), zarzad: widokZarzadu(s), debaty: widokDebat(s), inicjatywy: Object.fromEntries(grajace(w, s).filter((p) => p.id !== s.gracz).map((p) => [p.id, t.interakcje.filter((d) => d.gracz).map((d) => ({ id: d.id, nazwa: d.gracz!, przeszkoda: przeszkodaInicjatywy(w, s, d, p.id) }))])),
+    parlamentTydzien: wTygodniu(s), komitetySondaz: s.wybory.wynik ? [] : (s.wybory.komitety.length ? s.wybory.komitety : s.porozumienia).filter((k) => k.czlonkowie.length > 1).map((k) => ({ nazwa: k.nazwa, forma: 'rodzaj' in k ? (k.rodzaj === 'koalicja' ? 'koalicja' as const : 'lista' as const) : k.forma, czlonkowie: k.czlonkowie, sondaz: zaokr(100 * k.czlonkowie.reduce((a, id) => a + (sr[id] ?? 0), 0)) })), kadencja: s.parlament.kadencja, koniecKadencji: s.parlament.koniec, przemowienie: s.wybory.przemowienie ?? null, tworzeRzad: s.rzad.proces?.kandydat === s.gracz && !s.wybory.wynik, rzadUstepuje: s.rzad.ustepuje, mandatyKlubow: mandaty0(s), zakonczone: s.archiwum.length,
     oferty: s.oferty.map((o) => ({ ...o, tygodni: o.termin - s.tydzien })), porozumienia: s.porozumienia,
     media: s.media, kronika: s.kronika.slice(-450),
   };
@@ -171,3 +175,29 @@ export function prognozaGracza(w: Swiat, s: StanGry, losowania = 200) {
 }
 export type PrognozaGracza = ReturnType<typeof prognozaGracza>;
 export const grajaceId = (w: Swiat, s: StanGry): string[] => grajace(w, s).map((p) => p.id);
+
+function widokZarzadu(s: StanGry) {
+  const p = partia(s, s.gracz);
+  const ludzie = s.osoby.filter((o) => o.partia === p.id);
+  return {
+    funkcje: FUNKCJE_ZARZADU.map((f) => { const o = ludzie.find((x) => x.id === p.zarzad[f.id]); return { id: f.id, nazwa: f.nazwa, opis: f.opis, cecha: f.cecha, osoba: o ? { id: o.id, nazwa: nazwaOsoby(o), ocena: Math.round(o.cechy[f.cecha]), lojalnosc: Math.round(o.lojalnosc), ambicja: Math.round(o.ambicja) } : null, wplyw: Math.round(100 * (wplywZarzadu(s, p, f.id) - 1)) }; }),
+    kandydaci: ludzie.map((o) => ({ id: o.id, nazwa: nazwaOsoby(o), cechy: o.cechy, lojalnosc: Math.round(o.lojalnosc) })).sort((a, b) => (a.nazwa < b.nazwa ? -1 : 1)),
+  };
+}
+function widokDebat(s: StanGry) {
+  return [...s.debaty].filter((d) => !d.rundy || d.rundy.length).sort((a, b) => (a.data < b.data ? 1 : -1)).map((d) => ({
+    id: d.id, data: d.data, nazwa: d.nazwa, opis: d.opis, odbyta: !!d.rundy, rundy: d.rundy ?? [],
+    uczestnicy: Object.entries(d.uczestnicy).map(([id, u]) => ({ partia: id, nazwa: nazwaOsoby(osoba(s, u.osoba)?.o ?? partia(s, id).lider), osoba: u.osoba, nieobecny: !!u.nieobecny, nota: d.noty?.[id] ?? null, ...(id === s.gracz ? { przygotowanie: u.przygotowanie, taktyka: u.taktyka } : {}) })).sort((a, b) => (b.nota ?? 0) - (a.nota ?? 0)),
+  }));
+}
+/** Co działo się w izbach w ostatnim tygodniu: głosowania i podpisy, żeby nic nie szło bokiem. */
+function wTygodniu(s: StanGry) {
+  const od = dodajDni(s.data, -7);
+  const druki = s.parlament.druki;
+  return {
+    glosowania: [...s.parlament.glosowania.map((g) => ({ g, druk: null as number | null })), ...druki.flatMap((d) => d.glosowania.map((g) => ({ g, druk: d.id as number | null })))].filter(({ g }) => g.data >= od).sort((a, b) => b.g.id - a.g.id).slice(0, 8)
+      .map(({ g, druk }) => ({ id: g.id, druk, izba: g.izba, komisja: !!g.komisja, sprawa: g.sprawa, za: g.za, przeciw: g.przeciw, wstrzymalo: g.wstrzymalo, przyjete: g.przyjete, wybor: !!g.kandydaci, my: g.kluby[s.gracz]?.stanowisko ?? null })),
+    decyzje: druki.filter((d) => d.decyzja && d.decyzja.data >= od).map((d) => ({ druk: d.id, ustawa: d.nazwa, ...d.decyzja! })),
+    wToku: druki.filter((d) => !KONCOWE.has(d.etap)).length,
+  };
+}

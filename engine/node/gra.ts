@@ -1,7 +1,7 @@
 /** npm run gra -- [--ziarno x] [--gier n] [--partia id] [--nowa]. Rozgrywa całe gry bez człowieka: do sprawdzania balansu i błędów. */
 import { readFileSync } from 'node:fs';
 import {
-  CECHY, dniDoWyborow, faza, grajace, kosztProgramow, losujPolityka, nowaGra, partia, prawdziwePoparcie, przebiegTury, rozstrzygnijSprawe, ruchKomputera, srednia, Swiat, Tresc, turaDzienna, udzialy, wielkoscStruktur, zdecyduj, znajdz, type StanGry, type Start,
+  CECHY, dniDoWyborow, faza, grajace, kosztProgramow, losujPolityka, nowaGra, prawdziwePoparcie, przebiegTury, rozstrzygnijSprawe, srednia, Swiat, Tresc, udzialy, wielkoscStruktur, zdecyduj, znajdz, type StanGry, type Start,
 } from '../src/index.ts';
 import { csv } from './dane.ts';
 
@@ -22,7 +22,7 @@ export function surowaTresc(id = 'pl') {
     },
     reguly: paczka(kraj.reguly), regulyPartii: paczka(kraj.regulyPartii), regulyUstroju: paczka(kraj.regulyUstroju), dniWolne: paczka(kraj.dniWolne), model: json('data/processed/model/model.json'), parametryModelu: paczka(kraj.parametry),
     pracownie: (paczka(kraj.pracownie) as { pracownie: unknown }).pracownie, swiat: json('data/processed/model/swiat.json'), osie: g('osie'), linie: g('linie'), partie: (g('partie') as { partie: unknown }).partie,
-    problemy: g('problemy'), grupy: g('grupy'), fale: g('trendy'), programy: g('programy'), akcje: g('akcje'), media: g('media'), wydarzenia: g('wydarzenia'), naglowki: g('naglowki'), nazwy: g('nazwy'), przeszlosci: g('przeszlosci'), resorty: g('resorty'), komisje: g('komisje'), ustroj: g('ustroj'), zyciorysy: g('zyciorysy'), plany: g('plany'), parametry: g('parametry'),
+    problemy: g('problemy'), grupy: g('grupy'), fale: g('trendy'), programy: g('programy'), akcje: g('akcje'), media: g('media'), wydarzenia: g('wydarzenia'), naglowki: g('naglowki'), nazwy: g('nazwy'), przeszlosci: g('przeszlosci'), resorty: g('resorty'), komisje: g('komisje'), ustroj: g('ustroj'), zyciorysy: g('zyciorysy'), plany: g('plany'), zarzad: g('zarzad'), interakcje: g('interakcje'), debaty: g('debaty'), parametry: g('parametry'),
   };
 }
 
@@ -34,7 +34,6 @@ export function graj(w: Swiat, s: StanGry, o: { bierny?: boolean; kadencje?: num
     if (!o.bierny) {
       for (const a of [...s.aktywne]) zdecyduj(w, s, a.klucz, (i + a.klucz.length) % znajdz(w.t.wydarzenia, a.id, 'wydarzenie').opcje.length);
       for (const x of [...s.sprawy]) rozstrzygnijSprawe(w, s, x.klucz, x.domyslna);
-      if (s.dzien === 0 || !turaDzienna(w, s)) ruchKomputera(w, s, partia(s, s.gracz));
     }
     przebiegTury(w, s);
     if (s.dzien === 0) o.naTydzien?.(s);

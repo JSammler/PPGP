@@ -5,6 +5,7 @@ import { dodajWplyw, faza, zmienOcene } from './skutki.ts';
 import { badanieWewnetrzne, srednia } from './sondazeGry.ts';
 import { CECHY, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type StanGry, type Swiat } from './stan.ts';
 import type { Akcja } from './tresc.ts';
+import { wplywZarzadu } from './zarzad.ts';
 
 export type Odpowiedz = { ok: true; opis: string } | { ok: false; powod: string };
 /** Wydatki liczone do limitu komitetu, gdy trwa kampania. */
@@ -57,7 +58,9 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
   if (a.cel && !cel) return { ok: false, powod: 'Wybierz, czego dotyczy działanie.' };
   const los = strumien(s.ziarno, `akcja/${s.tydzien}/${s.dzien}/${id}/${akcjaId}/${cel ?? ''}/${p.dni}/${p.sztab}`);
   const cecha = a.cecha ? p.lider.cechy[a.cecha as Cecha] : 50;
-  const jakosc = Math.max(0.3, (0.6 + cecha / 125) * (1 + 0.2 * normalna(los)));
+  // Działania bez lidera prowadzi sztab, a obietnice i tematy przygotowuje rada programowa
+  const zarzad = a.id === 'obietnica' || a.id === 'temat' ? wplywZarzadu(s, p, 'program') : a.dni === 0 ? wplywZarzadu(s, p, 'sztab') : 1;
+  const jakosc = Math.max(0.3, (0.6 + cecha / 125) * zarzad * (1 + 0.2 * normalna(los)));
   const terenWoj = (woj: string): number => 0.5 + p.struktury[woj]! / 100;
   const nazwaWoj = (woj: string): string => znajdz(w.t.swiat.wojewodztwa, woj, 'województwo').nazwa;
   const poznaj = (x: number): void => { p.znajomosc = ogranicz(p.znajomosc + x * (1 - p.znajomosc / 100), 0, 100); };

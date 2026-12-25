@@ -1,13 +1,16 @@
 import { Info, Karta, Wskazowki, uzyjGry, uzyjPartii, Kropka } from '../czesci.tsx';
+import type { Widok } from '../../../engine/src/index.ts';
+import { RaportSztabu } from './Dzialania.tsx';
+import { WspolneListy } from './Sondaze.tsx';
 import { Wklady } from '../wykresy.tsx';
-import { dataDluga, dataKrotka, DNI, ile, liczba, mala, PRZYCZYNA, PRZYCZYNA_OPIS, setne, TYGODNIE, zeZnakiem } from '../format.ts';
+import { dataDluga, dataKrotka, DNI, GLOS, ile, liczba, mala, PRZYCZYNA, PRZYCZYNA_OPIS, setne, TYGODNIE, zeZnakiem } from '../format.ts';
 
 export function Wydarzenia() {
   const { v, rob, zajete, decyzje, idz } = uzyjGry();
   const partia = uzyjPartii();
   return <>
     {decyzje.map((d, i) => <Karta key={`d${i}`} tytul={d.tytul} klasa="rozstrzygniete"><p className="drobne">Twoja decyzja: {d.wybor}</p><p>{d.opis}</p></Karta>)}
-    {v.sprawy.map((w) => <Karta key={w.klucz} tytul={w.tytul} klasa="wydarzenie" dodatek={<span className="termin">{w.typ === 'glosowanie' || w.typ === 'dlug' ? 'Sejm' : w.typ === 'posel' ? 'klub' : 'rząd i parlament'} · {w.tygodni <= 1 ? 'ostatni tydzień na decyzję' : `${ile(w.tygodni, TYGODNIE)} na decyzję`}</span>}>
+    {v.sprawy.map((w) => <Karta key={w.klucz} tytul={w.tytul} klasa="wydarzenie" dodatek={<span className="termin">{{ glosowanie: 'Sejm', dlug: 'Sejm', posel: 'klub', zarzad: 'zarząd partii', miedzy: 'inne partie', debata: 'debata' }[w.typ] ?? 'rząd i parlament'} · {w.tygodni <= 1 ? 'ostatni tydzień na decyzję' : `${ile(w.tygodni, TYGODNIE)} na decyzję`}</span>}>
       <p>{w.tekst}</p>
       <div className="opcje">{w.opcje.map((o) => <button type="button" key={o.id} disabled={zajete} onClick={() => { void rob('sprawa', { klucz: w.klucz, opcja: o.id }).then((x) => { if (x.ok && w.typ === 'misja' && o.id === 'sam') idz('rzad'); }); }}><b>{o.tekst}</b><span>{o.opis}</span></button>)}</div>
     </Karta>)}
@@ -49,6 +52,28 @@ export function DlaczegoZmiana() {
     {x.length ? <Wklady dane={x.map((y) => ({ nazwa: PRZYCZYNA[y.przyczyna] ?? y.przyczyna, ile: y.punkty, tekst: zeZnakiem(y.punkty, setne), dymek: PRZYCZYNA_OPIS[y.przyczyna] ?? '' }))} /> : <p className="drobne">{v.tydzien ? 'W ostatnim tygodniu prawie nic się nie zmieniło.' : 'Pierwsza analiza pojawi się po pierwszym tygodniu.'}</p>}
   </Karta>;
 }
+/** Głosowania i podpisy z ostatniego tygodnia, żeby ustawy nie szły bokiem. */
+function WParlamencie() {
+  const { v, idz } = uzyjGry();
+  const t = v.parlamentTydzien;
+  return <Karta tytul="W parlamencie w tym tygodniu" dodatek={<button type="button" className="lacze" onClick={() => idz('parlament')}>Sala obrad</button>}>
+    {t.decyzje.map((d) => <p key={d.druk}><b>{{ podpis: '✓ Podpisana', weto: '✕ Weto', trybunal: 'Skarga do Trybunału' }[d.co]}:</b> {d.ustawa} <span className="drobne">({d.nazwa})</span></p>)}
+    {t.glosowania.length ? <ul className="glosowania-krotko">{t.glosowania.map((g) => <li key={g.id}><span className={g.przyjete ? 'dobrze' : 'zle'} aria-label={g.przyjete ? 'przyjęte' : 'odrzucone'}>{g.przyjete ? '✓' : '✕'}</span><span>{g.sprawa}<small>{g.komisja ? 'komisja' : g.izba ? 'Senat' : 'Sejm'}{g.my && !g.wybor ? ` · nasz klub: ${GLOS[g.my]}` : ''}</small></span><b>{g.wybor ? g.za : `${g.za} : ${g.przeciw}`}</b></li>)}</ul> : !t.decyzje.length && <p className="drobne">Nie było głosowań. Projekty w toku: {t.wToku}.</p>}
+  </Karta>;
+}
+/** Najbliższa debata i wynik ostatniej. */
+function DebataNaPulpicie() {
+  const { v, rob, zajete, idz } = uzyjGry();
+  const przyszla = [...v.debaty].reverse().find((d) => !d.odbyta && d.uczestnicy.length);
+  const ostatnia = v.debaty.find((d) => d.odbyta);
+  const ja = przyszla?.uczestnicy.find((u) => u.partia === v.gracz && !u.nieobecny);
+  if (!przyszla && !(ostatnia && v.faza === 'kampania')) return null;
+  return <Karta tytul="Debaty" dodatek={<button type="button" className="lacze" onClick={() => idz('media')}>Wszystkie</button>}>
+    {przyszla && <><p><b>{przyszla.nazwa}</b>, {dataDluga(przyszla.data)}.{ja ? ` Występuje ${ja.nazwa}.` : ''}</p>{ja && <p className="wiersz"><button type="button" disabled={zajete || ja.przygotowanie! >= 3} onClick={() => void rob('probaDebaty')}>Próba przed debatą</button><span className="drobne">Przygotowanie {ja.przygotowanie} z 3. Próba zajmuje dzień lidera.</span></p>}</>}
+    {ostatnia && <ol className="noty">{ostatnia.uczestnicy.filter((u) => u.nota !== null).slice(0, 5).map((u) => <li key={u.partia}><Kropka kolor={partiaKolor(v, u.partia)} />{u.nazwa} <b>{u.nota!.toFixed(1).replace('.', ',')}</b></li>)}</ol>}
+  </Karta>;
+}
+const partiaKolor = (v: Widok, id: string): string => v.partie.find((p) => p.id === id)?.kolor ?? '#888';
 export function Pulpit() {
   const { v, sl, idz } = uzyjGry();
   const partie = [...v.partie].filter((p) => !p.zbiorcza && p.wycofana === null).sort((a, b) => b.sondaz - a.sondaz);
@@ -58,6 +83,8 @@ export function Pulpit() {
     <div className="kolumna">
       <Wydarzenia />
       {spokojnie && <Karta tytul={v.faza === 'po' ? 'Wyniki są znane' : 'Nic nie czeka na decyzję'}><p>{v.faza === 'po' ? 'Wyniki znajdziesz w wieczorze wyborczym. Przycisk „Nowa kadencja” przenosi do pierwszego posiedzenia Sejmu.' : 'Sztab pracuje według stałego planu. Możesz zająć się projektami w Sejmie, rozmowami albo przewinąć czas do następnej sprawy.'}</p>{v.faza !== 'po' && <p className="przyciski"><button type="button" onClick={() => idz('parlament')}>Sejm i Senat</button><button type="button" onClick={() => idz('dzialania')}>Działania</button></p>}</Karta>}
+      <RaportSztabu tygodni={1} />
+      <WParlamencie />
       <Karta tytul="Przegląd prasy" dodatek={temat && <span className="drobne">Temat tygodnia: <b>{mala(temat.nazwa)}</b></span>}>
         <ul className="prasa">{v.media.naglowki.filter((n) => n.partia).slice(0, 5).map((n, i) => <li key={i}><q>{n.tekst}</q><small>{sl.media.find((m) => m.id === n.medium)?.nazwa}</small></li>)}</ul>
         <button type="button" className="lacze" onClick={() => idz('media')}>Wszystkie tytuły</button>
@@ -66,9 +93,11 @@ export function Pulpit() {
     </div>
     <div className="kolumna boczna">
       <Zadania />
+      <DebataNaPulpicie />
       <DlaczegoZmiana />
       <Karta tytul="Średnia sondaży" dodatek={<button type="button" className="lacze" onClick={() => idz('sondaze')}>Szczegóły</button>}>
         <table className="tabela-sondazy"><caption className="ukryte">Średnia sondaży i zmiana w cztery tygodnie</caption><tbody>{partie.map((p) => <tr key={p.id} className={p.id === v.gracz ? 'moja' : ''}><th scope="row"><Kropka kolor={p.kolor} />{p.skrot}</th><td><span className="mini"><i style={{ width: `${Math.min(100, p.sondaz * 2.5)}%`, background: p.kolor }} /></span></td><td className="l">{p.sondaz.toFixed(1).replace('.', ',')}%</td><td className="l drobne">{p.zmiana ? zeZnakiem(p.zmiana) : '0'}</td></tr>)}</tbody></table>
+        <WspolneListy />
       </Karta>
     </div>
   </div>;

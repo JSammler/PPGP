@@ -1,0 +1,1197 @@
+[
+ {
+  "id": "skladka",
+  "tytul": "Składki członkowskie",
+  "tekst": "Skarb partii proponuje podnieść składkę. Koła w mniejszych miastach mówią, że to je wykończy.",
+  "warunki": [
+   {
+    "pole": "partia.czlonkowie",
+    "op": ">=",
+    "wartosc": 1000
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Podnieść",
+    "opis": "Więcej pieniędzy, mniej ludzi.",
+    "wynik": "Uchwała przeszła. Kilka kół oddaje legitymacje.",
+    "kto": [
+     "skarbnik"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 260000
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": -3.0
+     }
+    ]
+   },
+   {
+    "tekst": "Zostawić",
+    "opis": "Spokój w terenie.",
+    "wynik": "Zostaje po staremu.",
+    "kto": [
+     "sekretarz",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.004
+     }
+    ]
+   },
+   {
+    "tekst": "Znieść i oprzeć się na zbiórkach",
+    "opis": "Skok na głęboką wodę.",
+    "wynik": "Partia bez składek trafia na portale. Ludzie zaczynają się zapisywać.",
+    "kto": [
+     "rzecznik",
+     "sztab"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -240000
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 6.0
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jawnosc",
+  "tytul": "Jawność wydatków",
+  "tekst": "Rzecznik chce publikować każdą fakturę partii co miesiąc.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Publikować wszystko",
+    "opis": "Ktoś znajdzie rachunek za kolację.",
+    "wynik": "Pierwszy miesiąc: 1200 faktur i jedna kolacja za 900 zł.",
+    "kto": [
+     "rzecznik",
+     "skarbnik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2.2
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.3
+     }
+    ]
+   },
+   {
+    "tekst": "Publikować raz w roku",
+    "opis": "Zgodnie z ustawą i nic więcej.",
+    "wynik": "Zarząd uznaje, że prawo wystarczy.",
+    "kto": [
+     "sztab",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jezyk",
+  "tytul": "Ton kampanii",
+  "tekst": "Sztab pokazuje dwie wersje spotu. W jednej rozmawiacie z ludźmi, w drugiej atakujecie rywali.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Rozmowa",
+    "opis": "Mniej wyświetleń, lepsze oceny.",
+    "wynik": "Spot jest spokojny. Komentatorzy przecierają oczy.",
+    "kto": [
+     "program",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.0
+     },
+     {
+      "co": "polaryzacja",
+      "delta": -0.8
+     }
+    ]
+   },
+   {
+    "tekst": "Atak",
+    "opis": "Zasięgi rosną razem z niechęcią.",
+    "wynik": "Dwa miliony wyświetleń w dobę, połowa z oburzenia.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.02
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 1.2
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mlodzi",
+  "tytul": "Miejsce dla młodych",
+  "tekst": "Młodzieżówka żąda gwarancji: co piąte miejsce na liście dla osób przed trzydziestką.",
+  "warunki": [
+   {
+    "pole": "partia.struktury",
+    "op": ">=",
+    "wartosc": 8
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Zgoda",
+    "opis": "Starsi działacze stracą miejsca.",
+    "wynik": "Młodzi świętują. Trzech weteranów pisze listy z rezygnacją.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 1.0
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": -0.4
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 2.0
+     }
+    ]
+   },
+   {
+    "tekst": "Co dziesiąte miejsce",
+    "opis": "Kompromis, z którego nikt się nie cieszy.",
+    "wynik": "Obie strony wychodzą równie niezadowolone, czyli sprawiedliwie.",
+    "kto": [
+     "zastepca",
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.3
+     }
+    ]
+   },
+   {
+    "tekst": "Decyduje praca, a nie wiek",
+    "opis": "Młodzi się obrażą.",
+    "wynik": "Młodzieżówka zmienia zdjęcia profilowe na czarne.",
+    "kto": [
+     "program"
+    ],
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": -0.6
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": -0.006
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "biura",
+  "tytul": "Biura w terenie",
+  "tekst": "Sekretariat ma listę 40 lokali do wynajęcia w miastach powiatowych.",
+  "warunki": [
+   {
+    "pole": "partia.czlonkowie",
+    "op": ">=",
+    "wartosc": 800
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Wynająć wszystkie",
+    "opis": "Duży koszt.",
+    "wynik": "W czterdziestu oknach wisi wasze logo.",
+    "kto": [
+     "sekretarz"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -600000
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 2.4
+     }
+    ]
+   },
+   {
+    "tekst": "Wynająć dziesięć najlepszych",
+    "opis": "Rozsądnie.",
+    "wynik": "Dziesięć biur otwiera się w jednym tygodniu.",
+    "kto": [
+     "skarbnik",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -170000
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ]
+   },
+   {
+    "tekst": "Zamiast biur bus",
+    "opis": "Biuro na kółkach.",
+    "wynik": "Bus dojeżdża tam, gdzie nikt nie był od lat.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -240000
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.7
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ekspert",
+  "tytul": "Doradca z zewnątrz",
+  "tekst": "Znany ekonomista zgadza się pisać program. Za niemałe pieniądze i z prawem do krytyki.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Zatrudnić",
+    "opis": "Skrytykuje was w pierwszym wywiadzie.",
+    "wynik": "Pierwszy rozdział jest świetny. Pierwszy wywiad też, dla niego.",
+    "kto": [
+     "program"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -180000
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2.0
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.4
+     }
+    ]
+   },
+   {
+    "tekst": "Zaprosić na jedno spotkanie",
+    "opis": "Tanio i bez zobowiązań.",
+    "wynik": "Dwie godziny i cztery strony notatek.",
+    "kto": [
+     "zastepca",
+     "skarbnik"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "tekst": "Mamy własnych ludzi",
+    "opis": "Ambicja zespołu.",
+    "wynik": "Rada programowa pracuje w weekend z poczucia dumy.",
+    "kto": [
+     "sekretarz",
+     "sztab"
+    ],
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.004
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kontrowersyjny",
+  "tytul": "Głośny kandydat",
+  "tekst": "Szef regionu powiedział w lokalnym radiu coś, czego nie powinien. W regionie go uwielbiają.",
+  "warunki": [
+   {
+    "pole": "partia.struktury",
+    "op": ">=",
+    "wartosc": 10
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Usunąć z partii",
+    "opis": "Region się zbuntuje.",
+    "wynik": "Region milczy na zebraniach. Kraj docenia.",
+    "kto": [
+     "rzecznik",
+     "program"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.8
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": -1.0
+     }
+    ]
+   },
+   {
+    "tekst": "Upomnieć",
+    "opis": "Media uznają, że to za mało.",
+    "wynik": "Upomnienie wysłano pocztą.",
+    "kto": [
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.6
+     }
+    ]
+   },
+   {
+    "tekst": "Bronić",
+    "opis": "Sprawa stanie się sprawą partii.",
+    "wynik": "Teraz pytają o to każdego posła.",
+    "kto": [
+     "sekretarz",
+     "sztab"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -2.0
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.014
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 0.8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sondaz_zly",
+  "tytul": "Co z tymi sondażami",
+  "tekst": "Słupki stoją od miesięcy. Szef sztabu chce wymienić wszystko, od hasła po kolor krawatów.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Nowe otwarcie",
+    "opis": "Kosztuje i dezorientuje.",
+    "wynik": "Nowe hasło mieści się na kubku.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -300000
+     },
+     {
+      "co": "poparcie",
+      "kto": "gracz",
+      "sila": 0.02
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.6
+     }
+    ]
+   },
+   {
+    "tekst": "Cierpliwość",
+    "opis": "Nudno.",
+    "wynik": "Zarząd postanawia robić to samo, tylko lepiej.",
+    "kto": [
+     "zastepca",
+     "program"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.6
+     }
+    ]
+   },
+   {
+    "tekst": "Więcej spotkań w terenie",
+    "opis": "Czas lidera.",
+    "wynik": "Kalendarz lidera pęka w szwach.",
+    "kto": [
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "dni",
+      "delta": -1.0
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kongres",
+  "tytul": "Kiedy kongres",
+  "tekst": "Statut każe zwołać kongres w tym roku. Data to zawsze polityka.",
+  "warunki": [
+   {
+    "pole": "partia.czlonkowie",
+    "op": ">=",
+    "wartosc": 1000
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Szybko, w hali",
+    "opis": "Ryzyko pustych miejsc.",
+    "wynik": "Hala jest pełna. Dwa rzędy to rodzina delegatów.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -400000
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.02
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.0
+     }
+    ]
+   },
+   {
+    "tekst": "Skromnie, w sali konferencyjnej",
+    "opis": "Bez fajerwerków.",
+    "wynik": "Kongres kończy się przed obiadem.",
+    "kto": [
+     "skarbnik",
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -70000
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "tekst": "Przez internet",
+    "opis": "Ktoś będzie w piżamie.",
+    "wynik": "Frekwencja rekordowa, piżam dwie.",
+    "kto": [
+     "program"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -30000
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pozyczka",
+  "tytul": "Oferta banku",
+  "tekst": "Bank proponuje partii linię kredytową na korzystnych warunkach. Skarb partii ostrzega przed uzależnieniem.",
+  "warunki": [
+   {
+    "pole": "partia.czlonkowie",
+    "op": ">=",
+    "wartosc": 1500
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Wziąć z umiarem",
+    "opis": "Trzeba oddać.",
+    "wynik": "Pieniądze są na koncie. Harmonogram spłat też.",
+    "kto": [
+     "sztab"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 400000
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.8
+     }
+    ]
+   },
+   {
+    "tekst": "Podziękować",
+    "opis": "Bezpiecznie.",
+    "wynik": "Skarbnik pierwszy raz od lat się uśmiecha.",
+    "kto": [
+     "skarbnik",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "koalicje",
+  "tytul": "Z kim nam po drodze",
+  "tekst": "Połowa zarządu chce publicznie wykluczyć jedną z partii jako partnera. Druga połowa woli nie zamykać drzwi.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Wykluczyć głośno",
+    "opis": "Trudniej będzie rządzić.",
+    "wynik": "Zwolennicy są zachwyceni. Matematyka mniej.",
+    "kto": [
+     "program",
+     "rzecznik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.018
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 0.8
+     }
+    ]
+   },
+   {
+    "tekst": "Nie zamykać drzwi",
+    "opis": "Zarzut dwulicowości.",
+    "wynik": "„Rozmawiamy z każdym” brzmi rozsądnie i nijako.",
+    "kto": [
+     "zastepca",
+     "sekretarz",
+     "skarbnik"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.4
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "praca_zdalna",
+  "tytul": "Etaty w centrali",
+  "tekst": "Pracownicy biura chcą czterodniowego tygodnia. Partia mówi o tym w programie, więc trudno odmówić.",
+  "warunki": [
+   {
+    "pole": "partia.czlonkowie",
+    "op": ">=",
+    "wartosc": 1500
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Wprowadzić",
+    "opis": "Mniej rąk do pracy.",
+    "wynik": "W piątki telefon odbiera automat. W czwartki wszyscy są milsi.",
+    "kto": [
+     "program",
+     "sekretarz"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": 0.4
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": -0.3
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ]
+   },
+   {
+    "tekst": "Próba na trzy miesiące",
+    "opis": "Kompromis.",
+    "wynik": "Próba trwa, a wyniki są niejasne.",
+    "kto": [
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ]
+   },
+   {
+    "tekst": "Nie teraz",
+    "opis": "Ktoś to wyniesie do prasy.",
+    "wynik": "Wyniósł.",
+    "kto": [
+     "skarbnik",
+     "sztab"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wolontariat",
+  "tytul": "Partia pomaga",
+  "tekst": "Koła chcą jednego dnia w miesiącu pracować dla hospicjów, schronisk i szkół. Bez banerów.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Zgoda, bez banerów",
+    "opis": "Nikt się nie dowie.",
+    "wynik": "Dowiedzieli się. Ktoś z hospicjum napisał podziękowanie.",
+    "kto": [
+     "sekretarz",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.4
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -40000
+     }
+    ]
+   },
+   {
+    "tekst": "Zgoda, ale z banerami",
+    "opis": "Traci urok.",
+    "wynik": "Baner zasłania wejście.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.4
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -60000
+     }
+    ]
+   },
+   {
+    "tekst": "Jesteśmy partią, a nie fundacją",
+    "opis": "Prawda, ale chłodna.",
+    "wynik": "Trzy koła robią to i tak.",
+    "kto": [
+     "skarbnik",
+     "program"
+    ],
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": -0.004
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statut",
+  "tytul": "Kadencje w partii",
+  "tekst": "Grupa działaczy proponuje, żeby nikt nie kierował partią dłużej niż osiem lat.",
+  "warunki": [
+   {
+    "pole": "partia.czlonkowie",
+    "op": ">=",
+    "wartosc": 1000
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Wpisać do statutu",
+    "opis": "Zwiąże ręce także liderowi.",
+    "wynik": "Oklaski na stojąco. Lider bije brawo pierwszy.",
+    "kto": [
+     "program"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2.0
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.6
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": -0.004
+     }
+    ]
+   },
+   {
+    "tekst": "Odłożyć do kongresu",
+    "opis": "Klasyczny unik.",
+    "wynik": "Wniosek trafia do komisji statutowej.",
+    "kto": [
+     "zastepca",
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "archiwum",
+  "tytul": "Ludzie z przeszłości",
+  "tekst": "Były działacz, który odszedł w atmosferze skandalu, prosi o drugą szansę. Ma pieniądze i kontakty.",
+  "warunki": [
+   {
+    "pole": "partia.struktury",
+    "op": ">=",
+    "wartosc": 10
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Przyjąć",
+    "opis": "Skandal wróci z nim.",
+    "wynik": "Wrócił. Skandal też.",
+    "kto": [
+     "skarbnik",
+     "sekretarz"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 220000
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.6
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1.8
+     }
+    ]
+   },
+   {
+    "tekst": "Odmówić",
+    "opis": "Straty tylko w Excelu.",
+    "wynik": "Zarząd dziękuje za zainteresowanie.",
+    "kto": [
+     "rzecznik",
+     "program",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "podcast",
+  "tytul": "Własny program w sieci",
+  "tekst": "Biuro prasowe ma gotowe studio w piwnicy i pomysł: co tydzień godzina rozmowy bez cenzury.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Lider prowadzi osobiście",
+    "opis": "Czas i ryzyko wpadki.",
+    "wynik": "Trzeci odcinek słuchają w autobusach.",
+    "kto": [
+     "rzecznik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "dni",
+      "delta": -1.0
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1.0
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.4
+     }
+    ]
+   },
+   {
+    "tekst": "Prowadzi ktoś młodszy",
+    "opis": "Lider nie będzie zazdrosny. Chyba.",
+    "wynik": "Prowadząca osoba ma teraz więcej obserwujących niż partia.",
+    "kto": [
+     "sztab",
+     "program"
+    ],
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.0
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "tekst": "Piwnica niech zostanie piwnicą",
+    "opis": "Bez kosztów.",
+    "wynik": "Mikrofony kupił konkurent.",
+    "kto": [
+     "skarbnik",
+     "zastepca"
+    ],
+    "skutki": []
+   }
+  ]
+ },
+ {
+  "id": "kobiety",
+  "tytul": "Kto występuje w mediach",
+  "tekst": "Ktoś policzył: w tym kwartale w telewizji występowało dziewięciu mężczyzn i jedna kobieta.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Zasada pół na pół od jutra",
+    "opis": "Kilka osób straci stałe zaproszenia.",
+    "wynik": "Trzy nowe twarze radzą sobie lepiej niż dawne.",
+    "kto": [
+     "rzecznik",
+     "program"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.0
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.5
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": -0.004
+     }
+    ]
+   },
+   {
+    "tekst": "Szkolenia i lista ekspertek",
+    "opis": "Wolniej.",
+    "wynik": "Lista jest gotowa. Redakcje ją chwalą i dzwonią do dziewięciu mężczyzn.",
+    "kto": [
+     "sekretarz",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -40000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hybryda",
+  "tytul": "Gdzie szukać głosów",
+  "tekst": "Analitycy pokazują dwie mapy: duże miasta albo powiaty, w których nikt was nie zna.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Duże miasta",
+    "opis": "Tłok wszystkich partii.",
+    "wynik": "Kampania przy metrze. Ulotki w sześciu kolorach konkurencji.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.5
+     },
+     {
+      "co": "grupa",
+      "id": "najemcy",
+      "delta": 0.6
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -120000
+     }
+    ]
+   },
+   {
+    "tekst": "Powiaty",
+    "opis": "Długie trasy, mało kamer.",
+    "wynik": "W trzech powiatach was nie znano. Teraz znają.",
+    "kto": [
+     "sekretarz",
+     "program"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 1.0
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": 0.6
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -120000
+     }
+    ]
+   }
+  ]
+ }
+]

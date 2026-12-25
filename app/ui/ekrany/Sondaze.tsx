@@ -1,10 +1,16 @@
 import { useEffect, useState } from 'react';
 import type { PrognozaGracza } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
-import { Info, Karta, Tabela, uzyjGry } from '../czesci.tsx';
+import { Info, Karta, Kropka, Tabela, uzyjGry } from '../czesci.tsx';
 import { Linie, Slupki } from '../wykresy.tsx';
 import { dataKrotka, dziesiate, liczba } from '../format.ts';
 
+/** Wspólne listy liczą się w wyborach razem, a pracownie pytają o partie osobno. */
+export function WspolneListy() {
+  const { v } = uzyjGry();
+  if (!v.komitetySondaz.length) return null;
+  return <div className="wspolne"><h3>Wspólne listy razem</h3><ul>{v.komitetySondaz.map((k) => <li key={k.nazwa}><span>{k.czlonkowie.map((id) => <Kropka key={id} kolor={v.partie.find((p) => p.id === id)?.kolor ?? '#888'} />)}{k.nazwa}</span><b>{dziesiate(k.sondaz)}%</b></li>)}</ul><p className="drobne">W dniu wyborów ich wynik podamy łącznie. Próg: {v.prog.komitet}% dla listy jednej partii, {v.prog.koalicja}% dla koalicji.</p></div>;
+}
 export function Sondaze() {
   const { v, sl } = uzyjGry();
   const [pr, ustawPr] = useState<PrognozaGracza | null>(null);
@@ -18,6 +24,7 @@ export function Sondaze() {
     <Karta tytul="Średnia sondaży" dodatek={<Info>Nowsze i większe badania ważą więcej. Pracownie mylą się po swojemu, a czasem wszystkie w tę samą stronę. Prawdziwe poparcie poznasz dopiero w dniu wyborów.</Info>}>
       {v.historia.length > 1 ? <Linie opis="Średnia sondaży partii w kolejnych tygodniach. Dokładne liczby są w tabeli poniżej." wysokosc={360} x={v.historia.map((h) => h.data)} podpisX={dataKrotka} prog={{ y: v.prog.komitet, tekst: `próg ${v.prog.komitet}%` }} serie={serie.map((p) => ({ id: p.id, nazwa: p.skrot, kolor: p.kolor, gruba: p.id === v.gracz, punkty: v.historia.map((h) => (h.sondaze[p.id] === undefined ? null : 100 * h.sondaze[p.id]!)) }))} />
         : <Slupki opis="Średnia sondaży" linia={{ ile: v.prog.komitet, tekst: `próg ${v.prog.komitet}%` }} dane={partie.map((p) => ({ id: p.id, nazwa: p.skrot, kolor: p.kolor, ile: p.sondaz, tekst: `${dziesiate(p.sondaz)}%`, mocny: p.id === v.gracz }))} />}
+      <WspolneListy />
     </Karta>
     <div className="dwie">
       <Karta tytul="Gdyby wybory były dziś" dodatek={<Info>{liczba(200)} symulacji z realistycznym błędem sondaży. Słupek to wynik najbardziej typowy, a cienka kreska obejmuje 9 na 10 symulacji.</Info>}>

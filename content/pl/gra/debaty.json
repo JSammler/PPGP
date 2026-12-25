@@ -1,0 +1,61 @@
+{
+ "lista": [
+  {
+   "id": "telewizja",
+   "nazwa": "Debata w prywatnej telewizji",
+   "opis": "Stacja zaprasza czołówkę sondaży. Dwie godziny na żywo i pytania widzów.",
+   "uczestnicy": "czolowka",
+   "ile": 5,
+   "dniPrzed": [
+    33,
+    40
+   ],
+   "podstawa": "Zwyczaj redakcyjny. ZAŁOŻENIE: pięć pierwszych partii w sondażach."
+  },
+  {
+   "id": "publiczna",
+   "nazwa": "Debata w telewizji publicznej",
+   "opis": "Telewizja publiczna ma obowiązek zaprosić każdy komitet z listami w całym kraju.",
+   "uczestnicy": "listy",
+   "ile": 0,
+   "dniPrzed": [
+    9,
+    13
+   ],
+   "podstawa": "Kodeks wyborczy art. 120 § 1. Termin: ZAŁOŻENIE."
+  },
+  {
+   "id": "starcie",
+   "nazwa": "Starcie liderów sondaży",
+   "opis": "Dwie najsilniejsze partie, jeden stół, żadnych kartek.",
+   "uczestnicy": "dwoje",
+   "ile": 2,
+   "dniPrzed": [
+    4,
+    6
+   ],
+   "podstawa": "Zwyczaj redakcyjny. ZAŁOŻENIE."
+  }
+ ],
+ "komentarze": {
+  "przewaga": [
+   "{najlepszy} odpowiada bez kartki, a {najslabszy} szuka jej na podłodze.",
+   "{najlepszy} podaje liczbę i źródło. {najslabszy} podaje tylko liczbę, w dodatku inną niż przed chwilą.",
+   "Po słowach {najlepszy} sala milknie. {najslabszy} zużywa minutę na podziękowania.",
+   "{najslabszy} odpowiada na pytanie, którego nikt nie zadał. {najlepszy} z tego korzysta.",
+   "{najlepszy} opowiada historię z małego miasta i trafia w punkt. {najslabszy} patrzy w złą kamerę."
+  ],
+  "remis": [
+   "Wszyscy mówią to, co na wiecach. Prowadzący trzy razy przypomina o czasie.",
+   "Runda bez zwycięzcy. {najlepszy} ma o jedno dobre zdanie więcej.",
+   "Kandydaci zgadzają się co do problemu, a spierają o to, kto go zauważył pierwszy.",
+   "Rzeczowo i trochę sennie. Komentatorzy chwalą kulturę rozmowy."
+  ],
+  "pytania": [
+   "{najlepszy} pyta krótko, {najslabszy} odpowiada długo.",
+   "Pada pytanie o stare obietnice. {najslabszy} poprawia mikrofon.",
+   "{najlepszy} zamienia trudne pytanie w żart, a potem jednak odpowiada.",
+   "{najslabszy} zadaje pytanie, które łatwo odwrócić. {najlepszy} odwraca."
+  ]
+ }
+}

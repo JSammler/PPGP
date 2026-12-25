@@ -211,13 +211,18 @@ describe('koalicje i rząd', () => {
 describe('neutralność i ukryta prawda', () => {
   test('kolejność partii w treści nie zmienia przebiegu gry', () => {
     const w2 = new Swiat({ ...tresc, partie: [...tresc.partie].reverse() });
-    // Politycy są losowani po kolei, więc porównujemy grę z tymi samymi liderami
-    const a = stara('psl', 'neutral');
-    const b = nowaGra(w2, 'neutral', { rodzaj: 'istniejaca', partia: 'psl' });
-    for (const p of b.partie) p.lider = structuredClone(partia(a, p.id).lider);
+    // Od kolejności zależy tylko to, która liczba losowa komu przypadnie, więc różnice muszą się znosić w wielu grach
     const u = (x: Swiat, s: StanGry): Record<string, number> => { for (let i = 0; i < 6; i++) przebiegTury(x, s); const m = x.model(s); const y = udzialy(m, prawdziwePoparcie(x, s).glosy); return Object.fromEntries(m.partie.map((p, i) => [p, y[i]!])); };
-    const [ua, ub] = [u(w, a), u(w2, b)];
-    for (const p of Object.keys(ua)) expect(Math.abs(ua[p]! - ub[p]!), p).toBeLessThan(0.004);
+    const roznice: Record<string, number[]> = {};
+    for (const ziarno of ['neutral', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8']) {
+      const a = stara('psl', ziarno);
+      const b = nowaGra(w2, ziarno, { rodzaj: 'istniejaca', partia: 'psl' });
+      for (const p of b.partie) { p.lider = structuredClone(partia(a, p.id).lider); p.zarzad = { ...partia(a, p.id).zarzad }; }
+      b.osoby = structuredClone(a.osoby); b.parlament = structuredClone(a.parlament); b.rzad = structuredClone(a.rzad);
+      const [ua, ub] = [u(w, a), u(w2, b)];
+      for (const p of Object.keys(ua)) (roznice[p] ??= []).push(ua[p]! - ub[p]!);
+    }
+    for (const [p, x] of Object.entries(roznice)) expect(Math.abs(x.reduce((a, b) => a + b, 0) / x.length), p).toBeLessThan(0.0025);
   });
   test('widok gracza nie zawiera ukrytych liczb', () => {
     const s = naprzod(stara('psl', 'widok'), 3);

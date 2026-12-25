@@ -6,7 +6,7 @@ import { wolaj } from './klient.ts';
 import { ZNAK } from './format.ts';
 
 export type Ekran = 'pulpit' | 'dzialania' | 'partia' | 'mapa' | 'sondaze' | 'spoleczenstwo' | 'partie' | 'parlament' | 'rzad' | 'ustroj' | 'ludzie' | 'media' | 'kronika' | 'pomoc';
-export type Rozkaz = Extract<Metoda, 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program' | 'sprawa' | 'plan' | 'projekt' | 'stanowisko' | 'dyscyplina' | 'przekonaj' | 'tempo' | 'wycofaj' | 'zapros' | 'wotum' | 'nieufnosc' | 'odwolajMinistra' | 'minister' | 'priorytet' | 'rzadowe' | 'marszalek' | 'sledcza' | 'przemow'>;
+export type Rozkaz = Extract<Metoda, 'zarzad' | 'szefKlubu' | 'probaDebaty' | 'inicjatywa' | 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program' | 'sprawa' | 'plan' | 'projekt' | 'stanowisko' | 'dyscyplina' | 'przekonaj' | 'tempo' | 'wycofaj' | 'zapros' | 'wotum' | 'nieufnosc' | 'odwolajMinistra' | 'minister' | 'priorytet' | 'rzadowe' | 'marszalek' | 'sledcza' | 'przemow'>;
 export interface Powod { tekst: string; za: boolean }
 export interface Odp { ok: boolean; tekst: string; powody?: Powod[] }
 export interface Kontekst {

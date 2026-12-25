@@ -8,7 +8,7 @@ export const wstawNazwy = (s: StanGry, tekst: string, id: string): string => {
   const p = partia(s, id);
   return tekst.replaceAll('{partia}', p.nazwa).replaceAll('{lider}', nazwaOsoby(p.lider));
 };
-const MAKS_NARAZ = 2;
+const MAKS_NARAZ = 3;
 
 export function noweWydarzenia(w: Swiat, s: StanGry): void {
   if (faza(s) === 'po') return;
@@ -100,7 +100,6 @@ function wartosc(w: Swiat, s: StanGry, id: string, skutki: readonly Skutek[]): n
       }
       case 'polaryzacja': return a - x.delta * 0.1;
       case 'dni': return a + x.delta * 0.3;
-      case 'debata': return a + 1.5 + x.przygotowanie;
       default: return a;
     }
   }, 0);

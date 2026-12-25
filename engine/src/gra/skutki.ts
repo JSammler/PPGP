@@ -84,7 +84,6 @@ export function zastosuj(w: Swiat, s: StanGry, skutki: readonly Skutek[], kto: s
       case 'typ': sp.typy[w.t.model.typy.indexOf(x.id)]! += x.delta * mnoznik; break;
       case 'opinia': zmienOpinie(w, s, x.os, x.delta * mnoznik, x.typ); break;
       case 'wydarzenie': s.kolejka.push({ id: x.id, partia: kto, tydzien: s.tydzien + x.zaTygodni, szansa: x.szansa }); break;
-      case 'debata': s.debata = { tydzien: s.tydzien + 1, uczestnicy: { ...s.debata?.uczestnicy, [kto]: x.przygotowanie } }; break;
     }
   }
 }

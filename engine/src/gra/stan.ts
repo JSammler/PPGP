@@ -11,7 +11,7 @@ import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul
 import { hareNiemeyer } from '../podzial.ts';
 import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 2;
+export const WERSJA_STANU = 3;
 export { CECHY, type Cecha } from './cechy.ts';
 /** Tyle o liderze podaje gracz przy zakładaniu partii. */
 export interface DaneLidera { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
@@ -50,6 +50,8 @@ export interface Partia {
   ostatnio: Record<string, number>;
   obietnice: { program: string; tydzien: number }[];
   relacje: Record<string, number>;
+  /** Funkcja w zarządzie -> id osoby. */
+  zarzad: Record<string, string>;
   wycofana?: string;
 }
 export interface FalaTrwajaca { id: string; od: number; tygodni: number; ruchPowstal: boolean }
@@ -72,7 +74,17 @@ export type Glos = 'za' | 'przeciw' | 'wstrzymuje';
 /** Jaka większość jest potrzebna. „Ustawowa” liczy się od pełnego składu izby, pozostałe od głosujących. */
 export interface Wiekszosc { typ: 'zwykla' | 'bezwzgledna' | 'kwalifikowana' | 'ustawowa'; czesc?: [number, number] }
 export interface WynikKlubu { stanowisko: Glos | 'wolne'; za: number; przeciw: number; wstrzymalo: number; nieobecni: number }
-export interface Glosowanie { id: number; izba: Izba; data: string; sprawa: string; wiekszosc: Wiekszosc; potrzeba: number; za: number; przeciw: number; wstrzymalo: number; nieobecni: number; przyjete: boolean; kluby: Record<string, WynikKlubu>; wylamani: string[] }
+/** z = za, p = przeciw, w = wstrzymuje się, n = nieobecny; cyfra = numer kandydata w wyborze osoby. */
+export type KodGlosu = string;
+export interface Glosowanie {
+  id: number; izba: Izba; data: string; sprawa: string; wiekszosc: Wiekszosc; potrzeba: number; za: number; przeciw: number; wstrzymalo: number; nieobecni: number; przyjete: boolean; kluby: Record<string, WynikKlubu>; wylamani: string[];
+  /** Głosy inne niż stanowisko klubu: id osoby -> kod. Reszta głosowała tak jak klub, więc zapis pozostaje mały. */
+  odstepstwa: Record<string, KodGlosu>;
+  /** Głosowanie w komisji: jej id i skład. */
+  komisja?: string; sklad?: string[];
+  /** Wybór osoby: kandydaci z liczbą głosów i wybór klubów (numer kandydata). */
+  kandydaci?: { id: string; nazwa: string; partia: string; glosy: number }[]; wybor?: Record<string, number>; runda?: number;
+}
 export type EtapDruku = 'podpisy' | 'komisja' | 'czytanie' | 'druga' | 'ponownie' | 'glowa' | 'trybunal' | 'weto' | 'wniosek' | 'referendum' | 'obowiazuje' | 'odrzucony' | 'wycofany' | 'zawetowany' | 'niekonstytucyjny' | 'wygasl';
 export interface Druk {
   id: number; rodzaj: 'program' | 'uchylenie' | 'ustroj' | 'konstytucja';
@@ -83,13 +95,17 @@ export interface Druk {
   /** Uzgodnione głosy klubów: wynik rozmów, a nie linii. */
   umowy: Record<string, Glos>; rozmowy: string[];
   glosowania: Glosowanie[]; poprawki?: boolean; referendum?: { tak: number; frekwencja: number };
+  /** Kolejne kroki projektu z datami. */
+  przebieg: { data: string; krok: string; tekst: string; dobrze?: boolean }[];
+  /** Co zrobiła głowa państwa i kto nią wtedy był. */
+  decyzja?: { data: string; co: 'podpis' | 'weto' | 'trybunal'; kto: string; nazwa: string };
 }
 export interface Sledcza { problem: string; cel: string; kto: string; od: number; do: number; przewodniczy: string }
 export interface Parlament {
   kadencja: number; od: string; koniec: string;
   /** Marszałkowie: id osoby. */
   marszalkowie: [string | null, string | null]; wicemarszalkowie: [string[], string[]];
-  komisje: Record<string, string>; druki: Druk[]; numerDruku: number; /** Kolejny numer głosowania. */ numer: number; /** Pełny skład izb wybranych na tę kadencję. */ pelnySklad: [number, number]; sledcza: Sledcza | null;
+  komisje: Record<string, string>; /** Szefowie klubów i kół: „izba/partia” -> id osoby. */ przewodniczacy: Record<string, string>; grupy: Record<string, 'klub' | 'koło'>; druki: Druk[]; numerDruku: number; /** Kolejny numer głosowania. */ numer: number; /** Pełny skład izb wybranych na tę kadencję. */ pelnySklad: [number, number]; sledcza: Sledcza | null;
   /** Stanowisko klubu gracza w druku; bez wpisu klub głosuje zgodnie z linią. */
   stanowiska: Record<string, Glos | 'wolne'>;
   /** Jak ostro partia karze za wyłamanie się: 0 swoboda, 1 zwykła, 2 ostra. */
@@ -123,6 +139,18 @@ export interface GlowaPanstwa extends Polityk {
   wybory?: { data: string; kandydaci: Record<string, string>; poparcia: Record<string, string> };
   ostatnie?: { data: string; tury: Record<string, number>[]; kandydaci: Record<string, string> };
 }
+export interface WpisRaportu { akcja: string; nazwa: string; kto: 'lider' | 'sztab'; dni: number; koszt: number; opis: string; cel?: string }
+/** Co partia zrobiła w tygodniu bez pytania gracza. */
+export interface Raport { tydzien: number; data: string; wpisy: WpisRaportu[]; kasa: number; czlonkowie: number; struktury: number }
+export type TaktykaDebaty = 'rzeczowa' | 'ofensywna' | 'spokojna';
+export interface Debata {
+  id: string; data: string; nazwa: string; opis: string; rodzaj: 'listy' | 'czolowka' | 'dwoje'; ile: number;
+  /** Partia -> kto występuje i jak. Puste, dopóki organizator nie zaprosi. */
+  uczestnicy: Record<string, { osoba: string; taktyka: TaktykaDebaty; przygotowanie: number; nieobecny?: boolean }>;
+  rundy?: { temat: string; problem: string | null; oceny: Record<string, number>; komentarz: string }[];
+  /** Średnia not 1-10 z całej debaty. */
+  noty?: Record<string, number>;
+}
 export interface Oferta { od: string; forma: 'koalicja' | 'lista'; termin: number }
 
 export interface WynikWyborow {
@@ -152,15 +180,16 @@ export interface StanGry {
   rzad: Rzad; parlament: Parlament; glowa: GlowaPanstwa;
   /** Wszyscy politycy poza liderami partii (ci są w partiach). */
   osoby: Osoba[]; sprawy: Sprawa[]; zmianyRegul: ZmianaReguly[];
-  /** Stałe zlecenie dla sztabu. */
-  plan: { id: string; budzet: number };
+  /** Stałe zlecenie dla sztabu. `budzet: null` = sztab sam ustala wydatki; `lider`: także czas lidera planuje sztab. */
+  plan: { id: string; budzet: number | null; lider: boolean };
+  raporty: Raport[];
   archiwum: { kadencja: number; data: string; frekwencja: number; partie: Record<string, { procent: number; mandaty: number; drugaIzba: number }>; premier: string }[];
   sondaze: Sondaz[]; wewnetrzne: Sondaz[];
   aktywne: WydarzenieAktywne[]; kolejka: { id: string; partia: string; tydzien: number; szansa: number }[]; ostatnieWydarzenia: Record<string, number>;
   opoznione: { skutek: import('./tresc.ts').Skutek; tydzien: number; partia: string }[];
   /** Ile dobrego i złego napisano o partii w tym tygodniu. */
   rozglos: Record<string, number>;
-  debata: { tydzien: number; uczestnicy: Record<string, number> } | null;
+  debaty: Debata[];
   media: { temat: string; naglowki: Naglowek[] };
   kronika: Wpis[];
   porozumienia: Porozumienie[]; oferty: Oferta[];

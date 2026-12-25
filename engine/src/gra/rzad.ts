@@ -2,7 +2,7 @@
 import { dodajMiesiace } from '../kalendarz.ts';
 import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
-import { glosuj, prognozaGlosowania, wynikTekst, type DoGlosowania, type Stanowisko } from './glosowania.ts';
+import { glosuj, prognozaGlosowania, wybierzOsobe, wynikTekst, zapiszGlosowanie, type DoGlosowania, type Stanowisko } from './glosowania.ts';
 import { kandydatNaUrzad, mandaty, osoba, zacznij, zakoncz } from './osoby.ts';
 import { dodajWplyw, faza, zachowajPoparcie, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
@@ -181,7 +181,7 @@ function glosowanieRzadu(w: Swiat, s: StanGry, sklad: readonly string[], wiekszo
   // Przychylni obecnemu rządowi niezrzeszeni poprą też następny, jeśli tworzą go te same partie
   const rzad: Stanowisko = Object.keys(s.rzad.udzial).filter((p) => sklad.includes(p)).length ? klub(sklad[0]!) : { ...NEUTRALNE, glos: 'przeciw' };
   const g = glosuj(w, s, { izba: 0, sprawa, wiekszosc, klub, rzad, wazne: true });
-  s.parlament.glosowania = [...s.parlament.glosowania, g].slice(-40);
+  zapiszGlosowanie(s, g);
   return g;
 }
 const mojeStanowisko = (s: StanGry): Record<string, Stanowisko['glos']> => { const x = s.parlament.stanowiska['rzad']; return x ? { [s.gracz]: x } : {}; };
@@ -342,7 +342,7 @@ export function wotumNieufnosci(w: Swiat, s: StanGry, id: string, kandydat: stri
     return { ...wobec, glos };
   };
   const g = glosuj(w, s, { izba: 0, sprawa: 'Wotum nieufności dla rządu', wiekszosc: wymog, klub, rzad: { ...NEUTRALNE, glos: 'przeciw', wynik: -1 } });
-  s.parlament.glosowania = [...s.parlament.glosowania, g].slice(-40);
+  zapiszGlosowanie(s, g);
   s.rozglos[id] = (s.rozglos[id] ?? 0) + 0.8;
   if (!g.przyjete) {
     zapisz(s, 'rzad', `Rząd przetrwał wotum nieufności: ${g.za} za odwołaniem, potrzeba ${g.potrzeba}.`, id, true);
@@ -373,7 +373,7 @@ export function nieufnoscMinistra(w: Swiat, s: StanGry, id: string, resort: stri
     return { glos: x > 0.2 ? 'za' : x > -0.2 ? 'wstrzymuje' : 'przeciw', wynik: x, powody: [{ tekst: x > 0 ? 'Minister sobie nie radzi' : 'Bronimy rządu', sila: x }] };
   };
   const g = glosuj(w, s, { izba: 0, sprawa: `Wotum nieufności: ${funkcjaMinistra(w, resort)}`, wiekszosc: w.ustroj<Wiekszosc>(s, 'glosowania.nieufnosc'), klub, rzad: klub(szefRzadu(s)) });
-  s.parlament.glosowania = [...s.parlament.glosowania, g].slice(-40);
+  zapiszGlosowanie(s, g);
   for (const p of r.problemy) { const x = s.spoleczenstwo.problemy[p]!; x.uwaga = ogranicz(x.uwaga + 5, 0, 100); }
   s.rozglos[id] = (s.rozglos[id] ?? 0) + 0.6;
   zapisz(s, 'rzad', `${nazwaOsoby(o.o)}, ${funkcjaMinistra(w, resort)}: ${g.przyjete ? 'odwołanie' : 'zostaje na stanowisku'} (${g.za} za odwołaniem, potrzeba ${g.potrzeba}).`, id, id === s.gracz || g.przyjete);
@@ -443,7 +443,7 @@ export function samorozwiazanie(w: Swiat, s: StanGry, id: string): Odpowiedz {
     return { glos: x > 0.12 ? 'za' : x < -0.12 ? 'przeciw' : 'wstrzymuje', wynik: x, powody: [{ tekst: x > 0 ? 'Zyskamy na wcześniejszych wyborach' : 'Stracimy na wcześniejszych wyborach', sila: x }] };
   };
   const g = glosuj(w, s, { izba: 0, sprawa: 'Skrócenie kadencji', wiekszosc: w.ustroj<Wiekszosc>(s, 'glosowania.skrocenie'), klub, rzad: { ...NEUTRALNE, glos: 'przeciw' } });
-  s.parlament.glosowania = [...s.parlament.glosowania, g].slice(-40);
+  zapiszGlosowanie(s, g);
   zapisz(s, 'parlament', `Wniosek o skrócenie kadencji: ${wynikTekst(g)}, potrzeba ${g.potrzeba}.`, id, true);
   if (!g.przyjete) return { ok: false, powod: `Wniosek przepadł: ${g.za} za, potrzeba ${g.potrzeba}.` };
   skrocKadencje(w, s, `${izbaPl(w, 0).m} skraca swoją kadencję. Będą wcześniejsze wybory.`);
@@ -465,16 +465,50 @@ export function wyjdzZKoalicji(w: Swiat, s: StanGry, id: string): Odpowiedz {
 
 // ---------- Marszałkowie ----------
 
-export function wybierzMarszalka(w: Swiat, s: StanGry, izba: 0 | 1, partiaId: string, cicho = false): void {
+const kandydatNaMarszalka = (s: StanGry, izba: 0 | 1, partiaId: string) => {
+  const zajeci = new Set([s.rzad.premier, ...Object.values(s.rzad.ministrowie)]);
+  return s.osoby.filter((o) => o.partia === partiaId && o.izba === izba && !zajeci.has(o.id)).sort((a, b) => b.cechy.negocjacje + b.cechy.kompetencje + b.wiek - a.cechy.negocjacje - a.cechy.kompetencje - a.wiek)[0];
+};
+/** Izba wybiera marszałka w głosowaniu: kandydatów zgłaszają większość i największe kluby opozycji, a bez większości bezwzględnej odpada najsłabszy. */
+export function wyborMarszalka(w: Swiat, s: StanGry, izba: 0 | 1, wiekszosc: readonly string[], faworyt: string): void {
+  const m = mandaty(s, izba);
+  const prog = w.ustroj<number>(s, izba === 0 ? 'progi.kandydatMarszalka' : 'progi.kandydatMarszalkaDruga');
+  const zglaszaja = [faworyt, ...Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza && !wiekszosc.includes(p) && m[p]! >= prog).sort((a, b) => m[b]! - m[a]! || (a < b ? -1 : 1)).slice(0, 2)];
+  const kandydaci = zglaszaja.flatMap((p) => { const o = kandydatNaMarszalka(s, izba, p); return o ? [{ id: o.id, nazwa: nazwaOsoby(o), partia: p }] : []; });
+  if (!kandydaci.length) return;
+  const funkcja = izbaPl(w, izba).marszalek;
+  const tury = wybierzOsobe(w, s, {
+    izba, sprawa: `Wybór na stanowisko: ${funkcja}`, wiekszosc: w.ustroj<Wiekszosc>(s, 'glosowania.marszalek'), kandydaci,
+    ocena: (klub, k) => (k.partia === klub ? 2 : wiekszosc.includes(klub) ? (k.partia === faworyt ? 2 : -1) : 0.75 - 0.75 * roznicaPogladow(w, s, klub, k.partia) + (partia(s, klub).relacje[k.partia] ?? 0) / 70),
+    rzad: (k) => (k.partia === faworyt && s.rzad.udzial[faworyt] ? 1.5 : 0),
+  });
+  const g = tury.at(-1)!;
+  const opis = tury.map((t) => `${tury.length > 1 ? `tura ${t.runda}: ` : ''}${[...t.kandydaci!].sort((a, b) => b.glosy - a.glosy).map((k) => `${k.nazwa} ${k.glosy}`).join(', ')}`).join('; ');
+  if (!g.przyjete) { zapisz(s, 'parlament', `${izbaPl(w, izba).m} nie wybiera nikogo na stanowisko „${funkcja}” (${opis}). Za tydzień kolejna próba.`, undefined, true); return; }
+  const kto = [...g.kandydaci!].sort((a, b) => b.glosy - a.glosy)[0]!;
+  wybierzMarszalka(w, s, izba, kto.partia, false, kto.id, ` Głosy: ${opis}.`);
+}
+/** Puste stanowisko (śmierć, zmiana funkcji, brak większości) izba obsadza na najbliższym posiedzeniu. */
+export function tydzienMarszalkow(w: Swiat, s: StanGry): void {
+  if (faza(s) === 'po') return;
+  for (const izba of [0, 1] as const) {
+    if (osoba(s, s.parlament.marszalkowie[izba])?.o.izba === izba) continue;
+    const m = mandaty(s, izba);
+    const k = Object.keys(s.rzad.udzial).filter((p) => m[p]).sort((a, b) => m[b]! - m[a]!);
+    const faworyt = k[izba === 0 ? 1 : 0] ?? k[0] ?? Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza).sort((a, b) => m[b]! - m[a]!)[0];
+    if (faworyt) wyborMarszalka(w, s, izba, k, faworyt);
+  }
+}
+/** Wpisuje nową osobę na stanowisko. Głosowanie odbywa się wcześniej. */
+export function wybierzMarszalka(w: Swiat, s: StanGry, izba: 0 | 1, partiaId: string, cicho = false, kto?: string, dopisek = ''): void {
   const funkcja = izbaPl(w, izba).marszalek;
   const stary = osoba(s, s.parlament.marszalkowie[izba]);
   if (stary) zakoncz(stary.o, funkcja, s.data);
-  const zajeci = new Set([s.rzad.premier, ...Object.values(s.rzad.ministrowie)]);
-  const nowy = s.osoby.filter((o) => o.partia === partiaId && o.izba === izba && !zajeci.has(o.id)).sort((a, b) => b.cechy.negocjacje + b.cechy.kompetencje + b.wiek - a.cechy.negocjacje - a.cechy.kompetencje - a.wiek)[0];
+  const nowy = kto ? s.osoby.find((o) => o.id === kto) : kandydatNaMarszalka(s, izba, partiaId);
   s.parlament.marszalkowie[izba] = nowy?.id ?? null;
   if (!nowy) return;
   zacznij(nowy, funkcja, cicho ? s.parlament.od : s.data);
-  if (!cicho) zapisz(s, 'parlament', `Nowa osoba na stanowisku „${funkcja}”: ${nazwaOsoby(nowy)} (${partia(s, partiaId).skrot}).`, partiaId, true);
+  if (!cicho) zapisz(s, 'parlament', `Nowa osoba na stanowisku „${funkcja}”: ${nazwaOsoby(nowy)} (${partia(s, partiaId).skrot}).${dopisek}`, partiaId, true);
 }
 /** Po zmianie rządu nowa większość zwykle zmienia też marszałka: dostaje go druga partia koalicji. */
 function wymianaMarszalka(w: Swiat, s: StanGry): void {
@@ -482,7 +516,22 @@ function wymianaMarszalka(w: Swiat, s: StanGry): void {
   if (kto && s.rzad.udzial[kto]) return;
   const m = mandaty(s, 0);
   const k = Object.keys(s.rzad.udzial).filter((p) => m[p]).sort((a, b) => m[b]! - m[a]!);
-  if (k.length) wybierzMarszalka(w, s, 0, k[1] ?? k[0]!);
+  if (!k.length) return;
+  const g = glosowanieMarszalka(w, s, k[1] ?? k[0]!, 'wymiana');
+  if (g.przyjete) wybierzMarszalka(w, s, 0, k[1] ?? k[0]!, false, undefined, ` ${wynikTekst(g)}.`);
+}
+const wobecZmiany = (s: StanGry, kandydat: string) => {
+  const dawny = osoba(s, s.parlament.marszalkowie[0])?.partia ?? '';
+  return (p: string): Stanowisko => {
+    const x = p === kandydat ? 1.5 : p === dawny ? -2 : (s.rzad.udzial[p] ? (s.rzad.udzial[kandydat] ? 0.9 : -1) - (s.rzad.udzial[dawny] ? 1.2 : 0) : s.rzad.udzial[dawny] ? 0.5 : -0.4) + ((partia(s, p).relacje[kandydat] ?? 0) - (dawny ? partia(s, p).relacje[dawny] ?? 0 : 0)) / 80;
+    return { glos: x > 0.12 ? 'za' : x < -0.12 ? 'przeciw' : 'wstrzymuje', wynik: x, powody: [{ tekst: x > 0 ? 'Lepszy kandydat dla nas' : 'Nie chcemy zmiany', sila: x }] };
+  };
+};
+/** Odwołanie łączy się z wyborem następcy: jedno głosowanie na imiennie wskazaną osobę. */
+function glosowanieMarszalka(w: Swiat, s: StanGry, kandydat: string, powod: 'wymiana' | 'wniosek'): Glosowanie {
+  const klub = wobecZmiany(s, kandydat);
+  const nowy = kandydatNaMarszalka(s, 0, kandydat);
+  return zapiszGlosowanie(s, glosuj(w, s, { izba: 0, sprawa: `${powod === 'wymiana' ? 'Nowa większość zmienia' : 'Wniosek o zmianę'}: ${izbaPl(w, 0).marszalek}${nowy ? `, kandydat ${nazwaOsoby(nowy)}` : ''}`, wiekszosc: w.ustroj<Wiekszosc>(s, 'glosowania.marszalek'), klub, rzad: klub(szefRzadu(s)), wazne: true }));
 }
 export function odwolajMarszalka(w: Swiat, s: StanGry, id: string, kandydat: string): Odpowiedz {
   const m = mandaty(s, 0);
@@ -491,16 +540,11 @@ export function odwolajMarszalka(w: Swiat, s: StanGry, id: string, kandydat: str
   if (!m[id]) return { ok: false, powod: `Nie macie nikogo w ${izbaPl(w, 0).ms}.` };
   if (!m[kandydat] || obecny?.partia === kandydat) return { ok: false, powod: 'Wskaż klub, który ma dostać tę funkcję.' };
   if (niedawno(s, 'marszalek', 26)) return { ok: false, powod: 'Taki wniosek niedawno przepadł.' };
-  const dawny = obecny?.partia ?? '';
-  const klub = (p: string): Stanowisko => {
-    const x = p === kandydat ? 1.5 : p === dawny ? -2 : (s.rzad.udzial[p] ? (s.rzad.udzial[kandydat] ? 0.2 : -1) - (s.rzad.udzial[dawny] ? 0.5 : 0) : s.rzad.udzial[dawny] ? 0.5 : -0.4) + ((partia(s, p).relacje[kandydat] ?? 0) - (dawny ? partia(s, p).relacje[dawny] ?? 0 : 0)) / 80;
-    return { glos: x > 0.12 ? 'za' : x < -0.12 ? 'przeciw' : 'wstrzymuje', wynik: x, powody: [{ tekst: x > 0 ? 'Lepszy kandydat dla nas' : 'Nie chcemy zmiany', sila: x }] };
-  };
+  const klub = wobecZmiany(s, kandydat);
   const n = podpisy(w, s, id, (p) => klub(p).wynik > 0.5);
   if (n < prog) return { ok: false, powod: `Potrzeba podpisów ${prog} ${izbaPl(w, 0).dCzlonkow}, a zbierzecie ${n}.` };
   s.parlament.wnioski['marszalek'] = s.tydzien;
-  const g = glosuj(w, s, { izba: 0, sprawa: `Zmiana na stanowisku: ${izbaPl(w, 0).marszalek}`, wiekszosc: w.ustroj<Wiekszosc>(s, 'glosowania.marszalek'), klub, rzad: klub(szefRzadu(s)) });
-  s.parlament.glosowania = [...s.parlament.glosowania, g].slice(-40);
+  const g = glosowanieMarszalka(w, s, kandydat, 'wniosek');
   if (!g.przyjete) { zapisz(s, 'parlament', `Wniosek o zmianę marszałka przepadł (${wynikTekst(g)}).`, id); return { ok: false, powod: `Wniosek przepadł: ${wynikTekst(g)}.` }; }
   wybierzMarszalka(w, s, 0, kandydat);
   return { ok: true, opis: `Zmiana przegłosowana: ${wynikTekst(g)}.` };

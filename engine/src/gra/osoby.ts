@@ -2,6 +2,7 @@
 import { hareNiemeyer } from '../podzial.ts';
 import { normalna, strumien, type Los } from '../losowosc.ts';
 import { srednia } from './sondazeGry.ts';
+import { wplywZarzadu } from './zarzad.ts';
 import { CECHY, grajace, nazwaOsoby, ogranicz, partia, zapisz, type Cecha, type Etap, type Izba, type Osoba, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
 
 const wybierz = <T>(l: readonly T[], los: Los): T => l[los.calkowita(l.length)]!;
@@ -112,6 +113,11 @@ export function odejscie(w: Swiat, s: StanGry, x: Czlowiek): void {
 
 export function przenies(w: Swiat, s: StanGry, o: Osoba, dokad: string): void {
   const stara = o.partia;
+  // Dawne głosy zostają przy człowieku, a nie przy nowym klubie
+  for (const g of [...s.parlament.glosowania, ...s.parlament.druki.flatMap((d) => d.glosowania)]) {
+    const st = g.kluby[stara]?.stanowisko;
+    if (g.izba === o.izba && g.odstepstwa[o.id] === undefined && st && st !== 'wolne') g.odstepstwa[o.id] = g.wybor ? ((g.wybor[stara] ?? -1) < 0 ? 'w' : String(g.wybor[stara])) : st === 'za' ? 'z' : st === 'przeciw' ? 'p' : 'w';
+  }
   o.kariera.push({ od: s.data, do: s.data, funkcja: dokad === w.t.kraj.zbiorcza ? `odejście z partii ${partia(s, stara).skrot}` : `przejście z ${partia(s, stara).skrot} do ${partia(s, dokad).skrot}` });
   o.partia = dokad;
   o.zaRzadem = false;
@@ -138,6 +144,8 @@ export function tydzienLudzi(w: Swiat, s: StanGry): Osoba[] {
   const sr = srednia(w, s);
   const dawno = s.historia[Math.max(0, s.historia.length - 27)];
   const trend = Object.fromEntries(s.partie.map((p) => [p.id, 100 * ((sr[p.id] ?? 0) - (dawno?.sondaze[p.id] ?? sr[p.id] ?? 0))]));
+  // Wiceprzewodniczenie dobrej osoby cementuje partię
+  const zgoda = Object.fromEntries(s.partie.map((p) => [p.id, 14 * (wplywZarzadu(s, p, 'zastepca') - 1)]));
   const chetni: Osoba[] = [];
   const los = strumien(s.ziarno, `ludzie/${s.tydzien}`);
   for (const o of [...s.osoby]) {
@@ -149,7 +157,7 @@ export function tydzienLudzi(w: Swiat, s: StanGry): Osoba[] {
       continue;
     }
     if (o.partia === w.t.kraj.zbiorcza) continue;
-    const cel = ogranicz(w.t.parametry.lojalnoscKlubu + 3 * trend[o.partia]! - (o.ambicja - 50) / 5, 25, 95);
+    const cel = ogranicz(w.t.parametry.lojalnoscKlubu + 3 * trend[o.partia]! - (o.ambicja - 50) / 5 + zgoda[o.partia]!, 25, 95);
     o.lojalnosc = ogranicz(o.lojalnosc + 0.02 * (cel - o.lojalnosc), 0, 100);
     if (o.izba === null || s.wybory.data || v > 0.0007 * Math.max(0, 62 - o.lojalnosc) / 10) continue;
     if (o.partia === s.gracz) { chetni.push(o); continue; }

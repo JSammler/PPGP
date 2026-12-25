@@ -56,7 +56,9 @@ export function przeprowadzSondaz(
     return i;
   });
   const prawda = udzialy(m, poparcie.glosy, wybrane);
-  const x = prawda.map((u, p) => Math.max(1e-4, u * Math.exp(o.branza[p]!) + ((pracownia.odchylenie[m.partie[p]!] ?? 0) / 100) * Math.min(1, u / 0.02)));
+  // Błąd wylosowano dla poparcia na starcie. Partia, która od tego czasu urosła, ma mniejszy błąd względny (skala jak w naLogarytm)
+  const bladPartii = (u: number, p: number): number => Math.max(-0.45, Math.min(0.45, o.branza[p]! * Math.min(1, Math.sqrt((m.dane.start[m.partie[p]!] ?? 0.03) / Math.max(u, 0.01)))));
+  const x = prawda.map((u, p) => Math.max(1e-4, u * Math.exp(bladPartii(u, p)) + ((pracownia.odchylenie[m.partie[p]!] ?? 0) / 100) * Math.min(1, u / 0.02)));
   const razem = x.reduce((a, b) => a + b, 0);
   const n = o.proba ?? pracownia.proba;
   const los = strumien(o.ziarno, `sondaze/${pracownia.id}/${o.tydzien}/${o.jednostki?.join() ?? 'kraj'}/${o.powod ?? ''}`);

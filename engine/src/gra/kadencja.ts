@@ -4,10 +4,10 @@ import { normalna, strumien } from '../losowosc.ts';
 import { ordynacjaTypu } from '../reguly.ts';
 import { drugaTura, pierwszaTura, type Kandydat } from '../wybory.ts';
 import type { Odpowiedz } from './akcje.ts';
-import { glosuj, wynikTekst, type Stanowisko } from './glosowania.ts';
+import { glosuj, wynikTekst, zapiszGlosowanie, type Stanowisko } from './glosowania.ts';
 import { mandaty, obsadzIzbe, osoba, parytet, przenies, zacznij, zakoncz } from './osoby.ts';
 import { skrotNazwy, utworzPartie, zmianaLidera } from './partieGry.ts';
-import { najlepszaKoalicja, rozpocznijTworzenie, wybierzMarszalka } from './rzad.ts';
+import { najlepszaKoalicja, rozpocznijTworzenie, wyborMarszalka } from './rzad.ts';
 import { dodajWplyw, faza, udzialyPrawdziwe, zachowajPoparcie, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
@@ -36,10 +36,56 @@ export function obsadzFunkcje(w: Swiat, s: StanGry): void {
     obsadzWicemarszalkow(w, s, izba);
   }
 }
+export const progKlubu = (w: Swiat, s: StanGry, izba: 0 | 1): number => w.ustroj<number>(s, izba === 0 ? 'progi.klub' : 'progi.klubDruga');
+/** Kluby i koła: próg liczebności z regulaminów izb. Mniejsze grupy zasiadają bez klubu. */
+export function obsadzKluby(w: Swiat, s: StanGry, cicho = false): void {
+  const kolo = w.ustroj<number>(s, 'progi.kolo');
+  const zajeci = new Set([s.rzad.premier, ...Object.values(s.rzad.ministrowie), ...s.parlament.marszalkowie]);
+  for (const izba of [0, 1] as const) {
+    const m = mandaty(s, izba);
+    for (const p of s.partie) {
+      if (p.id === w.t.kraj.zbiorcza) continue;
+      const klucz = `${izba}/${p.id}`;
+      const n = m[p.id] ?? 0;
+      const teraz = n >= progKlubu(w, s, izba) ? 'klub' as const : n >= kolo ? 'koło' as const : undefined;
+      const bylo = s.parlament.grupy[klucz];
+      const obecny = s.parlament.przewodniczacy[klucz];
+      const szef = obecny ? osoba(s, obecny) : undefined;
+      const funkcja = `szef klubu ${p.skrot}`;
+      if (teraz !== bylo) {
+        if (teraz) s.parlament.grupy[klucz] = teraz; else delete s.parlament.grupy[klucz];
+        if (!cicho && (bylo || teraz === 'klub')) zapisz(s, 'parlament', teraz ? (bylo ? `${p.skrot}: ${teraz === 'klub' ? 'koło urosło do klubu' : 'klub zmalał do koła'} (${izbaPl(w, izba).m}, ${n}).` : `Powstaje klub ${p.skrot} (${izbaPl(w, izba).m}, ${n}).`) : `${p.skrot} traci koło parlamentarne: za mało ludzi (${izbaPl(w, izba).m}, ${n}).`, p.id);
+      }
+      if (szef && szef.partia === p.id && szef.o.izba === izba && teraz) continue;
+      if (szef) zakoncz(szef.o, funkcja, s.data);
+      delete s.parlament.przewodniczacy[klucz];
+      if (!teraz) continue;
+      const nowy = s.osoby.filter((o) => o.partia === p.id && o.izba === izba && !zajeci.has(o.id)).sort((a, b) => b.cechy.negocjacje + 0.7 * b.cechy.medialnosc + 0.5 * b.lojalnosc - a.cechy.negocjacje - 0.7 * a.cechy.medialnosc - 0.5 * a.lojalnosc)[0] ?? (p.lider.izba === izba ? p.lider : undefined);
+      if (!nowy) continue;
+      s.parlament.przewodniczacy[klucz] = nowy.id;
+      zacznij(nowy, funkcja, cicho ? s.parlament.od : s.data);
+    }
+  }
+}
+export function wyznaczSzefaKlubu(s: StanGry, izba: 0 | 1, kto: string): Odpowiedz {
+  const klucz = `${izba}/${s.gracz}`;
+  const x = osoba(s, kto);
+  if (!s.parlament.grupy[klucz]) return { ok: false, powod: 'Nie macie w tej izbie klubu ani koła.' };
+  if (!x || x.partia !== s.gracz || x.o.izba !== izba) return { ok: false, powod: 'Szefem klubu może być tylko ktoś z tego klubu.' };
+  if (s.parlament.przewodniczacy[klucz] === kto) return { ok: false, powod: 'Ta osoba już kieruje klubem.' };
+  const stary = osoba(s, s.parlament.przewodniczacy[klucz] ?? null);
+  const funkcja = `szef klubu ${partia(s, s.gracz).skrot}`;
+  if (stary) { zakoncz(stary.o, funkcja, s.data); stary.o.lojalnosc = ogranicz(stary.o.lojalnosc - 10, 0, 100); }
+  s.parlament.przewodniczacy[klucz] = kto;
+  zacznij(x.o, funkcja, s.data);
+  x.o.lojalnosc = ogranicz(x.o.lojalnosc + 8, 0, 100);
+  zapisz(s, 'partie', `${nazwaOsoby(x.o)} staje na czele klubu ${partia(s, s.gracz).skrot}.`, s.gracz);
+  return { ok: true, opis: `Klubem kieruje teraz ${nazwaOsoby(x.o)}.` };
+}
 export function obsadzWicemarszalkow(w: Swiat, s: StanGry, izba: 0 | 1): void {
-  const prog = izba === 0 ? w.ustroj<number>(s, 'progi.klub') : 5;
+  const prog = progKlubu(w, s, izba);
   const m = mandaty(s, izba);
-  s.parlament.wicemarszalkowie[izba] = Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza && m[p]! >= prog).sort((a, b) => m[b]! - m[a]! || (a < b ? -1 : 1)).flatMap((p) => {
+  s.parlament.wicemarszalkowie[izba] = Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza && m[p]! >= prog).sort((a, b) => m[b]! - m[a]! || (a < b ? -1 : 1)).slice(0, izba === 0 ? undefined : w.ustroj<number>(s, 'progi.wicemarszalkowieDruga')).flatMap((p) => {
     const o = s.osoby.filter((x) => x.partia === p && x.izba === izba && !s.parlament.marszalkowie.includes(x.id)).sort((a, b) => b.cechy.negocjacje + 0.4 * b.wiek - a.cechy.negocjacje - 0.4 * a.wiek)[0];
     return o ? [o.id] : [];
   });
@@ -118,7 +164,7 @@ export function nowaKadencja(w: Swiat, s: StanGry): void {
   const lat = w.ordynacjaList(s).kadencjaLat;
   const stary = s.parlament;
   for (const o of [0, 1] as const) { const m = osoba(s, stary.marszalkowie[o]); if (m) zakoncz(m.o, izbaPl(w, o).marszalek, s.data); }
-  s.parlament = { ...stary, kadencja: stary.kadencja + 1, od: s.data, koniec: dodajMiesiace(s.data, 12 * lat), marszalkowie: [null, null], wicemarszalkowie: [[], []], komisje: {}, sledcza: null, stanowiska: {}, wnioski: {} };
+  s.parlament = { ...stary, kadencja: stary.kadencja + 1, od: s.data, koniec: dodajMiesiace(s.data, 12 * lat), marszalkowie: [null, null], wicemarszalkowie: [[], []], komisje: {}, przewodniczacy: {}, grupy: {}, sledcza: null, stanowiska: {}, wnioski: {} };
   s.sprawy = [];
   for (const o of s.osoby) o.zaRzadem = false;
   obsadzIzbe(w, s, 0, Object.fromEntries(Object.entries(x.partie).map(([p, y]) => [p, y.mandaty])), s.data, `k${s.parlament.kadencja}`);
@@ -128,11 +174,12 @@ export function nowaKadencja(w: Swiat, s: StanGry): void {
   const kluby = Object.entries(mandaty(s, 0)).filter(([p]) => p !== w.t.kraj.zbiorcza).sort((a, b) => b[1] - a[1]);
   const k = kluby.map(([p]) => najlepszaKoalicja(w, s, p)).filter((y) => y !== null).sort((a, b) => b.wynik - a.wynik)[0]?.sklad ?? kluby.map(([p]) => p).slice(0, 1);
   if (k.length) {
-    wybierzMarszalka(w, s, 0, k[1] ?? k[0]!);
+    wyborMarszalka(w, s, 0, k, k[1] ?? k[0]!);
     const m1 = mandaty(s, 1);
-    wybierzMarszalka(w, s, 1, [...k].sort((a, b) => (m1[b] ?? 0) - (m1[a] ?? 0))[0]!);
+    wyborMarszalka(w, s, 1, k, [...k].sort((a, b) => (m1[b] ?? 0) - (m1[a] ?? 0))[0]!);
   }
   obsadzFunkcje(w, s);
+  obsadzKluby(w, s, true);
   rozpocznijTworzenie(w, s, 'Dotychczasowy rząd składa dymisję przed nowym parlamentem.');
   poWyborach(w, s, poprzednie);
 }
@@ -173,7 +220,7 @@ export function powolajSledcza(w: Swiat, s: StanGry, id: string, cel: string, pr
   };
   const szef = szefRzadu(s);
   const g = glosuj(w, s, { izba: 0, sprawa: `Komisja śledcza: ${pr.nazwa.toLowerCase()} za rządów ${partia(s, cel).skrot}`, wiekszosc: w.ustroj<Wiekszosc>(s, 'glosowania.sledcza'), klub, rzad: szef ? klub(szef) : NEUTRALNE });
-  s.parlament.glosowania = [...s.parlament.glosowania, g].slice(-40);
+  zapiszGlosowanie(s, g);
   if (!g.przyjete) { zapisz(s, 'parlament', `Nie będzie komisji śledczej (${wynikTekst(g)}).`, id, id === s.gracz); return { ok: false, powod: `Wniosek przepadł: ${wynikTekst(g)}.` }; }
   const szefowa = s.osoby.filter((o) => o.partia === id && o.izba === 0).sort((a, b) => b.cechy.medialnosc + b.cechy.kompetencje - a.cechy.medialnosc - a.cechy.kompetencje)[0];
   s.parlament.sledcza = { problem, cel, kto: id, od: s.tydzien, do: s.tydzien + 30, przewodniczy: szefowa?.id ?? '' };

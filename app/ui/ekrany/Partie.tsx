@@ -35,6 +35,7 @@ export function Partie() {
           <tr><th scope="row">Program wobec naszego</th><td>{roznica(p.roznica)} <Info>Średnia różnica stanowisk: {dziesiate(p.roznica)}. Powyżej 1,4 wspólna lista jest mało prawdopodobna.</Info></td></tr>
           {p.obietnice.length > 0 && <tr><th scope="row">Obiecuje</th><td>{p.obietnice.map((o) => sl.programy.find((x) => x.id === o)?.nazwa).join(', ')}</td></tr>}</tbody></table>
         <OsiePartii pozycje={p.pozycje} srednia={partia(v.gracz)!.pozycje} kolor={p.kolor} /><p className="drobne">Pełny punkt: {p.skrot}. Pusty: Twoja partia.</p>
+        {v.inicjatywy[p.id] && <div className="rozmowa"><h3>Wasza inicjatywa</h3><p className="drobne">Każdy gest zajmuje dzień lidera. Druga strona odpowie zgodnie z relacjami i swoim stylem.</p><ul className="inicjatywy">{v.inicjatywy[p.id]!.map((d) => <li key={d.id}><button type="button" disabled={zajete || d.przeszkoda !== null} onClick={() => void rob('inicjatywa', { id: d.id, partner: p.id })}>{d.nazwa}</button>{d.przeszkoda && <span className="powod">{d.przeszkoda}</span>}</li>)}</ul></div>}
         {p.wycofana === null && p.rozmowa && <Rozmowa p={p} />}
       </Karta>
     </div>

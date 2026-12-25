@@ -10,6 +10,10 @@ import { kandydatNaUrzad } from './osoby.ts';
 import { nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Druk, type Glos, type Osoba, type Sprawa, type StanGry, type Swiat } from './stan.ts';
 import { drukId, KONCOWE, ocenaDruku, prognozaDruku, spelnij, szefRzadu, wniesProjekt, wToku } from './ustawy.ts';
 
+import { rozstrzygnijDebate } from './debaty.ts';
+import { rozstrzygnijInterakcje } from './interakcje.ts';
+import { rozstrzygnijZarzad } from './zarzad.ts';
+
 type Opcja = Sprawa['opcje'][number];
 const dodaj = (s: StanGry, x: Omit<Sprawa, 'dane'> & { dane?: Sprawa['dane'] }): void => { if (!s.sprawy.some((y) => y.klucz === x.klucz)) s.sprawy.push({ dane: {}, ...x }); };
 const o = (id: string, tekst: string, opis: string): Opcja => ({ id, tekst, opis });
@@ -243,6 +247,9 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
       return { ok: true, opis: 'Nic się nie zmienia. W klubie szepczą.' };
     }
   }
+  if (x.typ === 'zarzad') return rozstrzygnijZarzad(w, s, x, opcja);
+  if (x.typ === 'miedzy') return rozstrzygnijInterakcje(w, s, x, opcja);
+  if (x.typ === 'debata') return rozstrzygnijDebate(s, x, opcja);
   throw new Error(`Nieznana sprawa: ${x.typ}`);
 }
 export function sprawyPoTerminie(w: Swiat, s: StanGry): void {

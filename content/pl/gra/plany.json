@@ -1,69 +1,77 @@
 [
  {
   "id": "brak",
-  "nazwa": "Bez stałych zleceń",
-  "opis": "Każde zadanie zlecasz ręcznie.",
+  "nazwa": "Wszystko ręcznie",
+  "opis": "Sztab czeka na polecenia. Lider też.",
   "chec": {}
  },
  {
   "id": "rowno",
   "nazwa": "Równa praca",
-  "opis": "Trochę wszystkiego: internet, struktury, werbunek i zbiórki.",
+  "opis": "Trasy, wywiady, struktury, internet i zbiórki po trochu. Dobre na co dzień.",
   "chec": {
-   "internet": 1,
-   "struktury": 1,
-   "werbunek": 1,
-   "darowizny": 0.8,
-   "podpisy": 60,
-   "spot": 0.3,
-   "plakaty": 0.3,
-   "mobilizacja": 1
+   "atak": 0.4
   }
  },
  {
   "id": "teren",
   "nazwa": "Budowa struktur",
-  "opis": "Koła, biura i nowi członkowie. Efekt przychodzi po miesiącach.",
+  "opis": "Lider jeździ po województwach, sztab zakłada koła i werbuje. Efekt przychodzi po miesiącach.",
   "chec": {
-   "struktury": 2,
-   "werbunek": 1.6,
-   "darowizny": 0.5,
-   "podpisy": 60,
-   "plakaty": 0.4
+   "struktury": 2.6,
+   "werbunek": 1.8,
+   "objazd": 2,
+   "plakaty": 1.6,
+   "spot": 0,
+   "internet": 0.3,
+   "atak": 0,
+   "wywiad": 0.6
   }
  },
  {
   "id": "internet",
   "nazwa": "Zasięgi",
-  "opis": "Internet i narzucanie tematów. Najwięcej u młodszych wyborców.",
+  "opis": "Internet, wywiady i narzucanie tematów. Najwięcej u młodszych wyborców.",
   "chec": {
-   "internet": 2,
-   "spot": 0.4,
-   "darowizny": 0.4,
-   "podpisy": 60
+   "internet": 3.2,
+   "wywiad": 1.7,
+   "temat": 1.8,
+   "objazd": 0.5,
+   "plakaty": 0,
+   "struktury": 0.5,
+   "atak": 0.4
   }
  },
  {
   "id": "skarbiec",
   "nazwa": "Oszczędzanie na kampanię",
-  "opis": "Zbiórki i werbunek. Prawie żadnych wydatków.",
+  "opis": "Zbiórki, werbunek i trening lidera. Prawie żadnych wydatków.",
   "chec": {
-   "darowizny": 2,
-   "werbunek": 1.2,
-   "podpisy": 60
+   "darowizny": 3,
+   "werbunek": 1.6,
+   "szkolenie": 2.2,
+   "spot": 0,
+   "internet": 0,
+   "konwencja": 0,
+   "plakaty": 0,
+   "atak": 0,
+   "temat": 0.3,
+   "obietnica": 0.4,
+   "struktury": 0.6
   }
  },
  {
   "id": "ofensywa",
   "nazwa": "Kampania na całego",
-  "opis": "Spoty, plakaty i mobilizacja. Kosztuje najwięcej.",
+  "opis": "Spoty, konwencje, plakaty i ostry spór. Kosztuje najwięcej.",
   "chec": {
-   "spot": 2,
-   "internet": 1.5,
-   "plakaty": 1.2,
-   "mobilizacja": 2.5,
-   "atak": 0.4,
-   "podpisy": 60
+   "spot": 3,
+   "konwencja": 2.5,
+   "internet": 1.8,
+   "plakaty": 2,
+   "mobilizacja": 1.5,
+   "atak": 1.8,
+   "darowizny": 0.8
   }
  }
 ]

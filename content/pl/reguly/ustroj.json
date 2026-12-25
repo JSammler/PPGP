@@ -131,6 +131,54 @@
    "podstawa": "Regulamin Sejmu art. 8 ust. 2"
   }
  ],
+ "progi.klubDruga": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 7,
+   "podstawa": "Regulamin Senatu art. 21"
+  }
+ ],
+ "progi.kolo": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 3,
+   "podstawa": "Regulamin Sejmu art. 8, Regulamin Senatu art. 21"
+  }
+ ],
+ "progi.kandydatMarszalka": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 15,
+   "podstawa": "Regulamin Sejmu art. 4"
+  }
+ ],
+ "progi.kandydatMarszalkaDruga": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 10,
+   "podstawa": "Regulamin Senatu art. 6"
+  }
+ ],
+ "progi.wicemarszalkowieDruga": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 5,
+   "podstawa": "Regulamin Senatu art. 7"
+  }
+ ],
+ "progi.kworumKomisji": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": [1, 3],
+   "podstawa": "Regulamin Sejmu art. 163a, Regulamin Senatu art. 62"
+  }
+ ],
  "progi.nieufnosc": [
   {
    "od": "2027-01-01",

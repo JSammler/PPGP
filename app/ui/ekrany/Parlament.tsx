@@ -1,24 +1,42 @@
 import { useMemo, useState } from 'react';
 import type { Glos, WidokParlamentu } from '../../../engine/src/index.ts';
 import { Czlowiek, Info, Karta, Kropka, Stan, uzyjDanych, uzyjGry, uzyjPartii, Zakladki } from '../czesci.tsx';
-import { dataDluga, dziesiate, ETAP, GLOS, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
-import { Sala } from '../wykresy.tsx';
+import { dataDluga, dataKrotka, dziesiate, ETAP, GLOS, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
+import { SalaObrad } from '../sala.tsx';
 
 type Druk = WidokParlamentu['druki'][number];
 type Glosowanie = Druk['glosowania'][number];
 
-export function Glosy({ g, nazwa }: { g: { za: number; przeciw: number; wstrzymuje: number; potrzeba: number }; nazwa: string }) {
+export function Glosy({ g, nazwa, miniony }: { g: { za: number; przeciw: number; wstrzymuje: number; potrzeba: number }; nazwa: string; miniony?: boolean }) {
   const razem = Math.max(1, g.za + g.przeciw + g.wstrzymuje);
   return <div className="glosy" role="img" aria-label={`${nazwa}: ${g.za} za, ${g.przeciw} przeciw, ${g.wstrzymuje} wstrzymuje się, potrzeba ${g.potrzeba}`}>
     <span className="tor"><i className="za" style={{ width: `${(100 * g.za) / razem}%` }} /><i className="wstrzymuje" style={{ width: `${(100 * g.wstrzymuje) / razem}%` }} /><i className="przeciw" style={{ width: `${(100 * g.przeciw) / razem}%` }} /><b style={{ left: `${Math.min(100, (100 * g.potrzeba) / razem)}%` }} /></span>
-    <small><b className={g.za >= g.potrzeba ? 'dobrze' : 'zle'}>{g.za} za</b>, {g.wstrzymuje} wstrzyma się, {g.przeciw} przeciw. Potrzeba {g.potrzeba}.</small></div>;
+    <small><b className={g.za >= g.potrzeba ? 'dobrze' : 'zle'}>{g.za} za</b>, {g.wstrzymuje} {miniony ? 'wstrzymało się' : 'wstrzyma się'}, {g.przeciw} przeciw. Potrzeba {g.potrzeba}.</small></div>;
 }
-function WynikGlosowania({ g }: { g: Glosowanie }) {
+export function WynikGlosowania({ g, otwarte }: { g: Glosowanie; otwarte?: boolean }) {
   const partia = uzyjPartii();
-  return <details className="glosowanie"><summary>{g.sprawa}: <b className={g.przyjete ? 'dobrze' : 'zle'}>{g.przyjete ? 'przyjęte' : 'odrzucone'}</b> <span className="drobne">{g.za} za, {g.przeciw} przeciw, {g.wstrzymalo} wstrzymało się ({g.wymog}: potrzeba {g.potrzeba})</span></summary>
+  if (g.kandydaci) return <details className="glosowanie" open={otwarte}><summary>{g.sprawa}{g.runda ? `, tura ${g.runda}` : ''}: <b className={g.przyjete ? 'dobrze' : 'zle'}>{g.przyjete ? 'wybór dokonany' : 'bez większości'}</b> <span className="drobne">{g.za} głosów, potrzeba {g.potrzeba}</span></summary>
+    <ul className="kandydaci">{[...g.kandydaci].sort((a, b) => b.glosy - a.glosy).map((k) => <li key={k.id}><Czlowiek id={k.id} nazwa={k.nazwa} partia={k.partia} /><span className="tor"><i style={{ width: `${Math.min(100, (100 * k.glosy) / Math.max(1, g.potrzeba * 1.6))}%`, background: partia(k.partia)?.kolor ?? '#888' }} /><b style={{ left: '62.5%' }} /></span><b>{k.glosy}</b></li>)}</ul>
+    <p className="drobne">{g.wymog}. Wstrzymało się {g.wstrzymalo}, nieobecnych {g.nieobecni}. Pionowa kreska: potrzebna liczba głosów.{g.przyjete ? '' : ' Bez większości odpada kandydat z najsłabszym wynikiem.'}</p></details>;
+  return <details className="glosowanie" open={otwarte}><summary>{g.sprawa}: <b className={g.przyjete ? 'dobrze' : 'zle'}>{g.przyjete ? 'przyjęte' : 'odrzucone'}</b> <span className="drobne">{g.za} za, {g.przeciw} przeciw, {g.wstrzymalo} wstrzymało się ({g.wymog}: potrzeba {g.potrzeba})</span></summary>
+    <Glosy nazwa={g.sprawa} g={{ za: g.za, przeciw: g.przeciw, wstrzymuje: g.wstrzymalo, potrzeba: g.potrzeba }} miniony />
     <div className="przewijana"><table><thead><tr><th scope="col">Klub</th><th scope="col">Stanowisko</th><th className="l" scope="col">Za</th><th className="l" scope="col">Przeciw</th><th className="l" scope="col">Wstrz.</th><th className="l" scope="col">Nieob.</th></tr></thead>
       <tbody>{Object.entries(g.kluby).sort((a, b) => b[1].za + b[1].przeciw + b[1].wstrzymalo - a[1].za - a[1].przeciw - a[1].wstrzymalo).map(([id, k]) => <tr key={id}><th scope="row"><Kropka kolor={partia(id)?.kolor ?? '#888'} />{partia(id)?.skrot ?? id}</th><td>{GLOS[k.stanowisko]}</td><td className="l">{k.za}</td><td className="l">{k.przeciw}</td><td className="l">{k.wstrzymalo}</td><td className="l">{k.nieobecni}</td></tr>)}</tbody></table></div>
     {g.wylamani.length > 0 && <p className="drobne">Wbrew klubowi: {g.wylamani.join(', ')}{g.wylamani.length >= 12 ? ' i inni' : ''}.</p>}</details>;
+}
+const KROKI = [['podpisy', 'Złożenie'], ['komisja', 'Komisja'], ['czytanie', 'Sejm'], ['druga', 'Senat'], ['glowa', 'Prezydent'], ['obowiazuje', 'W mocy']] as const;
+const KROK: Record<string, number> = { podpisy: 0, komisja: 1, czytanie: 2, druga: 3, ponownie: 2, glowa: 4, trybunal: 4, weto: 2, wniosek: 0, referendum: 4, obowiazuje: 5 };
+const NAZWA_KROKU: Record<string, string> = { zlozony: 'Złożenie', komisja0: 'Komisja sejmowa', komisja1: 'Komisja senacka', izba0: 'Sejm', izba1: 'Senat', odeslany: 'Podkomisja', poprawki: 'Poprawki', podpis: 'Podpis', weto: 'Weto', trybunal: 'Trybunał', wyrok: 'Wyrok', referendum: 'Referendum', obowiazuje: 'W mocy' };
+const DECYZJA = { podpis: 'Podpis pod ustawą', weto: 'Weto', trybunal: 'Skarga do Trybunału' };
+/** Gdzie jest projekt i co się z nim działo: każdy krok z datą, a na końcu podpis albo weto. */
+export function Droga({ d }: { d: Druk }) {
+  const krok = KROK[d.etap] ?? -1;
+  const { osoba } = uzyjGry();
+  return <div className="tor-ustawy">
+    {krok >= 0 && <ol className="etapy" aria-label="Etapy prac">{KROKI.map(([id, n], i) => <li key={id} className={i < krok || d.etap === 'obowiazuje' ? 'minione' : i === krok ? 'teraz' : ''} aria-current={i === krok ? 'step' : undefined}>{n}</li>)}</ol>}
+    {d.decyzja && <figure className={`podpis ${d.decyzja.co}`}><figcaption>{DECYZJA[d.decyzja.co]}, {dataDluga(d.decyzja.data)}</figcaption><button type="button" className="lacze" onClick={() => osoba(d.decyzja!.kto)}>{d.decyzja.nazwa}</button></figure>}
+    {d.przebieg.length > 0 && <details open={d.przebieg.length <= 3}><summary>Przebieg prac ({d.przebieg.length})</summary><ul className="przebieg">{d.przebieg.map((x, i) => <li key={i}><time>{dataKrotka(x.data)}</time><b>{NAZWA_KROKU[x.krok] ?? x.krok}</b><span className={x.dobrze === undefined ? '' : x.dobrze ? 'dobrze' : 'zle'}>{x.dobrze === undefined ? '' : x.dobrze ? '✓ ' : '✕ '}{x.tekst}</span></li>)}</ul></details>}
+  </div>;
 }
 const SPOSOBY = [['rozmowa', 'Przekonaj'], ['przysluga', 'Przysługa za przysługę'], ['lagodniej', 'Złagodź projekt']] as const;
 
@@ -38,6 +56,7 @@ function Projekt({ d }: { d: Druk }) {
         <span className="drobne">{x.powody.map((p) => `${p.za ? '+' : '−'} ${p.tekst}`).join(' · ') || 'Brak wyraźnego zdania'}</span>
         {x.partia !== v.gracz && x.glos !== 'za' && !d.rozmowy.includes(x.partia) && glosujemy && <span className="wiersz">{SPOSOBY.filter(([s]) => s !== 'lagodniej' || (d.moj && d.rodzaj === 'program' && d.skala === 1)).map(([s, n]) => <button key={s} type="button" className="maly" disabled={zajete || v.moja.dni < 1} onClick={() => void rob('przekonaj', { druk: d.id, klub: x.partia, sposob: s })}>{n}</button>)}</span>}</li>)}</ul>
       <p className="drobne">Każda rozmowa zajmuje dzień lidera. Z jednym klubem można rozmawiać o projekcie tylko raz.</p></details>
+    <Droga d={d} />
     {d.glosowania.length > 0 && <div>{d.glosowania.map((g) => <WynikGlosowania key={g.id} g={g} />)}</div>}
     <div className="wiersz odstep">
       {moj && glosujemy && !d.moj && <label>Nasz klub <select value={d.moje ?? ''} disabled={zajete} onChange={(e) => void rob('stanowisko', { druk: d.id, glos: (e.target.value || null) as Glos | 'wolne' | null })}><option value="">według linii{d.moje ? '' : ` (${GLOS[moj.glos]})`}</option>{(['za', 'przeciw', 'wstrzymuje', 'wolne'] as const).map((g) => <option key={g} value={g}>{GLOS[g]}</option>)}</select></label>}
@@ -78,8 +97,6 @@ function Izby({ p }: { p: WidokParlamentu }) {
   const [problem, ustawProblem] = useState('');
   const kluby = p.izby[0]!.kluby.filter((k) => k.partia !== sl.zbiorcza);
   return <><div className="dwie">{p.izby.map((i) => <Karta key={i.m} tytul={i.m} dodatek={<span className="drobne">{i.kluby.reduce((a, k) => a + k.ile, 0)} z {i.razem} miejsc obsadzonych</span>}>
-    <Sala razem={i.razem} kluby={i.kluby.map((k) => ({ id: k.partia, nazwa: partia(k.partia)?.skrot ?? 'niezrzeszeni', kolor: partia(k.partia)?.kolor ?? '#888', ile: k.ile }))} />
-    <ul className="legenda">{i.kluby.map((k) => <li key={k.partia}><Kropka kolor={partia(k.partia)?.kolor ?? '#888'} />{partia(k.partia)?.skrot} <b>{k.ile}</b></li>)}</ul>
     <table><tbody><tr><th scope="row">{i.marszalek}</th><td>{i.szef ? <Czlowiek {...i.szef} /> : 'stanowisko puste'}</td></tr><tr><th scope="row">wicemarszałkowie</th><td>{i.zastepcy.map((z, n) => <span key={z.id}>{n > 0 && ', '}<Czlowiek {...z} /></span>)}</td></tr></tbody></table>
     <details><summary>Komisje ({i.komisje.length})</summary><p className="drobne">Przewodniczący komisji wpływa na tempo prac nad projektami.</p><ul className="komisje">{i.komisje.map((k) => <li key={k.id}>{k.nazwa}<b><Kropka kolor={partia(k.partia ?? '')?.kolor ?? '#888'} />{partia(k.partia ?? '')?.skrot ?? 'brak'}</b></li>)}</ul></details></Karta>)}</div>
     <div className="dwie">
@@ -91,10 +108,20 @@ function Izby({ p }: { p: WidokParlamentu }) {
     </div></>;
 }
 
+/** Kluby i koła według progów z regulaminów izb. Szefa własnego klubu wskazuje gracz. */
+function Kluby({ p }: { p: WidokParlamentu }) {
+  const { v, sl, rob, zajete } = uzyjGry();
+  const partia = uzyjPartii();
+  return <div className="dwie">{p.izby.map((iz, i) => { const nasz = iz.kluby.find((k) => k.partia === v.gracz); return <Karta key={iz.m} tytul={iz.m} dodatek={<Info>Klub od {iz.progi.klub} osób, koło od {iz.progi.kolo}. Mniejsze grupy zasiadają bez klubu: nie mają wicemarszałka ani stałego czasu na wystąpienia. Dobry szef klubu zmniejsza liczbę buntów.</Info>}>
+    <div className="przewijana"><table><thead><tr><th scope="col">Partia</th><th scope="col">Forma</th><th scope="col" className="l">Osób</th><th scope="col">Na czele</th></tr></thead><tbody>{iz.kluby.map((k) => <tr key={k.partia} className={k.partia === v.gracz ? 'moja' : ''}><th scope="row"><Kropka kolor={partia(k.partia)?.kolor ?? '#888'} />{k.partia === sl.zbiorcza ? 'Niezrzeszeni' : partia(k.partia)?.nazwa}</th><td>{k.grupa ?? (k.partia === sl.zbiorcza ? '' : 'poza klubami')}</td><td className="l">{k.ile}</td><td>{k.szef ? <Czlowiek {...k.szef} /> : ''}</td></tr>)}</tbody></table></div>
+    {nasz?.grupa && <label className="wiersz odstep">Na czele naszego {nasz.grupa === 'klub' ? 'klubu' : 'koła'} <select value={nasz.szef?.id ?? ''} disabled={zajete} onChange={(e) => void rob('szefKlubu', { izba: i as 0 | 1, kto: e.target.value })}>{!nasz.szef && <option value="">Wybierz…</option>}{p.wKlubie[i]!.map((o) => <option key={o.id} value={o.id}>{o.nazwa} ({o.opis})</option>)}</select></label>}
+  </Karta>; })}</div>;
+}
+
 export function Parlament() {
   const { v } = uzyjGry();
   const partia = uzyjPartii();
-  const [z, ustawZ] = useState('obrady');
+  const [z, ustawZ] = useState('sala');
   const [kto, ustawKto] = useState('');
   const p = uzyjDanych('parlament');
   if (!p) return <Stan tytul="Sejm i Senat" />;
@@ -102,12 +129,14 @@ export function Parlament() {
   const koniec = p.druki.filter((d) => !d.trwa);
   return <><h1>Sejm i Senat</h1>
     <p className="wstep">{p.kadencja}. kadencja, do {dataDluga(p.koniec)}. {v.mandatyKlubow[v.gracz] ? `Wasz klub ma ${ile(v.mandatyKlubow[v.gracz]!, MANDATY)}.` : 'Nie macie nikogo w Sejmie. Możecie zbierać podpisy pod projektami obywatelskimi.'}</p>
-    <Zakladki lista={[['obrady', `Projekty w toku (${p.druki.filter((d) => d.trwa).length})`], ['nowy', 'Złóż projekt'], ['glosowania', 'Zakończone'], ['izby', 'Izby, marszałkowie, komisje']]} wybrana={z} wybierz={ustawZ} />
+    <Zakladki lista={[['sala', 'Sala i głosowania'], ['obrady', `Projekty w toku (${p.druki.filter((d) => d.trwa).length})`], ['nowy', 'Złóż projekt'], ['glosowania', 'Zakończone'], ['kluby', 'Kluby i koła'], ['izby', 'Izby, marszałkowie, komisje']]} wybrana={z} wybierz={ustawZ} />
     {z === 'obrady' && <><div className="filtry"><label>Czyje projekty<select value={kto} onChange={(e) => ustawKto(e.target.value)}><option value="">wszystkie</option><option value="moje">nasze</option>{[...new Set(p.druki.filter((d) => d.trwa && !d.moj).map((d) => d.kto))].map((x) => <option key={x} value={x}>{partia(x)?.nazwa}</option>)}</select></label></div>
       {toczace.length ? <div className="dwie">{toczace.map((d) => <Projekt key={d.id} d={d} />)}</div> : <p className="drobne">Żaden taki projekt nie jest teraz w toku.</p>}</>}
+    {z === 'sala' && <SalaObrad p={p} />}
+    {z === 'kluby' && <Kluby p={p} />}
     {z === 'nowy' && <NowyProjekt />}
     {z === 'glosowania' && <div className="dwie"><Karta tytul="Zakończone projekty">{koniec.length ? <ul className="programy">{koniec.map((d) => <li key={d.id}><b><Kropka kolor={partia(d.kto)?.kolor ?? '#888'} />{d.nazwa}</b><small>Druk {d.id} · {ETAP[d.etap]}{d.referendum ? ` · referendum: ${dziesiate(d.referendum.tak)}% za, frekwencja ${dziesiate(d.referendum.frekwencja)}%` : ''}</small>{d.glosowania.map((g) => <WynikGlosowania key={g.id} g={g} />)}</li>)}</ul> : <p className="drobne">Żaden projekt nie zakończył jeszcze drogi.</p>}</Karta>
-      <Karta tytul="Inne głosowania">{p.glosowania.length ? p.glosowania.map((g) => <WynikGlosowania key={g.id} g={g} />) : <p className="drobne">Nie było głosowań nad rządem ani nad ludźmi.</p>}</Karta></div>}
+      <Karta tytul="Głosowania nad rządem i ludźmi">{p.glosowania.some((g) => g.druk === null) ? p.glosowania.filter((g) => g.druk === null).map((g) => <WynikGlosowania key={g.id} g={g} />) : <p className="drobne">Nie było głosowań nad rządem ani nad ludźmi.</p>}</Karta></div>}
     {z === 'izby' && <Izby p={p} />}
     {p.archiwum.length > 0 && z === 'izby' && <Karta tytul="Poprzednie wybory"><div className="przewijana"><table><thead><tr><th scope="col">Data</th><th scope="col">Frekwencja</th><th scope="col">Wyniki</th></tr></thead><tbody>{[...p.archiwum].reverse().map((a) => <tr key={a.data}><th scope="row">{dataDluga(a.data)}</th><td>{dziesiate(a.frekwencja)}%</td><td>{Object.entries(a.partie).filter(([, x]) => x.procent > 1).sort((x, y) => y[1].procent - x[1].procent).map(([id, x]) => `${partia(id)?.skrot ?? id} ${dziesiate(x.procent)}% (${x.mandaty})`).join(', ')}</td></tr>)}</tbody></table></div></Karta>}
   </>;

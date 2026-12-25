@@ -7,7 +7,8 @@ import { mandaty } from './osoby.ts';
 import { dniDoWyborow, faza, najblizszyRywal } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
-import { grajace, partia, znajdz, type Partia, type StanGry, type Swiat } from './stan.ts';
+import { CECHY, grajace, partia, wielkoscStruktur, znajdz, type Partia, type StanGry, type Swiat, type WpisRaportu } from './stan.ts';
+import type { Akcja } from './tresc.ts';
 import { nieufnoscMinistra, postulatyPartii, programyRzadu, uruchomProgram } from './rzad.ts';
 import { obowiazuje, ocenaDruku, przeszkodaProjektu, szefRzadu, wniesProjekt } from './ustawy.ts';
 
@@ -20,13 +21,19 @@ const STYLE: Record<string, Record<string, number>> = {
   radykalny: { internet: 1.6, atak: 1.5, objazd: 1.2 },
 };
 
-export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: { chec: Readonly<Record<string, number>>; budzet: number }): void {
-  const los = strumien(s.ziarno, `komputer/${s.tydzien}/${p.id}`);
+/** Plan zmienia skłonności: mnożnik 0 wyłącza działanie, brak wpisu zostawia zwykłą chęć. */
+export interface Zlecenie { mnozniki: Readonly<Record<string, number>>; budzet: number | null; lider: boolean; /** Która część tygodnia: w kampanii codziennej sztab pracuje partiami. */ czesc?: number }
+export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: Zlecenie): WpisRaportu[] {
+  const wpisy: WpisRaportu[] = [];
+  const los = strumien(s.ziarno, `komputer/${s.tydzien}/${p.id}${zlecenie?.czesc ? `/${s.dzien}` : ''}`);
   const kampania = faza(s) === 'kampania';
   const dni = dniDoWyborow(s);
   // Oszczędza na kampanię, a w kampanii rozkłada pieniądze na pozostałe tygodnie
-  const doWydania = kampania ? p.kasa / Math.max(1, dni / 7) * 1.4 : Math.max(0, p.kasa - 1_200_000) * 0.035 + 130_000;
-  let zostalo = zlecenie ? zlecenie.budzet : Math.min(p.kasa, doWydania);
+  const zKasy = Math.max(0, Math.min(p.kasa, budzetSztabu(s, p)));
+  let zostalo = zlecenie?.budzet !== null && zlecenie?.budzet !== undefined ? Math.min(zlecenie.budzet, Math.max(0, p.kasa)) : zKasy;
+  zostalo *= zlecenie?.czesc ?? 1;
+  // Rzadkie duże wydatki (spot, konwencja) nie mieszczą się w tygodniowej racji: sztab odkłada na nie i wydaje z zapasu
+  const zapas = kampania || p.kasa < 5_000_000 ? 0 : p.kasa * 0.12;
   const wagaWoj = w.t.swiat.wojewodztwa.map((v) => {
     const ludzie = w.jednostkiWoj.get(v.id)!.reduce((a, d) => a + s.ludnosc.uprawnieni[d]!, 0);
     return ludzie * (20 + p.struktury[v.id]!);
@@ -37,7 +44,9 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: { chec
   };
   const poz = s.nastroje.pozycje[p.id]!;
   const cele = {
-    wojewodztwo: losujWoj, kraj: () => 'kraj',
+    wojewodztwo: losujWoj, zasieg: () => 'kraj',
+    // Lider ćwiczy to, co ma najsłabsze
+    cecha: () => [...CECHY].map((c) => [p.lider.cechy[c] + 12 * los.ulamek(), c] as const).sort((a, b) => a[0] - b[0])[0]![1],
     medium: () => [...w.t.media].map((m) => [m.zasieg * (1.2 + 0.6 * los.ulamek()) * Math.exp(-(m.pozycje ? poz.reduce((a, x, o) => a + Math.abs(x - m.pozycje![o]!), 0) / poz.length : 1.2) / 2), m.id] as const).sort((a, b) => b[0] - a[0])[0]![1],
     partia: () => najblizszyRywal(w, s, p.id) ?? '',
     problem: () => w.t.problemy.map((x) => [(s.rzad.udzial[p.id] ? -1 : 1) * s.spoleczenstwo.problemy[x.id]!.poziom * x.winaRzadu + 40 * los.ulamek(), x.id] as const).sort((a, b) => b[0] - a[0])[0]![1],
@@ -60,24 +69,36 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: { chec
       case 'darowizny': return p.kasa < 1_500_000 ? 2.4 : 0.6;
       case 'temat': return 0.7;
       case 'obietnica': return p.obietnice.length < 4 ? 0.9 : 0.05;
+      case 'szkolenie': {
+        // Trening co kilka tygodni, częściej u słabszych; w kampanii nie ma na to czasu
+        const luka = s.tydzien - (p.ostatnio['szkolenie'] ?? -4);
+        return kampania || luka < 5 ? 0 : 1.5 * Math.max(0.25, (90 - Object.values(p.lider.cechy).reduce((a, b) => a + b, 0) / CECHY.length) / 30);
+      }
+      case 'badanie': return zlecenie && s.tydzien - (p.ostatnio['badanie'] ?? -99) >= (kampania ? 3 : 9) ? 0.7 : 0;
       default: return 0;
     }
   };
-  // Sztab gracza bierze wagi z planu, ale podpisów i mobilizacji pilnuje tylko wtedy, gdy mają sens
-  const zPlanu = (id: string): number => ((id === 'podpisy' || id === 'mobilizacja') && chec(id) === 0 ? 0 : zlecenie!.chec[id] ?? 0);
   const styl = zlecenie ? {} : STYLE[p.styl] ?? {};
-  for (let krok = 0; krok < 8; krok++) {
-    const mozliwe = w.t.akcje.filter((a) => (!zlecenie || a.dni === 0) && a.koszt <= Math.max(zostalo, a.id === 'podpisy' ? p.kasa : 0) && przeszkoda(w, s, p, a) === null)
-      .map((a) => [(zlecenie ? zPlanu(a.id) : chec(a.id)) * (styl[a.id] ?? 1) * (0.4 + 1.2 * los.ulamek()), a] as const).filter(([v]) => v > 0.15).sort((a, b) => b[0] - a[0]);
+  const dostepne = (a: Akcja): number => (a.id === 'podpisy' ? p.kasa : DUZE.has(a.id) ? Math.max(zostalo, zapas) : zostalo);
+  const powtorki: Record<string, number> = {};
+  for (let krok = 0; krok < 9; krok++) {
+    const mozliwe = w.t.akcje.filter((a) => (!zlecenie || zlecenie.lider || a.dni === 0) && a.koszt <= dostepne(a) && przeszkoda(w, s, p, a) === null)
+      .map((a) => [chec(a.id) * (zlecenie?.mnozniki[a.id] ?? 1) * (styl[a.id] ?? 1) * (0.4 + 1.2 * los.ulamek()) * (a.id === 'podpisy' ? 1 : 0.6 ** (powtorki[a.id] ?? 0)), a] as const).filter(([v]) => v > 0.15).sort((a, b) => b[0] - a[0]);
     const a = mozliwe[0]?.[1];
     if (!a) break;
     const cel = a.cel && a.cel in cele ? cele[a.cel as keyof typeof cele]() : undefined;
     const o = wykonaj(w, s, p.id, a.id, cel);
     if (!o.ok) break;
-    zostalo -= a.koszt;
+    zostalo = Math.max(0, zostalo - a.koszt);
+    powtorki[a.id] = (powtorki[a.id] ?? 0) + 1;
+    wpisy.push({ akcja: a.id, nazwa: a.nazwa, kto: a.dni > 0 ? 'lider' : 'sztab', dni: a.dni, koszt: a.koszt, opis: o.opis, ...(cel ? { cel } : {}) });
   }
   if (p.id !== s.gracz) szukajPartnera(w, s, p, los.ulamek());
+  return wpisy;
 }
+const DUZE = new Set(['spot', 'konwencja', 'internet', 'mobilizacja', 'atak']);
+/** Rozsądny wydatek na tydzień: przed kampanią większość zostaje na koncie, w kampanii pieniądze mają się skończyć w dniu wyborów. */
+export const budzetSztabu = (s: StanGry, p: Partia): number => (faza(s) === 'kampania' ? (p.kasa / Math.max(1, dniDoWyborow(s) / 7)) * 1.4 : Math.max(0, p.kasa - 1_200_000) * 0.035 + 130_000);
 export function brakPodpisow(w: Swiat, s: StanGry, p: Partia): boolean {
   const mam = [...w.okregi(s).keys()].filter((o) => (p.podpisy[o] ?? 0) >= progPodpisow(w, s)).length;
   return mam < w.okregi(s).size;
@@ -99,12 +120,16 @@ function szukajPartnera(w: Swiat, s: StanGry, p: Partia, u: number): void {
   }
 }
 
-/** Stałe zlecenie dla sztabu gracza: tylko zadania, które nie zabierają czasu lidera, w granicach tygodniowego budżetu. */
-export function ruchSztabu(w: Swiat, s: StanGry): void {
+/** Stałe zlecenie: sztab planuje też to, czego gracz nie zrobił sam, i zostawia z tego raport. */
+export function ruchSztabu(w: Swiat, s: StanGry, czesc = 1): void {
   const plan = w.t.plany.find((x) => x.id === s.plan.id);
   const p = partia(s, s.gracz);
   if (!plan || !Object.keys(plan.chec).length || faza(s) === 'po') return;
-  ruchKomputera(w, s, p, { chec: plan.chec, budzet: Math.min(s.plan.budzet, Math.max(0, p.kasa)) });
+  const wpisy = ruchKomputera(w, s, p, { mnozniki: plan.chec, budzet: s.plan.budzet, lider: s.plan.lider, ...(czesc < 1 ? { czesc } : {}) });
+  const ostatni = s.raporty.at(-1);
+  // Dni kampanii składają się na jeden raport tygodniowy
+  if (ostatni && ostatni.tydzien === s.tydzien) ostatni.wpisy.push(...wpisy);
+  else s.raporty = [...s.raporty, { tydzien: s.tydzien, data: s.data, wpisy, kasa: p.kasa, czlonkowie: p.czlonkowie, struktury: Math.round(10 * wielkoscStruktur(p)) / 10 }].slice(-26);
 }
 
 /** Projekty partii komputerowych: rząd realizuje umowę i odpowiada na problemy, opozycja pokazuje własny program. */

@@ -6,6 +6,7 @@ import { dniDoWyborow, faza, zastosuj } from './skutki.ts';
 import { strumien, type Los } from '../losowosc.ts';
 import { CECHY, grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type DaneLidera, type Polityk, type StanGry, type Swiat } from './stan.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
+import { FUNKCJE_ZARZADU, obsadzZarzad, wplywZarzadu } from './zarzad.ts';
 
 const wybierz = <T>(l: readonly T[], los: Los): T => l[los.calkowita(l.length)]!;
 export const nazwiskaZajete = (partie: readonly Partia[]): Set<string> => new Set(partie.map((p) => p.lider.nazwisko));
@@ -57,7 +58,7 @@ export function utworzPartie(w: Swiat, s: StanGry, d: NowaPartiaDane): Partia {
   const p: Partia = {
     id: d.id, nazwa: d.nazwa, skrot: d.skrot, kolor: d.kolor, linia: d.linia, styl: d.styl ?? 'internetowy', lider: pelny(w, s, d), nowa: true, zarejestrowana: false, wniosek: null, podpisyPartii: 0, podpisy: {},
     znajomosc: 8 + (d.rozped ?? 0), czlonkowie: 300, struktury: Object.fromEntries(w.t.swiat.wojewodztwa.map((x) => [x.id, 3])), kasa: w.t.parametry.startNowejKasa, kredyt: 0, subwencja: 0, wydatkiKampanii: 0,
-    dni: w.t.parametry.dniLidera, sztab: w.t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {}, ...(d.logo ? { logo: d.logo } : {}),
+    dni: w.t.parametry.dniLidera, sztab: w.t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {}, zarzad: {}, ...(d.logo ? { logo: d.logo } : {}),
   };
   s.partie.push(p);
   s.branza[p.id] = bladPracowni(w, s, p.id);
@@ -87,7 +88,8 @@ export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
   p.kasa += bilansTygodnia(w, s, p).razem;
   p.wydatkiKampanii = faza(s) === 'kampania' ? p.wydatkiKampanii : 0;
   // Bez pracy organizacyjnej struktury i członkowie powoli się wykruszają, a partie z sondażowym wiatrem same rosną
-  for (const v of Object.keys(p.struktury)) p.struktury[v] = ogranicz(p.struktury[v]! * 0.998 + 0.12 * Math.min(1, u * 8), 0, 100);
+  for (const v of Object.keys(p.struktury)) p.struktury[v] = ogranicz(p.struktury[v]! * 0.998 + 0.12 * Math.min(1, u * 8) + 0.3 * (wplywZarzadu(s, p, 'sekretarz') - 1), 0, 100);
+  s.rozglos[p.id] = (s.rozglos[p.id] ?? 0) + 0.8 * (wplywZarzadu(s, p, 'rzecznik') - 1);
   p.czlonkowie = Math.max(100, Math.round(p.czlonkowie * 0.998 + 700 * u));
   p.znajomosc = ogranicz(p.znajomosc + (p.nowa ? 8 * u * (1 - p.znajomosc / 100) - 0.2 : 0), 0, 100);
   for (const [id, r] of Object.entries(p.relacje)) p.relacje[id] = r * 0.995;
@@ -100,6 +102,7 @@ export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
   p.sztab = sztabTygodnia(w, p);
   rejestracja(w, s, p);
   smiercLidera(w, s, p);
+  obsadzZarzad(s, p);
 }
 export const sztabTygodnia = (w: Swiat, p: Partia): number => w.t.parametry.sztabBaza + Math.floor(wielkoscStruktur(p) / 20) + (p.czlonkowie > 10000 ? 1 : 0);
 
@@ -107,7 +110,7 @@ export function bilansTygodnia(w: Swiat, s: StanGry, p: Partia) {
   const { parametry: par } = w.t;
   const x = {
     skladki: Math.round(p.czlonkowie * par.skladka),
-    darowizny: Math.round((srednia(w, s)[p.id] ?? 0) * 100 * par.darowiznyTydzien),
+    darowizny: Math.round((srednia(w, s)[p.id] ?? 0) * 100 * par.darowiznyTydzien * wplywZarzadu(s, p, 'skarbnik')),
     subwencja: Math.round(p.subwencja / 52),
     biura: -Math.round(par.pensjaSztabu * (0.35 + p.czlonkowie / 40000) + wielkoscStruktur(p) * par.kosztStruktury),
     odsetki: -Math.round((p.kredyt * 0.09) / 52),
@@ -147,6 +150,8 @@ export function zmianaLidera(w: Swiat, s: StanGry, p: Partia, powod: string, zos
   zacznij(p.lider, funkcja, s.data);
   if (zostaje) s.osoby.push({ ...stary, partia: p.id, lojalnosc: 55 });
   else if (stary.izba !== null) odejscie(w, s, { o: stary, partia: p.id, lider: false, zaRzadem: false });
+  for (const [f, id] of Object.entries(p.zarzad)) if (id === p.lider.id) delete p.zarzad[f];
+  for (const f of FUNKCJE_ZARZADU) zakoncz(p.lider, f.funkcja, s.data);
   for (const [r, id] of Object.entries(s.rzad.ministrowie)) if (id === p.lider.id) delete s.rzad.ministrowie[r];
   if (s.rzad.premier === stary.id) { s.rzad.premier = p.lider.id; zakoncz(stary, 'premier', s.data); zacznij(p.lider, 'premier', s.data); }
   const o = s.nastroje.oceny[p.id]!;

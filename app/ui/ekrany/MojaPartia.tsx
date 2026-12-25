@@ -8,6 +8,17 @@ export function OsiePartii({ pozycje, srednia, kolor }: { pozycje: readonly numb
   const { sl } = uzyjGry();
   return <div className="osie odczytowe">{sl.osie.map((o, i) => <div key={o.id}><b>{o.nazwa}</b><span>{o.lewy}</span><Pasek ile={0} opis={`${o.nazwa}: ${pozycje[i]} w skali 1-7${srednia ? `, przeciętny wyborca ${srednia[i]}` : ''}`} /><i className="punkt" style={{ left: `calc(${(pozycje[i]! - 1) / 6} * var(--tor) + var(--poczatek))`, background: kolor }} />{srednia && <i className="punkt pusty" style={{ left: `calc(${(srednia[i]! - 1) / 6} * var(--tor) + var(--poczatek))` }} />}<span>{o.prawy}</span></div>)}</div>;
 }
+/** Zarząd: sześć funkcji, każda działa na inną część partii. */
+function Zarzad() {
+  const { v, rob, zajete, osoba } = uzyjGry();
+  const z = v.zarzad;
+  return <Karta tytul="Zarząd partii" dodatek={<Info>Zarząd zbiera się co siedem tygodni. Wtedy na pulpicie pojawia się sprawa do rozstrzygnięcia. Osoba usunięta z zarządu traci sporo lojalności, a powołana zyskuje. Decyzje wbrew większości też kosztują.</Info>}>
+    <ul className="zarzad">{z.funkcje.map((f) => <li key={f.id}>
+      <div><b>{f.nazwa}</b> <span className={f.wplyw > 2 ? 'dobrze' : f.wplyw < -2 ? 'zle' : 'drobne'}>{f.wplyw > 0 ? '+' : ''}{f.wplyw}%</span><p className="drobne">{f.opis} Liczy się: {CECHA[f.cecha]![0].toLowerCase()}.</p></div>
+      <div>{f.osoba ? <><button type="button" className="lacze" onClick={() => osoba(f.osoba!.id)}>{f.osoba.nazwa}</button> <small>{CECHA[f.cecha]![0].toLowerCase()} {f.osoba.ocena}, lojalność {f.osoba.lojalnosc}, ambicja {f.osoba.ambicja}</small></> : <span className="zle">Nikt. Praca idzie wolniej.</span>}
+        <select aria-label={`${f.nazwa}: zmień osobę`} value="" disabled={zajete || v.faza === 'po'} onChange={(e) => void rob('zarzad', { funkcja: f.id, kto: e.target.value })}><option value="">Zmień…</option>{[...z.kandydaci].filter((k) => k.id !== f.osoba?.id).sort((a, b) => b.cechy[f.cecha] - a.cechy[f.cecha]).slice(0, 40).map((k) => <option key={k.id} value={k.id}>{k.nazwa}: {Math.round(k.cechy[f.cecha])}, lojalność {k.lojalnosc}{z.funkcje.some((q) => q.osoba?.id === k.id) ? ' (w zarządzie)' : ''}</option>)}</select></div>
+    </li>)}</ul></Karta>;
+}
 export function MojaPartia() {
   const { v, sl, rob, zajete } = uzyjGry();
   const m = v.moja;
@@ -33,6 +44,7 @@ export function MojaPartia() {
       <Karta tytul={`${ja.lider}, ${m.lider.wiek} l.`} dodatek={<span className="drobne">{sl.przeszlosci.find((x) => x.id === m.lider.przeszlosc)?.nazwa}</span>}>
         <Slupki opis="Cechy lidera" max={100} dane={sl.cechy.map((c) => ({ id: c, nazwa: CECHA[c]![0], kolor: 'var(--akcent)', ile: m.lider.cechy[c], tekst: String(Math.round(m.lider.cechy[c])), dymek: CECHA[c]![1] }))} />
       </Karta>
+      <Zarzad />
       <Karta tytul="Program" dodatek={<Info>Pełny punkt to stanowisko partii, pusty to przeciętny wyborca według badań. Bliżej nie zawsze znaczy lepiej: liczą się wyborcy, którzy są w Twoim zasięgu.</Info>}>
         <OsiePartii pozycje={ja.pozycje} srednia={v.spoleczenstwo.osie.map((o) => o.srednia)} kolor={ja.kolor} />
         <h3>Obietnice</h3>

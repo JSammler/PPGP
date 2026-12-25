@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Info, Karta, uzyjGry } from '../czesci.tsx';
-import { CECHA, DNI, ile, koszt, zl } from '../format.ts';
+import { CECHA, dataKrotka, DNI, ile, koszt, liczba, zeZnakiem, zl } from '../format.ts';
 import type { Widok } from '../../../engine/src/index.ts';
 
 const GRUPY: readonly [string, string, readonly string[]][] = [
@@ -47,17 +47,42 @@ function KartaAkcji({ a }: { a: Akcja }) {
 /** Stałe zlecenie: rutynę wykonuje sztab, lider zajmuje się polityką. */
 function PlanSztabu() {
   const { v, sl, rob, zajete } = uzyjGry();
-  const [budzet, ustaw] = useState(v.plan.budzet);
-  const zapisz = (id: string, b: number): void => { if (id !== v.plan.id || b !== v.plan.budzet) void rob('plan', { id, budzet: b }); };
-  return <Karta tytul="Stały plan sztabu" dodatek={<Info>Co tydzień sztab sam wykonuje zadania z planu, których nie musi pilnować lider. Rejestracji i podpisów pilnuje zawsze. Pozostałe działania zlecasz ręcznie.</Info>}>
-    <div className="opcje">{sl.plany.map((p) => <button key={p.id} type="button" aria-pressed={v.plan.id === p.id} disabled={zajete} onClick={() => zapisz(p.id, budzet)}><b>{p.nazwa}</b><span>{p.opis}</span></button>)}</div>
-    <label className="wiersz odstep">Najwyżej na {v.dzienna ? 'turę' : 'tydzień'}: <b>{zl(budzet)}</b> <input type="range" min={0} max={2_000_000} step={20_000} value={budzet} onChange={(e) => ustaw(Number(e.target.value))} onPointerUp={() => zapisz(v.plan.id, budzet)} onKeyUp={() => zapisz(v.plan.id, budzet)} onBlur={() => zapisz(v.plan.id, budzet)} /></label></Karta>;
+  const [budzet, ustaw] = useState(v.plan.budzet ?? v.budzetSztabu);
+  const auto = v.plan.budzet === null;
+  const zapisz = (id: string, b: number | null, lider = v.plan.lider): void => { if (id !== v.plan.id || b !== v.plan.budzet || lider !== v.plan.lider) void rob('plan', { id, budzet: b, lider }); };
+  return <Karta tytul="Plan partii" dodatek={<Info>Wybierz kierunek, a sztab i lider zrobią resztę: trasy, konwencje, spoty, zbiórki, szkolenia. To, co zlecisz ręcznie, ma pierwszeństwo. Dni i pieniądze, które zostaną, partia wykorzysta sama.</Info>}>
+    <div className="opcje">{sl.plany.map((p) => <button key={p.id} type="button" aria-pressed={v.plan.id === p.id} disabled={zajete} onClick={() => zapisz(p.id, v.plan.budzet)}><b>{p.nazwa}</b><span>{p.opis}</span></button>)}</div>
+    {v.plan.id !== 'brak' && <div className="wiersz odstep">
+      <label><input type="checkbox" checked={v.plan.lider} disabled={zajete} onChange={(e) => zapisz(v.plan.id, v.plan.budzet, e.target.checked)} /> Lider też działa samodzielnie</label>
+      <label><input type="checkbox" checked={auto} disabled={zajete} onChange={(e) => zapisz(v.plan.id, e.target.checked ? null : budzet)} /> Sztab sam ustala wydatki{auto ? ` (teraz ok. ${zl(v.budzetSztabu)} na tydzień)` : ''}</label>
+      {!auto && <label>Najwyżej na tydzień: <b>{zl(budzet)}</b> <input type="range" min={0} max={5_000_000} step={50_000} value={budzet} onChange={(e) => ustaw(Number(e.target.value))} onPointerUp={() => zapisz(v.plan.id, budzet)} onKeyUp={() => zapisz(v.plan.id, budzet)} onBlur={() => zapisz(v.plan.id, budzet)} /></label>}
+    </div>}</Karta>;
 }
+/** Co partia zrobiła sama: bez tego praca sztabu byłaby niewidoczna. */
+export function RaportSztabu({ tygodni }: { tygodni: number }) {
+  const { v, idz } = uzyjGry();
+  const nazwaCelu = uzyjNazwyCelu();
+  const raporty = [...v.raporty].reverse().slice(0, tygodni);
+  const suma = (r: Widok['raporty'][number]): number => r.wpisy.reduce((a, x) => a + x.koszt, 0);
+  return <Karta tytul={tygodni > 1 ? 'Raporty tygodniowe' : 'Co zrobił sztab i lider'} dodatek={tygodni === 1 ? <button type="button" className="lacze" onClick={() => idz('dzialania')}>Zmień plan</button> : undefined}>
+    {!raporty.length && <p className="drobne">{v.plan.id === 'brak' ? 'Sztab czeka na polecenia. Wybierz plan, żeby działał sam.' : 'Pierwszy raport pojawi się po zakończeniu tygodnia.'}</p>}
+    {raporty.map((r, i) => { const poprzedni = v.raporty[v.raporty.length - 2 - i]; return <details key={r.tydzien} open={i === 0} className="raport"><summary>Tydzień od {dataKrotka(r.data)}: {ile(r.wpisy.length, DZIALAN)}, {zl(suma(r))}</summary>
+      {r.wpisy.length ? <ul>{r.wpisy.map((x, n) => <li key={n}><span className={`kto ${x.kto}`}>{x.kto === 'lider' ? 'Lider' : 'Sztab'}</span><div><b>{x.nazwa}{x.cel ? `: ${nazwaCelu(x.akcja, x.cel)}` : ''}</b> <small>{x.koszt ? zl(x.koszt) : 'bez kosztów'}{x.dni ? `, ${ile(x.dni, DNI)}` : ''}</small><p>{x.opis}</p></div></li>)}</ul> : <p className="drobne">Nic. Zabrakło pieniędzy, dni albo ludzi.</p>}
+      {poprzedni && <p className="drobne">Od poprzedniego raportu: członkowie {zeZnakiem(r.czlonkowie - poprzedni.czlonkowie, liczba)}, struktury {zeZnakiem(r.struktury - poprzedni.struktury)}.</p>}</details>; })}
+  </Karta>;
+}
+function uzyjNazwyCelu(): (akcja: string, cel: string) => string {
+  const { v, sl } = uzyjGry();
+  return (_, c) => c === 'kraj' ? 'cały kraj' : sl.wojewodztwa.find((x) => x.id === c)?.nazwa ?? v.partie.find((x) => x.id === c)?.nazwa ?? sl.media.find((x) => x.id === c)?.nazwa ?? sl.problemy.find((x) => x.id === c)?.nazwa ?? sl.programy.find((x) => x.id === c)?.nazwa ?? CECHA[c]?.[0].toLowerCase() ?? sl.osie.filter((o) => c.startsWith(o.id)).map((o) => (c.endsWith('+') ? o.prawy : o.lewy))[0] ?? c;
+}
+const DZIALAN = ['działanie', 'działania', 'działań'] as const;
 export function Dzialania() {
   const { v } = uzyjGry();
   return <><h1>Działania</h1>
     {v.faza === 'kampania' && <p className="wstep">Wydatki kampanijne: <b>{zl(v.moja.wydatkiKampanii)}</b> z dozwolonych {zl(v.moja.limitWydatkow)}. <Info nazwa="Skąd limit">Limit wynika z Kodeksu wyborczego: stawka za każdego wyborcę w okręgach, w których komitet wystawia kandydatów.</Info></p>}
     <PlanSztabu />
+    <RaportSztabu tygodni={8} />
+    <h2>Zlecenia ręczne</h2><p className="drobne">Nie musisz tu nic robić. Zlecaj tylko to, na czym Ci szczególnie zależy.</p>
     {GRUPY.map(([n, opis, id]) => <section key={n} className="grupa-akcji"><h2>{n}</h2><p className="drobne">{opis}</p><div className="siatka-akcji">{id.map((x) => <KartaAkcji key={x} a={v.akcje.find((a) => a.id === x)!} />)}</div></section>)}
   </>;
 }
