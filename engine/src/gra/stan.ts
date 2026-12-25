@@ -7,10 +7,25 @@ import type { Sondaz } from '../sondaze.ts';
 import type { PrzyczynaPelna } from '../nastroje.ts';
 import type { Cecha } from './cechy.ts';
 import type { Linia, Tresc } from './tresc.ts';
+import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul } from '../reguly.ts';
+import { hareNiemeyer } from '../podzial.ts';
+import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 1;
+export const WERSJA_STANU = 2;
 export { CECHY, type Cecha } from './cechy.ts';
-export interface Polityk { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
+/** Tyle o liderze podaje gracz przy zakładaniu partii. */
+export interface DaneLidera { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
+export interface Etap { od: string; do: string | null; funkcja: string }
+export type Izba = 0 | 1;
+export interface Polityk extends DaneLidera {
+  id: string; region: string;
+  /** Mandat w pierwszej (0) albo drugiej (1) izbie. */
+  izba: Izba | null;
+  lojalnosc: number; ambicja: number;
+  /** Funkcje zdobyte w trakcie gry; wcześniejsze życie dopisuje życiorys. */
+  kariera: Etap[];
+}
+export interface Osoba extends Polityk { partia: string; /** Niezrzeszony, który głosuje z rządem. */ zaRzadem?: boolean }
 
 export interface Partia {
   id: string; nazwa: string; skrot: string; kolor: string; linia: string; styl: string; lider: Polityk;
@@ -51,13 +66,63 @@ export interface Spoleczenstwo {
   makro: Record<string, number>;
 }
 export interface Ludnosc { wiek: number[][]; uprawnieni: number[]; sklad: number[][]; zgony: number; dorosli: number }
-export interface ProgramTrwajacy { id: string; od: number; kto: string }
+export interface ProgramTrwajacy { id: string; od: number; kto: string; /** 1 = pełna wersja, 0,5 = złagodzona w parlamencie. */ skala?: number }
+
+export type Glos = 'za' | 'przeciw' | 'wstrzymuje';
+/** Jaka większość jest potrzebna. „Ustawowa” liczy się od pełnego składu izby, pozostałe od głosujących. */
+export interface Wiekszosc { typ: 'zwykla' | 'bezwzgledna' | 'kwalifikowana' | 'ustawowa'; czesc?: [number, number] }
+export interface WynikKlubu { stanowisko: Glos | 'wolne'; za: number; przeciw: number; wstrzymalo: number; nieobecni: number }
+export interface Glosowanie { id: number; izba: Izba; data: string; sprawa: string; wiekszosc: Wiekszosc; potrzeba: number; za: number; przeciw: number; wstrzymalo: number; nieobecni: number; przyjete: boolean; kluby: Record<string, WynikKlubu>; wylamani: string[] }
+export type EtapDruku = 'podpisy' | 'komisja' | 'czytanie' | 'druga' | 'ponownie' | 'glowa' | 'trybunal' | 'weto' | 'wniosek' | 'referendum' | 'obowiazuje' | 'odrzucony' | 'wycofany' | 'zawetowany' | 'niekonstytucyjny' | 'wygasl';
+export interface Druk {
+  id: number; rodzaj: 'program' | 'uchylenie' | 'ustroj' | 'konstytucja';
+  /** Program albo zmiany ustroju, których dotyczy projekt. */
+  tresc: string[]; nazwa: string; nowa?: boolean;
+  skala: number; kto: string; tryb: 'rzadowy' | 'poselski' | 'obywatelski' | 'drugiej-izby';
+  etap: EtapDruku; od: number; termin: number; data: string;
+  /** Uzgodnione głosy klubów: wynik rozmów, a nie linii. */
+  umowy: Record<string, Glos>; rozmowy: string[];
+  glosowania: Glosowanie[]; poprawki?: boolean; referendum?: { tak: number; frekwencja: number };
+}
+export interface Sledcza { problem: string; cel: string; kto: string; od: number; do: number; przewodniczy: string }
+export interface Parlament {
+  kadencja: number; od: string; koniec: string;
+  /** Marszałkowie: id osoby. */
+  marszalkowie: [string | null, string | null]; wicemarszalkowie: [string[], string[]];
+  komisje: Record<string, string>; druki: Druk[]; numerDruku: number; /** Kolejny numer głosowania. */ numer: number; /** Pełny skład izb wybranych na tę kadencję. */ pelnySklad: [number, number]; sledcza: Sledcza | null;
+  /** Stanowisko klubu gracza w druku; bez wpisu klub głosuje zgodnie z linią. */
+  stanowiska: Record<string, Glos | 'wolne'>;
+  /** Jak ostro partia karze za wyłamanie się: 0 swoboda, 1 zwykła, 2 ostra. */
+  dyscyplina: 0 | 1 | 2;
+  glosowania: Glosowanie[];
+  /** Ostatni wniosek danego rodzaju: tydzień. */
+  wnioski: Record<string, number>;
+}
+export interface Przydzial { teki: string[]; postulaty: string[] }
+export interface Proces { krok: 1 | 2 | 3; kandydat: string | null; termin: number; probowali: string[]; oferty: Record<string, Przydzial>; odpowiedzi: Record<string, boolean>; /** Konstruktywne wotum nieufności zamiast zwykłego trybu. */ nieufnosc?: boolean }
+export interface Rzad {
+  /** Partia -> waga: 1 partia premiera, 0,5 pozostałe. */
+  udzial: Record<string, number>; programy: ProgramTrwajacy[];
+  premier: string; ministrowie: Record<string, string>; priorytety: Record<string, string>;
+  postulaty: { partia: string; program: string; spelniony: boolean }[];
+  zadowolenie: Record<string, number>; od: number; /** Podał się do dymisji i tylko administruje. */ ustepuje: boolean;
+  proces: Proces | null;
+}
+/** Sprawa parlamentarna albo rządowa, w której gracz ma podjąć decyzję. */
+export interface Sprawa { klucz: string; typ: string; tytul: string; tekst: string; termin: number; opcje: { id: string; tekst: string; opis: string }[]; domyslna: string; dane: Record<string, string | number | string[]> }
+export interface ZmianaReguly { zbior: 'wybory' | 'ustroj'; regula: string; od: string; wartosc: unknown; podstawa: string }
 export interface WydarzenieAktywne { klucz: string; id: string; partia: string; tydzien: number; termin: number }
 export interface Naglowek { medium: string; tekst: string; ton: -1 | 0 | 1; partia?: string; problem?: string }
-export type RodzajWpisu = 'wydarzenie' | 'decyzja' | 'partie' | 'spoleczenstwo' | 'rzad' | 'wybory';
+export type RodzajWpisu = 'parlament' | 'wydarzenie' | 'decyzja' | 'partie' | 'spoleczenstwo' | 'rzad' | 'wybory';
 export interface Wpis { tydzien: number; data: string; rodzaj: RodzajWpisu; tekst: string; partia?: string; wazne?: boolean }
 export interface KomitetWyborczy { id: string; nazwa: string; rodzaj: 'komitet' | 'koalicja'; czlonkowie: string[]; kolor: string }
 export interface Porozumienie { forma: 'koalicja' | 'lista'; czlonkowie: string[]; gospodarz: string; nazwa: string }
+export interface GlowaPanstwa extends Polityk {
+  partia: string; do: string; kadencja: number;
+  /** Partia -> osoba, którą wystawia; partia -> partia, której kandydata popiera. */
+  wybory?: { data: string; kandydaci: Record<string, string>; poparcia: Record<string, string> };
+  ostatnie?: { data: string; tury: Record<string, number>[]; kandydaci: Record<string, string> };
+}
 export interface Oferta { od: string; forma: 'koalicja' | 'lista'; termin: number }
 
 export interface WynikWyborow {
@@ -74,7 +139,7 @@ export interface WynikWyborow {
   jednomandatowe: { okreg: string; zwyciezca: string; blok: string; procent: number }[];
   partie: Record<string, { mandaty: number; drugaIzba: number; subwencja: number; zwrot: number; procentSzacowany: number }>;
 }
-export interface Wybory { data: string | null; komitety: KomitetWyborczy[]; niezarejestrowane: string[]; bloki: string[][]; /** Czy gracz zgadza się na wspólnych kandydatów w okręgach jednomandatowych. */ pakt: boolean; wynik: WynikWyborow | null }
+export interface Wybory { data: string | null; komitety: KomitetWyborczy[]; niezarejestrowane: string[]; bloki: string[][]; /** Czy gracz zgadza się na wspólnych kandydatów w okręgach jednomandatowych. */ pakt: boolean; wynik: WynikWyborow | null; przedterminowe?: boolean; /** Słowa lidera wieczorem po wyborach. */ przemowienie?: string }
 
 export interface StanGry {
   wersja: number; ziarno: string; data: string; tydzien: number;
@@ -84,7 +149,12 @@ export interface StanGry {
   partie: Partia[];
   nastroje: Nastroje; branza: Record<string, number>;
   spoleczenstwo: Spoleczenstwo; ludnosc: Ludnosc;
-  rzad: { udzial: Record<string, number>; programy: ProgramTrwajacy[]; odmowa: string | null };
+  rzad: Rzad; parlament: Parlament; glowa: GlowaPanstwa;
+  /** Wszyscy politycy poza liderami partii (ci są w partiach). */
+  osoby: Osoba[]; sprawy: Sprawa[]; zmianyRegul: ZmianaReguly[];
+  /** Stałe zlecenie dla sztabu. */
+  plan: { id: string; budzet: number };
+  archiwum: { kadencja: number; data: string; frekwencja: number; partie: Record<string, { procent: number; mandaty: number; drugaIzba: number }>; premier: string }[];
   sondaze: Sondaz[]; wewnetrzne: Sondaz[];
   aktywne: WydarzenieAktywne[]; kolejka: { id: string; partia: string; tydzien: number; szansa: number }[]; ostatnieWydarzenia: Record<string, number>;
   opoznione: { skutek: import('./tresc.ts').Skutek; tydzien: number; partia: string }[];
@@ -106,7 +176,7 @@ export class Swiat {
   readonly wieki: readonly string[];
   readonly uczniowie: number;
   readonly jednostkiWoj: ReadonlyMap<string, readonly number[]>;
-  readonly okregi: ReadonlyMap<string, number>;
+  private readonly okregiStart: ReadonlyMap<string, number>;
   /** Udział grupy w komórce [grupa][komórka] i cecha terenu [grupa][jednostka]. */
   readonly udzialGrupy: ReadonlyMap<string, readonly number[]>;
   readonly terenGrupy: ReadonlyMap<string, readonly number[] | null>;
@@ -118,11 +188,69 @@ export class Swiat {
     this.wieki = [...new Set(t.model.komorki.map((k) => k.split('|')[0]!))];
     this.uczniowie = t.model.komorki.length / this.wieki.length;
     this.jednostkiWoj = new Map(t.swiat.wojewodztwa.map((w) => [w.id, t.model.jednostki.flatMap((j, d) => (j.woj === w.id ? [d] : []))]));
-    this.okregi = new Map(Object.entries(t.kraj.okregi).map(([id, o]) => [id, o.mandaty]));
+    this.okregiStart = new Map(Object.entries(t.kraj.okregi).map(([id, o]) => [id, o.mandaty]));
     this.udzialGrupy = new Map(t.grupy.map((g) => [g.id, t.model.komorki.map((_, c) => Math.min(1, g.wiek[Math.floor(c / this.uczniowie)]! * g.wyksztalcenie[c % this.uczniowie]!))]));
     this.terenGrupy = new Map(t.grupy.map((g) => [g.id, g.cecha ? t.swiat.cechy[g.cecha]! : g.wojewodztwa ? t.model.jednostki.map((j) => g.wojewodztwa![j.woj] ?? g.wojewodztwa!['inne'] ?? 1) : null]));
   }
   get pole(): (los: Los) => Float64Array { return (this.pole_ ??= polePrzestrzenne(zbudujModel(this.t.model, this.t.parametryModelu))); }
+  private zbiory: { klucz: string; x: { wybory: ZbiorRegul; ustroj: ZbiorRegul } } | undefined;
+  /** Reguły z treści razem ze zmianami uchwalonymi w tej grze. */
+  reguly(s: Pick<StanGry, 'zmianyRegul'>): { wybory: ZbiorRegul; ustroj: ZbiorRegul } {
+    if (!s.zmianyRegul.length) return (this.bazowe ??= { wybory: this.t.reguly, ustroj: this.t.regulyUstroju });
+    const klucz = JSON.stringify(s.zmianyRegul);
+    if (this.zbiory?.klucz !== klucz) {
+      const x = { wybory: this.t.reguly, ustroj: this.t.regulyUstroju };
+      for (const z of s.zmianyRegul) x[z.zbior] = zmienRegule(x[z.zbior], z.regula, z.od, z.wartosc, z.podstawa);
+      this.zbiory = { klucz, x };
+    }
+    return this.zbiory.x;
+  }
+  private bazowe: { wybory: ZbiorRegul; ustroj: ZbiorRegul } | undefined;
+  ustroj<T>(s: Pick<StanGry, 'zmianyRegul' | 'data'>, id: string): T { return regula(this.reguly(s).ustroj, id, s.data).wartosc as T; }
+  ordynacjaList(s: Pick<StanGry, 'zmianyRegul' | 'data'>): OrdynacjaTypu<'listy-w-okregach'> { return ordynacjaTypu(this.reguly(s).wybory, this.t.kraj.listy, s.data, 'listy-w-okregach'); }
+  ordynacjaDrugiej(s: Pick<StanGry, 'zmianyRegul' | 'data'>): OrdynacjaTypu<'okregi-jednomandatowe'> { return ordynacjaTypu(this.reguly(s).wybory, this.t.kraj.jednomandatowe, s.data, 'okregi-jednomandatowe'); }
+  /** Okręg jednomandatowy po zmianie liczby mandatów: sąsiednie numery łączą się w większe. */
+  okregJednomandatowy(s: Pick<StanGry, 'zmianyRegul' | 'data'>, okreg: string): string {
+    const x = this.ordynacjaDrugiej(s).sklad;
+    const razem = (this.ileJednomandatowych ??= new Set([...Object.entries(this.t.swiat.okregJednomandatowy).flatMap(([j, o]) => (this.t.swiat.podzieloneJednostki[j] ? [] : [o])), ...Object.values(this.t.swiat.podzieloneJednostki).flatMap((y) => Object.keys(y))]).size);
+    return x.typ !== 'stala' || x.liczba >= razem ? okreg : String(Math.floor(((Number(okreg) - 1) * x.liczba) / razem) + 1);
+  }
+  private ileJednomandatowych: number | undefined;
+  private okregiNowe = new Map<number, ReadonlyMap<string, number>>();
+  /** Mandaty w okręgach. Gdy ustrój zmienia liczbę mandatów, dzielą się proporcjonalnie do obecnych. */
+  okregi(s: Pick<StanGry, 'zmianyRegul' | 'data'>): ReadonlyMap<string, number> {
+    const x = this.ordynacjaList(s).sklad;
+    const razem = [...this.okregiStart.values()].reduce((a, b) => a + b, 0);
+    if (x.typ !== 'stala' || x.liczba === razem) return this.okregiStart;
+    let o = this.okregiNowe.get(x.liczba);
+    if (!o) this.okregiNowe.set(x.liczba, (o = hareNiemeyer([...this.okregiStart].map(([id, m]) => ({ id, glosy: m })), x.liczba, { los: strumien('okregi', `${x.liczba}`), protokol: [] })));
+    return o;
+  }
+  private sklonnosci_ = new Map<string, Record<string, number>>();
+  /** Ile razy częściej niż przeciętny wyborca głosuje na partię członek grupy, na początku gry. Nowa partia nie ma jeszcze stałych wyborców. */
+  sklonnosci(id: string): Record<string, number> {
+    let x = this.sklonnosci_.get(id);
+    if (x) return x;
+    const { model: m, grupy } = this.t;
+    const p = m.partie.indexOf(id);
+    if (p < 0) return {};
+    const baza = (this.baza_ ??= zbudujModel(m, this.t.parametryModelu));
+    x = {};
+    for (const g of grupy) {
+      const [u, t] = [this.udzialGrupy.get(g.id)!, this.terenGrupy.get(g.id)];
+      let [moi, grupa, glosy, wszyscy] = [0, 0, 0, 0];
+      for (let d = 0; d < baza.D; d++) for (let c = 0; c < baza.C; c++) {
+        const n = m.uprawnieni[d]! * m.sklad[d]![c]!;
+        const wGrupie = n * u[c]! * (t?.[d] ?? 1);
+        const udzial = baza.p0[(d * baza.C + c) * m.partie.length + p]!;
+        moi += wGrupie * udzial; grupa += wGrupie; glosy += n * udzial; wszyscy += n;
+      }
+      x[g.id] = moi / grupa / (glosy / wszyscy);
+    }
+    this.sklonnosci_.set(id, x);
+    return x;
+  }
+  private baza_: Model | undefined;
   linia(id: string): Linia { return znajdz(this.t.linie, id, 'linia'); }
 
   /** Model z aktualną ludnością i partiami. Budowany ponownie tylko wtedy, gdy coś się w nich zmieni. */
@@ -143,7 +271,7 @@ export function znajdz<T extends { id: string }>(lista: readonly T[], id: string
   return x;
 }
 export const partia = (s: StanGry, id: string): Partia => znajdz(s.partie, id, 'partia');
-export const nazwaOsoby = (p: Polityk): string => `${p.imie} ${p.nazwisko}`;
+export const nazwaOsoby = (p: Pick<Polityk, 'imie' | 'nazwisko'>): string => `${p.imie} ${p.nazwisko}`;
 export const ogranicz = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
 export const wielkoscStruktur = (p: Partia): number => { const v = Object.values(p.struktury); return v.reduce((a, b) => a + b, 0) / (v.length || 1); };
 /** Partie, które może prowadzić człowiek albo komputer: bez zbiorczej kategorii i bez wycofanych. */

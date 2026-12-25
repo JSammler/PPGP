@@ -1,0 +1,204 @@
+{
+ "wyksztalcenie": {
+  "samorzad": [
+   "administracja publiczna",
+   "prawo administracyjne",
+   "zarządzanie w sektorze publicznym",
+   "geografia i gospodarka przestrzenna",
+   "ekonomia"
+  ],
+  "biznes": [
+   "zarządzanie i marketing",
+   "finanse i rachunkowość",
+   "ekonomia",
+   "budownictwo lądowe",
+   "technologia żywności",
+   "bez dyplomu, za to z firmą od dziewiętnastego roku życia"
+  ],
+  "aktywizm": [
+   "socjologia",
+   "pedagogika",
+   "ochrona środowiska",
+   "praca socjalna",
+   "filozofia",
+   "psychologia"
+  ],
+  "media": [
+   "dziennikarstwo",
+   "filologia polska",
+   "politologia",
+   "stosunki międzynarodowe",
+   "kulturoznawstwo"
+  ],
+  "nauka": [
+   "doktorat z ekonomii",
+   "doktorat z prawa",
+   "habilitacja z historii",
+   "doktorat z medycyny",
+   "doktorat z fizyki",
+   "habilitacja z socjologii"
+  ],
+  "sport": [
+   "wychowanie fizyczne",
+   "fizjoterapia",
+   "technikum i kurs trenerski",
+   "zarządzanie sportem"
+  ]
+ },
+ "praca": {
+  "samorzad": [
+   "{inspektor|inspektorka} w urzędzie miasta, woj. {woj}",
+   "{sekretarz|sekretarz} gminy, woj. {woj}",
+   "{dyrektor|dyrektorka} domu kultury, woj. {woj}",
+   "{kierownik|kierowniczka} powiatowego centrum pomocy rodzinie",
+   "{prawnik|prawniczka} w starostwie",
+   "{dyrektor|dyrektorka} szkoły podstawowej, woj. {woj}",
+   "{kierownik|kierowniczka} wydziału inwestycji w urzędzie miasta"
+  ],
+  "biznes": [
+   "{właściciel|właścicielka} hurtowni budowlanej, woj. {woj}",
+   "{współwłaściciel|współwłaścicielka} firmy transportowej",
+   "{księgowy|księgowa} w średniej firmie",
+   "{prezes|prezeska} rodzinnej piekarni, woj. {woj}",
+   "{doradca|doradczyni} w spółce informatycznej",
+   "{dyrektor|dyrektorka} do spraw handlu zakładu mebli",
+   "{właściciel|właścicielka} gospodarstwa sadowniczego"
+  ],
+  "aktywizm": [
+   "{organizator|organizatorka} ruchu lokatorskiego",
+   "{koordynator|koordynatorka} banku żywności, woj. {woj}",
+   "{prezes|prezeska} stowarzyszenia rodziców",
+   "{działacz|działaczka} związku zawodowego",
+   "{założyciel|założycielka} fundacji pomagającej seniorom",
+   "{koordynator|koordynatorka} akcji sprzątania rzek, woj. {woj}"
+  ],
+  "media": [
+   "{reporter|reporterka} lokalnego radia, woj. {woj}",
+   "{dziennikarz|dziennikarka} tygodnika regionalnego",
+   "{prowadzący|prowadząca} program publicystyczny",
+   "osoba odpowiedzialna za kontakt z prasą szpitala",
+   "{redaktor|redaktorka} portalu miejskiego"
+  ],
+  "nauka": [
+   "{asystent|asystentka} na uczelni, woj. {woj}",
+   "{wykładowca|wykładowczyni} na uniwersytecie",
+   "{badacz|badaczka} w instytucie państwowym",
+   "{lekarz|lekarka} w szpitalu klinicznym",
+   "{ekspert|ekspertka} w zespole doradców gospodarczych"
+  ],
+  "sport": [
+   "{zawodnik|zawodniczka} kadry narodowej",
+   "{trener|trenerka} młodzieży, woj. {woj}",
+   "{prezes|prezeska} klubu sportowego, woj. {woj}",
+   "{komentator|komentatorka} zawodów"
+  ]
+ },
+ "lokalne": [
+  "{radny|radna} miasta, woj. {woj}",
+  "{radny|radna} powiatu, woj. {woj}",
+  "{radny|radna} sejmiku, woj. {woj}",
+  "{wiceburmistrz|wiceburmistrzyni}, woj. {woj}",
+  "{członek|członkini} zarządu powiatu, woj. {woj}",
+  "{sołtys|sołtyska}, woj. {woj}",
+  "{burmistrz|burmistrzyni} małego miasta, woj. {woj}"
+ ],
+ "partyjne": [
+  "{członek|członkini}: {partia}",
+  "{działacz|działaczka} struktur w woj. {woj}: {partia}",
+  "{przewodniczący|przewodnicząca} koła powiatowego: {partia}",
+  "{członek|członkini} władz regionalnych, woj. {woj}: {partia}",
+  "{skarbnik|skarbniczka} regionu: {partia}"
+ ],
+ "parlament": [
+  "{poseł|posłanka}",
+  "{senator|senatorka}"
+ ],
+ "kadencje": [
+  [
+   2005,
+   2007
+  ],
+  [
+   2007,
+   2011
+  ],
+  [
+   2011,
+   2015
+  ],
+  [
+   2015,
+   2019
+  ],
+  [
+   2019,
+   2023
+  ]
+ ],
+ "urzedy": [
+  "{podsekretarz|podsekretarz} stanu w ministerstwie",
+  "{wicewojewoda|wicewojewoda}, woj. {woj}",
+  "{dyrektor|dyrektorka} departamentu w ministerstwie",
+  "{szef|szefowa} gabinetu politycznego ministra",
+  "{prezes|prezeska} agencji rządowej"
+ ],
+ "dawniej": "{działacz|działaczka} innego ugrupowania",
+ "pasje": [
+  "pszczelarstwo",
+  "szachy",
+  "gra na akordeonie",
+  "bieganie po lesie",
+  "renowacja starych radioodbiorników",
+  "ogród i róże",
+  "wędkarstwo",
+  "chór parafialny",
+  "żeglarstwo",
+  "kolekcjonowanie map",
+  "gotowanie dla dużej rodziny",
+  "siatkówka",
+  "górskie wędrówki",
+  "historia lokalna",
+  "gry planszowe",
+  "motocykle",
+  "ptaki: prowadzi dziennik obserwacji",
+  "stolarka",
+  "kryminały",
+  "taniec",
+  "astronomia",
+  "krzyżówki",
+  "psy ze schroniska",
+  "fotografia",
+  "narciarstwo biegowe",
+  "kaligrafia",
+  "kajaki",
+  "jazz z płyt winylowych",
+  "robienie nalewek",
+  "modelarstwo kolejowe"
+ ],
+ "cechyMocne": {
+  "charyzma": "porywa salę",
+  "kompetencje": "zna sprawy lepiej niż urzędnicy",
+  "medialnosc": "świetnie wypada przed kamerą",
+  "uczciwosc": "ma opinię osoby uczciwej",
+  "negocjacje": "potrafi dogadać się z każdym",
+  "odpornosc": "nie daje się wyprowadzić z równowagi"
+ },
+ "cechySlabe": {
+  "charyzma": "mówi monotonnie",
+  "kompetencje": "unika szczegółów",
+  "medialnosc": "źle znosi kamery",
+  "uczciwosc": "łatwo składa obietnice bez pokrycia",
+  "negocjacje": "nie umie ustąpić",
+  "odpornosc": "źle znosi krytykę"
+ },
+ "ambicja": [
+  "Nie szuka stanowisk.",
+  "Czeka na swoją szansę.",
+  "Myśli o najwyższych urzędach."
+ ],
+ "lojalnosc": [
+  "Koledzy nie są pewni, jak zagłosuje.",
+  "Zwykle trzyma się klubu.",
+  "W klubie można na {niego|nią} liczyć."
+ ]
+}

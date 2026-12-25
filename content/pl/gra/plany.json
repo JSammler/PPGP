@@ -1,0 +1,69 @@
+[
+ {
+  "id": "brak",
+  "nazwa": "Bez stałych zleceń",
+  "opis": "Każde zadanie wybierasz sam.",
+  "chec": {}
+ },
+ {
+  "id": "rowno",
+  "nazwa": "Równa praca",
+  "opis": "Trochę wszystkiego: internet, struktury, werbunek i zbiórki.",
+  "chec": {
+   "internet": 1,
+   "struktury": 1,
+   "werbunek": 1,
+   "darowizny": 0.8,
+   "podpisy": 60,
+   "spot": 0.3,
+   "plakaty": 0.3,
+   "mobilizacja": 1
+  }
+ },
+ {
+  "id": "teren",
+  "nazwa": "Budowa struktur",
+  "opis": "Koła, biura i nowi członkowie. Efekt przychodzi po miesiącach.",
+  "chec": {
+   "struktury": 2,
+   "werbunek": 1.6,
+   "darowizny": 0.5,
+   "podpisy": 60,
+   "plakaty": 0.4
+  }
+ },
+ {
+  "id": "internet",
+  "nazwa": "Zasięgi",
+  "opis": "Internet i narzucanie tematów. Najwięcej u młodszych wyborców.",
+  "chec": {
+   "internet": 2,
+   "spot": 0.4,
+   "darowizny": 0.4,
+   "podpisy": 60
+  }
+ },
+ {
+  "id": "skarbiec",
+  "nazwa": "Oszczędzanie na kampanię",
+  "opis": "Zbiórki i werbunek. Prawie żadnych wydatków.",
+  "chec": {
+   "darowizny": 2,
+   "werbunek": 1.2,
+   "podpisy": 60
+  }
+ },
+ {
+  "id": "ofensywa",
+  "nazwa": "Kampania na całego",
+  "opis": "Spoty, plakaty i mobilizacja. Kosztuje najwięcej.",
+  "chec": {
+   "spot": 2,
+   "internet": 1.5,
+   "plakaty": 1.2,
+   "mobilizacja": 2.5,
+   "atak": 0.4,
+   "podpisy": 60
+  }
+ }
+]

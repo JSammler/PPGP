@@ -1,0 +1,321 @@
+{
+ "glosowania.weto": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "kwalifikowana",
+    "czesc": [
+     3,
+     5
+    ]
+   },
+   "podstawa": "Konstytucja art. 122 ust. 5: 3/5 głosów"
+  }
+ ],
+ "glosowania.sprzeciwDrugiejIzby": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "bezwzgledna"
+   },
+   "podstawa": "Konstytucja art. 121 ust. 3"
+  }
+ ],
+ "glosowania.zaufanie": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "bezwzgledna"
+   },
+   "podstawa": "Konstytucja art. 154 ust. 2 i 3"
+  }
+ ],
+ "glosowania.zaufanieOstatnie": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "zwykla"
+   },
+   "podstawa": "Konstytucja art. 155 ust. 1, art. 160"
+  }
+ ],
+ "glosowania.nieufnosc": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "ustawowa",
+    "czesc": [
+     1,
+     2
+    ]
+   },
+   "podstawa": "Konstytucja art. 158 i 159: większość ustawowej liczby posłów"
+  }
+ ],
+ "glosowania.skrocenie": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "ustawowa",
+    "czesc": [
+     2,
+     3
+    ]
+   },
+   "podstawa": "Konstytucja art. 98 ust. 3: co najmniej 2/3 ustawowej liczby"
+  }
+ ],
+ "glosowania.marszalek": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "bezwzgledna"
+   },
+   "podstawa": "Regulamin Sejmu art. 4 i 10a"
+  }
+ ],
+ "glosowania.sledcza": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "bezwzgledna"
+   },
+   "podstawa": "Ustawa o sejmowej komisji śledczej art. 2 ust. 1"
+  }
+ ],
+ "glosowania.konstytucja": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "kwalifikowana",
+    "czesc": [
+     2,
+     3
+    ]
+   },
+   "podstawa": "Konstytucja art. 235 ust. 4"
+  }
+ ],
+ "glosowania.konstytucjaDruga": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": {
+    "typ": "bezwzgledna"
+   },
+   "podstawa": "Konstytucja art. 235 ust. 4"
+  }
+ ],
+ "progi.projekt": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 15,
+   "podstawa": "Regulamin Sejmu art. 32 ust. 2"
+  }
+ ],
+ "progi.klub": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 15,
+   "podstawa": "Regulamin Sejmu art. 8 ust. 2"
+  }
+ ],
+ "progi.nieufnosc": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 46,
+   "podstawa": "Konstytucja art. 158 ust. 1"
+  }
+ ],
+ "progi.nieufnoscMinister": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 69,
+   "podstawa": "Konstytucja art. 159 ust. 1"
+  }
+ ],
+ "progi.powtorzenie": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 115,
+   "podstawa": "Konstytucja art. 158 ust. 2"
+  }
+ ],
+ "progi.marszalek": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 46,
+   "podstawa": "Regulamin Sejmu art. 10a ust. 1"
+  }
+ ],
+ "progi.konstytucja": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": [
+    1,
+    5
+   ],
+   "podstawa": "Konstytucja art. 235 ust. 1: 1/5 ustawowej liczby posłów"
+  }
+ ],
+ "progi.obywatele": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 100000,
+   "podstawa": "Konstytucja art. 118 ust. 2"
+  }
+ ],
+ "terminy.drugaIzba": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 30,
+   "podstawa": "Konstytucja art. 121 ust. 2"
+  }
+ ],
+ "terminy.glowa": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 21,
+   "podstawa": "Konstytucja art. 122 ust. 2"
+  }
+ ],
+ "terminy.powolanie": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 14,
+   "podstawa": "Konstytucja art. 154 i 155"
+  }
+ ],
+ "terminy.nieufnosc": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 7,
+   "podstawa": "Konstytucja art. 158 ust. 2"
+  }
+ ],
+ "terminy.powtorzenieMiesiecy": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 3,
+   "podstawa": "Konstytucja art. 158 ust. 2"
+  }
+ ],
+ "terminy.konstytucjaCzytanie": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 30,
+   "podstawa": "Konstytucja art. 235 ust. 3"
+  }
+ ],
+ "terminy.konstytucjaRozdzialy": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 60,
+   "podstawa": "Konstytucja art. 235 ust. 5"
+  }
+ ],
+ "terminy.konstytucjaDruga": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 60,
+   "podstawa": "Konstytucja art. 235 ust. 2"
+  }
+ ],
+ "terminy.wniosekReferendum": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 45,
+   "podstawa": "Konstytucja art. 235 ust. 6"
+  }
+ ],
+ "terminy.referendum": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 60,
+   "podstawa": "Konstytucja art. 235 ust. 6"
+  }
+ ],
+ "terminy.pierwszePosiedzenie": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 30,
+   "podstawa": "Konstytucja art. 109 ust. 2: w ciągu 30 dni od wyborów"
+  }
+ ],
+ "terminy.pierwszePrzedterminowe": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 15,
+   "podstawa": "Konstytucja art. 98 ust. 5"
+  }
+ ],
+ "terminy.ciszaUstawodawcza": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 180,
+   "podstawa": "Wyrok TK K 31/06: bez istotnych zmian prawa wyborczego na 6 miesięcy przed zarządzeniem wyborów"
+  }
+ ],
+ "ustroj.konstruktywne": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": true,
+   "podstawa": "Konstytucja art. 158 ust. 1: wniosek wskazuje nowego premiera"
+  }
+ ],
+ "ustroj.wyborGlowy": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": "powszechny",
+   "podstawa": "Konstytucja art. 127 ust. 1"
+  }
+ ],
+ "ustroj.limitDlugu": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 60,
+   "podstawa": "Konstytucja art. 216 ust. 5: 3/5 PKB"
+  }
+ ],
+ "ustroj.vetoObecne": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": true,
+   "podstawa": "Konstytucja art. 122 ust. 5"
+  }
+ ]
+}

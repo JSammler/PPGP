@@ -1,31 +1,17 @@
 /** Powstawanie partii, ich liderzy, pieniądze i struktury. */
+import { losujPolityka, odejscie, zacznij, zakoncz } from './osoby.ts';
 import { bladPracowni, srednia } from './sondazeGry.ts';
 import { liczbaRegulyPartii } from './akcje.ts';
 import { dniDoWyborow, faza, zastosuj } from './skutki.ts';
-import { normalna, strumien, type Los } from '../losowosc.ts';
-import { CECHY, grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
+import { strumien, type Los } from '../losowosc.ts';
+import { CECHY, grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type DaneLidera, type Polityk, type StanGry, type Swiat } from './stan.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
 
 const wybierz = <T>(l: readonly T[], los: Los): T => l[los.calkowita(l.length)]!;
-
-/** Fikcyjny polityk. Imię i nazwisko nie powtarzają się w jednej grze. */
-export function losujPolityka(w: Swiat, ziarno: string, nazwa: string, zajete: ReadonlySet<string>): Polityk {
-  const los = strumien(ziarno, `polityk/${nazwa}`);
-  const { imiona, nazwiska } = w.t.nazwy;
-  for (;;) {
-    const plec = los.ulamek() < 0.45 ? 'k' : 'm';
-    const [imie, nazwisko] = [wybierz(imiona[plec], los), wybierz(nazwiska, los)];
-    if (zajete.has(nazwisko)) continue;
-    return {
-      imie, nazwisko, plec, wiek: 36 + los.calkowita(30), przeszlosc: wybierz(w.t.przeszlosci, los).id,
-      cechy: Object.fromEntries(CECHY.map((c) => [c, Math.round(ogranicz(55 + 13 * normalna(los), 25, 88))])) as Record<Cecha, number>,
-    };
-  }
-}
 export const nazwiskaZajete = (partie: readonly Partia[]): Set<string> => new Set(partie.map((p) => p.lider.nazwisko));
 
 export interface NowaPartiaDane {
-  id: string; nazwa: string; skrot: string; kolor: string; linia: string; lider: Polityk;
+  id: string; nazwa: string; skrot: string; kolor: string; linia: string; lider: DaneLidera;
   /** Własne stanowiska; bez nich partia bierze stanowiska swojej linii. */
   pozycje?: readonly number[];
   region?: string;
@@ -59,15 +45,17 @@ export function bledyNowejPartii(w: Swiat, istniejace: readonly Pick<Partia, 'na
   return b;
 }
 /** Cechy z doświadczeniem sprzed polityki. */
-export function zDoswiadczeniem(w: Swiat, p: Polityk): Polityk {
+export function zDoswiadczeniem<T extends DaneLidera>(w: Swiat, p: T): T {
   const x = znajdz(w.t.przeszlosci, p.przeszlosc, 'przeszłość').cechy;
   return { ...p, cechy: Object.fromEntries(CECHY.map((c) => [c, ogranicz(p.cechy[c] + (x[c] ?? 0), 0, 95)])) as Record<Cecha, number> };
 }
 
+/** Gracz podaje tylko podstawowe dane lidera; resztę dopisuje los. */
+const pelny = (w: Swiat, s: StanGry, d: NowaPartiaDane): Polityk => ({ ...losujPolityka(w, s.ziarno, `lider/${d.id}`, new Set()), ...d.lider, ...(d.region ? { region: d.region } : {}) });
 export function utworzPartie(w: Swiat, s: StanGry, d: NowaPartiaDane): Partia {
   if (s.partie.some((p) => p.id === d.id)) throw new Error(`Partia ${d.id} już istnieje`);
   const p: Partia = {
-    id: d.id, nazwa: d.nazwa, skrot: d.skrot, kolor: d.kolor, linia: d.linia, styl: d.styl ?? 'internetowy', lider: d.lider, nowa: true, zarejestrowana: false, wniosek: null, podpisyPartii: 0, podpisy: {},
+    id: d.id, nazwa: d.nazwa, skrot: d.skrot, kolor: d.kolor, linia: d.linia, styl: d.styl ?? 'internetowy', lider: pelny(w, s, d), nowa: true, zarejestrowana: false, wniosek: null, podpisyPartii: 0, podpisy: {},
     znajomosc: 8 + (d.rozped ?? 0), czlonkowie: 300, struktury: Object.fromEntries(w.t.swiat.wojewodztwa.map((x) => [x.id, 3])), kasa: w.t.parametry.startNowejKasa, kredyt: 0, subwencja: 0, wydatkiKampanii: 0,
     dni: w.t.parametry.dniLidera, sztab: w.t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {}, ...(d.logo ? { logo: d.logo } : {}),
   };
@@ -146,11 +134,21 @@ function smiercLidera(w: Swiat, s: StanGry, p: Partia): void {
   const q = umieralnosc[Math.min(umieralnosc.length - 1, Math.floor(p.lider.wiek / 5))]!;
   if (s.tydzien % 52 === 0) p.lider.wiek++;
   if (strumien(s.ziarno, `smierc/${s.tydzien}/${p.id}`).ulamek() >= q / 52) return;
-  zmianaLidera(w, s, p, `Zmarł${p.lider.plec === 'k' ? 'a' : ''} ${nazwaOsoby(p.lider)}, lat ${p.lider.wiek}. Partie zawiesiły na kilka dni spór.`);
+  zmianaLidera(w, s, p, `Zmarł${p.lider.plec === 'k' ? 'a' : ''} ${nazwaOsoby(p.lider)}, lat ${p.lider.wiek}. Partie zawiesiły na kilka dni spór.`, false);
   s.spoleczenstwo.polaryzacja = Math.max(0, s.spoleczenstwo.polaryzacja - 4);
 }
-export function zmianaLidera(w: Swiat, s: StanGry, p: Partia, powod: string): void {
-  p.lider = losujPolityka(w, s.ziarno, `${p.id}/${s.tydzien}`, nazwiskaZajete(s.partie));
+/** Następcę wybiera partia spośród swoich ludzi. `zostaje`: poprzedni lider wraca do szeregu, a nie odchodzi z polityki. */
+export function zmianaLidera(w: Swiat, s: StanGry, p: Partia, powod: string, zostaje = true): void {
+  const stary = p.lider;
+  const nowy = s.osoby.filter((o) => o.partia === p.id).sort((a, b) => b.cechy.charyzma + 0.6 * b.ambicja + 0.4 * b.lojalnosc + (b.izba === 0 ? 8 : 0) - a.cechy.charyzma - 0.6 * a.ambicja - 0.4 * a.lojalnosc - (a.izba === 0 ? 8 : 0))[0];
+  if (nowy) { const { partia: _p, zaRzadem: _z, ...o } = nowy; p.lider = o; s.osoby = s.osoby.filter((x) => x !== nowy); } else p.lider = losujPolityka(w, s.ziarno, `${p.id}/${s.tydzien}`, nazwiskaZajete(s.partie));
+  const funkcja = 'lider partii ' + p.skrot;
+  zakoncz(stary, funkcja, s.data);
+  zacznij(p.lider, funkcja, s.data);
+  if (zostaje) s.osoby.push({ ...stary, partia: p.id, lojalnosc: 55 });
+  else if (stary.izba !== null) odejscie(w, s, { o: stary, partia: p.id, lider: false, zaRzadem: false });
+  for (const [r, id] of Object.entries(s.rzad.ministrowie)) if (id === p.lider.id) delete s.rzad.ministrowie[r];
+  if (s.rzad.premier === stary.id) { s.rzad.premier = p.lider.id; zakoncz(stary, 'premier', s.data); zacznij(p.lider, 'premier', s.data); }
   const o = s.nastroje.oceny[p.id]!;
   s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...o, lider: o.lider * 0.2 + (p.lider.cechy.charyzma - 55) / 6 } } };
   zapisz(s, 'partie', `${powod} ${p.nazwa}: na czele staje ${nazwaOsoby(p.lider)}.`, p.id, true);
@@ -180,7 +178,7 @@ export function noweRuchy(w: Swiat, s: StanGry): void {
     zapisz(s, 'partie', `Powstaje nowa partia: ${nazwa} (${linia.nazwa.toLowerCase()}). Wyrosła ze zjawiska „${d.nazwa}”. Prowadzi ją ${nazwaOsoby(p.lider)}.`, p.id, true);
   }
 }
-function skrotNazwy(nazwa: string, partie: readonly Partia[]): string {
+export function skrotNazwy(nazwa: string, partie: readonly Partia[]): string {
   const slowa = nazwa.replace(/[^\p{L} ]/gu, '').split(' ').filter((x) => x.length > 1);
   let x = slowa.length > 1 ? slowa.map((y) => y[0]!.toUpperCase()).join('') : nazwa.toUpperCase();
   while (partie.some((p) => p.skrot === x)) x += '2';

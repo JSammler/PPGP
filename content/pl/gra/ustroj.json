@@ -1,0 +1,1236 @@
+[
+ {
+  "id": "prog_3",
+  "droga": "ustawa",
+  "rozdzial": "",
+  "kategoria": "Wybory",
+  "nazwa": "Próg wyborczy 3%",
+  "opis": "Mniejszym partiom łatwiej wejść do Sejmu. Koalicje rządowe będą trudniejsze.",
+  "os": "swiatopoglad",
+  "kierunek": 3.4,
+  "interes": "male",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.prog",
+    "wartosc": {
+     "komitet": 3,
+     "koalicja": 5
+    }
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -2
+   }
+  ],
+  "grupa": "prog"
+ },
+ {
+  "id": "prog_7",
+  "droga": "ustawa",
+  "rozdzial": "",
+  "kategoria": "Wybory",
+  "nazwa": "Próg wyborczy 7%",
+  "opis": "Mniej partii w Sejmie i łatwiejsze rządzenie. Więcej głosów bez reprezentacji.",
+  "os": "swiatopoglad",
+  "kierunek": 4.6,
+  "interes": "duze",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.prog",
+    "wartosc": {
+     "komitet": 7,
+     "koalicja": 10
+    }
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": 3
+   }
+  ],
+  "grupa": "prog"
+ },
+ {
+  "id": "prog_zero",
+  "droga": "ustawa",
+  "rozdzial": "",
+  "kategoria": "Wybory",
+  "nazwa": "Zniesienie progu",
+  "opis": "Liczy się tylko podział mandatów w okręgach.",
+  "os": "swiatopoglad",
+  "kierunek": 3.2,
+  "interes": "male",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.prog",
+    "wartosc": {
+     "komitet": 0,
+     "koalicja": 0
+    }
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -3
+   }
+  ],
+  "grupa": "prog"
+ },
+ {
+  "id": "sainte_lague",
+  "droga": "ustawa",
+  "rozdzial": "",
+  "kategoria": "Wybory",
+  "nazwa": "Metoda Sainte-Laguë",
+  "opis": "Inny dzielnik przy liczeniu mandatów. Zyskują średnie i małe listy.",
+  "os": "swiatopoglad",
+  "kierunek": 3.6,
+  "interes": "male",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.metoda",
+    "wartosc": "sainte-lague"
+   }
+  ],
+  "skutki": [],
+  "grupa": "metoda"
+ },
+ {
+  "id": "hare",
+  "droga": "ustawa",
+  "rozdzial": "",
+  "kategoria": "Wybory",
+  "nazwa": "Metoda największych reszt",
+  "opis": "Mandaty dzieli się możliwie dokładnie według udziału w głosach okręgu.",
+  "os": "swiatopoglad",
+  "kierunek": 3.6,
+  "interes": "male",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.metoda",
+    "wartosc": "hare-niemeyer"
+   }
+  ],
+  "skutki": [],
+  "grupa": "metoda"
+ },
+ {
+  "id": "dhondt",
+  "droga": "ustawa",
+  "rozdzial": "",
+  "kategoria": "Wybory",
+  "nazwa": "Powrót do metody D’Hondta",
+  "opis": "Premia dla największych list.",
+  "os": "swiatopoglad",
+  "kierunek": 4.4,
+  "interes": "duze",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.metoda",
+    "wartosc": "dhondt"
+   }
+  ],
+  "skutki": [],
+  "grupa": "metoda"
+ },
+ {
+  "id": "podzial_krajowy",
+  "droga": "ustawa",
+  "rozdzial": "",
+  "kategoria": "Wybory",
+  "nazwa": "Mandaty liczone w skali kraju",
+  "opis": "Najpierw kraj, potem okręgi. Wielkość okręgu przestaje faworyzować dużych.",
+  "os": "swiatopoglad",
+  "kierunek": 3.4,
+  "interes": "male",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.metoda",
+    "wartosc": "krajowa"
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -1
+   }
+  ],
+  "grupa": "metoda"
+ },
+ {
+  "id": "parytet",
+  "droga": "ustawa",
+  "rozdzial": "",
+  "kategoria": "Wybory",
+  "nazwa": "Pełny parytet na listach",
+  "opis": "Połowa miejsc na liście dla kobiet i połowa dla mężczyzn.",
+  "os": "swiatopoglad",
+  "kierunek": 1.8,
+  "interes": null,
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.lista",
+    "wartosc": {
+     "minimum": "mandaty",
+     "maksimum": {
+      "razyMandaty": 2,
+      "plus": 0
+     },
+     "minUdzialPlci": 50
+    }
+   }
+  ],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "mniej_podpisow",
+  "droga": "ustawa",
+  "rozdzial": "",
+  "kategoria": "Wybory",
+  "nazwa": "Mniej podpisów pod listami",
+  "opis": "Tysiąc podpisów zamiast pięciu tysięcy w okręgu.",
+  "os": "swiatopoglad",
+  "kierunek": 3.2,
+  "interes": "male",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.podpisy",
+    "wartosc": {
+     "liczba": 1000,
+     "zwolnieniePoCzesciOkregow": [
+      1,
+      2
+     ],
+     "elektroniczne": true
+    }
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -1
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "poslow_300",
+  "droga": "konstytucja",
+  "rozdzial": "IV",
+  "kategoria": "Wybory",
+  "nazwa": "Trzystu posłów",
+  "opis": "Mniejszy i tańszy Sejm. W małych okręgach trudniej o mandat dla małych partii.",
+  "os": "gospodarka",
+  "kierunek": 5.2,
+  "interes": "duze",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.sklad",
+    "wartosc": {
+     "typ": "stala",
+     "liczba": 300
+    }
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -4
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 2
+   }
+  ],
+  "grupa": "liczba"
+ },
+ {
+  "id": "poslow_560",
+  "droga": "konstytucja",
+  "rozdzial": "IV",
+  "kategoria": "Wybory",
+  "nazwa": "Pięciuset sześćdziesięciu posłów",
+  "opis": "Więcej reprezentantów regionów i mniejszych ugrupowań.",
+  "os": "gospodarka",
+  "kierunek": 2.8,
+  "interes": "male",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.sklad",
+    "wartosc": {
+     "typ": "stala",
+     "liczba": 560
+    }
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": 4
+   }
+  ],
+  "grupa": "liczba"
+ },
+ {
+  "id": "wiekszosciowy",
+  "droga": "konstytucja",
+  "rozdzial": "IV",
+  "kategoria": "Wybory",
+  "nazwa": "Większościowe wybory do Sejmu",
+  "opis": "Zwycięska lista bierze wszystkie mandaty okręgu. Koniec zasady proporcjonalności.",
+  "os": "swiatopoglad",
+  "kierunek": 5.0,
+  "interes": "duze",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.metoda",
+    "wartosc": "wiekszosc"
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -1
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 3
+   }
+  ],
+  "grupa": "metoda"
+ },
+ {
+  "id": "senat_50",
+  "droga": "konstytucja",
+  "rozdzial": "IV",
+  "kategoria": "Wybory",
+  "nazwa": "Pięćdziesięciu senatorów",
+  "opis": "Okręgi senackie łączą się po dwa.",
+  "os": "gospodarka",
+  "kierunek": 5.0,
+  "interes": null,
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "senat.sklad",
+    "wartosc": {
+     "typ": "stala",
+     "liczba": 50
+    }
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -2
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "kadencja_5",
+  "droga": "konstytucja",
+  "rozdzial": "IV",
+  "kategoria": "Wybory",
+  "nazwa": "Pięcioletnia kadencja parlamentu",
+  "opis": "Więcej czasu na rządzenie, rzadsza ocena przy urnie.",
+  "os": "swiatopoglad",
+  "kierunek": 4.6,
+  "interes": "duze",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.kadencjaLat",
+    "wartosc": 5
+   },
+   {
+    "zbior": "wybory",
+    "regula": "senat.kadencjaLat",
+    "wartosc": 5
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": 2
+   }
+  ],
+  "grupa": "kadencja"
+ },
+ {
+  "id": "kadencja_3",
+  "droga": "konstytucja",
+  "rozdzial": "IV",
+  "kategoria": "Wybory",
+  "nazwa": "Trzyletnia kadencja parlamentu",
+  "opis": "Politycy częściej stają przed wyborcami.",
+  "os": "swiatopoglad",
+  "kierunek": 3.6,
+  "interes": "male",
+  "zmiany": [
+   {
+    "zbior": "wybory",
+    "regula": "sejm.kadencjaLat",
+    "wartosc": 3
+   },
+   {
+    "zbior": "wybory",
+    "regula": "senat.kadencjaLat",
+    "wartosc": 3
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -3
+   }
+  ],
+  "grupa": "kadencja"
+ },
+ {
+  "id": "prezydent_parlament",
+  "droga": "konstytucja",
+  "rozdzial": "V",
+  "kategoria": "Prezydent i rząd",
+  "nazwa": "Prezydent wybierany przez parlament",
+  "opis": "Zgromadzenie Narodowe zamiast wyborów powszechnych.",
+  "os": "swiatopoglad",
+  "kierunek": 3.8,
+  "interes": "duze",
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "ustroj.wyborGlowy",
+    "wartosc": "parlament"
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": 5
+   },
+   {
+    "co": "polaryzacja",
+    "delta": -3
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "prezydent_powszechny",
+  "droga": "konstytucja",
+  "rozdzial": "V",
+  "kategoria": "Prezydent i rząd",
+  "nazwa": "Prezydent wybierany powszechnie",
+  "opis": "Powrót do wyboru w dwóch turach.",
+  "os": "swiatopoglad",
+  "kierunek": 4.0,
+  "interes": null,
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "ustroj.wyborGlowy",
+    "wartosc": "powszechny"
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -4
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "weto_slabsze",
+  "droga": "konstytucja",
+  "rozdzial": "III",
+  "kategoria": "Prezydent i rząd",
+  "nazwa": "Słabsze weto prezydenta",
+  "opis": "Sejm odrzuca weto bezwzględną większością.",
+  "os": "swiatopoglad",
+  "kierunek": 3.6,
+  "interes": "rzad",
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "glosowania.weto",
+    "wartosc": {
+     "typ": "bezwzgledna"
+    }
+   }
+  ],
+  "skutki": [],
+  "grupa": "weto"
+ },
+ {
+  "id": "weto_silniejsze",
+  "droga": "konstytucja",
+  "rozdzial": "III",
+  "kategoria": "Prezydent i rząd",
+  "nazwa": "Silniejsze weto prezydenta",
+  "opis": "Do odrzucenia weta potrzeba dwóch trzecich głosów.",
+  "os": "swiatopoglad",
+  "kierunek": 4.8,
+  "interes": "opozycja",
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "glosowania.weto",
+    "wartosc": {
+     "typ": "kwalifikowana",
+     "czesc": [
+      2,
+      3
+     ]
+    }
+   }
+  ],
+  "skutki": [],
+  "grupa": "weto"
+ },
+ {
+  "id": "weto_koniec",
+  "droga": "konstytucja",
+  "rozdzial": "III",
+  "kategoria": "Prezydent i rząd",
+  "nazwa": "Zniesienie weta",
+  "opis": "Prezydent podpisuje albo pyta Trybunał Konstytucyjny.",
+  "os": "swiatopoglad",
+  "kierunek": 3.2,
+  "interes": "rzad",
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "ustroj.vetoObecne",
+    "wartosc": false
+   }
+  ],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": 2
+   }
+  ],
+  "grupa": "weto"
+ },
+ {
+  "id": "wotum_zwykle",
+  "droga": "konstytucja",
+  "rozdzial": "VI",
+  "kategoria": "Prezydent i rząd",
+  "nazwa": "Zwykłe wotum nieufności",
+  "opis": "Rząd można odwołać bez wskazywania następcy.",
+  "os": "swiatopoglad",
+  "kierunek": 4.0,
+  "interes": "opozycja",
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "ustroj.konstruktywne",
+    "wartosc": false
+   }
+  ],
+  "skutki": [],
+  "grupa": "wotum"
+ },
+ {
+  "id": "wotum_konstruktywne",
+  "droga": "konstytucja",
+  "rozdzial": "VI",
+  "kategoria": "Prezydent i rząd",
+  "nazwa": "Konstruktywne wotum nieufności",
+  "opis": "Kto odwołuje premiera, musi od razu wskazać nowego.",
+  "os": "swiatopoglad",
+  "kierunek": 4.0,
+  "interes": "rzad",
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "ustroj.konstruktywne",
+    "wartosc": true
+   }
+  ],
+  "skutki": [],
+  "grupa": "wotum"
+ },
+ {
+  "id": "skrocenie_latwiej",
+  "droga": "konstytucja",
+  "rozdzial": "IV",
+  "kategoria": "Prezydent i rząd",
+  "nazwa": "Łatwiejsze samorozwiązanie Sejmu",
+  "opis": "Wystarczy większość ustawowej liczby posłów.",
+  "os": "swiatopoglad",
+  "kierunek": 4.0,
+  "interes": "opozycja",
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "glosowania.skrocenie",
+    "wartosc": {
+     "typ": "ustawowa",
+     "czesc": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -1
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "inicjatywa_50",
+  "droga": "konstytucja",
+  "rozdzial": "IV",
+  "kategoria": "Obywatele",
+  "nazwa": "Projekt obywatelski od 50 tysięcy podpisów",
+  "opis": "Połowa dzisiejszego progu.",
+  "os": "swiatopoglad",
+  "kierunek": 3.4,
+  "interes": "male",
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "progi.obywatele",
+    "wartosc": 50000
+   }
+  ],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -3
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "prawo_mieszkanie",
+  "droga": "konstytucja",
+  "rozdzial": "II",
+  "kategoria": "Obywatele",
+  "nazwa": "Prawo do mieszkania",
+  "opis": "Państwo ma obowiązek prowadzić politykę mieszkaniową i można je z niego rozliczyć.",
+  "os": "gospodarka",
+  "kierunek": 1.8,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": 5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 3
+   },
+   {
+    "co": "problem",
+    "id": "mieszkania",
+    "delta": -3,
+    "opoznienie": 30
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 2,
+    "opoznienie": 30
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "prawo_zdrowie",
+  "droga": "konstytucja",
+  "rozdzial": "II",
+  "kategoria": "Obywatele",
+  "nazwa": "Gwarantowany czas leczenia",
+  "opis": "Konstytucyjny termin wizyty u specjalisty.",
+  "os": "gospodarka",
+  "kierunek": 2.2,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 5
+   },
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": -3,
+    "opoznienie": 30
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 3,
+    "opoznienie": 30
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "ochrona_zycia",
+  "droga": "konstytucja",
+  "rozdzial": "II",
+  "kategoria": "Obywatele",
+  "nazwa": "Ochrona życia od poczęcia",
+  "opis": "Zmiana zamyka drogę do liberalizacji ustawą. Spór dzieli kraj.",
+  "os": "swiatopoglad",
+  "kierunek": 6.8,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": 7
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -7
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 6
+   }
+  ],
+  "grupa": "zycie"
+ },
+ {
+  "id": "prawo_wybor",
+  "droga": "konstytucja",
+  "rozdzial": "II",
+  "kategoria": "Obywatele",
+  "nazwa": "Prawo do decyzji o macierzyństwie",
+  "opis": "Zmiana zamyka drogę do zaostrzenia przepisów ustawą. Spór dzieli kraj.",
+  "os": "swiatopoglad",
+  "kierunek": 1.3,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": -8
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 6
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 6
+   }
+  ],
+  "grupa": "zycie"
+ },
+ {
+  "id": "rownosc_malzenska",
+  "droga": "konstytucja",
+  "rozdzial": "I",
+  "kategoria": "Obywatele",
+  "nazwa": "Równość małżeńska",
+  "opis": "Małżeństwo bez względu na płeć małżonków.",
+  "os": "swiatopoglad",
+  "kierunek": 1.3,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": -8
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 5
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 5
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "gotowka",
+  "droga": "konstytucja",
+  "rozdzial": "II",
+  "kategoria": "Obywatele",
+  "nazwa": "Prawo do gotówki",
+  "opis": "Nikt nie może odmówić przyjęcia gotówki w zwykłych zakupach.",
+  "os": "europa",
+  "kierunek": 5.2,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "prywatnosc",
+  "droga": "konstytucja",
+  "rozdzial": "II",
+  "kategoria": "Obywatele",
+  "nazwa": "Prawo do prywatności w sieci",
+  "opis": "Ograniczenie zbierania danych przez państwo i firmy.",
+  "os": "swiatopoglad",
+  "kierunek": 2.8,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": -2
+   },
+   {
+    "co": "antysystem",
+    "delta": -2
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "czyste_srodowisko",
+  "droga": "konstytucja",
+  "rozdzial": "II",
+  "kategoria": "Obywatele",
+  "nazwa": "Prawo do czystego powietrza i wody",
+  "opis": "Obywatel może pozwać państwo za bezczynność.",
+  "os": "klimat",
+  "kierunek": 1.8,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": -3
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -3,
+    "opoznienie": 40
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "panstwo_kosciol",
+  "droga": "konstytucja",
+  "rozdzial": "I",
+  "kategoria": "Obywatele",
+  "nazwa": "Wyraźny rozdział Kościoła od państwa",
+  "opis": "Zamiast „bezstronności” pojawia się „rozdział”.",
+  "os": "swiatopoglad",
+  "kierunek": 1.6,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": -8
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 3
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 3
+   }
+  ],
+  "grupa": "kosciol"
+ },
+ {
+  "id": "invocatio",
+  "droga": "konstytucja",
+  "rozdzial": "I",
+  "kategoria": "Obywatele",
+  "nazwa": "Odwołanie do chrześcijańskiego dziedzictwa",
+  "opis": "Nowy przepis o tożsamości i wychowaniu.",
+  "os": "swiatopoglad",
+  "kierunek": 6.5,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": 6
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -4
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 3
+   }
+  ],
+  "grupa": "kosciol"
+ },
+ {
+  "id": "immunitet",
+  "droga": "konstytucja",
+  "rozdzial": "IV",
+  "kategoria": "Obywatele",
+  "nazwa": "Ograniczenie immunitetu",
+  "opis": "Posłowie odpowiadają za wykroczenia i zwykłe przestępstwa jak wszyscy.",
+  "os": "swiatopoglad",
+  "kierunek": 4.2,
+  "interes": "opozycja",
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -5
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "sedziowie_sedziom",
+  "droga": "konstytucja",
+  "rozdzial": "VIII",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Sędziowie wybierają swoją radę",
+  "opis": "Koniec sporu o to, kto wybiera sędziowską część Rady.",
+  "os": "swiatopoglad",
+  "kierunek": 2.8,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -5,
+    "opoznienie": 12
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1
+   }
+  ],
+  "grupa": "sady"
+ },
+ {
+  "id": "sedziowie_parlament",
+  "droga": "konstytucja",
+  "rozdzial": "VIII",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Parlament wybiera radę sędziowską",
+  "opis": "Zwolennicy mówią o kontroli obywateli, przeciwnicy o upolitycznieniu.",
+  "os": "swiatopoglad",
+  "kierunek": 5.8,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 2,
+    "opoznienie": 12
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 4
+   }
+  ],
+  "grupa": "sady"
+ },
+ {
+  "id": "trybunal_reforma",
+  "droga": "konstytucja",
+  "rozdzial": "VIII",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Nowy sposób wyboru Trybunału Konstytucyjnego",
+  "opis": "Sędziów wybiera się większością dwóch trzecich, po jednym na rok.",
+  "os": "swiatopoglad",
+  "kierunek": 3.4,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -4,
+    "opoznienie": 20
+   },
+   {
+    "co": "polaryzacja",
+    "delta": -2
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "dlug_50",
+  "droga": "konstytucja",
+  "rozdzial": "X",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Niższy limit długu",
+  "opis": "Połowa PKB zamiast trzech piątych. Mniej pieniędzy na nowe programy.",
+  "os": "gospodarka",
+  "kierunek": 6.2,
+  "interes": null,
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "ustroj.limitDlugu",
+    "wartosc": 50
+   }
+  ],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -4
+   }
+  ],
+  "grupa": "dlug"
+ },
+ {
+  "id": "dlug_75",
+  "droga": "konstytucja",
+  "rozdzial": "X",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Wyższy limit długu",
+  "opis": "Trzy czwarte PKB. Więcej miejsca na inwestycje i większe ryzyko.",
+  "os": "gospodarka",
+  "kierunek": 2.0,
+  "interes": null,
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "ustroj.limitDlugu",
+    "wartosc": 75
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 4,
+    "opoznienie": 20
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 2
+   }
+  ],
+  "grupa": "dlug"
+ },
+ {
+  "id": "wyzszosc_prawa",
+  "droga": "konstytucja",
+  "rozdzial": "III",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Pierwszeństwo prawa krajowego",
+  "opis": "Konstytucja i ustawy przed prawem Unii. Bruksela zapowiada spór.",
+  "os": "europa",
+  "kierunek": 6.6,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": 4
+   },
+   {
+    "co": "opinia",
+    "os": "europa",
+    "delta": 0.05
+   },
+   {
+    "co": "uwaga",
+    "id": "finanse",
+    "delta": 12
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -5
+   }
+  ],
+  "grupa": "unia"
+ },
+ {
+  "id": "zakotwiczenie_ue",
+  "droga": "konstytucja",
+  "rozdzial": "I",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Członkostwo w Unii wpisane do Konstytucji",
+  "opis": "Wyjście z Unii tylko po zmianie Konstytucji.",
+  "os": "europa",
+  "kierunek": 1.5,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 3
+   }
+  ],
+  "grupa": "unia"
+ },
+ {
+  "id": "samorzad_podatki",
+  "droga": "konstytucja",
+  "rozdzial": "VII",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Własny podatek samorządów",
+  "opis": "Gminy, powiaty i województwa dostają stały udział w podatkach.",
+  "os": "gospodarka",
+  "kierunek": 3.6,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 6
+   },
+   {
+    "co": "problem",
+    "id": "transport",
+    "delta": -2,
+    "opoznienie": 30
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "gornictwo_atom",
+  "droga": "konstytucja",
+  "rozdzial": "I",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Bezpieczeństwo energetyczne jako zadanie państwa",
+  "opis": "Obowiązek utrzymania krajowych mocy.",
+  "os": "klimat",
+  "kierunek": 4.4,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 4
+   },
+   {
+    "co": "problem",
+    "id": "energia",
+    "delta": -2,
+    "opoznienie": 30
+   }
+  ],
+  "grupa": null
+ },
+ {
+  "id": "obrona_wydatki",
+  "droga": "konstytucja",
+  "rozdzial": "XI",
+  "kategoria": "Sądy, finanse, Unia, samorząd",
+  "nazwa": "Stałe minimum wydatków na obronę",
+  "opis": "Co najmniej cztery procent PKB, bez względu na większość.",
+  "os": "ukraina",
+  "kierunek": 1.9,
+  "interes": null,
+  "zmiany": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 5
+   },
+   {
+    "co": "problem",
+    "id": "obronnosc",
+    "delta": -4,
+    "opoznienie": 20
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 2,
+    "opoznienie": 20
+   }
+  ],
+  "grupa": null
+ }
+]

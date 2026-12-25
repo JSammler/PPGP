@@ -12,10 +12,12 @@ export const KLUCZE_LISTY: readonly Klucz<GlosyListy>[] = [
   ['obwody', (l) => l.obwody ?? 0],
 ];
 
-/** Metoda d'Hondta. Ilorazy porównujemy mnożeniem liczb całkowitych, bez zaokrągleń. */
+/** Metody największych ilorazów. Ilorazy porównujemy mnożeniem liczb całkowitych, bez zaokrągleń. */
 export function dhondt<T extends GlosyListy>(
   listy: readonly T[], mandaty: number, r: Rozstrzyganie, czego = 'mandat',
   klucze: readonly Klucz<T>[] = KLUCZE_LISTY,
+  /** 1: kolejne liczby (D'Hondt), 2: liczby nieparzyste (Sainte-Laguë). */
+  krok = 1,
 ): Map<string, number> {
   const wynik = new Map(listy.map((l) => [l.id, 0]));
   const zGlosami = listy.filter((l) => l.glosy > 0);
@@ -25,7 +27,7 @@ export function dhondt<T extends GlosyListy>(
     let licznik = 0;
     let mianownik = 1;
     for (const l of zGlosami) {
-      const d = wynik.get(l.id)! + 1;
+      const d = krok * wynik.get(l.id)! + 1;
       const roznica = l.glosy * mianownik - licznik * d;
       if (roznica > 0) {
         najlepsze = [l];

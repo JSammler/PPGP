@@ -105,8 +105,8 @@
   "nazwa": "Budowa struktur",
   "opis": "Biura i koła w województwie. Bez nich nie ma podpisów ani kandydatów.",
   "koszt": 120000,
-  "dni": 1,
-  "sztab": 1,
+  "dni": 0,
+  "sztab": 2,
   "cel": "wojewodztwo",
   "efekt": 5,
   "cecha": "kompetencje"
@@ -127,8 +127,8 @@
   "nazwa": "Spotkania z darczyńcami",
   "opis": "Wpłaty obywateli w granicach ustawowych limitów.",
   "koszt": 20000,
-  "dni": 1,
-  "sztab": 1,
+  "dni": 0,
+  "sztab": 2,
   "cel": null,
   "efekt": 1,
   "cecha": "negocjacje"

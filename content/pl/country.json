@@ -1,23 +1,108 @@
 {
-  "id": "pl",
-  "nazwa": "Polska",
-  "start": "2027-01-01",
-  "reguly": "reguly/wybory.json",
-  "dniWolne": "reguly/dni-wolne.json",
-  "parametry": "model/parametry.json",
-  "pracownie": "model/pracownie.json",
-  "rzad": {
-    "ko": 1,
-    "lewica": 0.5,
-    "psl": 0.5,
-    "pl2050": 0.5
+ "id": "pl",
+ "nazwa": "Polska",
+ "start": "2027-01-01",
+ "reguly": "reguly/wybory.json",
+ "dniWolne": "reguly/dni-wolne.json",
+ "parametry": "model/parametry.json",
+ "pracownie": "model/pracownie.json",
+ "rzad": {
+  "ko": 1,
+  "lewica": 0.5,
+  "psl": 0.5,
+  "pl2050": 0.5
+ },
+ "regulyPartii": "reguly/partie.json",
+ "gra": {
+  "listy": "sejm",
+  "jednomandatowe": "senat",
+  "okregiZ": "sejm2023",
+  "koniecKadencji": "2027-11-13",
+  "zbiorcza": "inne",
+  "kadencja": 10
+ },
+ "regulyUstroju": "reguly/ustroj.json",
+ "ustroj": {
+  "izby": [
+   {
+    "m": "Sejm",
+    "d": "Sejmu",
+    "ms": "Sejmie",
+    "czlonek": "poseł",
+    "czlonkini": "posłanka",
+    "czlonkowie": "posłowie",
+    "dCzlonkow": "posłów",
+    "marszalek": "marszałek Sejmu"
+   },
+   {
+    "m": "Senat",
+    "d": "Senatu",
+    "ms": "Senacie",
+    "czlonek": "senator",
+    "czlonkini": "senatorka",
+    "czlonkowie": "senatorowie",
+    "dCzlonkow": "senatorów",
+    "marszalek": "marszałek Senatu"
+   }
+  ],
+  "trybunal": "Trybunał Konstytucyjny",
+  "glowa": "prezydent",
+  "wyboryGlowy": "prezydent",
+  "rada": "Rada Ministrów",
+  "poczatek": "2023-11-13",
+  "marszalkowie": [
+   "lewica",
+   "ko"
+  ],
+  "komisje": {
+   "asw": "ko",
+   "cnt": "konfederacja",
+   "der": "inne",
+   "dim": "ko",
+   "enm": "ko",
+   "eps": "inne",
+   "esk": "pis",
+   "fpb": "ko",
+   "gmz": "pis",
+   "gor": "inne",
+   "inf": "inne",
+   "kfs": "lewica",
+   "kop": "psl",
+   "ksp": "ko",
+   "kss": "lewica",
+   "lpg": "ko",
+   "obn": "psl",
+   "odk": "ko",
+   "osz": "psl",
+   "pet": "pis",
+   "psn": "pis",
+   "psr": "lewica",
+   "rrw": "psl",
+   "rsp": "ko",
+   "spc": "pl2050",
+   "str": "ko",
+   "sza": "ko",
+   "ust": "pis",
+   "zdr": "ko"
   },
-  "regulyPartii": "reguly/partie.json",
-  "gra": {
-    "listy": "sejm",
-    "jednomandatowe": "senat",
-    "okregiZ": "sejm2023",
-    "koniecKadencji": "2027-11-13",
-    "zbiorcza": "inne"
-  }
+  "drugaIzba": {
+   "ko": 43,
+   "pis": 31,
+   "lewica": 8,
+   "psl": 4,
+   "pl2050": 1,
+   "rozwoj_plus": 2,
+   "inne": 11
+  },
+  "niezrzeszeniZaRzadem": [
+   15,
+   10
+  ],
+  "glowaPanstwa": {
+   "partia": "pis",
+   "koniec": "2030-08-06",
+   "kadencja": 1
+  },
+  "zrodla": "ZMIERZONE: kluby Sejmu i przewodniczący komisji z API Sejmu; skład Senatu i marszałkowie z Wikipedii (12.2026). Senatorowie klubów spoza gry i niezależni to grupa „inne”. ZAŁOŻENIE: klub Centrum i senatorowie Centrum głosują z rządem."
+ }
 }

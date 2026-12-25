@@ -1,7 +1,7 @@
 /** npm run gra -- [--ziarno x] [--gier n] [--partia id] [--nowa]. Rozgrywa całe gry bez człowieka: do sprawdzania balansu i błędów. */
 import { readFileSync } from 'node:fs';
 import {
-  CECHY, dniDoWyborow, faza, grajace, kosztProgramow, losujPolityka, nowaGra, partia, prawdziwePoparcie, przebiegTury, ruchKomputera, srednia, Swiat, Tresc, turaDzienna, udzialy, wielkoscStruktur, zdecyduj, znajdz, type StanGry, type Start,
+  CECHY, dniDoWyborow, faza, grajace, kosztProgramow, losujPolityka, nowaGra, partia, prawdziwePoparcie, przebiegTury, rozstrzygnijSprawe, ruchKomputera, srednia, Swiat, Tresc, turaDzienna, udzialy, wielkoscStruktur, zdecyduj, znajdz, type StanGry, type Start,
 } from '../src/index.ts';
 import { csv } from './dane.ts';
 
@@ -10,28 +10,30 @@ const json = (s: string): unknown => JSON.parse(readFileSync(new URL(`../../${s}
 export const wczytajTresc = (id = 'pl'): Tresc => Tresc.parse(surowaTresc(id));
 /** Treść prosto z plików, przed sprawdzeniem. */
 export function surowaTresc(id = 'pl') {
-  type Kraj = { nazwa: string; start: string; rzad: Record<string, number>; reguly: string; regulyPartii: string; dniWolne: string; parametry: string; pracownie: string; gra: { okregiZ: string } & Record<string, string> };
+  type Kraj = { nazwa: string; start: string; rzad: Record<string, number>; reguly: string; regulyPartii: string; regulyUstroju: string; ustroj: unknown; dniWolne: string; parametry: string; pracownie: string; gra: { okregiZ: string } & Record<string, string> };
   const kraj = json(`content/${id}/country.json`) as Kraj;
   const { okregiZ, ...gra } = kraj.gra;
   const paczka = (x: string): unknown => json(`content/${id}/${x}`);
   const g = (x: string): unknown => paczka(`gra/${x}.json`);
   return {
     kraj: {
-      nazwa: kraj.nazwa, start: kraj.start, rzad: kraj.rzad, ...gra,
+      nazwa: kraj.nazwa, start: kraj.start, rzad: kraj.rzad, ustroj: kraj.ustroj, ...gra,
       okregi: Object.fromEntries(csv('wybory/okregi').filter((o) => o['wybory'] === okregiZ).map((o) => [o['okreg']!, { mandaty: Number(o['mandaty']), nazwa: `Okręg nr ${o['okreg']}` }])),
     },
-    reguly: paczka(kraj.reguly), regulyPartii: paczka(kraj.regulyPartii), dniWolne: paczka(kraj.dniWolne), model: json('data/processed/model/model.json'), parametryModelu: paczka(kraj.parametry),
+    reguly: paczka(kraj.reguly), regulyPartii: paczka(kraj.regulyPartii), regulyUstroju: paczka(kraj.regulyUstroju), dniWolne: paczka(kraj.dniWolne), model: json('data/processed/model/model.json'), parametryModelu: paczka(kraj.parametry),
     pracownie: (paczka(kraj.pracownie) as { pracownie: unknown }).pracownie, swiat: json('data/processed/model/swiat.json'), osie: g('osie'), linie: g('linie'), partie: (g('partie') as { partie: unknown }).partie,
-    problemy: g('problemy'), grupy: g('grupy'), fale: g('trendy'), programy: g('programy'), akcje: g('akcje'), media: g('media'), wydarzenia: g('wydarzenia'), naglowki: g('naglowki'), nazwy: g('nazwy'), przeszlosci: g('przeszlosci'), parametry: g('parametry'),
+    problemy: g('problemy'), grupy: g('grupy'), fale: g('trendy'), programy: g('programy'), akcje: g('akcje'), media: g('media'), wydarzenia: g('wydarzenia'), naglowki: g('naglowki'), nazwy: g('nazwy'), przeszlosci: g('przeszlosci'), resorty: g('resorty'), komisje: g('komisje'), ustroj: g('ustroj'), zyciorysy: g('zyciorysy'), plany: g('plany'), parametry: g('parametry'),
   };
 }
 
 /** Zastępuje człowieka: gra jak komputer. `bierny` niczego nie robi, poza kończeniem tury. */
-export function graj(w: Swiat, s: StanGry, o: { bierny?: boolean; naTydzien?: (s: StanGry) => void } = {}): StanGry {
-  for (let i = 0; faza(s) !== 'po'; i++) {
-    if (i > 400) throw new Error('Gra się nie kończy');
+export function graj(w: Swiat, s: StanGry, o: { bierny?: boolean; kadencje?: number; naTydzien?: (s: StanGry) => void } = {}): StanGry {
+  const cel = s.archiwum.length + (o.kadencje ?? 1) - 1;
+  for (let i = 0; faza(s) !== 'po' || s.archiwum.length < cel; i++) {
+    if (i > 400 * (o.kadencje ?? 1)) throw new Error('Gra się nie kończy');
     if (!o.bierny) {
       for (const a of [...s.aktywne]) zdecyduj(w, s, a.klucz, (i + a.klucz.length) % znajdz(w.t.wydarzenia, a.id, 'wydarzenie').opcje.length);
+      for (const x of [...s.sprawy]) rozstrzygnijSprawe(w, s, x.klucz, x.domyslna);
       if (s.dzien === 0 || !turaDzienna(w, s)) ruchKomputera(w, s, partia(s, s.gracz));
     }
     przebiegTury(w, s);
@@ -56,7 +58,8 @@ if (import.meta.main) {
   if (gier === 1) {
     const s = nowaGra(w, ziarno, start(ziarno));
     const t0 = performance.now();
-    graj(w, s, { bierny: arg.includes('--bierny') });
+    graj(w, s, { bierny: arg.includes('--bierny'), kadencje: Number(wez('--kadencje') ?? 1) });
+    console.table(s.archiwum.map((a) => ({ data: a.data, frekwencja: a.frekwencja.toFixed(1), premier: a.premier, ...Object.fromEntries(Object.entries(a.partie).map(([p, x]) => [p, `${x.procent.toFixed(1)} (${x.mandaty}/${x.drugaIzba})`])) })));
     console.log(s.kronika.map((k) => `${k.data} [${k.rodzaj}] ${k.tekst}`).join('\n'));
     console.table(s.wybory.wynik!.komitety.map((k) => ({ ...k, procent: k.procent.toFixed(2) })));
     console.table(grajace(w, s).map((p) => ({ partia: p.skrot, kasa: Math.round(p.kasa), czlonkowie: p.czlonkowie, struktury: Math.round(wielkoscStruktur(p)), znajomosc: Math.round(p.znajomosc), wydatki: p.wydatkiKampanii, ...s.wybory.wynik!.partie[p.id] })));

@@ -452,5 +452,202 @@
   "elity": 3,
   "antysystem": 0.15,
   "stanowcze": []
+ },
+ {
+  "id": "ordoliberalizm",
+  "nazwa": "Społeczna gospodarka rynkowa",
+  "opis": "Silne reguły gry, wolna konkurencja i osłona dla słabszych.",
+  "rodzina": "centroprawicowa",
+  "pozycje": [
+   5.0,
+   3.9,
+   2.2,
+   3.4,
+   4.6,
+   2.6
+  ],
+  "centralizacja": 3,
+  "elity": 2.2,
+  "antysystem": 0,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "komunitaryzm",
+  "nazwa": "Komunitaryzm",
+  "opis": "Ani samo państwo, ani sam rynek: silne wspólnoty i obowiązki wobec sąsiadów.",
+  "rodzina": "centroprawicowa",
+  "pozycje": [
+   3.0,
+   4.9,
+   3.2,
+   3.4,
+   4.8,
+   3.0
+  ],
+  "centralizacja": 1.8,
+  "elity": 3.4,
+  "antysystem": 0.1,
+  "stanowcze": []
+ },
+ {
+  "id": "ekosocjalizm",
+  "nazwa": "Ekosocjalizm",
+  "opis": "Ochrona klimatu razem z podziałem bogactwa.",
+  "rodzina": "lewicowa",
+  "pozycje": [
+   1.4,
+   1.6,
+   2.0,
+   1.2,
+   2.4,
+   3.4
+  ],
+  "centralizacja": 4.2,
+  "elity": 5.2,
+  "antysystem": 0.45,
+  "stanowcze": [
+   "klimat",
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "liberalizm_spoleczny_wsi",
+  "nazwa": "Ludowy liberalizm",
+  "opis": "Własność, przedsiębiorczość i spokój w sprawach obyczajowych, ale poza wielkim miastem.",
+  "rodzina": "ludowa",
+  "pozycje": [
+   5.0,
+   4.0,
+   2.6,
+   4.2,
+   5.0,
+   2.8
+  ],
+  "centralizacja": 2,
+  "elity": 3,
+  "antysystem": 0.05,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "paternalizm",
+  "nazwa": "Konserwatyzm socjalny",
+  "opis": "Tradycyjne wartości i hojne państwo opiekuńcze.",
+  "rodzina": "prawicowa",
+  "pozycje": [
+   2.0,
+   6.0,
+   3.8,
+   5.0,
+   5.8,
+   3.0
+  ],
+  "centralizacja": 5.6,
+  "elity": 4.2,
+  "antysystem": 0.2,
+  "stanowcze": [
+   "gospodarka",
+   "swiatopoglad"
+  ]
+ },
+ {
+  "id": "technosceptycyzm",
+  "nazwa": "Wolność od nadzoru",
+  "opis": "Prywatność, gotówka i koniec cyfrowej kontroli.",
+  "rodzina": "wolnosciowa",
+  "pozycje": [
+   5.2,
+   3.8,
+   5.0,
+   5.0,
+   4.8,
+   4.6
+  ],
+  "centralizacja": 1.4,
+  "elity": 6.2,
+  "antysystem": 0.8,
+  "stanowcze": []
+ },
+ {
+  "id": "bezpieczenstwo",
+  "nazwa": "Partia bezpieczeństwa",
+  "opis": "Armia, policja i odporność państwa przed wszystkim innym.",
+  "rodzina": "centrowa",
+  "pozycje": [
+   3.8,
+   4.8,
+   2.6,
+   4.0,
+   5.8,
+   1.6
+  ],
+  "centralizacja": 5.6,
+  "elity": 2.6,
+  "antysystem": 0.05,
+  "stanowcze": [
+   "ukraina",
+   "migracja"
+  ]
+ },
+ {
+  "id": "pacyfizm",
+  "nazwa": "Pacyfizm",
+  "opis": "Mniej zbrojeń, więcej dyplomacji i wydatków społecznych.",
+  "rodzina": "lewicowa",
+  "pozycje": [
+   2.0,
+   2.4,
+   2.8,
+   2.4,
+   3.0,
+   5.6
+  ],
+  "centralizacja": 3.4,
+  "elity": 4.8,
+  "antysystem": 0.5,
+  "stanowcze": [
+   "ukraina"
+  ]
+ },
+ {
+  "id": "demokracja_bezposrednia",
+  "nazwa": "Demokracja bezpośrednia",
+  "opis": "Referenda w każdej ważnej sprawie i odwoływanie posłów.",
+  "rodzina": "populistyczna",
+  "pozycje": [
+   4.0,
+   3.8,
+   4.2,
+   4.2,
+   5.0,
+   4.0
+  ],
+  "centralizacja": 1.2,
+  "elity": 6.6,
+  "antysystem": 0.85,
+  "stanowcze": []
+ },
+ {
+  "id": "partia_emerytow",
+  "nazwa": "Partia pokolenia seniorów",
+  "opis": "Emerytury, zdrowie i szacunek dla doświadczenia.",
+  "rodzina": "ludowa",
+  "pozycje": [
+   2.2,
+   4.9,
+   3.4,
+   4.2,
+   5.2,
+   3.4
+  ],
+  "centralizacja": 4.4,
+  "elity": 3.8,
+  "antysystem": 0.15,
+  "stanowcze": [
+   "gospodarka"
+  ]
  }
 ]

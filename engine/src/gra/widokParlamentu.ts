@@ -1,0 +1,151 @@
+/** Parlament, rząd, ustrój i ludzie: to, co gracz widzi na ekranach. Liczone na żądanie, bo obejmuje setki ocen. */
+import { opisWiekszosci, prognozaGlosowania, type Stanowisko } from './glosowania.ts';
+import { TONY } from './kadencja.ts';
+import { mandaty, osoba, wszyscy, zyciorys, type Czlowiek } from './osoby.ts';
+import { checKoalicji, funkcjaMinistra, kosztProgramow, partiaResortu, podzialTek, postulatyPartii, prognozaRzadu, przeszkodaNieufnosci, wiekszoscIzby, zapleczeRzadu, zebranySklad } from './rzad.ts';
+import { nazwaOsoby, znajdz, type Druk, type Glosowanie, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
+import { budzetProgramow, izbaPl, komisjaDruku, KONCOWE, MIN_NOWA, obowiazuje, ocenaDruku, opisTrybu, partiaMarszalka, prognozaDruku, przeszkodaProjektu, stanowisko, szefRzadu, wymaganaWiekszosc, zdanieRzadu, type NowyProjekt } from './ustawy.ts';
+
+const kluby = (w: Swiat, s: StanGry, izba: 0 | 1): string[] => { const m = mandaty(s, izba); return Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza && m[p]).sort((a, b) => m[b]! - m[a]! || (a < b ? -1 : 1)); };
+const krotko = (s: StanGry, id: string | null) => { const x = osoba(s, id); return x ? { id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia } : null; };
+const pokazGlosowanie = (g: Glosowanie) => ({ ...g, wymog: opisWiekszosci(g.wiekszosc), izba: g.izba });
+const powody = (o: Stanowisko) => o.powody.slice(0, 4).map((p) => ({ tekst: p.tekst, za: p.sila > 0 }));
+
+export function widokParlamentu(w: Swiat, s: StanGry) {
+  const { t } = w;
+  const [m0, m1] = [mandaty(s, 0), mandaty(s, 1)];
+  const [k0, k1] = [kluby(w, s, 0), kluby(w, s, 1)];
+  const ja = s.gracz;
+  const druki = [...s.parlament.druki].reverse().slice(0, 60).map((d) => {
+    const trwa = !KONCOWE.has(d.etap);
+    const izba = d.etap === 'druga' ? 1 : 0;
+    const komisja = komisjaDruku(w, d);
+    return {
+      id: d.id, rodzaj: d.rodzaj, nazwa: d.nazwa, nowa: !!d.nowa, tresc: d.tresc, skala: d.skala, kto: d.kto, tryb: opisTrybu(w, s, d), etap: d.etap, data: d.data, tygodni: d.termin - s.tydzien, izba, trwa, moj: d.kto === ja, rozmowy: d.rozmowy,
+      komisja: { nazwa: znajdz(t.komisje, komisja, 'komisja').nazwa, partia: s.parlament.komisje[komisja] ?? null }, referendum: d.referendum ?? null,
+      glosowania: d.glosowania.map(pokazGlosowanie),
+      moje: s.parlament.stanowiska[d.id] ?? null, tempo: trwa && d.etap === 'komisja' && d.rodzaj !== 'konstytucja' && s.parlament.wnioski[`tempo/${d.id}/${ja}`] === undefined && (partiaMarszalka(s, 0) === ja || s.parlament.komisje[komisja] === ja),
+      ...(trwa ? {
+        wymog: opisWiekszosci(wymaganaWiekszosc(w, s, d, izba)), prognoza: prognozaDruku(w, s, d, izba),
+        stanowiska: (izba ? k1 : k0).map((p) => { const o = stanowisko(w, s, d, p); return { partia: p, ile: (izba ? m1 : m0)[p]!, glos: o.glos, umowa: d.umowy[p] === 'za', niepewny: Math.abs(o.wynik) < 0.5, powody: powody(o) }; }),
+      } : { wymog: '', prognoza: null, stanowiska: [] }),
+    };
+  });
+  return {
+    kadencja: s.parlament.kadencja, od: s.parlament.od, koniec: s.parlament.koniec, dyscyplina: s.parlament.dyscyplina,
+    izby: ([0, 1] as const).map((i) => ({
+      ...izbaPl(w, i), razem: s.parlament.pelnySklad[i], kluby: [...(i ? k1 : k0), ...((i ? m1 : m0)[t.kraj.zbiorcza] ? [t.kraj.zbiorcza] : [])].map((p) => ({ partia: p, ile: (i ? m1 : m0)[p]! })),
+      szef: krotko(s, s.parlament.marszalkowie[i]), zastepcy: s.parlament.wicemarszalkowie[i].map((x) => krotko(s, x)).filter((x) => x !== null),
+      komisje: t.komisje.filter((k) => k.izba === i).map((k) => ({ id: k.id, nazwa: k.nazwa, partia: s.parlament.komisje[k.id] ?? null })),
+    })),
+    druki, glosowania: [...s.parlament.glosowania].reverse().slice(0, 15).map(pokazGlosowanie),
+    sledcza: s.parlament.sledcza ? { ...s.parlament.sledcza, problem: znajdz(t.problemy, s.parlament.sledcza.problem, 'problem').nazwa, przewodniczy: krotko(s, s.parlament.sledcza.przewodniczy), tygodni: s.parlament.sledcza.do - s.tydzien } : null,
+    archiwum: s.archiwum,
+  };
+}
+export type WidokParlamentu = ReturnType<typeof widokParlamentu>;
+
+/** Katalog projektów z przewidywanym wynikiem, zanim gracz cokolwiek złoży. */
+export function katalogProjektow(w: Swiat, s: StanGry, rodzaj: Druk['rodzaj']) {
+  const ja = s.gracz;
+  const prognoza = (n: NowyProjekt) => {
+    const czesc = { ...n, skala: 1, kto: ja };
+    const klub = (p: string): Stanowisko => ocenaDruku(w, s, czesc, p);
+    const wiekszosc = wymaganaWiekszosc(w, s, { rodzaj, etap: 'czytanie' });
+    const r = prognozaGlosowania(w, s, { izba: 0, wiekszosc, klub, rzad: zdanieRzadu(s, klub) });
+    return { za: r.za, potrzeba: r.potrzeba, chetni: kluby(w, s, 0).filter((p) => p !== ja && klub(p).glos === 'za'), ocena: Math.round(10 * (ocenaDruku(w, s, { ...czesc, kto: '', tryb: 'obywatelski' }, ja).wynik)) / 10 };
+  };
+  const tryby = rodzaj === 'konstytucja' ? ['poselski', 'drugiej-izby'] as const : ['poselski', 'obywatelski', 'drugiej-izby'] as const;
+  const opis = (id: string) => ({ przeszkody: Object.fromEntries(tryby.map((tryb) => [tryb, przeszkodaProjektu(w, s, ja, { rodzaj, tresc: [id], tryb })])) as Partial<Record<Druk['tryb'], string | null>>, ...prognoza({ rodzaj, tresc: [id], tryb: 'poselski' }) });
+  if (rodzaj === 'program') return w.t.programy.filter((p) => p.tryb === 'ustawa' && !s.rzad.programy.some((x) => x.id === p.id)).map((p) => ({ id: p.id, ...opis(p.id) }));
+  if (rodzaj === 'uchylenie') return s.rzad.programy.map((p) => ({ id: p.id, ...opis(p.id) }));
+  return w.t.ustroj.filter((z) => rodzaj === 'konstytucja' || z.droga === 'ustawa').map((z) => ({ id: z.id, ...opis(z.id) }));
+}
+export type PozycjaKatalogu = ReturnType<typeof katalogProjektow>[number];
+
+/** Ocena całego pakietu zmian ustroju: kto poprze i czego brakuje. */
+export function ocenaPakietu(w: Swiat, s: StanGry, n: NowyProjekt) {
+  const klub = (p: string): Stanowisko => ocenaDruku(w, s, { ...n, skala: 1, kto: s.gracz }, p);
+  const wynik = (izba: 0 | 1) => prognozaGlosowania(w, s, { izba, wiekszosc: wymaganaWiekszosc(w, s, { rodzaj: n.rodzaj, etap: 'czytanie' }, izba), klub, rzad: zdanieRzadu(s, klub) });
+  return { przeszkoda: przeszkodaProjektu(w, s, s.gracz, n), izby: n.tresc.length ? [wynik(0), wynik(1)] : [], wymog: ([0, 1] as const).map((i) => opisWiekszosci(wymaganaWiekszosc(w, s, { rodzaj: n.rodzaj, etap: 'czytanie' }, i))), kluby: n.tresc.length ? kluby(w, s, 0).map((p) => { const o = klub(p); return { partia: p, ile: mandaty(s, 0)[p]!, glos: o.glos, powody: powody(o) }; }) : [] };
+}
+export type OcenaPakietu = ReturnType<typeof ocenaPakietu>;
+
+export function widokUstroju(w: Swiat, s: StanGry) {
+  const u = <T>(id: string): T => w.ustroj<T>(s, id);
+  const wiek = (id: string): string => opisWiekszosci(u<Wiekszosc>(id));
+  const [a, b] = [w.ordynacjaList(s), w.ordynacjaDrugiej(s)];
+  const g = s.glowa;
+  return {
+    minNowa: MIN_NOWA, zmiany: w.t.ustroj.map((z) => ({ id: z.id, obowiazuje: obowiazuje(w, s, z) })),
+    metoda: a.metoda, prog: a.prog, mandaty: s.parlament.pelnySklad, mandatyPotem: [[...w.okregi(s).values()].reduce((x, y) => x + y, 0), b.sklad.typ === 'stala' ? b.sklad.liczba : null], kadencjaLat: a.kadencjaLat,
+    weto: wiek('glosowania.weto'), konstytucja: [wiek('glosowania.konstytucja'), wiek('glosowania.konstytucjaDruga')], nieufnosc: wiek('glosowania.nieufnosc'), konstruktywne: u<boolean>('ustroj.konstruktywne'), glowaPowszechnie: u<string>('ustroj.wyborGlowy') === 'powszechny', limitDlugu: u<number>('ustroj.limitDlugu'),
+    glowa: { tytul: w.t.kraj.ustroj.glowa, id: g.id, nazwa: nazwaOsoby(g), partia: g.partia, do: g.do, kadencja: g.kadencja, wybory: g.wybory ? { data: g.wybory.data, moj: krotko(s, g.wybory.kandydaci[s.gracz] ?? null) } : null, ostatnie: g.ostatnie ?? null },
+    historia: s.zmianyRegul.map((z) => ({ od: z.od, podstawa: z.podstawa, regula: z.regula })), uchwalone: s.parlament.druki.filter((d) => d.etap === 'obowiazuje' && (d.rodzaj === 'ustroj' || d.rodzaj === 'konstytucja')).map((d) => ({ id: d.id, nazwa: d.nazwa, tresc: d.tresc })),
+  };
+}
+export type WidokUstroju = ReturnType<typeof widokUstroju>;
+
+export function widokRzadu(w: Swiat, s: StanGry) {
+  const { t } = w;
+  const ja = s.gracz;
+  const m = mandaty(s, 0);
+  const p = s.rzad.proces;
+  const zajeci = new Set([s.rzad.premier, ...Object.values(s.rzad.ministrowie)]);
+  const wRzadzie = !!s.rzad.udzial[ja];
+  const tworze = p?.kandydat === ja;
+  const zebrani = zebranySklad(s);
+  const krokWiekszosc = p ? w.ustroj<Wiekszosc>(s, p.krok === 3 ? 'glosowania.zaufanieOstatnie' : 'glosowania.zaufanie') : null;
+  return {
+    rada: t.kraj.ustroj.rada, szef: { partia: szefRzadu(s), osoba: krotko(s, s.rzad.premier) }, ustepuje: s.rzad.ustepuje, tygodni: s.tydzien - s.rzad.od, zaplecze: zapleczeRzadu(s), wiekszosc: wiekszoscIzby(s), jestemSzefem: szefRzadu(s) === ja, wRzadzie,
+    koszt: Math.round(10 * kosztProgramow(w, s)) / 10, budzet: budzetProgramow(w, s),
+    koalicjanci: Object.keys(s.rzad.udzial).map((id) => ({ partia: id, mandaty: m[id] ?? 0, zadowolenie: s.rzad.zadowolenie[id] === undefined ? null : Math.round(s.rzad.zadowolenie[id]), postulaty: s.rzad.postulaty.filter((q) => q.partia === id).map((q) => ({ nazwa: znajdz(t.programy, q.program, 'program').nazwa, spelniony: q.spelniony })) })),
+    resorty: t.resorty.map((r) => {
+      const o = osoba(s, s.rzad.ministrowie[r.id] ?? null);
+      return {
+        id: r.id, nazwa: r.nazwa, waga: r.waga, minister: krotko(s, o?.o.id ?? null), partia: partiaResortu(s, r.id), kompetencje: o ? o.o.cechy.kompetencje : null, od: o?.o.kariera.find((e) => e.funkcja === funkcjaMinistra(w, r.id) && !e.do)?.od ?? null, priorytet: s.rzad.priorytety[r.id] ?? null,
+        problemy: r.problemy.map((id) => { const d = znajdz(t.problemy, id, 'problem'); const x = s.spoleczenstwo.problemy[id]!; return { id, nazwa: d.nazwa, poziom: Math.round(x.poziom), zmiana: Math.round(x.poziom - (s.historia[Math.max(0, s.historia.length - 9)]?.problemy[id] ?? x.poziom)), uwaga: Math.round(x.uwaga) }; }),
+        programy: s.rzad.programy.filter((q) => r.problemy.includes(znajdz(t.programy, q.id, 'program').problem)).map((q) => znajdz(t.programy, q.id, 'program').nazwa),
+      };
+    }),
+    kandydaci: wRzadzie ? s.osoby.filter((o) => o.partia === ja && !zajeci.has(o.id) && !s.parlament.marszalkowie.includes(o.id)).sort((a, b) => b.cechy.kompetencje - a.cechy.kompetencje).slice(0, 25).map((o) => ({ id: o.id, nazwa: nazwaOsoby(o), kompetencje: o.cechy.kompetencje, uczciwosc: o.cechy.uczciwosc })) : [],
+    proces: p?.kandydat ? {
+      krok: p.krok, kandydat: p.kandydat, tygodni: p.termin - s.tydzien, wymog: opisWiekszosci(krokWiekszosc!), tworze, sklad: zebrani, mandaty: zebrani.reduce((a, x) => a + (m[x] ?? 0), 0), prognoza: prognozaRzadu(w, s, zebrani, krokWiekszosc!),
+      oferty: Object.entries(p.oferty).map(([id, o]) => ({ partia: id, zgoda: p.odpowiedzi[id] ?? null, teki: o.teki, postulaty: o.postulaty })),
+      partnerzy: tworze ? kluby(w, s, 0).filter((x) => x !== ja && !zebrani.includes(x)).map((x) => {
+        const sklad = [...zebrani, x];
+        const c = checKoalicji(w, s, x, sklad);
+        const zajete = new Set(Object.entries(p.oferty).filter(([id]) => p.odpowiedzi[id]).flatMap(([, o]) => o.teki));
+        return { partia: x, mandaty: m[x]!, nastawienie: c.wynik > 0.6 ? 'chętna' : c.wynik > 0 ? 'do rozmowy' : c.wynik > -0.8 ? 'niechętna' : 'odmówi', powody: c.powody, prosi: { teki: podzialTek(w, s, sklad)[x]!.filter((r) => !zajete.has(r)), postulaty: postulatyPartii(w, s, x, 4) }, proby: s.parlament.wnioski[`koalicja/${p.krok}/${x}`] ?? 0 };
+      }) : [],
+    } : null,
+    nieufnosc: przeszkodaNieufnosci(w, s, ja),
+  };
+}
+export type WidokRzadu = ReturnType<typeof widokRzadu>;
+
+/** Obecna funkcja człowieka, najważniejsza na początku. */
+function funkcja(w: Swiat, x: Czlowiek): string {
+  const f = x.o.kariera.filter((e) => !e.do && e.od !== e.do).map((e) => e.funkcja);
+  const [i0, i1] = [izbaPl(w, 0), izbaPl(w, 1)];
+  const zwykle = [i0.czlonek, i0.czlonkini, i1.czlonek, i1.czlonkini];
+  return [...f.filter((y) => !zwykle.includes(y)), ...f.filter((y) => zwykle.includes(y))].join(', ') || (x.partia === w.t.kraj.zbiorcza ? 'bez funkcji' : 'w zapleczu partii');
+}
+export function widokLudzi(w: Swiat, s: StanGry, id?: string) {
+  const l = wszyscy(s).filter((x) => !id || x.partia === id);
+  const wazny = (x: Czlowiek): number => (x.o.id === s.rzad.premier ? 9 : 0) + (x.lider ? 7 : 0) + (Object.values(s.rzad.ministrowie).includes(x.o.id) ? 5 : 0) + (s.parlament.marszalkowie.includes(x.o.id) ? 6 : 0) + (s.parlament.wicemarszalkowie.flat().includes(x.o.id) ? 3 : 0) + (x.o.izba === 0 ? 1 : x.o.izba === 1 ? 1.1 : 0) + x.o.cechy.medialnosc / 200;
+  return l.map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, wiek: x.o.wiek, region: x.o.region, izba: x.o.izba, funkcja: funkcja(w, x), waga: wazny(x), lojalnosc: x.partia === s.gracz && !x.lider ? Math.round(x.o.lojalnosc) : null })).sort((a, b) => b.waga - a.waga);
+}
+export type OsobaNaLiscie = ReturnType<typeof widokLudzi>[number];
+export function widokOsoby(w: Swiat, s: StanGry, id: string) {
+  const g = s.glowa;
+  const x: Czlowiek | undefined = g.id === id ? { o: g, partia: g.partia, lider: false, zaRzadem: false } : osoba(s, id);
+  if (!x) return null;
+  const { o } = x;
+  return {
+    id, nazwa: nazwaOsoby(o), partia: x.partia, wiek: o.wiek, plec: o.plec, region: znajdz(w.t.swiat.wojewodztwa, o.region, 'region').nazwa, funkcja: funkcja(w, x), lider: x.lider, cechy: o.cechy, przeszlosc: w.t.przeszlosci.find((p) => p.id === o.przeszlosc)?.nazwa ?? '',
+    ...zyciorys(w, s, x), swoj: x.partia === s.gracz, poziomLojalnosci: x.partia === s.gracz && !x.lider ? Math.round(o.lojalnosc) : null,
+  };
+}
+export type WidokOsoby = NonNullable<ReturnType<typeof widokOsoby>>;
+export const tonyPrzemowienia = TONY;

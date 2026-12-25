@@ -41,6 +41,8 @@ const Wspolne = {
 };
 const Listy = {
   prog: Progi,
+  /** Sposób podziału mandatów w okręgu; „krajowa” dzieli najpierw w skali kraju, „wiekszosc” oddaje cały okręg zwycięzcy. */
+  metoda: z.enum(['dhondt', 'sainte-lague', 'hare-niemeyer', 'krajowa', 'wiekszosc']).default('dhondt'),
   /** Zamiast zwykłych progów, gdy przekroczy je najwyżej jeden komitet. */
   progZapasowy: Progi.optional(),
   /** Czy komitety mniejszości narodowych, które złożyły oświadczenie, są zwolnione z progu. */

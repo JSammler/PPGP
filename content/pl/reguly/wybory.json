@@ -2,6 +2,7 @@
   "sejm.system": [
     {"od": "2018-10-21", "do": null, "wartosc": "listy-w-okregach", "podstawa": "KW 193, 232"}
   ],
+  "sejm.metoda": [{ "od": "2027-01-01", "do": null, "wartosc": "dhondt", "podstawa": "KW 232" }],
   "sejm.nazwa": [
     {"od": "2018-10-21", "do": null, "wartosc": "Sejm", "podstawa": "Konst. 96"}
   ],

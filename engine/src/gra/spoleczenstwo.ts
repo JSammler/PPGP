@@ -36,7 +36,7 @@ function gospodarka(w: Swiat, s: StanGry): void {
   const wahanie = (k: string): number => w.t.swiat.makro[k]!.miesieczneWahanie! / Math.sqrt(52 / 12);
   m['inflacja'] = ogranicz(m['inflacja']! + 0.012 * (2.8 - m['inflacja']!) + 0.004 * (m['wzrost']! - 3) + wahanie('inflacja') * los('inflacja'), -2, 25);
   m['bezrobocie'] = ogranicz(m['bezrobocie']! - 0.006 * (m['wzrost']! - 3) + wahanie('bezrobocie') * los('bezrobocie'), 1.5, 25);
-  const koszty = s.rzad.programy.reduce((a, p) => a + znajdz(w.t.programy, p.id, 'program').kosztMld, 0);
+  const koszty = s.rzad.programy.reduce((a, p) => a + znajdz(w.t.programy, p.id, 'program').kosztMld * (p.skala ?? 1), 0);
   // Deficyt i dług w % PKB; PKB ok. 4,5 bln zł, więc 45 mld to 1 punkt
   m['deficyt'] = m['deficyt']! + 0.02 * (start('deficyt') + koszty / 45 - 0.25 * (m['wzrost']! - 3) - m['deficyt']!);
   m['dlug'] = m['dlug']! + (m['deficyt']! - (0.01 * m['dlug']! * (m['wzrost']! + m['inflacja']!))) / 52;
@@ -54,12 +54,12 @@ function programy(w: Swiat, s: StanGry): void {
     const d = znajdz(w.t.programy, p.id, 'program');
     const wiek = s.tydzien - p.od;
     if (wiek === 1) {
-      zastosuj(w, s, d.skutki, p.kto, d.nazwa);
+      zastosuj(w, s, d.skutki, p.kto, d.nazwa, p.skala ?? 1);
       s.nastroje = { ...s.nastroje, ocenaRzadu: s.nastroje.ocenaRzadu + 1.2 };
     }
     if (wiek > d.opoznienie && wiek <= d.opoznienie + d.czas) {
       const x = s.spoleczenstwo.problemy[d.problem]!;
-      x.poziom = ogranicz(x.poziom + d.efekt / d.czas, 0, 100);
+      x.poziom = ogranicz(x.poziom + ((p.skala ?? 1) * d.efekt) / d.czas, 0, 100);
     }
   }
 }
@@ -216,7 +216,7 @@ export function nastrojeZeStanu(w: Swiat, s: StanGry): Nastroje {
  */
 export function checGlosowania(w: Swiat, s: StanGry): number {
   const p = w.t.parametry;
-  return -p.frekwencjaBaza + p.frekwencjaPolaryzacja * (s.spoleczenstwo.polaryzacja - 60) + p.frekwencjaLos * normalna(strumien(s.ziarno, 'frekwencja'));
+  return -p.frekwencjaBaza + p.frekwencjaPolaryzacja * (s.spoleczenstwo.polaryzacja - 60) + p.frekwencjaLos * normalna(strumien(s.ziarno, `frekwencja/${s.parlament.kadencja}`));
 }
 
 /** Średnia różnica stanowisk dwóch partii w punktach skali 1-7. */

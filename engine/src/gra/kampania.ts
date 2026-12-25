@@ -1,11 +1,11 @@
 /** Droga do wyborów i sam dzień głosowania: terminy, wspólne listy, pakty, rejestracja, wyniki, pieniądze po wyborach. */
 import { policzPoparcie, type Model } from '../elektorat.ts';
 import { skutkiLacznie, dystrybuanta, type Taktyka } from '../nastroje.ts';
-import { dniWolneWOknie, dodajDni, niedziela, oknoZwykle } from '../kalendarz.ts';
+import { dniWolneWOknie, dodajDni, niedziela, oknoPrzedterminowe, oknoZwykle } from '../kalendarz.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import { hareNiemeyer } from '../podzial.ts';
 import { oddajGlosy } from '../prognoza.ts';
-import { ordynacja, ordynacjaTypu, regula } from '../reguly.ts';
+import { ordynacja, regula } from '../reguly.ts';
 import { rejestrujListy, type Zgloszenie } from '../rejestracja.ts';
 import { podzielWOkregach, wiekszosciowo, type Komitet } from '../wybory.ts';
 import { liczbaRegulyPartii, type Odpowiedz } from './akcje.ts';
@@ -17,21 +17,30 @@ import { grajace, ogranicz, partia, wielkoscStruktur, zapisz, type KomitetWyborc
 /** Zarządzenie wyborów: dzień wolny w oknie wynikającym z końca kadencji, ogłoszony nieco przed ostatecznym terminem. */
 export function kalendarzWyborow(w: Swiat, s: StanGry): void {
   if (s.wybory.data) return;
-  const okno = oknoZwykle(ordynacjaTypu(w.t.reguly, w.t.kraj.listy, s.data, 'listy-w-okregach'), w.t.kraj.koniecKadencji);
-  const los = strumien(s.ziarno, 'kalendarz/wybory');
+  const wczesniej = s.wybory.przedterminowe ? oknoPrzedterminowe(w.ordynacjaList(s), s.data, s.parlament.koniec) : null;
+  const okno = wczesniej ?? oknoZwykle(w.ordynacjaList(s), s.parlament.koniec);
+  const los = strumien(s.ziarno, `kalendarz/wybory/${s.parlament.kadencja}`);
+  if (wczesniej) {
+    const dni = dniWolneWOknie(okno, w.t.dniWolne).filter(niedziela);
+    s.wybory.data = dni.at(-1)!;
+    zapisz(s, 'wybory', `Wybory przedterminowe odbędą się ${s.wybory.data}. Czasu na kampanię jest mało.`, undefined, true);
+    return;
+  }
   if (s.data < dodajDni(okno.zarzadzenieDo!, -21 + los.calkowita(14))) return;
   const dni = dniWolneWOknie(okno, w.t.dniWolne).filter(niedziela);
   s.wybory.data = dni[los.calkowita(dni.length)]!;
   zapisz(s, 'wybory', `Zarządzono wybory na ${s.wybory.data}. Rusza kampania.`, undefined, true);
 }
+/** Terminy kampanii; przy wyborach przedterminowych kalendarz się skraca. */
+export const terminKampanii = (w: Swiat, s: StanGry, id: 'kampania.komitetDni' | 'kampania.listyDni'): number => Math.round(liczbaRegulyPartii(w, s, id) * (s.wybory.przedterminowe ? 0.6 : 1));
 /** Ile dni zostało na zgłoszenie komitetów i wspólnych list. */
-export const tydzienKoncaListy = (w: Swiat, s: StanGry): number => (s.wybory.data ? dniDoWyborow(s) - liczbaRegulyPartii(w, s, 'kampania.komitetDni') : 999);
+export const tydzienKoncaListy = (w: Swiat, s: StanGry): number => (s.wybory.data ? dniDoWyborow(s) - terminKampanii(w, s, 'kampania.komitetDni') : 999);
 
 export interface Ocena { zgoda: boolean; wynik: number; powody: { tekst: string; za: boolean }[] }
 /** Ocena wspólnej listy oczami partii `oczami`. Zna tylko sondaże, dlatego może się pomylić. */
 export function ocenPropozycje(w: Swiat, s: StanGry, a: string, b: string, forma: 'koalicja' | 'lista', oczami: string): Ocena {
   const sr = srednia(w, s);
-  const { prog } = ordynacjaTypu(w.t.reguly, w.t.kraj.listy, s.data, 'listy-w-okregach');
+  const { prog } = w.ordynacjaList(s);
   const inny = oczami === a ? b : a;
   const [moje, jego] = [sr[oczami] ?? 0, sr[inny] ?? 0];
   const wejscie = (x: number, p: number): number => dystrybuanta(Math.log(Math.max(x, 1e-3) / p) / 0.2);
@@ -133,11 +142,11 @@ export const komitety = (w: Swiat, s: StanGry): KomitetWyborczy[] => {
 };
 
 /** Lista kandydatów w okręgu: ilu ludzi partia jest w stanie wystawić. */
-export function zgloszenia(w: Swiat, czlonkowie: readonly Partia[]): Zgloszenie[] {
+export function zgloszenia(w: Swiat, s: StanGry, czlonkowie: readonly Partia[]): Zgloszenie[] {
   const { kandydaciBaza, kandydaciStruktury } = w.t.parametry;
   const ludzi = czlonkowie.reduce((a, p) => a + kandydaciBaza + kandydaciStruktury * wielkoscStruktur(p) + p.czlonkowie / 12, 0);
-  const wszystkie = [...w.okregi.values()].reduce((a, b) => a + b, 0);
-  return [...w.okregi].map(([okreg, mandaty]) => {
+  const wszystkie = [...w.okregi(s).values()].reduce((a, b) => a + b, 0);
+  return [...w.okregi(s)].map(([okreg, mandaty]) => {
     const n = Math.min(2 * mandaty, Math.floor((ludzi * mandaty) / wszystkie));
     const kobiety = Math.ceil(n * 0.42);
     return { okreg, podpisy: Math.max(...czlonkowie.map((p) => p.podpisy[okreg] ?? 0)), kobiety, mezczyzni: n - kobiety };
@@ -146,12 +155,12 @@ export function zgloszenia(w: Swiat, czlonkowie: readonly Partia[]): Zgloszenie[
 
 /** Termin zgłoszenia list: komitety bez dostatecznej liczby podpisów lub kandydatów odpadają. */
 export function rejestracjaList(w: Swiat, s: StanGry): void {
-  if (!s.wybory.data || s.wybory.komitety.length || dniDoWyborow(s) > liczbaRegulyPartii(w, s, 'kampania.listyDni')) return;
-  const o = ordynacjaTypu(w.t.reguly, w.t.kraj.listy, s.data, 'listy-w-okregach');
+  if (!s.wybory.data || s.wybory.komitety.length || dniDoWyborow(s) > terminKampanii(w, s, 'kampania.listyDni')) return;
+  const o = w.ordynacjaList(s);
   for (const k of komitety(w, s)) {
     const czlonkowie = k.czlonkowie.map((id) => partia(s, id));
-    const odmowy = k.id === w.t.kraj.zbiorcza ? [] : [...rejestrujListy(o, w.okregi, zgloszenia(w, czlonkowie)).values()].filter((x) => x.length);
-    if (czlonkowie.some((p) => !p.zarejestrowana) || odmowy.length > w.okregi.size / 2) {
+    const odmowy = k.id === w.t.kraj.zbiorcza ? [] : [...rejestrujListy(o, w.okregi(s), zgloszenia(w, s, czlonkowie)).values()].filter((x) => x.length);
+    if (czlonkowie.some((p) => !p.zarejestrowana) || odmowy.length > w.okregi(s).size / 2) {
       s.wybory.niezarejestrowane.push(...k.czlonkowie);
       zapisz(s, 'wybory', `${k.nazwa} nie zarejestruje list: ${czlonkowie.some((p) => !p.zarejestrowana) ? 'partia nie zdążyła z rejestracją' : 'zabrakło podpisów lub kandydatów'}.`, k.czlonkowie[0], true);
     } else s.wybory.komitety.push(k);
@@ -181,7 +190,7 @@ export function bloki(w: Swiat, s: StanGry): string[][] {
 }
 
 function taktyka(w: Swiat, s: StanGry): Taktyka {
-  const { prog } = ordynacjaTypu(w.t.reguly, w.t.kraj.listy, s.data, 'listy-w-okregach');
+  const { prog } = w.ordynacjaList(s);
   const sr = srednia(w, s);
   const sondaze: Record<string, number> = {};
   const progi: Record<string, number> = {};
@@ -206,7 +215,7 @@ function okregiJednomandatowe(w: Swiat, s: StanGry, m: Model): WynikWyborow['jed
   const czesci = w.t.swiat.podzieloneJednostki;
   // okręg -> [jednostka, część]
   const sklad = new Map<string, { d: number; czesc?: Record<string, number> }[]>();
-  const dodaj = (o: string, x: { d: number; czesc?: Record<string, number> }): void => { const l = sklad.get(o); if (l) l.push(x); else sklad.set(o, [x]); };
+  const dodaj = (numer: string, x: { d: number; czesc?: Record<string, number> }): void => { const o = w.okregJednomandatowy(s, numer); const l = sklad.get(o); if (l) l.push(x); else sklad.set(o, [x]); };
   m.dane.jednostki.forEach((j, d) => {
     if (czesci[j.id]) for (const [o, c] of Object.entries(czesci[j.id]!)) dodaj(o, { d, czesc: c });
     else dodaj(w.t.swiat.okregJednomandatowy[j.id]!, { d });
@@ -235,7 +244,7 @@ function okregiJednomandatowe(w: Swiat, s: StanGry, m: Model): WynikWyborow['jed
       kandydat.get(o)!.set(`${i}`, id);
     }
   });
-  const los = strumien(s.ziarno, 'wybory/jednomandatowe');
+  const los = strumien(s.ziarno, `wybory/jednomandatowe/${s.wybory.data}`);
   return okregi.map((o) => {
     const kandydaci = kandydat.get(o)!;
     const start = new Set(kandydaci.values());
@@ -252,7 +261,7 @@ function okregiJednomandatowe(w: Swiat, s: StanGry, m: Model): WynikWyborow['jed
     const glosy = [...start].map((id) => {
       const i = m.indeks.get(id)!;
       // Osobowość kandydata i lokalne sprawy: odchylenie ok. 12% wyniku
-      return { id, glosy: Math.round(jednostki.reduce((a, x, j) => a + wynik[j * m.P + i]! * (x.czesc?.['udzial'] ?? 1), 0) * Math.exp(0.12 * normalna(strumien(s.ziarno, `wybory/kandydat/${o}/${id}`)))) };
+      return { id, glosy: Math.round(jednostki.reduce((a, x, j) => a + wynik[j * m.P + i]! * (x.czesc?.['udzial'] ?? 1), 0) * Math.exp(0.12 * normalna(strumien(s.ziarno, `wybory/kandydat/${s.wybory.data}/${o}/${id}`)))) };
     });
     const z = wiekszosciowo(glosy, { los, protokol: [] }, 0, `okręg ${o}`);
     const zwyciezca = z.wybrany ?? glosy[0]!.id;
@@ -295,11 +304,11 @@ export function dzienWyborow(w: Swiat, s: StanGry): void {
   const glosyPartii = oddajGlosy(m, poparcie, w.pole, s.ziarno, `kraj/${s.wybory.data}`);
   const listy = s.wybory.komitety;
   const glosy = m.dane.jednostki.map((_, d) => listy.map((k) => k.czlonkowie.reduce((a, id) => a + glosyPartii[d * m.P + m.indeks.get(id)!]!, 0)));
-  const okregi = [...w.okregi].map(([id, mandaty]) => ({
+  const okregi = [...w.okregi(s)].map(([id, mandaty]) => ({
     id, mandaty, listy: listy.map((k, i) => ({ id: k.id, glosy: m.dane.jednostki.reduce((a, j, d) => a + (j.okreg === id ? glosy[d]![i]! : 0), 0) })),
   }));
-  const o = ordynacjaTypu(w.t.reguly, w.t.kraj.listy, s.data, 'listy-w-okregach');
-  const wynik = podzielWOkregach(o, listy.map((k): Komitet => ({ id: k.id, rodzaj: k.rodzaj })), okregi, strumien(s.ziarno, 'wybory/remisy'));
+  const o = w.ordynacjaList(s);
+  const wynik = podzielWOkregach(o, listy.map((k): Komitet => ({ id: k.id, rodzaj: k.rodzaj })), okregi, strumien(s.ziarno, `wybory/remisy/${s.wybory.data}`));
   const jednomandatowe = okregiJednomandatowe(w, s, m);
 
   const poKomitecie = new Map(wynik.komitety.map((k) => [k.id, k]));
@@ -309,7 +318,7 @@ export function dzienWyborow(w: Swiat, s: StanGry): void {
     const x = poKomitecie.get(k.id)!;
     const glosyCzlonkow = k.czlonkowie.map((id) => ({ id, glosy: Math.max(1, suma(id)) }));
     // Mandaty i subwencję wspólnej listy dzieli umowa: proporcjonalnie do głosów, które wniosła każda partia
-    const podzial = hareNiemeyer(glosyCzlonkow, x.mandaty, { los: strumien(s.ziarno, `wybory/umowa/${k.id}`), protokol: [] });
+    const podzial = hareNiemeyer(glosyCzlonkow, x.mandaty, { los: strumien(s.ziarno, `wybory/umowa/${s.wybory.data}/${k.id}`), protokol: [] });
     const razem = glosyCzlonkow.reduce((a, g) => a + g.glosy, 0);
     const subwencja = subwencjaRoczna(w, s, x.glosy, wynik.glosyWazne, k.rodzaj);
     for (const g of glosyCzlonkow) partie[g.id] = {
@@ -321,10 +330,10 @@ export function dzienWyborow(w: Swiat, s: StanGry): void {
   const wydatki = zMandatem.reduce((a, [id]) => a + partia(s, id).wydatkiKampanii, 0);
   for (const [id, x] of zMandatem) x.zwrot = Math.round(Math.min(partia(s, id).wydatkiKampanii, (wydatki / liczbaRegulyPartii(w, s, 'finanse.zwrotDzielnik')) * (x.mandaty + x.drugaIzba)));
 
-  const losExit = strumien(s.ziarno, 'wybory/exit');
+  const losExit = strumien(s.ziarno, `wybory/exit/${s.wybory.data}`);
   const surowy = wynik.komitety.map((k) => [k.id, Math.max(0.001, k.procent / 100 + 0.02 * Math.sqrt(k.procent / 100) * normalna(losExit))] as const);
   const razemExit = surowy.reduce((a, [, x]) => a + x, 0);
-  const losCzas = strumien(s.ziarno, 'wybory/kolejnosc');
+  const losCzas = strumien(s.ziarno, `wybory/kolejnosc/${s.wybory.data}`);
   const kolejnosc = m.dane.jednostki.map((_, d) => [Math.log(1 + m.dane.uprawnieni[d]!) + 0.45 * normalna(losCzas), d] as const).sort((a, b) => a[0] - b[0]).map(([, d]) => d);
   s.wybory.wynik = {
     data: s.wybory.data!, uprawnieni: Math.round(m.dane.uprawnieni.reduce((a, b) => a + b, 0)), glosyWazne: wynik.glosyWazne,
@@ -332,7 +341,7 @@ export function dzienWyborow(w: Swiat, s: StanGry): void {
     exitPoll: Object.fromEntries(surowy.map(([id, x]) => [id, x / razemExit])), glosy, kolejnosc,
     okregi: Object.fromEntries([...wynik.okregi].map(([id, x]) => [id, Object.fromEntries(x)])), jednomandatowe, partie,
   };
-  const nazwaCiala = (typ: string): string => ordynacja(w.t.reguly, typ, s.data).nazwa;
+  const nazwaCiala = (typ: string): string => ordynacja(w.reguly(s).wybory, typ, s.data).nazwa;
   const pierwszy = [...wynik.komitety].sort((a, b) => b.glosy - a.glosy)[0]!;
   zapisz(s, 'wybory', `Wyniki wyborów (${nazwaCiala(w.t.kraj.listy)}): wygrywa ${listy.find((k) => k.id === pierwszy.id)!.nazwa}, ${pierwszy.procent.toFixed(1).replace('.', ',')}% głosów i ${pierwszy.mandaty} mandatów.`, undefined, true);
 }

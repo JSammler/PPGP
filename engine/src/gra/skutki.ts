@@ -1,6 +1,7 @@
 /** Wprowadza skutki decyzji i wydarzeń do stanu gry. Jedyne miejsce, w którym treść zmienia świat. */
 import { grajace, ogranicz, partia, type StanGry, type Swiat } from './stan.ts';
-import { srednia } from './sondazeGry.ts';
+import { udzialy } from '../elektorat.ts';
+import { prawdziwePoparcie, srednia } from './sondazeGry.ts';
 import type { Skutek, Warunek } from './tresc.ts';
 import type { Wplyw } from '../nastroje.ts';
 
@@ -91,6 +92,24 @@ export function zastosuj(w: Swiat, s: StanGry, skutki: readonly Skutek[], kto: s
 export function dniDoWyborow(s: StanGry): number {
   return s.wybory.data ? Math.round((Date.parse(s.wybory.data) - Date.parse(s.data)) / 86_400_000) : 9999;
 }
+/** Prawdziwe poparcie: wolno go używać tylko silnikowi wyborów, nigdy widokowi ani komputerowi. */
+export const udzialyPrawdziwe = (w: Swiat, s: StanGry): Record<string, number> => { const m = w.model(s); const u = udzialy(m, prawdziwePoparcie(w, s).glosy); return Object.fromEntries(m.partie.map((p, i) => [p, u[i]!])); };
+/**
+ * Zmienia stan tak, żeby prawdziwe poparcie nie skoczyło: różnicę przejmuje stały elektorat partii.
+ * `cel` pozwala podać inny układ poparcia po zmianie.
+ */
+export function zachowajPoparcie(w: Swiat, s: StanGry, zmien: () => void, cel?: (przed: Record<string, number>) => Record<string, number>): void {
+  const licz = (): Record<string, number> => udzialyPrawdziwe(w, s);
+  const przed = licz();
+  const chce = cel?.(przed) ?? przed;
+  zmien();
+  for (let i = 0; i < 12; i++) {
+    const teraz = licz();
+    const roznice = Object.keys(chce).filter((p) => teraz[p]! > 1e-6 && chce[p]! > 1e-6).map((p) => [p, Math.log(chce[p]! / teraz[p]!)] as const);
+    if (Math.max(0, ...roznice.map(([, r]) => Math.abs(r))) < 1e-4) break;
+    s.nastroje = { ...s.nastroje, ukryte: { ...s.nastroje.ukryte, ...Object.fromEntries(roznice.map(([p, r]) => [p, (s.nastroje.ukryte[p] ?? 0) + r])) } };
+  }
+}
 export type Faza = 'przed' | 'kampania' | 'po';
 export const faza = (s: StanGry): Faza => (s.wybory.wynik ? 'po' : s.wybory.data ? 'kampania' : 'przed');
 
@@ -110,6 +129,17 @@ export function spelniony(w: Swiat, s: StanGry, x: Warunek, kto: string): boolea
         if (b === 'czlonkowie') return p.czlonkowie;
         if (b === 'lider') return 50 + s.nastroje.oceny[kto]!.lider;
         if (b === 'rzadzi') return s.rzad.udzial[kto] ? 1 : 0;
+        if (b === 'premier') return s.rzad.udzial[kto] === 1 && !s.rzad.ustepuje ? 1 : 0;
+        if (b === 'mandaty') return s.osoby.filter((o) => o.partia === kto && o.izba === 0).length + (p.lider.izba === 0 ? 1 : 0);
+        if (b === 'sondaz') return 100 * (srednia(w, s)[kto] ?? 0);
+        if (b === 'dniRzadu') return s.rzad.udzial[kto] ? 7 * (s.tydzien - s.rzad.od) : 0;
+        break;
+      case 'rzad':
+        if (b === 'ocena') return 50 + s.nastroje.ocenaRzadu;
+        if (b === 'klotnie') return Object.values(s.rzad.zadowolenie).some((x) => x < 40) ? 1 : 0;
+        break;
+      case 'kadencja': return s.parlament.kadencja - w.t.kraj.kadencja + 1;
+      case 'programy': return s.rzad.programy.some((x) => x.id === b) ? 1 : 0;
     }
     throw new Error(`Nieznany warunek: ${x.pole}`);
   };

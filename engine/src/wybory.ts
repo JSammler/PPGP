@@ -31,7 +31,7 @@ export interface WynikList {
   remisy: Remis[];
 }
 
-type ZListami = Pick<OrdynacjaTypu<'listy-w-okregach'>, 'prog' | 'progZapasowy' | 'zwolnienieMniejszosci'>;
+type ZListami = Pick<OrdynacjaTypu<'listy-w-okregach'>, 'prog' | 'progZapasowy' | 'zwolnienieMniejszosci'> & Partial<Pick<OrdynacjaTypu<'listy-w-okregach'>, 'metoda'>>;
 
 function progi(o: ZListami, komitety: readonly Komitet[], okregi: readonly WynikOkregu[]) {
   const suma = new Map(komitety.map((k) => [k.id, 0]));
@@ -59,14 +59,22 @@ function progi(o: ZListami, komitety: readonly Komitet[], okregi: readonly Wynik
   return { glosyWazne, wynik, uzytoProguZapasowego };
 }
 
+function wOkregu(metoda: NonNullable<ZListami['metoda']>, listy: readonly GlosyListy[], mandaty: number, r: Rozstrzyganie, czego: string): Map<string, number> {
+  if (metoda === 'hare-niemeyer') return hareNiemeyer(listy, mandaty, r, czego);
+  if (metoda === 'wiekszosc') { const z = wiekszosciowo(listy, r, 0, czego); return new Map(listy.map((l) => [l.id, 'wybrany' in z && z.wybrany === l.id ? mandaty : 0])); }
+  return dhondt(listy, mandaty, r, czego, undefined, metoda === 'sainte-lague' ? 2 : 1);
+}
+
 /** Mandaty dzielone osobno w każdym okręgu; próg liczony od wszystkich głosów. */
 export function podzielWOkregach(o: ZListami, komitety: readonly Komitet[], okregi: readonly WynikOkregu[], los: Los): WynikList {
+  if (o.metoda === 'krajowa') return podzielKrajowo(o, okregi.reduce((a, x) => a + x.mandaty, 0), komitety, okregi, los);
   const { glosyWazne, wynik, uzytoProguZapasowego } = progi(o, komitety, okregi);
   const r: Rozstrzyganie = { los, protokol: [] };
   const poId = new Map(wynik.map((k) => [k.id, k]));
   const podzial = new Map<string, Map<string, number>>();
   for (const okreg of okregi) {
-    const m = dhondt(okreg.listy.filter((l) => poId.get(l.id)!.dopuszczony), okreg.mandaty, r, `okręg ${okreg.id}`);
+    const listy = okreg.listy.filter((l) => poId.get(l.id)!.dopuszczony);
+    const m = wOkregu(o.metoda ?? 'dhondt', listy, okreg.mandaty, r, `okręg ${okreg.id}`);
     for (const [id, n] of m) poId.get(id)!.mandaty += n;
     podzial.set(okreg.id, m);
   }

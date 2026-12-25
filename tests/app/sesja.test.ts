@@ -84,7 +84,7 @@ describe('przebieg gry', () => {
     const f = ['a', 'b', 'c', 'd', 'e', 'f'].map((z) => { const s = nowaGra(w, `frekwencja-${z}`, psl); graj(w, s); const x = s.wybory.wynik!; return (100 * x.glosyWazne) / x.uprawnieni; });
     expect(Math.max(...f) - Math.min(...f)).toBeGreaterThan(2);
     for (const x of f) { expect(x).toBeGreaterThan(48); expect(x).toBeLessThan(83); }
-  });
+  }, 30_000);
 
   test('nowa partia: za dużo punktów cech, zła cecha i zajęta nazwa są odrzucane', () => {
     const dobra = startNowej(w, 'nowa', 'liberalizm') as Extract<Start, { rodzaj: 'nowa' }>;

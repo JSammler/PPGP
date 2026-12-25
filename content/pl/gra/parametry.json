@@ -147,5 +147,17 @@
  "frekwencjaLos": {
   "wartosc": 0.17,
   "opis": "Rozrzut frekwencji między rozgrywkami (odchylenie standardowe, logarytm szans); około 3,5 punktu procentowego"
+ },
+ "zakorzenienie": {
+  "wartosc": 0.6,
+  "opis": "ZAŁOŻENIE: jaka część zdobytego w kampanii poparcia zostaje po wyborach jako stały elektorat"
+ },
+ "rozlam": {
+  "wartosc": 0.05,
+  "opis": "ZAŁOŻENIE: szansa na miesiąc, że w partii, która straciła ponad jedną trzecią poparcia, dojdzie do rozłamu"
+ },
+ "lojalnoscKlubu": {
+  "wartosc": 74,
+  "opis": "ZAŁOŻENIE: przeciętna lojalność posła wobec klubu, 0-100; dobrana do zgodności głosowań z sejm_dyscyplina.csv"
  }
 }

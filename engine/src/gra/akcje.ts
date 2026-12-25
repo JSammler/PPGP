@@ -1,6 +1,6 @@
 /** Działania partii. Gracz i komputer korzystają z tych samych funkcji, kosztów i ograniczeń. */
 import { normalna, strumien } from '../losowosc.ts';
-import { ordynacjaTypu, regula } from '../reguly.ts';
+import { regula } from '../reguly.ts';
 import { dodajWplyw, faza, zmienOcene } from './skutki.ts';
 import { badanieWewnetrzne, srednia } from './sondazeGry.ts';
 import { CECHY, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type StanGry, type Swiat } from './stan.ts';
@@ -20,7 +20,7 @@ export function limitWydatkow(w: Swiat, s: StanGry): number {
 
 /** null = można; tekst = dlaczego nie. */
 export function przeszkoda(w: Swiat, s: StanGry, p: Partia, a: Akcja): string | null {
-  if (faza(s) === 'po') return 'Kampania się skończyła.';
+  if (faza(s) === 'po') return 'Trwa noc wyborcza.';
   if (p.dni < a.dni) return `Lider ma już tylko ${Math.max(0, p.dni)} dni w tej turze.`;
   if (p.sztab < a.sztab) return 'Sztab nie ma już wolnych rąk w tym tygodniu.';
   if (a.koszt > 0 && p.kasa < a.koszt) return 'Za mało pieniędzy.';
@@ -36,12 +36,12 @@ export function przeszkoda(w: Swiat, s: StanGry, p: Partia, a: Akcja): string | 
 export const podpisyZAkcji = (w: Swiat, p: Partia): number => w.t.parametry.podpisyAkcja + w.t.parametry.podpisyStruktury * wielkoscStruktur(p);
 
 /** Ile podpisów potrzebuje lista w jednym okręgu. */
-export const progPodpisow = (w: Swiat, s: StanGry): number => ordynacjaTypu(w.t.reguly, w.t.kraj.listy, s.data, 'listy-w-okregach').podpisy.liczba;
+export const progPodpisow = (w: Swiat, s: StanGry): number => w.ordynacjaList(s).podpisy.liczba;
 
 export function dodajPodpisy(w: Swiat, s: StanGry, p: Partia, ile: number): void {
   // Najpierw tam, gdzie są ludzie: proporcjonalnie do wielkości okręgu i struktur, z pominięciem okręgów, które mają już zapas
   const cel = progPodpisow(w, s) * 1.12;
-  const wagi = [...w.okregi].map(([o, mandaty]) => {
+  const wagi = [...w.okregi(s)].map(([o, mandaty]) => {
     const woj = w.t.model.jednostki.find((j) => j.okreg === o && j.woj)!.woj;
     return [o, (p.podpisy[o] ?? 0) >= cel ? 0 : mandaty * (8 + p.struktury[woj]!)] as const;
   });

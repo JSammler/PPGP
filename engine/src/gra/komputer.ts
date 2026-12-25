@@ -2,11 +2,14 @@
 import { strumien } from '../losowosc.ts';
 import { progPodpisow, przeszkoda, wykonaj } from './akcje.ts';
 import { ocenPropozycje, podpisz, przeszkodaPorozumienia, tydzienKoncaListy } from './kampania.ts';
+import { powolajSledcza } from './kadencja.ts';
+import { mandaty } from './osoby.ts';
 import { dniDoWyborow, faza, najblizszyRywal } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
-import { grajace, znajdz, type Partia, type StanGry, type Swiat } from './stan.ts';
-import { programyRzadu, uruchomProgram } from './rzad.ts';
+import { grajace, partia, znajdz, type Partia, type StanGry, type Swiat } from './stan.ts';
+import { nieufnoscMinistra, postulatyPartii, programyRzadu, uruchomProgram } from './rzad.ts';
+import { obowiazuje, ocenaDruku, przeszkodaProjektu, szefRzadu, wniesProjekt } from './ustawy.ts';
 
 /** Skłonności stylu: mnożniki zainteresowania działaniem. */
 const STYLE: Record<string, Record<string, number>> = {
@@ -17,13 +20,13 @@ const STYLE: Record<string, Record<string, number>> = {
   radykalny: { internet: 1.6, atak: 1.5, objazd: 1.2 },
 };
 
-export function ruchKomputera(w: Swiat, s: StanGry, p: Partia): void {
+export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: { chec: Readonly<Record<string, number>>; budzet: number }): void {
   const los = strumien(s.ziarno, `komputer/${s.tydzien}/${p.id}`);
   const kampania = faza(s) === 'kampania';
   const dni = dniDoWyborow(s);
   // Oszczędza na kampanię, a w kampanii rozkłada pieniądze na pozostałe tygodnie
   const doWydania = kampania ? p.kasa / Math.max(1, dni / 7) * 1.4 : Math.max(0, p.kasa - 1_200_000) * 0.035 + 130_000;
-  let zostalo = Math.min(p.kasa, doWydania);
+  let zostalo = zlecenie ? zlecenie.budzet : Math.min(p.kasa, doWydania);
   const wagaWoj = w.t.swiat.wojewodztwa.map((v) => {
     const ludzie = w.jednostkiWoj.get(v.id)!.reduce((a, d) => a + s.ludnosc.uprawnieni[d]!, 0);
     return ludzie * (20 + p.struktury[v.id]!);
@@ -60,10 +63,12 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia): void {
       default: return 0;
     }
   };
-  const styl = STYLE[p.styl] ?? {};
+  // Sztab gracza bierze wagi z planu, ale podpisów i mobilizacji pilnuje tylko wtedy, gdy mają sens
+  const zPlanu = (id: string): number => ((id === 'podpisy' || id === 'mobilizacja') && chec(id) === 0 ? 0 : zlecenie!.chec[id] ?? 0);
+  const styl = zlecenie ? {} : STYLE[p.styl] ?? {};
   for (let krok = 0; krok < 8; krok++) {
-    const mozliwe = w.t.akcje.filter((a) => a.koszt <= Math.max(zostalo, a.id === 'podpisy' ? p.kasa : 0) && przeszkoda(w, s, p, a) === null)
-      .map((a) => [chec(a.id) * (styl[a.id] ?? 1) * (0.4 + 1.2 * los.ulamek()), a] as const).filter(([v]) => v > 0.15).sort((a, b) => b[0] - a[0]);
+    const mozliwe = w.t.akcje.filter((a) => (!zlecenie || a.dni === 0) && a.koszt <= Math.max(zostalo, a.id === 'podpisy' ? p.kasa : 0) && przeszkoda(w, s, p, a) === null)
+      .map((a) => [(zlecenie ? zPlanu(a.id) : chec(a.id)) * (styl[a.id] ?? 1) * (0.4 + 1.2 * los.ulamek()), a] as const).filter(([v]) => v > 0.15).sort((a, b) => b[0] - a[0]);
     const a = mozliwe[0]?.[1];
     if (!a) break;
     const cel = a.cel && a.cel in cele ? cele[a.cel as keyof typeof cele]() : undefined;
@@ -74,8 +79,8 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia): void {
   if (p.id !== s.gracz) szukajPartnera(w, s, p, los.ulamek());
 }
 export function brakPodpisow(w: Swiat, s: StanGry, p: Partia): boolean {
-  const mam = [...w.okregi.keys()].filter((o) => (p.podpisy[o] ?? 0) >= progPodpisow(w, s)).length;
-  return mam < w.okregi.size;
+  const mam = [...w.okregi(s).keys()].filter((o) => (p.podpisy[o] ?? 0) >= progPodpisow(w, s)).length;
+  return mam < w.okregi(s).size;
 }
 
 /** Partie zagrożone progiem szukają wspólnej listy, zanim minie termin zawiadomienia o komitecie. */
@@ -94,16 +99,67 @@ function szukajPartnera(w: Swiat, s: StanGry, p: Partia, u: number): void {
   }
 }
 
-/** Rząd prowadzony przez komputer co kilka tygodni uruchamia program odpowiadający na najgłośniejszy problem. */
-export function ruchRzadu(w: Swiat, s: StanGry, premier: string): void {
-  if (s.tydzien % 6 !== 3) return;
-  const los = strumien(s.ziarno, `rzad/${s.tydzien}`);
-  const wybor = programyRzadu(w, s, premier).filter((x) => x.przeszkoda === null)
-    .map((x) => {
+/** Stałe zlecenie dla sztabu gracza: tylko zadania, które nie zabierają czasu lidera, w granicach tygodniowego budżetu. */
+export function ruchSztabu(w: Swiat, s: StanGry): void {
+  const plan = w.t.plany.find((x) => x.id === s.plan.id);
+  const p = partia(s, s.gracz);
+  if (!plan || !Object.keys(plan.chec).length || faza(s) === 'po') return;
+  ruchKomputera(w, s, p, { chec: plan.chec, budzet: Math.min(s.plan.budzet, Math.max(0, p.kasa)) });
+}
+
+/** Projekty partii komputerowych: rząd realizuje umowę i odpowiada na problemy, opozycja pokazuje własny program. */
+export function ruchParlamentu(w: Swiat, s: StanGry): void {
+  if (faza(s) === 'po') return;
+  const m = mandaty(s, 0);
+  const szef = szefRzadu(s);
+  const los = strumien(s.ziarno, `parlament/${s.tydzien}`);
+  const kampania = faza(s) === 'kampania';
+  if (szef && szef !== s.gracz && s.rzad.udzial[szef] && !s.rzad.ustepuje && s.tydzien % (kampania ? 8 : 4) === 3) {
+    // Szef rządu nie zapomina o projektach koalicjantów
+    const kolej = Object.keys(s.rzad.udzial).filter((p) => p !== s.gracz);
+    const kto = los.ulamek() < 0.6 ? szef : kolej[los.calkowita(kolej.length)]!;
+    const wybor = programyRzadu(w, s, kto).filter((x) => x.przeszkoda === null).map((x) => {
       const d = znajdz(w.t.programy, x.id, 'program');
       const pr = s.spoleczenstwo.problemy[d.problem]!;
-      const roznica = Math.abs(d.kierunek - s.nastroje.pozycje[premier]![w.t.model.osie.indexOf(d.os)]!);
-      return [(pr.uwaga * pr.poziom) / 900 - 0.8 * roznica - Math.max(0, d.kosztMld) / 9 + 1.5 * los.ulamek(), x.id] as const;
+      const o = ocenaDruku(w, s, { rodzaj: 'program', tresc: [x.id], skala: 1, kto, tryb: 'poselski' }, kto).wynik - 3;
+      return [(pr.uwaga * pr.poziom) / 1500 + 0.9 * o + (s.rzad.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.8 : 0) - Math.max(0, d.kosztMld) / 14 - 0.5 * x.przeciw.length + 1.4 * los.ulamek(), x.id] as const;
     }).sort((a, b) => b[0] - a[0])[0];
-  if (wybor && wybor[0] > 0) uruchomProgram(w, s, premier, wybor[1]);
+    if (wybor && wybor[0] > 0) uruchomProgram(w, s, kto, wybor[1]);
+  }
+  if (kampania && dniDoWyborow(s) < 60) return;
+  for (const p of grajace(w, s)) {
+    if (p.id === s.gracz) continue;
+    const u = strumien(s.ziarno, `projekt/${s.tydzien}/${p.id}`);
+    const wRzadzie = !!s.rzad.udzial[p.id];
+    if (u.ulamek() < (wRzadzie ? 0.02 : 0.055)) {
+      const program = postulatyPartii(w, s, p.id, 6)[u.calkowita(6)];
+      if (program && znajdz(w.t.programy, program, 'program').tryb === 'ustawa') {
+        const poselski = wniesProjekt(w, s, p.id, { rodzaj: 'program', tresc: [program], tryb: 'poselski' });
+        if (!poselski.ok && !m[p.id] && u.ulamek() < 0.15) wniesProjekt(w, s, p.id, { rodzaj: 'program', tresc: [program], tryb: 'obywatelski' });
+      }
+    } else if (u.ulamek() < 0.007) uchylCudze(w, s, p.id);
+    else if (u.ulamek() < 0.008) zmienZasady(w, s, p.id, u.ulamek());
+    else if (!wRzadzie && !kampania && u.ulamek() < 0.012 && !s.rzad.ustepuje) {
+      const naj = Object.keys(s.rzad.ministrowie).map((r) => [znajdz(w.t.resorty, r, 'resort').problemy.reduce((a, q) => a + s.spoleczenstwo.problemy[q]!.poziom - znajdz(w.t.problemy, q, 'problem').start, 0) + 6 * u.ulamek(), r] as const).sort((a, b) => b[0] - a[0])[0];
+      if (naj) nieufnoscMinistra(w, s, p.id, naj[1]);
+    } else if (wRzadzie && p.id === szef && !kampania && !s.parlament.sledcza && s.tydzien - s.rzad.od < 60 && s.parlament.kadencja > w.t.kraj.kadencja && u.ulamek() < 0.03) {
+      const cel = grajace(w, s).filter((q) => !s.rzad.udzial[q.id] && m[q.id] && (p.relacje[q.id] ?? 0) < -15).sort((a, b) => m[b.id]! - m[a.id]!)[0];
+      if (cel) powolajSledcza(w, s, p.id, cel.id, w.t.problemy[u.calkowita(w.t.problemy.length)]!.id);
+    }
+  }
+}
+/** Rządzący cofają ustawy poprzedników, które im najbardziej przeszkadzają. */
+function uchylCudze(w: Swiat, s: StanGry, id: string): void {
+  const x = s.rzad.programy.map((t) => [ocenaDruku(w, s, { rodzaj: 'uchylenie', tresc: [t.id], skala: 1, kto: id, tryb: 'obywatelski' }, id).wynik, t.id] as const).sort((a, b) => b[0] - a[0])[0];
+  if (x && x[0] > 3.6) wniesProjekt(w, s, id, { rodzaj: 'uchylenie', tresc: [x[1]], tryb: s.rzad.udzial[id] ? 'rzadowy' : 'poselski' });
+}
+/** Zmiana ustroju: gdy jest korzystna i ma szanse, a czasem tylko po to, żeby pokazać program. */
+function zmienZasady(w: Swiat, s: StanGry, id: string, u: number): void {
+  const wybor = w.t.ustroj.filter((z) => !obowiazuje(w, s, z)).map((z) => {
+    const rodzaj = z.droga === 'ustawa' ? 'ustroj' as const : 'konstytucja' as const;
+    const p = { rodzaj, tresc: [z.id], tryb: 'poselski' as const };
+    return [ocenaDruku(w, s, { ...p, skala: 1, kto: id }, id).wynik - 3 + (przeszkodaProjektu(w, s, id, p) === null ? 0 : -99), p] as const;
+  }).filter(([x]) => x > 0.9).sort((a, b) => b[0] - a[0]);
+  const x = wybor[Math.floor(u * Math.min(4, wybor.length))];
+  if (x) wniesProjekt(w, s, id, x[1]);
 }

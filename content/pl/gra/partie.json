@@ -12,7 +12,8 @@
    "kasa": 23875901,
    "subwencja": 23875901,
    "styl": "wyrachowany",
-   "klub": "KO"
+   "klub": "KO",
+   "rok": 2001
   },
   {
    "id": "pis",
@@ -25,7 +26,8 @@
    "kasa": 13403863,
    "subwencja": 13403863,
    "styl": "ofensywny",
-   "klub": "PiS"
+   "klub": "PiS",
+   "rok": 2001
   },
   {
    "id": "konfederacja",
@@ -38,7 +40,8 @@
    "kasa": 8320202,
    "subwencja": 8320202,
    "styl": "internetowy",
-   "klub": "Konfederacja"
+   "klub": "Konfederacja",
+   "rok": 2018
   },
   {
    "id": "kkp",
@@ -51,7 +54,8 @@
    "kasa": 3000000,
    "subwencja": 0,
    "styl": "radykalny",
-   "klub": "Konfederacja_KP"
+   "klub": "Konfederacja_KP",
+   "rok": 2019
   },
   {
    "id": "lewica",
@@ -64,7 +68,8 @@
    "kasa": 9822680,
    "subwencja": 9822680,
    "styl": "wyrachowany",
-   "klub": "Lewica"
+   "klub": "Lewica",
+   "rok": 1999
   },
   {
    "id": "razem",
@@ -77,7 +82,8 @@
    "kasa": 3000000,
    "subwencja": 0,
    "styl": "internetowy",
-   "klub": "Razem"
+   "klub": "Razem",
+   "rok": 2015
   },
   {
    "id": "rozwoj_plus",
@@ -90,7 +96,8 @@
    "kasa": 3000000,
    "subwencja": 0,
    "styl": "ofensywny",
-   "klub": "RozwojPlus"
+   "klub": "RozwojPlus",
+   "rok": 2026
   },
   {
    "id": "psl",
@@ -103,7 +110,8 @@
    "kasa": 7525362,
    "subwencja": 7525362,
    "styl": "terenowy",
-   "klub": "PSL-TD"
+   "klub": "PSL-TD",
+   "rok": 1990
   },
   {
    "id": "pl2050",
@@ -116,7 +124,8 @@
    "kasa": 7525362,
    "subwencja": 7525362,
    "styl": "wyrachowany",
-   "klub": "Polska2050"
+   "klub": "Polska2050",
+   "rok": 2021
   },
   {
    "id": "inne",
@@ -129,7 +138,8 @@
    "kasa": 0,
    "subwencja": 0,
    "styl": "brak",
-   "klub": ""
+   "klub": "",
+   "rok": 0
   }
  ]
 }

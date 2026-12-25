@@ -1,0 +1,177 @@
+[
+ {
+  "id": "finanse",
+  "nazwa": "Ministerstwo Finansów i Gospodarki",
+  "minister": "finansów i gospodarki",
+  "problemy": [
+   "finanse",
+   "ceny"
+  ],
+  "waga": 3
+ },
+ {
+  "id": "wewnetrzne",
+  "nazwa": "Ministerstwo Spraw Wewnętrznych i Administracji",
+  "minister": "spraw wewnętrznych",
+  "problemy": [
+   "bezpieczenstwo_wew",
+   "migracja"
+  ],
+  "waga": 3
+ },
+ {
+  "id": "obrona",
+  "nazwa": "Ministerstwo Obrony Narodowej",
+  "minister": "obrony narodowej",
+  "problemy": [
+   "obronnosc"
+  ],
+  "waga": 3
+ },
+ {
+  "id": "zagraniczne",
+  "nazwa": "Ministerstwo Spraw Zagranicznych",
+  "minister": "spraw zagranicznych",
+  "problemy": [
+   "obronnosc"
+  ],
+  "waga": 3
+ },
+ {
+  "id": "sprawiedliwosc",
+  "nazwa": "Ministerstwo Sprawiedliwości",
+  "minister": "sprawiedliwości",
+  "problemy": [
+   "zaufanie_panstwa"
+  ],
+  "waga": 3
+ },
+ {
+  "id": "zdrowie",
+  "nazwa": "Ministerstwo Zdrowia",
+  "minister": "zdrowia",
+  "problemy": [
+   "zdrowie"
+  ],
+  "waga": 2
+ },
+ {
+  "id": "edukacja",
+  "nazwa": "Ministerstwo Edukacji",
+  "minister": "edukacji",
+  "problemy": [
+   "edukacja"
+  ],
+  "waga": 2
+ },
+ {
+  "id": "rodzina",
+  "nazwa": "Ministerstwo Rodziny, Pracy i Polityki Społecznej",
+  "minister": "rodziny i pracy",
+  "problemy": [
+   "praca",
+   "demografia"
+  ],
+  "waga": 2
+ },
+ {
+  "id": "infrastruktura",
+  "nazwa": "Ministerstwo Infrastruktury",
+  "minister": "infrastruktury",
+  "problemy": [
+   "transport"
+  ],
+  "waga": 2
+ },
+ {
+  "id": "rolnictwo",
+  "nazwa": "Ministerstwo Rolnictwa i Rozwoju Wsi",
+  "minister": "rolnictwa",
+  "problemy": [
+   "rolnictwo"
+  ],
+  "waga": 2
+ },
+ {
+  "id": "klimat",
+  "nazwa": "Ministerstwo Klimatu i Środowiska",
+  "minister": "klimatu i środowiska",
+  "problemy": [
+   "srodowisko"
+  ],
+  "waga": 2
+ },
+ {
+  "id": "energia",
+  "nazwa": "Ministerstwo Energii",
+  "minister": "energii",
+  "problemy": [
+   "energia"
+  ],
+  "waga": 2
+ },
+ {
+  "id": "aktywa",
+  "nazwa": "Ministerstwo Aktywów Państwowych",
+  "minister": "aktywów państwowych",
+  "problemy": [
+   "zaufanie_panstwa"
+  ],
+  "waga": 2
+ },
+ {
+  "id": "cyfryzacja",
+  "nazwa": "Ministerstwo Cyfryzacji",
+  "minister": "cyfryzacji",
+  "problemy": [
+   "technologia"
+  ],
+  "waga": 1
+ },
+ {
+  "id": "rozwoj",
+  "nazwa": "Ministerstwo Rozwoju i Technologii",
+  "minister": "rozwoju i technologii",
+  "problemy": [
+   "mieszkania"
+  ],
+  "waga": 2
+ },
+ {
+  "id": "fundusze",
+  "nazwa": "Ministerstwo Funduszy i Polityki Regionalnej",
+  "minister": "funduszy i polityki regionalnej",
+  "problemy": [
+   "transport"
+  ],
+  "waga": 1
+ },
+ {
+  "id": "nauka",
+  "nazwa": "Ministerstwo Nauki i Szkolnictwa Wyższego",
+  "minister": "nauki",
+  "problemy": [
+   "technologia",
+   "edukacja"
+  ],
+  "waga": 1
+ },
+ {
+  "id": "kultura",
+  "nazwa": "Ministerstwo Kultury i Dziedzictwa Narodowego",
+  "minister": "kultury",
+  "problemy": [
+   "edukacja"
+  ],
+  "waga": 1
+ },
+ {
+  "id": "sport",
+  "nazwa": "Ministerstwo Sportu i Turystyki",
+  "minister": "sportu i turystyki",
+  "problemy": [
+   "zdrowie"
+  ],
+  "waga": 1
+ }
+]

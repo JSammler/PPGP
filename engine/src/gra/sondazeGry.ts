@@ -6,12 +6,13 @@ import { naLogarytm, przeprowadzSondaz, sredniaSondazy, type Sondaz } from '../s
 import { nastrojeZeStanu } from './spoleczenstwo.ts';
 import type { StanGry, Swiat } from './stan.ts';
 
-const pamiec = new WeakMap<readonly Sondaz[], Record<string, number>>();
+const pamiec = new WeakMap<readonly Sondaz[], { tydzien: number; x: Record<string, number> }>();
 /** Średnia sondaży; partii, której nikt jeszcze nie badał, brak albo ma zero. */
 export function srednia(w: Swiat, s: StanGry): Record<string, number> {
-  let x = pamiec.get(s.sondaze);
-  if (!x) pamiec.set(s.sondaze, (x = sredniaSondazy(w.model(s), s.sondaze, s.tydzien) ?? {}));
-  return x;
+  // Waga sondażu spada z wiekiem, więc średnia zmienia się co tydzień także bez nowych badań
+  let p = pamiec.get(s.sondaze);
+  if (p?.tydzien !== s.tydzien) pamiec.set(s.sondaze, (p = { tydzien: s.tydzien, x: sredniaSondazy(w.model(s), s.sondaze, s.tydzien) ?? {} }));
+  return p.x;
 }
 
 export const prawdziwePoparcie = (w: Swiat, s: StanGry, n: Nastroje = nastrojeZeStanu(w, s)): Poparcie => {

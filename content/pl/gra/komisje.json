@@ -1,0 +1,344 @@
+[
+ {
+  "id": "asw",
+  "izba": 0,
+  "nazwa": "Komisja Administracji i Spraw Wewnętrznych",
+  "problemy": [
+   "bezpieczenstwo_wew",
+   "migracja"
+  ]
+ },
+ {
+  "id": "cnt",
+  "izba": 0,
+  "nazwa": "Komisja Cyfryzacji, Innowacyjności i Nowoczesnych Technologii",
+  "problemy": [
+   "technologia"
+  ]
+ },
+ {
+  "id": "der",
+  "izba": 0,
+  "nazwa": "Komisja do Spraw Deregulacji",
+  "problemy": []
+ },
+ {
+  "id": "dim",
+  "izba": 0,
+  "nazwa": "Komisja do Spraw Dzieci i Młodzieży",
+  "problemy": []
+ },
+ {
+  "id": "enm",
+  "izba": 0,
+  "nazwa": "Komisja Edukacji i Nauki",
+  "problemy": [
+   "edukacja"
+  ]
+ },
+ {
+  "id": "eps",
+  "izba": 0,
+  "nazwa": "Komisja Etyki Poselskiej",
+  "problemy": []
+ },
+ {
+  "id": "esk",
+  "izba": 0,
+  "nazwa": "Komisja do Spraw Energii, Klimatu i Aktywów Państwowych",
+  "problemy": [
+   "energia"
+  ]
+ },
+ {
+  "id": "fpb",
+  "izba": 0,
+  "nazwa": "Komisja Finansów Publicznych",
+  "problemy": [
+   "finanse"
+  ]
+ },
+ {
+  "id": "gmz",
+  "izba": 0,
+  "nazwa": "Komisja Gospodarki Morskiej i Żeglugi Śródlądowej",
+  "problemy": []
+ },
+ {
+  "id": "gor",
+  "izba": 0,
+  "nazwa": "Komisja Gospodarki i Rozwoju",
+  "problemy": [
+   "ceny",
+   "mieszkania"
+  ]
+ },
+ {
+  "id": "inf",
+  "izba": 0,
+  "nazwa": "Komisja Infrastruktury",
+  "problemy": [
+   "transport"
+  ]
+ },
+ {
+  "id": "kfs",
+  "izba": 0,
+  "nazwa": "Komisja Kultury Fizycznej, Sportu i Turystyki",
+  "problemy": []
+ },
+ {
+  "id": "kop",
+  "izba": 0,
+  "nazwa": "Komisja do Spraw Kontroli Państwowej",
+  "problemy": []
+ },
+ {
+  "id": "ksp",
+  "izba": 0,
+  "nazwa": "Komisja Kultury, Dziedzictwa Narodowego i Środków Przekazu",
+  "problemy": []
+ },
+ {
+  "id": "kss",
+  "izba": 0,
+  "nazwa": "Komisja do Spraw Służb Specjalnych",
+  "problemy": []
+ },
+ {
+  "id": "lpg",
+  "izba": 0,
+  "nazwa": "Komisja Łączności z Polakami za Granicą",
+  "problemy": []
+ },
+ {
+  "id": "mne",
+  "izba": 0,
+  "nazwa": "Komisja Mniejszości Narodowych i Etnicznych",
+  "problemy": []
+ },
+ {
+  "id": "obn",
+  "izba": 0,
+  "nazwa": "Komisja Obrony Narodowej",
+  "problemy": [
+   "obronnosc"
+  ]
+ },
+ {
+  "id": "odk",
+  "izba": 0,
+  "nazwa": "Komisja Odpowiedzialności Konstytucyjnej",
+  "problemy": []
+ },
+ {
+  "id": "osz",
+  "izba": 0,
+  "nazwa": "Komisja Ochrony Środowiska, Zasobów Naturalnych i Leśnictwa",
+  "problemy": [
+   "srodowisko"
+  ]
+ },
+ {
+  "id": "pet",
+  "izba": 0,
+  "nazwa": "Komisja do Spraw Petycji",
+  "problemy": []
+ },
+ {
+  "id": "psn",
+  "izba": 0,
+  "nazwa": "Komisja Polityki Senioralnej",
+  "problemy": []
+ },
+ {
+  "id": "psr",
+  "izba": 0,
+  "nazwa": "Komisja Polityki Społecznej i Rodziny",
+  "problemy": [
+   "praca",
+   "demografia"
+  ]
+ },
+ {
+  "id": "rrw",
+  "izba": 0,
+  "nazwa": "Komisja Rolnictwa i Rozwoju Wsi",
+  "problemy": [
+   "rolnictwo"
+  ]
+ },
+ {
+  "id": "rsp",
+  "izba": 0,
+  "nazwa": "Komisja Regulaminowa, Spraw Poselskich i Immunitetowych",
+  "problemy": []
+ },
+ {
+  "id": "spc",
+  "izba": 0,
+  "nazwa": "Komisja Sprawiedliwości i Praw Człowieka",
+  "problemy": [
+   "zaufanie_panstwa"
+  ]
+ },
+ {
+  "id": "str",
+  "izba": 0,
+  "nazwa": "Komisja Samorządu Terytorialnego i Polityki Regionalnej",
+  "problemy": []
+ },
+ {
+  "id": "sue",
+  "izba": 0,
+  "nazwa": "Komisja do Spraw Unii Europejskiej",
+  "problemy": []
+ },
+ {
+  "id": "sza",
+  "izba": 0,
+  "nazwa": "Komisja Spraw Zagranicznych",
+  "problemy": []
+ },
+ {
+  "id": "ust",
+  "izba": 0,
+  "nazwa": "Komisja Ustawodawcza",
+  "problemy": [
+   "ustroj"
+  ]
+ },
+ {
+  "id": "zdr",
+  "izba": 0,
+  "nazwa": "Komisja Zdrowia",
+  "problemy": [
+   "zdrowie"
+  ]
+ },
+ {
+  "id": "s-bud",
+  "izba": 1,
+  "nazwa": "Komisja Budżetu i Finansów Publicznych",
+  "problemy": [
+   "finanse",
+   "ceny"
+  ]
+ },
+ {
+  "id": "s-gos",
+  "izba": 1,
+  "nazwa": "Komisja Gospodarki Narodowej i Innowacyjności",
+  "problemy": [
+   "mieszkania",
+   "technologia"
+  ]
+ },
+ {
+  "id": "s-inf",
+  "izba": 1,
+  "nazwa": "Komisja Infrastruktury",
+  "problemy": [
+   "transport"
+  ]
+ },
+ {
+  "id": "s-kli",
+  "izba": 1,
+  "nazwa": "Komisja Klimatu i Środowiska",
+  "problemy": [
+   "srodowisko",
+   "energia"
+  ]
+ },
+ {
+  "id": "s-kul",
+  "izba": 1,
+  "nazwa": "Komisja Kultury i Środków Przekazu",
+  "problemy": []
+ },
+ {
+  "id": "s-edu",
+  "izba": 1,
+  "nazwa": "Komisja Edukacji, Nauki i Sportu",
+  "problemy": [
+   "edukacja"
+  ]
+ },
+ {
+  "id": "s-obr",
+  "izba": 1,
+  "nazwa": "Komisja Obrony Narodowej",
+  "problemy": [
+   "obronnosc"
+  ]
+ },
+ {
+  "id": "s-pra",
+  "izba": 1,
+  "nazwa": "Komisja Praw Człowieka i Praworządności",
+  "problemy": [
+   "migracja",
+   "bezpieczenstwo_wew"
+  ]
+ },
+ {
+  "id": "s-reg",
+  "izba": 1,
+  "nazwa": "Komisja Regulaminowa, Etyki i Spraw Senatorskich",
+  "problemy": []
+ },
+ {
+  "id": "s-rod",
+  "izba": 1,
+  "nazwa": "Komisja Rodziny, Polityki Senioralnej i Społecznej",
+  "problemy": [
+   "praca",
+   "demografia"
+  ]
+ },
+ {
+  "id": "s-rol",
+  "izba": 1,
+  "nazwa": "Komisja Rolnictwa i Rozwoju Wsi",
+  "problemy": [
+   "rolnictwo"
+  ]
+ },
+ {
+  "id": "s-sam",
+  "izba": 1,
+  "nazwa": "Komisja Samorządu Terytorialnego i Administracji Państwowej",
+  "problemy": [
+   "zaufanie_panstwa"
+  ]
+ },
+ {
+  "id": "s-ue",
+  "izba": 1,
+  "nazwa": "Komisja Spraw Zagranicznych i Unii Europejskiej",
+  "problemy": []
+ },
+ {
+  "id": "s-pet",
+  "izba": 1,
+  "nazwa": "Komisja Petycji",
+  "problemy": []
+ },
+ {
+  "id": "s-ust",
+  "izba": 1,
+  "nazwa": "Komisja Ustawodawcza",
+  "problemy": [
+   "ustroj"
+  ]
+ },
+ {
+  "id": "s-zdr",
+  "izba": 1,
+  "nazwa": "Komisja Zdrowia",
+  "problemy": [
+   "zdrowie"
+  ]
+ }
+]
