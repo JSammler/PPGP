@@ -16,11 +16,30 @@ function rozstaw(razem: number) {
   const odstep = razem < 45 ? 44 : Math.min(60, 330 / Math.max(1, rzedy - 1));
   const pr = Array.from({ length: rzedy }, (_, i) => (razem < 45 ? 95 + 14 * Math.max(0, 4 - rzedy) : 165) + i * odstep);
   const suma = pr.reduce((a, b) => a + b, 0);
-  const m = pr.flatMap((r) => { const n = Math.max(2, Math.round((razem * r) / suma)); return Array.from({ length: n }, (_, k) => ({ r, a: Math.PI * (k / (n - 1)) })); });
-  // Zaokrąglenia: brakujące miejsca dokładamy w ostatnim rzędzie, nadmiarowe odejmujemy
-  while (m.length < razem) { const n = m.filter((x) => x.r === pr.at(-1)).length; m.push({ r: pr.at(-1)!, a: (Math.PI * (m.length % n + 0.5)) / (n - 1) }); }
-  m.length = razem;
+  // Miejsca w rzędach z zaokrągleniem narastającym, żeby suma zgadzała się co do jednego
+  let [narasta, dane] = [0, 0];
+  const m = pr.flatMap((r) => { narasta += (razem * r) / suma; const n = Math.round(narasta) - dane; dane += n; return Array.from({ length: n }, (_, k) => ({ r, a: n > 1 ? Math.PI * (k / (n - 1)) : Math.PI / 2 })); });
   return { miejsca: m.sort((x, y) => y.a - x.a || x.r - y.r).map(({ r, a }): [number, number] => [r * Math.cos(a), r * Math.sin(a)]), promien: Math.min(16, odstep * 0.36, ((suma * Math.PI) / razem) * 0.43), dol: pr.at(-1)! };
+}
+/** Komisja: wszyscy wokół jednego długiego stołu, kluby obok siebie. */
+const STOL = { r: 66, brzeg: 27, odstep: 42 };
+function przyStole(ile: number) {
+  const { r } = STOL;
+  // Małe komisje siedzą luźniej, żeby stół zawsze był podłużny
+  const prosta = Math.max(130, (ile * STOL.odstep - 2 * Math.PI * r) / 2);
+  const obwod = 2 * prosta + 2 * Math.PI * r;
+  const miejsca = Array.from({ length: ile }, (_, i): [number, number] => {
+    // Od lewego końca stołu, górnym bokiem w prawo i dolnym z powrotem
+    let d = (i * obwod) / ile;
+    const luk = (Math.PI / 2) * r;
+    if (d < luk) return [-prosta / 2 - r * Math.cos(d / r), -r * Math.sin(d / r)];
+    if ((d -= luk) < prosta) return [-prosta / 2 + d, -r];
+    if ((d -= prosta) < 2 * luk) return [prosta / 2 + r * Math.sin(d / r), -r * Math.cos(d / r)];
+    if ((d -= 2 * luk) < prosta) return [prosta / 2 - d, r];
+    d -= prosta;
+    return [-prosta / 2 - r * Math.sin(d / r), r * Math.cos(d / r)];
+  });
+  return { miejsca, promien: 15, dol: r, szer: prosta / 2 + r, stol: { w: prosta + 2 * (r - STOL.brzeg), h: 2 * (r - STOL.brzeg) } };
 }
 interface Postac { id: string; nazwa: string; partia: string; rola: string; litera: string; x: number; y: number; r: number; glosuje: boolean }
 /** Stała kolejność zapalania się głosów: każdy naciska przycisk w swoim tempie. */
@@ -29,13 +48,13 @@ export const tempo = (id: string): number => { let h = 2166136261; for (let i = 
 export interface DaneSali { ludzie: readonly Miejsce[]; razem: number; nazwa: string; /** Prezydium, rząd i galeria; komisja obraduje bez nich. */ izba: 0 | 1 | null; glosy: Record<string, string> | null; kandydaci?: readonly { nazwa: string; partia: string }[] | undefined; /** Jaka część głosów już się zapaliła, 0-1. */ ujawnione?: number; mowca?: { nazwa: string; partia: string } | null }
 /**
  * Sala od strony ław poselskich: u góry galeria z głową państwa, pod nią prezydium z marszałkiem, niżej mównica,
- * a po jej lewej stronie ławy rządowe. Kto siedzi w prezydium albo w rządzie, ma puste miejsce w swoim klubie.
+ * a po jej lewej stronie ławy rządowe. Kto siedzi w prezydium albo w rządzie, nie zajmuje już fotela w ławach.
+ * Członkowie drugiej izby w rządzie siedzą na posiedzeniu tej izby na swoich zwykłych miejscach.
  */
 export function Lawy({ ludzie, razem, glosy, kandydaci, nazwa, izba, ujawnione = 1, mowca }: DaneSali) {
   const { osoba, v } = uzyjGry();
   const partia = uzyjPartii();
   const [kto, ustaw] = useState<string | null>(null);
-  const { miejsca, promien: r, dol } = useMemo(() => rozstaw(Math.max(razem, ludzie.length)), [razem, ludzie.length]);
   const P = v.panstwo;
   const { postacie, galeria } = useMemo(() => {
     if (izba === null) return { postacie: [] as Postac[], galeria: [] as Postac[] };
@@ -46,7 +65,7 @@ export function Lawy({ ludzie, razem, glosy, kandydaci, nazwa, izba, ujawnione =
     // Dwoje sekretarzy obrad z dwóch największych klubów
     const zwykli = [...new Set(ludzie.map((x) => x.partia))].slice(0, 2).map((p) => ludzie.filter((x) => x.partia === p && !x.znaki.length).at(-1)).filter((x) => !!x);
     zwykli.forEach((x, i) => l.push({ id: x.id, nazwa: x.nazwa, partia: x.partia, rola: 'sekretarz obrad', litera: '', x: i ? 54 : -54, y: -112, r: 13, glosuje: true }));
-    const rzad = [...(P.szef ? [{ ...P.szef, rola: 'szef rządu', litera: 'P' }] : []), ...P.ministrowie.filter((m) => m.id !== P.szef?.id).map((m) => ({ id: m.id, nazwa: m.nazwa, partia: m.partia, rola: `minister (${m.resort.replace('Ministerstwo ', '')})`, litera: 'R' }))].filter((m) => m.id !== prowadzi?.id);
+    const rzad = [...(P.szef ? [{ ...P.szef, rola: 'szef rządu', litera: 'P' }] : []), ...P.ministrowie.filter((m) => m.id !== P.szef?.id).map((m) => ({ id: m.id, nazwa: m.nazwa, partia: m.partia, rola: `minister (${m.resort.replace('Ministerstwo ', '')})`, litera: 'R' }))].filter((m) => m.id !== prowadzi?.id && !(izba === 1 && naSali.has(m.id)));
     const kol = Math.ceil(rzad.length / 2);
     rzad.forEach((m, i) => l.push({ ...m, x: -148 - (i % kol) * Math.min(34, 340 / Math.max(1, kol - 1)), y: i < kol ? -64 : -100, r: m.litera === 'P' ? 17 : 13, glosuje: naSali.has(m.id) }));
     const g = P.glowa;
@@ -54,13 +73,16 @@ export function Lawy({ ludzie, razem, glosy, kandydaci, nazwa, izba, ujawnione =
     return { postacie: l, galeria: gal };
   }, [izba, ludzie, P]);
   const zajete = useMemo(() => new Set(postacie.map((x) => x.id)), [postacie]);
-  const poId = useMemo(() => new Map(ludzie.map((x, i) => [x.id, { x, i }])), [ludzie]);
+  const wLawach = useMemo(() => ludzie.filter((x) => !zajete.has(x.id)), [ludzie, zajete]);
+  const uklad = useMemo(() => (izba === null ? przyStole(wLawach.length) : { ...rozstaw(wLawach.length), szer: 0, stol: null }), [izba, wLawach.length]);
+  const { miejsca, promien: r, dol, stol } = uklad;
+  const poId = useMemo(() => new Map(wLawach.map((x, i) => [x.id, { x, i }])), [wLawach]);
   const kod = (id: string): string | undefined => (glosy && tempo(id) <= ujawnione ? glosy[id] : undefined);
   const czeka = ujawnione < 1;
   const opisGlosu = (k: string | undefined): string => (k === undefined ? (czeka ? 'jeszcze nie głosuje' : 'nie głosuje') : KODY[k] ?? `głos na: ${kandydaci?.[Number(k)]?.nazwa ?? '?'}`);
-  const gora = izba === null ? -20 : -268;
+  const gora = izba === null ? -dol - r - 14 : -268;
   const wys = dol + r + 14 - gora;
-  const W = izba === null ? Math.max(300, dol + 40) : 512;
+  const W = izba === null ? Math.max(300, uklad.szer + r + 14) : 512;
   const osobaPod = kto === null ? null : postacie.find((x) => x.id === kto) ?? galeria.find((x) => x.id === kto) ?? (() => { const y = poId.get(kto); return y ? { ...y.x, rola: y.x.znaki.map((z) => ZNAKI[z][1]).join(', '), x: miejsca[y.i]![0], y: miejsca[y.i]![1], glosuje: true } : null; })();
   const zdarzenie = (e: { target: EventTarget }): string | null => (e.target as Element).closest('[data-id]')?.getAttribute('data-id') ?? null;
   const znak = (id: string, p: string, x: number, y: number, R: number, litera: string, glosuje: boolean, obrys: boolean) => {
@@ -86,15 +108,15 @@ export function Lawy({ ludzie, razem, glosy, kandydaci, nazwa, izba, ujawnione =
         <path d="M-26 -40 h52 l-8 34 h-36 Z" className="stol" /><text x={36} y={-14} className="podpis-sali">mównica</text>
         {mowca && <circle cx={0} cy={-48} r={15} fill={partia(mowca.partia)?.kolor ?? '#888'} stroke="var(--tekst)" strokeWidth={2} />}
       </g>}
+      {stol && <rect x={-stol.w / 2} y={-stol.h / 2} width={stol.w} height={stol.h} rx={stol.h / 2} className="stol" />}
       {galeria.map((x) => znak(x.id, x.partia, x.x, x.y, x.r, x.litera, false, x.litera !== ''))}
       {postacie.map((x) => znak(x.id, x.partia, x.x, x.y, x.r, x.litera, x.glosuje, true))}
       {miejsca.map(([x, y], i) => {
-        const o = ludzie[i];
-        if (!o || zajete.has(o.id)) return <circle key={`w${i}`} cx={x} cy={y} r={r * 0.6} className="puste" />;
+        const o = wLawach[i]!;
         const z = o.znaki[0];
         return znak(o.id, o.partia, x, y, z ? r * 1.15 : r, z ? ZNAKI[z][0] : '', true, !!z);
       })}
-      <text x={0} y={izba === null ? 40 : 92} textAnchor="middle" className="srodek">{ludzie.length}</text><text x={0} y={izba === null ? 62 : 118} textAnchor="middle" className="podpis-sali">{razem > ludzie.length ? `z ${razem} miejsc` : izba === null ? 'w komisji' : 'miejsc'}</text>
+      <text x={0} y={izba === null ? 6 : 82} textAnchor="middle" className="srodek" style={izba === null ? { fontSize: 30 } : undefined}>{wLawach.length}</text><text x={0} y={izba === null ? 25 : 106} textAnchor="middle" className="podpis-sali" style={izba === null ? { fontSize: 14 } : undefined}>{izba === null ? 'przy stole' : 'w ławach'}</text>{izba !== null && <text x={0} y={126} textAnchor="middle" className="podpis-sali" style={{ fontSize: 16 }}>{`z ${razem} mandatów`}</text>}
     </svg>
     {osobaPod && <div className="dymek-sali" style={{ left: `${Math.max(12, Math.min(88, (100 * (osobaPod.x + W)) / (2 * W)))}%`, top: `${(100 * (osobaPod.y - gora)) / wys}%` }} role="status"><b>{osobaPod.nazwa}</b><span>{osobaPod.partia && <><Kropka kolor={partia(osobaPod.partia)?.kolor ?? '#888'} />{partia(osobaPod.partia)?.skrot ?? ''}</>}{osobaPod.rola && `${osobaPod.partia ? ', ' : ''}${osobaPod.rola}`}</span>{glosy && <span>{osobaPod.glosuje ? opisGlosu(kod(osobaPod.id)) : 'nie ma mandatu w tej izbie'}</span>}</div>}
     <ul className="legenda" aria-label="Legenda">{!glosy ? kluby.map((id) => <li key={id}><Kropka kolor={partia(id)?.kolor ?? '#888'} />{partia(id)?.zbiorcza ? 'niezrzeszeni' : partia(id)?.skrot} <b>{ludzie.filter((x) => x.partia === id).length}</b></li>)
