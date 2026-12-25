@@ -5,15 +5,17 @@ import type { Nastroje } from '../nastroje.ts';
 import type { Los } from '../losowosc.ts';
 import type { Sondaz } from '../sondaze.ts';
 import type { PrzyczynaPelna } from '../nastroje.ts';
+import type { Cecha } from './cechy.ts';
 import type { Linia, Tresc } from './tresc.ts';
 
 export const WERSJA_STANU = 1;
-export const CECHY = ['charyzma', 'kompetencje', 'medialnosc', 'negocjacje', 'uczciwosc', 'odpornosc'] as const;
-export type Cecha = (typeof CECHY)[number];
+export { CECHY, type Cecha } from './cechy.ts';
 export interface Polityk { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
 
 export interface Partia {
   id: string; nazwa: string; skrot: string; kolor: string; linia: string; styl: string; lider: Polityk;
+  /** Nazwa znaku graficznego; interfejs rysuje go sam. */
+  logo?: string;
   /** Powstała w trakcie gry albo tuż przed nią: nie ma historii w danych. */
   nowa: boolean;
   zarejestrowana: boolean;

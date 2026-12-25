@@ -88,6 +88,27 @@ export function zaproponujListe(w: Swiat, s: StanGry, id: string, partner: strin
   podpisz(w, s, id, partner, forma);
   return { ok: true, opis: `${partia(s, partner).nazwa} się zgadza.`, powody: o.powody };
 }
+/** Odpowiedź gracza na propozycję innej partii. */
+export function odpowiedzNaOferte(w: Swiat, s: StanGry, od: string, przyjmij: boolean): Odpowiedz {
+  const o = s.oferty.find((x) => x.od === od);
+  if (!o) return { ok: false, powod: 'Ta propozycja jest już nieaktualna.' };
+  if (!przyjmij) {
+    s.oferty = s.oferty.filter((x) => x !== o);
+    const q = partia(s, od);
+    q.relacje[s.gracz] = ogranicz((q.relacje[s.gracz] ?? 0) - 5, -100, 100);
+    return { ok: true, opis: `${q.nazwa} szuka partnera gdzie indziej.` };
+  }
+  const nie = przeszkodaPorozumienia(w, s, s.gracz, od);
+  if (nie) return { ok: false, powod: nie };
+  podpisz(w, s, s.gracz, od, o.forma);
+  return { ok: true, opis: `Umowa podpisana: ${partia(s, od).nazwa}.` };
+}
+/** Zgoda gracza na wspólnych kandydatów w okręgach jednomandatowych. */
+export function ustawPakt(s: StanGry, zgoda: boolean): Odpowiedz {
+  if (s.wybory.komitety.length) return { ok: false, powod: 'Kandydaci są już zgłoszeni.' };
+  s.wybory.pakt = zgoda;
+  return { ok: true, opis: zgoda ? 'Partia jest gotowa na wspólnych kandydatów.' : 'Partia wystawi własnych kandydatów wszędzie, gdzie zdoła.' };
+}
 /** Wyjście ze wspólnej listy przed terminem zgłoszenia komitetów. */
 export function zerwij(w: Swiat, s: StanGry, id: string): Odpowiedz {
   const k = s.porozumienia.find((x) => x.czlonkowie.includes(id));

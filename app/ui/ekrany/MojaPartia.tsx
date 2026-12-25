@@ -1,0 +1,53 @@
+import { useState } from 'react';
+import { Info, Karta, Liczba, Pasek, Tabela, uzyjGry } from '../czesci.tsx';
+import { CECHA, dataDluga, ile, koszt, liczba, TYGODNIE, zeZnakiem, zl } from '../format.ts';
+import { Mapa, odcien, Skala } from '../Mapa.tsx';
+import { Slupki } from '../wykresy.tsx';
+
+export function OsiePartii({ pozycje, srednia, kolor }: { pozycje: readonly number[]; srednia?: readonly number[]; kolor: string }) {
+  const { sl } = uzyjGry();
+  return <div className="osie odczytowe">{sl.osie.map((o, i) => <div key={o.id}><b>{o.nazwa}</b><span>{o.lewy}</span><Pasek ile={0} opis={`${o.nazwa}: ${pozycje[i]} w skali 1-7${srednia ? `, przeciętny wyborca ${srednia[i]}` : ''}`} /><i className="punkt" style={{ left: `calc(${(pozycje[i]! - 1) / 6} * var(--tor) + var(--poczatek))`, background: kolor }} />{srednia && <i className="punkt pusty" style={{ left: `calc(${(srednia[i]! - 1) / 6} * var(--tor) + var(--poczatek))` }} />}<span>{o.prawy}</span></div>)}</div>;
+}
+export function MojaPartia() {
+  const { v, sl, rob, zajete } = uzyjGry();
+  const m = v.moja;
+  const ja = v.partie.find((p) => p.id === v.gracz)!;
+  const [kredyt, ustawKredyt] = useState(500_000);
+  const b = m.bilans;
+  const dochody: [string, number, string][] = [['Składki', b.skladki, 'Wpłaty członków.'], ['Drobne darowizny', b.darowizny, 'Rosną razem z poparciem w sondażach.'], ['Subwencja', b.subwencja, 'Za wynik w ostatnich wyborach: od 3% głosów dla partii i 6% dla koalicji.'], ['Biura i pensje', b.biura, 'Rosną razem ze strukturami i liczbą członków.'], ['Odsetki', b.odsetki, '9% rocznie od kredytu.']];
+  const gotowe = m.listy.okregi.filter((o) => o.podpisy >= m.listy.potrzeba).length;
+  return <><h1>{m.nazwa}</h1><p className="wstep">{ja.liniaNazwa}. {sl.linie.find((l) => l.id === m.linia)?.opis}.</p>
+    <dl className="liczby">
+      <Liczba nazwa="Członkowie" wartosc={liczba(m.czlonkowie)} info="Płacą składki, kandydują i zbierają podpisy. Bez naboru ich ubywa." />
+      <Liczba nazwa="Rozpoznawalność" wartosc={`${m.znajomosc}%`} info="Ilu wyborców w ogóle słyszało o partii. Na nieznaną partię prawie nikt nie głosuje." />
+      <Liczba nazwa="Ocena lidera" wartosc={m.ocenaLidera} info="50 to ocena obojętna. Powoli wraca do środka." />
+      <Liczba nazwa="Wiarygodność" wartosc={m.wiarygodnosc} info="Spada po zmianach programu, zbyt drogich obietnicach i zerwanych umowach. 50 to ocena obojętna." />
+      <Liczba nazwa="Struktury" wartosc={m.strukturySrednio} info="Średnia z województw, w skali 0-100." />
+    </dl>
+    <div className="dwie">
+      <Karta tytul="Pieniądze" dodatek={<b className={m.kasa < 0 ? 'zle' : ''}>{zl(m.kasa)}</b>}>
+        <table><tbody>{dochody.map(([n, x, o]) => <tr key={n}><th scope="row">{n} <Info nazwa={n}>{o}</Info></th><td className="l">{x ? `${zeZnakiem(x, liczba)} zł` : '0 zł'}</td></tr>)}<tr className="suma"><th scope="row">Razem na tydzień</th><td className="l">{zeZnakiem(b.razem, liczba)} zł</td></tr></tbody></table>
+        <form className="wiersz" onSubmit={(e) => { e.preventDefault(); void rob('kredyt', { zl: kredyt }); }}><label>Kredyt<select value={kredyt} onChange={(e) => ustawKredyt(Number(e.target.value))}>{[500_000, 1_000_000, 2_000_000, 5_000_000, 10_000_000].map((x) => <option key={x} value={x} disabled={x > m.maksKredyt}>{zl(x)}</option>)}</select></label><button type="submit" disabled={zajete || kredyt > m.maksKredyt || v.faza === 'po'}>Weź kredyt</button></form>
+        <p className="drobne">{m.maksKredyt > 0 ? `Bank pożyczy najwyżej ${zl(m.maksKredyt)}.` : 'Bank odmawia: partia nie ma pewnych dochodów.'} {m.kredyt > 0 && `Obecny dług: ${zl(m.kredyt)}.`}</p>
+      </Karta>
+      <Karta tytul={`${ja.lider}, ${m.lider.wiek} l.`} dodatek={<span className="drobne">{sl.przeszlosci.find((x) => x.id === m.lider.przeszlosc)?.nazwa}</span>}>
+        <Slupki opis="Cechy lidera" max={100} dane={sl.cechy.map((c) => ({ id: c, nazwa: CECHA[c]![0], kolor: 'var(--akcent)', ile: m.lider.cechy[c], tekst: String(Math.round(m.lider.cechy[c])), dymek: CECHA[c]![1] }))} />
+      </Karta>
+      <Karta tytul="Program" dodatek={<Info>Pełny punkt to stanowisko partii, pusty to przeciętny wyborca według badań. Bliżej nie zawsze znaczy lepiej: liczą się wyborcy, którzy są w Twoim zasięgu.</Info>}>
+        <OsiePartii pozycje={ja.pozycje} srednia={v.spoleczenstwo.osie.map((o) => o.srednia)} kolor={ja.kolor} />
+        <h3>Obietnice</h3>
+        {m.obietnice.length ? <><ul>{m.obietnice.map((o) => { const p = sl.programy.find((x) => x.id === o.program)!; return <li key={o.program}>{p.nazwa} <span className="drobne">{koszt(p.kosztMld)}</span></li>; })}</ul><p className={m.kosztObietnic > m.budzetObietnic ? 'zle' : 'drobne'}>Razem {m.kosztObietnic.toLocaleString('pl-PL')} mld zł rocznie. Ekonomiści uznają za realne do {m.budzetObietnic} mld zł.</p></> : <p className="drobne">Partia niczego jeszcze nie obiecała.</p>}
+      </Karta>
+      <Karta tytul="Rejestracja i listy">
+        {!m.zarejestrowana ? <><p>Partia nie jest jeszcze w ewidencji. {m.rejestracja.tygodniDoDecyzji === null ? 'Zbierz podpisy, a wniosek trafi do sądu.' : `Sąd zdecyduje za ok. ${ile(m.rejestracja.tygodniDoDecyzji, TYGODNIE)}.`}</p><Pasek ile={Math.min(m.rejestracja.podpisy, m.rejestracja.potrzeba)} max={m.rejestracja.potrzeba} opis="Podpisy do rejestracji partii" /><p className="drobne">{liczba(m.rejestracja.podpisy)} z {liczba(m.rejestracja.potrzeba)} podpisów</p></> : <p>Partia jest zarejestrowana.</p>}
+        {v.faza === 'kampania' && m.zarejestrowana ? <><p>Podpisy pod listami: komplet w {gotowe} z {m.listy.okregi.length} okręgów, termin {dataDluga(v.wybory.terminList!)}.{m.listy.zwolnienie ? ' Po zarejestrowaniu list w co najmniej połowie okręgów reszta nie wymaga podpisów.' : ''}</p>
+          <details><summary>Okręgi</summary><Tabela opis="Podpisy i kandydaci w okręgach" glowka={['Okręg', 'Podpisy', 'Kandydaci', 'Mandaty']} wiersze={m.listy.okregi.map((o) => [sl.okregi[o.okreg]!.nazwa, `${o.podpisy >= m.listy.potrzeba ? '✓ ' : ''}${liczba(o.podpisy)}`, o.kandydaci, o.mandaty])} /></details></>
+          : v.faza === 'przed' && <p className="drobne">Podpisy pod listami ({liczba(m.listy.potrzeba)} w okręgu) wolno zbierać dopiero po zarządzeniu wyborów. Kandydatów dostarczają struktury i członkowie.</p>}
+      </Karta>
+      <Karta tytul="Struktury w województwach">
+        <Mapa mala nazwa="Struktury partii w województwach. Te same liczby są w tabeli obok." jednostki={sl.jednostki} kolor={(i) => odcien((m.struktury[sl.jednostki[i]!.woj] ?? 0) / 100)} opis={(i) => ({ tytul: sl.wojewodztwa.find((w) => w.id === sl.jednostki[i]!.woj)!.nazwa, wiersze: [['struktury', String(m.struktury[sl.jednostki[i]!.woj])]] })} /><Skala od="0" do="100" />
+      </Karta>
+      <Karta tytul="Ranking województw"><Slupki opis="Struktury" max={100} dane={sl.wojewodztwa.map((w) => ({ id: w.id, nazwa: w.nazwa, kolor: 'var(--akcent)', ile: m.struktury[w.id]!, tekst: String(m.struktury[w.id]) })).sort((x, y) => y.ile - x.ile)} /></Karta>
+    </div>
+  </>;
+}

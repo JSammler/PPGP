@@ -135,5 +135,17 @@
  "glosyPaktu": {
   "wartosc": 0.8,
   "opis": "Jak chętnie wyborcy partii z paktu popierają wspólnego kandydata w okręgu jednomandatowym (1 = wszyscy)"
+ },
+ "frekwencjaBaza": {
+  "wartosc": 0.45,
+  "opis": "O ile obniżyć chęć głosowania (logarytm szans): 0,28 to zwykła mobilizacja partii, która jest już we frekwencji z 2023 roku, a 0,17 to ostrożny powrót z rekordu z 2023 roku w stronę frekwencji z 2019"
+ },
+ "frekwencjaPolaryzacja": {
+  "wartosc": 0.015,
+  "opis": "O ile 1 punkt polaryzacji ponad stan startowy zwiększa chęć głosowania (logarytm szans)"
+ },
+ "frekwencjaLos": {
+  "wartosc": 0.17,
+  "opis": "Rozrzut frekwencji między rozgrywkami (odchylenie standardowe, logarytm szans); około 3,5 punktu procentowego"
  }
 }

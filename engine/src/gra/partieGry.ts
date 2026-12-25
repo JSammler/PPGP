@@ -29,9 +29,39 @@ export interface NowaPartiaDane {
   /** Własne stanowiska; bez nich partia bierze stanowiska swojej linii. */
   pozycje?: readonly number[];
   region?: string;
+  logo?: string;
   styl?: string;
   /** Ruch społeczny daje partii rozgłos na starcie. */
   rozped?: number;
+}
+
+/** Suma cech lidera, którą gracz rozdziela przy zakładaniu partii: tyle, ile średnio mają inni liderzy. */
+export const PUNKTY_CECH = 330;
+export const ZAKRES_CECH = [30, 85] as const;
+/** Lista błędów w danych nowej partii; pusta = można zakładać. */
+export function bledyNowejPartii(w: Swiat, istniejace: readonly Pick<Partia, 'nazwa' | 'skrot'>[], d: Omit<NowaPartiaDane, 'id'>): string[] {
+  const b: string[] = [];
+  const rowne = (x: string, y: string): boolean => x.trim().toLocaleLowerCase('pl') === y.trim().toLocaleLowerCase('pl');
+  if (d.nazwa.trim().length < 3 || d.nazwa.length > 60) b.push('Nazwa musi mieć od 3 do 60 znaków.');
+  if (d.skrot.trim().length < 1 || d.skrot.length > 8) b.push('Skrót musi mieć od 1 do 8 znaków.');
+  if (istniejace.some((p) => rowne(p.nazwa, d.nazwa))) b.push('Taka partia już istnieje. Sąd nie zarejestruje tej samej nazwy.');
+  if (istniejace.some((p) => rowne(p.skrot, d.skrot))) b.push('Ten skrót jest zajęty.');
+  if (!/^#[0-9a-f]{6}$/i.test(d.kolor)) b.push('Wybierz kolor.');
+  if (!w.t.linie.some((l) => l.id === d.linia)) b.push('Wybierz linię ideową.');
+  if (d.pozycje && (d.pozycje.length !== w.t.model.osie.length || d.pozycje.some((x) => !(x >= 1 && x <= 7)))) b.push('Stanowiska programowe muszą mieścić się w skali 1-7.');
+  if (!d.lider.imie.trim() || !d.lider.nazwisko.trim()) b.push('Podaj imię i nazwisko lidera.');
+  if (!(d.lider.wiek >= 25 && d.lider.wiek <= 85)) b.push('Lider musi mieć od 25 do 85 lat.');
+  if (!w.t.przeszlosci.some((x) => x.id === d.lider.przeszlosc)) b.push('Wybierz przeszłość lidera.');
+  const cechy = CECHY.map((c) => d.lider.cechy[c]);
+  if (cechy.some((x) => !(x >= ZAKRES_CECH[0] && x <= ZAKRES_CECH[1]))) b.push(`Każda cecha musi mieć od ${ZAKRES_CECH[0]} do ${ZAKRES_CECH[1]} punktów.`);
+  if (cechy.reduce((x, y) => x + y, 0) > PUNKTY_CECH) b.push(`Rozdzielono za dużo punktów cech (najwyżej ${PUNKTY_CECH}).`);
+  if (d.region && !w.t.swiat.wojewodztwa.some((x) => x.id === d.region)) b.push('Wybierz region startowy.');
+  return b;
+}
+/** Cechy z doświadczeniem sprzed polityki. */
+export function zDoswiadczeniem(w: Swiat, p: Polityk): Polityk {
+  const x = znajdz(w.t.przeszlosci, p.przeszlosc, 'przeszłość').cechy;
+  return { ...p, cechy: Object.fromEntries(CECHY.map((c) => [c, ogranicz(p.cechy[c] + (x[c] ?? 0), 0, 95)])) as Record<Cecha, number> };
 }
 
 export function utworzPartie(w: Swiat, s: StanGry, d: NowaPartiaDane): Partia {
@@ -39,7 +69,7 @@ export function utworzPartie(w: Swiat, s: StanGry, d: NowaPartiaDane): Partia {
   const p: Partia = {
     id: d.id, nazwa: d.nazwa, skrot: d.skrot, kolor: d.kolor, linia: d.linia, styl: d.styl ?? 'internetowy', lider: d.lider, nowa: true, zarejestrowana: false, wniosek: null, podpisyPartii: 0, podpisy: {},
     znajomosc: 8 + (d.rozped ?? 0), czlonkowie: 300, struktury: Object.fromEntries(w.t.swiat.wojewodztwa.map((x) => [x.id, 3])), kasa: w.t.parametry.startNowejKasa, kredyt: 0, subwencja: 0, wydatkiKampanii: 0,
-    dni: w.t.parametry.dniLidera, sztab: w.t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {},
+    dni: w.t.parametry.dniLidera, sztab: w.t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {}, ...(d.logo ? { logo: d.logo } : {}),
   };
   s.partie.push(p);
   s.branza[p.id] = bladPracowni(w, s, p.id);

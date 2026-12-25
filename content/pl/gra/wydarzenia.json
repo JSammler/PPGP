@@ -1,5 +1,139 @@
 [
  {
+  "id": "pierwsza_narada",
+  "kategoria": "wnętrze partii",
+  "tytul": "Pierwsza narada",
+  "tekst": "Noworoczna odprawa. {lider} zbiera sztab i pyta, od czego zacząć rok, który skończy się wyborami. Na wszystko naraz nie starczy ani ludzi, ani pieniędzy.",
+  "zasieg": "partia",
+  "szansaRoczna": 0,
+  "tylkoZLancucha": true,
+  "naStart": true,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 999,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "W teren: koła i biura w powiatach",
+    "ryzyko": "W mediach będzie o nas cicho.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Działacze ruszają w Polskę. Efekty przyjdą po cichu.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.01
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Do kamer: lider ma być wszędzie",
+    "ryzyko": "Każde potknięcie zobaczą wszyscy.",
+    "wyniki": [
+     {
+      "szansa": 0.65,
+      "opis": "Dobra passa w studiach. Twarz partii zapada w pamięć.",
+      "skutki": [
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 6
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "szansa": 0.35,
+      "opis": "Za dużo studiów, za mało treści. Widzowie są zmęczeni.",
+      "skutki": [
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 6
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Najpierw pieniądze: objazd darczyńców",
+    "ryzyko": "Zwolennicy pytają, dla kogo właściwie pracujemy.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Skarbnik się uśmiecha, działacze mniej.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": 600000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Program: eksperci piszą, my słuchamy",
+    "ryzyko": "Rywale w tym czasie robią kampanię.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Powstaje gruby dokument. Dziennikarze naprawdę go czytają.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "dni",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Nikt nie ustalił priorytetów. Każdy robi swoje.",
+   "skutki": [
+    {
+     "co": "mobilizacja",
+     "kto": "gracz",
+     "sila": -0.01
+    }
+   ]
+  }
+ },
+ {
   "id": "drozyzna_swieta",
   "kategoria": "gospodarka",
   "tytul": "Paragon tygodnia",
@@ -1409,7 +1543,8 @@
      "szansa": 0.5
     }
    ]
-  }
+  },
+  "chroni": "uczciwosc"
  },
  {
   "id": "afera_ciag_dalszy",
@@ -1683,7 +1818,7 @@
     "wyniki": [
      {
       "szansa": 1,
-      "opis": "Sprawa znika. Ty śpisz spokojnie.",
+      "opis": "Sprawa znika, a z nią pokusa.",
       "skutki": [
        {
         "co": "lider",
@@ -1779,7 +1914,8 @@
      "delta": -1
     }
    ]
-  }
+  },
+  "chroni": "uczciwosc"
  },
  {
   "id": "darczynca",
@@ -1928,7 +2064,7 @@
     "wyniki": [
      {
       "szansa": 0.45,
-      "opis": "Sąd przyznaje Ci rację.",
+      "opis": "Sąd przyznaje partii rację.",
       "skutki": [
        {
         "co": "kasa",
@@ -1976,7 +2112,8 @@
     }
    ]
   },
-  "tylkoZLancucha": true
+  "tylkoZLancucha": true,
+  "chroni": "uczciwosc"
  },
  {
   "id": "bunt_regionu",
@@ -2333,7 +2470,8 @@
      "delta": -1
     }
    ]
-  }
+  },
+  "chroni": "negocjacje"
  },
  {
   "id": "transfer",
@@ -2823,7 +2961,8 @@
      "delta": -1
     }
    ]
-  }
+  },
+  "chroni": "uczciwosc"
  },
  {
   "id": "falszywe_nagranie",
@@ -3068,7 +3207,8 @@
      "delta": -1
     }
    ]
-  }
+  },
+  "chroni": "medialnosc"
  },
  {
   "id": "viral",
@@ -3288,7 +3428,7 @@
     "wyniki": [
      {
       "szansa": 0.65,
-      "opis": "Młodzi widzowie słyszą Cię po raz pierwszy bez krzyku.",
+      "opis": "Młodzi widzowie pierwszy raz słuchają polityka bez krzyku.",
       "skutki": [
        {
         "co": "poparcie",

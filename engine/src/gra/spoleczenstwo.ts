@@ -207,7 +207,16 @@ export function nastrojeZeStanu(w: Swiat, s: StanGry): Nastroje {
       dodatki.push({ przyczyna: 'koalicja', partia: id, sila: -(par.karaKoalicji + par.karaRoznicy * roznica) * (id === k.gospodarz ? 0.5 : 1) });
     }
   }
-  return { ...s.nastroje, waznosc: waznoscOsi(w, s), opinie: sp.opinie, typy: sp.typy, dodatki };
+  return { ...s.nastroje, waznosc: waznoscOsi(w, s), opinie: sp.opinie, typy: sp.typy, dodatki, frekwencja: checGlosowania(w, s) };
+}
+
+/**
+ * Wspólny nastrój do głosowania. Frekwencja bazowa pochodzi z prawdziwych wyborów, więc zwykła mobilizacja partii już w niej jest;
+ * bez odjęcia jej każda kampania biłaby rekord. Reszta to polaryzacja i los całej elekcji.
+ */
+export function checGlosowania(w: Swiat, s: StanGry): number {
+  const p = w.t.parametry;
+  return -p.frekwencjaBaza + p.frekwencjaPolaryzacja * (s.spoleczenstwo.polaryzacja - 60) + p.frekwencjaLos * normalna(strumien(s.ziarno, 'frekwencja'));
 }
 
 /** Średnia różnica stanowisk dwóch partii w punktach skali 1-7. */

@@ -1,0 +1,138 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { Slowniki, Widok } from '../../engine/src/index.ts';
+import { wolaj } from './klient.ts';
+import { Gra, Info, Okno, Znak, type Ekran, type Kontekst, type Odp } from './czesci.tsx';
+import { dataDluga, dzienTygodnia, ile, DNI, TYGODNIE, zl } from './format.ts';
+import { Start } from './ekrany/Start.tsx';
+import { MenuGry, uzyjUstawien } from './ekrany/MenuGry.tsx';
+import { Pulpit } from './ekrany/Pulpit.tsx';
+import { Dzialania } from './ekrany/Dzialania.tsx';
+import { MojaPartia } from './ekrany/MojaPartia.tsx';
+import { EkranMapy } from './ekrany/EkranMapy.tsx';
+import { Sondaze } from './ekrany/Sondaze.tsx';
+import { Spoleczenstwo } from './ekrany/Spoleczenstwo.tsx';
+import { Partie } from './ekrany/Partie.tsx';
+import { Rzad } from './ekrany/Rzad.tsx';
+import { Media } from './ekrany/Media.tsx';
+import { Kronika } from './ekrany/Kronika.tsx';
+import { Pomoc } from './ekrany/Pomoc.tsx';
+import { Wieczor } from './ekrany/Wieczor.tsx';
+
+const EKRANY: readonly [Ekran, string, string][] = [
+  ['pulpit', 'Pulpit', '1'], ['dzialania', 'Działania', '2'], ['partia', 'Moja partia', '3'], ['mapa', 'Mapa', '4'], ['sondaze', 'Sondaże', '5'], ['spoleczenstwo', 'Społeczeństwo', '6'],
+  ['partie', 'Partie i rozmowy', '7'], ['rzad', 'Rząd', '8'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
+];
+const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, rzad: Rzad, media: Media, kronika: Kronika, pomoc: Pomoc };
+
+export function App() {
+  const [sl, ustawSl] = useState<Slowniki | null>(null);
+  const [v, ustawV] = useState<Widok | null>(null);
+  const [blad, ustawBlad] = useState<string | null>(null);
+  const ustawienia = uzyjUstawien();
+  useEffect(() => { wolaj('slowniki').then(ustawSl, (e: Error) => ustawBlad(e.message)); }, []);
+  if (blad) return <main className="srodek-ekranu"><h1>Gra się nie uruchomiła</h1><p>{blad}</p></main>;
+  if (!sl) return <main className="srodek-ekranu" aria-busy><p>Wczytuję kraj…</p></main>;
+  if (!v) return <Start sl={sl} zacznij={ustawV} ustawienia={ustawienia} />;
+  return <Rozgrywka key={v.ziarno} sl={sl} v={v} ustawV={ustawV} ustawienia={ustawienia} />;
+}
+
+function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; ustawV: (v: Widok | null) => void; ustawienia: ReturnType<typeof uzyjUstawien> }) {
+  const [ekran, ustawEkran] = useState<Ekran>('pulpit');
+  const [zajete, ustawZajete] = useState(false);
+  const [menu, ustawMenu] = useState(false);
+  const [dymek, ustawDymek] = useState<Odp | null>(null);
+  const [decyzje, ustawDecyzje] = useState<Kontekst['decyzje']>([]);
+  const [pominiete, ustawPominiete] = useState(false);
+  const [wieczor, ustawWieczor] = useState(v.faza === 'po');
+  const blokada = useRef(false);
+  const main = useRef<HTMLElement>(null);
+
+  useEffect(() => { if (!dymek) return; const t = setTimeout(() => ustawDymek(null), dymek.powody ? 14_000 : 7000); return () => clearTimeout(t); }, [dymek]);
+  const idz = useCallback((e: Ekran) => { ustawEkran(e); main.current?.scrollTo(0, 0); }, []);
+  const zablokuj = useCallback(async <T,>(f: () => Promise<T>): Promise<T | undefined> => {
+    if (blokada.current) return undefined;
+    blokada.current = true;
+    ustawZajete(true);
+    try { return await f(); } catch (e) { ustawDymek({ ok: false, tekst: (e as Error).message }); return undefined; } finally { blokada.current = false; ustawZajete(false); }
+  }, []);
+  const rob = useCallback<Kontekst['rob']>(async (m, ...d) => {
+    const x = await zablokuj(async () => {
+      const r = await wolaj(m, ...d);
+      const { odpowiedz: o } = r;
+      const odp: Odp = { ok: o.ok, tekst: o.ok ? o.opis : o.powod, ...(o.powody ? { powody: o.powody } : {}) };
+      if (m === 'decyzja') {
+        const { klucz, opcja } = d[0] as { klucz: string; opcja: number };
+        const w = v.wydarzenia.find((y) => y.klucz === klucz)!;
+        ustawDecyzje((l) => [...l, { tytul: w.tytul, wybor: w.opcje[opcja]!.tekst, opis: odp.tekst }]);
+      } else ustawDymek(odp);
+      ustawV(r.widok);
+      return odp;
+    });
+    return x ?? { ok: false, tekst: '' };
+  }, [v, zablokuj, ustawV]);
+
+  // Sprawy, o których łatwo zapomnieć przed końcem tury
+  const uwagi = useMemo(() => [
+    ...v.wydarzenia.filter((w) => w.termin <= 1).map((w) => `Mija termin decyzji: ${w.tytul}.`),
+    ...(v.moja.dni >= 3 && !v.dzienna ? [`Lider ma jeszcze ${ile(v.moja.dni, DNI)} wolnego czasu.`] : []),
+  ], [v]);
+  const koniecTury = useCallback((m: 'tura' | 'przewin') => {
+    void zablokuj(async () => {
+      const r = await wolaj(m);
+      ustawDecyzje([]);
+      ustawPominiete(false);
+      ustawV(r.widok);
+      if (r.powod) ustawDymek({ ok: true, tekst: m === 'przewin' ? `${ile(r.tur, r.widok.dzienna ? DNI : TYGODNIE)} dalej. ${r.powod}` : r.powod });
+      if (r.widok.faza === 'po') { ustawDymek(null); ustawWieczor(true); } else idz('pulpit');
+    });
+  }, [zablokuj, ustawV, idz]);
+  const zakoncz = useCallback((m: 'tura' | 'przewin') => { if (uwagi.length && !pominiete) ustawPominiete(true); else koniecTury(m); }, [uwagi, pominiete, koniecTury]);
+
+  useEffect(() => {
+    const f = (e: KeyboardEvent): void => {
+      if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (e.target as HTMLElement).closest('input, select, textarea')) return;
+      const x = EKRANY.find(([, , k]) => k === e.key.toUpperCase());
+      if (x) idz(x[0]);
+      else if (e.key === 'Escape') ustawMenu(true);
+      else if (v.faza !== 'po' && e.key.toUpperCase() === 'T') zakoncz('tura');
+      else if (v.faza !== 'po' && e.key.toUpperCase() === 'P') zakoncz('przewin');
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', f);
+    return () => window.removeEventListener('keydown', f);
+  }, [idz, zakoncz, v.faza]);
+
+  const ja = v.partie.find((p) => p.id === v.gracz)!;
+  const kontekst = useMemo<Kontekst>(() => ({ v, sl, idz, rob, zajete, decyzje }), [v, sl, idz, rob, zajete, decyzje]);
+  const Tresc = TRESC[ekran];
+  const menuOkno = menu && <MenuGry v={v} zamknij={() => ustawMenu(false)} wczytaj={(x) => { ustawV(x); ustawMenu(false); }} wyjdz={() => ustawV(null)} ustawienia={ustawienia} />;
+  if (v.faza === 'po' && wieczor) return <Gra.Provider value={kontekst}><Wieczor zamknij={() => ustawWieczor(false)} menu={() => ustawMenu(true)} />{menuOkno}</Gra.Provider>;
+  return <Gra.Provider value={kontekst}>
+    <a className="pomin" href="#tresc">Przejdź do treści</a>
+    <div className="uklad" style={{ ['--moj' as string]: ja.kolor }}>
+      <nav aria-label="Ekrany">
+        <button type="button" className="tozsamosc" onClick={() => idz('partia')}><Znak p={ja} duzy /><span><b>{ja.nazwa}</b><small>{ja.lider}</small></span></button>
+        <ul>{EKRANY.map(([id, nazwa, k]) => <li key={id}><button type="button" aria-current={ekran === id ? 'page' : undefined} onClick={() => idz(id)}><span>{nazwa}</span>{id === 'pulpit' && v.wydarzenia.length + v.oferty.length > 0 ? <em aria-label={`${v.wydarzenia.length + v.oferty.length} do decyzji`}>{v.wydarzenia.length + v.oferty.length}</em> : <kbd>{k}</kbd>}</button></li>)}</ul>
+        <button type="button" className="cichy menu" onClick={() => ustawMenu(true)}>Menu i zapisy <kbd>Esc</kbd></button>
+      </nav>
+      <header className="gora">
+        <div className="data"><b>{dataDluga(v.data)}</b><small>{v.dzienna ? dzienTygodnia(v.data) : `tydzień ${v.tydzien + 1}`}{v.wybory.dni !== null && v.faza !== 'po' ? ` · do wyborów ${ile(v.wybory.dni, DNI)}` : v.faza === 'po' ? ' · po wyborach' : ' · wybory jesienią'}</small></div>
+        <dl className="zasoby">
+          <div className={v.moja.kasa < 0 ? 'zle' : ''}><dt>Kasa</dt><dd>{zl(v.moja.kasa)}</dd></div>
+          <div><dt>Czas lidera <Info>Dni, które lider może w tej turze przeznaczyć na działania. Niewykorzystane przepadają.</Info></dt><dd>{ile(Math.max(0, v.moja.dni), DNI)}</dd></div>
+          <div><dt>Sztab <Info>Ile zadań naraz udźwignie sztab. Rośnie razem ze strukturami i liczbą członków.</Info></dt><dd>{Math.max(0, v.moja.sztab)} wolne</dd></div>
+          <div><dt>Sondaże</dt><dd>{ja.sondaz.toLocaleString('pl-PL')}%</dd></div>
+        </dl>
+        {v.faza === 'po' ? <button type="button" className="glowny" onClick={() => ustawWieczor(true)}>Wieczór wyborczy</button> : <div className="tura">
+          <button type="button" onClick={() => zakoncz('przewin')} disabled={zajete} title="Klawisz P. Czas płynie, aż coś się wydarzy.">Przewiń</button>
+          <button type="button" className="glowny" onClick={() => zakoncz('tura')} disabled={zajete} title="Klawisz T">{v.dzienna ? 'Następny dzień' : 'Zakończ tydzień'}</button>
+        </div>}
+      </header>
+      <main id="tresc" ref={main} tabIndex={-1}><Tresc /></main>
+    </div>
+    <div className="dymki" aria-live="polite">{dymek && <div className={`komunikat ${dymek.ok ? '' : 'zly'}`}><div><p>{dymek.tekst}</p>{dymek.powody && <ul>{dymek.powody.map((p) => <li key={p.tekst}>{p.za ? '＋' : '−'} {p.tekst}</li>)}</ul>}</div><button type="button" className="cichy" aria-label="Zamknij komunikat" onClick={() => ustawDymek(null)}>✕</button></div>}</div>
+    {pominiete && <Okno tytul="Na pewno kończysz turę?" zamknij={() => ustawPominiete(false)}><ul>{uwagi.map((u) => <li key={u}>{u}</li>)}</ul><p className="przyciski"><button type="button" onClick={() => ustawPominiete(false)}>Wróć do gry</button><button type="button" className="glowny" onClick={() => koniecTury('tura')}>Zakończ turę</button></p></Okno>}
+    {menuOkno}
+  </Gra.Provider>;
+}

@@ -12,7 +12,7 @@ import { dzienWyborow, kalendarzWyborow, nastrojeWyborcze, rejestracjaList } fro
 import { ruchKomputera, ruchRzadu } from './komputer.ts';
 import { ludnoscStartowa, przesunLudnosc } from './ludnosc.ts';
 import { tydzienMediow } from './media.ts';
-import { losujPolityka, nazwiskaZajete, noweRuchy, relacjaStartowa, sztabTygodnia, tydzienPartii, utworzPartie, type NowaPartiaDane } from './partieGry.ts';
+import { bledyNowejPartii, losujPolityka, nazwiskaZajete, noweRuchy, relacjaStartowa, sztabTygodnia, tydzienPartii, utworzPartie, zDoswiadczeniem, type NowaPartiaDane } from './partieGry.ts';
 import { premier } from './rzad.ts';
 import { dniDoWyborow, dodajWplyw, faza } from './skutki.ts';
 import { bladPracowni, publikujSondaze, srednia } from './sondazeGry.ts';
@@ -53,7 +53,9 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   };
   for (const p of s.partie) for (const q of s.partie) if (p !== q) p.relacje[q.id] = relacjaStartowa(w, s, p.id, q.id);
   if (start.rodzaj === 'nowa') {
-    utworzPartie(w, s, { ...start.partia, id: ID_NOWEJ });
+    const bledy = bledyNowejPartii(w, s.partie, start.partia);
+    if (bledy.length) throw new Error(bledy.join(' '));
+    utworzPartie(w, s, { ...start.partia, lider: zDoswiadczeniem(w, start.partia.lider), id: ID_NOWEJ });
     zapisz(s, 'partie', `${nazwaOsoby(start.partia.lider)} ogłasza powstanie nowej partii: ${start.partia.nazwa}.`, ID_NOWEJ, true);
   } else {
     if (!grajace(w, s).some((p) => p.id === start.partia)) throw new Error(`Nie można prowadzić partii ${start.partia}`);
@@ -63,6 +65,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   }
   for (const p of s.partie) p.sztab = sztabTygodnia(w, p);
   faleNaStart(w, s);
+  for (const d of t.wydarzenia) if (d.naStart) s.aktywne.push({ klucz: `${d.id}/start`, id: d.id, partia: s.gracz, tydzien: 0, termin: d.terminTygodni });
   publikujSondaze(w, s, poparcieTeraz(w, s), 1);
   tydzienMediow(w, s, {});
   zapiszHistorie(w, s);
@@ -152,6 +155,30 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
       s.wyjasnienie = [...x.wklady].map(([przyczyna, v]) => ({ przyczyna, punkty: 100 * v[i]! })).filter((y) => Math.abs(y.punkty) >= 0.005).sort((a, b) => Math.abs(b.punkty) - Math.abs(a.punkty));
     }
   }
+}
+
+/** Powody, dla których przewijanie czasu się zatrzymuje: coś wymaga uwagi gracza. */
+export function powodPauzy(w: Swiat, przed: StanGry, s: StanGry): string | null {
+  if (faza(s) === 'po') return 'Głosowanie zakończone.';
+  if (s.aktywne.some((a) => !przed.aktywne.some((b) => b.klucz === a.klucz))) return 'Nowe wydarzenie czeka na decyzję.';
+  if (s.aktywne.some((a) => a.termin <= s.tydzien + 1)) return 'W tym tygodniu mija termin decyzji.';
+  if (s.oferty.some((o) => !przed.oferty.some((q) => q.od === o.od))) return 'Inna partia proponuje wspólną listę.';
+  if (faza(s) !== faza(przed)) return 'Zarządzono wybory.';
+  if (turaDzienna(w, s) && !turaDzienna(w, przed)) return 'Ostatnia prosta: od teraz każda tura to jeden dzień.';
+  if (partia(s, s.gracz).kasa < 0 && partia(przed, s.gracz).kasa >= 0) return 'Partia ma pustą kasę.';
+  const nowe = s.kronika.slice(przed.kronika.length).find((k) => k.wazne);
+  return nowe ? nowe.tekst : null;
+}
+/** Przewija czas, aż coś się wydarzy, najwyżej `limit` tur. */
+export function przewin(w: Swiat, stan: StanGry, limit = 8): { stan: StanGry; powod: string; tur: number } {
+  let s = stan;
+  for (let i = 1; i <= limit; i++) {
+    const n = tura(w, s, { wyjasniaj: true });
+    const powod = powodPauzy(w, s, n);
+    s = n;
+    if (powod) return { stan: s, powod, tur: i };
+  }
+  return { stan: s, powod: 'Spokojne tygodnie: nic nie wymagało Twojej decyzji.', tur: limit };
 }
 
 /** Debata: liczą się cechy lidera, przygotowanie i forma dnia. Wygrywa się względem oczekiwań, a nie samym udziałem. */

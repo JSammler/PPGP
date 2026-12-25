@@ -45,5 +45,7 @@ export function przesunLudnosc(w: Swiat, l: Ludnosc, rok: number): Ludnosc {
     const razem = suma(s);
     sklad[d] = s.map((x) => x / razem);
   });
-  return { wiek, uprawnieni, sklad, zgony, dorosli };
+  // Zaokrąglenie nie zmienia wyniku, a zapis gry jest trzy razy mniejszy
+  const zaokr = (n: number) => (x: number): number => Math.round(x * n) / n;
+  return { wiek: wiek.map((x) => x.map(zaokr(100))), uprawnieni: uprawnieni.map(zaokr(100)), sklad: sklad.map((x) => x.map(zaokr(1e6))), zgony, dorosli };
 }

@@ -2,30 +2,48 @@
  "problemGorzej": [
   "{problem}: „tak źle jeszcze nie było”",
   "{problem}. Eksperci ostrzegają",
-  "Reportaż z regionu, w którym jest najgorzej. {problem}"
+  "{problem}: reportaż z regionu, w którym jest najgorzej",
+  "{problem}: rośnie irytacja czytelników",
+  "{problem}. Rząd pod ścianą pytań",
+  "{problem}: liczby gorsze niż przed miesiącem"
  ],
  "problemLepiej": [
   "{problem}: pierwsze oznaki poprawy",
-  "{problem}. Coś drgnęło"
+  "{problem}. Coś drgnęło",
+  "{problem}: ostrożny optymizm ekspertów",
+  "{problem}: liczby lepsze niż przed miesiącem"
  ],
  "problemStoi": [
   "{problem}: co proponują partie?",
   "{problem}. Sprawdzamy fakty",
-  "{problem} wraca na czołówki"
+  "{problem}: temat wraca na czołówki",
+  "{problem}. Porównujemy obietnice",
+  "{problem}: czytelnicy pytają, my odpowiadamy",
+  "{problem}: dlaczego nic się nie zmienia?",
+  "{problem}. Jak radzą sobie inne kraje?"
  ],
  "partiaDobrze": [
   "{partia} łapie wiatr w żagle",
   "{lider}: dobry tydzień",
-  "{partia} zaskakuje komentatorów"
+  "{partia} zaskakuje komentatorów",
+  "{lider} odpowiada na trudne pytania bez potknięcia",
+  "{partia}: sala pełna, nastroje bojowe",
+  "Komentatorzy zgodni: punkt dla partii {partia}"
  ],
  "partiaZle": [
   "{partia} w defensywie",
   "{lider} pod ostrzałem pytań",
-  "Nerwowo w partii {partia}"
+  "Nerwowo w partii {partia}",
+  "{partia}: zapowiedzi bez pokrycia?",
+  "{lider}: wywiad, którego lepiej nie oglądać",
+  "Działacze partii {partia} szepczą o błędach sztabu"
  ],
  "partiaNeutralnie": [
   "{partia}: plan na najbliższe tygodnie",
   "{lider} w terenie",
-  "Kto stoi za partią {partia}?"
+  "Kto stoi za partią {partia}?",
+  "{partia}: sprawdzamy program punkt po punkcie",
+  "{lider}: rozmowa o Polsce za dziesięć lat",
+  "Skąd partia {partia} ma pieniądze? Zaglądamy do sprawozdań"
  ]
 }

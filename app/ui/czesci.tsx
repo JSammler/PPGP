@@ -1,0 +1,87 @@
+/** Małe wspólne elementy. */
+import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import type { Slowniki, Widok, Wskazowka } from '../../engine/src/index.ts';
+import type { Metoda, Argument } from '../wspolne/sesja.ts';
+import { ZNAK } from './format.ts';
+
+export type Ekran = 'pulpit' | 'dzialania' | 'partia' | 'mapa' | 'sondaze' | 'spoleczenstwo' | 'partie' | 'rzad' | 'media' | 'kronika' | 'pomoc';
+export type Rozkaz = Extract<Metoda, 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program'>;
+export interface Powod { tekst: string; za: boolean }
+export interface Odp { ok: boolean; tekst: string; powody?: Powod[] }
+export interface Kontekst {
+  v: Widok; sl: Slowniki; idz: (e: Ekran) => void; zajete: boolean;
+  /** Wykonuje rozkaz gracza, odświeża widok i pokazuje odpowiedź. */
+  rob: <M extends Rozkaz>(m: M, ...d: Argument<M> extends undefined ? [] : [Argument<M>]) => Promise<Odp>;
+  /** Odpowiedzi na decyzje podjęte w tej turze. */
+  decyzje: { tytul: string; wybor: string; opis: string }[];
+}
+export const Gra = createContext<Kontekst | null>(null);
+export const uzyjGry = (): Kontekst => useContext(Gra)!;
+export type PartiaWidok = Widok['partie'][number];
+export const uzyjPartii = (): ((id: string) => PartiaWidok | undefined) => { const { v } = uzyjGry(); return (id) => v.partie.find((p) => p.id === id); };
+
+export function Karta({ tytul, dodatek, children, klasa = '', poziom = 2 }: { tytul?: ReactNode; dodatek?: ReactNode; children: ReactNode; klasa?: string; poziom?: 2 | 3 }) {
+  const H = `h${poziom}` as 'h2';
+  return <section className={`karta ${klasa}`}>{tytul && <header><H>{tytul}</H>{dodatek}</header>}{children}</section>;
+}
+/** Wyjaśnienie liczby lub pojęcia: po najechaniu, kliknięciu albo z klawiatury. */
+export function Info({ children, nazwa = 'Wyjaśnienie' }: { children: ReactNode; nazwa?: string }) {
+  const [widac, ustaw] = useState(false);
+  const [str, ustawStr] = useState<CSSProperties>({});
+  const id = useId();
+  const ref = useRef<HTMLButtonElement>(null);
+  const pokaz = (): void => {
+    const r = ref.current!.getBoundingClientRect();
+    ustawStr({ left: Math.max(8, Math.min(window.innerWidth - 288, r.left - 130)), ...(r.top > window.innerHeight * 0.65 ? { bottom: window.innerHeight - r.top + 8 } : { top: r.bottom + 8 }) });
+    ustaw(true);
+  };
+  return <span className="info" onMouseLeave={() => ustaw(false)}>
+    <button ref={ref} type="button" aria-label={nazwa} aria-describedby={widac ? id : undefined} onMouseEnter={pokaz} onFocus={pokaz} onBlur={() => ustaw(false)} onClick={pokaz} onKeyDown={(e) => { if (e.key === 'Escape') { ustaw(false); e.stopPropagation(); } }}>?</button>
+    {widac && <span role="tooltip" id={id} className="dymek" style={str}>{children}</span>}
+  </span>;
+}
+export function Liczba({ nazwa, wartosc, zmiana, info, zla }: { nazwa: string; wartosc: ReactNode; zmiana?: ReactNode; info?: ReactNode; zla?: boolean }) {
+  return <div className="liczba"><dt>{nazwa}{info && <Info nazwa={`Co to znaczy: ${nazwa}`}>{info}</Info>}</dt><dd className={zla ? 'zle' : ''}>{wartosc}{zmiana !== undefined && <small>{zmiana}</small>}</dd></div>;
+}
+export function Pasek({ ile, max = 100, kolor, opis, znacznik }: { ile: number; max?: number; kolor?: string; opis: string; znacznik?: number }) {
+  return <span className="pasek" role="img" aria-label={opis} title={opis}><i style={{ width: `${Math.max(0, Math.min(100, (100 * ile) / max))}%`, ...(kolor ? { background: kolor } : {}) }} />{znacznik !== undefined && <b style={{ left: `${(100 * znacznik) / max}%` }} />}</span>;
+}
+export function Zmiana({ x, dobrze = 1, f, bez = '0' }: { x: number; /** 1: wzrost jest dobry, -1: zły, 0: obojętny */ dobrze?: 1 | -1 | 0; f: (x: number) => string; bez?: string }) {
+  const t = f(x);
+  if (!/[1-9]/.test(t)) return <span className="zmiana">{bez}</span>;
+  return <span className={`zmiana ${dobrze === 0 ? '' : x * dobrze > 0 ? 'dobrze' : 'zle'}`}>{x > 0 ? '▲' : '▼'} {t.replace(/^[−+-]/, '')}</span>;
+}
+export function Wskazowki({ lista }: { lista: readonly Wskazowka[] }) {
+  if (!lista.length) return null;
+  const S = { plus: 'na plus', minus: 'na minus', ryzyko: 'może pójść w obie strony', zmiana: 'zmiana, dobra lub zła zależnie od partii' };
+  return <ul className="wskazowki">{lista.map((x) => <li key={x.tekst} className={x.kierunek} title={`${x.tekst}: ${S[x.kierunek]}`}><span aria-hidden>{ZNAK[x.kierunek]}</span> {x.tekst}<span className="ukryte"> {S[x.kierunek]}</span></li>)}</ul>;
+}
+
+/** Proste znaki graficzne do wyboru dla nowej partii. */
+export const ZNAKI: Record<string, readonly [string, string]> = {
+  slonce: ['Słońce', 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4 5.4 5.4 4l2.8 2.8-1.4 1.4zM15.8 17.2l1.4-1.4L20 18.600 18.600 20zM4 18.600l2.8-2.8 1.4 1.4L5.400 20zM15.800 6.800 18.600 4 20 5.400l-2.800 2.800z'],
+  drzewo: ['Drzewo', 'M12 1 4 12h4l-4 6h7v5h2v-5h7l-4-6h4z'], dom: ['Dom', 'M12 2 1 12h3v10h6v-7h4v7h6V12h3z'], most: ['Most', 'M1 8h22v3h-2v9h-4v-4a5 5 0 0 0-10 0v4H3v-9H1z'], strzala: ['Strzała', 'M3 14 12 4l9 10h-5v7H8v-7z'],
+  gwiazda: ['Gwiazda', 'm12 1 3.200 7 7.600.8-5.700 5.100 1.600 7.500L12 17.600l-6.700 3.800 1.600-7.500L1.200 8.800 8.800 8z'], klos: ['Kłos', 'M11 23V9h2v14zM12 1c2 2 2 5 0 7-2-2-2-5 0-7ZM4 7c4 0 6 2 6.500 6C6.500 13 4 11 4 7ZM20 7c-4 0-6 2-6.500 6 4 0 6.500-2 6.500-6ZM4 14c4 0 6 2 6.500 6-4 0-6.500-2-6.500-6ZM20 14c-4 0-6 2-6.500 6 4 0 6.500-2 6.500-6Z'],
+  fala: ['Fala', 'M1 8c4-5 7-5 11 0s7 5 11 0v4c-4 5-7 5-11 0S5 7 1 12zM1 15c4-5 7-5 11 0s7 5 11 0v4c-4 5-7 5-11 0s-7-5-11 0z'], tarcza: ['Tarcza', 'M12 1 3 4v8c0 5 4 9 9 11 5-2 9-6 9-11V4z'], ksiazka: ['Książka', 'M2 4c4-1 7 0 9 2v15c-2-2-5-3-9-2zM22 4c-4-1-7 0-9 2v15c2-2 5-3 9-2z'], kolo: ['Krąg', 'M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 6a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z'],
+};
+const jasnosc = (hex: string): number => { const [r, g, b] = [1, 3, 5].map((i) => { const x = parseInt(hex.slice(i, i + 2), 16) / 255; return x <= 0.04 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!; };
+export const naKolorze = (hex: string): string => (jasnosc(hex) > 0.3 ? '#15130f' : '#ffffff');
+export function Znak({ p, duzy }: { p: { skrot: string; kolor: string; logo?: string | null }; duzy?: boolean }) {
+  const z = p.logo ? ZNAKI[p.logo] : undefined;
+  return <span className={`znak${duzy ? ' duzy' : ''}`} style={{ background: p.kolor, color: naKolorze(p.kolor) }} aria-hidden>
+    {z ? <svg viewBox="0 0 24 24"><path d={z[1]} fill="currentColor" fillRule="evenodd" /></svg> : <span style={{ fontSize: p.skrot.length > 4 ? '.52em' : p.skrot.length > 3 ? '.64em' : '.8em' }}>{p.skrot.slice(0, 6)}</span>}
+  </span>;
+}
+export const Kropka = ({ kolor }: { kolor: string }) => <i className="kropka" style={{ background: kolor }} aria-hidden />;
+
+export function Okno({ tytul, zamknij, children, szerokie }: { tytul: string; zamknij: () => void; children: ReactNode; szerokie?: boolean }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); }, []);
+  return <dialog ref={ref} className={szerokie ? 'szerokie' : ''} aria-label={tytul} onCancel={(e) => { e.preventDefault(); zamknij(); }} onClick={(e) => { if (e.target === ref.current) zamknij(); }}>
+    <div className="okno"><header><h2>{tytul}</h2><button type="button" className="cichy" onClick={zamknij} aria-label="Zamknij">✕</button></header>{children}</div>
+  </dialog>;
+}
+export function Tabela({ glowka, wiersze, opis }: { glowka: readonly ReactNode[]; wiersze: readonly (readonly ReactNode[])[]; opis: string }) {
+  return <div className="przewijana"><table aria-label={opis}><thead><tr>{glowka.map((x, i) => <th key={i} scope="col" className={i ? 'l' : ''}>{x}</th>)}</tr></thead>
+    <tbody>{wiersze.map((w, i) => <tr key={i}>{w.map((x, j) => (j ? <td key={j} className="l">{x}</td> : <th key={j} scope="row">{x}</th>))}</tr>)}</tbody></table></div>;
+}

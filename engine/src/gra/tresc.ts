@@ -4,6 +4,7 @@ import { DniWolne } from '../kalendarz.ts';
 import { ZbiorRegul } from '../reguly.ts';
 import { DaneModelu, Parametry } from '../elektorat.ts';
 import { Pracownia } from '../sondaze.ts';
+import { CECHY } from './cechy.ts';
 
 const T = z.string().min(1);
 const N = z.number();
@@ -58,6 +59,10 @@ export const Opcja = z.strictObject({ tekst: T, ryzyko: T, wyniki: z.array(Wynik
   .refine((o) => Math.abs(o.wyniki.reduce((s, w) => s + w.szansa, 0) - 1) < 1e-9, 'Szanse wyników muszą dawać razem 1');
 export const Wydarzenie = z.strictObject({
   id: T, kategoria: T, tytul: T, tekst: T, zasieg: z.enum(['partia', 'kraj']), szansaRoczna: N, szansaTygodniowa: N.optional(), pewne: z.boolean().optional(), tylkoZLancucha: z.boolean().optional(),
+  /** Czeka na gracza w pierwszym tygodniu gry. */
+  naStart: z.boolean().optional(),
+  /** Cecha lidera, która zmniejsza szansę wydarzenia w jego partii. */
+  chroni: z.enum(CECHY).optional(),
   warunki: z.array(Warunek), skutkiNaStart: z.array(Skutek), odstepTygodni: N, terminTygodni: N, opcje: z.array(Opcja).min(2).max(5), brakReakcji: z.strictObject({ opis: T, skutki: z.array(Skutek) }),
 });
 export type Wydarzenie = z.infer<typeof Wydarzenie>;
@@ -69,7 +74,7 @@ export const Nazwy = z.strictObject({ imiona: z.strictObject({ k: z.array(T), m:
 export const NAZWY_PARAMETROW = [
   'dniLidera', 'sztabBaza', 'pensjaSztabu', 'kosztStruktury', 'skladka', 'darowiznyTydzien', 'darowiznyAkcja', 'dryfWygasanie', 'uwagaWygasanie', 'grupaPowrot', 'termostat', 'cenaRzadzenia',
   'grupaSila', 'antysystemSila', 'rozpoznawalnoscMin', 'rozpoznawalnoscMax', 'ruchProg', 'karaKoalicji', 'karaRoznicy', 'podpisyAkcja', 'podpisyStruktury', 'rejestracjaTygodnie', 'startNowejKasa',
-  'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu',
+  'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu', 'frekwencjaBaza', 'frekwencjaPolaryzacja', 'frekwencjaLos',
 ] as const;
 type Nazwa = (typeof NAZWY_PARAMETROW)[number];
 const ParametryGry = z.looseObject({ uwaga: z.string() }).transform((p, ctx): Record<Nazwa, number> => {
@@ -97,6 +102,8 @@ export const Tresc = z.strictObject({
     okregi: z.record(T, z.strictObject({ mandaty: N, nazwa: T })),
   }),
   reguly: ZbiorRegul, regulyPartii: ZbiorRegul, dniWolne: DniWolne, model: DaneModelu, parametryModelu: Parametry, pracownie: z.array(Pracownia), swiat: DaneSwiata,
+  /** Opis osi poglądów: co znaczy lewy (1) i prawy (7) koniec skali. */
+  osie: z.array(z.strictObject({ id: T, nazwa: T, lewy: T, prawy: T })),
   linie: z.array(Linia), partie: z.array(PartiaStartowa), problemy: z.array(Problem), grupy: z.array(Grupa), fale: z.array(Fala), programy: z.array(Program), akcje: z.array(Akcja),
   media: z.array(Medium), wydarzenia: z.array(Wydarzenie), naglowki: Naglowki, nazwy: Nazwy, przeszlosci: z.array(Przeszlosc).min(1), parametry: ParametryGry,
 }).superRefine((t, ctx) => {
@@ -121,6 +128,7 @@ export const Tresc = z.strictObject({
     Object.keys(p.osie).forEach((o) => wymagaj(os.has(o), `${p.id}: nieznana oś ${o}`));
   }
   for (const [nazwa, lista] of Object.entries({ linie: t.linie, problemy: t.problemy, grupy: t.grupy, fale: t.fale, programy: t.programy, akcje: t.akcje, media: t.media, wydarzenia: t.wydarzenia })) wymagaj(idki(lista).size === lista.length, `${nazwa}: powtórzony identyfikator`);
+  wymagaj(t.osie.map((o) => o.id).join() === t.model.osie.join(), 'Osie poglądów inne niż w modelu');
   for (const l of t.linie) wymagaj(l.rodzina in t.nazwy.partie && l.pozycje.length === os.size, `${l.id}: brak nazw partii dla rodziny albo zła liczba osi`);
 });
 export type Tresc = z.infer<typeof Tresc>;

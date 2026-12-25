@@ -1,0 +1,98 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { MagazynSqlite } from '../../app/glowny/sqlite.ts';
+import { AUTOZAPIS, METODY, obsluga, Sesja, type Magazyn } from '../../app/wspolne/sesja.ts';
+import { startNowej, wczytajTresc } from '../../engine/node/gra.ts';
+import { graj } from '../../engine/node/gra.ts';
+import { grajace, nowaGra, PUNKTY_CECH, przewin, Swiat, tura, wieczorWyborczy, type Start } from '../../engine/src/index.ts';
+
+const w = new Swiat(wczytajTresc());
+const psl: Start = { rodzaj: 'istniejaca', partia: 'psl' };
+const katalog = mkdtempSync(join(tmpdir(), 'ppgp-'));
+let baza: MagazynSqlite;
+beforeAll(() => { baza = new MagazynSqlite(join(katalog, 'zapisy.sqlite')); });
+afterAll(() => { baza.zamknij(); rmSync(katalog, { recursive: true }); });
+
+describe('sesja', () => {
+  test('zapis i odczyt z SQLite dają tę samą dalszą grę', async () => {
+    const a = new Sesja(w, baza);
+    await a.nowa({ ziarno: 'zapis', start: psl });
+    await a.tura();
+    const zapisy = await a.zapisz({ nazwa: '  Mój zapis ' });
+    const { id, nazwa } = zapisy.find((z) => z.id !== AUTOZAPIS)!;
+    expect(nazwa).toBe('Mój zapis');
+    await a.tura();
+    const dalej = await a.widok();
+
+    const druga = new MagazynSqlite(join(katalog, 'zapisy.sqlite'));
+    const b = new Sesja(w, druga);
+    await b.wczytaj({ id });
+    await b.tura();
+    expect(await b.widok()).toEqual(dalej);
+    expect((await b.usunZapis({ id })).some((z) => z.id === id)).toBe(false);
+    druga.zamknij();
+  });
+
+  test('widok gracza nie zdradza prawdziwego poparcia ani ukrytych liczb', async () => {
+    const a = new Sesja(w, baza);
+    const klucze = new Set<string>();
+    const zbierz = (x: unknown): void => {
+      if (Array.isArray(x)) x.forEach(zbierz);
+      else if (x && typeof x === 'object') for (const [k, y] of Object.entries(x)) { klucze.add(k); zbierz(y); }
+    };
+    zbierz(await a.nowa({ ziarno: 'sekret', start: psl }));
+    zbierz(await a.tura());
+    for (const k of ['ukryte', 'szum', 'branza', 'nastroje', 'wplywy', 'frekwencja', 'kolejka']) expect(klucze, k).not.toContain(k);
+  });
+
+  test('wejście z interfejsu odrzuca nieznane polecenia i zwraca błędy słowami', async () => {
+    const pusty: Magazyn = { lista: async () => [], zapisz: async () => {}, wczytaj: async () => null, usun: async () => {} };
+    const f = obsluga(new Sesja(w, pusty));
+    for (const zla of ['constructor', 'utrwal', '__proto__', 'nieMa']) expect(await f(zla as never, undefined as never)).toMatchObject({ ok: false });
+    expect(await f('tura', undefined as never)).toMatchObject({ ok: false, blad: expect.stringContaining('Najpierw') });
+    expect(await f('wczytaj', { id: 'brak' } as never)).toMatchObject({ ok: false });
+    expect(METODY.every((x) => typeof (Sesja.prototype as unknown as Record<string, unknown>)[x] === 'function')).toBe(true);
+  });
+});
+
+describe('przebieg gry', () => {
+  test('przewijanie zatrzymuje się na decyzji i daje ten sam stan co zwykłe tury', () => {
+    const s = nowaGra(w, 'przewin', psl);
+    // Pierwsza narada czeka od początku, więc odliczamy tury od stanu po przewinięciu
+    const x = przewin(w, s, 5);
+    let t = s;
+    for (let i = 0; i < 5 && t.tydzien < x.stan.tydzien; i++) t = tura(w, t);
+    expect(x.stan.tydzien).toBeGreaterThan(0);
+    expect(t.sondaze).toEqual(x.stan.sondaze);
+    expect(t.kronika).toEqual(x.stan.kronika);
+  });
+
+  test('wieczór wyborczy kończy się dokładnie oficjalnym wynikiem', () => {
+    const s = nowaGra(w, 'wieczor', psl);
+    graj(w, s);
+    const { klatki } = wieczorWyborczy(w, s);
+    const wynik = s.wybory.wynik!;
+    const koniec = klatki.at(-1)!;
+    expect(koniec.jednostek).toBe(381);
+    for (const k of wynik.komitety) expect(koniec.komitety.find((x) => x.id === k.id)?.mandaty, k.id).toBe(k.mandaty);
+    for (let i = 1; i < klatki.length; i++) expect(klatki[i]!.policzono).toBeGreaterThanOrEqual(klatki[i - 1]!.policzono);
+  });
+
+  test('frekwencja różni się między grami i trzyma się granic z wyborów od 2011 do 2023', () => {
+    const f = ['a', 'b', 'c', 'd', 'e', 'f'].map((z) => { const s = nowaGra(w, `frekwencja-${z}`, psl); graj(w, s); const x = s.wybory.wynik!; return (100 * x.glosyWazne) / x.uprawnieni; });
+    expect(Math.max(...f) - Math.min(...f)).toBeGreaterThan(2);
+    for (const x of f) { expect(x).toBeGreaterThan(48); expect(x).toBeLessThan(83); }
+  });
+
+  test('nowa partia: za dużo punktów cech, zła cecha i zajęta nazwa są odrzucane', () => {
+    const dobra = startNowej(w, 'nowa', 'liberalizm') as Extract<Start, { rodzaj: 'nowa' }>;
+    expect(() => nowaGra(w, 'nowa', dobra)).not.toThrow();
+    const cechy = Object.fromEntries(Object.keys(dobra.partia.lider.cechy).map((c) => [c, 80])) as typeof dobra.partia.lider.cechy;
+    const ze = (x: object): Start => ({ ...dobra, partia: { ...dobra.partia, ...x } }) as Start;
+    expect(() => nowaGra(w, 'nowa', ze({ lider: { ...dobra.partia.lider, cechy } }))).toThrow(String(PUNKTY_CECH));
+    expect(() => nowaGra(w, 'nowa', ze({ lider: { ...dobra.partia.lider, cechy: { ...dobra.partia.lider.cechy, charyzma: 99 } } }))).toThrow();
+    expect(() => nowaGra(w, 'nowa', ze({ nazwa: grajace(w, nowaGra(w, 'x', psl))[0]!.nazwa }))).toThrow();
+  });
+});

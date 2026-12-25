@@ -1,7 +1,7 @@
 /** npm run gra -- [--ziarno x] [--gier n] [--partia id] [--nowa]. Rozgrywa całe gry bez człowieka: do sprawdzania balansu i błędów. */
 import { readFileSync } from 'node:fs';
 import {
-  dniDoWyborow, faza, grajace, kosztProgramow, losujPolityka, nowaGra, partia, prawdziwePoparcie, przebiegTury, ruchKomputera, srednia, Swiat, Tresc, turaDzienna, udzialy, wielkoscStruktur, zdecyduj, znajdz, type StanGry, type Start,
+  CECHY, dniDoWyborow, faza, grajace, kosztProgramow, losujPolityka, nowaGra, partia, prawdziwePoparcie, przebiegTury, ruchKomputera, srednia, Swiat, Tresc, turaDzienna, udzialy, wielkoscStruktur, zdecyduj, znajdz, type StanGry, type Start,
 } from '../src/index.ts';
 import { csv } from './dane.ts';
 
@@ -21,7 +21,7 @@ export function surowaTresc(id = 'pl') {
       okregi: Object.fromEntries(csv('wybory/okregi').filter((o) => o['wybory'] === okregiZ).map((o) => [o['okreg']!, { mandaty: Number(o['mandaty']), nazwa: `Okręg nr ${o['okreg']}` }])),
     },
     reguly: paczka(kraj.reguly), regulyPartii: paczka(kraj.regulyPartii), dniWolne: paczka(kraj.dniWolne), model: json('data/processed/model/model.json'), parametryModelu: paczka(kraj.parametry),
-    pracownie: (paczka(kraj.pracownie) as { pracownie: unknown }).pracownie, swiat: json('data/processed/model/swiat.json'), linie: g('linie'), partie: (g('partie') as { partie: unknown }).partie,
+    pracownie: (paczka(kraj.pracownie) as { pracownie: unknown }).pracownie, swiat: json('data/processed/model/swiat.json'), osie: g('osie'), linie: g('linie'), partie: (g('partie') as { partie: unknown }).partie,
     problemy: g('problemy'), grupy: g('grupy'), fale: g('trendy'), programy: g('programy'), akcje: g('akcje'), media: g('media'), wydarzenia: g('wydarzenia'), naglowki: g('naglowki'), nazwy: g('nazwy'), przeszlosci: g('przeszlosci'), parametry: g('parametry'),
   };
 }
@@ -40,7 +40,8 @@ export function graj(w: Swiat, s: StanGry, o: { bierny?: boolean; naTydzien?: (s
   return s;
 }
 export const startNowej = (w: Swiat, ziarno: string, linia = 'centryzm'): Start => {
-  const lider = losujPolityka(w, ziarno, 'gracz', new Set());
+  const los = losujPolityka(w, ziarno, 'gracz', new Set());
+  const lider = { ...los, cechy: Object.fromEntries(CECHY.map((c) => [c, 55])) as typeof los.cechy };
   return { rodzaj: 'nowa', partia: { nazwa: 'Partia Próbna', skrot: 'PP', kolor: '#7b2d8b', linia, lider, region: w.t.swiat.wojewodztwa[0]!.id } };
 };
 

@@ -1,0 +1,38 @@
+import type { Kierunek } from '../../engine/src/index.ts';
+const nf = (n: number): Intl.NumberFormat => new Intl.NumberFormat('pl-PL', { minimumFractionDigits: n, maximumFractionDigits: n, useGrouping: 'always' } as Intl.NumberFormatOptions);
+const [f0, f1, f2] = [nf(0), nf(1), nf(2)];
+const minus = (s: string): string => s.replace('-', '−');
+export const liczba = (x: number): string => minus(f0.format(x));
+export const dziesiate = (x: number): string => minus(f1.format(x));
+export const setne = (x: number): string => minus(f2.format(x));
+export const procent = (x: number): string => `${dziesiate(x)}%`;
+export const zeZnakiem = (x: number, f: (x: number) => string = dziesiate): string => (x > 0 ? `+${f(x)}` : f(x));
+export const zl = (x: number): string => (Math.abs(x) >= 999_500 ? `${dziesiate(x / 1e6)} mln zł` : Math.abs(x) >= 10_000 ? `${liczba(x / 1000)} tys. zł` : `${liczba(x)} zł`);
+const d = (x: string): Date => new Date(`${x}T12:00:00Z`);
+export const dataDluga = (x: string): string => d(x).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const dataKrotka = (x: string): string => d(x).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+export const dzienTygodnia = (x: string): string => d(x).toLocaleDateString('pl-PL', { weekday: 'long', timeZone: 'UTC' });
+const plr = new Intl.PluralRules('pl');
+/** odmien(5, ['dzień', 'dni', 'dni']) */
+export const odmien = (n: number, [jeden, kilka, wiele]: readonly [string, string, string]): string => ({ one: jeden, few: kilka } as Record<string, string>)[plr.select(n)] ?? wiele;
+export const ile = (n: number, f: readonly [string, string, string]): string => `${liczba(n)} ${odmien(n, f)}`;
+export const DNI = ['dzień', 'dni', 'dni'] as const;
+export const TYGODNIE = ['tydzień', 'tygodnie', 'tygodni'] as const;
+export const MANDATY = ['mandat', 'mandaty', 'mandatów'] as const;
+/** Mała pierwsza litera, ale skróty zostają. */
+export const mala = (x: string): string => (/^\p{Lu}{2}/u.test(x) ? x : x.charAt(0).toLocaleLowerCase('pl') + x.slice(1));
+export const koszt = (x: number): string => (x > 0 ? `${x.toLocaleString('pl-PL')} mld zł rocznie` : x < 0 ? `oszczędność ${(-x).toLocaleString('pl-PL')} mld zł rocznie` : 'bez kosztu');
+export const ZNAK: Record<Kierunek, string> = { plus: '+', minus: '−', ryzyko: '±', zmiana: '•' };
+export const PRZYCZYNA: Record<string, string> = {
+  poglady: 'Poglądy i tematy', kampania: 'Kampania', lider: 'Ocena lidera', wiarygodnosc: 'Wiarygodność', rzad: 'Ocena rządu', gospodarka: 'Gospodarka', kandydat: 'Kandydaci', wydarzenie: 'Wydarzenia i media', mobilizacja: 'Zapał zwolenników',
+  spoleczenstwo: 'Nastroje społeczne', rozpoznawalnosc: 'Rozpoznawalność', koalicja: 'Wspólna lista', taktyka: 'Głosowanie taktyczne', wahania: 'Zwykłe wahania', ukryte: 'Inne',
+};
+export const PRZYCZYNA_OPIS: Record<string, string> = {
+  poglady: 'Jak blisko wyborców leżą stanowiska partii i o czym się teraz mówi.', kampania: 'Objazdy, spoty, internet, plakaty, a także ataki rywali.', lider: 'Opinia o liderze.', wiarygodnosc: 'Czy wyborcy wierzą obietnicom.',
+  rzad: 'Zadowolenie z rządu działa na partie rządzące.', gospodarka: 'Odczuwalna sytuacja gospodarcza.', wydarzenie: 'Skutki wydarzeń, decyzji i ton artykułów.', mobilizacja: 'Ilu zwolenników naprawdę pójdzie głosować.',
+  spoleczenstwo: 'Problemy, zadowolenie grup, bunt i polaryzacja.', rozpoznawalnosc: 'Ilu wyborców w ogóle słyszało o partii.', koalicja: 'Część wyborców nie akceptuje partnera.', taktyka: 'Wyborcy unikają list, które mogą nie przekroczyć progu.', wahania: 'Zmiany bez uchwytnej przyczyny.',
+};
+export const CECHA: Record<string, readonly [string, string]> = {
+  charyzma: ['Charyzma', 'Objazdy, konwencje, nabór członków, debaty'], kompetencje: ['Kompetencje', 'Mobilizacja, struktury, obietnice, debaty'], medialnosc: ['Medialność', 'Wywiady, internet, narzucanie tematu, debaty'],
+  negocjacje: ['Negocjacje', 'Rozmowy o wspólnych listach, darczyńcy'], uczciwosc: ['Uczciwość', 'Mniejsze ryzyko kłopotliwych spraw'], odpornosc: ['Odporność', 'Obrona przed atakami i skuteczność własnych'],
+};

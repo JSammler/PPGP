@@ -39,3 +39,12 @@
 | 35 | 2026-12-25 | Pracownie w grze mają fikcyjne nazwy i zmierzone, anonimowe odchylenia | Nie przypisujemy prawdziwym firmom wyników, których nie opublikowały |
 | 36 | 2026-12-25 | Losowe wahania to połowa zmierzonych; resztę mają dać wydarzenia i działania | Inaczej te same zmiany byłyby liczone dwa razy |
 | 37 | 2026-12-25 | Partia Centrum w „innych” | Zbyt małe poparcie, żeby oszacować jej elektorat |
+| 38 | 2026-12-25 | (użytkownik) Rozbudowany model społeczeństwa, dużo ustaw i linii ideowych, komisje, wybór marszałków, negocjacje koalicyjne, wotum nieufności, zmiana i nowa Konstytucja | Zapisane w `docs/PLAN.md` (sekcja 7) i `docs/LAW.md`; społeczeństwo i koalicje przedwyborcze w etapie 4, reszta w etapie 5 |
+| 39 | 2026-12-25 | Pełny stan gry zna tylko silnik; okno dostaje widok partii gracza | Interfejs nie może zdradzić prawdziwego poparcia, nawet przez błąd. Pilnuje tego test |
+| 40 | 2026-12-25 | Ten sam kod gry działa w aplikacji (zapisy w SQLite) i w przeglądarce (zapisy w przeglądarce) | Wersję próbną w jednym pliku HTML można otworzyć dwuklikiem, a interfejs testować automatycznie |
+| 41 | 2026-12-25 | Zapis gry to spakowany stan z numerem wersji, nie tabele | Stan ma około 1 MB i zawsze jest wczytywany w całości |
+| 42 | 2026-12-25 | Skutek decyzji partii dla nastrojów kraju zależy od jej wielkości | Inaczej decyzje dziewięciu partii sumowały się i same przesuwały poparcie |
+| 43 | 2026-12-25 | Ogólny nastrój do głosowania: poprawka na mobilizację zawartą już w danych z 2023 r., polaryzacja i los | Bez tego każda gra kończyła się frekwencją około 77%. Teraz wychodzi 56-79%, średnio około 69% |
+| 44 | 2026-12-25 | Skutki przy decyzjach opisane znakami +, −, ± i • zamiast strzałek | Strzałka w górę przy narastającym problemie wyglądała na dobrą wiadomość |
+| 45 | 2026-12-25 | Programy rządu w etapie 4 uchwala koalicja bez głosowania w Sejmie | Głosowania, ministerstwa i komisje to etap 5 |
+| 46 | 2026-12-25 | Aplikacja nie łączy się z siecią | Gra działa bez internetu; słowniki i aktualizacje Electrona są wyłączone |

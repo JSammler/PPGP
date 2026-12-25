@@ -137,7 +137,31 @@ Każdy wpływ ma przyczynę. Zmianę między dwoma tygodniami dzielimy tak: prze
 
 - Religijność i sytuacja ekonomiczna nie są osobnymi cechami wyborcy. W powiatach mieszczą się w składniku lokalnym `L`.
 - Wieś i miasto różnią się tylko między powiatami, nie wewnątrz nich.
-- Wrocław, Łódź, Kraków i Warszawa leżą w kilku okręgach senackich. Trzeba je podzielić przed grą o Senat (etap 4).
+- Wrocław, Łódź, Kraków i Warszawa leżą w kilku okręgach senackich. Dzielimy je według wyników z 2023 r., więc różnice wewnątrz miasta się nie zmieniają.
 - Centrum nie jest osobną partią, mieści się w „innych”.
-- Prognoza zakłada, że każda partia startuje osobno. Wspólne listy dojdą w etapie 4.
 - Test prognozy obejmuje tylko dwa głosowania. Błędu dla wyborów po dłuższym czasie nie znamy.
+
+## 8. Społeczeństwo w grze (etap 4)
+
+Kod: `engine/src/gra/spoleczenstwo.ts`. Treść i liczby: `content/pl/gra/`. **Siły skutków w tym rozdziale to ZAŁOŻENIA**, dobrane tak, żeby sondaże ruszały się podobnie jak w rzeczywistości. Start wskaźników gospodarki to dane GUS i Eurostatu.
+
+- **16 problemów** ma poziom w każdym województwie i uwagę opinii publicznej. Zaniedbany narasta, a uwaga zwiększa wagę powiązanej osi poglądów.
+- **12 grup społecznych** ocenia rząd. Ich niezadowolenie obciąża partie rządzące, głównie premiera.
+- **30 zjawisk** (np. strach przed automatyzacją) narasta, trwa i wygasa. Przesuwają poglądy, problemy albo liczebność typów wyborców.
+- **Poglądy** wyborców zmieniają się same i reagują na rządy: im dłużej polityka idzie w jedną stronę, tym więcej osób chce powrotu.
+- **Nowe partie** powstają, gdy nastroje antysystemowe i niezagospodarowane poglądy dają im miejsce.
+- **Ludność**: starzenie i umieralność według województw.
+- **Frekwencja**: baza z 2023 r., minus poprawka 0,45, plus polaryzacja, plus los (odchylenie 0,17; wszystko w logarytmie szans).
+
+Próby bez udziału gracza:
+
+| Co mierzymy | Wynik |
+|---|---|
+| Zmiana prawdziwego poparcia KO, PiS, Konfederacji przez ok. 32 tygodnie (48 gier) | średnio -1,1, +0,3, +0,8 pkt; odchylenie 1,2-1,4 pkt |
+| Nowe partie rywali (48 gier) | 22; najlepsza około 7,6%, 7 z nich miało co najmniej 5% |
+| Nowa partia prowadzona przez komputer (42 gry) | 0-8,7%, w większości gier poniżej progu |
+| Frekwencja (84 gry) | 56-79%, średnio około 69% |
+
+Poparcie zmierzono przed poprawką frekwencji; po niej nie powtarzaliśmy tego pomiaru.
+
+Ograniczenia: brak efektu pokoleń (młodzi nie przenoszą poglądów w starszy wiek), ruch między województwami jest stały, a grupy społeczne nie mają własnych organizacji ani liderów.

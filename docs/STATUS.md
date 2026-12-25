@@ -1,6 +1,6 @@
 # Status
 
-**Etap 3 (model wyborcy i sondaże): gotowy, czeka na akceptację.** Silnik zna poparcie w 380 powiatach, przeprowadza sondaże, prognozuje mandaty i wyjaśnia zmiany. Nie ma jeszcze okna gry, partii gracza ani kampanii (etap 4).
+**Etap 4 (pierwsza grywalna wersja): gotowy, czeka na akceptację.** Można przejść grę od 1 stycznia 2027 r. do nocy wyborczej, istniejącą albo własną partią.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - Plan i ryzyka: `docs/PLAN.md`
@@ -9,9 +9,16 @@
 - Decyzje: `DECISIONS.md`
 
 ## Uruchomienie
-Node 22.18 lub nowszy:
+Windows: zainstaluj Node.js 22.18 lub nowszy i kliknij dwukrotnie `Graj.cmd`. Pierwszy start pobiera biblioteki (kilkaset MB). To samo z terminala:
 ```bash
 npm install
+npm start
+```
+Bez instalacji: `dist/PPGP-proba.html` otwarty w przeglądarce (tworzy go `npm run web:plik`). Zapisy z przeglądarki i z aplikacji są osobne.
+
+Narzędzia i testy:
+```bash
+npm run gra
 npm run wybory
 npm run wybory -- sejm2023
 npm run wybory -- sejm2023 --zmien sejm.prog.koalicja=15
@@ -30,9 +37,10 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 
 ## Gdzie co jest
 - `engine/src`: silnik. Nie zna Polski, dysku, zegara ani okna gry.
-- `engine/node`: wczytywanie danych, polecenia `npm run wybory` i `npm run model`.
-- `content/pl`: paczka kraju: reguły wyborcze, dni wolne, parametry modelu, pracownie sondażowe.
-- `tests/engine`: testy silnika.
+- `engine/node`: wczytywanie danych, polecenia `npm run wybory`, `model` i `gra`.
+- `app/ui`: ekrany; `app/glowny`: okno aplikacji i zapisy; `app/wspolne`: jedyne przejście między oknem a silnikiem.
+- `content/pl`: paczka kraju: reguły wyborcze, dni wolne, parametry; `content/pl/gra`: wydarzenia, problemy, programy, linie ideowe, media.
+- `tests/engine`, `tests/app`: testy silnika, zapisów i sesji.
 
 ## Test prognozy 2023 → 2024
 Średni błąd w powiecie w punktach procentowych, przy znanym wyniku krajowym (warianty z samych sondaży: `docs/MODEL.md`):
@@ -55,8 +63,12 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
 
 ## Czego brakuje
-- Podział Wrocławia, Łodzi, Krakowa i Warszawy między okręgi senackie: potrzebny w etapie 4.
-- Wspólne listy (koalicje) w modelu: etap 4.
+- Po wyborach gra się kończy. Rozmowy o rządzie, Sejm i Senat, ustawy, ministerstwa, komisje, marszałkowie, wotum nieufności i Konstytucja: etap 5.
+- Programy rządu przechodzą bez głosowania w Sejmie: do zmiany w etapie 5.
+- Przemówienie lidera w wieczór wyborczy: etap 5, razem z rozmowami o rządzie.
+- Młodzieżówka, biuro prasowe, eksperci i frakcje w partii: etap 8.
+- Wydarzeń jest 49; w dłuższej grze zaczną się powtarzać. Rozbudowa w etapie 8.
+- Instalator dla Windows. Aplikację sprawdzono na Linuksie, na Windows jeszcze nie.
 - Siła lidera, rządu, gospodarki i kampanii to założenia; strojenie w etapie 9.
 - Budżet UE, fundusze dla Polski i zasady głosowania w Radzie: etap 7.
 - Zmiana mandatów według druku 2704: jest wzór na mandaty okręgów, reguła dojdzie, gdy ustawa zostanie podpisana.
@@ -67,4 +79,4 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 - Sondaże i dane miesięczne odświeżyć po 1.01.2027, żeby start odpowiadał zamrożonej dacie.
 
 ## Następny krok
-Etap 4 (grywalność: okno gry, dwa starty, kampania 2027) po akceptacji.
+Etap 5 (Sejm, Senat, rząd, ustawy, koalicje, Konstytucja) po akceptacji.

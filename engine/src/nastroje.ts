@@ -42,6 +42,8 @@ export interface Nastroje {
   opinie?: readonly (readonly number[])[];
   /** Zmiana liczebności typów wyborców [typ], logarytm. */
   typy?: readonly number[];
+  /** Ogólna chęć do głosowania wobec wyborów bazowych, wspólna dla wszystkich (logarytm szans). */
+  frekwencja?: number;
   /** Skutki liczone przez grę z jej stanu: grupy społeczne, rozpoznawalność, wspólne listy. */
   dodatki?: readonly Dodatek[];
 }
@@ -151,6 +153,7 @@ export function skutkiWedlugPrzyczyn(m: Model, n: Nastroje, taktyka?: Taktyka): 
     }
   });
   if (n.typy?.some((x) => x !== 0)) m.dane.typKlasy.forEach((t, k) => (dla('poglady').liczebnosc[k] = n.typy![t]!));
+  if (n.frekwencja) { const mob = dla('mobilizacja').mobilizacja; for (let i = 0; i < mob.length; i++) mob[i]! += n.frekwencja; }
   for (const x of n.dodatki ?? []) {
     const p = m.indeks.get(x.partia);
     if (p === undefined) throw new Error(`Nieznana partia: ${x.partia}`);

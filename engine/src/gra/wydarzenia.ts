@@ -28,7 +28,7 @@ export function noweWydarzenia(w: Swiat, s: StanGry): void {
       if (krajowe && !d.pewne) continue;
       if (dozwolone(w, s, d, s.gracz) && strumien(s.ziarno, `wydarzenie/${s.tydzien}/${d.id}`).ulamek() < szansa) { uruchom(w, s, d, s.gracz); krajowe++; }
     } else for (const p of partie) {
-      if (dozwolone(w, s, d, p.id) && strumien(s.ziarno, `wydarzenie/${s.tydzien}/${d.id}/${p.id}`).ulamek() < szansa) uruchom(w, s, d, p.id);
+      if (dozwolone(w, s, d, p.id) && strumien(s.ziarno, `wydarzenie/${s.tydzien}/${d.id}/${p.id}`).ulamek() < szansa * (d.chroni ? 2 ** ((55 - p.lider.cechy[d.chroni]) / 20) : 1)) uruchom(w, s, d, p.id);
     }
   }
 }

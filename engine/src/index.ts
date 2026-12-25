@@ -26,3 +26,4 @@ export * from './gra/kampania.ts';
 export * from './gra/komputer.ts';
 export * from './gra/gra.ts';
 export * from './gra/widok.ts';
+export * from './gra/wieczor.ts';
