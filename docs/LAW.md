@@ -23,7 +23,30 @@
 | Partia: co najmniej 1000 podpisów, rejestr w Sądzie Okręgowym w Warszawie | UPP 11 | uzupełnienie |
 | Subwencja od 3% i 6%; odrzucone sprawozdanie = utrata na 3 lata | UPP 28, 38d | tak |
 
-**Do sprawdzenia w tekście w etapie 2:** liczba 41 okręgów i ich mandaty w załączniku KW, podział mandatów PE na okręgi (KW 358), Konstytucja art. 154 (skan nieczytelny dla programu), limity wpłat, zwrot kosztów kampanii, wybór prezydenta, liczba radnych, większość kwalifikowana w Radzie UE, zasady grup w PE.
+### Sprawdzone w etapie 2
+
+Skróty: USG, USP, USW to ustawy o samorządzie gminnym (Dz.U. 2026 poz. 662), powiatowym (2025 poz. 1684) i województwa (2026 poz. 720); URL to ustawa o referendum lokalnym (2025 poz. 472).
+
+| Reguła | Podstawa |
+|---|---|
+| 41 okręgów i ich mandaty do Sejmu: zgodne z danymi PKW w każdym okręgu | KW zał. 1 |
+| **Progi zapasowe 3% i 5%**, gdy zwykły próg do Sejmu przekroczy najwyżej jeden komitet | KW 198 |
+| PE: d'Hondt w kraju, potem mandaty komitetu między jego listy według największych reszt | KW 356, 358 |
+| Zwolniony mandat: następny z tej samej listy; w PE potem z innych list komitetu; w Sejmie bez następcy miejsce zostaje puste | KW 251, 368, 387 |
+| Rada bez ponad 2/5 składu, której nie da się uzupełnić z list, rozwiązuje się | KW 387 |
+| Wybory przedterminowe: Sejm i Senat do 45 dni, samorząd do 90 dni, prezydent do 14 + 60 dni | KW 195, 289, 372 |
+| Wybory uzupełniające do Senatu do 3 miesięcy, ale nie w 6 miesięcy przed terminem zarządzenia wyborów do Sejmu | KW 283 |
+| Wycofanie finalisty: w wyborach prezydenta RP wchodzi następny i termin przesuwa się o 14 dni; w mieście zostaje jeden kandydat | KW 292, 473 |
+| Jedyny kandydat na prezydenta miasta: głosowanie tak/nie, po porażce wybiera rada | KW 482, 487 |
+| Kandydata na prezydenta miasta zgłasza komitet z listami do rady w połowie okręgów | KW 478 |
+| Liczba radnych według ludności; Warszawa 60 | USG 17, USP 9, USW 16; ustawa o ustroju m.st. Warszawy 2 |
+| Referendum ogólnokrajowe wiąże powyżej połowy uprawnionych; lokalne od 30% | Konst. 125, URL 55 |
+| Odwołanie organu: ważne od 3/5 liczby głosujących **w wyborach tego organu**; wniosek 10% (województwo 5%) | URL 4, 5, 55 |
+| Rada, która przegra referendum o odwołanie prezydenta miasta, sama traci mandat (poza sprawą absolutorium) | URL 67 |
+
+**Uproszczenia zapisane jako reguły gry:** „6 miesięcy” i „3 miesiące” na zarządzenie wyborów to 180 i 90 dni. Przepis o podziale mandatów PE nie mówi, co przy równych resztach: decyduje liczba głosów listy, potem los. Liczby mandatów PE (52 i 53) sprawdzone w protokołach PKW, bez czytania decyzji Rady Europejskiej.
+
+**Do sprawdzenia później:** limity wpłat i zwrot kosztów kampanii (etap 4), Konstytucja art. 154 (skan nieczytelny dla programu, etap 5), większość kwalifikowana w Radzie UE i zasady grup w PE (etap 7).
 
 **Już uchwalona zmiana:** Dz.U. 2026 poz. 178 wprowadza od **18 lutego 2027** nowy sposób popierania list i kandydatów (KW 210, 265). Poprzedni stosuje się do wyborów zarządzonych wcześniej.
 

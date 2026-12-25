@@ -1,0 +1,42 @@
+{
+  "stale": [
+    {
+      "dzien": "01-01"
+    },
+    {
+      "dzien": "01-06"
+    },
+    {
+      "dzien": "05-01"
+    },
+    {
+      "dzien": "05-03"
+    },
+    {
+      "dzien": "08-15"
+    },
+    {
+      "dzien": "11-01"
+    },
+    {
+      "dzien": "11-11"
+    },
+    {
+      "dzien": "12-24",
+      "odRoku": 2025
+    },
+    {
+      "dzien": "12-25"
+    },
+    {
+      "dzien": "12-26"
+    }
+  ],
+  "poWielkanocy": [
+    0,
+    1,
+    49,
+    60
+  ],
+  "podstawa": "Ustawa o dniach wolnych od pracy, Dz.U. 2025 poz. 296"
+}

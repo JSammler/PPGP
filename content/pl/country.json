@@ -1,0 +1,7 @@
+{
+  "id": "pl",
+  "nazwa": "Polska",
+  "start": "2027-01-01",
+  "reguly": "reguly/wybory.json",
+  "dniWolne": "reguly/dni-wolne.json"
+}

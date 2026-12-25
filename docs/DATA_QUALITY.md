@@ -49,7 +49,7 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 - **Sejmiki 2024:** pliki kandydatów nie zawierają głosów na osoby skreślone, więc 5 list ma tam trochę mniej głosów niż w protokołach. Do podziału mandatów służą protokoły (`glosy_powiaty.csv`).
 - **Warszawa 2018, sejmik:** protokoły dzielą miasto na 3 okręgi, a dane mamy łącznie (okręg 0). Wyniki dla okręgów są w `rady.csv`.
 - **Mapa:** granice pochodzą ze starszej wersji PRG i są uproszczone.
-- **Pozycje partii:** CHES 2024 nie obejmuje Rozwoju Plus, Konfederacji Korony Polskiej ani Centrum. Na etapie 2 dostaną wartości `ZAŁOŻENIE` z opisem.
+- **Pozycje partii:** CHES 2024 nie obejmuje Rozwoju Plus, Konfederacji Korony Polskiej ani Centrum. W etapie 3 dostaną wartości `ZAŁOŻENIE` z opisem.
 - **Wyniki prezydenckie:** kolumna `komitet` zawiera nazwiska kandydatów, zgodnie z oficjalnym wynikiem.
 
 ## Pochodzenie plików
@@ -88,3 +88,12 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 | polityka/cbos_elektorat_negatywny.csv | ZMIERZONE | CBOS Flash 5/2026, tabela 3 | Jak wyżej. |
 | polityka/ches_partie.csv | ZMIERZONE | Chapel Hill Expert Survey 2024 | Średnie ocen ekspertów. Brak Rozwoju Plus, Konfederacji Korony Polskiej i Centrum. |
 | polityka/pe_sklad.csv | ZMIERZONE | API Parlamentu Europejskiego | Stan z dnia pobrania: 717 obsadzonych mandatów z 720. |
+
+## Dane wyborcze: co wykrył silnik (etap 2)
+
+Silnik przeliczył 16 wyborów z lat 2018-2025 i porównał je z protokołami. Różnice pochodzą z danych, a nie z algorytmu:
+
+- **Kandydaci skreśleni.** PKW nie podaje ich głosów, choć zaliczyła je listom. Dla rad i sejmików 2024 odtwarzamy je dokładnie (głosy ważne w okręgu minus reszta). Bez tego rada powiatu ciechanowskiego miałaby inny skład.
+- **Gdańsk 2018, okręg 5.** Ten sam brak, ale plik z 2018 r. nie zawiera głosów ważnych w okręgu, więc luki nie da się uzupełnić. Jeden mandat wychodzi inaczej. To jedyna taka różnica.
+- **Remisy.** W 5 okręgach dwie listy miały równą liczbę głosów. O mandacie decydowała liczba wygranych obwodów albo los, a tego nie ma w danych. W dwóch (Elbląg 2018, okręg 4; Siedlce 2024, okręg 1) nasze losowanie wypada inaczej niż w rzeczywistości.
+- **Liczba radnych.** Dla 5 z 396 rad 2024 ludność z pliku PKW leży tuż przy progu ustawowym i reguła daje sąsiednią wartość. Gra bierze na start prawdziwą liczbę radnych.

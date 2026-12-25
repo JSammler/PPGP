@@ -24,3 +24,11 @@
 | 20 | 2026-12-25 | W płacach używamy mediany, nie średniej | Średnią z czerwca zawyżają premie w Zagłębiu Miedziowym |
 | 21 | 2026-12-25 | Trzy osobne budżety w zł na mieszkańca: starostwo, gminy powiatu razem, miasto na prawach powiatu | Miasto wykonuje zadania gminy i powiatu; porównywalna z nim jest suma starostwa i gmin. Do pojedynczych gmin gra nie schodzi |
 | 22 | 2026-12-25 | Tabele BDL z eksportu ręcznego trzymane w repozytorium (`data-pipeline/manual`) | API odmawia, a dzięki temu dane da się odtworzyć bez BDL |
+| 23 | 2026-12-25 | Reguły jako osobne wersje z datami i podstawą prawną (`content/pl/reguly/wybory.json`); datą odniesienia jest dzień zarządzenia wyborów | Ustawa uchwalona w grze podmienia jedną regułę, a nie całą ordynację; przepisy przejściowe liczą się od zarządzenia |
+| 24 | 2026-12-25 | Pole `od` = 21.10.2018 oznacza najstarsze wybory, na których regułę sprawdzono, a nie dzień wejścia ustawy w życie | Starszych stanów prawnych nie sprawdzaliśmy |
+| 25 | 2026-12-25 | Podział mandatów na liczbach całkowitych, bez ułamków | Brak błędów zaokrągleń przy progach i remisach |
+| 26 | 2026-12-25 | Remis: głosy, wygrane obwody, dopiero potem losowanie z ziarna; każde rozstrzygnięcie trafia do protokołu | Tak mówi KW 232, 233, 444; gra pokaże je w wieczór wyborczy |
+| 27 | 2026-12-25 | Nieznane nam liczby wygranych obwodów zastępuje losowanie | Danych z obwodów nie zbieramy; dotyczy pojedynczych okręgów |
+| 28 | 2026-12-25 | TypeScript uruchamiany wprost przez Node, bez kompilacji; jedyna biblioteka silnika to Zod | Mniej narzędzi |
+| 29 | 2026-12-25 | Test pilnuje, że w kodzie silnika nie ma nazw instytucji ani liczb mandatów | Warunek paczki kraju |
+| 30 | 2026-12-25 | Pakt senacki to po prostu niewystawienie kandydata; dokąd pójdą głosy, policzy model wyborcy (etap 3) | Ordynacja nie zna paktów |

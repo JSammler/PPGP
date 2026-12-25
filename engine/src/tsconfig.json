@@ -1,0 +1,6 @@
+{
+  // Silnik bez DOM i bez Node: import czegokolwiek z zewnątrz (poza Zod) nie przejdzie kontroli typów.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": [] },
+  "include": ["."]
+}

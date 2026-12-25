@@ -1,7 +1,8 @@
 {
   "wybory/frekwencja.csv": {"zrodlo": "PKW, protokoły (danewyborcze.kbw.gov.pl i serwisy wyborcze)", "status": "ZMIERZONE"},
   "wybory/glosy_powiaty.csv": {"zrodlo": "PKW, protokoły", "status": "ZMIERZONE"},
-  "wybory/rady.csv": {"zrodlo": "PKW, listy kandydatów z wynikami 2018 i 2024", "status": "ZMIERZONE", "uwaga": "Głosy to suma kandydatów. Nie obejmują głosów na kandydatów skreślonych, których PKW nie podaje w tym pliku."},
+  "wybory/rady.csv": {"zrodlo": "PKW, listy kandydatów z wynikami 2018 i 2024", "status": "ZMIERZONE", "uwaga": "Sejmiki: głosy list z protokołów. Rady 2024: suma kandydatów, głosy na skreślonych odtworzone z głosów ważnych w okręgu. Rady powiatów i miast 2018: bez głosów na skreślonych, bo PKW ich nie podaje (24 listy z lukami w numeracji; w Gdańsku, okręg 5, brak przesuwa jeden mandat)."},
+  "wybory/kandydaci.csv": {"zrodlo": "PKW, listy kandydatów z wynikami", "status": "ZMIERZONE", "uwaga": "Bez nazwisk. skreslony = 1: PKW nie podaje głosów; odtworzone z głosów ważnych w okręgu. W sejmiku opolskim, okręg 2, suma dwóch skreślonych z jednej listy zapisana przy pierwszym."},
   "wybory/prezydenci_miast.csv": {"zrodlo": "PKW, kandydaci na prezydentów miast", "status": "ZMIERZONE", "uwaga": "Bez nazwisk."},
   "wybory/senat.csv": {"zrodlo": "PKW, protokoły", "status": "ZMIERZONE", "uwaga": "Kandydaci jako numery, bez nazwisk."},
   "wybory/okregi.csv": {"zrodlo": "PKW, wykazy okręgów", "status": "ZMIERZONE", "uwaga": "mandaty = 0 przy PE: liczba mandatów okręgu wynika dopiero z głosów."},

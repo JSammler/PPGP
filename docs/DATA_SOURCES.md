@@ -83,5 +83,5 @@ Pełna lista pobranych plików z adresami, licencjami i sumami kontrolnymi: `dat
 | Rada UE, Komisja (wagi głosów, budżet UE, fundusze) | ❌ strony odrzucają połączenie; potrzebne dopiero w etapie 7 |
 | Sprawozdania partii | ⚠️ tylko subwencja za 2025 r. (6 partii); pełne sprawozdania to skany |
 | Stopa referencyjna NBP | ⚠️ 3,75% wg prasy (bank.pl, decyzja z 1-2.12.2026), nie wpisana do danych; w danych jest stopa 3M z Eurostatu |
-| Lista ważnych tematów dla wyborców (CBOS) | ❌ nie zebrano; do uzupełnienia przed modelem wyborcy (etap 2) |
+| Lista ważnych tematów dla wyborców (CBOS) | ❌ nie zebrano; do uzupełnienia przed modelem wyborcy (etap 3) |
 

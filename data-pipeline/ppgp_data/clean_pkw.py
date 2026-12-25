@@ -184,15 +184,33 @@ def krajowe():
     return F, G[G.glosy > 0]
 
 
-def rady():
+def glosy_2024(d, kod):
+    """Głosy kandydatów wraz ze skreślonymi. PKW nie podaje ich głosów, choć zaliczyła je listom.
+    Odtwarzamy je dokładnie: głosy ważne w okręgu minus suma pozostałych."""
+    g = num(d["Liczba głosów"])
+    k = [d[kod], d["Nr okręgu"]]
+    brak = num(d["Liczba głosów ważnych oddanych w okręgu"]) - g.groupby(k).transform("sum")
+    skreslony = d["Liczba głosów"].isna()
+    assert (brak[skreslony | (brak != 0)] >= 0).all()
+    # Dwóch skreślonych w okręgu: suma trafia do pierwszego, jeśli są z tej samej listy; inaczej nie wiadomo do kogo.
+    lista = d["Nazwa komitetu"].where(skreslony).groupby(k).transform("nunique")
+    assert (lista[brak != 0] == 1).all()
+    pierwszy = skreslony & ~d.assign(s=skreslony, a=k[0], b=k[1])[["a", "b", "s"]].duplicated()
+    return g + brak.where(pierwszy, 0), skreslony
+
+
+def rady(glosy_powiatow):
     """Głosy i mandaty komitetów w okręgach: sejmiki, rady powiatów, rady 66 miast."""
     out = []
     for plik, kod, organ in [("kandydaci_sejmiki_wojewodztw", "TERYT Województwa", "sejmik"),
                              ("kandydaci_rady_powiatow", "TERYT Powiatu", "rada_powiatu"),
                              ("kandydaci_rady_gmin_powyzej_20k", "TERYT Gminy", "rada_miasta")]:
         d = jeden(f"samorzad2024/{plik}_csv.zip")
+        if organ == "rada_miasta":
+            t = d[kod].str.zfill(6)
+            d = d[(t.str[2:4].astype(int) >= 61) & (t.str[4:] == "01")]
         out.append(pd.DataFrame(dict(rok=2024, organ=organ, kod=d[kod].str.zfill(6), okreg=num(d["Nr okręgu"]),
-                   komitet=d["Nazwa komitetu"].map(norm), glosy=num(d["Liczba głosów"]),
+                   komitet=d["Nazwa komitetu"].map(norm), glosy=glosy_2024(d, kod)[0],
                    mandaty=(d["Czy uzyskał mandat"].str.strip() == "Tak").astype(int))))
     d = xls("samorzad2018/rady.zip", "kand-rady.xlsx")
     org = {"województwo": "sejmik", "powiat": "rada_powiatu"}
@@ -203,7 +221,15 @@ def rady():
     r = r[(r.organ != "rada_miasta") | (r.kod.str[2:4].astype(int) >= 61) & (r.kod.str[4:] == "01")]
     r["jednostka"] = r.kod.where(r.organ != "sejmik", r.kod.str[:2]).str[:4]
     k = ["rok", "organ", "jednostka", "okreg", "komitet"]
-    return r.groupby(k, as_index=False)[["glosy", "mandaty"]].sum()
+    r = r.groupby(k, as_index=False)[["glosy", "mandaty"]].sum()
+    # W sejmikach mamy pełne głosy list z protokołów powiatowych, razem z kandydatami skreślonymi.
+    g = glosy_powiatow[glosy_powiatow.wybory.str.startswith("sejmik")]
+    g = g.assign(rok=g.wybory.str[-4:].astype(int), organ="sejmik", jednostka=g.jednostka.str[:2]).groupby(k).glosy.sum()
+    s = r.organ == "sejmik"
+    # Warszawa w 2018 r. ma w protokole jeden wiersz na trzy okręgi: tam zostaje suma kandydatów (zgodna z protokołem).
+    pelne = g.reindex(pd.MultiIndex.from_frame(r.loc[s, k]))
+    r.loc[s, "glosy"] = pelne.fillna(pd.Series(r.loc[s, "glosy"].to_numpy(), pelne.index)).to_numpy()
+    return r.astype({"glosy": "int64"})
 
 
 def prezydenci_miast():
@@ -248,6 +274,31 @@ def senat():
     return pd.concat(out)
 
 
+def kandydaci():
+    """Głosy na kandydatów z list, bez nazwisk (decyzja 15): sprawdzenie, kto z listy bierze mandat."""
+    out = []
+    for w, plik, kod, pierwszy in [
+        ("sejm2019", "sejmsenat2019/kandydaci_sejm", None, None), ("sejm2023", "sejmsenat2023/kandydaci_sejm", None, None),
+        ("pe2019", "pe2019/kandydaci", None, None), ("pe2024", "pe2024/kandydaci", None, None),
+        ("sejmik2024", "samorzad2024/kandydaci_sejmiki_wojewodztw", "TERYT Województwa", 2),
+        ("rada_powiatu2024", "samorzad2024/kandydaci_rady_powiatow", "TERYT Powiatu", 4),
+        ("rada_miasta2024", "samorzad2024/kandydaci_rady_gmin_powyzej_20k", "TERYT Gminy", 4),
+    ]:
+        d = jeden(f"{plik}_csv.zip")
+        k = d[kod].str.zfill(6) if kod else None
+        if w == "rada_miasta2024":
+            m = (k.str[2:4].astype(int) >= 61) & (k.str[4:] == "01")
+            d, k = d[m], k[m]
+        g, skreslony = glosy_2024(d, kod) if kod else (num(d["Liczba głosów"]), False)
+        out.append(pd.DataFrame(dict(
+            wybory=w, jednostka=k.str[:pierwszy] if kod else "PL", okreg=num(d[kol(d, r"^(Nr|Numer) okręgu")]),
+            komitet=d[kol(d, "^Nazwa komitetu", "^Nazwa$")].map(norm), pozycja=num(d[kol(d, "^Pozycja na liście", "^Numer na liście")]),
+            plec=d["Płeć"].str[0].str.upper(), glosy=g, skreslony=skreslony,
+            mandat=(d[kol(d, "^Czy ")].str.strip() == "Tak").astype(int))))
+    r = pd.concat(out).astype({"skreslony": int})
+    return r.sort_values(["wybory", "jednostka", "okreg", "komitet", "pozycja"])
+
+
 def okregi():
     out = []
     for rok in (2019, 2023):
@@ -275,7 +326,7 @@ def okregi():
 
 def main():
     F, G = krajowe()
-    R, P, S, O = rady(), prezydenci_miast(), senat(), okregi()
+    R, P, S, O = rady(G), prezydenci_miast(), senat(), okregi()
     nazwy = []
     for df, klucz in [(G, "wybory"), (R.assign(wybory=R.organ + R.rok.astype(str)), "wybory"), (S.assign(wybory="senat" + S.rok.astype(str)), "wybory"),
                       (P.assign(wybory="prezydent_miasta" + P.rok.astype(str)), "wybory")]:
@@ -285,6 +336,7 @@ def main():
     K["typ"], K["partia"] = K.komitet.map(typ_komitetu), K.komitet.map(partia)
     d = OUT / "wybory"
     zapisz(F, d / "frekwencja.csv"), zapisz(G, d / "glosy_powiaty.csv"), zapisz(R, d / "rady.csv")
+    zapisz(kandydaci(), d / "kandydaci.csv")
     zapisz(P, d / "prezydenci_miast.csv"), zapisz(S, d / "senat.csv"), zapisz(O, d / "okregi.csv"), zapisz(K.sort_values(["wybory", "komitet"]), d / "komitety.csv")
 
 

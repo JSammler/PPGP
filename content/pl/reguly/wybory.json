@@ -1,0 +1,343 @@
+{
+  "sejm.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "listy-w-okregach", "podstawa": "KW 193, 232"}
+  ],
+  "sejm.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Sejm", "podstawa": "Konst. 96"}
+  ],
+  "sejm.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "kraj", "podstawa": "Konst. 95"}
+  ],
+  "sejm.kadencjaLat": [
+    {"od": "2018-10-21", "do": null, "wartosc": 4, "podstawa": "Konst. 98 ust. 1"}
+  ],
+  "sejm.wiek": [
+    {"od": "2018-10-21", "do": null, "wartosc": 21, "podstawa": "KW 11 § 1 pkt 1"}
+  ],
+  "sejm.sklad": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"typ": "stala", "liczba": 460}, "podstawa": "Konst. 96, KW 193"}
+  ],
+  "sejm.okreg": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"minimum": 7}, "podstawa": "KW 201 § 2"}
+  ],
+  "sejm.prog": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"komitet": 5, "koalicja": 8}, "podstawa": "KW 196"}
+  ],
+  "sejm.progZapasowy": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"komitet": 3, "koalicja": 5}, "podstawa": "KW 198", "uwaga": "Gdy zwykły próg przekroczy najwyżej jeden komitet."}
+  ],
+  "sejm.zwolnienieMniejszosci": [
+    {"od": "2018-10-21", "do": null, "wartosc": true, "podstawa": "KW 197", "uwaga": "Po oświadczeniu do 5. dnia przed wyborami."}
+  ],
+  "sejm.lista": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"minimum": "mandaty", "maksimum": {"razyMandaty": 2, "plus": 0}, "minUdzialPlci": 35}, "podstawa": "KW 211"}
+  ],
+  "sejm.wakat": [
+    {"od": "2018-10-21", "do": null, "wartosc": "ta-sama-lista", "podstawa": "KW 251"}
+  ],
+  "sejm.termin": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"zwykly": {"odDni": -30, "doDni": 0, "zarzadzenieDo": -90}, "przedterminowy": {"doDni": 45}}, "podstawa": "Konst. 98, KW 194, 195"}
+  ],
+  "sejm.podpisy": [
+    {"od": "2018-10-21", "do": "2027-02-17", "wartosc": {"liczba": 5000, "zwolnieniePoCzesciOkregow": [1, 2], "elektroniczne": false}, "podstawa": "KW 210"},
+    {"od": "2027-02-18", "do": null, "wartosc": {"liczba": 5000, "zwolnieniePoCzesciOkregow": [1, 2], "elektroniczne": true}, "podstawa": "KW 210; Dz.U. 2026 poz. 178: wybory zarządzone od 18.02.2027"}
+  ],
+  "senat.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "okregi-jednomandatowe", "podstawa": "KW 260, 273"}
+  ],
+  "senat.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Senat", "podstawa": "Konst. 97"}
+  ],
+  "senat.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "kraj", "podstawa": "Konst. 95"}
+  ],
+  "senat.kadencjaLat": [
+    {"od": "2018-10-21", "do": null, "wartosc": 4, "podstawa": "Konst. 98 ust. 1"}
+  ],
+  "senat.wiek": [
+    {"od": "2018-10-21", "do": null, "wartosc": 30, "podstawa": "KW 11 § 1 pkt 2"}
+  ],
+  "senat.sklad": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"typ": "stala", "liczba": 100}, "podstawa": "Konst. 97, KW 256"}
+  ],
+  "senat.termin": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"zwykly": {"odDni": -30, "doDni": 0, "zarzadzenieDo": -90}, "przedterminowy": {"doDni": 45}, "uzupelniajacy": {"doMiesiecy": 3, "blokadaMiesiecy": 6, "blokadaPrzed": "terminZarzadzenia"}}, "podstawa": "Konst. 98, KW 194, 195, 257, 283"}
+  ],
+  "senat.podpisy": [
+    {"od": "2018-10-21", "do": "2027-02-17", "wartosc": {"liczba": 2000, "elektroniczne": false}, "podstawa": "KW 265"},
+    {"od": "2027-02-18", "do": null, "wartosc": {"liczba": 2000, "elektroniczne": true}, "podstawa": "KW 265; Dz.U. 2026 poz. 178: wybory zarządzone od 18.02.2027"}
+  ],
+  "prezydent.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "dwie-tury", "podstawa": "Konst. 127, KW 292"}
+  ],
+  "prezydent.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Prezydent RP", "podstawa": "Konst. 126"}
+  ],
+  "prezydent.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "kraj", "podstawa": "Konst. 126"}
+  ],
+  "prezydent.kadencjaLat": [
+    {"od": "2018-10-21", "do": null, "wartosc": 5, "podstawa": "Konst. 127 ust. 2"}
+  ],
+  "prezydent.wiek": [
+    {"od": "2018-10-21", "do": null, "wartosc": 35, "podstawa": "KW 11 § 1 pkt 3"}
+  ],
+  "prezydent.dniDoDrugiejTury": [
+    {"od": "2018-10-21", "do": null, "wartosc": 14, "podstawa": "KW 292 § 1"}
+  ],
+  "prezydent.wycofanie": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"typ": "nastepny-kandydat", "odroczenieDni": 14}, "podstawa": "KW 292 § 3"}
+  ],
+  "prezydent.jedynyKandydat": [
+    {"od": "2018-10-21", "do": null, "wartosc": "nowe-wybory", "podstawa": "KW 293"}
+  ],
+  "prezydent.maksKadencji": [
+    {"od": "2018-10-21", "do": null, "wartosc": 2, "podstawa": "Konst. 127 ust. 2"}
+  ],
+  "prezydent.termin": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"zwykly": {"odDni": -100, "doDni": -75, "zarzadzenieDo": -180}, "przedterminowy": {"doDni": 74, "zarzadzenieDo": 14}}, "podstawa": "KW 289", "uwaga": "Zarządzenie 7-6 miesięcy przed końcem kadencji (tu 180 dni). Po opróżnieniu urzędu: do 14 dni na zarządzenie i do 60 dni od niego."}
+  ],
+  "prezydent.podpisy": [
+    {"od": "2018-10-21", "do": "2027-02-17", "wartosc": {"liczba": 100000, "elektroniczne": false}, "podstawa": "KW 296"},
+    {"od": "2027-02-18", "do": null, "wartosc": {"liczba": 100000, "elektroniczne": true}, "podstawa": "KW 296; Dz.U. 2026 poz. 178: wybory zarządzone od 18.02.2027"}
+  ],
+  "pe.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "listy-krajowe", "podstawa": "KW 356, 358"}
+  ],
+  "pe.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Parlament Europejski", "podstawa": "KW dział VI"}
+  ],
+  "pe.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "ue", "podstawa": "KW dział VI"}
+  ],
+  "pe.kadencjaLat": [
+    {"od": "2018-10-21", "do": null, "wartosc": 5, "podstawa": "art. 14 ust. 3 TUE"}
+  ],
+  "pe.wiek": [
+    {"od": "2018-10-21", "do": null, "wartosc": 21, "podstawa": "KW 11 § 1 pkt 4"}
+  ],
+  "pe.prog": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"komitet": 5, "koalicja": 5}, "podstawa": "KW 335"}
+  ],
+  "pe.lista": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"minimum": 5, "maksimum": {"razyMandaty": 0, "plus": 10}, "minUdzialPlci": 35}, "podstawa": "KW 342, 338 w zw. z 211"}
+  ],
+  "pe.wakat": [
+    {"od": "2018-10-21", "do": null, "wartosc": "ta-sama-lista-potem-inne", "podstawa": "KW 368"}
+  ],
+  "pe.sklad": [
+    {"od": "2018-10-21", "do": "2023-09-21", "wartosc": {"typ": "stala", "liczba": 52}, "podstawa": "decyzja Rady Europejskiej 2018/937; protokół PKW z 2019 r."},
+    {"od": "2023-09-22", "do": null, "wartosc": {"typ": "stala", "liczba": 53}, "podstawa": "decyzja Rady Europejskiej 2023/2061; protokół PKW z 2024 r."}
+  ],
+  "pe.podpisy": [
+    {"od": "2018-10-21", "do": "2027-02-17", "wartosc": {"liczba": 10000, "zwolnieniePoCzesciOkregow": [1, 2], "elektroniczne": false}, "podstawa": "KW 343"},
+    {"od": "2027-02-18", "do": null, "wartosc": {"liczba": 10000, "zwolnieniePoCzesciOkregow": [1, 2], "elektroniczne": true}, "podstawa": "KW 343; Dz.U. 2026 poz. 178: wybory zarządzone od 18.02.2027"}
+  ],
+  "sejmik.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "listy-w-okregach", "podstawa": "KW 444, 450, 459"}
+  ],
+  "sejmik.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Sejmik województwa", "podstawa": "USW 16"}
+  ],
+  "sejmik.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "samorzad", "podstawa": "USW 16"}
+  ],
+  "sejmik.kadencjaLat": [
+    {"od": "2018-10-21", "do": null, "wartosc": 5, "podstawa": "USG 16, USP 9, USW 16"}
+  ],
+  "sejmik.wiek": [
+    {"od": "2018-10-21", "do": null, "wartosc": 18, "podstawa": "KW 10, 11 § 1 pkt 5"}
+  ],
+  "sejmik.sklad": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"typ": "przyrost", "progi": [[2000000, 30]], "krok": 500000, "przyrost": 3}, "podstawa": "USW 16"}
+  ],
+  "sejmik.okreg": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"minimum": 5, "maksimum": 15}, "podstawa": "KW 463"}
+  ],
+  "sejmik.prog": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"komitet": 5, "koalicja": 5}, "podstawa": "KW 416, 450, 459"}
+  ],
+  "sejmik.lista": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"minimum": 5, "maksimum": {"razyMandaty": 1, "plus": 2}, "minUdzialPlci": 35}, "podstawa": "KW 425 w zw. z 459"}
+  ],
+  "sejmik.podpisy": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"liczba": 300, "elektroniczne": false}, "podstawa": "KW 464"}
+  ],
+  "sejmik.wakat": [
+    {"od": "2018-10-21", "do": null, "wartosc": "ta-sama-lista", "podstawa": "KW 387 § 1"}
+  ],
+  "sejmik.rozwiazaniePoUbytku": [
+    {"od": "2018-10-21", "do": null, "wartosc": [2, 5], "podstawa": "KW 387 § 3"}
+  ],
+  "sejmik.termin": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"zwykly": {"odDni": -30, "doDni": -7, "zarzadzenieDo": -90}, "przedterminowy": {"doDni": 90}, "blokadaPrzedterminowychMiesiecy": 6}, "podstawa": "KW 371, 372, 387", "uwaga": "Zarządzenie najpóźniej 3 miesiące przed końcem kadencji (tu 90 dni)."}
+  ],
+  "rada-powiatu.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "listy-w-okregach", "podstawa": "KW 444, 450, 459"}
+  ],
+  "rada-powiatu.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Rada powiatu", "podstawa": "USP 9"}
+  ],
+  "rada-powiatu.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "samorzad", "podstawa": "USP 9"}
+  ],
+  "rada-powiatu.kadencjaLat": [
+    {"od": "2018-10-21", "do": null, "wartosc": 5, "podstawa": "USG 16, USP 9, USW 16"}
+  ],
+  "rada-powiatu.wiek": [
+    {"od": "2018-10-21", "do": null, "wartosc": 18, "podstawa": "KW 10, 11 § 1 pkt 5"}
+  ],
+  "rada-powiatu.sklad": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"typ": "przyrost", "progi": [[40000, 15]], "krok": 20000, "przyrost": 2, "maksimum": 29}, "podstawa": "USP 9"}
+  ],
+  "rada-powiatu.okreg": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"minimum": 3, "maksimum": 10}, "podstawa": "KW 453"}
+  ],
+  "rada-powiatu.prog": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"komitet": 5, "koalicja": 5}, "podstawa": "KW 416, 450, 459"}
+  ],
+  "rada-powiatu.lista": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"minimum": 3, "maksimum": {"razyMandaty": 1, "plus": 2}, "minUdzialPlci": 35, "krotkaLista": {"nazwisk": 3, "minPlci": 1}}, "podstawa": "KW 457, 425"}
+  ],
+  "rada-powiatu.podpisy": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"liczba": 200, "elektroniczne": false}, "podstawa": "KW 457 § 3"}
+  ],
+  "rada-powiatu.wakat": [
+    {"od": "2018-10-21", "do": null, "wartosc": "ta-sama-lista", "podstawa": "KW 387 § 1"}
+  ],
+  "rada-powiatu.rozwiazaniePoUbytku": [
+    {"od": "2018-10-21", "do": null, "wartosc": [2, 5], "podstawa": "KW 387 § 3"}
+  ],
+  "rada-powiatu.termin": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"zwykly": {"odDni": -30, "doDni": -7, "zarzadzenieDo": -90}, "przedterminowy": {"doDni": 90}, "blokadaPrzedterminowychMiesiecy": 6}, "podstawa": "KW 371, 372, 387", "uwaga": "Zarządzenie najpóźniej 3 miesiące przed końcem kadencji (tu 90 dni)."}
+  ],
+  "rada-miasta.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "listy-w-okregach", "podstawa": "KW 444, 450, 459"}
+  ],
+  "rada-miasta.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Rada miasta na prawach powiatu", "podstawa": "USG 17"}
+  ],
+  "rada-miasta.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "samorzad", "podstawa": "USG 17"}
+  ],
+  "rada-miasta.kadencjaLat": [
+    {"od": "2018-10-21", "do": null, "wartosc": 5, "podstawa": "USG 16, USP 9, USW 16"}
+  ],
+  "rada-miasta.wiek": [
+    {"od": "2018-10-21", "do": null, "wartosc": 18, "podstawa": "KW 10, 11 § 1 pkt 5"}
+  ],
+  "rada-miasta.sklad": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"typ": "przyrost", "progi": [[20000, 15], [50000, 21], [100000, 23], [200000, 25]], "krok": 100000, "przyrost": 3, "maksimum": 45}, "podstawa": "USG 17"}
+  ],
+  "rada-miasta.okreg": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"minimum": 5, "maksimum": 8}, "podstawa": "KW 418"}
+  ],
+  "rada-miasta.prog": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"komitet": 5, "koalicja": 5}, "podstawa": "KW 416, 450, 459"}
+  ],
+  "rada-miasta.lista": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"minimum": 5, "maksimum": {"razyMandaty": 1, "plus": 2}, "minUdzialPlci": 35}, "podstawa": "KW 425"}
+  ],
+  "rada-miasta.podpisy": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"liczba": 150, "elektroniczne": false}, "podstawa": "KW 427"}
+  ],
+  "rada-miasta.wakat": [
+    {"od": "2018-10-21", "do": null, "wartosc": "ta-sama-lista", "podstawa": "KW 387 § 1"}
+  ],
+  "rada-miasta.rozwiazaniePoUbytku": [
+    {"od": "2018-10-21", "do": null, "wartosc": [2, 5], "podstawa": "KW 387 § 3"}
+  ],
+  "rada-miasta.termin": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"zwykly": {"odDni": -30, "doDni": -7, "zarzadzenieDo": -90}, "przedterminowy": {"doDni": 90}, "blokadaPrzedterminowychMiesiecy": 6}, "podstawa": "KW 371, 372, 387", "uwaga": "Zarządzenie najpóźniej 3 miesiące przed końcem kadencji (tu 90 dni)."}
+  ],
+  "rada-miasta.wyjatkiSkladu": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"1465": 60}, "podstawa": "ustawa o ustroju m.st. Warszawy, art. 2"}
+  ],
+  "prezydent-miasta.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "dwie-tury", "podstawa": "KW 473"}
+  ],
+  "prezydent-miasta.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Prezydent miasta", "podstawa": "USG 26 ust. 4"}
+  ],
+  "prezydent-miasta.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "samorzad", "podstawa": "USG 26"}
+  ],
+  "prezydent-miasta.kadencjaLat": [
+    {"od": "2018-10-21", "do": null, "wartosc": 5, "podstawa": "USG 26 ust. 2"}
+  ],
+  "prezydent-miasta.wiek": [
+    {"od": "2018-10-21", "do": null, "wartosc": 25, "podstawa": "KW 11 § 1 pkt 6"}
+  ],
+  "prezydent-miasta.dniDoDrugiejTury": [
+    {"od": "2018-10-21", "do": null, "wartosc": 14, "podstawa": "KW 473 § 2"}
+  ],
+  "prezydent-miasta.wycofanie": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"typ": "jeden-kandydat"}, "podstawa": "KW 473 § 4"}
+  ],
+  "prezydent-miasta.jedynyKandydat": [
+    {"od": "2018-10-21", "do": null, "wartosc": "glosowanie-tak-nie", "podstawa": "KW 482, 487"}
+  ],
+  "prezydent-miasta.maksKadencji": [
+    {"od": "2018-10-21", "do": null, "wartosc": 2, "podstawa": "KW 11 § 4", "uwaga": "Liczą się wybory od 2018 r. Zniesienie limitu: druk 2080, czeka na podpis."}
+  ],
+  "prezydent-miasta.listyDoRady": [
+    {"od": "2018-10-21", "do": null, "wartosc": [1, 2], "podstawa": "KW 478 § 2"}
+  ],
+  "prezydent-miasta.podpisyPrzedterminowe": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"progi": [[5000, 150], [10000, 300], [20000, 600], [50000, 1500], [100000, 2000]], "ponad": 3000}, "podstawa": "KW 478 § 4"}
+  ],
+  "prezydent-miasta.termin": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"zwykly": {"odDni": -30, "doDni": -7, "zarzadzenieDo": -90}, "przedterminowy": {"doDni": 90}, "blokadaPrzedterminowychMiesiecy": 6, "rezygnacjaRadyMiesiecy": 12}, "podstawa": "KW 371, 372, 474; USG 28d"}
+  ],
+  "referendum-krajowe.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "referendum", "podstawa": "Konst. 125"}
+  ],
+  "referendum-krajowe.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Referendum ogólnokrajowe", "podstawa": "Konst. 125"}
+  ],
+  "referendum-krajowe.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "kraj", "podstawa": "Konst. 125"}
+  ],
+  "referendum-krajowe.frekwencja": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"czego": "uprawnieni", "czesc": [1, 2], "wiecejNiz": true}, "podstawa": "Konst. 125 ust. 3"}
+  ],
+  "referendum-krajowe.podpisyLiczba": [
+    {"od": "2018-10-21", "do": null, "wartosc": 500000, "podstawa": "ustawa o referendum ogólnokrajowym 63", "uwaga": "Wniosek obywateli nie wiąże Sejmu."}
+  ],
+  "referendum-lokalne.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "referendum", "podstawa": "URL 55"}
+  ],
+  "referendum-lokalne.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Referendum lokalne", "podstawa": "URL 2"}
+  ],
+  "referendum-lokalne.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "samorzad", "podstawa": "URL 2"}
+  ],
+  "referendum-lokalne.frekwencja": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"czego": "uprawnieni", "czesc": [3, 10], "wiecejNiz": false}, "podstawa": "URL 55 ust. 1"}
+  ],
+  "referendum-lokalne.podpisyProcent": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"miasto": 10, "powiat": 10, "wojewodztwo": 5}, "podstawa": "URL 4"}
+  ],
+  "referendum-odwolawcze.system": [
+    {"od": "2018-10-21", "do": null, "wartosc": "referendum", "podstawa": "URL 55"}
+  ],
+  "referendum-odwolawcze.nazwa": [
+    {"od": "2018-10-21", "do": null, "wartosc": "Referendum w sprawie odwołania", "podstawa": "URL 5"}
+  ],
+  "referendum-odwolawcze.poziom": [
+    {"od": "2018-10-21", "do": null, "wartosc": "samorzad", "podstawa": "URL 5"}
+  ],
+  "referendum-odwolawcze.frekwencja": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"czego": "glosujacy-w-wyborach", "czesc": [3, 5], "wiecejNiz": false}, "podstawa": "URL 55 ust. 2"}
+  ],
+  "referendum-odwolawcze.podpisyProcent": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"miasto": 10, "powiat": 10, "wojewodztwo": 5}, "podstawa": "URL 4"}
+  ],
+  "referendum-odwolawcze.wniosek": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"poMiesiacach": 10, "przedKoncemMiesiecy": 8}, "podstawa": "URL 5 ust. 2"}
+  ],
+  "referendum-odwolawcze.wniosekRady": [
+    {"od": "2018-10-21", "do": null, "wartosc": {"poMiesiacach": 9, "przedKoncemMiesiecy": 9, "wiekszosc": [3, 5], "radaUpadaPrzyObronie": true}, "podstawa": "USG 28b, URL 67 ust. 3", "uwaga": "Dotyczy tylko prezydenta miasta."}
+  ]
+}
