@@ -1,0 +1,333 @@
+[
+ {
+  "id": "sejmsenat2023",
+  "baza": "https://sejmsenat2023.pkw.gov.pl/sejmsenat2023/data/csv/",
+  "licencja": "PKW, informacja publiczna",
+  "pliki": [
+   "okregi_sejm_csv.zip",
+   "okregi_senat_csv.zip",
+   "kandydaci_sejm_csv.zip",
+   "kandydaci_senat_csv.zip",
+   "wyniki_gl_na_listy_po_powiatach_sejm_csv.zip",
+   "wyniki_gl_na_listy_po_okregach_sejm_csv.zip",
+   "wyniki_gl_na_kandydatow_po_okregach_sejm_csv.zip",
+   "wyniki_gl_na_kandydatow_po_powiatach_senat_csv.zip",
+   "wyniki_gl_na_kandydatow_po_okregach_senat_csv.zip"
+  ]
+ },
+ {
+  "id": "sejmsenat2019",
+  "baza": "https://sejmsenat2019.pkw.gov.pl/sejmsenat2019/data/csv/",
+  "licencja": "PKW, informacja publiczna",
+  "pliki": [
+   "okregi_sejm_csv.zip",
+   "okregi_senat_csv.zip",
+   "kandydaci_sejm_csv.zip",
+   "kandydaci_senat_csv.zip",
+   "wyniki_gl_na_listy_po_powiatach_sejm_csv.zip",
+   "wyniki_gl_na_listy_po_okregach_sejm_csv.zip",
+   "wyniki_gl_na_kand_po_powiatach_senat_csv.zip"
+  ]
+ },
+ {
+  "id": "samorzad2024",
+  "baza": "https://samorzad2024.pkw.gov.pl/samorzad2024/data/csv/",
+  "licencja": "PKW, informacja publiczna",
+  "pliki": [
+   "okregi_sejmiki_wojewodztw_csv.zip",
+   "okregi_rady_powiatow_csv.zip",
+   "okregi_rady_gmin_csv.zip",
+   "komitety_csv.zip",
+   "kandydaci_sejmiki_wojewodztw_csv.zip",
+   "kandydaci_rady_powiatow_csv.zip",
+   "kandydaci_rady_gmin_powyzej_20k_csv.zip",
+   "kandydaci_wbp_csv.zip",
+   "kandydaci_wbp2_csv.zip",
+   "protokoly_po_obwodach_sejmik_wojewodztwa_csv.zip",
+   "wybrani_wojt_burmistrz_prezydent_csv.zip"
+  ]
+ },
+ {
+  "id": "samorzad2018",
+  "baza": "https://wybory2018.pkw.gov.pl/",
+  "licencja": "PKW, informacja publiczna",
+  "pliki": [
+   {
+    "nazwa": "sejmiki.zip",
+    "url": "xls/2018-sejmiki.zip"
+   },
+   {
+    "nazwa": "wbp.zip",
+    "url": "xls/2018-wybbp.zip"
+   },
+   {
+    "nazwa": "rady.zip",
+    "url": "xls/2018-wyniki-wybor%C3%B3w-do-rad.zip"
+   },
+   {
+    "nazwa": "okregi.zip",
+    "url": "stat/pl/csv/okregi.zip"
+   },
+   {
+    "nazwa": "komitety.zip",
+    "url": "stat/pl/csv/komitety.zip"
+   },
+   {
+    "nazwa": "kandydaci_wbp.zip",
+    "url": "stat/pl/csv/kandydaci_wbp.zip"
+   }
+  ]
+ },
+ {
+  "id": "pe2024",
+  "baza": "https://pe2024.pkw.gov.pl/pe2024/data/csv/",
+  "licencja": "PKW, informacja publiczna",
+  "pliki": [
+   {
+    "nazwa": "okregi_csv.zip",
+    "url": "okregi_csv.1725470571.zip"
+   },
+   {
+    "nazwa": "kandydaci_csv.zip",
+    "url": "kandydaci_csv.1725470571.zip"
+   },
+   {
+    "nazwa": "wyniki_gl_na_listy_po_powiatach_csv.zip",
+    "url": "wyniki_gl_na_listy_po_powiatach_csv.1725470571.zip"
+   },
+   {
+    "nazwa": "wyniki_gl_na_listy_po_okregach_csv.zip",
+    "url": "wyniki_gl_na_listy_po_okregach_csv.1725470571.zip"
+   },
+   {
+    "nazwa": "wyniki_gl_na_kandydatow_po_powiatach_csv.zip",
+    "url": "wyniki_gl_na_kandydatow_po_powiatach_csv.1725470571.zip"
+   }
+  ]
+ },
+ {
+  "id": "pe2019",
+  "baza": "https://pe2019.pkw.gov.pl/pe2019/data/csv/",
+  "licencja": "PKW, informacja publiczna",
+  "pliki": [
+   "okregi_csv.zip",
+   "kandydaci_csv.zip",
+   "wyniki_gl_na_listy_po_powiatach_csv.zip",
+   "wyniki_gl_na_listy_po_okregach_csv.zip"
+  ]
+ },
+ {
+  "id": "prezydent2025",
+  "baza": "https://prezydent2025.pkw.gov.pl/prezydent2025/data/csv/",
+  "licencja": "PKW, informacja publiczna",
+  "pliki": [
+   {
+    "nazwa": "kandydaci_csv.zip",
+    "url": "kandydaci_csv.1758650309.zip"
+   },
+   {
+    "nazwa": "wyniki_gl_na_kandydatow_po_powiatach_csv.zip",
+    "url": "wyniki_gl_na_kandydatow_po_powiatach_csv.1758650309.zip"
+   },
+   {
+    "nazwa": "wyniki_gl_na_kandydatow_po_powiatach_w_drugiej_turze_csv.zip",
+    "url": "wyniki_gl_na_kandydatow_po_powiatach_w_drugiej_turze_csv.1758650309.zip"
+   }
+  ]
+ },
+ {
+  "id": "prezydent2020",
+  "baza": "https://prezydent20200628.pkw.gov.pl/prezydent20200628/data/",
+  "licencja": "PKW, informacja publiczna",
+  "pliki": [
+   {
+    "nazwa": "tura1.zip",
+    "url": "1/csv/wyniki_gl_na_kand_po_powiatach_csv.zip"
+   },
+   {
+    "nazwa": "tura2.zip",
+    "url": "2/csv/wyniki_gl_na_kand_po_powiatach_csv.zip"
+   }
+  ]
+ },
+ {
+  "id": "ches",
+  "baza": "https://github.com/chesdata/chesdata.github.io/releases/download/",
+  "licencja": "CHES, do użytku badawczego z cytowaniem; warunki do sprawdzenia przed publikacją",
+  "pliki": [
+   {
+    "nazwa": "CHES_2024_final_v2.csv",
+    "url": "ches-europe/CHES_2024_final_v2.csv"
+   },
+   {
+    "nazwa": "CHES_2024_Codebook.pdf",
+    "url": "ches-europe/CHES.2024.Codebook.pdf"
+   }
+  ]
+ },
+ {
+  "id": "cbos",
+  "baza": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/",
+  "licencja": "CBOS, wykorzystanie z podaniem źródła",
+  "pliki": [
+   "fl_005_2026.pdf",
+   "fl_022_2026.pdf",
+   "fl_030_2026.pdf",
+   "fl_033_2026.pdf",
+   "fl_039_2026.pdf",
+   "fl_044_2026.pdf"
+  ]
+ },
+ {
+  "id": "prawo",
+  "baza": "https://api.sejm.gov.pl/eli/acts/DU/",
+  "licencja": "akty prawne, bez ochrony prawnoautorskiej",
+  "pliki": [
+   {
+    "nazwa": "kodeks_wyborczy_2026_1261.pdf",
+    "url": "2026/1261/text.pdf"
+   },
+   {
+    "nazwa": "konstytucja_1997_483.pdf",
+    "url": "1997/483/text.pdf"
+   },
+   {
+    "nazwa": "partie_2023_1215.pdf",
+    "url": "2023/1215/text.pdf"
+   }
+  ]
+ },
+ {
+  "id": "obwieszczenia",
+  "baza": "https://api.sejm.gov.pl/eli/acts/DU/",
+  "licencja": "akty urzędowe, bez ochrony prawnoautorskiej",
+  "pliki": [
+   {
+    "nazwa": "sejm2019.pdf",
+    "url": "2019/1955/text.pdf"
+   },
+   {
+    "nazwa": "sejm2023.pdf",
+    "url": "2023/2234/text.pdf"
+   },
+   {
+    "nazwa": "pe2019.pdf",
+    "url": "2019/989/text.pdf"
+   },
+   {
+    "nazwa": "pe2024.pdf",
+    "url": "2024/853/text.pdf"
+   },
+   {
+    "nazwa": "prezydent2020t1.pdf",
+    "url": "2020/1163/text.pdf"
+   },
+   {
+    "nazwa": "prezydent2020t2.pdf",
+    "url": "2020/1238/text.pdf"
+   },
+   {
+    "nazwa": "prezydent2025t1.pdf",
+    "url": "2025/652/text.pdf"
+   },
+   {
+    "nazwa": "prezydent2025t2.pdf",
+    "url": "2025/714/text.pdf"
+   },
+   {
+    "nazwa": "rady2018.pdf",
+    "url": "2018/2069/text.pdf"
+   },
+   {
+    "nazwa": "rady2024.pdf",
+    "url": "2024/543/text.pdf"
+   }
+  ]
+ },
+ {
+  "id": "finanse_partii",
+  "baza": "https://pkw.gov.pl/uploaded_files/",
+  "licencja": "PKW, informacja publiczna",
+  "pliki": [
+   {
+    "nazwa": "psl_2025.pdf",
+    "url": "1777564627_1777492293iewp-34-psl.pdf"
+   },
+   {
+    "nazwa": "lewica_2025.pdf",
+    "url": "1777519477_1777492357iewp-87-nowa-lewica.pdf"
+   },
+   {
+    "nazwa": "pis_2025.pdf",
+    "url": "1777542195_1777492398iewp-124-prawo-i-sprawiedliwosc.pdf"
+   },
+   {
+    "nazwa": "ko_2025.pdf",
+    "url": "1777523978_1777492425iewp-131-koalicja-obywatelska.pdf"
+   },
+   {
+    "nazwa": "konfederacja_2025.pdf",
+    "url": "1777585944_1777492616iewp-400-konfederacja-wolnosc-i-niepodleglosc.pdf"
+   },
+   {
+    "nazwa": "pl2050_2025.pdf",
+    "url": "1777504158_1777492681iewp-421-polska-2050-szymona-holowni.pdf"
+   }
+  ]
+ },
+ {
+  "id": "gus",
+  "baza": "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultaktualnosci/",
+  "licencja": "GUS, wykorzystanie z podaniem źródła",
+  "pliki": [
+   {
+    "nazwa": "ludnosc_2026-06-30.zip",
+    "url": "5468/6/41/1/ludnosc_stan_i_struktura_30.06.2026.zip"
+   },
+   {
+    "nazwa": "powierzchnia_2026.xlsx",
+    "url": "5468/7/23/1/powierzchnia_i_ludnosc_w_przekroju_terytorialnym_2026_2.xlsx"
+   },
+   {
+    "nazwa": "bezrobocie_2026-10.xlsx",
+    "url": "5473/2/171/1/liczba_bezrobotnych_i_stopa_bezrobocia_pow_10_2026.xlsx"
+   },
+   {
+    "nazwa": "place_2026-06.xlsx",
+    "url": "5474/32/30/1/rozklad_wynagrodzen_w_gospodarce_narodowej_w_czerwcu_2026._tablice.xlsx"
+   },
+   {
+    "nazwa": "jst_2025.zip",
+    "url": "5483/5/22/1/gospodarka_finansowa_jednostek_samorzadu_terytorialnego_2025_tablice.zip"
+   },
+   {
+    "nazwa": "wyznania_nsp2021.xlsx",
+    "url": "6536/10/1/1/przynaleznosc_wyznaniowa_-_dane_nsp_2021_dla_kraju_i_jednostek_podzialu_terytorialnego_1.xlsx"
+   },
+   {
+    "nazwa": "nsp2021_aneks.xlsx",
+    "url": "6536/6/2/1/ludnosc_stan_i_struktura_demograficzno-spoleczna_w_swietle_wynikow_nsp_2021_aneks.xlsx"
+   }
+  ]
+ },
+ {
+  "id": "sondaze",
+  "baza": "https://en.wikipedia.org/wiki/",
+  "licencja": "CC BY-SA 4.0",
+  "pliki": [
+   {
+    "nazwa": "wikipedia_sondaze.html",
+    "url": "Opinion_polling_for_the_next_Polish_parliamentary_election"
+   }
+  ]
+ },
+ {
+  "id": "granice",
+  "baza": "https://raw.githubusercontent.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy/HEAD/",
+  "licencja": "brak pliku licencji; źródło pierwotne: PRG, GUGiK",
+  "pliki": [
+   "powiaty.json",
+   "wojewodztwa.json"
+  ]
+ }
+]

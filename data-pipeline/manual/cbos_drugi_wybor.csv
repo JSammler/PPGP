@@ -1,0 +1,13 @@
+# CBOS Flash 5/2026, tabela 2 (12-14 i 26-28.01.2026, CATI+CAWI). Wiersz: partia drugiego wyboru; kolumna: elektorat; procent w kolumnie. Puste pole = puste w publikacji. PSL i Polska 2050: bardzo mała próba.
+partia_docelowa,ko,konfederacja,kkp,lewica,pl2050,psl,pis,razem
+konfederacja,3,,57,3,14,0,41,3
+lewica,40,,1,,14,4,1,41
+kkp,0,40,,0,0,0,12,0
+ko,,5,1,51,36,38,5,18
+pis,1,24,12,,5,17,,2
+psl,14,1,1,0,5,,3,5
+pl2050,11,1,2,10,,13,2,3
+razem,4,2,,21,5,,1,
+brak,22,21,27,10,14,25,26,27
+nie_wiem,6,5,,6,9,4,9,2
+liczebnosc,568,164,116,72,31,25,312,72

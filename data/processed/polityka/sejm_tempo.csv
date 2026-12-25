@@ -1,0 +1,11 @@
+wnioskodawca,uchwalony,liczba,dni_q25,dni_mediana,dni_q75
+komisyjny,True,16,80.0,193.0,365.25
+obywatelski,False,6,212.25,748.5,1095.0
+obywatelski,True,4,231.5,361.5,496.5
+poselski,False,35,58.5,127.0,210.0
+poselski,True,119,70.0,138.0,262.0
+prezydencki,False,2,85.75,97.5,109.25
+prezydencki,True,4,156.75,189.0,400.25
+rządowy,False,8,78.0,123.5,186.75
+rządowy,True,552,28.0,43.0,72.0
+senacki,True,13,77.0,105.0,301.0

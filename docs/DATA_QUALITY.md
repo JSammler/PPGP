@@ -1,0 +1,80 @@
+# Jakość danych
+
+Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
+
+**Kontrole: 28 z 28 zaliczone.**
+
+| Wynik | Kontrola | Szczegóły |
+|---|---|---|
+| ✅ | Każdy plik i kolumna mają źródło i status | 29 plików |
+| ✅ | sejm2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 1955; 10 komitetów, uprawnieni, głosy ważne i nieważne |
+| ✅ | sejm2023: suma powiatów = obwieszczenie PKW | Dz.U. 2023 poz. 2234; 11 komitetów, uprawnieni, głosy ważne i nieważne |
+| ✅ | pe2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 989; 9 komitetów, uprawnieni, głosy ważne i nieważne |
+| ✅ | pe2024: suma powiatów = obwieszczenie PKW | Dz.U. 2024 poz. 853; 11 komitetów, uprawnieni, głosy ważne i nieważne; wyjątek: Normalny Kraj 20 308 zamiast 20 139: niespójność wewnątrz obwieszczenia |
+| ✅ | prezydent2020t1: suma powiatów = obwieszczenie PKW | Dz.U. 2020 poz. 1163; 11 komitetów, uprawnieni, głosy ważne i nieważne |
+| ✅ | prezydent2020t2: suma powiatów = obwieszczenie PKW | Dz.U. 2020 poz. 1238; 2 komitetów, uprawnieni, głosy ważne i nieważne |
+| ✅ | prezydent2025t1: suma powiatów = obwieszczenie PKW | Dz.U. 2025 poz. 652; 13 komitetów, uprawnieni, głosy ważne i nieważne |
+| ✅ | prezydent2025t2: suma powiatów = obwieszczenie PKW | Dz.U. 2025 poz. 714; 2 komitetów, uprawnieni, głosy ważne i nieważne |
+| ✅ | sejmik2018: suma powiatów = obwieszczenie PKW | Dz.U. 2018 poz. 2069; uprawnieni, głosy ważne i nieważne |
+| ✅ | sejmik2024: suma powiatów = obwieszczenie PKW | Dz.U. 2024 poz. 543; uprawnieni, głosy ważne i nieważne |
+| ✅ | W każdym powiecie głosy na komitety = głosy ważne | 3818 wierszy |
+| ✅ | Brak powtórzonych wierszy | 5 tabel |
+| ✅ | Każde wybory obejmują 380 powiatów | 10 głosowań |
+| ✅ | sejm2023: podział mandatów z głosów = wynik oficjalny | pis 194, ko 157, td 65, lewica 26, konfederacja 18 |
+| ✅ | sejm2019: podział mandatów z głosów = wynik oficjalny | pis 235, ko 134, lewica 49, psl 30, konfederacja 11, mn 1 |
+| ✅ | pe2024: podział mandatów z głosów = wynik oficjalny | ko 21, pis 20, konfederacja 6, lewica 3, td 3 |
+| ✅ | pe2019: podział mandatów z głosów = wynik oficjalny | pis 27, ke 22, wiosna 3 |
+| ✅ | Sejmiki: 552 mandaty w 2018 i 2024 |  |
+| ✅ | Rady 2024: obsadzone mandaty = mandaty w okręgach | 1699 okręgów |
+| ✅ | Prezydenci: po jednym zwycięzcy w 66 miastach | 2018 i 2024 |
+| ✅ | Senat: 100 zwycięzców, sumy powiatów = suma PKW | 2019 i 2023 |
+| ✅ | Grupy wieku sumują się do ludności powiatu | razem 37 242 958 |
+| ✅ | Uprawnieni do głosowania to 70-115% dorosłych w każdym powiecie | od 85% do 111% |
+| ✅ | Wskaźniki powiatów w sensownych granicach |  |
+| ✅ | Sejm: 460 posłów, kluby i okręgi zgodne |  |
+| ✅ | Sondaże CBOS z zestawienia = oryginały CBOS | 113 liczb |
+| ✅ | Subwencje 2025: pozycje sumują się do wydatków | największa różnica 2 zł (ucięte grosze) |
+
+## Znane ograniczenia
+
+- **Wykształcenie:** mamy je dla województw z podziałem na miasto i wieś (NSP 2021). Dane powiatowe są tylko w Banku Danych Lokalnych GUS, który odrzuca teraz zapytania.
+- **Finanse poszczególnych powiatów i miast oraz mieszkania:** jak wyżej, tylko w BDL. Mamy sumy krajowe według rodzaju samorządu.
+- **Sejmiki 2024:** pliki kandydatów nie zawierają głosów na osoby skreślone, więc 5 list ma tam trochę mniej głosów niż w protokołach. Do podziału mandatów służą protokoły (`glosy_powiaty.csv`).
+- **Warszawa 2018, sejmik:** protokoły dzielą miasto na 3 okręgi, a dane mamy łącznie (okręg 0). Wyniki dla okręgów są w `rady.csv`.
+- **Mapa:** granice pochodzą ze starszej wersji PRG i są uproszczone.
+- **Pozycje partii:** CHES 2024 nie obejmuje Rozwoju Plus, Konfederacji Korony Polskiej ani Centrum. Na etapie 2 dostaną wartości `ZAŁOŻENIE` z opisem.
+- **Wyniki prezydenckie:** kolumna `komitet` zawiera nazwiska kandydatów, zgodnie z oficjalnym wynikiem.
+
+## Pochodzenie plików
+
+| Plik w `data/processed` | Status | Źródło | Uwagi |
+|---|---|---|---|
+| wybory/frekwencja.csv | ZMIERZONE | PKW, protokoły (danewyborcze.kbw.gov.pl i serwisy wyborcze) |  |
+| wybory/glosy_powiaty.csv | ZMIERZONE | PKW, protokoły |  |
+| wybory/rady.csv | ZMIERZONE | PKW, listy kandydatów z wynikami 2018 i 2024 | Głosy to suma kandydatów. Nie obejmują głosów na kandydatów skreślonych, których PKW nie podaje w tym pliku. |
+| wybory/prezydenci_miast.csv | ZMIERZONE | PKW, kandydaci na prezydentów miast | Bez nazwisk. |
+| wybory/senat.csv | ZMIERZONE | PKW, protokoły | Kandydaci jako numery, bez nazwisk. |
+| wybory/okregi.csv | ZMIERZONE | PKW, wykazy okręgów | mandaty = 0 przy PE: liczba mandatów okręgu wynika dopiero z głosów. |
+| wybory/komitety.csv | ZMIERZONE | PKW; kolumna partia: przypisanie własne | `partia`: ZAŁOŻENIE. Przypisanie komitetu do ugrupowania po nazwie. Śląscy Samorządowcy 2024 policzeni jako następca Mniejszości Niemieckiej. |
+| jednostki/powiaty.csv | ZMIERZONE | Nazwy i kody: PRG (GUGiK); okręgi: protokoły PKW |  |
+| jednostki/powiaty.topojson | OSZACOWANE | PRG (GUGiK) przez kopię na GitHubie | Granice uproszczone i starsze: Słupsk bez terenów przyłączonych później. Tylko do rysowania mapy. |
+| spoleczenstwo/powiaty.csv | ZMIERZONE | GUS: ludność 30.06.2026, powierzchnia 2026, bezrobocie 10.2026, płace 06.2026, NSP 2021 (wyznania) | Urodzenia, zgony i migracje dotyczą pierwszego półrocza 2026. placa_srednia w Zagłębiu Miedziowym zawyżona czerwcowymi premiami, w modelu używać mediany. `katolicy`: OSZACOWANE. Odsetek wśród osób, które odpowiedziały na dobrowolne pytanie spisu.; `bezwyznaniowi`: OSZACOWANE. Jak wyżej. |
+| spoleczenstwo/wiek.csv | ZMIERZONE | GUS, ludność 30.06.2026, tabela 6 |  |
+| spoleczenstwo/wyksztalcenie_wojewodztwa.csv | ZMIERZONE | GUS, NSP 2021, osoby od 13 lat |  |
+| makro/samorzady.csv | ZMIERZONE | GUS, Gospodarka finansowa JST 2025 | Sumy krajowe wg rodzaju samorządu, bez podziału na jednostki. |
+| makro/eurostat.csv | ZMIERZONE | Eurostat API | Inflacja od 2026 r. z nowej tabeli HICP. Ludność Polski inna niż w GUS (Eurostat liczy rezydentów). |
+| makro/budzet_pl.csv | ZMIERZONE | Eurostat, gov_10a_main i gov_10a_exp | Cały sektor publiczny (ESA 2010), nie sam budżet państwa. Wydatki wg funkcji kończą się na 2024 r. |
+| makro/nbp_eur.csv | ZMIERZONE | NBP API, tabela A |  |
+| polityka/sejm_kluby.csv | ZMIERZONE | API Sejmu |  |
+| polityka/sejm_poslowie_okregi.csv | ZMIERZONE | API Sejmu |  |
+| polityka/sejm_dyscyplina.csv | OSZACOWANE | API Sejmu | Próba do 6 równo rozłożonych głosowań z każdego posiedzenia. Zgodność to udział głosów zgodnych z większością klubu. Mało głosowań światopoglądowych, więc dyscyplina jest raczej zawyżona. |
+| polityka/sejm_tempo.csv | OSZACOWANE | API Sejmu | Dni od wniesienia do zamknięcia, tylko projekty zakończone. Projekty wciąż leżące w Sejmie nie są liczone, więc rzeczywiste czasy są dłuższe. |
+| polityka/subwencje.csv | OSZACOWANE | Art. 29 ustawy o partiach politycznych zastosowany do wyniku Sejm 2023 | Kwota z samego wzoru, bez podziału w koalicji i bez kar. |
+| polityka/subwencje_wykonanie_2025.csv | ZMIERZONE | PKW, informacje finansowe partii za 2025 r. | Odczyt ręczny ze skanów, sumy kontrolne zgodne. |
+| polityka/sondaze_cbos.csv | ZMIERZONE | CBOS Flash 22, 33 i 44/2026 |  |
+| polityka/sondaze_wszystkie.csv | ZMIERZONE | Wikipedia (CC BY-SA 4.0), zestawienie publikacji pracowni | Źródło wtórne. Wyniki CBOS sprawdzone z oryginałami. |
+| polityka/poparcie_startowe.csv | OSZACOWANE | sondaze_wszystkie.csv | Średnia z ostatniego badania każdej pracowni z 45 dni przed 1.01.2027, każda pracownia waży tyle samo, niezdecydowani rozdzieleni proporcjonalnie. |
+| polityka/cbos_drugi_wybor.csv | ZMIERZONE | CBOS Flash 5/2026, tabela 2 | Styczeń 2026, przed powstaniem Rozwoju Plus. |
+| polityka/cbos_elektorat_negatywny.csv | ZMIERZONE | CBOS Flash 5/2026, tabela 3 | Jak wyżej. |
+| polityka/ches_partie.csv | ZMIERZONE | Chapel Hill Expert Survey 2024 | Średnie ocen ekspertów. Brak Rozwoju Plus, Konfederacji Korony Polskiej i Centrum. |
+| polityka/pe_sklad.csv | ZMIERZONE | API Parlamentu Europejskiego | Stan z dnia pobrania: 717 obsadzonych mandatów z 720. |

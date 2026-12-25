@@ -64,3 +64,22 @@ PE 2024 i sejmików 2024 jeszcze nie przeliczono.
 
 1. PRG, jeśli granice zapasowe nie wystarczą: paczka „Państwowy Rejestr Granic, jednostki administracyjne” z geoportal.gov.pl.
 2. Szczegóły budżetu państwa z gov.pl, jeśli Eurostat nie wystarczy.
+
+## Stan po etapie 1
+
+Pełna lista pobranych plików z adresami, licencjami i sumami kontrolnymi: `data-pipeline/sources.json` i `data/raw/manifest.json`. Wyniki kontroli: `docs/DATA_QUALITY.md`. Zmiany względem tabel powyżej:
+
+| Dane | Stan |
+|---|---|
+| PE 2019 | ✅ pliki znalezione, wynik zgodny z obwieszczeniem PKW |
+| Obwieszczenia PKW (Dziennik Ustaw, API Sejmu) | ✅ niezależne źródło do kontroli |
+| GUS: ludność i wiek, powierzchnia, bezrobocie, płace, wyznania | ✅ pliki Excel ze stat.gov.pl zamiast BDL, świeższe |
+| BDL: wykształcenie, dochody i wydatki, mieszkania w powiatach | ❌ API odrzuca zapytania (wspólny adres sieciowy zużył limit) |
+| Sondaże wielu pracowni | ✅ zestawienie z Wikipedii (CC BY-SA), kontrola z oryginałami CBOS |
+| CHES 2024 | ✅ 7 polskich partii; brak Rozwoju Plus, KKP i Centrum |
+| ESS (poglądy wyborców) | ❌ nie pobrano: wymaga konta i akceptacji warunków |
+| Rada UE, Komisja (wagi głosów, budżet UE, fundusze) | ❌ strony odrzucają połączenie; potrzebne dopiero w etapie 7 |
+| Sprawozdania partii | ⚠️ tylko subwencja za 2025 r. (6 partii); pełne sprawozdania to skany |
+| Stopa referencyjna NBP | ⚠️ 3,75% wg prasy (bank.pl, decyzja z 1-2.12.2026), nie wpisana do danych; w danych jest stopa 3M z Eurostatu |
+| Lista ważnych tematów dla wyborców (CBOS) | ❌ nie zebrano; do uzupełnienia przed modelem wyborcy (etap 2) |
+

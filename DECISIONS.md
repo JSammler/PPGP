@@ -13,6 +13,12 @@
 | 9 | 2026-12-25 | (użytkownik) Najniższy poziom gry to powiat | Rezygnacja z rad i wójtów zwykłych gmin |
 | 10 | 2026-12-25 | (użytkownik) Istniejąca i nowa partia dopracowane równolegle w etapie 4 | |
 | 11 | 2026-12-25 | (użytkownik) Aplikacja desktopowa zamiast przeglądarkowej | Wymóg działania na telefonie odpada |
-| 12 | 2026-12-25 | PROPOZYCJA: Electron zamiast Tauri | Jeden język, ten sam silnik JS wszędzie (powtarzalność), SQLite w zestawie. Koszt: ok. 275 MB po rozpakowaniu |
-| 13 | 2026-12-25 | PROPOZYCJA: SQLite na dane świata i zapisy, obliczenia w pamięci | Próba na sztucznych danych: zapis 3800 wierszy na tydzień to śr. 3 ms; 10 lat to 2 mln wierszy i 44 MB |
+| 12 | 2026-12-25 | Electron zamiast Tauri | Jeden język, ten sam silnik JS wszędzie (powtarzalność), SQLite w zestawie. Koszt: ok. 275 MB po rozpakowaniu |
+| 13 | 2026-12-25 | SQLite na dane świata i zapisy, obliczenia w pamięci | Próba na sztucznych danych: zapis 3800 wierszy na tydzień to śr. 3 ms; 10 lat to 2 mln wierszy i 44 MB |
 | 14 | 2026-12-25 | BDL bez klucza | Rejestracja GUS nie działa; 4 zapytania na wskaźnik dla 380 powiatów mieszczą się w limicie |
+| 15 | 2026-12-25 | W `data/processed` nie ma nazwisk kandydatów (poza kandydatami na prezydenta RP) | Politycy w grze będą fikcyjni; nie są potrzebne dane prawdziwych osób |
+| 16 | 2026-12-25 | Jednostka: 4-cyfrowy kod powiatu oraz `zagranica` i `statki` | Głosy z zagranicy trafiają do okręgu warszawskiego (Sejm, Senat) i okręgu 4 (PE) |
+| 17 | 2026-12-25 | Pliki Excel GUS zamiast API BDL tam, gdzie się da | API odmawia, a pliki są nowsze i nie zużywają limitu |
+| 18 | 2026-12-25 | Poparcie startowe: po jednym najnowszym badaniu z każdej pracowni z ostatnich 45 dni, równe wagi | Jedna pracownia z wieloma sondażami nie dominuje średniej |
+| 19 | 2026-12-25 | Pochodzenie i status danych w `data-pipeline/provenance.json`; dane bez opisu nie przechodzą kontroli | Zasada: żadnych danych bez źródła |
+| 20 | 2026-12-25 | W płacach używamy mediany, nie średniej | Średnią z czerwca zawyżają premie w Zagłębiu Miedziowym |
