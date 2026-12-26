@@ -224,3 +224,16 @@ Wszystkie siły w tej sekcji to ZAŁOŻENIA, do strojenia w etapie 9.
 - **Zaplecze**: młodzieżówka (członkowie i młodzi wyborcy), biuro prasowe (ton tekstów), eksperci (siła obietnic, mniej wątpliwości prawnych). Trzy poziomy, koszt co tydzień.
 - **Opinia o partii i liderze**: zmiana słabnie w miarę oddalania się od środka, a co tydzień wygasa 0,9%.
 - **Budżet**: trzy próby głosowania, potem nowe wybory.
+
+## 14. Moduły wersji 0.9
+Siły w tej sekcji to ZAŁOŻENIA, chyba że napisano inaczej.
+- **Odprawa**: rada szefa klubu pochodzi z tego samego rachunku co głos klubu komputera. Klub bez decyzji lidera głosuje zgodnie z radą, chyba że poprawki zmienią treść ustawy.
+- **Poprawki**: łagodzą albo wzmacniają ustawę, zmieniają koszt i wątpliwości prawne. Głosuje komisja.
+- **Referendum**: odsetek „tak” zależy od poglądów, stanowisk partii i kampanii. Frekwencja zależy od wagi tematu, mobilizacji i bojkotu, a rośnie, gdy tego dnia są wybory. Punkty odniesienia (ZMIERZONE): 32,4% w 1996 r., 58,9% w 2003 r., 7,8% w 2015 r., 40,9% w 2023 r.
+- **Kongres i prawybory**: poparcie delegatów wynika z cech osoby, siły skrzydeł, urzędu i kampanii. Bez większości jest druga tura.
+- **Komisja śledcza**: pytanie działa, gdy cecha pytającego przeważa nad odpornością świadka. Komisja nie ustali więcej, niż świadek wie.
+- **Spółki**: ludzie partii obniżają wyniki i zwiększają ryzyko afery; wynik powyżej 56 pomaga w danej dziedzinie, poniżej szkodzi.
+- **Organizacje**: stosunek do partii liczy się z poglądów i czynów. Zignorowane żądanie podnosi napięcie, a potem zaczyna się protest.
+- **Kryzysy**: w próbach 1-3 na trzy lub cztery lata. Wyborcy oceniają rząd za opanowanie.
+- **Dyplomacja**: szansa na podpis zależy od obozu, relacji i polaryzacji. Partyjny kandydat na ambasadora ma ją o 22 punkty procentowe mniejszą.
+- **Renoma**: urząd, dawne urzędy (słabną z czasem), przywództwo, charyzma, kompetencje, wiarygodność partii.

@@ -97,3 +97,15 @@
 | 93 | 2026-12-26 | Nowe działania partii są opisane danymi w pliku treści | Kolejne dopisuje się bez zmian w silniku |
 | 94 | 2026-12-26 | Pochwały i wpadki działają słabiej, im dalej opinia jest od środka, a stara opinia blednie o połowę w półtora roku | Po dwóch latach niemal wszystkie partie miały wiarygodność bliską 100 i przestała ona cokolwiek znaczyć |
 | 95 | 2026-12-26 | Stan zapisu ma numer 7; starsze zapisy nie są przenoszone | Brakuje w nich Trybunału, sądów, frakcji i zaplecza |
+| 96 | 2026-12-26 | Zamiast „zgodnie z linią” klub głosuje tak, jak radzi jego szef; rady i powody widać na odprawie przed posiedzeniem | Prośba gracza |
+| 97 | 2026-12-26 | Karty z pojedynczym głosowaniem pojawiają się na pulpicie tylko przy Konstytucji i handlu głosami | Resztę omawia odprawa, więc decyzje nie dublują się |
+| 98 | 2026-12-26 | Spółki państwowe i organizacje mają nazwy opisowe, nie prawdziwe | Afery i protesty w grze są zmyślone i nie mogą dotyczyć istniejących firm ani ludzi |
+| 99 | 2026-12-26 | Dawni premierzy, marszałkowie i prezydenci mają prawdziwe daty i partie, a zmyślone nazwiska | Ta sama zasada co w decyzji 54 |
+| 100 | 2026-12-26 | Na starcie 43% placówek ma ambasadora | ZMIERZONE: 41 z 95 na koniec 2025 r. (prasa za MSZ); wybór placówek losowy |
+| 101 | 2026-12-26 | Ambasadora zgłasza minister, wniosek przyjmuje szef rządu, powołuje prezydent, a akt ma kontrasygnatę | Ustawa o służbie zagranicznej art. 39; Konstytucja art. 133 i 144 |
+| 102 | 2026-12-26 | Zagraniczni przywódcy nie mają nazwisk | Nie przypisujemy prawdziwym osobom zmyślonych słów |
+| 103 | 2026-12-26 | Kadencja władz partii trwa cztery lata, kongres sześć tygodni; lider partii z zadowolonymi skrzydłami ma przewagę | ZAŁOŻENIE. Statuty partii różnią się między sobą |
+| 104 | 2026-12-26 | Kandydata na sędziego może zgłosić klub, który zbierze 50 podpisów; przy kilku kandydatach izba wybiera między nimi | Regulamin Sejmu art. 30 i 31 |
+| 105 | 2026-12-26 | Ocena kadencji: rządzących za obietnice, stan państwa i poparcie, opozycję za wzrost i własne ustawy | ZAŁOŻENIE. Wzór jest ten sam dla każdej partii |
+| 106 | 2026-12-26 | Test „jedna decyzja, trzy poziomy” porównuje poparcie w tym samym świecie z dwiema ocenami rządu | W 20 parach światów średnia strata to 0,1-0,2 punktu, a losowe wydarzenia różnicują je o ponad pół punktu |
+| 107 | 2026-12-26 | Stan zapisu ma numer 8; starsze zapisy nie są przenoszone | Brakuje w nich nowych modułów |

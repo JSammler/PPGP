@@ -92,3 +92,5 @@ Pełna lista pobranych plików z adresami, licencjami i sumami kontrolnymi: `dat
 
 | Wyniki wyborów 2018-2025 w archiwum gry | ✅ PKW; składy wspólnych list wpisane ręcznie |
 | Skład Trybunału na starcie | ⚠️ en.wikipedia.org i prasa; w grze obóz zgłaszający, nazwiska zmyślone |
+| Obsada ambasad | ⚠️ prasa za MSZ, grudzień 2025: 41 ambasadorów w 95 ambasadach ([xyz.pl](https://xyz.pl/spor-sikorskiego-i-nawrockiego-o-ambasadorow-w-hierarchii-respektowanych-partnerow-polecielismy-bardzo-w-dol/)); lista placówek w grze to wybór 50 |
+| Dawni premierzy, marszałkowie i prezydenci | ⚠️ en.wikipedia.org (listy urzędów, CC BY-SA); w grze daty i partie, nazwiska zmyślone |

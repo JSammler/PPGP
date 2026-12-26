@@ -150,3 +150,20 @@ PiS 147, KO 154, Rozwój Plus 41, PSL-TD 32, Lewica 21, Konfederacja 16, Centrum
 | Tryb wyborczy | Kodeks wyborczy art. 111 | 24 godziny |
 
 Wybór sędziego Trybunału: bezwzględna większość głosów (regulamin Sejmu art. 31 ust. 1), kandydata zgłasza Prezydium Sejmu albo co najmniej 50 posłów (art. 30 ust. 1). Sprawdzone 26.12.2026 w tekście MP 2026 poz. 573.
+
+## Referenda, podpisy i ambasadorowie (0.9.0)
+
+Sprawdzone 26.12.2026.
+
+| Temat | Podstawa | W grze |
+|---|---|---|
+| Kto zarządza referendum | Konstytucja art. 125; ustawa o referendum (Dz.U. 2025 poz. 300) art. 60-65 | Sejm bezwzględną większością albo prezydent za zgodą Senatu |
+| Wniosek obywateli | ustawa o referendum art. 63 | 500 tys. podpisów; nie o wydatkach i dochodach państwa, obronności ani amnestii |
+| Kiedy wynik wiąże | Konstytucja art. 125 ust. 3 | ponad połowa uprawnionych |
+| Kontrasygnata | Konstytucja art. 144 | akty prezydenta wymagają podpisu premiera poza listą z ust. 3; ambasadorowie, ratyfikacja i nominacje wojskowe nie są na tej liście |
+| Ambasadorowie | Konstytucja art. 133 ust. 1; ustawa o służbie zagranicznej (Dz.U. 2026 poz. 788) art. 39 | wniosek ministra, zgoda premiera, akt prezydenta |
+| Wojsko za granicą | ustawa z 1998 r. (Dz.U. 2023 poz. 755) art. 3 | postanowienie prezydenta na wniosek rządu |
+| Komisja śledcza | ustawa (Dz.U. 2016 poz. 1024) | do 11 osób, wezwani mają obowiązek przyjść |
+| Kandydaci na sędziów Trybunału | regulamin Sejmu art. 30 i 31 | Prezydium albo co najmniej 50 posłów |
+
+Uproszczenie: ratyfikacja części umów wymaga wcześniej ustawy (Konstytucja art. 89). Gra pomija ten krok.

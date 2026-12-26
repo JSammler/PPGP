@@ -1,6 +1,6 @@
 # Status
 
-**Etap 8 (treść, frakcje, zaplecze partii) i uwagi gracza po 2,5 roku gry: gotowe, czekają na akceptację.** Wersja 0.8.0. Zapisy z wcześniejszych etapów nie działają w tej wersji.
+**Dogrywka po etapie 8 (dziewięć pomysłów i uwagi gracza): gotowa, czeka na akceptację.** Wersja 0.9.0. Zapisy z wersji 0.8.0 i starszych nie działają w tej wersji.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - Plan i ryzyka: `docs/PLAN.md`
@@ -62,6 +62,24 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
 
+## Dogrywka po etapie 8 (0.9.0)
+| Moduł | Gdzie w grze | Treść |
+|---|---|---|
+| Odprawa klubu przed posiedzeniem | sala obrad | rada, powody i rachunek głosów w każdej sprawie |
+| Poprawki i targi w komisji | „Sejm i Senat”, projekty w toku | 20 rodzajów poprawek |
+| Referenda ogólnokrajowe | „Wybory”, Referendum | 34 pytania, 3 drogi |
+| Kongres i prawybory | „Moja partia”, „Wybory” | sześć tygodni, delegaci, debaty; gra toczy się dalej z nowym liderem |
+| Komisja śledcza na żywo | „Sejm i Senat”, Komisja śledcza | 5 rodzajów pytań, 4 sposoby obrony |
+| Spółki państwowe | „Rząd” | 21 spółek |
+| Organizacje | „Organizacje” | 28 organizacji z żądaniami i protestami |
+| Długie kryzysy | pulpit, „Rząd” | 12 kryzysów z etapami |
+| Bilans kadencji | „Kronika” | wykresy, obietnice, ocena od 1 do 6 |
+| Ambasadorowie, wizyty, podpisy | „Rząd”, Dyplomacja | 50 placówek, 18 próśb gości, 9 dokumentów |
+| Najważniejsi politycy | „Politycy” | urzędujący, byli, liderzy, szefowie klubów |
+| Kandydat opozycji do Trybunału | „Trybunał i sądy” | zgłasza klub, który zbierze 50 podpisów |
+
+Każdy moduł działa sam, gdy gracz go nie rusza. W próbach PiS i KO na 220 tygodni przypadało 0,5-0,7 decyzji i 0,7-1,1 wydarzenia tygodniowo.
+
 ## Etap 8 w liczbach
 | Treść | Było | Jest |
 |---|---|---|
@@ -93,8 +111,10 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wyborach do 12% (49 mandatów), chwilowe poparcie do 16-20%, ale część gier kończy się na 2-7%. Program był uproszczony: nie prowadził rozmów w Sejmie, a cechy jego lidera rosły z czasem. 20% w wyborach nie padło w żadnej próbie. Strojenie w etapie 9.
 
 ## Czego brakuje
-- Poprawki do ustaw: gracz może projekt złagodzić, ale nie pisze własnych poprawek.
-- Rozprawy komisji śledczej i jawne przesłuchania są opisane skrótowo, jako decyzje.
+- Poprawki wybiera się z listy 20 wzorów, nie pisze własnym tekstem. Zgłasza się je tylko w komisji, nie w drugim czytaniu.
+- Które placówki mają dziś ambasadora, jest losowane; prawdziwa jest tylko proporcja (41 z 95).
+- Ratyfikacja umów pomija ustawę o zgodzie na ratyfikację (Konstytucja art. 89). Dokument trafia od razu do prezydenta.
+- Prezydent przyjmuje albo odrzuca całą paczkę nominacji ambasadorskich, nie pojedyncze osoby.
 - Samorząd: gminy są poza grą (decyzja gracza). Nie ma sesji rady miasta głosowanie po głosowaniu ani własnych uchwał gracza; rządzi się kierunkiem wydatków i decyzjami w sporach.
 - Przejścia radnych z PiS do Rozwoju Plus po rozłamie nie są znane, więc radni zostali w PiS. Podział radnych Trzeciej Drogi na PSL i Polskę 2050 jest szacunkowy.
 - Dług samorządów na starcie to założenie: brakuje danych o długu poszczególnych jednostek.
@@ -102,7 +122,6 @@ Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wybora
 - Kwota funduszy (70 mld zł rocznie) i ich udział w dochodach samorządów to założenia.
 - Koszty i skutki 172 nowych projektów ustaw to szacunki do balansu gry.
 - Duże partie gromadzą zbyt dużo pieniędzy (KO kilkadziesiąt milionów po dwóch latach): etap 9.
-- Kandydatów na sędziów Trybunału zgłasza tylko koalicja; regulamin pozwala na to też grupie 50 posłów opozycji.
 - Instalator dla Windows. Aplikację sprawdzono na Linuksie, na Windows jeszcze nie.
 - Siła lidera, rządu, gospodarki i kampanii to założenia; strojenie w etapie 9.
 - Regulamin Sejmu sprawdzono w tekście z obwieszczenia MP 2026 poz. 573; późniejszych zmian z 2026 r. (poz. 665, 901, 925, 1175, 1215) jeszcze nie.
