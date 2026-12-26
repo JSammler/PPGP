@@ -1,5 +1,5 @@
 {
- "uwaga": "Wszystkie wartości to ZAŁOŻENIE dostrojone w tysiącu symulacji (docs/BALANS.md), chyba że opis mówi inaczej.",
+ "uwaga": "Wszystkie wartości to ZAŁOŻENIE dostrojone w symulacjach (docs/BALANS.md), chyba że opis mówi inaczej.",
  "dniLidera": {
   "wartosc": 5,
   "opis": "Dni pracy lidera w tygodniu"

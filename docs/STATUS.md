@@ -1,8 +1,9 @@
 # Status
 
-**Dogrywka po etapie 8 (dziewięć pomysłów i uwagi gracza): gotowa, czeka na akceptację.** Wersja 0.9.0. Zapisy z wersji 0.8.0 i starszych nie działają w tej wersji.
+**Wersja 1.0.0, wydana 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 0.9.0 działają, starsze nie.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
+- **Balans i wyniki symulacji: `docs/BALANS.md`**
 - Plan i ryzyka: `docs/PLAN.md`
 - Źródła: `docs/DATA_SOURCES.md`; jakość i pochodzenie danych: `docs/DATA_QUALITY.md`
 - Prawo, ustawy w toku: `docs/LAW.md`
@@ -26,6 +27,7 @@ npm run model -- poparcie
 npm run model -- sondaze --ziarno abc
 npm run model -- dzis
 npm run model -- dlaczego --partia ko
+npm run balans -- --gier 200
 npm test
 ```
 Dane (potrzebne tylko do ich przebudowy; wymagany też program `pdftotext`):
@@ -61,6 +63,13 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady powiatów 2018, 2024 | 6244, 6170 | zgodne |
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
+
+## Etap 9 (1.0.0)
+- Partie siedzą na każdej sali od lewicy do prawicy, według swoich poglądów.
+- Słaba partia spoza Sejmu dołącza do większej albo się rozwiązuje. Gracz decyduje, czy przyjąć ją do siebie.
+- Strojenie na 204 pełnych grach (plan: tysiąc; przerwane na życzenie gracza): członkowie, pieniądze, struktury, oceny, problemy państwa, koalicje, budżet, kryzysy.
+- Naprawione: podwójne wybory prezydenckie po reelekcji, koalicjanci głosujący przeciw własnemu budżetowi, partia z długiem bez możliwości zbierania pieniędzy.
+- Usunięty nieużywany kod.
 
 ## Dogrywka po etapie 8 (0.9.0)
 | Moduł | Gdzie w grze | Treść |
@@ -108,7 +117,7 @@ Każdy moduł działa sam, gdy gracz go nie rusza. W próbach PiS i KO na 220 ty
 - Etap 5b: sztab i lider działają bez poleceń, widać salę, głosowania, komisje i podpisy, są kluby, zarząd partii, debaty i sprawy między partiami.
 
 ### Czy mała partia może dojść do 20%?
-Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wyborach do 12% (49 mandatów), chwilowe poparcie do 16-20%, ale część gier kończy się na 2-7%. Program był uproszczony: nie prowadził rozmów w Sejmie, a cechy jego lidera rosły z czasem. 20% w wyborach nie padło w żadnej próbie. Strojenie w etapie 9.
+Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wyborach do 12% (49 mandatów), chwilowe poparcie do 16-20%, ale część gier kończy się na 2-7%. Program był uproszczony: nie prowadził rozmów w Sejmie, a cechy jego lidera rosły z czasem. 20% w wyborach nie padło w żadnej próbie. Pomiar pochodzi sprzed strojenia i nie był powtórzony z aktywnym graczem; gry bez gracza opisuje `docs/BALANS.md`.
 
 ## Czego brakuje
 - Poprawki wybiera się z listy 20 wzorów, nie pisze własnym tekstem. Zgłasza się je tylko w komisji, nie w drugim czytaniu.
@@ -132,4 +141,4 @@ Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wybora
 - Sondaże i dane miesięczne odświeżyć po 1.01.2027, żeby start odpowiadał zamrożonej dacie.
 
 ## Następny krok
-Etap 9 (ostatni w planie: tysiąc symulacji, balans, strojenie sił) po akceptacji.
+Granie. Pomysły gracza na kolejne wersje: szybsze obliczenia oraz momentum i wybicia, dzięki którym mniejsza partia może w granicach rozsądku wejść do czołówki.

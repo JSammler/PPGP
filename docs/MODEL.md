@@ -94,7 +94,7 @@ Dwóch osi z briefu, **centralizacji i stosunku do elit, tu nie ma**. CHES opisu
 | Stanowisko KKP | ZAŁOŻENIE | jak Konfederacja, ale skrajne w sprawie UE i Ukrainy oraz o 0,5 bardziej konserwatywne |
 | `β` = 1,47 | OSZACOWANE | regresja: odległość tłumaczy 78% różnic poparcia między typami |
 | Połowa `β` dla zmian w czasie | ZAŁOŻENIE | różnice między ludźmi są większe niż skutki zmiany stanowiska |
-| Siła lidera, wiarygodności, rządu, gospodarki, nasycenie, zanik, taktyka | ZAŁOŻENIE | każdy z opisem w `content/pl/model/parametry.json`; dostrojone w tysiącu symulacji (`docs/BALANS.md`) |
+| Siła lidera, wiarygodności, rządu, gospodarki, nasycenie, zanik, taktyka | ZAŁOŻENIE | każdy z opisem w `content/pl/model/parametry.json`; dostrojone w symulacjach (`docs/BALANS.md`) |
 
 **Rozkład partii w powiatach (styczeń 2027).** Bierzemy względną siłę partii w powiecie i skalujemy do dzisiejszego poparcia:
 
@@ -234,6 +234,6 @@ Siły w tej sekcji to ZAŁOŻENIA, chyba że napisano inaczej.
 - **Komisja śledcza**: pytanie działa, gdy cecha pytającego przeważa nad odpornością świadka. Komisja nie ustali więcej, niż świadek wie.
 - **Spółki**: ludzie partii obniżają wyniki i zwiększają ryzyko afery; wynik powyżej 56 pomaga w danej dziedzinie, poniżej szkodzi.
 - **Organizacje**: stosunek do partii liczy się z poglądów i czynów. Zignorowane żądanie podnosi napięcie, a potem zaczyna się protest.
-- **Kryzysy**: w próbach 1-3 na trzy lub cztery lata. Wyborcy oceniają rząd za opanowanie.
+- **Kryzysy**: w symulacjach średnio 4 na pięć lat. Wyborcy oceniają rząd za opanowanie.
 - **Dyplomacja**: szansa na podpis zależy od obozu, relacji i polaryzacji. Partyjny kandydat na ambasadora ma ją o 22 punkty procentowe mniejszą.
 - **Renoma**: urząd, dawne urzędy (słabną z czasem), przywództwo, charyzma, kompetencje, wiarygodność partii.
