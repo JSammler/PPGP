@@ -109,3 +109,9 @@
 | 105 | 2026-12-26 | Ocena kadencji: rządzących za obietnice, stan państwa i poparcie, opozycję za wzrost i własne ustawy | ZAŁOŻENIE. Wzór jest ten sam dla każdej partii |
 | 106 | 2026-12-26 | Test „jedna decyzja, trzy poziomy” porównuje poparcie w tym samym świecie z dwiema ocenami rządu | W 20 parach światów średnia strata to 0,1-0,2 punktu, a losowe wydarzenia różnicują je o ponad pół punktu |
 | 107 | 2026-12-26 | Stan zapisu ma numer 8; starsze zapisy nie są przenoszone | Brakuje w nich nowych modułów |
+| 108 | 2026-12-26 | Na każdej sali partie siedzą od lewej do prawej strony ekranu według sumy swoich poglądów na wszystkich osiach. Bezpartyjni siedzą pośrodku | Życzenie gracza. „Na lewo od marszałka” liczymy z perspektywy widza. Partia, która zmieni program, przesiada się |
+| 109 | 2026-12-26 | Partia spoza Sejmu, która sobie nie radzi, dołącza do większej o zbliżonych poglądach albo się rozwiązuje. Partia gracza nie znika sama | Życzenie gracza. ZAŁOŻENIE: pięć złych miesięcy, potem 30% szansy na miesiąc; za partią idzie 60% jej wyborców |
+| 110 | 2026-12-26 | Powtarzana zbiórka i werbunek dają coraz mniej, a po kilku tygodniach przerwy wracają do pełnej siły | Wcześniej największa partia dochodziła do 1,6 mln członków i ponad 100 mln zł |
+| 111 | 2026-12-26 | Zbiórka pieniędzy nic nie kosztuje, a przy kasie poniżej 300 tys. zł biura działają oszczędnie | Partia z długiem nie mogła wcześniej zbierać pieniędzy i nie miała jak wyjść z zapaści |
+| 112 | 2026-12-26 | Partia rządząca broni budżetu własnego rządu, a po odrzuceniu rząd ustępuje w poprawkach klubom o zbliżonych poglądach | Koalicjanci głosowali przeciw własnemu budżetowi i dlatego co druga gra kończyła się wcześniejszymi wyborami |
+| 113 | 2026-12-26 | Po pierwszej nieudanej próbie rząd tworzy ten, kto ma gotową większość | Wcześniej misję dostawał największy klub bez partnerów, choć inny miał większość |

@@ -121,9 +121,8 @@ Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wybora
 - Unia: pozostałe 26 państw jest uproszczone (jeden rząd, jedna pozycja, bez nazwisk). Nie ma komisji Parlamentu Europejskiego posiedzenie po posiedzeniu ani Trybunału Sprawiedliwości jako osobnego miejsca.
 - Kwota funduszy (70 mld zł rocznie) i ich udział w dochodach samorządów to założenia.
 - Koszty i skutki 172 nowych projektów ustaw to szacunki do balansu gry.
-- Duże partie gromadzą zbyt dużo pieniędzy (KO kilkadziesiąt milionów po dwóch latach): etap 9.
 - Instalator dla Windows. Aplikację sprawdzono na Linuksie, na Windows jeszcze nie.
-- Siła lidera, rządu, gospodarki i kampanii to założenia; strojenie w etapie 9.
+- Siła lidera, rządu, gospodarki i kampanii to założenia, dostrojone w symulacjach, a nie zmierzone na danych.
 - Regulamin Sejmu sprawdzono w tekście z obwieszczenia MP 2026 poz. 573; późniejszych zmian z 2026 r. (poz. 665, 901, 925, 1175, 1215) jeszcze nie.
 - Zmiana mandatów według druku 2704: jest wzór na mandaty okręgów, reguła dojdzie, gdy ustawa zostanie podpisana.
 
