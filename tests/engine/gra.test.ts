@@ -57,7 +57,10 @@ describe('cała gra', () => {
     expect(s.wybory.wynik!.partie[s.gracz]!.procentSzacowany).toBeGreaterThan(0.5);
   });
   test('nowa partia, która nic nie robi, nie zostanie zarejestrowana ani nie zyska poparcia', () => {
-    const s = graj(w, nowa('bierna'), { bierny: true });
+    // Domyślny plan każe sztabowi działać samodzielnie; bierna partia to taka, której sztab czeka na polecenia
+    const n = nowa('bierna');
+    n.plan = { id: 'brak', budzet: null, lider: false };
+    const s = graj(w, n, { bierny: true });
     expect(s.wybory.niezarejestrowane).toContain(s.gracz);
     expect(s.wybory.wynik!.partie[s.gracz]).toBeUndefined();
   });

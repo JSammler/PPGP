@@ -1,0 +1,68 @@
+[
+ {
+  "id": "mlodziez",
+  "nazwa": "Młodzieżówka",
+  "opis": "Wolontariusze, kampusy i kandydaci za kilka lat.",
+  "poziomy": [
+   "Nie ma jej",
+   "Kilka kół akademickich",
+   "Organizacja w każdym województwie",
+   "Szkoła liderów i letnie obozy"
+  ],
+  "skutek": "Nowi członkowie, głosy młodych i co jakiś czas utalentowana osoba. Bywa niesforna.",
+  "wejscie": [
+   60000,
+   180000,
+   420000
+  ],
+  "tydzien": [
+   7000,
+   18000,
+   38000
+  ]
+ },
+ {
+  "id": "prasa",
+  "nazwa": "Biuro prasowe",
+  "opis": "Monitoring mediów, dyżury i szybkie odpowiedzi.",
+  "poziomy": [
+   "Jedna osoba z telefonem",
+   "Zespół prasowy",
+   "Biuro z własnym studiem",
+   "Centrum prasowe całą dobę"
+  ],
+  "skutek": "Więcej dobrych tekstów, a złe nagłówki bolą mniej.",
+  "wejscie": [
+   80000,
+   220000,
+   520000
+  ],
+  "tydzien": [
+   9000,
+   24000,
+   50000
+  ]
+ },
+ {
+  "id": "eksperci",
+  "nazwa": "Zaplecze eksperckie",
+  "opis": "Analitycy, prawnicy i raporty.",
+  "poziomy": [
+   "Znajomi profesorowie",
+   "Mały zespół analityków",
+   "Instytut programowy",
+   "Własny ośrodek badań"
+  ],
+  "skutek": "Mocniejsze obietnice i tematy, a ustawy lepiej znoszą kontrolę konstytucyjną.",
+  "wejscie": [
+   70000,
+   200000,
+   480000
+  ],
+  "tydzien": [
+   8000,
+   22000,
+   46000
+  ]
+ }
+]

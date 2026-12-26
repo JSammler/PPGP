@@ -82,6 +82,7 @@ function NowyProjekt() {
   const [problem, ustawProblem] = useState('');
   const [szukaj, ustawSzukaj] = useState('');
   const [porzadek, ustawPorzadek] = useState<'ocena' | 'szansa'>('ocena');
+  const [widac, ustawWidac] = useState(40);
   const k = uzyjDanych('katalog', { rodzaj });
   const lista = useMemo(() => (k ?? []).map((x) => ({ ...x, d: sl.programy.find((p) => p.id === x.id)! })).filter((x) => (!problem || x.d.problem === problem) && (!szukaj || `${x.d.nazwa} ${x.d.opis}`.toLocaleLowerCase('pl').includes(szukaj.toLocaleLowerCase('pl')))).sort((a, b) => (porzadek === 'ocena' ? b.ocena - a.ocena : b.za - b.potrzeba - a.za + a.potrzeba)), [k, problem, szukaj, porzadek, sl]);
   return <><div className="filtry"><label>Co chcesz zrobić<select value={rodzaj} onChange={(e) => ustawRodzaj(e.target.value as typeof rodzaj)}><option value="program">Nowa ustawa</option><option value="uchylenie">Uchylenie ustawy</option></select></label>
@@ -90,10 +91,11 @@ function NowyProjekt() {
     <label>Najpierw<select value={porzadek} onChange={(e) => ustawPorzadek(e.target.value as typeof porzadek)}><option value="ocena">najbliższe naszej linii</option><option value="szansa">z największą szansą</option></select></label></div>
     {!k && <p aria-busy>Sztab liczy głosy…</p>}
     {k && !lista.length && <p className="drobne">Nic nie pasuje do filtra.</p>}
-    <ul className="programy siatka">{lista.slice(0, 60).map((x) => { const pp = x.przeszkody; return <li key={x.id}><b>{x.d.nazwa}</b><p>{x.d.opis}</p><small>{sl.problemy.find((p) => p.id === x.d.problem)?.nazwa} · {koszt(x.d.kosztMld)}</small>
+    <ul className="programy siatka">{lista.slice(0, widac).map((x) => { const pp = x.przeszkody; return <li key={x.id}><b>{x.d.nazwa}</b><p>{x.d.opis}</p><small>{sl.problemy.find((p) => p.id === x.d.problem)?.nazwa} · {koszt(x.d.kosztMld)}</small>
       <small>Wobec naszej linii: <b className={x.ocena > 0.12 ? 'dobrze' : x.ocena < -0.12 ? 'zle' : ''}>{x.ocena > 0.9 ? 'w pełni zgodna' : x.ocena > 0.12 ? 'zgodna' : x.ocena > -0.12 ? 'obojętna' : 'sprzeczna'}</b>. Sztab liczy głosy: {x.za} za, {x.przeciw} przeciw, więc <b className={x.za >= x.potrzeba ? 'dobrze' : 'zle'}>{x.za >= x.potrzeba ? 'raczej przejdzie' : 'raczej przepadnie'}</b>.{x.chetni.length > 0 && ` Poprą: ${x.chetni.map((p) => partia(p)?.skrot).join(', ')}.`}</small>
       <span className="wiersz">{(['poselski', 'obywatelski', 'drugiej-izby'] as const).filter((t) => t !== 'drugiej-izby' || pp[t] === null).map((t) => <button key={t} type="button" className="maly" disabled={zajete || pp[t] !== null} title={pp[t] ?? undefined} onClick={() => void rob('projekt', { rodzaj, tresc: [x.id], tryb: t })}>{{ poselski: 'Złóż w klubie', obywatelski: 'Zbierz podpisy', 'drugiej-izby': 'Przez Senat' }[t]}</button>)}</span>
       {pp.poselski && <span className="powod">{pp.poselski}</span>}</li>; })}</ul>
+    {lista.length > widac && <button type="button" onClick={() => ustawWidac(widac + 60)}>Pokaż więcej ({lista.length - widac} kolejnych)</button>}
     {lista.length > 60 && <p className="drobne">Pokazujemy 60 z {lista.length}. Zawęź wybór filtrem.</p>}
     {v.rzad.udzial[v.gracz] ? <p className="drobne">Jesteście w rządzie, więc projekty rządowe zgłosisz szybciej na ekranie „Rząd”.</p> : null}</>;
 }

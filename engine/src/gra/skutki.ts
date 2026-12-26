@@ -20,6 +20,7 @@ export function najblizszyRywal(w: Swiat, s: StanGry, id: string): string | null
 }
 
 export function dodajWplyw(w: Swiat, s: StanGry, x: Pick<Wplyw, 'przyczyna' | 'opis' | 'partia' | 'sila'> & { jednostki?: readonly string[] }, wiek?: readonly number[]): void {
+  if (wiek && wiek.length !== w.wieki.length) throw new Error(`${x.opis}: ${wiek.length} wag zamiast ${w.wieki.length} grup wieku`);
   const wspolne = { przyczyna: x.przyczyna, opis: x.opis, partia: x.partia, tydzien: s.nastroje.tydzien };
   const nowe: Wplyw[] = wiek
     ? w.wieki.map((g, i) => ({ ...wspolne, sila: x.sila * wiek[i]!, zasieg: { komorki: w.t.model.komorki.filter((k) => k.startsWith(`${g}|`)) } }))
@@ -71,6 +72,7 @@ export function zastosuj(w: Swiat, s: StanGry, skutki: readonly Skutek[], kto: s
       case 'znajomosc': ja.znajomosc = ogranicz(ja.znajomosc + x.delta * mnoznik * (1 - ja.znajomosc / 100), 0, 100); break;
       case 'struktury': for (const v of Object.keys(ja.struktury)) ja.struktury[v] = ogranicz(ja.struktury[v]! + x.delta * mnoznik, 0, 100); break;
       case 'kasa': ja.kasa += x.zl * mnoznik; break;
+      case 'frakcje': for (const f of ja.frakcje) if (!x.id || x.id === f.id) f.zadowolenie = ogranicz(f.zadowolenie + x.delta * mnoznik, 0, 100); break;
       case 'uchybienia': s.sady.uchybienia[kto] = ogranicz((s.sady.uchybienia[kto] ?? 0) + x.delta * mnoznik, 0, 100); break;
       case 'czlonkowie': ja.czlonkowie = Math.max(0, Math.round(ja.czlonkowie * (1 + (x.procent * mnoznik) / 100))); break;
       case 'rzad': s.nastroje = { ...s.nastroje, ocenaRzadu: ogranicz(s.nastroje.ocenaRzadu + x.delta * mnoznik, -50, 50) }; break;
@@ -139,6 +141,11 @@ export function spelniony(w: Swiat, s: StanGry, x: Warunek, kto: string): boolea
         if (b === 'klotnie') return Object.values(s.rzad.zadowolenie).some((x) => x < 40) ? 1 : 0;
         break;
       case 'kadencja': return s.parlament.kadencja - w.t.kraj.kadencja + 1;
+      case 'zaplecze': return p.zaplecze[b as 'prasa'];
+      case 'frakcje': return b === 'najnizsze' ? Math.min(100, ...p.frakcje.map((f) => f.zadowolenie)) : p.frakcje.some((f) => f.id === b) ? 1 : 0;
+      case 'uchybienia': return s.sady.uchybienia[kto] ?? 0;
+      case 'trybunal': return w.ustroj<number>(s, 'trybunal.liczba') - s.trybunal.sedziowie.length;
+      case 'wybory': return b === 'glowa' ? (s.glowa.wybory ? 1 : 0) : b === 'samorzad' ? (s.samorzad.data ? 1 : 0) : s.unia.dataWyborow ? 1 : 0;
       case 'programy': return s.rzad.programy.some((x) => x.id === b) ? 1 : 0;
     }
     throw new Error(`Nieznany warunek: ${x.pole}`);

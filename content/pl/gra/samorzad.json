@@ -1295,6 +1295,577 @@
      "skutki": []
     }
    ]
+  },
+  {
+   "id": "basen",
+   "rodzaje": [
+    "miasto",
+    "powiat"
+   ],
+   "tytul": "Basen, którego nie stać na wodę",
+   "tekst": "Kryty basen traci dwa miliony rocznie. {szef} ma na biurku trzy propozycje.",
+   "opcje": [
+    {
+     "tekst": "Podnieść ceny biletów",
+     "opis": "Mniej chętnych.",
+     "wynik": "Tory są puste, rachunki niższe.",
+     "ocena": -2,
+     "koszt": -0.6,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Dopłacać",
+     "opis": "Mieszkańcy pływają.",
+     "wynik": "Kolejka do kas w sobotę rano.",
+     "ocena": 2,
+     "koszt": 1.2,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "rodziny",
+       "delta": 0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Oddać w dzierżawę",
+     "opis": "Prywatny operator liczy każdy grosz.",
+     "wynik": "Nowy operator dokłada saunę i zabiera karnety ulgowe.",
+     "ocena": -1,
+     "koszt": -0.9,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "seniorzy",
+       "delta": -0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parkowanie",
+   "rodzaje": [
+    "miasto"
+   ],
+   "tytul": "Strefa płatnego parkowania",
+   "tekst": "Mieszkańcy centrum nie mają gdzie zaparkować. Kupcy boją się utraty klientów.",
+   "opcje": [
+    {
+     "tekst": "Rozszerzyć strefę",
+     "opis": "Miasto zarobi.",
+     "wynik": "Wolne miejsca się znalazły.",
+     "ocena": -2,
+     "koszt": -1.5,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "przedsiebiorcy",
+       "delta": -0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Abonament dla mieszkańców",
+     "opis": "Kompromis.",
+     "wynik": "Centrum oddycha, urząd drukuje naklejki.",
+     "ocena": 2,
+     "koszt": -0.3,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Nic nie zmieniać",
+     "opis": "Samochody krążą.",
+     "wynik": "Rekord: czterdzieści minut szukania miejsca.",
+     "ocena": -1,
+     "koszt": 0,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "schronisko",
+   "rodzaje": [
+    "miasto",
+    "powiat"
+   ],
+   "tytul": "Schronisko pęka w szwach",
+   "tekst": "W boksach na czterdzieści psów mieszka sto dziesięć.",
+   "opcje": [
+    {
+     "tekst": "Rozbudowa",
+     "opis": "Kosztuje, ale ulga.",
+     "wynik": "Psy mają miejsce, wolontariusze łzy w oczach.",
+     "ocena": 3,
+     "koszt": 1.1,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Akcja adopcyjna z radnymi",
+     "opis": "Każdy radny bierze psa na spacer.",
+     "wynik": "Siedemdziesiąt psów znalazło dom. Dwa u radnych.",
+     "ocena": 3,
+     "koszt": 0.1,
+     "relacja": 3,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Podpisać umowę z innym powiatem",
+     "opis": "Problem wyjeżdża.",
+     "wynik": "Psy wyjeżdżają. Dziennikarze za nimi.",
+     "ocena": -3,
+     "koszt": 0.3,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "nazwa_ulicy",
+   "rodzaje": [
+    "miasto"
+   ],
+   "tytul": "Jak nazwać rondo",
+   "tekst": "Zgłoszono czterdzieści siedem propozycji. Dwie grupy mieszkańców przyszły z transparentami.",
+   "opcje": [
+    {
+     "tekst": "Głosowanie mieszkańców",
+     "opis": "Niech zdecydują.",
+     "wynik": "Wygrywa Rondo Spóźnionych. Nikt nie protestuje.",
+     "ocena": 2,
+     "koszt": 0.1,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": -0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Nazwa zaproponowana przez koalicjanta",
+     "opis": "Drobny gest.",
+     "wynik": "Koalicjant dziękuje, połowa sali wychodzi.",
+     "ocena": -1,
+     "koszt": 0,
+     "relacja": 8,
+     "skutki": []
+    },
+    {
+     "tekst": "Rondo bez nazwy",
+     "opis": "Bezpiecznie.",
+     "wynik": "Kierowcy nazywają je po swojemu.",
+     "ocena": 0,
+     "koszt": 0,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "droga_powiat",
+   "rodzaje": [
+    "powiat"
+   ],
+   "tytul": "Dziurawa droga do trzech wsi",
+   "tekst": "Karetka jechała czterdzieści minut. Naprawa kosztuje tyle, co cała rezerwa.",
+   "opcje": [
+    {
+     "tekst": "Naprawić od razu",
+     "opis": "Rezerwa znika.",
+     "wynik": "Asfalt pachnie, mieszkańcy pieką ciasta.",
+     "ocena": 4,
+     "koszt": 2.2,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "male_miasta",
+       "delta": 0.4
+      }
+     ]
+    },
+    {
+     "tekst": "Wniosek o dotację",
+     "opis": "Rok czekania.",
+     "wynik": "Wniosek jest na trzydziestym drugim miejscu listy.",
+     "ocena": -1,
+     "koszt": 0.2,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "transport",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Załatać",
+     "opis": "Do wiosny.",
+     "wynik": "Łaty wytrzymały do marca.",
+     "ocena": 0,
+     "koszt": 0.5,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "rodzaje": [
+    "miasto"
+   ],
+   "tytul": "Kamery na każdym rogu",
+   "tekst": "Po serii włamań mieszkańcy proszą o monitoring. Prawnicy mówią o prywatności.",
+   "opcje": [
+    {
+     "tekst": "Dwieście kamer",
+     "opis": "Bezpieczniej i trochę dziwnie.",
+     "wynik": "Włamania się przenoszą do sąsiedniego miasta.",
+     "ocena": 2,
+     "koszt": 1.4,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "bezpieczenstwo_wew",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Więcej patroli",
+     "opis": "Ludzie zamiast kamer.",
+     "wynik": "Strażnicy znają już imiona wszystkich psów.",
+     "ocena": 2,
+     "koszt": 1,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "mundurowi",
+       "delta": 0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Oświetlenie i domofony",
+     "opis": "Tanie i skuteczne.",
+     "wynik": "W jasnej bramie nikt nie stoi.",
+     "ocena": 2,
+     "koszt": 0.6,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "dworzec",
+   "rodzaje": [
+    "miasto",
+    "region"
+   ],
+   "tytul": "Ruina w środku miasta",
+   "tekst": "Zabytkowy dworzec niszczeje od piętnastu lat. Zgłosił się inwestor i zgłosili się artyści.",
+   "opcje": [
+    {
+     "tekst": "Inwestor",
+     "opis": "Hotel i sklepy.",
+     "wynik": "Zegar znów chodzi. Kawa kosztuje dwadzieścia dwa złote.",
+     "ocena": 1,
+     "koszt": -1.5,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "przedsiebiorcy",
+       "delta": 0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Artyści",
+     "opis": "Kultura kosztuje.",
+     "wynik": "Pierwszy koncert przyciąga pół miasta.",
+     "ocena": 2,
+     "koszt": 1,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "mlodzi",
+       "delta": 0.4
+      }
+     ]
+    },
+    {
+     "tekst": "Sami wyremontujemy",
+     "opis": "Długo i drogo.",
+     "wynik": "Rusztowania stoją. Długo.",
+     "ocena": 1,
+     "koszt": 2.5,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "lotnisko",
+   "rodzaje": [
+    "region"
+   ],
+   "tytul": "Lotnisko bez pasażerów",
+   "tekst": "Regionalne lotnisko obsługuje cztery loty dziennie i traci pieniądze. Linia lotnicza chce dopłat.",
+   "opcje": [
+    {
+     "tekst": "Dopłacić do połączeń",
+     "opis": "Zakład o przyszłość.",
+     "wynik": "Nowe połączenie z Mediolanem. Pół samolotu.",
+     "ocena": 1,
+     "koszt": 3,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Przekształcić w bazę ratowniczą",
+     "opis": "Zaskakujący pomysł.",
+     "wynik": "Śmigłowce ratują, liczby się poprawiają.",
+     "ocena": 3,
+     "koszt": 0.8,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "zdrowie",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "tekst": "Zamknąć",
+     "opis": "Politycznie boli.",
+     "wynik": "Na pasie ktoś uczy się jeździć na rolkach.",
+     "ocena": -4,
+     "koszt": -2,
+     "relacja": -5,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "fundusz_promocji",
+   "rodzaje": [
+    "region"
+   ],
+   "tytul": "Region w reklamie",
+   "tekst": "Agencja proponuje kampanię „Tu się oddycha”. Cena: cztery miliony. Smog w regionie: znaczny.",
+   "opcje": [
+    {
+     "tekst": "Kupić",
+     "opis": "Turyści albo śmiech.",
+     "wynik": "Śmiech, a potem trochę turystów.",
+     "ocena": -1,
+     "koszt": 2,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Wydać to na czyste powietrze",
+     "opis": "Hasło stanie się prawdą.",
+     "wynik": "Za trzy lata kampania będzie uczciwa.",
+     "ocena": 3,
+     "koszt": 2,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "srodowisko",
+       "delta": -0.1
+      }
+     ]
+    },
+    {
+     "tekst": "Ogłosić konkurs dla szkół",
+     "opis": "Tanio.",
+     "wynik": "Wygrywa rysunek bobra.",
+     "ocena": 2,
+     "koszt": 0.1,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "sesja_nocna",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Absolutorium o drugiej w nocy",
+   "tekst": "Głosowanie nad absolutorium wisi na jednym głosie. Koalicjant siedzi w kuluarach i czeka na propozycję.",
+   "warunek": "koalicja",
+   "opcje": [
+    {
+     "tekst": "Zapytać, czego chce",
+     "opis": "Zwykła polityka.",
+     "wynik": "Chciał chodnika przy szkole. Będzie chodnik.",
+     "ocena": 0,
+     "koszt": 0.4,
+     "relacja": 8,
+     "skutki": []
+    },
+    {
+     "tekst": "Głosować bez niego",
+     "opis": "Ryzyko.",
+     "wynik": "Jednym głosem, ale jest.",
+     "ocena": 1,
+     "koszt": 0,
+     "relacja": -10,
+     "skutki": []
+    },
+    {
+     "tekst": "Przerwa do rana",
+     "opis": "Wszyscy są zmęczeni.",
+     "wynik": "Rano wszyscy są mądrzejsi.",
+     "ocena": 0,
+     "koszt": 0,
+     "relacja": 2,
+     "skutki": []
+    }
+   ]
+  },
+  {
+   "id": "spolka_rodzina",
+   "rodzaje": [
+    "region",
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Kuzyn w spółce miejskiej",
+   "tekst": "Lokalny portal pyta, jak krewny wiceszefa zarządu dostał pracę w spółce komunalnej. Konkursu nie było.",
+   "opcje": [
+    {
+     "tekst": "Konkurs od nowa",
+     "opis": "Krewny może wystartować.",
+     "wynik": "Wygrywa ktoś inny.",
+     "ocena": 3,
+     "koszt": 0.1,
+     "relacja": -4,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.6
+      }
+     ]
+    },
+    {
+     "tekst": "Bronić decyzji",
+     "opis": "Kompetencje się zgadzają.",
+     "wynik": "Portal ma listę czterech kolejnych nazwisk.",
+     "ocena": -4,
+     "koszt": 0,
+     "relacja": 4,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1
+      },
+      {
+       "co": "problem",
+       "id": "zaufanie_panstwa",
+       "delta": 0.2
+      }
+     ]
+    },
+    {
+     "tekst": "Jawny rejestr zatrudnienia",
+     "opis": "Raz a dobrze.",
+     "wynik": "Rejestr czyta całe miasto.",
+     "ocena": 3,
+     "koszt": 0.1,
+     "relacja": -6,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "frakcje",
+       "kto": "gracz",
+       "id": "samorzadowcy",
+       "delta": -3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "festyn_deszcz",
+   "rodzaje": [
+    "powiat",
+    "miasto"
+   ],
+   "tytul": "Festyn i czarne chmury",
+   "tekst": "Prognoza zapowiada burzę. Na scenie ma zagrać gwiazda, a na polu stoi już osiem tysięcy osób.",
+   "opcje": [
+    {
+     "tekst": "Odwołać",
+     "opis": "Gwiazda i tak bierze pieniądze.",
+     "wynik": "Burza przychodzi o 20:15. Nikomu nic się nie stało.",
+     "ocena": 2,
+     "koszt": 0.6,
+     "relacja": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.3
+      }
+     ]
+    },
+    {
+     "tekst": "Grać",
+     "opis": "Może przejdzie bokiem.",
+     "wynik": "Przeszło bokiem. O kilometr.",
+     "ocena": 1,
+     "koszt": 0.6,
+     "relacja": 0,
+     "skutki": []
+    },
+    {
+     "tekst": "Przenieść do hali",
+     "opis": "Pomieści połowę.",
+     "wynik": "Druga połowa śpiewa na parkingu.",
+     "ocena": 1,
+     "koszt": 0.8,
+     "relacja": 0,
+     "skutki": []
+    }
+   ]
   }
  ]
 }

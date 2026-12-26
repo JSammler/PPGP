@@ -1,4 +1,6 @@
 /** Sprawy parlamentu i rządu, w których decyduje lider. Każda ma termin i rozsądny wybór domyślny: brak odpowiedzi nie psuje gry. */
+import { rozstrzygnijFrakcje } from './frakcje.ts';
+import { podziel } from './kadencja.ts';
 import { rozstrzygnijSad } from './sady.ts';
 import { rozstrzygnijTrybunal } from './trybunal.ts';
 import { przyjmijZadania, zaprosDoRzadu } from './koalicja.ts';
@@ -154,6 +156,12 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
   const tekst = (k: string): string => String(x.dane[k]);
   switch (x.typ) {
     case 'sedzia': case 'wyrok': return rozstrzygnijTrybunal(w, s, x, opcja);
+    case 'frakcja': {
+      const o = rozstrzygnijFrakcje(w, s, x, opcja);
+      const f = ja.frakcje.find((y) => y.id === x.dane['frakcja']);
+      if (o.ok && 'rozlam' in o && o.rozlam && f) podziel(w, s, ja, o.rozlam, f);
+      return o;
+    }
     case 'sad': return rozstrzygnijSad(w, s, x, opcja);
     case 'unia': return rozstrzygnijUnie(w, s, x, opcja);
     case 'gwiazda': return rozstrzygnijGwiazde(w, s, x, opcja);

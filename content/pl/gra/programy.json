@@ -4629,5 +4629,4406 @@
   ],
   "tryb": "ustawa",
   "ue": true
+ },
+ {
+  "id": "kredyt_staly",
+  "problem": "mieszkania",
+  "nazwa": "Kredyty o stałej racie",
+  "opis": "Banki muszą proponować stałą ratę na cały okres. Kredyt jest droższy, ale przewidywalny.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 60,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kawalerka_metraz",
+  "problem": "mieszkania",
+  "nazwa": "Najmniejsze mieszkanie: 25 metrów",
+  "opis": "Koniec z klitkami sprzedawanymi jako lokale usługowe.",
+  "kosztMld": 0,
+  "opoznienie": 6,
+  "czas": 60,
+  "efekt": -1,
+  "os": "gospodarka",
+  "kierunek": 2.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": 1.5
+   },
+   {
+    "co": "problem",
+    "id": "mieszkania",
+    "delta": 0.8,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "ulga_remont",
+  "problem": "mieszkania",
+  "nazwa": "Ulga na remont",
+  "opis": "Część kosztów remontu wraca w podatku. Najwięcej zyskują właściciele domów.",
+  "kosztMld": 2.5,
+  "opoznienie": 6,
+  "czas": 40,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 4.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "biura_na_mieszkania",
+  "problem": "mieszkania",
+  "nazwa": "Biura na mieszkania",
+  "opis": "Puste biurowce wolno szybko przerobić na lokale.",
+  "kosztMld": 0.2,
+  "opoznienie": 14,
+  "czas": 80,
+  "efekt": -2.5,
+  "os": "gospodarka",
+  "kierunek": 5.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 2
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "jawne_ceny_lokali",
+  "problem": "mieszkania",
+  "nazwa": "Jawne ceny transakcyjne",
+  "opis": "Każdy sprawdzi w sieci, za ile naprawdę sprzedano mieszkanie obok.",
+  "kosztMld": 0.1,
+  "opoznienie": 5,
+  "czas": 60,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "fundusz_wklad",
+  "problem": "mieszkania",
+  "nazwa": "Państwo gwarantuje wkład własny",
+  "opis": "Kupisz bez oszczędności. Popyt rośnie szybciej niż liczba mieszkań.",
+  "kosztMld": 1.2,
+  "opoznienie": 4,
+  "czas": 26,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 3.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 3
+   },
+   {
+    "co": "problem",
+    "id": "mieszkania",
+    "delta": 4,
+    "opoznienie": 26
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "limit_fundusze",
+  "problem": "mieszkania",
+  "nazwa": "Limit mieszkań dla funduszy",
+  "opis": "Fundusz inwestycyjny nie kupi całego bloku.",
+  "kosztMld": 0,
+  "opoznienie": 6,
+  "czas": 60,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 2.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "drewniane_domy",
+  "problem": "mieszkania",
+  "nazwa": "Domy z drewna i prefabrykatów",
+  "opis": "Nowe normy pozwalają budować szybciej i taniej.",
+  "kosztMld": 0.3,
+  "opoznienie": 20,
+  "czas": 90,
+  "efekt": -2,
+  "os": "klimat",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   },
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -0.5,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "winda_dla_seniora",
+  "problem": "mieszkania",
+  "nazwa": "Winda do każdego bloku",
+  "opis": "Dopłaty do wind w czteropiętrowych blokach.",
+  "kosztMld": 1.8,
+  "opoznienie": 14,
+  "czas": 80,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 4
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "zamiana_mieszkan",
+  "problem": "mieszkania",
+  "nazwa": "Bank zamiany mieszkań",
+  "opis": "Senior przenosi się do mniejszego lokalu bez podatku i kosztów, a rodzina do większego.",
+  "kosztMld": 0.4,
+  "opoznienie": 10,
+  "czas": 70,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 3.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "plany_dla_gmin",
+  "problem": "mieszkania",
+  "nazwa": "Pieniądze na plany miejscowe",
+  "opis": "Państwo płaci za plany zagospodarowania, żeby osiedla nie rosły w polu.",
+  "kosztMld": 0.6,
+  "opoznienie": 20,
+  "czas": 100,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "transport",
+    "delta": -0.8,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "dentysta_szkola",
+  "problem": "zdrowie",
+  "nazwa": "Dentysta w każdej szkole",
+  "opis": "Przegląd dwa razy w roku i leczenie na miejscu.",
+  "kosztMld": 1.4,
+  "opoznienie": 12,
+  "czas": 70,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 2.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 3
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "badania_40",
+  "problem": "zdrowie",
+  "nazwa": "Bilans zdrowia po czterdziestce",
+  "opis": "Pracodawca daje dzień wolny na bezpłatne badania.",
+  "kosztMld": 1.6,
+  "opoznienie": 14,
+  "czas": 80,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "szpital_ranking",
+  "problem": "zdrowie",
+  "nazwa": "Jawne wyniki leczenia szpitali",
+  "opis": "Pacjent sprawdzi, gdzie po operacji jest najmniej powikłań.",
+  "kosztMld": 0.2,
+  "opoznienie": 16,
+  "czas": 90,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 4.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -1
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "lekarz_kontrakt",
+  "problem": "zdrowie",
+  "nazwa": "Lekarz: albo państwo, albo prywatnie",
+  "opis": "Koniec łączenia pracy w publicznym szpitalu z prywatnym gabinetem.",
+  "kosztMld": 3.5,
+  "opoznienie": 10,
+  "czas": 60,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 1.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -2
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1.5
+   },
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": 1.5,
+    "opoznienie": 8
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "leki_senior_dziecko",
+  "problem": "zdrowie",
+  "nazwa": "Tańsze leki dla przewlekle chorych",
+  "opis": "Stała, niska opłata za lek stosowany codziennie.",
+  "kosztMld": 3,
+  "opoznienie": 4,
+  "czas": 40,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 2.5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 3.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "alkohol_noc",
+  "problem": "zdrowie",
+  "nazwa": "Zakaz sprzedaży alkoholu nocą",
+  "opis": "Od 22:00 do 6:00 w całym kraju.",
+  "kosztMld": 0.1,
+  "opoznienie": 3,
+  "czas": 60,
+  "efekt": -1.2,
+  "os": "swiatopoglad",
+  "kierunek": 4.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -2
+   },
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1
+   },
+   {
+    "co": "problem",
+    "id": "bezpieczenstwo_wew",
+    "delta": -1.5,
+    "opoznienie": 6
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "papierosy_jednorazowe",
+  "problem": "zdrowie",
+  "nazwa": "Koniec jednorazowych e-papierosów",
+  "opis": "Zakaz sprzedaży kolorowych jednorazówek.",
+  "kosztMld": 0.3,
+  "opoznienie": 4,
+  "czas": 60,
+  "efekt": -1,
+  "os": "swiatopoglad",
+  "kierunek": 3.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "pielegniarki_norma",
+  "problem": "zdrowie",
+  "nazwa": "Norma: jedna pielęgniarka na sześć łóżek",
+  "opis": "Bezpieczniej dla pacjentów, trudniej ułożyć grafik.",
+  "kosztMld": 4,
+  "opoznienie": 16,
+  "czas": 80,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "leczenie_bolu",
+  "problem": "zdrowie",
+  "nazwa": "Leczenie bólu bez kolejki",
+  "opis": "Poradnia leczenia bólu w każdym powiecie.",
+  "kosztMld": 1,
+  "opoznienie": 14,
+  "czas": 70,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 2.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "opieka_paliatywna",
+  "problem": "zdrowie",
+  "nazwa": "Hospicjum bez limitów",
+  "opis": "Pełne finansowanie opieki nad umierającymi, w domu i w ośrodku.",
+  "kosztMld": 1.5,
+  "opoznienie": 8,
+  "czas": 70,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 2.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": 2
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "porod_standard",
+  "problem": "zdrowie",
+  "nazwa": "Bezpieczny poród w każdym powiecie",
+  "opis": "Znieczulenie, położna i karetka w zasięgu 40 minut.",
+  "kosztMld": 1.3,
+  "opoznienie": 14,
+  "czas": 70,
+  "efekt": -1.5,
+  "os": "swiatopoglad",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2.5
+   },
+   {
+    "co": "problem",
+    "id": "demografia",
+    "delta": -0.8,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "lekarze_zagranica",
+  "problem": "zdrowie",
+  "nazwa": "Szybkie uznawanie dyplomów lekarzy",
+  "opis": "Specjaliści z zagranicy pracują po trzech miesiącach pod nadzorem.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 70,
+  "efekt": -2.5,
+  "os": "migracja",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -1.5
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "paragon_porownanie",
+  "problem": "ceny",
+  "nazwa": "Porównywarka cen wszystkich sklepów",
+  "opis": "Duże sieci muszą publikować ceny codziennie.",
+  "kosztMld": 0.1,
+  "opoznienie": 6,
+  "czas": 60,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "rezerwy_zywnosci",
+  "problem": "ceny",
+  "nazwa": "Państwowe zapasy zboża i cukru",
+  "opis": "Skup przy niskiej cenie, sprzedaż przy wysokiej.",
+  "kosztMld": 1.2,
+  "opoznienie": 10,
+  "czas": 70,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "vat_ksiazki_dzieci",
+  "problem": "ceny",
+  "nazwa": "Zerowy VAT na rzeczy dla dzieci",
+  "opis": "Ubranka, pieluchy i podręczniki bez podatku.",
+  "kosztMld": 2.2,
+  "opoznienie": 2,
+  "czas": 40,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 4
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "taryfa_nocna",
+  "problem": "ceny",
+  "nazwa": "Tańszy prąd, gdy wieje",
+  "opis": "Cena prądu zależy od pory dnia i pogody.",
+  "kosztMld": 0.2,
+  "opoznienie": 14,
+  "czas": 80,
+  "efekt": -2,
+  "os": "klimat",
+  "kierunek": 2.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": -1
+   },
+   {
+    "co": "problem",
+    "id": "energia",
+    "delta": -1.5,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "mrozenie_czynszow_komunalnych",
+  "problem": "ceny",
+  "nazwa": "Zamrożenie opłat komunalnych",
+  "opis": "Woda, śmieci i ogrzewanie bez podwyżek przez dwa lata.",
+  "kosztMld": 3,
+  "opoznienie": 2,
+  "czas": 26,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 2.1,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": 2
+   },
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": 2,
+    "opoznienie": 60
+   }
+  ],
+  "tryb": "rozporzadzenie"
+ },
+ {
+  "id": "niezalezny_bank",
+  "problem": "ceny",
+  "nazwa": "Mocniejsza niezależność banku centralnego",
+  "opis": "Politycy w zarządzie banku najwcześniej pięć lat po odejściu z polityki.",
+  "kosztMld": 0,
+  "opoznienie": 10,
+  "czas": 90,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 5.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 2
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -1,
+    "opoznienie": 12
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "abonamenty",
+  "problem": "ceny",
+  "nazwa": "Rezygnacja jednym kliknięciem",
+  "opis": "Abonament wypowiesz tak łatwo, jak go kupujesz.",
+  "kosztMld": 0,
+  "opoznienie": 4,
+  "czas": 60,
+  "efekt": -0.8,
+  "os": "gospodarka",
+  "kierunek": 2.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "ryczalt_paragon",
+  "problem": "ceny",
+  "nazwa": "Zakaz ukrytego zmniejszania opakowań",
+  "opis": "Mniejsza paczka w tej samej cenie musi mieć napis na froncie.",
+  "kosztMld": 0,
+  "opoznienie": 4,
+  "czas": 60,
+  "efekt": -0.7,
+  "os": "gospodarka",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "uwolnienie_zawodow",
+  "problem": "ceny",
+  "nazwa": "Otwarcie zamkniętych zawodów",
+  "opis": "Łatwiejszy dostęp do zawodu notariusza, komornika i geodety. Usługi tanieją.",
+  "kosztMld": 0,
+  "opoznienie": 14,
+  "czas": 90,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "urlop_35",
+  "problem": "praca",
+  "nazwa": "Trzydzieści pięć dni urlopu",
+  "opis": "Dla wszystkich na etacie, niezależnie od stażu.",
+  "kosztMld": 1.5,
+  "opoznienie": 5,
+  "czas": 60,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 1.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -3
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "zasilek_wyzszy",
+  "problem": "praca",
+  "nazwa": "Wyższy zasiłek, ale krótszy",
+  "opis": "Więcej pieniędzy przez pierwsze trzy miesiące szukania pracy.",
+  "kosztMld": 1.4,
+  "opoznienie": 5,
+  "czas": 60,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "jawne_pensje",
+  "problem": "praca",
+  "nazwa": "Jawne widełki płac w ogłoszeniach",
+  "opis": "Oferta pracy bez kwoty jest nieważna.",
+  "kosztMld": 0,
+  "opoznienie": 5,
+  "czas": 70,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 2.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "platformy_etat",
+  "problem": "praca",
+  "nazwa": "Umowy dla kurierów i kierowców z aplikacji",
+  "opis": "Platforma staje się pracodawcą.",
+  "kosztMld": 0,
+  "opoznienie": 8,
+  "czas": 70,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   },
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": 0.5,
+    "opoznienie": 10
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "ulga_60plus",
+  "problem": "praca",
+  "nazwa": "Bez składek po sześćdziesiątce",
+  "opis": "Firma zatrudniająca seniora nie płaci za niego składek.",
+  "kosztMld": 2,
+  "opoznienie": 6,
+  "czas": 60,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 5.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 2
+   },
+   {
+    "co": "problem",
+    "id": "demografia",
+    "delta": -0.8,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "staz_dla_mlodych",
+  "problem": "praca",
+  "nazwa": "Gwarancja pierwszej pracy",
+  "opis": "Każda osoba do 25. roku życia dostaje ofertę pracy, stażu albo nauki.",
+  "kosztMld": 2.4,
+  "opoznienie": 10,
+  "czas": 70,
+  "efekt": -2.5,
+  "os": "gospodarka",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 3.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "praca_upal",
+  "problem": "praca",
+  "nazwa": "Przerwa w pracy przy upale",
+  "opis": "Powyżej 32 stopni krótszy dzień na budowach i w halach.",
+  "kosztMld": 0.2,
+  "opoznienie": 4,
+  "czas": 60,
+  "efekt": -1,
+  "os": "gospodarka",
+  "kierunek": 2.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "rozporzadzenie"
+ },
+ {
+  "id": "mala_firma_prosto",
+  "problem": "praca",
+  "nazwa": "Jeden przelew zamiast sześciu",
+  "opis": "Mała firma płaci wszystkie podatki i składki jednym przelewem.",
+  "kosztMld": 0.5,
+  "opoznienie": 14,
+  "czas": 90,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 5.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 4
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "inspekcja_zeby",
+  "problem": "praca",
+  "nazwa": "Inspekcja pracy z prawem do zmiany umowy",
+  "opis": "Inspektor na miejscu zamienia fikcyjne zlecenie w etat.",
+  "kosztMld": 0.2,
+  "opoznienie": 6,
+  "czas": 70,
+  "efekt": -1.8,
+  "os": "gospodarka",
+  "kierunek": 2.1,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -2
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "strefy_aktywnosci",
+  "problem": "praca",
+  "nazwa": "Ulgi dla firm w miastach tracących mieszkańców",
+  "opis": "Podatki niższe o połowę tam, skąd wyjeżdżają młodzi.",
+  "kosztMld": 1.8,
+  "opoznienie": 14,
+  "czas": 90,
+  "efekt": -2.5,
+  "os": "gospodarka",
+  "kierunek": 4.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 3.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "dni_zdrowia",
+  "problem": "praca",
+  "nazwa": "Dni wolne na zdrowie",
+  "opis": "Dwa dni w miesiącu przy bolesnych dolegliwościach, bez tłumaczenia się szefowi.",
+  "kosztMld": 0.9,
+  "opoznienie": 5,
+  "czas": 60,
+  "efekt": -1,
+  "os": "swiatopoglad",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "konto_dziecka",
+  "problem": "demografia",
+  "nazwa": "Konto oszczędnościowe dla każdego dziecka",
+  "opis": "Państwo dokłada co miesiąc, a pełnoletnia osoba wypłaca całość.",
+  "kosztMld": 4.5,
+  "opoznienie": 8,
+  "czas": 80,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 3.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 3.5
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 0.5,
+    "opoznienie": 20
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "wczasy_pod_grusza",
+  "problem": "demografia",
+  "nazwa": "Turnus dla rodzin z dziećmi",
+  "opis": "Tydzień wakacji w polskich ośrodkach za symboliczną opłatę.",
+  "kosztMld": 1.6,
+  "opoznienie": 8,
+  "czas": 50,
+  "efekt": -1.2,
+  "os": "gospodarka",
+  "kierunek": 2.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "bezplatne_leczenie_nieplodnosci",
+  "problem": "demografia",
+  "nazwa": "Pełna diagnostyka niepłodności",
+  "opis": "Badania i leczenie bez kolejki.",
+  "kosztMld": 0.8,
+  "opoznienie": 12,
+  "czas": 90,
+  "efekt": -2,
+  "os": "swiatopoglad",
+  "kierunek": 3.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "emerytura_matek",
+  "problem": "demografia",
+  "nazwa": "Dodatek emerytalny za wychowanie dzieci",
+  "opis": "Za każde wychowane dziecko stała kwota do emerytury.",
+  "kosztMld": 6,
+  "opoznienie": 4,
+  "czas": 80,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 3.5
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kluby_seniora",
+  "problem": "demografia",
+  "nazwa": "Klub seniora w każdej dzielnicy",
+  "opis": "Obiad, gimnastyka i ktoś, kto zapyta, co słychać.",
+  "kosztMld": 1.1,
+  "opoznienie": 10,
+  "czas": 70,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 3.5
+   },
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": -0.7,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "asystent_rodziny",
+  "problem": "demografia",
+  "nazwa": "Pomoc przy niemowlęciu",
+  "opis": "Położna i opiekunka przez pierwsze sześć tygodni.",
+  "kosztMld": 1.2,
+  "opoznienie": 12,
+  "czas": 80,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 2.5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 3
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "emerytura_elastyczna",
+  "problem": "demografia",
+  "nazwa": "Emerytura na pół etatu",
+  "opis": "Połowa świadczenia i połowa pensji zamiast nagłego końca pracy.",
+  "kosztMld": 0.7,
+  "opoznienie": 10,
+  "czas": 80,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 4.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": -1,
+    "opoznienie": 20
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kredyt_za_dziecko",
+  "problem": "demografia",
+  "nazwa": "Umorzenie części kredytu za każde dziecko",
+  "opis": "Bank dostaje zwrot od państwa.",
+  "kosztMld": 5,
+  "opoznienie": 6,
+  "czas": 90,
+  "efekt": -3.5,
+  "os": "gospodarka",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": -2.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "male_szkoly",
+  "problem": "demografia",
+  "nazwa": "Tarcza dla małych szkół",
+  "opis": "Państwo dopłaca, żeby szkoła w małej miejscowości mogła zostać.",
+  "kosztMld": 1.5,
+  "opoznienie": 6,
+  "czas": 70,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 3.5
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": -0.7,
+    "opoznienie": 20
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "wigilia_wolna_wielki_piatek",
+  "problem": "demografia",
+  "nazwa": "Wielki Piątek dniem wolnym",
+  "opis": "Jeden dzień więcej z rodziną.",
+  "kosztMld": 0.8,
+  "opoznienie": 2,
+  "czas": 40,
+  "efekt": -0.6,
+  "os": "swiatopoglad",
+  "kierunek": 5.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "matura_projekt",
+  "problem": "edukacja",
+  "nazwa": "Matura z projektem",
+  "opis": "Część punktów za pracę badawczą zamiast testu.",
+  "kosztMld": 0.3,
+  "opoznienie": 26,
+  "czas": 100,
+  "efekt": -1.5,
+  "os": "swiatopoglad",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "obiad_szkola",
+  "problem": "edukacja",
+  "nazwa": "Ciepły obiad dla każdego ucznia",
+  "opis": "Bez zaświadczeń i bez wstydu.",
+  "kosztMld": 5,
+  "opoznienie": 10,
+  "czas": 70,
+  "efekt": -2.5,
+  "os": "gospodarka",
+  "kierunek": 1.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 4
+   },
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": -0.8,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "telefony_zakaz",
+  "problem": "edukacja",
+  "nazwa": "Szkoła bez telefonów",
+  "opis": "Telefony w szafkach do ostatniego dzwonka.",
+  "kosztMld": 0.1,
+  "opoznienie": 4,
+  "czas": 70,
+  "efekt": -1.8,
+  "os": "swiatopoglad",
+  "kierunek": 4.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "klasy_18",
+  "problem": "edukacja",
+  "nazwa": "Najwyżej osiemnaście osób w klasie",
+  "opis": "Więcej uwagi dla dziecka, więcej etatów.",
+  "kosztMld": 6,
+  "opoznienie": 26,
+  "czas": 100,
+  "efekt": -4,
+  "os": "gospodarka",
+  "kierunek": 2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 2.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "asystenci_uczen",
+  "problem": "edukacja",
+  "nazwa": "Asystent dla ucznia z niepełnosprawnością",
+  "opis": "Prawo zapisane w ustawie, a nie w łasce szkoły.",
+  "kosztMld": 1.8,
+  "opoznienie": 10,
+  "czas": 80,
+  "efekt": -2,
+  "os": "swiatopoglad",
+  "kierunek": 2.5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 3
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "stypendia_dojazd",
+  "problem": "edukacja",
+  "nazwa": "Darmowy dojazd i internat dla ucznia",
+  "opis": "Dobra szkoła nie zależy od adresu.",
+  "kosztMld": 1.4,
+  "opoznienie": 8,
+  "czas": 70,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 2.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "nauczyciel_kariera",
+  "problem": "edukacja",
+  "nazwa": "Premia za wyniki w nauczaniu",
+  "opis": "Najlepsi zarabiają więcej. Spór o to, jak to zmierzyć, dopiero się zacznie.",
+  "kosztMld": 1.5,
+  "opoznienie": 14,
+  "czas": 90,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 5.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -2.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "finanse_szkola",
+  "problem": "edukacja",
+  "nazwa": "Lekcje o pieniądzach i prawie",
+  "opis": "Podatki, umowy i kredyty od siódmej klasy.",
+  "kosztMld": 0.2,
+  "opoznienie": 26,
+  "czas": 100,
+  "efekt": -1,
+  "os": "gospodarka",
+  "kierunek": 4.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "etyka_religia",
+  "problem": "edukacja",
+  "nazwa": "Etyka albo religia do wyboru, obowiązkowo",
+  "opis": "Uczeń wybiera jeden z dwóch przedmiotów.",
+  "kosztMld": 0.5,
+  "opoznienie": 16,
+  "czas": 90,
+  "efekt": -0.7,
+  "os": "swiatopoglad",
+  "kierunek": 5.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -2
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "przedszkole_noca",
+  "problem": "edukacja",
+  "nazwa": "Przedszkola czynne do dwudziestej",
+  "opis": "Dla rodziców pracujących na zmiany.",
+  "kosztMld": 1.2,
+  "opoznienie": 10,
+  "czas": 60,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 2
+   },
+   {
+    "co": "problem",
+    "id": "demografia",
+    "delta": -0.8,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "uczelnie_laczenie",
+  "problem": "edukacja",
+  "nazwa": "Łączenie uczelni w wielkie ośrodki",
+  "opis": "Mniej rektorów, więcej laboratoriów.",
+  "kosztMld": 0.5,
+  "opoznienie": 30,
+  "czas": 110,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 4.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -2.5
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -1
+   },
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -1,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "granty_powroty",
+  "problem": "edukacja",
+  "nazwa": "Granty na powrót naukowców",
+  "opis": "Laboratorium i pensja jak na Zachodzie, na pięć lat.",
+  "kosztMld": 0.9,
+  "opoznienie": 14,
+  "czas": 100,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -2,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kamery_mundur",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Kamery na mundurach",
+  "opis": "Każda interwencja jest nagrana. To chroni obie strony.",
+  "kosztMld": 0.4,
+  "opoznienie": 10,
+  "czas": 70,
+  "efekt": -1.5,
+  "os": "swiatopoglad",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": -1
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -1.5,
+    "opoznienie": 14
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "dozywocie_bez",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Bezwzględne dożywocie",
+  "opis": "Bez prawa do zwolnienia za najcięższe zbrodnie.",
+  "kosztMld": 0.1,
+  "opoznienie": 4,
+  "czas": 80,
+  "efekt": -1.2,
+  "os": "swiatopoglad",
+  "kierunek": 6.1,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "wiezienie_praca",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Praca więźniów",
+  "opis": "Każdy zdrowy skazany pracuje i spłaca ofiary.",
+  "kosztMld": 0.2,
+  "opoznienie": 12,
+  "czas": 80,
+  "efekt": -1.5,
+  "os": "swiatopoglad",
+  "kierunek": 5.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 0.7
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "dozor_elektroniczny",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Bransoletka zamiast celi",
+  "opis": "Kara w domu za lekkie przestępstwa.",
+  "kosztMld": -0.3,
+  "opoznienie": 8,
+  "czas": 70,
+  "efekt": -1,
+  "os": "swiatopoglad",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": -0.7
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": -0.3,
+    "opoznienie": 20
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "oszustwa_seniorzy",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Bank zatrzyma podejrzany przelew",
+  "opis": "Doba namysłu przy dużym przelewie seniora.",
+  "kosztMld": 0.1,
+  "opoznienie": 4,
+  "czas": 60,
+  "efekt": -1.8,
+  "os": "gospodarka",
+  "kierunek": 2.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "komisariaty_powrot",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Powrót małych komisariatów",
+  "opis": "Posterunek w każdej większej miejscowości.",
+  "kosztMld": 1.6,
+  "opoznienie": 14,
+  "czas": 80,
+  "efekt": -2.5,
+  "os": "swiatopoglad",
+  "kierunek": 5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kibole",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Imienne bilety na mecze",
+  "opis": "Zakaz stadionowy działa w całym kraju od razu.",
+  "kosztMld": 0.1,
+  "opoznienie": 5,
+  "czas": 60,
+  "efekt": -1,
+  "os": "swiatopoglad",
+  "kierunek": 5.1,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -1
+   },
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "psy_rasy",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Kurs i chip dla właściciela psa",
+  "opis": "Obowiązkowe szkolenie przy dużych i silnych psach.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 70,
+  "efekt": -0.7,
+  "os": "swiatopoglad",
+  "kierunek": 3.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -1.5
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "przemoc_szybka",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Sprawca wychodzi, ofiara zostaje",
+  "opis": "Policja od razu usuwa sprawcę przemocy z mieszkania na trzy miesiące.",
+  "kosztMld": 0.1,
+  "opoznienie": 3,
+  "czas": 70,
+  "efekt": -1.8,
+  "os": "swiatopoglad",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 0.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "schrony_bloki",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Schron w każdym nowym budynku",
+  "opis": "Mieszkania drożeją, ale jest gdzie zejść.",
+  "kosztMld": 0.4,
+  "opoznienie": 26,
+  "czas": 110,
+  "efekt": -1.5,
+  "os": "ukraina",
+  "kierunek": 2.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "mieszkania",
+    "delta": 1.2,
+    "opoznienie": 20
+   },
+   {
+    "co": "problem",
+    "id": "obronnosc",
+    "delta": -1.5,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "immunitet_kierownica",
+  "problem": "bezpieczenstwo_wew",
+  "nazwa": "Koniec immunitetu za kierownicą",
+  "opis": "Pijany polityk odpowiada jak każdy.",
+  "kosztMld": 0,
+  "opoznienie": 3,
+  "czas": 80,
+  "efekt": -0.8,
+  "os": "swiatopoglad",
+  "kierunek": 4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -2,
+    "opoznienie": 6
+   },
+   {
+    "co": "antysystem",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "karta_miejska_pobytu",
+  "problem": "migracja",
+  "nazwa": "Sprawa pobytu załatwiona w 60 dni",
+  "opis": "Więcej urzędników i jeden formularz.",
+  "kosztMld": 0.4,
+  "opoznienie": 8,
+  "czas": 70,
+  "efekt": -2,
+  "os": "migracja",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kaucja_pracodawca",
+  "problem": "migracja",
+  "nazwa": "Pracodawca odpowiada za pracownika",
+  "opis": "Firma sprowadzająca ludzi płaci kaucję i zapewnia mieszkanie.",
+  "kosztMld": 0,
+  "opoznienie": 6,
+  "czas": 70,
+  "efekt": -2,
+  "os": "migracja",
+  "kierunek": 4.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -2
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "osrodki_za_granica",
+  "problem": "migracja",
+  "nazwa": "Ośrodki azylowe poza krajem",
+  "opis": "Wnioski rozpatrywane w państwie trzecim. Prawnicy mają wątpliwości.",
+  "kosztMld": 1.5,
+  "opoznienie": 14,
+  "czas": 80,
+  "efekt": -2.5,
+  "os": "migracja",
+  "kierunek": 6.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -1.5
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "nauczyciel_polskiego",
+  "problem": "migracja",
+  "nazwa": "Klasy powitalne w szkołach",
+  "opis": "Dziecko cudzoziemca uczy się języka przez pół roku w małej grupie.",
+  "kosztMld": 0.7,
+  "opoznienie": 8,
+  "czas": 70,
+  "efekt": -1.8,
+  "os": "migracja",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 1
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": -1,
+    "opoznienie": 20
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "egzamin_obywatelstwo",
+  "problem": "migracja",
+  "nazwa": "Trudniejszy egzamin na obywatelstwo",
+  "opis": "Dziesięć lat pobytu, język, historia i przysięga.",
+  "kosztMld": 0,
+  "opoznienie": 5,
+  "czas": 80,
+  "efekt": -1,
+  "os": "migracja",
+  "kierunek": 5.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "przemytnicy",
+  "problem": "migracja",
+  "nazwa": "Surowe kary dla przemytników ludzi",
+  "opis": "Do dwudziestu lat i przepadek majątku.",
+  "kosztMld": 0.1,
+  "opoznienie": 3,
+  "czas": 80,
+  "efekt": -1.5,
+  "os": "migracja",
+  "kierunek": 5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "powrot_dobrowolny",
+  "problem": "migracja",
+  "nazwa": "Pieniądze na dobrowolny powrót",
+  "opis": "Bilet i pomoc na start w kraju pochodzenia.",
+  "kosztMld": 0.3,
+  "opoznienie": 6,
+  "czas": 60,
+  "efekt": -1.5,
+  "os": "migracja",
+  "kierunek": 4.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 0.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "glosowanie_lokalne_cudzoziemcy",
+  "problem": "migracja",
+  "nazwa": "Głos w wyborach lokalnych po pięciu latach",
+  "opis": "Kto tu mieszka i płaci podatki, wybiera radę.",
+  "kosztMld": 0,
+  "opoznienie": 10,
+  "czas": 90,
+  "efekt": -0.8,
+  "os": "migracja",
+  "kierunek": 1.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": -2
+   },
+   {
+    "co": "polaryzacja",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "bariera_elektroniczna",
+  "problem": "migracja",
+  "nazwa": "Czujniki na całej granicy",
+  "opis": "Kamery i drony od morza do gór.",
+  "kosztMld": 1.2,
+  "opoznienie": 16,
+  "czas": 100,
+  "efekt": -2.5,
+  "os": "migracja",
+  "kierunek": 5.5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 2.5
+   },
+   {
+    "co": "problem",
+    "id": "obronnosc",
+    "delta": -1,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kontrola_uczelni_wizy",
+  "problem": "migracja",
+  "nazwa": "Koniec wiz na fikcyjne studia",
+  "opis": "Uczelnia traci prawo do zaproszeń, jeśli studenci znikają.",
+  "kosztMld": 0,
+  "opoznienie": 5,
+  "czas": 80,
+  "efekt": -1.5,
+  "os": "migracja",
+  "kierunek": 4.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -0.7
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "weterani",
+  "problem": "obronnosc",
+  "nazwa": "Ustawa o weteranach",
+  "opis": "Leczenie, praca i szacunek po zakończeniu służby.",
+  "kosztMld": 0.8,
+  "opoznienie": 6,
+  "czas": 80,
+  "efekt": -1,
+  "os": "ukraina",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 4
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "rezerwa_urlop",
+  "problem": "obronnosc",
+  "nazwa": "Płatne ćwiczenia rezerwy",
+  "opis": "Państwo zwraca firmie koszt nieobecności.",
+  "kosztMld": 1.5,
+  "opoznienie": 10,
+  "czas": 80,
+  "efekt": -2.5,
+  "os": "ukraina",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "drony_program",
+  "problem": "obronnosc",
+  "nazwa": "Narodowy program dronów",
+  "opis": "Szkoły, warsztaty i zamówienia na sto tysięcy maszyn.",
+  "kosztMld": 3,
+  "opoznienie": 14,
+  "czas": 100,
+  "efekt": -4,
+  "os": "ukraina",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -2,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "mieszkania_wojsko",
+  "problem": "obronnosc",
+  "nazwa": "Mieszkania przy jednostkach",
+  "opis": "Żołnierz dostaje lokal bliżej służby.",
+  "kosztMld": 1.4,
+  "opoznienie": 16,
+  "czas": 90,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 4
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "wojsko_kontrola",
+  "problem": "obronnosc",
+  "nazwa": "Jawne przetargi wojskowe",
+  "opis": "Izba kontroli sprawdza każdy duży zakup przed podpisem.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 90,
+  "efekt": -1,
+  "os": "gospodarka",
+  "kierunek": 3.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": -1
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": -1,
+    "opoznienie": 20
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -1,
+    "opoznienie": 14
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "szkoly_wojskowe",
+  "problem": "obronnosc",
+  "nazwa": "Klasy wojskowe w każdym powiecie",
+  "opis": "Mundur, sport i podstawy ratownictwa.",
+  "kosztMld": 0.5,
+  "opoznienie": 18,
+  "czas": 90,
+  "efekt": -1.5,
+  "os": "swiatopoglad",
+  "kierunek": 5.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -0.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "bazy_sojusznicze",
+  "problem": "obronnosc",
+  "nazwa": "Stałe bazy sojuszników",
+  "opis": "Państwo płaci za koszary dla sprzymierzonych wojsk.",
+  "kosztMld": 2.5,
+  "opoznienie": 20,
+  "czas": 110,
+  "efekt": -4,
+  "os": "ukraina",
+  "kierunek": 1.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "amunicja_fabryka",
+  "problem": "obronnosc",
+  "nazwa": "Fabryki amunicji",
+  "opis": "Trzy nowe zakłady i dziesięcioletnie umowy.",
+  "kosztMld": 3.5,
+  "opoznienie": 26,
+  "czas": 110,
+  "efekt": -4.5,
+  "os": "ukraina",
+  "kierunek": 2.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 4
+   },
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": -1,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "mniej_wojska",
+  "problem": "obronnosc",
+  "nazwa": "Mniejszy budżet obrony, więcej na szpitale",
+  "opis": "Część zamówień wojskowych zostaje odwołana.",
+  "kosztMld": -6,
+  "opoznienie": 4,
+  "czas": 60,
+  "efekt": 5,
+  "os": "ukraina",
+  "kierunek": 5.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": -4
+   },
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": -3,
+    "opoznienie": 14
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": -1,
+    "opoznienie": 10
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kobiety_wojsko",
+  "problem": "obronnosc",
+  "nazwa": "Równa służba",
+  "opis": "Kwalifikacja wojskowa obejmuje wszystkich pełnoletnich, bez względu na płeć.",
+  "kosztMld": 0.3,
+  "opoznienie": 10,
+  "czas": 90,
+  "efekt": -1.5,
+  "os": "swiatopoglad",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -2
+   },
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "panele_publiczne",
+  "problem": "energia",
+  "nazwa": "Panele na każdym szpitalu i szkole",
+  "opis": "Budynki publiczne produkują własny prąd.",
+  "kosztMld": 1.6,
+  "opoznienie": 14,
+  "czas": 90,
+  "efekt": -2,
+  "os": "klimat",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": -0.5,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "biogaz",
+  "problem": "energia",
+  "nazwa": "Biogazownia w każdej gminie wiejskiej",
+  "opis": "Odpady z pól ogrzewają szkołę i urząd.",
+  "kosztMld": 1.4,
+  "opoznienie": 20,
+  "czas": 100,
+  "efekt": -2.5,
+  "os": "klimat",
+  "kierunek": 2.5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "wegiel_zapas",
+  "problem": "energia",
+  "nazwa": "Obowiązkowy zapas węgla",
+  "opis": "Elektrownie i ciepłownie muszą mieć opał na pół zimy.",
+  "kosztMld": 0.8,
+  "opoznienie": 5,
+  "czas": 60,
+  "efekt": -1.8,
+  "os": "klimat",
+  "kierunek": 5.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 3
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": 0.4,
+    "opoznienie": 10
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "rachunek_prosty",
+  "problem": "energia",
+  "nazwa": "Rachunek za prąd na jednej stronie",
+  "opis": "Cena, zużycie, termin. Reszta w załączniku.",
+  "kosztMld": 0,
+  "opoznienie": 4,
+  "czas": 80,
+  "efekt": -0.6,
+  "os": "gospodarka",
+  "kierunek": 3.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2.5
+   }
+  ],
+  "tryb": "rozporzadzenie"
+ },
+ {
+  "id": "morskie_wiatraki",
+  "problem": "energia",
+  "nazwa": "Druga fala wiatraków na morzu",
+  "opis": "Porty, stocznie i nowe linie przesyłowe.",
+  "kosztMld": 3,
+  "opoznienie": 36,
+  "czas": 130,
+  "efekt": -5,
+  "os": "klimat",
+  "kierunek": 1.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 2
+   },
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": -1,
+    "opoznienie": 50
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "spoldzielnie_energia",
+  "problem": "energia",
+  "nazwa": "Spółdzielnie energetyczne",
+  "opis": "Sąsiedzi wspólnie produkują i dzielą się prądem.",
+  "kosztMld": 0.6,
+  "opoznienie": 12,
+  "czas": 90,
+  "efekt": -2,
+  "os": "klimat",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "cieplo_z_kopaln",
+  "problem": "energia",
+  "nazwa": "Ciepło z zalanych kopalń",
+  "opis": "Woda z głębi ogrzewa miasta górnicze.",
+  "kosztMld": 0.9,
+  "opoznienie": 26,
+  "czas": 110,
+  "efekt": -1.8,
+  "os": "klimat",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 2
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "oszczedzanie_swiatlo",
+  "problem": "energia",
+  "nazwa": "Gaszenie reklam po północy",
+  "opis": "Ciemniej na ulicach, niższe zużycie.",
+  "kosztMld": 0,
+  "opoznienie": 2,
+  "czas": 60,
+  "efekt": -0.8,
+  "os": "klimat",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "gornicy_oslony",
+  "problem": "energia",
+  "nazwa": "Gwarancje dla górników",
+  "opis": "Praca do emerytury albo pełne szkolenie i odprawa.",
+  "kosztMld": 2.2,
+  "opoznienie": 5,
+  "czas": 80,
+  "efekt": -0.8,
+  "os": "gospodarka",
+  "kierunek": 2.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 5
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": 0.5,
+    "opoznienie": 10
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "wegiel_powrot",
+  "problem": "energia",
+  "nazwa": "Nowa kopalnia węgla",
+  "opis": "Decyzja wbrew unijnym planom klimatycznym.",
+  "kosztMld": 2.5,
+  "opoznienie": 40,
+  "czas": 120,
+  "efekt": -2,
+  "os": "klimat",
+  "kierunek": 6.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -2.5
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": 2,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "panele_bez_vat",
+  "problem": "energia",
+  "nazwa": "Zerowy VAT na panele i pompy ciepła",
+  "opis": "Taniej dla domów, drożej dla budżetu.",
+  "kosztMld": 1.5,
+  "opoznienie": 4,
+  "czas": 70,
+  "efekt": -2,
+  "os": "klimat",
+  "kierunek": 2.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "plaza_dla_wszystkich",
+  "problem": "srodowisko",
+  "nazwa": "Wolny dostęp do jezior i rzek",
+  "opis": "Koniec grodzenia brzegów.",
+  "kosztMld": 0.1,
+  "opoznienie": 5,
+  "czas": 80,
+  "efekt": -1,
+  "os": "gospodarka",
+  "kierunek": 2.5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "drzewa_miasta",
+  "problem": "srodowisko",
+  "nazwa": "Sto drzew na hektar miasta",
+  "opis": "Każda gmina sadzi i pielęgnuje, zamiast zalewać rynki betonem.",
+  "kosztMld": 0.7,
+  "opoznienie": 16,
+  "czas": 100,
+  "efekt": -2,
+  "os": "klimat",
+  "kierunek": 1.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "smrod_ustawa",
+  "problem": "srodowisko",
+  "nazwa": "Ustawa o uciążliwych zapachach",
+  "opis": "Ferma musi stać dalej od domów.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 80,
+  "efekt": -1.5,
+  "os": "klimat",
+  "kierunek": 2.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -2.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "fajerwerki",
+  "problem": "srodowisko",
+  "nazwa": "Zakaz głośnych fajerwerków",
+  "opis": "Zostają pokazy świetlne.",
+  "kosztMld": 0,
+  "opoznienie": 4,
+  "czas": 70,
+  "efekt": -0.6,
+  "os": "swiatopoglad",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "zwierzeta_kodeks",
+  "problem": "srodowisko",
+  "nazwa": "Kodeks ochrony zwierząt",
+  "opis": "Koniec łańcuchów, wyższe kary za okrucieństwo.",
+  "kosztMld": 0.3,
+  "opoznienie": 8,
+  "czas": 90,
+  "efekt": -1,
+  "os": "swiatopoglad",
+  "kierunek": 2.5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "smieci_wypalanie",
+  "problem": "srodowisko",
+  "nazwa": "Surowe kary za podpalenia odpadów",
+  "opis": "Więzienie i przepadek ciężarówek.",
+  "kosztMld": 0.1,
+  "opoznienie": 5,
+  "czas": 80,
+  "efekt": -1.8,
+  "os": "klimat",
+  "kierunek": 3.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "plastik_zakaz",
+  "problem": "srodowisko",
+  "nazwa": "Koniec plastiku w sklepach",
+  "opis": "Owoce i warzywa bez folii.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 80,
+  "efekt": -1.5,
+  "os": "klimat",
+  "kierunek": 1.9,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -2
+   },
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": 0.4,
+    "opoznienie": 6
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "fundusz_susza_miasta",
+  "problem": "srodowisko",
+  "nazwa": "Miasta gąbki",
+  "opis": "Dopłaty do zielonych dachów i zbiorników na deszcz.",
+  "kosztMld": 0.8,
+  "opoznienie": 20,
+  "czas": 110,
+  "efekt": -2.2,
+  "os": "klimat",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "koniec_kopciuchow",
+  "problem": "srodowisko",
+  "nazwa": "Ostateczny termin dla starych pieców",
+  "opis": "Po trzech latach kara zamiast upomnienia.",
+  "kosztMld": 0.5,
+  "opoznienie": 30,
+  "czas": 110,
+  "efekt": -3.5,
+  "os": "klimat",
+  "kierunek": 1.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -3
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": -1.5,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "drapiezniki",
+  "problem": "srodowisko",
+  "nazwa": "Odstrzał wilków przy wsiach",
+  "opis": "Gmina decyduje, przyrodnicy protestują.",
+  "kosztMld": 0,
+  "opoznienie": 2,
+  "czas": 60,
+  "efekt": 0.6,
+  "os": "klimat",
+  "kierunek": 5.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "baltyk",
+  "problem": "srodowisko",
+  "nazwa": "Ratunek dla Bałtyku",
+  "opis": "Wraki, nawozy i sieci widma: wspólny program z sąsiadami.",
+  "kosztMld": 0.6,
+  "opoznienie": 20,
+  "czas": 120,
+  "efekt": -2,
+  "os": "europa",
+  "kierunek": 2.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "uczciwa_cena",
+  "problem": "rolnictwo",
+  "nazwa": "Zakaz skupu poniżej kosztów",
+  "opis": "Sieć nie zapłaci rolnikowi mniej, niż kosztuje produkcja.",
+  "kosztMld": 0.2,
+  "opoznienie": 6,
+  "czas": 70,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 2.1,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 4.5
+   },
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": 0.8,
+    "opoznienie": 8
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "rolnik_mlody",
+  "problem": "rolnictwo",
+  "nazwa": "Premia dla młodych rolników",
+  "opis": "Pieniądze na start, jeśli gospodarstwo przejmie ktoś do 40. roku życia.",
+  "kosztMld": 0.9,
+  "opoznienie": 10,
+  "czas": 100,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 3.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "sprzedaz_podworko",
+  "problem": "rolnictwo",
+  "nazwa": "Sprzedaż prosto z gospodarstwa",
+  "opis": "Ser, mięso i nalewki bez stosu pozwoleń.",
+  "kosztMld": 0,
+  "opoznienie": 4,
+  "czas": 80,
+  "efekt": -1.8,
+  "os": "gospodarka",
+  "kierunek": 5.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "gmo_zakaz",
+  "problem": "rolnictwo",
+  "nazwa": "Kraj bez upraw GMO",
+  "opis": "Zakaz na stałe, zapisany w ustawie.",
+  "kosztMld": 0,
+  "opoznienie": 4,
+  "czas": 90,
+  "efekt": -0.6,
+  "os": "swiatopoglad",
+  "kierunek": 4.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 1
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "paliwo_rolnicze",
+  "problem": "rolnictwo",
+  "nazwa": "Wyższy zwrot za paliwo rolnicze",
+  "opis": "Traktory jeżdżą taniej.",
+  "kosztMld": 1.3,
+  "opoznienie": 2,
+  "czas": 50,
+  "efekt": -1.8,
+  "os": "gospodarka",
+  "kierunek": 3.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 3.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kontrola_wielkie_fermy",
+  "problem": "rolnictwo",
+  "nazwa": "Limit wielkości ferm",
+  "opis": "Koniec z nowymi fermami na sto tysięcy zwierząt.",
+  "kosztMld": 0,
+  "opoznienie": 10,
+  "czas": 90,
+  "efekt": -0.8,
+  "os": "klimat",
+  "kierunek": 2.1,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -1.5
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -1.2,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "melioracja",
+  "problem": "rolnictwo",
+  "nazwa": "Odbudowa rowów i stawów",
+  "opis": "Woda zostaje na polu.",
+  "kosztMld": 0.9,
+  "opoznienie": 18,
+  "czas": 100,
+  "efekt": -2.5,
+  "os": "klimat",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 2.5
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -1,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "emerytury_rolnikow",
+  "problem": "rolnictwo",
+  "nazwa": "Wyższe emerytury rolnicze",
+  "opis": "Minimum takie jak dla innych emerytów.",
+  "kosztMld": 3.5,
+  "opoznienie": 3,
+  "czas": 80,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "spolki_skup",
+  "problem": "rolnictwo",
+  "nazwa": "Państwowy punkt skupu w każdym powiecie",
+  "opis": "Bezpieczeństwo dla rolnika, ryzyko dla budżetu.",
+  "kosztMld": 1.6,
+  "opoznienie": 14,
+  "czas": 80,
+  "efekt": -2.2,
+  "os": "gospodarka",
+  "kierunek": 1.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 3.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "granica_zboze",
+  "problem": "rolnictwo",
+  "nazwa": "Zakaz wwozu taniego zboża",
+  "opis": "Granica zamknięta, Bruksela pisze listy.",
+  "kosztMld": 0.2,
+  "opoznienie": 1,
+  "czas": 40,
+  "efekt": -2.5,
+  "os": "ukraina",
+  "kierunek": 5.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.7
+   },
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": 0.4,
+    "opoznienie": 8
+   }
+  ],
+  "tryb": "rozporzadzenie"
+ },
+ {
+  "id": "kola_gospodyn",
+  "problem": "rolnictwo",
+  "nazwa": "Pieniądze dla kół gospodyń i straży",
+  "opis": "Remont remizy, świetlicy i kuchni.",
+  "kosztMld": 0.4,
+  "opoznienie": 4,
+  "czas": 60,
+  "efekt": -0.8,
+  "os": "swiatopoglad",
+  "kierunek": 4.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "bilet_senior_mlody",
+  "problem": "transport",
+  "nazwa": "Darmowe przejazdy dla uczniów i seniorów",
+  "opis": "Autobus i pociąg bez biletu.",
+  "kosztMld": 2.6,
+  "opoznienie": 5,
+  "czas": 70,
+  "efekt": -1.8,
+  "os": "gospodarka",
+  "kierunek": 2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 2.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "tiry_tory",
+  "problem": "transport",
+  "nazwa": "Tiry na tory",
+  "opis": "Dopłaty do przewozu ciężarówek koleją.",
+  "kosztMld": 1.5,
+  "opoznienie": 18,
+  "czas": 100,
+  "efekt": -2.5,
+  "os": "klimat",
+  "kierunek": 2.1,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.7
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -1,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "rowery_drogi",
+  "problem": "transport",
+  "nazwa": "Tysiąc kilometrów dróg rowerowych rocznie",
+  "opis": "Między wsią, szkołą i stacją.",
+  "kosztMld": 0.9,
+  "opoznienie": 14,
+  "czas": 90,
+  "efekt": -1.5,
+  "os": "klimat",
+  "kierunek": 2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "prawo_jazdy_17",
+  "problem": "transport",
+  "nazwa": "Prawo jazdy od siedemnastego roku życia",
+  "opis": "Przez pierwszy rok z doświadczonym kierowcą obok.",
+  "kosztMld": 0,
+  "opoznienie": 5,
+  "czas": 80,
+  "efekt": -0.8,
+  "os": "gospodarka",
+  "kierunek": 5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": -0.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "badania_kierowcow",
+  "problem": "transport",
+  "nazwa": "Badania kierowców po siedemdziesiątce",
+  "opis": "Co dwa lata, na koszt państwa.",
+  "kosztMld": 0.2,
+  "opoznienie": 6,
+  "czas": 80,
+  "efekt": -1,
+  "os": "swiatopoglad",
+  "kierunek": 3.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": -3.5
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "odszkodowanie_pociag",
+  "problem": "transport",
+  "nazwa": "Zwrot pieniędzy za spóźniony pociąg",
+  "opis": "Automatycznie, na konto, po trzydziestu minutach.",
+  "kosztMld": 0.3,
+  "opoznienie": 5,
+  "czas": 80,
+  "efekt": -1.2,
+  "os": "gospodarka",
+  "kierunek": 3.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kierowcy_zawodowi",
+  "problem": "transport",
+  "nazwa": "Bezpłatne kursy na kierowcę autobusu",
+  "opis": "Kto zdobędzie uprawnienia, pracuje trzy lata w gminie.",
+  "kosztMld": 0.3,
+  "opoznienie": 10,
+  "czas": 80,
+  "efekt": -1.8,
+  "os": "gospodarka",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 2
+   },
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": -0.5,
+    "opoznienie": 20
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "linie_nocne",
+  "problem": "transport",
+  "nazwa": "Nocne pociągi po Europie",
+  "opis": "Ze stolicy do Paryża i Rzymu bez samolotu.",
+  "kosztMld": 0.6,
+  "opoznienie": 14,
+  "czas": 90,
+  "efekt": -1,
+  "os": "europa",
+  "kierunek": 2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 2
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "remont_powiatowe",
+  "problem": "transport",
+  "nazwa": "Miliard na drogi powiatowe",
+  "opis": "Asfalt tam, gdzie kończy się mapa krajowa.",
+  "kosztMld": 1,
+  "opoznienie": 10,
+  "czas": 80,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 3.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 3.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "dopuszczalna_140",
+  "problem": "transport",
+  "nazwa": "Bez ograniczeń na autostradach",
+  "opis": "Zniesienie limitu na wybranych odcinkach.",
+  "kosztMld": 0,
+  "opoznienie": 2,
+  "czas": 70,
+  "efekt": 0.5,
+  "os": "gospodarka",
+  "kierunek": 6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": -1.5
+   },
+   {
+    "co": "problem",
+    "id": "bezpieczenstwo_wew",
+    "delta": 0.8,
+    "opoznienie": 6
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "elektryki_leasing",
+  "problem": "transport",
+  "nazwa": "Tani leasing auta elektrycznego",
+  "opis": "Dla osób dojeżdżających do pracy z małych miejscowości.",
+  "kosztMld": 1.4,
+  "opoznienie": 8,
+  "czas": 60,
+  "efekt": -1.5,
+  "os": "klimat",
+  "kierunek": 2.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 0.5
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -0.8,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "referendum_latwiej",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Łatwiejsze referendum",
+  "opis": "Dwieście pięćdziesiąt tysięcy podpisów wystarczy, żeby zapytać obywateli.",
+  "kosztMld": 0.3,
+  "opoznienie": 6,
+  "czas": 90,
+  "efekt": -2,
+  "os": "swiatopoglad",
+  "kierunek": 4,
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -2
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "panel_obywatelski",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Panele obywatelskie",
+  "opis": "Losowo wybrani ludzie doradzają parlamentowi.",
+  "kosztMld": 0.1,
+  "opoznienie": 10,
+  "czas": 90,
+  "efekt": -1.8,
+  "os": "swiatopoglad",
+  "kierunek": 2.7,
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "prosty_jezyk",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Ustawa o prostym języku",
+  "opis": "Pismo z urzędu musi zrozumieć ósmoklasista.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 100,
+  "efekt": -1.8,
+  "os": "gospodarka",
+  "kierunek": 3.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "nepotyzm",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Zakaz zatrudniania rodziny",
+  "opis": "Dotyczy urzędów i spółek państwa.",
+  "kosztMld": 0,
+  "opoznienie": 4,
+  "czas": 90,
+  "efekt": -2.5,
+  "os": "gospodarka",
+  "kierunek": 3.7,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   },
+   {
+    "co": "antysystem",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "majatki_rodzin",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Oświadczenia majątkowe całej rodziny",
+  "opis": "Polityk pokazuje także majątek przepisany na bliskich.",
+  "kosztMld": 0,
+  "opoznienie": 5,
+  "czas": 90,
+  "efekt": -2,
+  "os": "swiatopoglad",
+  "kierunek": 3.4,
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "biegli",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Państwowy zespół biegłych sądowych",
+  "opis": "Opinia w trzy miesiące zamiast w dwa lata.",
+  "kosztMld": 0.6,
+  "opoznienie": 14,
+  "czas": 100,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 3.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "notariusz_online",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Akt notarialny przez internet",
+  "opis": "Bez kolejek i bez dojazdu.",
+  "kosztMld": 0.1,
+  "opoznienie": 10,
+  "czas": 90,
+  "efekt": -0.8,
+  "os": "gospodarka",
+  "kierunek": 5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -0.8,
+    "opoznienie": 14
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "dekoncentracja",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Ministerstwa poza stolicą",
+  "opis": "Trzy resorty przenoszą się do mniejszych miast.",
+  "kosztMld": 1,
+  "opoznienie": 20,
+  "czas": 110,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -2.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "odszkodowanie_urzad",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Urzędnik odpowiada za błąd",
+  "opis": "Państwo szybko wypłaca odszkodowanie, a potem szuka winnego.",
+  "kosztMld": 0.4,
+  "opoznienie": 8,
+  "czas": 90,
+  "efekt": -1.8,
+  "os": "gospodarka",
+  "kierunek": 5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -2
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "archiwa",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Otwarcie archiwów",
+  "opis": "Dokumenty starsze niż trzydzieści lat dostępne dla każdego.",
+  "kosztMld": 0.1,
+  "opoznienie": 10,
+  "czas": 90,
+  "efekt": -1,
+  "os": "swiatopoglad",
+  "kierunek": 4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kampania_bez_billboardow",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Kampania bez billboardów",
+  "opis": "Zakaz plakatów i płatnych spotów, w zamian równy czas w mediach.",
+  "kosztMld": 0.2,
+  "opoznienie": 8,
+  "czas": 90,
+  "efekt": -1.2,
+  "os": "gospodarka",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -1
+   },
+   {
+    "co": "polaryzacja",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kary_falsz_wyborczy",
+  "problem": "zaufanie_panstwa",
+  "nazwa": "Szybki sąd za kłamstwo w kampanii",
+  "opis": "Wyrok w 24 godziny i sprostowanie w tym samym miejscu.",
+  "kosztMld": 0.1,
+  "opoznienie": 6,
+  "czas": 90,
+  "efekt": -1.2,
+  "os": "swiatopoglad",
+  "kierunek": 3.2,
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "wlasne_dane",
+  "problem": "technologia",
+  "nazwa": "Twoje dane, Twoja decyzja",
+  "opis": "Firma pyta o zgodę jednym zdaniem i płaci za sprzedaż danych.",
+  "kosztMld": 0,
+  "opoznienie": 10,
+  "czas": 90,
+  "efekt": -1.5,
+  "os": "swiatopoglad",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "deepfake",
+  "problem": "technologia",
+  "nazwa": "Zakaz fałszywych nagrań bez oznaczenia",
+  "opis": "Kto podrabia czyjś głos lub twarz, odpowiada karnie.",
+  "kosztMld": 0,
+  "opoznienie": 5,
+  "czas": 90,
+  "efekt": -1.8,
+  "os": "swiatopoglad",
+  "kierunek": 3.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 1.5
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -1,
+    "opoznienie": 10
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "swiatlowod_wsie",
+  "problem": "technologia",
+  "nazwa": "Światłowód do każdej wsi",
+  "opis": "Internet jak woda i prąd.",
+  "kosztMld": 1.8,
+  "opoznienie": 20,
+  "czas": 110,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 2.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 4
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "otwarte_oprogramowanie",
+  "problem": "technologia",
+  "nazwa": "Urzędy na otwartym oprogramowaniu",
+  "opis": "Mniej licencji, więcej własnych informatyków.",
+  "kosztMld": 0.3,
+  "opoznienie": 24,
+  "czas": 110,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   },
+   {
+    "co": "problem",
+    "id": "finanse",
+    "delta": -0.5,
+    "opoznienie": 40
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "polski_model",
+  "problem": "technologia",
+  "nazwa": "Publiczny polski model językowy",
+  "opis": "Uczelnie budują, firmy i szkoły korzystają.",
+  "kosztMld": 0.8,
+  "opoznienie": 18,
+  "czas": 100,
+  "efekt": -2.5,
+  "os": "europa",
+  "kierunek": 3.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "fundusz_ryzyka",
+  "problem": "technologia",
+  "nazwa": "Państwowy fundusz dla startupów",
+  "opis": "Jedna firma na dziesięć przetrwa. Oby ta właściwa.",
+  "kosztMld": 1.2,
+  "opoznienie": 18,
+  "czas": 100,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 4.2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 2
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "wiek_media",
+  "problem": "technologia",
+  "nazwa": "Media społecznościowe od szesnastego roku życia",
+  "opis": "Platforma musi sprawdzić wiek.",
+  "kosztMld": 0.1,
+  "opoznienie": 10,
+  "czas": 90,
+  "efekt": -1,
+  "os": "swiatopoglad",
+  "kierunek": 4.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 3
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -2.5
+   },
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": -1,
+    "opoznienie": 20
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "algorytm_wylacznik",
+  "problem": "technologia",
+  "nazwa": "Wyłącznik algorytmu",
+  "opis": "Każdy może oglądać treści po kolei, bez podpowiedzi maszyny.",
+  "kosztMld": 0,
+  "opoznienie": 8,
+  "czas": 90,
+  "efekt": -1,
+  "os": "swiatopoglad",
+  "kierunek": 3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   },
+   {
+    "co": "polaryzacja",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "kosmos",
+  "problem": "technologia",
+  "nazwa": "Narodowy program kosmiczny",
+  "opis": "Satelity do pogody, rolnictwa i obrony.",
+  "kosztMld": 1,
+  "opoznienie": 24,
+  "czas": 120,
+  "efekt": -2,
+  "os": "gospodarka",
+  "kierunek": 3.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1.5
+   },
+   {
+    "co": "problem",
+    "id": "obronnosc",
+    "delta": -1.5,
+    "opoznienie": 50
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "budzet_obywatela",
+  "problem": "finanse",
+  "nazwa": "Rozliczenie: na co poszły Twoje podatki",
+  "opis": "Każdy dostaje kartkę z podziałem swojego podatku.",
+  "kosztMld": 0.1,
+  "opoznienie": 8,
+  "czas": 100,
+  "efekt": -0.8,
+  "os": "gospodarka",
+  "kierunek": 4.4,
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -1.2,
+    "opoznienie": 14
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 0.7
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "podatek_spadki",
+  "problem": "finanse",
+  "nazwa": "Podatek od wielkich spadków",
+  "opis": "Powyżej dwudziestu milionów złotych, także w najbliższej rodzinie.",
+  "kosztMld": -1.5,
+  "opoznienie": 6,
+  "czas": 90,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 1.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -2.5
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "estonski_cit",
+  "problem": "finanse",
+  "nazwa": "Podatek dopiero przy wypłacie zysku",
+  "opis": "Firma, która inwestuje, nie płaci.",
+  "kosztMld": 4,
+  "opoznienie": 6,
+  "czas": 80,
+  "efekt": 1.2,
+  "os": "gospodarka",
+  "kierunek": 6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 4
+   },
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": -1.5,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "podatek_kopaliny",
+  "problem": "finanse",
+  "nazwa": "Wyższy podatek od kopalin",
+  "opis": "Miedź, srebro i gaz dokładają się do budżetu.",
+  "kosztMld": -2,
+  "opoznienie": 4,
+  "czas": 70,
+  "efekt": -1.8,
+  "os": "gospodarka",
+  "kierunek": 2.3,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": -2.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "prawo_gotowki",
+  "problem": "finanse",
+  "nazwa": "Prawo do płacenia gotówką",
+  "opis": "Każdy sklep musi przyjąć banknot.",
+  "kosztMld": 0.1,
+  "opoznienie": 3,
+  "czas": 80,
+  "efekt": 0.2,
+  "os": "swiatopoglad",
+  "kierunek": 5,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "przeglad_wydatkow",
+  "problem": "finanse",
+  "nazwa": "Wielki przegląd wydatków",
+  "opis": "Każdy program sprzed dziesięciu lat trzeba uzasadnić od nowa.",
+  "kosztMld": -4,
+  "opoznienie": 14,
+  "czas": 80,
+  "efekt": -3,
+  "os": "gospodarka",
+  "kierunek": 5.8,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": -2.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 1.5
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "podatek_luksus",
+  "problem": "finanse",
+  "nazwa": "Podatek od luksusu",
+  "opis": "Jachty, prywatne samoloty i drugie rezydencje.",
+  "kosztMld": -0.8,
+  "opoznienie": 4,
+  "czas": 80,
+  "efekt": -0.7,
+  "os": "gospodarka",
+  "kierunek": 2,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": 1.5
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "obligacje_obywatelskie",
+  "problem": "finanse",
+  "nazwa": "Obligacje obywatelskie",
+  "opis": "Państwo pożycza od ludzi, a nie od funduszy.",
+  "kosztMld": 0.6,
+  "opoznienie": 5,
+  "czas": 80,
+  "efekt": -1.5,
+  "os": "gospodarka",
+  "kierunek": 3.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 2
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "ulga_mlodzi_35",
+  "problem": "finanse",
+  "nazwa": "Zerowy PIT do trzydziestego piątego roku życia",
+  "opis": "Więcej w portfelu młodych, mniej w kasie państwa.",
+  "kosztMld": 7,
+  "opoznienie": 3,
+  "czas": 70,
+  "efekt": 2,
+  "os": "gospodarka",
+  "kierunek": 5.4,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 4.5
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": -1
+   },
+   {
+    "co": "problem",
+    "id": "demografia",
+    "delta": -0.8,
+    "opoznienie": 30
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "podatek_reklamy",
+  "problem": "finanse",
+  "nazwa": "Podatek od reklam",
+  "opis": "Duże platformy i domy mediowe płacą od przychodów z reklam.",
+  "kosztMld": -1.2,
+  "opoznienie": 4,
+  "czas": 60,
+  "efekt": -1,
+  "os": "gospodarka",
+  "kierunek": 2.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -1.5
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 0.4,
+    "opoznienie": 6
+   }
+  ],
+  "tryb": "ustawa"
+ },
+ {
+  "id": "vat_kasowy",
+  "problem": "finanse",
+  "nazwa": "Kasowy VAT dla małych firm",
+  "opis": "Podatek płacisz dopiero, gdy klient zapłaci.",
+  "kosztMld": 1,
+  "opoznienie": 4,
+  "czas": 80,
+  "efekt": 0.4,
+  "os": "gospodarka",
+  "kierunek": 5.6,
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": 3.5
+   }
+  ],
+  "tryb": "ustawa"
  }
 ]

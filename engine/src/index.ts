@@ -28,6 +28,7 @@ export * from './gra/rzad.ts';
 export * from './gra/koalicja.ts';
 export * from './gra/trybunal.ts';
 export * from './gra/sady.ts';
+export * from './gra/frakcje.ts';
 export * from './gra/sprawy.ts';
 export * from './gra/kadencja.ts';
 export * from './gra/widokParlamentu.ts';

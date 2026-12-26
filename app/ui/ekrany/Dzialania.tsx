@@ -83,6 +83,6 @@ export function Dzialania() {
     <PlanSztabu />
     <RaportSztabu tygodni={8} />
     <h2>Zlecenia ręczne</h2><p className="drobne">Nie musisz tu nic robić. Zlecaj tylko to, na czym Ci szczególnie zależy.</p>
-    {GRUPY.map(([n, opis, id]) => <section key={n} className="grupa-akcji"><h2>{n}</h2><p className="drobne">{opis}</p><div className="siatka-akcji">{id.map((x) => <KartaAkcji key={x} a={v.akcje.find((a) => a.id === x)!} />)}</div></section>)}
+    {GRUPY.map(([n, opis, id]) => <section key={n} className="grupa-akcji"><h2>{n}</h2><p className="drobne">{opis}</p><div className="siatka-akcji">{v.akcje.filter((a) => id.includes(a.id) || a.grupa === n.split(' ')[0]!.toLowerCase()).map((a) => <KartaAkcji key={a.id} a={a} />)}</div></section>)}
   </>;
 }

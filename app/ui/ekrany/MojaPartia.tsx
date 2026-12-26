@@ -19,13 +19,34 @@ function Zarzad() {
         <select aria-label={`${f.nazwa}: zmień osobę`} value="" disabled={zajete || v.faza === 'po'} onChange={(e) => void rob('zarzad', { funkcja: f.id, kto: e.target.value })}><option value="">Zmień…</option>{[...z.kandydaci].filter((k) => k.id !== f.osoba?.id).sort((a, b) => b.cechy[f.cecha] - a.cechy[f.cecha]).slice(0, 40).map((k) => <option key={k.id} value={k.id}>{k.nazwa}: {Math.round(k.cechy[f.cecha])}, lojalność {k.lojalnosc}{z.funkcje.some((q) => q.osoba?.id === k.id) ? ' (w zarządzie)' : ''}</option>)}</select></div>
     </li>)}</ul></Karta>;
 }
+/** Frakcje: ile znaczą, czego chcą i dlaczego są zadowolone albo nie. */
+function Frakcje() {
+  const { v, rob, zajete, osoba } = uzyjGry();
+  const ja = v.partie.find((p) => p.id === v.gracz)!;
+  const stan = (x: number): readonly [string, string, string] => (x < 34 ? ['▼', 'bunt blisko', 'zle'] : x < 45 ? ['▽', 'niezadowolenie', 'ryzyko'] : x < 62 ? ['•', 'spokój', 'drobne'] : ['▲', 'poparcie', 'dobrze']);
+  return <Karta tytul="Frakcje w partii" klasa="szeroka" dodatek={<Info>Frakcja to grupa ludzi z własnym liderem i postulatem. Niezadowolona obniża lojalność posłów, a poniżej 34 stawia ultimatum. Silna i wściekła potrafi odejść i założyć własną partię. W innych partiach działa to tak samo.</Info>}>
+    {!v.wnetrze.frakcje.length ? <p className="drobne">Partia jest za mała na frakcje. Pojawią się, gdy będzie w niej więcej polityków.</p> : <ul className="frakcje">{v.wnetrze.frakcje.map((f) => { const [z, n, k] = stan(f.zadowolenie); return <li key={f.id}>
+      <div><b>{f.nazwa}</b> <span className={k}>{z} {n}</span><p className="drobne">{f.opis}{f.lider && <> Na czele: <button type="button" className="lacze" onClick={() => osoba(f.lider!.id)}>{f.lider.nazwa}</button>.</>} W parlamencie: {f.wKlubie}.</p></div>
+      <dl><dt>Siła w partii</dt><dd><Pasek ile={f.sila} max={100} opis={`Siła: ${f.sila}%`} kolor={ja.kolor} /> {f.sila}%</dd><dt>Zadowolenie</dt><dd><Pasek ile={f.zadowolenie} max={100} opis={`Zadowolenie: ${f.zadowolenie} na 100`} /> {f.zadowolenie}</dd></dl>
+      <ul className="drobne powody">{f.powody.map((p) => <li key={p.tekst}><span className={p.ile > 0 ? 'dobrze' : 'zle'}>{p.ile > 0 ? '+' : ''}{p.ile}</span> {p.tekst}</li>)}</ul>
+      <div className="wiersz"><button type="button" className="maly" disabled={zajete || v.faza === 'po' || f.rozmowaZa > 0} onClick={() => void rob('frakcja', { id: f.id, co: 'rozmowa' })}>{f.rozmowaZa > 0 ? `Rozmowa za ${ile(f.rozmowaZa, TYGODNIE)}` : 'Porozmawiaj (1 dzień lidera)'}</button>
+        {f.postulat && (f.postulat.przyjety ? <span className="drobne">✓ W programie: {f.postulat.nazwa}</span> : <button type="button" className="maly" disabled={zajete || v.faza === 'po'} onClick={() => void rob('frakcja', { id: f.id, co: 'postulat' })}>Weź do programu: {f.postulat.nazwa}</button>)}</div>
+    </li>; })}</ul>}</Karta>;
+}
+function Zaplecze() {
+  const { v, rob, zajete } = uzyjGry();
+  return <Karta tytul="Zaplecze partii" dodatek={<Info>Pracuje samo, co tydzień. Rozbudowa kosztuje raz, a utrzymanie stale. Kolejny poziom można dodać po ośmiu tygodniach.</Info>}><ul className="zaplecze">{v.wnetrze.zaplecze.map((z) => <li key={z.id}>
+    <b>{z.nazwa}</b> <span aria-label={`Poziom ${z.poziom} z ${z.maks}`}>{'●'.repeat(z.poziom)}{'○'.repeat(z.maks - z.poziom)}</span><p>{z.stan}{z.tydzien > 0 && <span className="drobne"> · {liczba(z.tydzien)} zł tygodniowo</span>}</p><p className="drobne">{z.skutek}</p>
+    <div className="wiersz">{z.nastepny && <button type="button" className="maly" disabled={zajete || v.faza === 'po' || v.moja.kasa < z.koszt!} onClick={() => void rob('zaplecze', { id: z.id, o: 1 })}>{z.nastepny}: {zl(z.koszt!)}, potem {liczba(z.tydzienPo!)} zł/tydz.</button>}{z.poziom > 0 && <button type="button" className="maly" disabled={zajete || v.faza === 'po'} onClick={() => void rob('zaplecze', { id: z.id, o: -1 })}>Ogranicz</button>}</div>
+  </li>)}</ul></Karta>;
+}
 export function MojaPartia() {
   const { v, sl, rob, zajete } = uzyjGry();
   const m = v.moja;
   const ja = v.partie.find((p) => p.id === v.gracz)!;
   const [kredyt, ustawKredyt] = useState(500_000);
   const b = m.bilans;
-  const dochody: [string, number, string][] = [['Składki', b.skladki, 'Wpłaty członków.'], ['Drobne darowizny', b.darowizny, 'Rosną razem z poparciem w sondażach.'], ['Subwencja', b.subwencja, 'Za wynik w ostatnich wyborach: od 3% głosów dla partii i 6% dla koalicji.'], ['Biura i pensje', b.biura, 'Rosną razem ze strukturami i liczbą członków.'], ['Odsetki', b.odsetki, '9% rocznie od kredytu.']];
+  const dochody: [string, number, string][] = [['Składki', b.skladki, 'Wpłaty członków.'], ['Drobne darowizny', b.darowizny, 'Rosną razem z poparciem w sondażach.'], ['Subwencja', b.subwencja, 'Za wynik w ostatnich wyborach: od 3% głosów dla partii i 6% dla koalicji.'], ['Biura i pensje', b.biura, 'Rosną razem ze strukturami i liczbą członków.'], ['Zaplecze', b.zaplecze, 'Młodzieżówka, biuro prasowe i eksperci.'], ['Odsetki', b.odsetki, '9% rocznie od kredytu.']];
   const gotowe = m.listy.okregi.filter((o) => o.podpisy >= m.listy.potrzeba).length;
   return <><h1>{m.nazwa}</h1><p className="wstep">{ja.liniaNazwa}. {sl.linie.find((l) => l.id === m.linia)?.opis}.</p>
     <dl className="liczby">
@@ -44,7 +65,9 @@ export function MojaPartia() {
       <Karta tytul={`${ja.lider}, ${m.lider.wiek} l.`} dodatek={<span className="drobne">{sl.przeszlosci.find((x) => x.id === m.lider.przeszlosc)?.nazwa}</span>}>
         <Slupki opis="Cechy lidera" max={100} dane={sl.cechy.map((c) => ({ id: c, nazwa: CECHA[c]![0], kolor: 'var(--akcent)', ile: m.lider.cechy[c], tekst: String(Math.round(m.lider.cechy[c])), dymek: CECHA[c]![1] }))} />
       </Karta>
+      <Frakcje />
       <Zarzad />
+      <Zaplecze />
       <Karta tytul="Program" dodatek={<Info>Pełny punkt to stanowisko partii, pusty to przeciętny wyborca według badań. Bliżej nie zawsze znaczy lepiej: liczą się wyborcy, którzy są w Twoim zasięgu.</Info>}>
         <OsiePartii pozycje={ja.pozycje} srednia={v.spoleczenstwo.osie.map((o) => o.srednia)} kolor={ja.kolor} />
         <h3>Obietnice</h3>

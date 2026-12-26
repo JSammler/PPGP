@@ -1,4 +1,5 @@
 /** Powstawanie partii, ich liderzy, pieniądze i struktury. */
+import { kosztZaplecza } from './frakcje.ts';
 import { losujPolityka, odejscie, zacznij, zakoncz } from './osoby.ts';
 import { bladPracowni, srednia } from './sondazeGry.ts';
 import { liczbaRegulyPartii } from './akcje.ts';
@@ -58,7 +59,7 @@ export function utworzPartie(w: Swiat, s: StanGry, d: NowaPartiaDane): Partia {
   const p: Partia = {
     id: d.id, nazwa: d.nazwa, skrot: d.skrot, kolor: d.kolor, linia: d.linia, styl: d.styl ?? 'internetowy', lider: pelny(w, s, d), nowa: true, zarejestrowana: false, wniosek: null, podpisyPartii: 0, podpisy: {},
     znajomosc: 8 + (d.rozped ?? 0), czlonkowie: 300, struktury: Object.fromEntries(w.t.swiat.wojewodztwa.map((x) => [x.id, 3])), kasa: w.t.parametry.startNowejKasa, kredyt: 0, subwencja: 0, wydatkiKampanii: 0,
-    dni: w.t.parametry.dniLidera, sztab: w.t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {}, zarzad: {}, ...(d.logo ? { logo: d.logo } : {}),
+    dni: w.t.parametry.dniLidera, sztab: w.t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {}, zarzad: {}, frakcje: [], zaplecze: { mlodziez: 0, prasa: 0, eksperci: 0 }, ...(d.logo ? { logo: d.logo } : {}),
   };
   s.partie.push(p);
   s.branza[p.id] = bladPracowni(w, s, p.id);
@@ -113,6 +114,7 @@ export function bilansTygodnia(w: Swiat, s: StanGry, p: Partia) {
     darowizny: Math.round((srednia(w, s)[p.id] ?? 0) * 100 * par.darowiznyTydzien * wplywZarzadu(s, p, 'skarbnik')),
     subwencja: Math.round(p.subwencja / 52),
     biura: -Math.round(par.pensjaSztabu * (0.35 + p.czlonkowie / 40000) + wielkoscStruktur(p) * par.kosztStruktury),
+    zaplecze: -kosztZaplecza(w, p),
     odsetki: -Math.round((p.kredyt * 0.09) / 52),
   };
   return { ...x, razem: Object.values(x).reduce((a, b) => a + b, 0) };

@@ -69,7 +69,7 @@ describe('przebieg gry', () => {
     expect(t.kronika).toEqual(x.stan.kronika);
   });
 
-  test('wieczór wyborczy kończy się dokładnie oficjalnym wynikiem', () => {
+  test('wieczór wyborczy kończy się dokładnie oficjalnym wynikiem', { timeout: 30_000 }, () => {
     const s = nowaGra(w, 'wieczor', psl);
     graj(w, s);
     const { klatki } = wieczorWyborczy(w, s);

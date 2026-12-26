@@ -1,0 +1,106 @@
+[
+ {
+  "id": "pragmatycy",
+  "nazwa": "Pragmatycy",
+  "opis": "Chcą rządzić, a nie mieć rację. Nie lubią awantur.",
+  "os": null,
+  "kierunek": null,
+  "waga": 1.2
+ },
+ {
+  "id": "ideowi",
+  "nazwa": "Ideowi",
+  "opis": "Uważają, że partia za często idzie na kompromis.",
+  "os": "linia",
+  "kierunek": 1,
+  "waga": 0.9
+ },
+ {
+  "id": "liberalne",
+  "nazwa": "Skrzydło wolnorynkowe",
+  "opis": "Niższe podatki, mniej urzędów.",
+  "os": "gospodarka",
+  "kierunek": 6,
+  "waga": 1
+ },
+ {
+  "id": "socjalne",
+  "nazwa": "Skrzydło socjalne",
+  "opis": "Wyższe płace, lepsze usługi publiczne.",
+  "os": "gospodarka",
+  "kierunek": 2,
+  "waga": 1
+ },
+ {
+  "id": "konserwatywne",
+  "nazwa": "Skrzydło konserwatywne",
+  "opis": "Rodzina, tradycja, ostrożność wobec zmian obyczajowych.",
+  "os": "swiatopoglad",
+  "kierunek": 6,
+  "waga": 1
+ },
+ {
+  "id": "postepowe",
+  "nazwa": "Skrzydło postępowe",
+  "opis": "Prawa kobiet, prawa mniejszości, świeckie państwo.",
+  "os": "swiatopoglad",
+  "kierunek": 2,
+  "waga": 1
+ },
+ {
+  "id": "euro",
+  "nazwa": "Skrzydło proeuropejskie",
+  "opis": "Chce bliższej współpracy w Unii.",
+  "os": "europa",
+  "kierunek": 1.8,
+  "waga": 0.8
+ },
+ {
+  "id": "suwerenne",
+  "nazwa": "Skrzydło suwerenne",
+  "opis": "Mniej Brukseli, więcej decyzji w kraju.",
+  "os": "europa",
+  "kierunek": 6,
+  "waga": 0.8
+ },
+ {
+  "id": "zielone",
+  "nazwa": "Skrzydło ekologiczne",
+  "opis": "Szybsza transformacja, czyste rzeki i powietrze.",
+  "os": "klimat",
+  "kierunek": 1.9,
+  "waga": 0.7
+ },
+ {
+  "id": "przemyslowe",
+  "nazwa": "Skrzydło przemysłowe",
+  "opis": "Tania energia i miejsca pracy ponad normy.",
+  "os": "klimat",
+  "kierunek": 5.8,
+  "waga": 0.7
+ },
+ {
+  "id": "samorzadowcy",
+  "nazwa": "Samorządowcy",
+  "opis": "Ludzie z sejmików i miast. Chcą pieniędzy i decyzji w terenie.",
+  "os": null,
+  "kierunek": null,
+  "waga": 1
+ },
+ {
+  "id": "mlodzi",
+  "nazwa": "Młode pokolenie",
+  "opis": "Mieszkania, internet i miejsca na listach dla nowych twarzy.",
+  "os": null,
+  "kierunek": null,
+  "waga": 0.7
+ },
+ {
+  "id": "starzy",
+  "nazwa": "Stara gwardia",
+  "opis": "Zakładali partię i pamiętają, komu ile zawdzięcza.",
+  "os": null,
+  "kierunek": null,
+  "waga": 0.8
+ }
+]

@@ -1308,5 +1308,1515 @@
     "wynik": "Oni gospodarka, wy usługi. Zobaczymy, jak długo."
    }
   ]
+ },
+ {
+  "id": "wspolny_wniosek",
+  "tytul": "{a} chce wspólnego wniosku o debatę",
+  "tekst": "{liderA}: „Temat {problem} powinien trafić na salę obrad. Podpiszecie się?”",
+  "waga": 1.1,
+  "gracz": "Zaproponować wspólny wniosek o debatę",
+  "warunki": {
+   "relacja": [
+    -25,
+    100
+   ],
+   "roznica": [
+    0,
+    3.2
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Podpisujemy",
+    "opis": "Temat zyska rozgłos.",
+    "ton": 1,
+    "relacja": 9,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "kronika": "{a} i {b} razem żądają debaty o temacie: {problem}.",
+    "wynik": "Dwa podpisy wystarczyły, by media się zainteresowały."
+   },
+   {
+    "tekst": "Zrobimy własny wniosek",
+    "opis": "Wyścig o to samo.",
+    "ton": 0,
+    "relacja": -4,
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{a} i {b} składają dwa prawie identyczne wnioski.",
+    "wynik": "Oba wnioski trafiają na ten sam stos."
+   },
+   {
+    "tekst": "To strata czasu",
+    "opis": "Chłodno.",
+    "ton": -1,
+    "relacja": -8,
+    "skutki": [],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.2
+     }
+    ],
+    "kronika": "{b} odmawia partii {a} wspólnego wniosku.",
+    "wynik": "{liderA} mówi, że zapamięta."
+   }
+  ]
+ },
+ {
+  "id": "przeprosiny",
+  "tytul": "{a} przeprasza",
+  "tekst": "Po ostrej wymianie zdań {liderA} publicznie przeprasza za słowa o waszych wyborcach.",
+  "waga": 0.7,
+  "gracz": "Przeprosić za ostre słowa",
+  "warunki": {
+   "relacja": [
+    -70,
+    0
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Przyjąć i podać rękę",
+    "opis": "Rzadka chwila.",
+    "ton": 1,
+    "relacja": 18,
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "polaryzacja",
+      "delta": -1
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ],
+    "kronika": "{a} przeprasza, {b} przyjmuje przeprosiny.",
+    "wynik": "Zdjęcie uścisku dłoni wisi na pierwszych stronach."
+   },
+   {
+    "tekst": "Przyjąć w jednym zdaniu",
+    "opis": "Poprawnie.",
+    "ton": 0,
+    "relacja": 6,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "{b} przyjmuje przeprosiny od partii {a}.",
+    "wynik": "Sprawa zamknięta."
+   },
+   {
+    "tekst": "Za późno",
+    "opis": "Mocno i ryzykownie.",
+    "ton": -1,
+    "styl": "ofensywny",
+    "relacja": -10,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.008
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.3
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "kronika": "{b} odrzuca przeprosiny partii {a}.",
+    "wynik": "Część ludzi uważa, że można było odpuścić."
+   }
+  ]
+ },
+ {
+  "id": "pojedynek_na_dane",
+  "tytul": "{a} wyzywa na pojedynek ekspertów",
+  "tekst": "{a} proponuje debatę ekonomistów obu partii o temacie: {problem}. Bez polityków na scenie.",
+  "waga": 1,
+  "gracz": "Zaprosić na pojedynek ekspertów",
+  "warunki": {
+   "relacja": [
+    -100,
+    100
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Zgoda",
+    "opis": "Liczby bywają bezlitosne.",
+    "ton": 1,
+    "relacja": 6,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ],
+    "kronika": "Eksperci {a} i {b} spierają się o temat: {problem}.",
+    "wynik": "Dwie godziny bez krzyku. Komentatorzy są zdezorientowani."
+   },
+   {
+    "tekst": "Zgoda, ale z liderami",
+    "opis": "Większa stawka.",
+    "ton": 0,
+    "relacja": -1,
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.5
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "kronika": "{liderA} i {liderB} spierają się na liczby.",
+    "wynik": "Najlepszy moment to pomyłka o jedno zero. Nie wasza."
+   },
+   {
+    "tekst": "Nie mamy o czym rozmawiać",
+    "opis": "Wygląda na ucieczkę.",
+    "ton": -1,
+    "relacja": -5,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.5
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b} unika debaty z partią {a}.",
+    "wynik": "{a} pokazuje pusty stół."
+   }
+  ]
+ },
+ {
+  "id": "kradziez_hasla",
+  "tytul": "{a} używa waszego hasła",
+  "tekst": "Nowe hasło partii {a} różni się od waszego jednym przecinkiem.",
+  "waga": 1,
+  "warunki": {
+   "relacja": [
+    -100,
+    60
+   ],
+   "roznica": [
+    0,
+    2.5
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Podziękować za reklamę",
+    "opis": "Z uśmiechem.",
+    "ton": 0,
+    "relacja": 1,
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.7
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.3
+     }
+    ],
+    "kronika": "{b} dziękuje partii {a} za promocję hasła.",
+    "wynik": "Internet staje po waszej stronie."
+   },
+   {
+    "tekst": "Wezwać do usunięcia",
+    "opis": "Prawnicy mają zajęcie.",
+    "ton": -1,
+    "relacja": -9,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -15000
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -15000
+     }
+    ],
+    "kronika": "{b} żąda, by {a} zmieniła hasło.",
+    "wynik": "{a} zmienia przecinek na kropkę."
+   },
+   {
+    "tekst": "Zmienić własne",
+    "opis": "Koszt nowych plakatów.",
+    "ton": 0,
+    "relacja": 3,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -60000
+     },
+     {
+      "co": "poparcie",
+      "kto": "gracz",
+      "sila": 0.003
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b} przedstawia nowe hasło.",
+    "wynik": "Nowe jest lepsze. Tego nikt się nie spodziewał."
+   }
+  ]
+ },
+ {
+  "id": "wspolny_kandydat_miasto",
+  "tytul": "{a} proponuje wspólną osobę w mieście",
+  "tekst": "{liderA}: „W jednym dużym mieście razem możemy wygrać. Osobno przegramy obie partie”.",
+  "waga": 1,
+  "gracz": "Zaproponować wspólną osobę w mieście",
+  "warunki": {
+   "relacja": [
+    -10,
+    100
+   ],
+   "roznica": [
+    0,
+    2
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Szukamy wspólnie",
+    "opis": "Lokalni działacze będą kręcić nosem.",
+    "ton": 1,
+    "relacja": 15,
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.4
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "samorzadowcy",
+      "delta": 4
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "kronika": "{a} i {b} szukają wspólnej kandydatury w mieście.",
+    "wynik": "Pierwsze spotkanie trwa cztery godziny i kończy się listą trzech nazwisk."
+   },
+   {
+    "tekst": "Tylko jeśli to ktoś od nas",
+    "opis": "Twardo.",
+    "ton": 0,
+    "relacja": -3,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "{a} i {b} nie mogą uzgodnić kandydatury.",
+    "wynik": "Rozmowy zawieszone, telefonu nie zmieniamy."
+   },
+   {
+    "tekst": "Każdy sam",
+    "opis": "Jak zwykle.",
+    "ton": -1,
+    "relacja": -6,
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "samorzadowcy",
+      "delta": -2
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b} odrzuca wspólną kandydaturę z partią {a}.",
+    "wynik": "Lokalne koła już drukują osobne plakaty."
+   }
+  ]
+ },
+ {
+  "id": "krzesla_w_studiu",
+  "tytul": "Kto siedzi bliżej kamery",
+  "tekst": "Sztab partii {a} żąda, by {liderA} miało miejsce bliżej prowadzącego niż {liderB}. Program za dziesięć minut.",
+  "waga": 0.7,
+  "warunki": {
+   "relacja": [
+    -100,
+    100
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Proszę bardzo",
+    "opis": "Krzesło nie głosuje.",
+    "ton": 1,
+    "relacja": 4,
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{a} wygrywa spór o krzesło, {b} spór o klasę.",
+    "wynik": "Kamera i tak częściej pokazywała waszą stronę."
+   },
+   {
+    "tekst": "Rzut monetą na wizji",
+    "opis": "Widzowie to kochają.",
+    "ton": 0,
+    "relacja": 2,
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.4
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ],
+    "kronika": "{a} i {b} losują miejsca w studiu.",
+    "wynik": "Najciekawsza część programu."
+   },
+   {
+    "tekst": "Wychodzimy",
+    "opis": "Ostro.",
+    "ton": -1,
+    "styl": "ofensywny",
+    "relacja": -7,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.004
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.6
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.2
+     }
+    ],
+    "kronika": "{b} wychodzi ze studia.",
+    "wynik": "Puste krzesło stoi dokładnie tam, gdzie chciała {a}."
+   }
+  ]
+ },
+ {
+  "id": "list_mlodziezowek",
+  "tytul": "Młodzieżówki się dogadały",
+  "tekst": "Młodzieżówki {a} i {b} bez pytania o zgodę napisały wspólny apel. Temat: {problem}.",
+  "waga": 1,
+  "warunki": {
+   "relacja": [
+    -60,
+    100
+   ],
+   "roznica": [
+    0,
+    3
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Pochwalić",
+    "opis": "Młodzi wyprzedzili starszych.",
+    "ton": 1,
+    "relacja": 10,
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "mlodzi",
+      "delta": 6
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.6
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.4
+     }
+    ],
+    "kronika": "Młodzieżówki {a} i {b} mówią jednym głosem.",
+    "wynik": "Apel podpisuje jeszcze pięć organizacji."
+   },
+   {
+    "tekst": "Przymknąć oko",
+    "opis": "Bez komentarza.",
+    "ton": 0,
+    "relacja": 1,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "Młodzieżówki {a} i {b} piszą wspólny apel.",
+    "wynik": "Apel wisi, świat się kręci."
+   },
+   {
+    "tekst": "Wezwać na dywanik",
+    "opis": "Dyscyplina.",
+    "ton": -1,
+    "relacja": -4,
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "mlodzi",
+      "delta": -7
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b} dyscyplinuje młodzieżówkę.",
+    "wynik": "Apel znika. Zrzut ekranu zostaje."
+   }
+  ]
+ },
+ {
+  "id": "podsluchany_zart",
+  "tytul": "Żart przy włączonym mikrofonie",
+  "tekst": "{liderA} opowiada o {liderB} dowcip. Mikrofon działa.",
+  "waga": 1,
+  "warunki": {
+   "relacja": [
+    -100,
+    100
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Opowiedzieć lepszy",
+    "opis": "Trzeba mieć.",
+    "ton": 0,
+    "relacja": 5,
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "kronika": "{liderA} i {liderB} licytują się na dowcipy.",
+    "wynik": "Remis ze wskazaniem na was."
+   },
+   {
+    "tekst": "Obrazić się",
+    "opis": "Zgodnie z regułami gry.",
+    "ton": -1,
+    "relacja": -8,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.006
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.8
+     }
+    ],
+    "kronika": "{b} oburza się na słowa polityków {a}.",
+    "wynik": "Dowcip cytują wszyscy, także ci oburzeni."
+   },
+   {
+    "tekst": "Udać, że nic się nie stało",
+    "opis": "Klasa.",
+    "ton": 1,
+    "relacja": 3,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.3
+     }
+    ],
+    "kronika": "{b} nie komentuje żartu z sali.",
+    "wynik": "Po godzinie przychodzi krótkie „przepraszam”."
+   }
+  ]
+ },
+ {
+  "id": "wspolna_delegacja",
+  "tytul": "Wspólna delegacja",
+  "tekst": "Państwo zaprzyjaźnione zaprasza polityków wszystkich partii. W samolocie obok siebie siedzą {liderA} i {liderB}.",
+  "waga": 0.8,
+  "warunki": {
+   "relacja": [
+    -100,
+    100
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Porozmawiać szczerze",
+    "opis": "Trzy godziny lotu.",
+    "ton": 1,
+    "relacja": 12,
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "kronika": "{liderA} i {liderB} rozmawiają przez cały lot.",
+    "wynik": "Obie strony wysiadają z zapisaną serwetką."
+   },
+   {
+    "tekst": "Założyć słuchawki",
+    "opis": "Muzyka łagodzi.",
+    "ton": 0,
+    "relacja": -1,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "{a} i {b} w jednej delegacji.",
+    "wynik": "Lot przebiega spokojnie."
+   },
+   {
+    "tekst": "Zmienić miejsce",
+    "opis": "Wszyscy widzą.",
+    "ton": -1,
+    "relacja": -6,
+    "skutki": [],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ],
+    "kronika": "{liderB} przesiada się w samolocie.",
+    "wynik": "Stewardzi opowiadają o tym przez miesiąc."
+   }
+  ]
+ },
+ {
+  "id": "oskarzenie_o_plagiat",
+  "tytul": "{a}: „To nasz projekt!”",
+  "tekst": "{a} twierdzi, że wasz ostatni pomysł był w ich programie od dawna. Temat: {problem}.",
+  "waga": 1,
+  "warunki": {
+   "relacja": [
+    -100,
+    50
+   ],
+   "roznica": [
+    0,
+    2.4
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Przyznać i zaprosić do współpracy",
+    "opis": "Hojny gest.",
+    "ton": 1,
+    "relacja": 12,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ],
+    "kronika": "{b} przyznaje partii {a} współautorstwo pomysłu.",
+    "wynik": "Pomysł ma teraz dwóch rodziców i większe szanse."
+   },
+   {
+    "tekst": "Pokazać daty",
+    "opis": "Archiwum nie kłamie.",
+    "ton": 0,
+    "relacja": -3,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.4
+     }
+    ],
+    "kronika": "{a} i {b} spierają się, kto był pierwszy.",
+    "wynik": "Wasza notatka jest starsza o dwa miesiące."
+   },
+   {
+    "tekst": "Dobre pomysły należą do odważnych",
+    "opis": "Bezczelnie i skutecznie.",
+    "ton": -1,
+    "styl": "ofensywny",
+    "relacja": -9,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.008
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b} odpowiada partii {a} z przymrużeniem oka.",
+    "wynik": "Hasło trafia na koszulki."
+   }
+  ]
+ },
+ {
+  "id": "kwiaty_dla_rywala",
+  "tytul": "Szpital i kwiaty",
+  "tekst": "Osoba z władz partii {a} trafiła do szpitala. Kampania trwa, a w kwiaciarni jest promocja.",
+  "waga": 0.7,
+  "warunki": {
+   "relacja": [
+    -100,
+    100
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Wysłać kwiaty i zawiesić ataki",
+    "opis": "Dwa tygodnie rozejmu.",
+    "ton": 1,
+    "relacja": 14,
+    "skutki": [
+     {
+      "co": "polaryzacja",
+      "delta": -1
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b} zawiesza spór z partią {a} na czas choroby.",
+    "wynik": "Kwiaty stoją przy łóżku. Kartka też."
+   },
+   {
+    "tekst": "Wysłać życzenia",
+    "opis": "Zwykła uprzejmość.",
+    "ton": 0,
+    "relacja": 5,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "{b} życzy zdrowia.",
+    "wynik": "Życzenia doszły."
+   }
+  ]
+ },
+ {
+  "id": "ultimatum_o_media",
+  "tytul": "{a} oskarża was o hejt",
+  "tekst": "{a} publikuje raport: trzysta kont, które obrażają ich polityków, ma w opisie wasze hasła.",
+  "waga": 1,
+  "warunki": {
+   "relacja": [
+    -100,
+    20
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Odciąć się i zgłosić konta",
+    "opis": "Część zwolenników poczuje się zdradzona.",
+    "ton": 1,
+    "relacja": 8,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.2
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": -0.005
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "kronika": "{b} odcina się od anonimowych kont.",
+    "wynik": "Sto kont znika tej samej nocy."
+   },
+   {
+    "tekst": "Pokazać własny raport",
+    "opis": "Też macie swój.",
+    "ton": 0,
+    "relacja": -5,
+    "skutki": [
+     {
+      "co": "polaryzacja",
+      "delta": 0.5
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{a} i {b} publikują raporty o hejcie.",
+    "wynik": "Raporty są podobne, brakuje tylko wniosków."
+   },
+   {
+    "tekst": "To zwykli ludzie i mają prawo",
+    "opis": "Zwolennicy docenią.",
+    "ton": -1,
+    "styl": "ofensywny",
+    "relacja": -11,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.01
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.8
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b}: to nasi wyborcy, a nie boty.",
+    "wynik": "Dwanaście z trzystu kont naprawdę należy do ludzi."
+   }
+  ]
+ },
+ {
+  "id": "wymiana_komisji",
+  "tytul": "Zamiana miejsc w komisjach",
+  "tekst": "{a} proponuje: „Weźcie miejsce w komisji od spraw, na których wam zależy, my weźmiemy inne”. W tle temat: {problem}.",
+  "waga": 1,
+  "warunki": {
+   "relacja": [
+    -30,
+    100
+   ],
+   "roznica": [
+    0,
+    3.5
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Umowa",
+    "opis": "Obie strony zyskują.",
+    "ton": 1,
+    "relacja": 10,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "kronika": "{a} i {b} wymieniają się miejscami w komisjach.",
+    "wynik": "Regulaminowy drobiazg, który może kiedyś dać ważny głos."
+   },
+   {
+    "tekst": "Nie handlujemy",
+    "opis": "Zasada.",
+    "ton": 0,
+    "relacja": -3,
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "ideowi",
+      "delta": 3
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b} odmawia zamiany miejsc w komisjach.",
+    "wynik": "Miejsca zostają, jak były."
+   }
+  ]
+ },
+ {
+  "id": "spor_o_historie",
+  "tytul": "Awantura o rocznicę",
+  "tekst": "{a} organizuje własne obchody historycznej rocznicy sto metrów od waszych. Głośniki stoją naprzeciw siebie.",
+  "waga": 1,
+  "warunki": {
+   "relacja": [
+    -100,
+    40
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Podejść i złożyć kwiaty razem",
+    "opis": "Tłum wstrzymuje oddech.",
+    "ton": 1,
+    "relacja": 13,
+    "skutki": [
+     {
+      "co": "polaryzacja",
+      "delta": -2
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ],
+    "kronika": "{liderA} i {liderB} razem składają kwiaty.",
+    "wynik": "Głośniki milkną. Przez dwie minuty słychać tylko flagi."
+   },
+   {
+    "tekst": "Umówić się na różne godziny",
+    "opis": "Praktycznie.",
+    "ton": 0,
+    "relacja": 3,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "{a} i {b} dzielą się placem.",
+    "wynik": "Historia mieści się w dwóch turach."
+   },
+   {
+    "tekst": "Głośniej!",
+    "opis": "Ktoś musi wygrać.",
+    "ton": -1,
+    "styl": "ofensywny",
+    "relacja": -10,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.01
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 1
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.006
+     }
+    ],
+    "kronika": "Głośna rocznica: {a} przeciw {b}.",
+    "wynik": "Weterani proszą o ciszę. Obie strony ich przepraszają."
+   }
+  ]
+ },
+ {
+  "id": "prosba_o_glosy",
+  "tytul": "{a} prosi o kilka głosów",
+  "tekst": "{liderA} szuka głosów dla ważnej ustawy. Temat: {problem}. „Będziemy wam winni przysługę”.",
+  "waga": 1.2,
+  "warunki": {
+   "relacja": [
+    -20,
+    100
+   ],
+   "roznica": [
+    0,
+    2.8
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Pomożemy",
+    "opis": "Przysługa to waluta.",
+    "ton": 1,
+    "relacja": 16,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": -0.004
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "ideowi",
+      "delta": -3
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ],
+    "kronika": "{b} pomaga partii {a} w głosowaniu.",
+    "wynik": "{liderA} zapisuje dług w notesie."
+   },
+   {
+    "tekst": "Coś za coś",
+    "opis": "Negocjacje.",
+    "ton": 0,
+    "relacja": 4,
+    "skutki": [
+     {
+      "co": "poparcie",
+      "kto": "gracz",
+      "sila": 0.003
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{a} i {b} targują się o głosy.",
+    "wynik": "Dostajecie poprawkę, oni większość."
+   },
+   {
+    "tekst": "Szukajcie gdzie indziej",
+    "opis": "Bez złudzeń.",
+    "ton": -1,
+    "relacja": -7,
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "ideowi",
+      "delta": 3
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.3
+     }
+    ],
+    "kronika": "{b} odmawia partii {a} poparcia.",
+    "wynik": "Zabrakło im dwóch głosów."
+   }
+  ]
+ },
+ {
+  "id": "klatka_z_rady",
+  "tytul": "Bójka na sesji rady",
+  "tekst": "W jednej z rad radni {a} i {b} chwycili się za marynarki. Nagranie ma dwa miliony wyświetleń.",
+  "waga": 1,
+  "warunki": {
+   "relacja": [
+    -100,
+    100
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Zawiesić swoich od razu",
+    "opis": "Uczciwie.",
+    "ton": 1,
+    "relacja": 7,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "samorzadowcy",
+      "delta": -3
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b} zawiesza osobę z rady po awanturze.",
+    "wynik": "{a} robi to samo godzinę później."
+   },
+   {
+    "tekst": "Wspólne oświadczenie",
+    "opis": "Wstyd na pół.",
+    "ton": 0,
+    "relacja": 5,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "kronika": "{a} i {b} przepraszają mieszkańców.",
+    "wynik": "Mieszkańcy pytają o oświetlenie ulicy, bo o to był spór."
+   },
+   {
+    "tekst": "Oni zaczęli",
+    "opis": "Nagranie rozstrzygnie.",
+    "ton": -1,
+    "relacja": -8,
+    "skutki": [
+     {
+      "co": "polaryzacja",
+      "delta": 0.8
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.4
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.4
+     }
+    ],
+    "kronika": "{b} obwinia partię {a} o bójkę.",
+    "wynik": "Nagranie zaczyna się od środka."
+   }
+  ]
+ },
+ {
+  "id": "zaproszenie_na_kongres",
+  "tytul": "{a} zaprasza na kongres",
+  "tekst": "Przyszło zaproszenie na kongres partii {a}: miejsce w drugim rzędzie i trzy minuty na scenie.",
+  "waga": 1,
+  "gracz": "Zaprosić na kongres",
+  "warunki": {
+   "relacja": [
+    -5,
+    100
+   ],
+   "roznica": [
+    0,
+    2.6
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Wystąpić",
+    "opis": "Cudza sala bywa zimna.",
+    "ton": 1,
+    "relacja": 12,
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.4
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "ideowi",
+      "delta": -2
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ],
+    "kronika": "{liderB} przemawia na kongresie partii {a}.",
+    "wynik": "Brawa grzeczne, a potem prawdziwe."
+   },
+   {
+    "tekst": "Wysłać kogoś z zarządu",
+    "opis": "Bezpiecznie.",
+    "ton": 0,
+    "relacja": 4,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "{b} wysyła delegację na kongres {a}.",
+    "wynik": "Delegacja wraca z torbą gadżetów."
+   },
+   {
+    "tekst": "Zwołać własny tego samego dnia",
+    "opis": "Wojna o kamery.",
+    "ton": -1,
+    "styl": "ofensywny",
+    "relacja": -10,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -80000
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "Dwa spotkania jednego dnia: {a} i {b}.",
+    "wynik": "Kamery się dzielą."
+   }
+  ]
+ },
+ {
+  "id": "dezinformacja_wspolny_front",
+  "tytul": "Wspólny front przeciw kłamstwom",
+  "tekst": "Służby ostrzegają partie przed falą fałszywych nagrań. {liderA} proponuje umowę: nikt nie używa materiałów z niepewnych źródeł.",
+  "waga": 0.9,
+  "gracz": "Zaproponować umowę przeciw dezinformacji",
+  "warunki": {
+   "relacja": [
+    -100,
+    100
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Podpisujemy",
+    "opis": "Trzeba będzie dotrzymać słowa.",
+    "ton": 1,
+    "relacja": 11,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "problem",
+      "id": "zaufanie_panstwa",
+      "delta": -0.3
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "kronika": "{a} i {b} umawiają się: żadnych fałszywych nagrań.",
+    "wynik": "Umowa wisi w obu sztabach nad ekspresem do kawy."
+   },
+   {
+    "tekst": "Popieramy bez podpisu",
+    "opis": "Furtka.",
+    "ton": 0,
+    "relacja": 1,
+    "skutki": [],
+    "skutkiA": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ],
+    "kronika": "{b} popiera ideę umowy, ale jej nie podpisuje.",
+    "wynik": "Pytają, dlaczego bez podpisu."
+   },
+   {
+    "tekst": "Najpierw oni niech przestaną",
+    "opis": "Ostro.",
+    "ton": -1,
+    "relacja": -8,
+    "skutki": [
+     {
+      "co": "polaryzacja",
+      "delta": 0.8
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.005
+     }
+    ],
+    "skutkiA": [],
+    "kronika": "{b} odrzuca umowę proponowaną przez {a}.",
+    "wynik": "Umowę podpisują inni."
+   }
+  ]
+ },
+ {
+  "id": "rozmowa_o_progu",
+  "tytul": "{a} boi się progu",
+  "tekst": "{liderA} przy kawie: „Możemy nie wejść. Weźmiecie część naszych ludzi na listy?”",
+  "waga": 1.1,
+  "warunki": {
+   "relacja": [
+    -10,
+    100
+   ],
+   "roznica": [
+    0,
+    2.2
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Rozmawiajmy o wspólnych listach",
+    "opis": "Prawdziwe rozmowy prowadzi się w zakładce Partie.",
+    "ton": 1,
+    "relacja": 15,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "{a} i {b} rozmawiają o współpracy przed wyborami.",
+    "wynik": "Drzwi są otwarte. Konkretne warunki można teraz ustalić."
+   },
+   {
+    "tekst": "Weźmiemy najlepszych",
+    "opis": "Bez partii.",
+    "ton": 0,
+    "relacja": -6,
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.6
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 1
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": -0.4
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": -2
+     }
+    ],
+    "kronika": "Ludzie z partii {a} przechodzą do {b}.",
+    "wynik": "Troje dobrych organizatorów zmienia biuro."
+   },
+   {
+    "tekst": "Radźcie sobie",
+    "opis": "Zimny rachunek.",
+    "ton": -1,
+    "relacja": -9,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "{b} zostawia partię {a} samą.",
+    "wynik": "{liderA} dopija kawę w milczeniu."
+   }
+  ]
+ },
+ {
+  "id": "swiateczne_kartki",
+  "tytul": "Kartka świąteczna",
+  "tekst": "Od partii {a} przychodzi kartka z życzeniami i zdjęciem całego klubu w swetrach z reniferem.",
+  "waga": 0.4,
+  "warunki": {
+   "relacja": [
+    -100,
+    100
+   ],
+   "roznica": [
+    0,
+    9
+   ]
+  },
+  "opcje": [
+   {
+    "tekst": "Odesłać własną, w gorszych swetrach",
+    "opis": "Licytacja na swetry.",
+    "ton": 1,
+    "relacja": 7,
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ],
+    "skutkiA": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ],
+    "kronika": "{a} i {b} ścigają się na świąteczne swetry.",
+    "wynik": "Konkurs rozstrzygają internauci. Remis."
+   },
+   {
+    "tekst": "Podziękować",
+    "opis": "Miło.",
+    "ton": 0,
+    "relacja": 3,
+    "skutki": [],
+    "skutkiA": [],
+    "kronika": "{b} dziękuje za życzenia.",
+    "wynik": "Kartka stoi na półce."
+   }
+  ]
  }
 ]

@@ -75,7 +75,9 @@ export function watpliwosci(w: Swiat, s: Pick<StanGry, 'ziarno'>, d: Pick<Druk, 
   if (d.rodzaj === 'budzet') return 0.1 + 0.3 * u;
   const k = d.tresc.map((t) => (d.rodzaj === 'ustroj' ? znajdz(w.t.ustroj, t, 'zmiana') : znajdz(w.t.programy, t, 'program')).kierunek);
   const skrajnosc = k.reduce((a, x) => a + Math.abs(x - 4), 0) / Math.max(1, k.length);
-  return ogranicz((d.rodzaj === 'ustroj' ? 0.22 : 0.06) + 0.55 * u * u + 0.09 * skrajnosc * (d.skala < 1 ? 0.6 : 1), 0, 1);
+  // Dobre zaplecze eksperckie wyłapuje błędy, zanim zrobi to sąd
+  const autor = 'partie' in s ? (s as StanGry).partie.find((p) => p.id === (d as Druk).kto) : undefined;
+  return ogranicz(-0.05 * (autor?.zaplecze.eksperci ?? 0) + (d.rodzaj === 'ustroj' ? 0.22 : 0.06) + 0.55 * u * u + 0.09 * skrajnosc * (d.skala < 1 ? 0.6 : 1), 0, 1);
 }
 /** Kolejność i tempo zależą od obciążenia i od prezesa: niewygodne dla niego sprawy czekają dłużej. */
 function czasSprawy(w: Swiat, s: StanGry, d: Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'>, klucz: string): number {
@@ -126,17 +128,17 @@ export function wyrokPrzedPodpisem(w: Swiat, s: StanGry, d: Druk): WyrokTrybunal
 // ---------- Skargi na obowiązujące ustawy ----------
 
 const jakDruk = (id: string, kto: string, skala = 1) => ({ rodzaj: 'program' as const, tresc: [id], skala, kto, tryb: 'poselski' as const });
-export interface MozliwaSkarga { program: string; poslowie: number; senatorowie: number; przeszkoda: string | null }
+export interface MozliwaSkarga { program: string; pierwsza: number; druga: number; przeszkoda: string | null }
 /** Kto podpisałby wniosek: kluby, którym ustawa się nie podoba. */
 export function mozliweSkargi(w: Swiat, s: StanGry, kto: string): MozliwaSkarga[] {
   const [m0, m1] = [mandaty(s, 0), mandaty(s, 1)];
   const [a, b] = w.ustroj<[number, number]>(s, 'trybunal.wniosek');
   return s.rzad.programy.map((p) => {
     const kluby = grajace(w, s).filter((q) => q.id !== w.t.kraj.zbiorcza && (q.id === kto || ocenaDruku(w, s, jakDruk(p.id, p.kto, p.skala), q.id).wynik < -0.7)).map((q) => q.id);
-    const [poslowie, senatorowie] = [m0, m1].map((m) => kluby.reduce((x, q) => x + (m[q] ?? 0), 0)) as [number, number];
+    const [pierwsza, druga] = [m0, m1].map((m) => kluby.reduce((x, q) => x + (m[q] ?? 0), 0)) as [number, number];
     const przeszkoda = !(m0[kto] || m1[kto]) ? 'Nie macie przedstawicieli w parlamencie.' : s.trybunal.sprawy.some((x) => x.program === p.id) ? 'Ta sprawa już czeka na wyrok.' : s.trybunal.badane.includes(p.id) ? `${trybunal(w)} już się na ten temat wypowiedział.`
-      : poslowie < a && senatorowie < b ? `Trzeba podpisów ${a} ${izbaPl(w, 0).dCzlonkow} albo ${b} ${izbaPl(w, 1).dCzlonkow}. Zbierzecie ${poslowie} i ${senatorowie}.` : s.tydzien - (s.parlament.wnioski[`skarga/${kto}`] ?? -99) < 8 ? 'Prawnicy dopiero skończyli poprzednią skargę. Kolejna za kilka tygodni.' : null;
-    return { program: p.id, poslowie, senatorowie, przeszkoda };
+      : pierwsza < a && druga < b ? `Trzeba podpisów ${a} ${izbaPl(w, 0).dCzlonkow} albo ${b} ${izbaPl(w, 1).dCzlonkow}. Zbierzecie ${pierwsza} i ${druga}.` : s.tydzien - (s.parlament.wnioski[`skarga/${kto}`] ?? -99) < 8 ? 'Prawnicy dopiero skończyli poprzednią skargę. Kolejna za kilka tygodni.' : null;
+    return { program: p.id, pierwsza, druga, przeszkoda };
   });
 }
 export function zlozSkarge(w: Swiat, s: StanGry, kto: string, program: string): Odpowiedz {

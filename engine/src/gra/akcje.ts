@@ -1,7 +1,8 @@
 /** Działania partii. Gracz i komputer korzystają z tych samych funkcji, kosztów i ograniczeń. */
+import { wplywEkspertow } from './frakcje.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import { regula } from '../reguly.ts';
-import { dodajWplyw, faza, zmienOcene } from './skutki.ts';
+import { dodajWplyw, faza, zastosuj, zmienOcene } from './skutki.ts';
 import { badanieWewnetrzne, srednia } from './sondazeGry.ts';
 import { CECHY, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type StanGry, type Swiat } from './stan.ts';
 import type { Akcja } from './tresc.ts';
@@ -59,7 +60,7 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
   const los = strumien(s.ziarno, `akcja/${s.tydzien}/${s.dzien}/${id}/${akcjaId}/${cel ?? ''}/${p.dni}/${p.sztab}`);
   const cecha = a.cecha ? p.lider.cechy[a.cecha as Cecha] : 50;
   // Działania bez lidera prowadzi sztab, a obietnice i tematy przygotowuje rada programowa
-  const zarzad = a.id === 'obietnica' || a.id === 'temat' ? wplywZarzadu(s, p, 'program') : a.dni === 0 ? wplywZarzadu(s, p, 'sztab') : 1;
+  const zarzad = a.id === 'obietnica' || a.id === 'temat' ? wplywZarzadu(s, p, 'program') * wplywEkspertow(p) : a.dni === 0 ? wplywZarzadu(s, p, 'sztab') : 1;
   const jakosc = Math.max(0.3, (0.6 + cecha / 125) * zarzad * (1 + 0.2 * normalna(los)));
   const terenWoj = (woj: string): number => 0.5 + p.struktury[woj]! / 100;
   const nazwaWoj = (woj: string): string => znajdz(w.t.swiat.wojewodztwa, woj, 'województwo').nazwa;
@@ -185,7 +186,12 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
       zapisz(s, 'partie', `${p.nazwa} obiecuje: ${pr.nazwa}.`, id);
       break;
     }
-    default: throw new Error(`Działanie bez obsługi: ${a.id}`);
+    default: {
+      if (!a.wyniki) throw new Error(`Działanie bez obsługi: ${a.id}`);
+      const wynik = los.ulamek() < ogranicz(a.wyniki.szansa + 0.35 * (jakosc - 1), 0.1, 0.96) ? a.wyniki.udany : a.wyniki.nieudany;
+      zastosuj(w, s, wynik.skutki, id, a.nazwa);
+      opis = wynik.opis;
+    }
   }
   p.kasa -= a.koszt;
   p.dni -= a.dni;

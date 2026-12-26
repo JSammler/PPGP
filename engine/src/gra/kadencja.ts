@@ -1,4 +1,5 @@
 /** Życie dłuższe niż jedna kampania: nowa kadencja, wybory głowy państwa, komisje śledcze, rozłamy i koniec partii. */
+import { frakcjaOsoby } from './frakcje.ts';
 import { dodajDni, dodajMiesiace } from '../kalendarz.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
@@ -9,7 +10,7 @@ import { najlepszaKoalicja, rozpocznijTworzenie, wyborMarszalka } from './rzad.t
 import { dodajWplyw, faza, udzialyPrawdziwe, zachowajPoparcie, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { dodajSprawe, opcjaSprawy } from './sprawy.ts';
-import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Partia, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
+import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Frakcja, type Partia, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
 import { dyskontynuacja, izbaPl, NEUTRALNE, szefRzadu } from './ustawy.ts';
 
 // ---------- Parlament ----------
@@ -257,6 +258,8 @@ export function rozlamy(w: Swiat, s: StanGry): void {
   const dawno = s.historia[Math.max(0, s.historia.length - 54)];
   for (const p of grajace(w, s)) {
     const ludzie = s.osoby.filter((o) => o.partia === p.id && o.izba === 0);
+    const zla = p.frakcje.find((f) => f.zadowolenie < 16 && f.sila > 0.18);
+    if (zla && p.id !== s.gracz && ludzie.length >= 12 && strumien(s.ziarno, `rozlam-frakcji/${s.tydzien}/${p.id}`).ulamek() < w.t.parametry.rozlam) { podziel(w, s, p, ludzie.filter((o) => frakcjaOsoby(p, o.id) === zla).map((o) => o.id), zla); return; }
     if (p.id === s.gracz || ludzie.length < 12 || !dawno?.sondaze[p.id] || (sr[p.id] ?? 0) > 0.66 * dawno.sondaze[p.id]!) continue;
     const los = strumien(s.ziarno, `rozlam/${s.tydzien}/${p.id}`);
     if (los.ulamek() >= w.t.parametry.rozlam) continue;
@@ -264,11 +267,13 @@ export function rozlamy(w: Swiat, s: StanGry): void {
     return;
   }
 }
-function podziel(w: Swiat, s: StanGry, p: Partia, ludzie: readonly string[]): void {
+export function podziel(w: Swiat, s: StanGry, p: Partia, ludzie: readonly string[], frakcja?: Frakcja): void {
   const los = strumien(s.ziarno, `nazwa-rozlamu/${s.tydzien}`);
-  const stara = w.linia(p.linia);
+  const stara = { pozycje: [...w.linia(p.linia).pozycje] };
+  const [dawna, os] = [w.linia(p.linia), frakcja?.os ? w.t.model.osie.indexOf(frakcja.os) : -1];
+  if (os >= 0 && frakcja!.kierunek !== null) stara.pozycje[os] = frakcja!.kierunek;
   const linie = w.t.linie.filter((l) => l.id !== p.linia && !s.partie.some((q) => q.linia === l.id && q.wycofana === undefined)).map((l) => [l.pozycje.reduce((a, x, i) => a + Math.abs(x - stara.pozycje[i]!), 0) + 2 * los.ulamek(), l] as const).sort((a, b) => a[0] - b[0]);
-  const linia = linie[0]?.[1] ?? stara;
+  const linia = linie[0]?.[1] ?? dawna;
   const nazwy = w.t.nazwy.partie[linia.rodzina]!.filter((n) => !s.partie.some((q) => q.nazwa === n));
   const kolory = w.t.nazwy.kolory.filter((k) => !s.partie.some((q) => q.kolor === k));
   const lider = s.osoby.filter((o) => ludzie.includes(o.id)).sort((a, b) => b.ambicja + b.cechy.charyzma - a.ambicja - a.cechy.charyzma)[0];
@@ -281,6 +286,7 @@ function podziel(w: Swiat, s: StanGry, p: Partia, ludzie: readonly string[]): vo
   const q = utworzPartie(w, s, { id, nazwa, skrot: skrotNazwy(nazwa, s.partie), kolor: kolory[0] ?? '#667788', linia: linia.id, lider: osobaLidera, rozped: 45, styl: 'terenowy', region: lider.region });
   for (const o of s.osoby) if (ludzie.includes(o.id)) przenies(w, s, o, id);
   q.relacje[p.id] = p.relacje[id] = -45;
+  if (frakcja) p.frakcje = p.frakcje.filter((f) => f !== frakcja);
   for (const v of Object.keys(p.struktury)) { q.struktury[v] = Math.round(p.struktury[v]! * 0.25); p.struktury[v] = Math.round(p.struktury[v]! * 0.8); }
   q.czlonkowie = Math.round(p.czlonkowie * 0.2); p.czlonkowie -= q.czlonkowie;
   zmienOcene(s, p.id, 'lider', -2);

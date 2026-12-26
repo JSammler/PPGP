@@ -261,3 +261,14 @@ button.maly { padding: .2rem .55rem; font-size: .8125rem; } .odstep { margin-top
 .stol-tk { width: 100%; max-width: 760px; display: block; margin: 0 auto; } .stol-tk text { fill: var(--tekst); font-size: 13px; font-weight: 600; } .stol-tk .blat { fill: none; stroke: var(--linia); stroke-width: 26; } .stol-tk .toga { fill: var(--karta); stroke-width: 5; } .stol-tk .wolne { fill: none; stroke: var(--tekst-2); stroke-width: 2; stroke-dasharray: 4 4; } .stol-tk .funkcja { font-size: 12px; font-weight: 400; } .stol-tk .glos.za { fill: var(--dobrze); } .stol-tk .glos.przeciw { fill: var(--zle); } .stol-tk text.znak { fill: var(--karta); font-size: 11px; } .stol-tk .wynik { font-size: 18px; }
 .legenda { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 .programy .uwaga { color: var(--ryzyko); }
+.frakcje, .zaplecze { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.frakcje > li { border-top: 1px solid var(--linia); padding-top: .7rem; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: .3rem 1.2rem; }
+.frakcje > li > .wiersz { grid-column: 1 / -1; }
+.frakcje dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; margin: 0; align-content: start; font-size: .86rem; }
+.frakcje dd { margin: 0; display: flex; align-items: center; gap: .4rem; }
+.frakcje dd > :first-child { flex: 1; }
+.powody { list-style: none; padding: 0; margin: 0; }
+.ryzyko { color: var(--ryzyko); }
+.zaplecze > li { border-top: 1px solid var(--linia); padding-top: .6rem; }
+.zaplecze p { margin: .15rem 0; }
+@media (max-width: 900px) { .frakcje > li { grid-template-columns: 1fr; } }

@@ -1,4 +1,5 @@
 /** Początek gry i przebieg tury. Tura to tydzień, a pod koniec kampanii jeden dzień. */
+import { obsadzFrakcje, tydzienFrakcji, zapleczeStartowe } from './frakcje.ts';
 import { tydzienSadow } from './sady.ts';
 import { skladStartowy, tydzienTrybunalu } from './trybunal.ts';
 import { dodajDni, dodajMiesiace } from '../kalendarz.ts';
@@ -54,7 +55,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
       id: d.id, nazwa: d.nazwa, skrot: d.skrot, kolor: d.kolor, linia: d.linia, styl: d.styl, lider: losujPolityka(w, ziarno, `start/${d.id}`, nazwiskaZajete(partie)),
       nowa: false, zarejestrowana: true, wniosek: null, podpisyPartii: 0, podpisy: {}, znajomosc: 100, czlonkowie: d.czlonkowie,
       struktury: Object.fromEntries(t.swiat.wojewodztwa.map((v, i) => [v.id, ogranicz(Math.round(d.struktury * Math.exp(0.5 * (sila[i]! - sr))), 0, 95)])),
-      kasa: d.kasa, kredyt: 0, subwencja: d.subwencja, wydatkiKampanii: 0, dni: t.parametry.dniLidera, sztab: t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {}, zarzad: {},
+      kasa: d.kasa, kredyt: 0, subwencja: d.subwencja, wydatkiKampanii: 0, dni: t.parametry.dniLidera, sztab: t.parametry.sztabBaza, ostatnio: {}, obietnice: [], relacje: {}, zarzad: {}, frakcje: [], zaplecze: { mlodziez: 0, prasa: 0, eksperci: 0 },
     });
   }
   const s: StanGry = {
@@ -93,11 +94,12 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   }
   uzupelnijZaplecze(w, s);
   obsadzKluby(w, s, true);
-  for (const p of grajace(w, s)) obsadzZarzad(s, p);
+  for (const p of grajace(w, s)) { obsadzZarzad(s, p); obsadzFrakcje(w, s, p); }
   for (const p of s.partie) { p.sztab = sztabTygodnia(w, p); if (p.id !== t.kraj.zbiorcza) zacznij(p.lider, `lider partii ${p.skrot}`, s.data); }
   faleNaStart(w, s);
   for (const d of t.wydarzenia) if (d.naStart) s.aktywne.push({ klucz: `${d.id}/start`, id: d.id, partia: s.gracz, tydzien: 0, termin: d.terminTygodni });
   publikujSondaze(w, s, poparcieTeraz(w, s), 1);
+  for (const p of grajace(w, s)) p.zaplecze = zapleczeStartowe(p.nowa ? 0 : srednia(w, s)[p.id] ?? 0);
   tydzienMediow(w, s, {});
   zapiszHistorie(w, s);
   zapisz(s, 'rzad', `Urząd ${w.t.kraj.ustroj.glowaD} sprawuje ${nazwaOsoby(s.glowa)} (${partia(s, s.glowa.partia).skrot}), a rządem kieruje ${nazwaOsoby(osoba(s, s.rzad.premier)!.o)} (${partia(s, szefRzadu(s)).skrot}).`, undefined, true);
@@ -215,6 +217,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienGwiazd(w, s, (x) => dodajSprawe(s, x));
   tydzienUnii(w, s, (x) => dodajSprawe(s, x));
   tydzienInterakcji(w, s, (x) => dodajSprawe(s, x));
+  tydzienFrakcji(w, s, (x) => dodajSprawe(s, x));
   posiedzeniaZarzadow(w, s, (x) => dodajSprawe(s, x));
   const chetni = tydzienLudzi(w, s);
   rozlamy(w, s);

@@ -20,6 +20,8 @@ export const Skutek = z.discriminatedUnion('co', [
   z.strictObject({ co: z.literal('uchybienia'), kto: z.literal('gracz'), delta: N }),
   z.strictObject({ co: z.literal('czlonkowie'), kto: z.literal('gracz'), procent: N }),
   z.strictObject({ co: z.enum(['rzad', 'antysystem', 'polaryzacja', 'dni']), delta: N }),
+  /** Zadowolenie frakcji w partii: wszystkich albo jednej, jeśli w niej działa. */
+  z.strictObject({ co: z.literal('frakcje'), kto: z.literal('gracz'), id: T.optional(), delta: N }),
   z.strictObject({ co: z.enum(['uwaga', 'problem', 'grupa', 'typ']), id: T, delta: N, opoznienie: N.optional() }),
   z.strictObject({ co: z.literal('opinia'), os: T, delta: N, typ: T.optional() }),
   z.strictObject({ co: z.literal('wydarzenie'), id: T, zaTygodni: N, szansa: N }),
@@ -60,6 +62,9 @@ export type Program = z.infer<typeof Program>;
 export const Akcja = z.strictObject({
   id: T, nazwa: T, opis: T, koszt: N, dni: N, sztab: N, cel: z.enum(['wojewodztwo', 'medium', 'partia', 'problem', 'os', 'zasieg', 'cecha', 'program']).nullable(),
   efekt: N, cecha: T.nullable().optional(), wiek: Wiek.optional(), odstep: N.optional(),
+  /** Działania opisane samymi danymi: gdzie je pokazać, jak chętnie robi je sztab i co z nich wynika. */
+  grupa: z.enum(['kampania', 'organizacja', 'program']).optional(), chec: z.strictObject({ zwykla: N, kampania: N }).optional(),
+  wyniki: z.strictObject({ szansa: N, udany: z.strictObject({ opis: T, skutki: z.array(Skutek) }), nieudany: z.strictObject({ opis: T, skutki: z.array(Skutek) }) }).optional(),
 });
 export type Akcja = z.infer<typeof Akcja>;
 export const Medium = z.strictObject({ id: T, nazwa: T, typ: T, zasieg: N, pozycje: z.array(N).nullable(), wiek: Wiek, styl: T, ostrosc: N });
@@ -213,6 +218,8 @@ export const DaneSwiata = z.strictObject({
   podzieloneJednostki: z.record(T, z.record(T, z.record(T, N))), okregJednomandatowy: z.record(T, T), kluby: z.record(T, N),
 });
 
+export const FrakcjaPartii = z.strictObject({ id: T, nazwa: T, opis: T, os: T.nullable(), kierunek: N.nullable(), waga: N });
+export const Zaplecze = z.strictObject({ id: z.enum(['mlodziez', 'prasa', 'eksperci']), nazwa: T, opis: T, skutek: T, poziomy: z.array(T).length(4), wejscie: z.array(N).length(3), tydzien: z.array(N).length(3) });
 const TekstSporu = z.strictObject({ id: T, my: T, oni: T });
 /** Trybunał i sądy: skład startowy, nazwy sądów, zarzuty i powody sporów. */
 export const Sady = z.strictObject({
@@ -234,7 +241,7 @@ export const Tresc = z.strictObject({
   osie: z.array(z.strictObject({ id: T, nazwa: T, lewy: T, prawy: T })),
   linie: z.array(Linia), partie: z.array(PartiaStartowa), problemy: z.array(Problem), grupy: z.array(Grupa), fale: z.array(Fala), programy: z.array(Program), akcje: z.array(Akcja),
   media: z.array(Medium), wydarzenia: z.array(Wydarzenie), naglowki: Naglowki, nazwy: Nazwy, przeszlosci: z.array(Przeszlosc).min(1),
-  resorty: z.array(Resort), komisje: z.array(Komisja), ustroj: z.array(ZmianaUstroju), zyciorysy: Zyciorysy, plany: z.array(PlanSztabu), zarzad: z.array(PunktZarzadu), kampanie: z.array(ZdarzenieKampanii), sady: Sady, historia: z.array(WynikHistoryczny), interakcje: z.array(Interakcja), debaty: Debaty, wystapienia: Wystapienia, samorzad: TrescSamorzadu, unia: TrescUnii, parametry: ParametryGry,
+  resorty: z.array(Resort), komisje: z.array(Komisja), ustroj: z.array(ZmianaUstroju), zyciorysy: Zyciorysy, plany: z.array(PlanSztabu), zarzad: z.array(PunktZarzadu), kampanie: z.array(ZdarzenieKampanii), sady: Sady, frakcje: z.array(FrakcjaPartii).min(4), zaplecze: z.array(Zaplecze).length(3), historia: z.array(WynikHistoryczny), interakcje: z.array(Interakcja), debaty: Debaty, wystapienia: Wystapienia, samorzad: TrescSamorzadu, unia: TrescUnii, parametry: ParametryGry,
 }).superRefine((t, ctx) => {
   // Każde odwołanie w treści musi do czegoś prowadzić
   const idki = (x: readonly { id: string }[]): Set<string> => new Set(x.map((y) => y.id));

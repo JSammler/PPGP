@@ -649,5 +649,247 @@
   "stanowcze": [
    "gospodarka"
   ]
+ },
+ {
+  "id": "socliberalizm_miejski",
+  "nazwa": "Partia miast",
+  "opis": "Transport publiczny, mieszkania, zieleń i silne metropolie.",
+  "rodzina": "samorzadowa",
+  "pozycje": [
+   3.2,
+   2.4,
+   1.8,
+   1.7,
+   3.2,
+   2.4
+  ],
+  "centralizacja": 2,
+  "elity": 2.6,
+  "antysystem": 0.1,
+  "stanowcze": [
+   "klimat"
+  ]
+ },
+ {
+  "id": "konserwatyzm_ekologiczny",
+  "nazwa": "Zielony konserwatyzm",
+  "opis": "Ochrona przyrody jako obowiązek wobec przodków i dzieci.",
+  "rodzina": "centroprawicowa",
+  "pozycje": [
+   4.0,
+   5.4,
+   3.6,
+   2.0,
+   5.2,
+   2.8
+  ],
+  "centralizacja": 3.2,
+  "elity": 3,
+  "antysystem": 0.1,
+  "stanowcze": [
+   "swiatopoglad",
+   "klimat"
+  ]
+ },
+ {
+  "id": "prawica_socjalna_pro_ue",
+  "nazwa": "Socjalna prawica europejska",
+  "opis": "Rodzina i opieka państwa, ale w silnej Unii.",
+  "rodzina": "centroprawicowa",
+  "pozycje": [
+   2.6,
+   5.4,
+   2.0,
+   3.8,
+   5.0,
+   2.2
+  ],
+  "centralizacja": 3.6,
+  "elity": 3.4,
+  "antysystem": 0.05,
+  "stanowcze": [
+   "swiatopoglad",
+   "europa"
+  ]
+ },
+ {
+  "id": "minarchizm",
+  "nazwa": "Państwo minimum",
+  "opis": "Sądy, wojsko i policja. Resztą zajmą się ludzie.",
+  "rodzina": "wolnosciowa",
+  "pozycje": [
+   7.0,
+   3.0,
+   4.0,
+   5.6,
+   3.6,
+   3.4
+  ],
+  "centralizacja": 1.6,
+  "elity": 2.6,
+  "antysystem": 0.3,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "syndykalizm",
+  "nazwa": "Partia pracy i związków",
+  "opis": "Głos pracowników w zarządach, krótszy tydzień pracy, silne związki.",
+  "rodzina": "lewicowa",
+  "pozycje": [
+   1.5,
+   3.4,
+   2.8,
+   3.8,
+   4.2,
+   3.0
+  ],
+  "centralizacja": 3.2,
+  "elity": 5.2,
+  "antysystem": 0.25,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "merytokracja",
+  "nazwa": "Rządy fachowców",
+  "opis": "Konkursy zamiast nominacji i decyzje oparte na badaniach.",
+  "rodzina": "centrowa",
+  "pozycje": [
+   4.6,
+   3.2,
+   2.2,
+   2.8,
+   4.2,
+   2.2
+  ],
+  "centralizacja": 4.2,
+  "elity": 1.6,
+  "antysystem": 0.1,
+  "stanowcze": [
+   "europa"
+  ]
+ },
+ {
+  "id": "neutralizm",
+  "nazwa": "Neutralizm",
+  "opis": "Z daleka od cudzych wojen, wojsko tylko do obrony.",
+  "rodzina": "narodowa",
+  "pozycje": [
+   4.0,
+   4.8,
+   5.4,
+   4.8,
+   5.8,
+   6.6
+  ],
+  "centralizacja": 3.6,
+  "elity": 5,
+  "antysystem": 0.45,
+  "stanowcze": [
+   "ukraina"
+  ]
+ },
+ {
+  "id": "atlantyzm",
+  "nazwa": "Atlantyzm",
+  "opis": "Sojusz z Ameryką, silna armia i twarda polityka wobec Wschodu.",
+  "rodzina": "prawicowa",
+  "pozycje": [
+   5.0,
+   5.0,
+   3.8,
+   4.8,
+   5.8,
+   1.2
+  ],
+  "centralizacja": 4,
+  "elity": 3,
+  "antysystem": 0.05,
+  "stanowcze": [
+   "ukraina"
+  ]
+ },
+ {
+  "id": "republikanizm",
+  "nazwa": "Republikanizm obywatelski",
+  "opis": "Rządy prawa, jawność i obywatelskie obowiązki.",
+  "rodzina": "centrowa",
+  "pozycje": [
+   4.2,
+   3.8,
+   2.6,
+   3.6,
+   4.6,
+   2.0
+  ],
+  "centralizacja": 3,
+  "elity": 3.6,
+  "antysystem": 0.15,
+  "stanowcze": [
+   "europa"
+  ]
+ },
+ {
+  "id": "partia_rodzin",
+  "nazwa": "Partia rodzin",
+  "opis": "Dzieci, mieszkania i czas dla bliskich ponad innymi sporami.",
+  "rodzina": "ludowa",
+  "pozycje": [
+   2.6,
+   4.8,
+   3.0,
+   3.8,
+   4.8,
+   2.8
+  ],
+  "centralizacja": 3.4,
+  "elity": 3.8,
+  "antysystem": 0.1,
+  "stanowcze": [
+   "gospodarka"
+  ]
+ },
+ {
+  "id": "cyfrowa_demokracja",
+  "nazwa": "Partia cyfrowych wolności",
+  "opis": "Prywatność, otwarte dane i głosowania w sieci.",
+  "rodzina": "wolnosciowa",
+  "pozycje": [
+   4.0,
+   1.8,
+   2.6,
+   2.8,
+   3.4,
+   2.6
+  ],
+  "centralizacja": 1.8,
+  "elity": 5,
+  "antysystem": 0.4,
+  "stanowcze": [
+   "swiatopoglad"
+  ]
+ },
+ {
+  "id": "spoldzielczosc",
+  "nazwa": "Ruch spółdzielczy",
+  "opis": "Wspólna własność: mieszkania, sklepy, energia i banki.",
+  "rodzina": "ludowa",
+  "pozycje": [
+   2.2,
+   3.6,
+   2.8,
+   2.6,
+   4.2,
+   2.8
+  ],
+  "centralizacja": 2.2,
+  "elity": 4.6,
+  "antysystem": 0.2,
+  "stanowcze": [
+   "gospodarka"
+  ]
  }
 ]

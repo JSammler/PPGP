@@ -27,6 +27,8 @@ export interface Polityk extends DaneLidera {
 }
 export interface Osoba extends Polityk { partia: string; /** Niezrzeszony, który głosuje z rządem. */ zaRzadem?: boolean }
 
+/** Skrzydło partii. `sila`: część partii, 0-1; `lider`: id osoby; `kierunek`: gdzie chce ją przesunąć na osi `os`. */
+export interface Frakcja { id: string; os: string | null; kierunek: number | null; sila: number; zadowolenie: number; lider: string; postulat: string | null }
 export interface Partia {
   id: string; nazwa: string; skrot: string; kolor: string; linia: string; styl: string; lider: Polityk;
   /** Nazwa znaku graficznego; interfejs rysuje go sam. */
@@ -52,6 +54,9 @@ export interface Partia {
   relacje: Record<string, number>;
   /** Funkcja w zarządzie -> id osoby. */
   zarzad: Record<string, string>;
+  frakcje: Frakcja[];
+  /** Poziomy 0-3. */
+  zaplecze: Record<'mlodziez' | 'prasa' | 'eksperci', number>;
   wycofana?: string;
 }
 export interface FalaTrwajaca { id: string; od: number; tygodni: number; ruchPowstal: boolean }

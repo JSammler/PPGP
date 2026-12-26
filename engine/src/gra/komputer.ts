@@ -74,7 +74,7 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: Zlecen
         return kampania || luka < 5 ? 0 : 1.5 * Math.max(0.25, (90 - Object.values(p.lider.cechy).reduce((a, b) => a + b, 0) / CECHY.length) / 30);
       }
       case 'badanie': return zlecenie && s.tydzien - (p.ostatnio['badanie'] ?? -99) >= (kampania ? 3 : 9) ? 0.7 : 0;
-      default: return 0;
+      default: return w.t.akcje.find((a) => a.id === id)?.chec?.[kampania ? 'kampania' : 'zwykla'] ?? 0;
     }
   };
   const styl = zlecenie ? {} : STYLE[p.styl] ?? {};
