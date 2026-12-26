@@ -1,0 +1,40 @@
+{
+ "metody": [
+  {"id": "strajk", "nazwa": "strajk", "opis": "Stoją zakłady, a rząd liczy straty.", "skutki": [{"co": "rzad", "delta": -0.5}, {"co": "uwaga", "id": "praca", "delta": 1.2}, {"co": "problem", "id": "finanse", "delta": 0.15}, {"co": "polaryzacja", "delta": 0.1}]},
+  {"id": "blokada", "nazwa": "blokada dróg", "opis": "Traktory stoją na drogach, a kierowcy klną.", "skutki": [{"co": "rzad", "delta": -0.45}, {"co": "uwaga", "id": "rolnictwo", "delta": 1.5}, {"co": "problem", "id": "transport", "delta": 0.4}, {"co": "polaryzacja", "delta": 0.1}]},
+  {"id": "marsz", "nazwa": "marsz", "opis": "Tysiące ludzi pod siedzibą rządu.", "skutki": [{"co": "rzad", "delta": -0.4}, {"co": "antysystem", "delta": 0.1}, {"co": "polaryzacja", "delta": 0.12}]},
+  {"id": "list", "nazwa": "list otwarty", "opis": "Czytany z mównic i ambon.", "skutki": [{"co": "rzad", "delta": -0.2}]},
+  {"id": "lobbing", "nazwa": "nacisk za kulisami", "opis": "Nikt niczego nie organizuje, a projekt i tak wraca do poprawki.", "skutki": [{"co": "rzad", "delta": -0.12}, {"co": "uwaga", "id": "finanse", "delta": 0.4}]},
+  {"id": "kampania", "nazwa": "kampania społeczna", "opis": "Plakaty i filmy, których nie da się ominąć.", "skutki": [{"co": "rzad", "delta": -0.25}, {"co": "uwaga", "id": "zaufanie_panstwa", "delta": 0.5}]}
+ ],
+ "lista": [
+  {"id": "zwiazek_duzy", "nazwa": "Centrala związkowa „Praca i Solidarność”", "rodzaj": "zwiazek", "grupy": ["pracownicy", "przemysl"], "problemy": ["praca", "ceny"], "sila": 0.9, "nerwowosc": 0.5, "metoda": "strajk", "os": "gospodarka", "kierunek": 2.0},
+  {"id": "zwiazek_krajowy", "nazwa": "Porozumienie Związków Zawodowych", "rodzaj": "zwiazek", "grupy": ["pracownicy", "budzetowka"], "problemy": ["praca", "edukacja"], "sila": 0.7, "nerwowosc": 0.4, "metoda": "marsz", "os": "gospodarka", "kierunek": 1.8},
+  {"id": "gornicy", "nazwa": "Związek górników", "rodzaj": "zwiazek", "grupy": ["przemysl"], "problemy": ["energia"], "sila": 0.8, "nerwowosc": 0.8, "metoda": "strajk", "os": "klimat", "kierunek": 6.2},
+  {"id": "nauczyciele", "nazwa": "Związek nauczycieli", "rodzaj": "zwiazek", "grupy": ["budzetowka"], "problemy": ["edukacja"], "sila": 0.6, "nerwowosc": 0.5, "metoda": "strajk", "os": "gospodarka", "kierunek": 2.4},
+  {"id": "pielegniarki", "nazwa": "Związek pielęgniarek i położnych", "rodzaj": "zwiazek", "grupy": ["budzetowka"], "problemy": ["zdrowie"], "sila": 0.6, "nerwowosc": 0.5, "metoda": "marsz", "os": "gospodarka", "kierunek": 2.2},
+  {"id": "rolnicy", "nazwa": "Porozumienie organizacji rolniczych", "rodzaj": "zwiazek", "grupy": ["rolnicy"], "problemy": ["rolnictwo"], "sila": 0.8, "nerwowosc": 0.8, "metoda": "blokada", "os": "gospodarka", "kierunek": 2.8},
+  {"id": "mundurowi", "nazwa": "Związek służb mundurowych", "rodzaj": "zwiazek", "grupy": ["mundurowi"], "problemy": ["bezpieczenstwo_wew", "obronnosc"], "sila": 0.5, "nerwowosc": 0.4, "metoda": "marsz", "os": "swiatopoglad", "kierunek": 5.0},
+  {"id": "episkopat", "nazwa": "Konferencja biskupów", "rodzaj": "kosciol", "grupy": ["kosciol", "seniorzy"], "problemy": ["demografia", "edukacja"], "sila": 0.9, "nerwowosc": 0.3, "metoda": "list", "os": "swiatopoglad", "kierunek": 6.3},
+  {"id": "katolicy_swieccy", "nazwa": "Forum katolików świeckich", "rodzaj": "kosciol", "grupy": ["kosciol", "rodziny"], "problemy": ["demografia"], "sila": 0.4, "nerwowosc": 0.4, "metoda": "marsz", "os": "swiatopoglad", "kierunek": 5.8},
+  {"id": "pracodawcy", "nazwa": "Konfederacja pracodawców", "rodzaj": "biznes", "grupy": ["przedsiebiorcy"], "problemy": ["finanse", "praca"], "sila": 0.8, "nerwowosc": 0.2, "metoda": "lobbing", "os": "gospodarka", "kierunek": 6.0},
+  {"id": "male_firmy", "nazwa": "Izba małych firm", "rodzaj": "biznes", "grupy": ["przedsiebiorcy"], "problemy": ["ceny", "finanse"], "sila": 0.6, "nerwowosc": 0.4, "metoda": "marsz", "os": "gospodarka", "kierunek": 5.6},
+  {"id": "banki", "nazwa": "Związek banków", "rodzaj": "biznes", "grupy": ["przedsiebiorcy"], "problemy": ["mieszkania", "finanse"], "sila": 0.6, "nerwowosc": 0.2, "metoda": "lobbing", "os": "gospodarka", "kierunek": 5.8},
+  {"id": "deweloperzy", "nazwa": "Zrzeszenie firm budowlanych", "rodzaj": "biznes", "grupy": ["przedsiebiorcy"], "problemy": ["mieszkania"], "sila": 0.5, "nerwowosc": 0.2, "metoda": "lobbing", "os": "gospodarka", "kierunek": 5.6},
+  {"id": "technologie", "nazwa": "Rada firm technologicznych", "rodzaj": "biznes", "grupy": ["mlodzi", "przedsiebiorcy"], "problemy": ["technologia"], "sila": 0.4, "nerwowosc": 0.2, "metoda": "lobbing", "os": "gospodarka", "kierunek": 5.4},
+  {"id": "ekolodzy", "nazwa": "Koalicja klimatyczna", "rodzaj": "spoleczna", "grupy": ["mlodzi"], "problemy": ["srodowisko", "energia"], "sila": 0.5, "nerwowosc": 0.6, "metoda": "marsz", "os": "klimat", "kierunek": 1.7},
+  {"id": "prawa", "nazwa": "Fundacja praw człowieka", "rodzaj": "spoleczna", "grupy": ["mlodzi"], "problemy": ["zaufanie_panstwa", "migracja"], "sila": 0.4, "nerwowosc": 0.4, "metoda": "kampania", "os": "swiatopoglad", "kierunek": 2.2},
+  {"id": "kobiety", "nazwa": "Kongres kobiet", "rodzaj": "spoleczna", "grupy": ["mlodzi", "rodziny"], "problemy": ["demografia", "zdrowie"], "sila": 0.6, "nerwowosc": 0.6, "metoda": "marsz", "os": "swiatopoglad", "kierunek": 1.8},
+  {"id": "lokatorzy", "nazwa": "Ruch lokatorów", "rodzaj": "spoleczna", "grupy": ["najemcy"], "problemy": ["mieszkania"], "sila": 0.4, "nerwowosc": 0.6, "metoda": "marsz", "os": "gospodarka", "kierunek": 1.8},
+  {"id": "pacjenci", "nazwa": "Federacja pacjentów", "rodzaj": "spoleczna", "grupy": ["seniorzy", "rodziny"], "problemy": ["zdrowie"], "sila": 0.5, "nerwowosc": 0.3, "metoda": "kampania", "os": "gospodarka", "kierunek": 2.5},
+  {"id": "emeryci", "nazwa": "Związek emerytów", "rodzaj": "spoleczna", "grupy": ["seniorzy"], "problemy": ["ceny", "demografia"], "sila": 0.6, "nerwowosc": 0.3, "metoda": "list", "os": "gospodarka", "kierunek": 2.2},
+  {"id": "niepelnosprawni", "nazwa": "Porozumienie opiekunów osób z niepełnosprawnościami", "rodzaj": "spoleczna", "grupy": ["rodziny"], "problemy": ["demografia"], "sila": 0.4, "nerwowosc": 0.6, "metoda": "marsz", "os": "gospodarka", "kierunek": 2.2},
+  {"id": "kresowi", "nazwa": "Straż Granic i Tradycji", "rodzaj": "spoleczna", "grupy": ["male_miasta"], "problemy": ["migracja"], "sila": 0.4, "nerwowosc": 0.6, "metoda": "marsz", "os": "migracja", "kierunek": 6.4},
+  {"id": "weterani", "nazwa": "Federacja weteranów i rezerwistów", "rodzaj": "spoleczna", "grupy": ["mundurowi"], "problemy": ["obronnosc"], "sila": 0.4, "nerwowosc": 0.3, "metoda": "list", "os": "ukraina", "kierunek": 2.6},
+  {"id": "prawnicy", "nazwa": "Stowarzyszenie sędziów i adwokatów", "rodzaj": "spoleczna", "grupy": ["budzetowka"], "problemy": ["zaufanie_panstwa"], "sila": 0.4, "nerwowosc": 0.3, "metoda": "list", "os": "swiatopoglad", "kierunek": 3.0},
+  {"id": "gminy", "nazwa": "Związek miast i gmin", "rodzaj": "samorzad", "grupy": ["male_miasta"], "problemy": ["transport", "finanse"], "sila": 0.6, "nerwowosc": 0.3, "metoda": "list", "os": "gospodarka", "kierunek": 3.6},
+  {"id": "miasta", "nazwa": "Unia dużych miast", "rodzaj": "samorzad", "grupy": ["najemcy"], "problemy": ["transport", "mieszkania"], "sila": 0.6, "nerwowosc": 0.3, "metoda": "list", "os": "gospodarka", "kierunek": 3.2},
+  {"id": "kibice", "nazwa": "Porozumienie kibiców", "rodzaj": "spoleczna", "grupy": ["przemysl"], "problemy": ["bezpieczenstwo_wew"], "sila": 0.3, "nerwowosc": 0.7, "metoda": "marsz", "os": "swiatopoglad", "kierunek": 5.6},
+  {"id": "rodzice", "nazwa": "Rada rodziców", "rodzaj": "spoleczna", "grupy": ["rodziny"], "problemy": ["edukacja", "technologia"], "sila": 0.4, "nerwowosc": 0.4, "metoda": "kampania", "os": "swiatopoglad", "kierunek": 4.2}
+ ]
+}

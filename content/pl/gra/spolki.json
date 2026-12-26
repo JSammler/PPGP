@@ -1,0 +1,38 @@
+{
+ "typy": [
+  {"id": "swoi", "nazwa": "Ludzie partii", "opis": "Frakcje i działacze są zadowoleni, a spółka robi to, o co prosi rząd. Wyniki słabną i rośnie ryzyko afery.", "jakosc": [25, 55], "ryzyko": [0.5, 0.95], "partia": 1},
+  {"id": "fachowcy", "nazwa": "Fachowcy z rynku", "opis": "Najlepsze wyniki. Działacze pytają, po co wygrywali wybory.", "jakosc": [60, 90], "ryzyko": [0.05, 0.3], "partia": -1},
+  {"id": "konkurs", "nazwa": "Otwarty konkurs", "opis": "Dobre wyniki i czyste ręce, ale trwa to dwa miesiące.", "jakosc": [52, 84], "ryzyko": [0.03, 0.2], "partia": -0.4}
+ ],
+ "lista": [
+  {"id": "paliwa", "nazwa": "Krajowy koncern paliwowy", "branza": "paliwa i gaz", "problem": "energia", "waga": 3},
+  {"id": "energetyka_wsch", "nazwa": "Grupa energetyczna Wschód", "branza": "prąd", "problem": "energia", "waga": 2},
+  {"id": "energetyka_zach", "nazwa": "Grupa energetyczna Zachód", "branza": "prąd", "problem": "energia", "waga": 2},
+  {"id": "sieci", "nazwa": "Operator sieci przesyłowych", "branza": "prąd", "problem": "energia", "waga": 2},
+  {"id": "kopalnie", "nazwa": "Spółka węglowa", "branza": "węgiel", "problem": "energia", "waga": 2},
+  {"id": "miedz", "nazwa": "Koncern miedziowy", "branza": "miedź i srebro", "problem": "praca", "waga": 2},
+  {"id": "bank", "nazwa": "Największy bank z udziałem państwa", "branza": "bank", "problem": "ceny", "waga": 3},
+  {"id": "ubezpieczenia", "nazwa": "Państwowy ubezpieczyciel", "branza": "ubezpieczenia", "problem": "finanse", "waga": 3},
+  {"id": "bank_rozwoju", "nazwa": "Państwowy bank rozwoju", "branza": "bank", "problem": "mieszkania", "waga": 2},
+  {"id": "kolej_pas", "nazwa": "Przewoźnik kolejowy", "branza": "pociągi pasażerskie", "problem": "transport", "waga": 2},
+  {"id": "tory", "nazwa": "Zarządca torów", "branza": "linie kolejowe", "problem": "transport", "waga": 2},
+  {"id": "poczta", "nazwa": "Poczta", "branza": "przesyłki", "problem": "praca", "waga": 1},
+  {"id": "lotnisko", "nazwa": "Spółka budująca wielkie lotnisko", "branza": "lotnisko i kolej", "problem": "transport", "waga": 2},
+  {"id": "zbrojenia", "nazwa": "Grupa zbrojeniowa", "branza": "broń i amunicja", "problem": "obronnosc", "waga": 3},
+  {"id": "stocznie", "nazwa": "Stocznie", "branza": "okręty i wieże wiatrowe", "problem": "obronnosc", "waga": 1},
+  {"id": "chemia", "nazwa": "Grupa chemiczna", "branza": "nawozy", "problem": "rolnictwo", "waga": 2},
+  {"id": "zywnosc", "nazwa": "Holding spożywczy", "branza": "cukier, skrobia i skup", "problem": "rolnictwo", "waga": 1},
+  {"id": "lasy", "nazwa": "Gospodarstwo leśne", "branza": "lasy państwowe", "problem": "srodowisko", "waga": 2},
+  {"id": "porty", "nazwa": "Zarządy portów morskich", "branza": "porty", "problem": "ceny", "waga": 1},
+  {"id": "cyfra", "nazwa": "Państwowa spółka informatyczna", "branza": "systemy dla urzędów", "problem": "technologia", "waga": 1},
+  {"id": "leki", "nazwa": "Krajowy producent leków", "branza": "leki", "problem": "zdrowie", "waga": 1}
+ ],
+ "afery": [
+  {"id": "sponsoring", "tytul": "Dziwne umowy sponsorskie", "tekst": "Spółka płaciła fundacji, której prezes startował z list partii.", "skutki": [{"co": "antysystem", "delta": 0.8}, {"co": "uwaga", "id": "zaufanie_panstwa", "delta": 6}, {"co": "wiarygodnosc", "kto": "gracz", "delta": -2.2}, {"co": "rzad", "delta": -1}]},
+  {"id": "pensje", "tytul": "Premia mimo strat", "tekst": "Zarząd wypłacił sobie premie w roku, w którym spółka straciła pieniądze.", "skutki": [{"co": "antysystem", "delta": 0.6}, {"co": "uwaga", "id": "zaufanie_panstwa", "delta": 4}, {"co": "wiarygodnosc", "kto": "gracz", "delta": -1.6}, {"co": "rzad", "delta": -0.8}]},
+  {"id": "rodzina", "tytul": "Kuzyni w radzie nadzorczej", "tekst": "Dziennikarze rozrysowali drzewo genealogiczne zarządu. Nie zmieściło się na jednej stronie.", "skutki": [{"co": "antysystem", "delta": 0.8}, {"co": "uwaga", "id": "zaufanie_panstwa", "delta": 5}, {"co": "wiarygodnosc", "kto": "gracz", "delta": -2}, {"co": "lider", "kto": "gracz", "delta": -0.8}]},
+  {"id": "przetarg", "tytul": "Przetarg z jednym oferentem", "tekst": "Najdroższy kontrakt roku dostała firma założona trzy miesiące wcześniej.", "skutki": [{"co": "antysystem", "delta": 0.9}, {"co": "uwaga", "id": "zaufanie_panstwa", "delta": 7}, {"co": "wiarygodnosc", "kto": "gracz", "delta": -2.6}, {"co": "rzad", "delta": -1.4}]},
+  {"id": "kwalifikacje", "tytul": "Kurs zamiast doświadczenia", "tekst": "Prezes ma dyplom z weekendowego kursu i dobre kontakty w biurze partii.", "skutki": [{"co": "antysystem", "delta": 0.5}, {"co": "uwaga", "id": "zaufanie_panstwa", "delta": 4}, {"co": "wiarygodnosc", "kto": "gracz", "delta": -1.5}]},
+  {"id": "awaria", "tytul": "Awaria, o której wiedziano", "tekst": "Zarząd przez pół roku chował raport o stanie urządzeń.", "skutki": [{"co": "antysystem", "delta": 0.5}, {"co": "uwaga", "id": "zaufanie_panstwa", "delta": 4}, {"co": "wiarygodnosc", "kto": "gracz", "delta": -1.8}, {"co": "rzad", "delta": -1.2}]}
+ ]
+}

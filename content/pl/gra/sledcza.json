@@ -1,0 +1,28 @@
+{
+ "role": [
+  {"id": "dyrektor", "nazwa": "były dyrektor departamentu", "odpornosc": 40, "wie": 0.7},
+  {"id": "sekretarz", "nazwa": "była szefowa gabinetu politycznego", "odpornosc": 55, "wie": 0.8},
+  {"id": "kontroler", "nazwa": "kontroler NIK", "odpornosc": 70, "wie": 0.9},
+  {"id": "przedsiebiorca", "nazwa": "przedsiębiorca z branży", "odpornosc": 45, "wie": 0.6},
+  {"id": "ekspert", "nazwa": "niezależny ekspert", "odpornosc": 65, "wie": 0.4},
+  {"id": "wiceminister", "nazwa": "polityk z kierownictwa resortu", "odpornosc": 60, "wie": 0.8},
+  {"id": "urzednik", "nazwa": "urzędnik, który pisał notatki", "odpornosc": 35, "wie": 0.85},
+  {"id": "prezes", "nazwa": "były prezes państwowej spółki", "odpornosc": 58, "wie": 0.75},
+  {"id": "sygnalista", "nazwa": "osoba, która pierwsza zgłosiła sprawę", "odpornosc": 38, "wie": 0.95},
+  {"id": "szef", "nazwa": "szef partii, której dotyczy sprawa", "odpornosc": 72, "wie": 0.7}
+ ],
+ "pytania": [
+  {"id": "dokumenty", "nazwa": "Pokazać dokument", "opis": "Najpewniejsza droga do ustaleń, ale nudna dla kamer.", "cecha": "kompetencje", "dowody": 9, "rozglos": 0.3, "ryzyko": 0.1, "teksty": ["Pod tą notatką jest podpis świadka. Dlaczego powstała dopiero po decyzji?", "Dokument krążył po resorcie trzy tygodnie. Kto kazał go wstrzymać?", "W aktach brakuje dwóch stron. Kiedy zniknęły?", "Data na umowie jest wcześniejsza niż data opinii prawnej. Jak to możliwe?"]},
+  {"id": "sprzecznosc", "nazwa": "Wytknąć sprzeczność", "opis": "Działa na świadka, który wcześniej mówił co innego.", "cecha": "negocjacje", "dowody": 7, "rozglos": 0.6, "ryzyko": 0.25, "teksty": ["Poprzedni świadek mówił coś dokładnie odwrotnego. Kto z Państwa się myli?", "Tydzień temu w wywiadzie padło inne wyjaśnienie. Które jest prawdziwe?", "Najpierw słyszymy, że spotkania nie było, a teraz, że było krótkie. To jak było?"]},
+  {"id": "presja", "nazwa": "Przycisnąć", "opis": "Szybkie pytania jedno za drugim. Świadek może się załamać albo zyskać współczucie.", "cecha": "odpornosc", "dowody": 8, "rozglos": 1, "ryzyko": 0.45, "teksty": ["Proste pytanie: tak czy nie?", "Kto podjął decyzję? Proszę o nazwisko, a nie o procedurę.", "Pytam o to samo czwarty raz. Skąd ta niechęć do odpowiedzi?"]},
+  {"id": "ludzki", "nazwa": "Zapytać po ludzku", "opis": "Spokój otwiera ludzi, którzy boją się przełożonych.", "cecha": "charyzma", "dowody": 6, "rozglos": 0.4, "ryzyko": 0.05, "teksty": ["Czy ktoś dawał do zrozumienia, że lepiej nie zadawać pytań?", "Co dziś należałoby zrobić inaczej?", "Kiedy pojawiła się pierwsza myśl, że coś jest nie tak?"]},
+  {"id": "kamera", "nazwa": "Mówić do kamer", "opis": "Mocne zdanie na wieczorne wiadomości. Ustaleń z tego nie będzie.", "cecha": "medialnosc", "dowody": 1, "rozglos": 1.6, "ryzyko": 0.3, "teksty": ["Ludzie przed telewizorami widzą, ile są warte te wyjaśnienia.", "To nie jest niewiedza. To jest system.", "Polacy mają prawo usłyszeć to jedno zdanie: kto za to odpowiada?"]}
+ ],
+ "odpowiedzi": {"szczera": ["Decyzję podjęto ustnie, na spotkaniu, z którego nie ma protokołu.", "Tak, ostrzeżenie dotarło na czas. Odłożono je do szuflady.", "Zwracano mi uwagę, żeby nie pisać o tym w poczcie służbowej.", "Pieniądze przesunięto w ostatnim dniu roku, żeby nie przepadły. Potem nikt tego nie sprawdził.", "To był pośpiech, a nie zła wola. Ale procedury złamano."], "wymijajaca": ["Nie przypominam sobie takiego spotkania.", "To leżało w kompetencjach innego departamentu.", "Bez dokumentów nie odpowiem, a przy sobie ich nie mam.", "Działaliśmy zgodnie z ówczesnym stanem wiedzy.", "Nie potrafię tego dziś odtworzyć."], "odmowa": ["Korzystam z prawa do odmowy odpowiedzi na to pytanie.", "Za radą pełnomocnika nie odpowiem na to pytanie.", "Odmawiam. Odpowiedź mogłaby mnie narazić na odpowiedzialność."], "atak": ["To nie jest przesłuchanie, tylko wiec wyborczy.", "Pytanie zawiera tezę, więc nie ma na co odpowiadać.", "Komisja zna odpowiedź. Leży w aktach od miesiąca, wystarczy przeczytać."]},
+ "obrona": [
+  {"id": "szczerze", "nazwa": "Mówić wszystko", "opis": "Komisja dowie się więcej, ale wyborcy cenią szczerość."},
+  {"id": "spokojnie", "nazwa": "Odpowiadać tylko na pytania", "opis": "Krótko i na temat. Najmniej ryzyka."},
+  {"id": "odmowa", "nazwa": "Odmawiać odpowiedzi", "opis": "Prawo na to pozwala, gdy odpowiedź grozi świadkowi odpowiedzialnością. Ludzie pomyślą swoje."},
+  {"id": "atak", "nazwa": "Zaatakować komisję", "opis": "Własni wyborcy będą zachwyceni, reszta mniej."}
+ ]
+}

@@ -502,5 +502,20 @@
  ],
  "glosowania.immunitet": [
   {"od": "2009-12-01", "do": null, "wartosc": {"typ": "ustawowa", "czesc": [1, 2]}, "podstawa": "Ustawa o wykonywaniu mandatu posła i senatora art. 7c ust. 6: bezwzględna większość ustawowej liczby posłów"}
- ]
+ ],
+  "glosowania.referendumKraju": [
+    {"od": "2027-01-01", "do": null, "wartosc": {"typ": "bezwzgledna"}, "podstawa": "Konst. 125 ust. 2; ustawa o referendum ogólnokrajowym 68"}
+  ],
+  "progi.referendum": [
+    {"od": "2027-01-01", "do": null, "wartosc": 69, "podstawa": "ustawa o referendum ogólnokrajowym 65 ust. 3"}
+  ],
+  "progi.sedzia": [
+    {"od": "2027-01-01", "do": null, "wartosc": 50, "podstawa": "Regulamin Sejmu 30 ust. 1"}
+  ],
+  "terminy.referendum": [
+    {"od": "2027-01-01", "do": null, "wartosc": 90, "podstawa": "ustawa o referendum ogólnokrajowym 65-66"}
+  ],
+  "sledcza.sklad": [
+    {"od": "2027-01-01", "do": null, "wartosc": 11, "podstawa": "ustawa o sejmowej komisji śledczej 2"}
+  ]
 }
