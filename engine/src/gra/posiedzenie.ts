@@ -134,7 +134,7 @@ export function zlozBudzet(w: Swiat, s: StanGry, b: Omit<Budzet, 'przedlozony' |
   const praca = straconeProby(s, rok) ? 1 : s.data.slice(5) < '10-10' && s.data.slice(5) > '08-31' ? 9 : 4;
   const d: Druk = {
     id: ++s.parlament.numerDruku, rodzaj: 'budzet', budzet: { rok, deficyt: b.deficyt, wiecej: [...b.wiecej], mniej: [...b.mniej], przedlozony: s.data }, tresc: [], nazwa: `Ustawa budżetowa na ${rok} r.`, skala: 1, kto: szef, tryb: 'rzadowy',
-    etap: 'komisja', od: s.tydzien, termin: s.tydzien + praca + los.calkowita(2), data: s.data, umowy: {}, rozmowy: [], glosowania: [], przebieg: [],
+    etap: 'komisja', od: s.tydzien, termin: s.tydzien + praca + los.calkowita(2), data: s.data, umowy: {}, rozmowy: [], glosowania: [], wnioski: [], przebieg: [],
   };
   krokDruku(s, d, 'zlozony', `Rząd składa projekt: budżet ${opisBudzetu(b.deficyt)}`);
   s.parlament.druki.push(d);
@@ -217,7 +217,7 @@ export function budzetNaStart(w: Swiat, s: StanGry): void {
   const b = w.t.kraj.ustroj.budzetStart;
   const d: Druk = {
     id: ++s.parlament.numerDruku, rodzaj: 'budzet', budzet: { rok: b.rok, deficyt: b.deficyt, wiecej: [...b.wiecej], mniej: [...b.mniej], przedlozony: b.data }, tresc: [], nazwa: `Ustawa budżetowa na ${b.rok} r.`, skala: 1, kto: b.kto, tryb: 'rzadowy',
-    etap: 'druga', od: -13, termin: 1, data: b.data, umowy: {}, rozmowy: [], glosowania: [], przebieg: [{ data: b.data, krok: 'zlozony', tekst: 'Rząd składa projekt budżetu' }],
+    etap: 'druga', od: -13, termin: 1, data: b.data, umowy: {}, rozmowy: [], glosowania: [], wnioski: [], przebieg: [{ data: b.data, krok: 'zlozony', tekst: 'Rząd składa projekt budżetu' }],
   };
   s.parlament.druki.push(d);
   s.rzad.wykonawcy = { rok: b.rok - 1, partie: Object.keys(s.rzad.udzial).sort((x, y) => s.rzad.udzial[y]! - s.rzad.udzial[x]!) };

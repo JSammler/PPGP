@@ -207,7 +207,7 @@ export function zyciorys(w: Swiat, s: StanGry, x: Czlowiek): Zyciorys {
   const etapy: { od: number; do: number; funkcja: string }[] = [];
   const poczatkiPartii = [...w.t.partie].find((p) => p.id === x.partia)?.rok ?? rokStart;
   // Mandatu w parlamencie nie łączy się z mandatem w samorządzie
-  const start = o.kariera.find((e) => e.od < w.t.kraj.start);
+  const start = o.kariera.find((e) => e.od < w.t.kraj.start && !e.do);
   const mandatOd = start ? Number(start.od.slice(0, 4)) : rokStart;
   let rok = urodzony + 23 + los.calkowita(3);
   const praca = [...(z.praca[o.przeszlosc] ?? [])];

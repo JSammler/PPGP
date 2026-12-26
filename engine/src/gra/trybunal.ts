@@ -2,10 +2,11 @@
 import { dodajMiesiace } from '../kalendarz.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
-import { glosuj, wynikTekst, zapiszGlosowanie, type Stanowisko } from './glosowania.ts';
+import { glosuj, wybierzOsobe, wynikTekst, zapiszGlosowanie, type Stanowisko } from './glosowania.ts';
 import { losujPolityka, mandaty } from './osoby.ts';
 import { faza, zmienOcene } from './skutki.ts';
 import { grajace, ogranicz, partia, zapisz, znajdz, type Druk, type SprawaTrybunalu, type Sedzia, type Sprawa, type StanGry, type Swiat, type Wiekszosc, type WyrokTrybunalu } from './stan.ts';
+import { przyjetePoprawki, wzorPoprawki } from './poprawki.ts';
 import { duza, izbaPl, NEUTRALNE, ocenaDruku, szefRzadu } from './ustawy.ts';
 
 type Dodaj = (x: Sprawa) => void;
@@ -51,13 +52,59 @@ export function wybierzSedziego(w: Swiat, s: StanGry, kto: string, profil: strin
   s.trybunal.wybor = null;
   s.parlament.wnioski['sedzia'] = s.tydzien;
   if (!g.przyjete) { zapisz(s, 'parlament', `${izbaPl(w, 0).m} nie wybiera sędziego: ${nazwaSedziego(x)} ma ${wynikTekst(g)}. Miejsce w składzie, który tworzy ${trybunal(w)}, zostaje puste.`, kto, true); return { ok: false, powod: `Zabrakło głosów: ${wynikTekst(g)}.` }; }
+  return obejmij(w, s, x, kto, profil, wynikTekst(g));
+}
+function obejmij(w: Swiat, s: StanGry, x: Sedzia, kto: string, profil: string, wynik: string): Odpowiedz {
+  const pr = znajdz(w.t.sady.trybunal.profile, profil, 'profil kandydata');
   const wrogi = !s.rzad.udzial[s.glowa.partia] && s.glowa.partia !== kto;
   const los = strumien(s.ziarno, `slubowanie/${s.tydzien}/${x.id}`);
   if (wrogi && los.ulamek() < (profil === 'swoj' ? 0.6 : 0.2)) { x.slubowanie = s.tydzien + 5 + los.calkowita(16); x.spor = `${duza(w.t.kraj.ustroj.glowa)} zwleka z przyjęciem ślubowania`; }
   s.trybunal.sedziowie.push(x);
   if (profil === 'autorytet') { s.spoleczenstwo.polaryzacja = ogranicz(s.spoleczenstwo.polaryzacja - 0.6, 0, 100); zmienOcene(s, kto, 'wiarygodnosc', 0.6); } else if (profil === 'swoj') s.spoleczenstwo.polaryzacja = ogranicz(s.spoleczenstwo.polaryzacja + 0.6, 0, 100);
-  zapisz(s, 'parlament', `Nowy sędzia, ${trybunal(w)}: ${nazwaSedziego(x)}, ${pr.nazwa.toLowerCase()} (${wynikTekst(g)}).${x.slubowanie ? ` ${x.spor}, więc na razie nie orzeka.` : ''}`, kto, true);
-  return { ok: true, opis: `Wybrano: ${nazwaSedziego(x)}. ${wynikTekst(g)}.${x.slubowanie ? ` ${x.spor}.` : ''}` };
+  zapisz(s, 'parlament', `Nowy sędzia, ${trybunal(w)}: ${nazwaSedziego(x)}, ${pr.nazwa.toLowerCase()} (${wynik}).${x.slubowanie ? ` ${x.spor}, więc na razie nie orzeka.` : ''}`, kto, true);
+  return { ok: true, opis: `Wybrano: ${nazwaSedziego(x)}. ${wynik}.${x.slubowanie ? ` ${x.spor}.` : ''}` };
+}
+/** Kluby, które podpiszą się pod kandydatem opozycji, gdy jeden klub ma za mało ludzi. */
+export function podpisySedziego(w: Swiat, s: StanGry, kto: string): number {
+  const m = mandaty(s, 0);
+  return Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza && (p === kto || (!s.rzad.udzial[p] && (partia(s, p).relacje[kto] ?? 0) > 5))).reduce((a, p) => a + m[p]!, 0);
+}
+export function przeszkodaKandydata(w: Swiat, s: StanGry, kto: string): string | null {
+  const y = s.trybunal.wybor;
+  const n = w.ustroj<number>(s, 'progi.sedzia');
+  if (!y) return 'Teraz nikt nie zgłasza kandydatów.';
+  if (y.kandydaci.some((k) => k.kto === kto)) return 'Wasz kandydat jest już zgłoszony.';
+  if (s.rzad.udzial[kto] && y.kandydaci.some((k) => s.rzad.udzial[k.kto])) return 'Koalicja ma już wspólnego kandydata.';
+  const ile = podpisySedziego(w, s, kto);
+  return ile < n ? `Kandydata musi podpisać ${n} ${izbaPl(w, 0).dCzlonkow}. Zbierzecie ${ile}.` : null;
+}
+/** Zgłoszenie kandydata przez grupę posłów albo koalicję. */
+export function zglosSedziego(w: Swiat, s: StanGry, kto: string, profil: string): Odpowiedz {
+  const nie = przeszkodaKandydata(w, s, kto);
+  if (nie) return { ok: false, powod: nie };
+  const pr = znajdz(w.t.sady.trybunal.profile, profil, 'profil kandydata');
+  s.trybunal.wybor!.kandydaci.push({ kto, profil });
+  s.sprawy = s.sprawy.filter((x) => x.typ !== 'sedzia' || kto !== s.gracz);
+  zapisz(s, 'parlament', `${partia(s, kto).nazwa} zgłasza kandydaturę na sędziego: ${pr.nazwa.toLowerCase()}. ${trybunal(w)} ma wolne miejsce.`, kto);
+  return { ok: true, opis: 'Kandydat zgłoszony. Głosowanie po opinii komisji.' };
+}
+/** Głosowanie nad wszystkimi zgłoszonymi. */
+export function rozstrzygnijWybor(w: Swiat, s: StanGry): void {
+  const l = s.trybunal.wybor!.kandydaci;
+  if (l.length < 2) { const k = l[0]; if (k) wybierzSedziego(w, s, k.kto, k.profil); else { s.trybunal.wybor = null; s.parlament.wnioski['sedzia'] = s.tydzien; } return; }
+  s.trybunal.wybor = null;
+  s.parlament.wnioski['sedzia'] = s.tydzien;
+  const zajete = new Set(s.trybunal.sedziowie.map(nazwaSedziego));
+  const osoby = l.map((k, i) => { const x = nowySedzia(w, s, `${s.tydzien}/${s.trybunal.sedziowie.length}/${i}`, zajete, k.kto, s.data, znajdz(w.t.sady.trybunal.profile, k.profil, 'profil kandydata').niezaleznosc); zajete.add(nazwaSedziego(x)); return { ...k, x }; });
+  const ocena = (klub: string, id: string): number => { const k = osoby.find((q) => q.x.id === id)!; return wobecSedziego(s, k.kto, k.profil)(klub).wynik; };
+  const tury = wybierzOsobe(w, s, { izba: 0, sprawa: `Wybór sędziego: ${trybunal(w)}`, wiekszosc: w.ustroj<Wiekszosc>(s, 'glosowania.sedzia'), kandydaci: osoby.map((k) => ({ id: k.x.id, nazwa: nazwaSedziego(k.x), partia: k.kto })), ocena: (klub, k) => ocena(klub, k.id), rzad: (k) => (s.rzad.udzial[k.partia] ? 1.2 : 0) });
+  const g = tury.at(-1)!;
+  const naj = [...g.kandydaci!].sort((a, b) => b.glosy - a.glosy);
+  const wynik = naj.map((k) => `${k.nazwa} ${k.glosy}`).join(', ');
+  if (!g.przyjete) { zapisz(s, 'parlament', `${izbaPl(w, 0).m} nie wybiera sędziego. Głosy: ${wynik}. Potrzeba było ${g.potrzeba}.`, l[0]!.kto, true); return; }
+  const k = osoby.find((q) => q.x.id === naj[0]!.id)!;
+  if (!s.rzad.udzial[k.kto]) zmienOcene(s, k.kto, 'lider', 1.5);
+  obejmij(w, s, k.x, k.kto, k.profil, `głosy: ${wynik}`);
 }
 /** Która partia rządząca zgłasza kandydata: ta, która ma najmniej sędziów na swój mandat. */
 function kolejny(s: StanGry): string | null {
@@ -77,7 +124,8 @@ export function watpliwosci(w: Swiat, s: Pick<StanGry, 'ziarno'>, d: Pick<Druk, 
   const skrajnosc = k.reduce((a, x) => a + Math.abs(x - 4), 0) / Math.max(1, k.length);
   // Dobre zaplecze eksperckie wyłapuje błędy, zanim zrobi to sąd
   const autor = 'partie' in s ? (s as StanGry).partie.find((p) => p.id === (d as Druk).kto) : undefined;
-  return ogranicz(-0.05 * (autor?.zaplecze.eksperci ?? 0) + (d.rodzaj === 'ustroj' ? 0.22 : 0.06) + 0.55 * u * u + 0.09 * skrajnosc * (d.skala < 1 ? 0.6 : 1), 0, 1);
+  const poprawki = 'wnioski' in d ? przyjetePoprawki(d as Druk).reduce((a, x) => a + wzorPoprawki(w, x).watpliwosci, 0) : 0;
+  return ogranicz(poprawki - 0.05 * (autor?.zaplecze.eksperci ?? 0) + (d.rodzaj === 'ustroj' ? 0.22 : 0.06) + 0.55 * u * u + 0.09 * skrajnosc * (d.skala < 1 ? 0.6 : 1), 0, 1);
 }
 /** Kolejność i tempo zależą od obciążenia i od prezesa: niewygodne dla niego sprawy czekają dłużej. */
 function czasSprawy(w: Swiat, s: StanGry, d: Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'>, klucz: string): number {
@@ -195,7 +243,7 @@ function odmowOgloszenia(s: StanGry, x: WyrokTrybunalu): void {
   zapisz(s, 'rzad', `Rząd nie ogłasza wyroku w sprawie „${x.nazwa}”. Ustawa jest nadal stosowana, a prawnicy nie wiedzą, co obowiązuje.`, szefRzadu(s), true);
 }
 export function rozstrzygnijTrybunal(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Odpowiedz {
-  if (x.typ === 'sedzia') return opcja === 'pas' ? (s.trybunal.wybor = null, s.parlament.wnioski['sedzia'] = s.tydzien, { ok: true, opis: 'Miejsce zostaje na razie puste.' }) : wybierzSedziego(w, s, s.gracz, opcja);
+  if (x.typ === 'sedzia') return opcja === 'pas' ? { ok: true, opis: s.rzad.udzial[s.gracz] ? 'Koalicja na razie nikogo nie zgłasza.' : 'Zostawiacie wybór innym.' } : zglosSedziego(w, s, s.gracz, opcja);
   const y = s.trybunal.wyroki.find((q) => q.id === Number(x.dane['wyrok']));
   if (!y || !s.rzad.programy.some((q) => q.id === y.program)) return { ok: true, opis: 'Ta sprawa jest już nieaktualna.' };
   if (opcja === 'odmow') { odmowOgloszenia(s, y); return { ok: true, opis: 'Wyrok nie zostaje ogłoszony. Opozycja mówi o łamaniu prawa.' }; }
@@ -222,18 +270,24 @@ export function tydzienTrybunalu(w: Swiat, s: StanGry, dodaj: Dodaj): void {
   }
   // Wybór na wolne miejsce
   if (wakaty(w, s) > 0 && faza(s) !== 'po' && !s.rzad.ustepuje && s.tydzien - (s.parlament.wnioski['sedzia'] ?? -99) >= 4) {
-    const kto = kolejny(s);
-    if (kto === s.gracz) {
-      if (!s.sprawy.some((x) => x.typ === 'sedzia')) dodaj({
-        klucz: `sedzia/${s.tydzien}`, typ: 'sedzia', tytul: `Kogo do składu? ${trybunal(w)} ma wolne miejsce`, termin: s.tydzien + 3, domyslna: 'autorytet', dane: {},
-        tekst: `W koalicji przyszła wasza kolej na zgłoszenie kandydata. Sędzia dostaje kadencję na ${w.ustroj<number>(s, 'trybunal.kadencjaLat')} lat i nikt nie może go odwołać. Zdecyduje głosowanie: ${izbaPl(w, 0).m}.`,
-        opcje: [...w.t.sady.trybunal.profile.map((p) => ({ id: p.id, tekst: p.nazwa, opis: p.opis })), { id: 'pas', tekst: 'Poczekajmy', opis: 'Miejsce zostaje puste. Przy zbyt małym składzie najważniejsze sprawy stoją.' }],
-      });
-    } else if (kto) {
+    if (!t.wybor) {
+      t.wybor = { termin: s.tydzien + 4, kandydaci: [] };
+      const kto = kolejny(s);
       const trudno = w.ustroj<Wiekszosc>(s, 'glosowania.sedzia').typ !== 'bezwzgledna';
-      const los = strumien(s.ziarno, `kandydat-tk/${s.tydzien}`).ulamek();
-      wybierzSedziego(w, s, kto, trudno ? 'kompromis' : los < 0.5 ? 'swoj' : los < 0.8 ? 'autorytet' : 'kompromis');
-    }
+      const los = strumien(s.ziarno, `kandydat-tk/${s.tydzien}`);
+      const u = los.ulamek();
+      if (kto && kto !== s.gracz) zglosSedziego(w, s, kto, trudno ? 'kompromis' : u < 0.5 ? 'swoj' : u < 0.8 ? 'autorytet' : 'kompromis');
+      const karta = (rzadzacy: boolean): void => dodaj({
+        klucz: `sedzia/${s.tydzien}`, typ: 'sedzia', tytul: rzadzacy ? `Kogo do składu? ${trybunal(w)} ma wolne miejsce` : `Własny kandydat? ${trybunal(w)} ma wolne miejsce`, termin: s.tydzien + 3, domyslna: rzadzacy ? 'autorytet' : 'pas', dane: {},
+        tekst: `${rzadzacy ? 'W koalicji przyszła wasza kolej na zgłoszenie kandydata.' : `Koalicja ma swojego kandydata, ale prawo zgłoszenia ma każda grupa ${w.ustroj<number>(s, 'progi.sedzia')} ${izbaPl(w, 0).dCzlonkow}. Zbierzecie ${podpisySedziego(w, s, s.gracz)} podpisów.`} Sędzia dostaje kadencję na ${w.ustroj<number>(s, 'trybunal.kadencjaLat')} lat i nikt nie może go odwołać. Zdecyduje głosowanie: ${izbaPl(w, 0).m}.`,
+        opcje: [...w.t.sady.trybunal.profile.map((p) => ({ id: p.id, tekst: p.nazwa, opis: p.opis })), { id: 'pas', tekst: rzadzacy ? 'Poczekajmy' : 'Nie zgłaszamy nikogo', opis: rzadzacy ? 'Miejsce zostaje puste. Przy zbyt małym składzie najważniejsze sprawy stoją.' : 'Oszczędzacie czas. Wynik i tak zależy od większości.' }],
+      });
+      if (kto === s.gracz) karta(true); else if (!s.rzad.udzial[s.gracz] && !przeszkodaKandydata(w, s, s.gracz) && s.tydzien - (s.parlament.wnioski['kandydatOpozycji'] ?? -99) > 12) { s.parlament.wnioski['kandydatOpozycji'] = s.tydzien; karta(false); }
+      // Opozycja prowadzona przez komputer: największy klub, który zbierze podpisy
+      const m = mandaty(s, 0);
+      const opozycja = grajace(w, s).filter((p) => p.id !== s.gracz && !s.rzad.udzial[p.id] && m[p.id]).sort((a, b) => m[b.id]! - m[a.id]!).find((p) => !przeszkodaKandydata(w, s, p.id));
+      if (opozycja && los.ulamek() < 0.65) zglosSedziego(w, s, opozycja.id, los.ulamek() < 0.45 ? 'autorytet' : los.ulamek() < 0.5 ? 'kompromis' : 'swoj');
+    } else if (t.wybor.termin <= s.tydzien) rozstrzygnijWybor(w, s);
   }
   // Skargi
   for (const x of t.sprawy.filter((y) => y.tryb === 'skarga' && y.termin <= s.tydzien)) {

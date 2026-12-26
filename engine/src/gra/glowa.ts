@@ -1,7 +1,7 @@
 /** Wybory głowy państwa: zgłoszenia, podpisy, pierwsza tura, rozmowy o poparciu, druga tura i objęcie urzędu. */
 import { policzPoparcie } from '../elektorat.ts';
 import { dniWolneWOknie, dodajDni, dodajMiesiace, niedziela, oknoZwykle } from '../kalendarz.ts';
-import { normalna, strumien } from '../losowosc.ts';
+import { strumien } from '../losowosc.ts';
 import { skutkiLacznie } from '../nastroje.ts';
 import { oddajGlosy } from '../prognoza.ts';
 import { ordynacjaTypu } from '../reguly.ts';
@@ -18,9 +18,11 @@ import { dodajSprawe, opcjaSprawy } from './sprawy.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, type Polityk, type StanGry, type Swiat } from './stan.ts';
 import { izbaPl } from './ustawy.ts';
 import { zapiszWynik } from './wyniki.ts';
+import { wolaPrawybory } from './wyscigi.ts';
+import { doSeniorow } from './seniorzy.ts';
 
 export interface Kandydatura { p: string; id: string; o: Polityk }
-const DNI_ZGLOSZEN = 44;
+export const DNI_ZGLOSZEN = 44;
 const DNI_DO_DRUGIEJ = 14;
 const ordynacjaGlowy = (w: Swiat, s: StanGry) => ordynacjaTypu(w.reguly(s).wybory, w.t.kraj.ustroj.wyboryGlowy, s.data, 'dwie-tury');
 const powszechne = (w: Swiat, s: StanGry): boolean => w.ustroj<string>(s, 'ustroj.wyborGlowy') === 'powszechny';
@@ -75,6 +77,7 @@ export function tydzienGlowy(w: Swiat, s: StanGry): void {
     zapisz(s, 'wybory', `Umiera ${w.t.kraj.ustroj.glowa} ${nazwaOsoby(g)}. Obowiązki przejmuje ${izbaPl(w, 0).marszalek}, a wybory odbędą się w ciągu dwóch miesięcy.`, undefined, true);
     zapowiedz(w, s, dodajDni(s.data, 70 - new Date(s.data).getUTCDay()));
     g.do = s.data;
+    g.zmarla = true;
     return;
   }
   if (!g.wybory) {
@@ -107,7 +110,7 @@ function zapowiedz(w: Swiat, s: StanGry, data: string): void {
     opcje: [
       ...(ja.lider.wiek >= 35 ? [opcjaSprawy('lider', `Kandyduje ${nazwaOsoby(ja.lider)}`, 'Najbardziej znana twarz. Po wygranej partia będzie potrzebować nowego lidera.')] : []),
       ...(inny ? [opcjaSprawy('inny', `Kandyduje ${nazwaOsoby(inny)}`, `Charyzma ${Math.round(inny.cechy.charyzma)}, medialność ${Math.round(inny.cechy.medialnosc)}.`)] : []),
-      opcjaSprawy('prawybory', 'Prawybory w partii', 'Wybiorą członkowie. Mobilizuje ludzi, ale wynik nie zależy od Ciebie.'),
+      opcjaSprawy('prawybory', 'Prawybory w partii', 'Kilka tygodni kampanii w partii. Mobilizuje ludzi, ale wynik nie zależy tylko od Ciebie.'),
       ...(sojusznik ? [opcjaSprawy('poprzyj', `Poprzeć kandydata ${sojusznik.skrot}`, 'Lepsze relacje i mniej kosztów.')] : []), opcjaSprawy('nikt', 'Nie wystawiać nikogo', 'Partia znika z rozmów na kilka miesięcy.'),
     ],
   });
@@ -135,11 +138,12 @@ function zglosPartie(w: Swiat, s: StanGry, wszyscy: boolean): void {
     if (!pilne && los.ulamek() > 0.16) continue;
     const bliski = (sr[p.id] ?? 0) < 0.06 ? Object.keys(g.kandydaci).filter((q) => (sr[q] ?? 0) > 1.6 * (sr[p.id] ?? 0) && roznicaPogladow(w, s, p.id, q) < 0.85 && (p.relacje[q] ?? 0) > 5).sort((a, b) => roznicaPogladow(w, s, p.id, a) - roznicaPogladow(w, s, p.id, b))[0] : undefined;
     if (bliski) { g.poparcia[p.id] = bliski; zapisz(s, 'wybory', `${p.nazwa} nie wystawia własnego kandydata i popiera kandydaturę ${partia(s, bliski).skrot}.`, p.id, bliski === s.gracz); continue; }
+    if (s.wyscigi[p.id] || (!pilne && wolaPrawybory(w, s, p))) continue;
     const naj = najlepszyKandydat(w, s, p.id);
     if (naj) oglos(w, s, p.id, naj.id);
   }
 }
-function oglos(w: Swiat, s: StanGry, p: string, id: string): void {
+export function oglos(w: Swiat, s: StanGry, p: string, id: string): void {
   const g = s.glowa.wybory!;
   g.kandydaci[p] = id;
   delete g.poparcia[p];
@@ -169,17 +173,6 @@ export function wystawKandydata(w: Swiat, s: StanGry, kto: string | null): Odpow
   if (szukajKandydata(s, kto)!.partia !== ja.id) return { ok: false, powod: 'Ta osoba nie należy do Waszej partii.' };
   if (g.kandydaci[ja.id] !== kto) { oglos(w, s, ja.id, kto); g.podpisy[ja.id] = zmiana ? 0 : (g.podpisy[ja.id] ?? 0); }
   return { ok: true, opis: `Kandyduje ${nazwaOsoby(szukajKandydata(s, kto)!.o)}. ${zmiana ? 'Podpisy trzeba zbierać od nowa.' : 'Rusza zbiórka podpisów.'}` };
-}
-export function prawybory(w: Swiat, s: StanGry): Odpowiedz {
-  const ja = partia(s, s.gracz);
-  const los = strumien(s.ziarno, `prawybory/${s.tydzien}`);
-  const lista = [ja.lider, ...s.osoby.filter((o) => o.partia === ja.id)].filter((o) => mozeKandydowac(w, s, o.id) === null).map((o) => [o.cechy.charyzma + 0.6 * o.cechy.medialnosc + 0.4 * o.lojalnosc + (o === ja.lider ? 10 : 0) + 14 * normalna(los), o] as const).sort((a, b) => b[0] - a[0]).slice(0, 3);
-  if (!lista.length) return { ok: false, powod: 'Nikt w partii nie spełnia warunków.' };
-  for (const o of s.osoby) if (o.partia === ja.id) o.lojalnosc = ogranicz(o.lojalnosc + 2, 0, 100);
-  dodajWplyw(w, s, { przyczyna: 'mobilizacja', opis: 'Prawybory', partia: ja.id, sila: 0.04 });
-  const x = wystawKandydata(w, s, lista[0]![1].id);
-  if (!x.ok) return x;
-  return { ok: true, opis: `Prawybory wygrywa ${nazwaOsoby(lista[0]![1])}${lista[1] ? `, dalej ${lista.slice(1).map(([, o]) => nazwaOsoby(o)).join(' i ')}` : ''}. ${x.opis}` };
 }
 function zbierajPodpisy(s: StanGry): void {
   const g = s.glowa.wybory!;
@@ -358,7 +351,7 @@ function obejmijUrzad(w: Swiat, s: StanGry): void {
   const { glowa } = w.t.kraj.ustroj;
   const od = g.do > s.data ? g.do : s.data;
   const zostaje = o.id === g.id;
-  if (!zostaje) zakoncz(g, glowa, od);
+  if (!zostaje) { zakoncz(g, glowa, od); if (!g.zmarla) doSeniorow(w, s, g, g.partia); }
   const swieza = osoba(s, o.id)?.o ?? o;
   s.glowa = { ...(JSON.parse(JSON.stringify(swieza)) as Polityk), izba: null, partia: p, do: dodajMiesiace(od, 12 * ordynacjaGlowy(w, s).kadencjaLat), kadencja: zostaje ? g.kadencja + 1 : 1, ostatnie, kancelaria: zostaje ? g.kancelaria : {} };
   zapisz(s, 'wybory', `Zaprzysiężenie: ${nazwaOsoby(s.glowa)} obejmuje urząd „${glowa}”.`, p, true);

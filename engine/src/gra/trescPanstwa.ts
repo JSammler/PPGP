@@ -1,0 +1,42 @@
+/** Kształt treści dla referendów, poprawek, komisji śledczej, spółek, organizacji, kryzysów i dyplomacji. */
+import { z } from 'zod';
+import { Skutek } from './skutek.ts';
+
+const T = z.string().min(1);
+const N = z.number();
+const Skutki = z.array(Skutek);
+/** Poprawka: `laczy` zmiękcza przeciwników ustawy, `drazni` zniechęca jej zwolenników. */
+export const WzorPoprawki = z.strictObject({ id: T, nazwa: T, opis: T, skala: N, laczy: N, drazni: N, watpliwosci: N, skutki: Skutki });
+export const PytanieReferendum = z.strictObject({ id: T, nazwa: T, pytanie: T, os: T, kierunek: N, problem: T, program: T.nullable(), /** Czy wolno o to wnioskować obywatelom. */ obywatele: z.boolean() });
+export const TrescSledczej = z.strictObject({
+  role: z.array(z.strictObject({ id: T, nazwa: T, odpornosc: N, wie: N })).min(5),
+  pytania: z.array(z.strictObject({ id: T, nazwa: T, opis: T, cecha: z.enum(['charyzma', 'kompetencje', 'negocjacje', 'medialnosc', 'odpornosc']), dowody: N, rozglos: N, ryzyko: N, teksty: z.array(T).min(1) })).min(3),
+  odpowiedzi: z.strictObject({ szczera: z.array(T).min(1), wymijajaca: z.array(T).min(1), odmowa: z.array(T).min(1), atak: z.array(T).min(1) }),
+  obrona: z.array(z.strictObject({ id: z.enum(['szczerze', 'spokojnie', 'odmowa', 'atak']), nazwa: T, opis: T })).length(4),
+});
+export const TrescSpolek = z.strictObject({
+  typy: z.array(z.strictObject({ id: z.enum(['swoi', 'fachowcy', 'konkurs']), nazwa: T, opis: T, jakosc: z.tuple([N, N]), ryzyko: z.tuple([N, N]), /** Jak przyjmują to działacze: 1 dobrze, -1 źle. */ partia: N })).length(3),
+  lista: z.array(z.strictObject({ id: T, nazwa: T, branza: T, problem: T, waga: N })).min(1),
+  afery: z.array(z.strictObject({ id: T, tytul: T, tekst: T, skutki: Skutki })).min(1),
+});
+export const TrescOrganizacji = z.strictObject({
+  metody: z.array(z.strictObject({ id: T, nazwa: T, opis: T, skutki: Skutki })),
+  lista: z.array(z.strictObject({ id: T, nazwa: T, rodzaj: z.enum(['zwiazek', 'kosciol', 'biznes', 'spoleczna', 'samorzad']), grupy: z.array(T).min(1), problemy: z.array(T).min(1), sila: N, nerwowosc: N, metoda: T, os: T, kierunek: N })).min(1),
+});
+export const TrescKryzysow = z.strictObject({
+  opozycja: z.array(z.strictObject({ id: T, tekst: T, opis: T, skutki: Skutki, opanowanie: N })).min(2),
+  lista: z.array(z.strictObject({
+    id: T, nazwa: T, problem: T, /** Miesiące, w których może się zacząć. */ miesiace: z.array(N).min(1), /** Zestawy regionów; pusty: cały kraj. */ regiony: z.array(z.array(T)).min(1), szansa: N, opis: T,
+    etapy: z.array(z.strictObject({ nazwa: T, tygodni: N, opis: T, opcje: z.array(z.strictObject({ id: T, tekst: T, opis: T, opanowanie: N, skutki: Skutki })).length(3) })).min(2),
+  })).min(1),
+});
+export const TrescDyplomacji = z.strictObject({
+  placowki: z.array(z.strictObject({ id: T, nazwa: T, d: T, w: T, z: T, stolica: T, ranga: N, /** `null`: stosunki z państwem Unii prowadzi moduł unijny. */ relacje: N.nullable(), organizacja: z.boolean() })).min(1),
+  obsadzone: N, sasiedzi: z.array(T), zrodlo: T,
+  tematy: z.array(z.strictObject({ id: T, nazwa: T, opis: T, problem: T, skutki: Skutki, relacje: N })).min(1),
+  prosby: z.array(z.strictObject({ id: T, kto: z.enum(['ue', 'sasiad', 'swiat', 'dowolne']), minRelacje: N, tytul: T, tekst: T, opcje: z.array(z.strictObject({ id: T, tekst: T, opis: T, relacje: N, skutki: Skutki })).length(3) })).min(1),
+  akty: z.array(z.strictObject({ id: T, /** Kto przygotowuje akt i prosi o zgodę drugą stronę. */ od: z.enum(['rzad', 'glowa']), nazwa: T, opis: T, podstawa: T, podpis: Skutki, odmowa: Skutki })).min(2),
+});
+export const TrescUrzedow = z.strictObject({
+  dawne: z.array(z.strictObject({ funkcja: T, partia: T, od: T, do: T })), glowy: z.array(z.strictObject({ partia: T, od: T, do: T })), wagi: z.array(z.strictObject({ wzor: T, waga: N })).min(1),
+});

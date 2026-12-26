@@ -20,9 +20,9 @@ describe('Trybunał', () => {
   });
   test('koniec kadencji zwalnia miejsce, a następcę wybiera Sejm', () => {
     const s = gra('pis');
-    while (s.data < '2027-02-20') przebiegTury(w, s);
+    while (s.data < '2027-03-20') przebiegTury(w, s);
     expect(s.trybunal.sedziowie.some((x) => x.od === '2018-01-30')).toBe(false);
-    expect(s.parlament.glosowania.some((g) => g.sprawa.includes('Trybunał Konstytucyjny: kandydatura'))).toBe(true);
+    expect(s.parlament.glosowania.some((g) => /Trybunał Konstytucyjny: kandydatura|Wybór sędziego/.test(g.sprawa))).toBe(true);
   });
   test('gdy wybór wymaga dwóch trzecich, partyjny kandydat rządu przepada', () => {
     const s = gra('ko');

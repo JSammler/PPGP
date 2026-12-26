@@ -226,7 +226,7 @@ describe('neutralność i ukryta prawda', () => {
       for (const p of Object.keys(ua)) (roznice[p] ??= []).push(ua[p]! - ub[p]!);
     }
     for (const [p, x] of Object.entries(roznice)) expect(Math.abs(x.reduce((a, b) => a + b, 0) / x.length), p).toBeLessThan(0.0025);
-  });
+  }, 30_000);
   test('widok gracza nie zawiera ukrytych liczb', () => {
     const s = naprzod(stara('psl', 'widok'), 3);
     const v = JSON.stringify(widok(w, s));

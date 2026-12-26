@@ -13,6 +13,7 @@ import { grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz
 import type { Program, Skutek, ZmianaUstroju } from './tresc.ts';
 import { budzetRoku, powodyBudzetu, straconeProby } from './budzet.ts';
 import { skrocKadencje } from './rzad.ts';
+import { glosujPoprawki, poprawkiKlubow, przyjetePoprawki, wzorPoprawki } from './poprawki.ts';
 
 export const KONCOWE = new Set<Druk['etap']>(['obowiazuje', 'odrzucony', 'wycofany', 'zawetowany', 'niekonstytucyjny', 'wygasl']);
 export const wToku = (s: StanGry): Druk[] => s.parlament.druki.filter((d) => !KONCOWE.has(d.etap));
@@ -25,12 +26,12 @@ export const programDruku = (w: Swiat, d: Druk): Program => znajdz(w.t.programy,
 /** Kierunek po złagodzeniu przesuwa się w stronę środka skali. */
 export const kierunekSkali = (k: number, skala: number): number => (skala < 1 ? 4 + (k - 4) * 0.6 : k);
 
-type Czesc = Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'> & Partial<Pick<Druk, 'umowy' | 'nowa' | 'id' | 'budzet'>>;
+type Czesc = Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'> & Partial<Pick<Druk, 'umowy' | 'nowa' | 'id' | 'budzet' | 'wnioski'>>;
 const budzet = (w: Swiat, s: StanGry): number => budzetProgramow(w, s) - s.rzad.programy.reduce((a, p) => a + znajdz(w.t.programy, p.id, 'program').kosztMld * (p.skala ?? 1), 0);
 /** Ile rocznie można wydać na nowe programy: zależy od limitu długu i od tego, jak dług rośnie. */
 export const budzetProgramow = (w: Swiat, s: StanGry): number => Math.round(Math.max(5, w.t.parametry.budzetNaProgramy + 1.5 * (w.ustroj<number>(s, 'ustroj.limitDlugu') - 60) - 1.5 * Math.max(0, s.spoleczenstwo.makro['dlug']! - w.t.swiat.makro['dlug']!.start) + 6 * Math.max(0, (s.tydzien / 52) - 1) + 8 * (budzetRoku(s)?.b.deficyt ?? 0)));
 
-function interesGrup(w: Swiat, s: StanGry, id: string, skutki: readonly Skutek[]): number {
+export function interesGrup(w: Swiat, s: StanGry, id: string, skutki: readonly Skutek[]): number {
   const n = w.sklonnosci(id);
   return skutki.reduce((a, x) => a + (x.co === 'grupa' ? x.delta * (n[x.id] ?? 1) ** 1.6 : 0), 0) / 16 * (s ? 1 : 0);
 }
@@ -81,6 +82,15 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
     else if (wRzadzie && !s.rzad.udzial[d.kto] && d.tryb !== 'obywatelski') x += dodaj(-0.35, '', 'To projekt opozycji');
     const r = partia(s, id).relacje[d.kto] ?? 0;
     if (d.tryb !== 'obywatelski') x += dodaj(r / 75, `Dobre relacje: ${partia(s, d.kto).skrot}`, `Złe relacje: ${partia(s, d.kto).skrot}`);
+  }
+  const poprawki = przyjetePoprawki(d);
+  if (poprawki.length) {
+    const baza = x;
+    for (const q of poprawki) {
+      const z = wzorPoprawki(w, q);
+      if (q.kto === id) x += dodaj(0.9, 'Przyjęto naszą poprawkę', '');
+      else x += dodaj((baza < 0 ? z.laczy * 0.8 : -z.drazni * 0.6) + ogranicz(interesGrup(w, s, id, z.skutki), -0.4, 0.4), `Poprawka: ${z.nazwa.toLowerCase()}`, `Poprawka: ${z.nazwa.toLowerCase()}`);
+    }
   }
   const umowa = d.umowy?.[id];
   if (umowa) powody.push({ tekst: 'Uzgodnione w rozmowach', sila: umowa === 'za' ? 2 : umowa === 'przeciw' ? -2 : 0 });
@@ -209,7 +219,7 @@ export function wniesProjekt(w: Swiat, s: StanGry, id: string, n: NowyProjekt): 
   if (nie) return { ok: false, powod: nie };
   const d: Druk = {
     id: ++s.parlament.numerDruku, rodzaj: n.rodzaj, tresc: [...n.tresc], nazwa: nazwaProjektu(w, n), skala: n.skala ?? 1, kto: id, tryb: n.tryb, etap: 'komisja', od: s.tydzien, termin: s.tydzien, data: s.data,
-    umowy: {}, rozmowy: [], glosowania: [], przebieg: [], ...(n.nowa ? { nowa: true } : {}),
+    umowy: {}, rozmowy: [], glosowania: [], wnioski: [], przebieg: [], ...(n.nowa ? { nowa: true } : {}),
   };
   if (n.rodzaj === 'program') sprawdzUmowe(w, s, id, n.tresc[0]!);
   krokDruku(s, d, 'zlozony', `Złożony: ${opisTrybu(w, s, d)}`);
@@ -294,7 +304,7 @@ export function wycofaj(s: StanGry, id: string, druk: number): Odpowiedz {
 export interface Skrzynka { druk: (d: Druk) => void }
 /** Tydzień prac parlamentu: każdy druk, któremu minął termin, idzie krok dalej. */
 export function tydzienDrukow(w: Swiat, s: StanGry, o: Skrzynka): void {
-  for (const d of wToku(s)) if (d.termin <= s.tydzien) krok(w, s, d, o);
+  for (const d of wToku(s)) { poprawkiKlubow(w, s, d); if (d.termin <= s.tydzien) krok(w, s, d, o); }
   // Archiwum: w stanie zostają ustawy obowiązujące i ostatnie z zakończonych
   const stare = s.parlament.druki.filter((d) => KONCOWE.has(d.etap) && s.tydzien - d.termin > 30);
   for (const d of stare) d.glosowania = [];
@@ -331,6 +341,7 @@ function krok(w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void {
       return;
     }
     case 'komisja': {
+      glosujPoprawki(w, s, d);
       const g = glosowanieKomisji(w, s, d, 0);
       // Komisja, która nie chce projektu spoza rządu, raz odsyła go do dalszych prac
       if (!g.przyjete && d.tryb !== 'rzadowy' && !konst && !d.przebieg.some((x) => x.krok === 'odeslany') && strumien(s.ziarno, `podkomisja/${d.id}`).ulamek() < 0.4) {
@@ -499,6 +510,7 @@ function wejdzWZycie(w: Swiat, s: StanGry, d: Druk): void {
   if (d.rodzaj === 'program') {
     const p = programDruku(w, d);
     s.rzad.programy.push({ id: p.id, od: s.tydzien, kto: d.kto, ...(d.skala < 1 ? { skala: d.skala } : {}) });
+    for (const q of przyjetePoprawki(d)) zastosuj(w, s, wzorPoprawki(w, q).skutki, q.kto, wzorPoprawki(w, q).nazwa);
     spelnij(w, s, p.id);
     zapisz(s, 'rzad', `Ustawa podpisana: ${p.nazwa}${d.skala < 1 ? ' (wersja złagodzona)' : ''}. ${p.opis}`, d.kto, true);
   } else if (d.rodzaj === 'uchylenie') {

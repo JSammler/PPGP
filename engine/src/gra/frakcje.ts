@@ -3,7 +3,7 @@ import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { dodajWplyw, faza, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
-import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Frakcja, type Osoba, type Partia, type Sprawa, type StanGry, type Swiat } from './stan.ts';
+import { grajace, mld, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Frakcja, type Osoba, type Partia, type Sprawa, type StanGry, type Swiat } from './stan.ts';
 import { obsadzZarzad } from './zarzad.ts';
 import { losujPolityka, wszyscy } from './osoby.ts';
 
@@ -113,7 +113,7 @@ function bunt(w: Swiat, s: StanGry, p: Partia, f: Frakcja, dodaj: (x: Sprawa) =>
     klucz: `frakcja/${f.id}/${s.tydzien}`, typ: 'frakcja', tytul: `${d.nazwa}: ultimatum`, termin: s.tydzien + 2, domyslna: 'rozmowa', dane: { frakcja: f.id },
     tekst: `To ok. ${Math.round(100 * f.sila)}% partii i mówi dziś jednym głosem${o ? `. W ich imieniu występuje ${nazwaOsoby(o)}` : ''}. Zarzut: partia o nich zapomniała.${pr ? ` Żądają punktu programu: ${pr.nazwa}.` : ''}`,
     opcje: [
-      ...(pr ? [{ id: 'postulat', tekst: `Bierzemy to do programu: ${pr.nazwa}`, opis: `Uspokaja frakcję. Pozostałe patrzą zazdrośnie.${pr.kosztMld > 0 ? ` Koszt obietnicy: ${pr.kosztMld} mld zł rocznie.` : ''}` }] : []),
+      ...(pr ? [{ id: 'postulat', tekst: `Bierzemy to do programu: ${pr.nazwa}`, opis: `Uspokaja frakcję. Pozostałe patrzą zazdrośnie.${pr.kosztMld > 0 ? ` Koszt obietnicy: ${mld(pr.kosztMld)} mld zł rocznie.` : ''}` }] : []),
       { id: 'zarzad', tekst: 'Miejsce w zarządzie', opis: 'Lider frakcji zastępuje najmniej lojalną osobę w zarządzie.' }, { id: 'rozmowa', tekst: 'Długa rozmowa', opis: 'Zależy od umiejętności negocjacji lidera.' }, { id: 'twardo', tekst: 'Kto nie chce, może wyjść', opis: 'Porządek albo rozłam. Szanse zależą od siły frakcji i jej złości.' },
     ],
   });

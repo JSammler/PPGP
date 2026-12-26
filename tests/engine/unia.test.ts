@@ -234,10 +234,11 @@ test('jedna ustawa w kraju: Komisja i Rada mrożą fundusze, samorządy tracą d
     expect(praworzadnosc(w, bez)).toBeGreaterThan(w.t.unia.praworzadnosc.odblokowanie);
     expect(z.unia.fundusze.zamrozone).toBeGreaterThan(0);
     expect(bez.unia.fundusze.zamrozone).toBe(0);
-    return { dochody: z.samorzad.indeks - bez.samorzad.indeks, oceny: ocena(z) - ocena(bez), rzad: z.nastroje.ocenaRzadu - bez.nastroje.ocenaRzadu, partia: udzialyPrawdziwe(w, z)['ko']! - udzialyPrawdziwe(w, bez)['ko']! };
+    return { dochody: z.samorzad.indeks - bez.samorzad.indeks, oceny: ocena(z) - ocena(bez), rzad: z.nastroje.ocenaRzadu - bez.nastroje.ocenaRzadu, partia: udzialyPrawdziwe(w, z)['ko']! - udzialyPrawdziwe(w, { ...z, nastroje: { ...z.nastroje, ocenaRzadu: bez.nastroje.ocenaRzadu } })['ko']! };
   });
   // Samorządy: mniejsze dochody i gorsze oceny gospodarzy miast i powiatów
   for (const r of roznice) { expect(r.dochody).toBeLessThan(-0.005); expect(r.oceny).toBeLessThan(-0.3); expect(r.rzad).toBeLessThan(-1); }
-  // I z powrotem do kraju: partia premiera traci wyborców. Dwa światy różnią się też losowymi wydarzeniami, więc liczy się średnia z ośmiu par
-  expect(roznice.reduce((a, r) => a + r.partia, 0)).toBeLessThan(0);
+  // I z powrotem do kraju: gorsza ocena rządu odbiera partii premiera wyborców. Dwa światy różnią się po 41 tygodniach także
+  // losowymi wydarzeniami, a te znaczą więcej niż ta strata. Dlatego porównujemy ten sam świat z oceną rządu z drugiego świata.
+  for (const r of roznice) expect(r.partia).toBeLessThan(0);
 }, 60_000);

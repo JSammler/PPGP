@@ -1,4 +1,7 @@
 /** Parlament, rząd, ustrój i ludzie: to, co gracz widzi na ekranach. Liczone na żądanie, bo obejmuje setki ocen. */
+import { srednia } from './sondazeGry.ts';
+import { wzorPoprawki } from './poprawki.ts';
+import { renoma } from './seniorzy.ts';
 import { mowcy, pokrycieExpose, przeszkodaMowy } from './wystapienia.ts';
 import { glosOsoby, opisWiekszosci, prognozaGlosowania, type Stanowisko } from './glosowania.ts';
 import { progKlubu, TONY } from './kadencja.ts';
@@ -44,7 +47,7 @@ export function widokParlamentu(w: Swiat, s: StanGry) {
     const izba = d.etap === 'druga' ? 1 : 0;
     const komisja = komisjaDruku(w, d);
     return {
-      budzet: d.budzet ?? null, przebieg: d.przebieg, decyzja: d.decyzja ?? null,
+      wnioski: d.wnioski.map((x) => ({ nr: x.nr, kto: x.kto, stan: x.stan, wynik: x.wynik ?? null, nazwa: wzorPoprawki(w, x).nazwa, opis: wzorPoprawki(w, x).opis })), budzet: d.budzet ?? null, przebieg: d.przebieg, decyzja: d.decyzja ?? null,
       id: d.id, rodzaj: d.rodzaj, nazwa: d.nazwa, nowa: !!d.nowa, tresc: d.tresc, skala: d.skala, kto: d.kto, tryb: opisTrybu(w, s, d), etap: d.etap, data: d.data, tygodni: d.termin - s.tydzien, izba, trwa, moj: d.kto === ja, rozmowy: d.rozmowy,
       komisja: { nazwa: znajdz(t.komisje, komisja, 'komisja').nazwa, partia: s.parlament.komisje[komisja] ?? null }, referendum: d.referendum ?? null,
       glosowania: d.glosowania.map(pokazGlosowanie),
@@ -68,7 +71,7 @@ export function widokParlamentu(w: Swiat, s: StanGry) {
     })),
     druki, glosowania: wszystkieGlosowania(s).slice(0, 60).map(({ g, druk }) => ({ ...pokazGlosowanie(g), druk: druk ?? null })),
     wKlubie: ([0, 1] as const).map((i) => wIzbie(s, i).filter((x) => x.partia === ja).map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), opis: `negocjacje ${Math.round(x.o.cechy.negocjacje)}, lojalność ${x.lider ? 100 : Math.round(x.o.lojalnosc)}` })).sort((a, b) => (a.nazwa < b.nazwa ? -1 : 1))),
-    sledcza: s.parlament.sledcza ? { ...s.parlament.sledcza, problem: znajdz(t.problemy, s.parlament.sledcza.problem, 'problem').nazwa, przewodniczy: krotko(s, s.parlament.sledcza.przewodniczy), tygodni: s.parlament.sledcza.do - s.tydzien } : null,
+    sledcza: s.parlament.sledcza ? { cel: s.parlament.sledcza.cel, problem: znajdz(t.problemy, s.parlament.sledcza.problem, 'problem').nazwa, przewodniczy: krotko(s, s.parlament.sledcza.przewodniczy), tygodni: s.parlament.sledcza.do - s.tydzien } : null,
     archiwum: s.archiwum,
   };
 }
@@ -207,13 +210,15 @@ export function widokLudzi(w: Swiat, s: StanGry, id?: string) {
   return l.map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, wiek: x.o.wiek, region: x.o.region, izba: x.o.izba, funkcja: funkcja(w, x), waga: wazny(x), lojalnosc: x.partia === s.gracz && !x.lider ? Math.round(x.o.lojalnosc) : null })).sort((a, b) => b.waga - a.waga);
 }
 export type OsobaNaLiscie = ReturnType<typeof widokLudzi>[number];
+const dawny = (s: StanGry, id: string): Czlowiek | undefined => { const o = s.seniorzy.find((y) => y.id === id); return o && { o, partia: o.partia, lider: false, zaRzadem: false }; };
 export function widokOsoby(w: Swiat, s: StanGry, id: string) {
   const g = s.glowa;
   const urzednik = Object.values(g.kancelaria).find((o) => o.id === id);
-  const x: Czlowiek | undefined = g.id === id || urzednik ? { o: urzednik ?? g, partia: g.partia, lider: false, zaRzadem: false } : osoba(s, id);
+  const x: Czlowiek | undefined = g.id === id || urzednik ? { o: urzednik ?? g, partia: g.partia, lider: false, zaRzadem: false } : osoba(s, id) ?? dawny(s, id);
   if (!x) return null;
   const { o } = x;
   return {
+    renoma: renoma(w, s, o, x.partia, srednia(w, s)),
     id, nazwa: nazwaOsoby(o), partia: x.partia, wiek: o.wiek, plec: o.plec, region: znajdz(w.t.swiat.wojewodztwa, o.region, 'region').nazwa, funkcja: funkcja(w, x), lider: x.lider, cechy: o.cechy, przeszlosc: w.t.przeszlosci.find((p) => p.id === o.przeszlosc)?.nazwa ?? '',
     ...zyciorys(w, s, x), swoj: x.partia === s.gracz, poziomLojalnosci: x.partia === s.gracz && !x.lider ? Math.round(o.lojalnosc) : null,
   };

@@ -4,7 +4,7 @@ import { normalna, strumien } from '../losowosc.ts';
 import { regula } from '../reguly.ts';
 import { dodajWplyw, faza, zastosuj, zmienOcene } from './skutki.ts';
 import { badanieWewnetrzne, srednia } from './sondazeGry.ts';
-import { CECHY, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type StanGry, type Swiat } from './stan.ts';
+import { CECHY, mld, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type StanGry, type Swiat } from './stan.ts';
 import type { Akcja } from './tresc.ts';
 import { wplywZarzadu } from './zarzad.ts';
 
@@ -182,7 +182,7 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
       const koszt = kosztObietnic(w, p);
       const zaDuzo = koszt - w.t.parametry.budzetNaProgramy;
       if (zaDuzo > 0) zmienOcene(s, id, 'wiarygodnosc', -Math.min(6, 1 + zaDuzo / 8));
-      opis = zaDuzo > 0 ? `Obietnica złożona. Ekonomiści liczą: razem już ${koszt} mld zł rocznie. Wiarygodność spada.` : `Obietnica złożona. Koszt programu: ${koszt} mld zł rocznie.`;
+      opis = zaDuzo > 0 ? `Obietnica złożona. Ekonomiści liczą: razem już ${mld(koszt)} mld zł rocznie. Wiarygodność spada.` : `Obietnica złożona. Koszt programu: ${mld(koszt)} mld zł rocznie.`;
       zapisz(s, 'partie', `${p.nazwa} obiecuje: ${pr.nazwa}.`, id);
       break;
     }

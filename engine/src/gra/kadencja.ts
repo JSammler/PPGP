@@ -1,7 +1,7 @@
 /** Życie dłuższe niż jedna kampania: nowa kadencja, wybory głowy państwa, komisje śledcze, rozłamy i koniec partii. */
 import { frakcjaOsoby } from './frakcje.ts';
 import { dodajDni, dodajMiesiace } from '../kalendarz.ts';
-import { normalna, strumien } from '../losowosc.ts';
+import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { glosuj, wynikTekst, zapiszGlosowanie, type Stanowisko } from './glosowania.ts';
 import { mandaty, obsadzIzbe, osoba, parytet, przenies, zacznij, zakoncz } from './osoby.ts';
@@ -9,9 +9,12 @@ import { skrotNazwy, utworzPartie, zmianaLidera } from './partieGry.ts';
 import { najlepszaKoalicja, rozpocznijTworzenie, wyborMarszalka } from './rzad.ts';
 import { dodajWplyw, faza, udzialyPrawdziwe, zachowajPoparcie, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
-import { dodajSprawe, opcjaSprawy } from './sprawy.ts';
+import { skladSledczej, wagaSprawy } from './sledcza.ts';
+import { dodajSprawe } from './sprawy.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Frakcja, type Partia, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
 import { dyskontynuacja, izbaPl, NEUTRALNE, szefRzadu } from './ustawy.ts';
+import { zamknijKadencje } from './bilans.ts';
+import { kartaKongresu, zacznijWyscig } from './wyscigi.ts';
 
 // ---------- Parlament ----------
 
@@ -133,6 +136,7 @@ export function nowaKadencja(w: Swiat, s: StanGry): void {
     kadencja: s.parlament.kadencja + 1, data: x.data, frekwencja: (100 * x.glosyWazne) / x.uprawnieni, premier: nazwaOsoby(osoba(s, s.rzad.premier)?.o ?? partia(s, szefRzadu(s) || s.gracz).lider),
     partie: Object.fromEntries(Object.entries(x.partie).map(([p, y]) => [p, { procent: y.procentSzacowany, mandaty: y.mandaty, drugaIzba: y.drugaIzba }])),
   });
+  zamknijKadencje(w, s);
   // Część wyborców zdobytych w kampanii zostaje na stałe, reszta wraca do dawnych przyzwyczajeń
   const bezKampanii = udzialyPrawdziwe(w, { ...s, nastroje: { ...s.nastroje, wplywy: [] } });
   const z = w.t.parametry.zakorzenienie;
@@ -191,13 +195,10 @@ function poWyborach(w: Swiat, s: StanGry, poprzednie: StanGry['archiwum'][number
     const [teraz, dawniej] = [wynik[p.id]?.procent ?? 0, poprzednie?.[p.id]?.procent ?? 100 * (w.t.model.start[p.id] ?? 0)];
     const porazka = dawniej > 1 && (teraz < 0.68 * dawniej || (!wynik[p.id]?.mandaty && mandatyDawniej(poprzednie, w, p.id) > 0));
     if (p.id === s.gracz) {
-      if (porazka) dodajSprawe(s, {
-        klucz: `przywodztwo/${s.tydzien}`, typ: 'przywodztwo', tytul: 'Kto odpowie za wynik?', termin: s.tydzien + 3, domyslna: 'trwac', tekst: `Partia miała około ${dawniej.toFixed(0)}% głosów, a teraz ma ${teraz.toFixed(1).replace('.', ',')}%. Działacze żądają rozliczeń.`,
-        opcje: [opcjaSprawy('nowy', 'Oddać przywództwo', 'Partię przejmie ktoś z klubu. Prowadzisz ją dalej z nowym liderem.'), opcjaSprawy('rozliczenie', 'Zwołać kongres i wyliczyć błędy', 'Bolesna szczerość. Trochę wiarygodności wróci.'), opcjaSprawy('trwac', 'Nic nie zmieniać', 'Lojalność klubu spadnie.')],
-      });
+      if (porazka) dodajSprawe(s, kartaKongresu(s, p, 'Kto odpowie za wynik?', `Partia miała około ${dawniej.toFixed(0)}% głosów, a teraz ma ${teraz.toFixed(1).replace('.', ',')}%. Działacze żądają rozliczeń.`, 'trwac'));
       continue;
     }
-    if (porazka && strumien(s.ziarno, `dymisja-lidera/${s.tydzien}/${p.id}`).ulamek() < 0.55) zmianaLidera(w, s, p, `${nazwaOsoby(p.lider)} rezygnuje po porażce wyborczej.`);
+    if (porazka && strumien(s.ziarno, `dymisja-lidera/${s.tydzien}/${p.id}`).ulamek() < 0.55) { const odchodzi = strumien(s.ziarno, `kto-odchodzi/${s.tydzien}/${p.id}`).ulamek() < 0.6; if (!zacznijWyscig(w, s, p, 'lider', odchodzi ? `${nazwaOsoby(p.lider)} rezygnuje po porażce wyborczej.` : 'Delegaci rozliczają porażkę.', odchodzi ? p.lider.id : null)) zmianaLidera(w, s, p, `${nazwaOsoby(p.lider)} rezygnuje po porażce wyborczej.`); }
     if (teraz < 1 && !wynik[p.id]?.mandaty && p.nowa) { p.wycofana = 'rozwiązana po wyborach'; for (const o of s.osoby) if (o.partia === p.id && o.izba !== null) przenies(w, s, o, w.t.kraj.zbiorcza); zapisz(s, 'partie', `${p.nazwa} kończy działalność.`, p.id); }
   }
 }
@@ -224,31 +225,12 @@ export function powolajSledcza(w: Swiat, s: StanGry, id: string, cel: string, pr
   zapiszGlosowanie(s, g);
   if (!g.przyjete) { zapisz(s, 'parlament', `Nie będzie komisji śledczej (${wynikTekst(g)}).`, id, id === s.gracz); return { ok: false, powod: `Wniosek przepadł: ${wynikTekst(g)}.` }; }
   const szefowa = s.osoby.filter((o) => o.partia === id && o.izba === 0).sort((a, b) => b.cechy.medialnosc + b.cechy.kompetencje - a.cechy.medialnosc - a.cechy.kompetencje)[0];
-  s.parlament.sledcza = { problem, cel, kto: id, od: s.tydzien, do: s.tydzien + 30, przewodniczy: szefowa?.id ?? '' };
+  s.parlament.sledcza = { problem, cel, kto: id, od: s.tydzien, do: s.tydzien + 30, przewodniczy: szefowa?.id ?? '', sklad: skladSledczej(w, s, id, szefowa?.id ?? ''), dowody: 6, wina: wagaSprawy(s, cel, problem), przesluchania: [] };
   if (szefowa) zacznij(szefowa, 'przewodniczenie komisji śledczej', s.data);
   partia(s, cel).relacje[id] = ogranicz((partia(s, cel).relacje[id] ?? 0) - 20, -100, 100);
   zapisz(s, 'parlament', `Powstaje komisja śledcza (${pr.nazwa.toLowerCase()}). Zbada decyzje partii ${partia(s, cel).skrot}. ${wynikTekst(g)}.`, id, true);
   return { ok: true, opis: 'Komisja zaczyna pracę. Potrwa ok. 30 tygodni.' };
 }
-export function tydzienSledczej(s: StanGry): void {
-  const k = s.parlament.sledcza;
-  if (!k) return;
-  const szef = osoba(s, k.przewodniczy)?.o;
-  const jakosc = szef ? (0.5 * szef.cechy.kompetencje + 0.5 * szef.cechy.medialnosc) / 55 : 0.8;
-  const obrona = partia(s, k.cel).lider.cechy.odpornosc / 55;
-  if (s.tydzien < k.do) {
-    s.spoleczenstwo.problemy[k.problem]!.uwaga = ogranicz(s.spoleczenstwo.problemy[k.problem]!.uwaga + 0.5, 0, 100);
-    zmienOcene(s, k.cel, 'wiarygodnosc', -0.1 * jakosc / obrona);
-    if (s.tydzien % 4 === 0) s.rozglos[k.kto] = (s.rozglos[k.kto] ?? 0) + 0.4;
-    return;
-  }
-  const mocny = normalna(strumien(s.ziarno, `raport/${k.od}`)) + 1.4 * (jakosc / obrona - 1) > 0;
-  if (szef) zakoncz(szef, 'przewodniczenie komisji śledczej', s.data);
-  if (mocny) { zmienOcene(s, k.cel, 'wiarygodnosc', -3); zmienOcene(s, k.cel, 'lider', -2); zmienOcene(s, k.kto, 'lider', 2); } else { zmienOcene(s, k.kto, 'wiarygodnosc', -2); zmienOcene(s, k.cel, 'wiarygodnosc', 1.5); }
-  zapisz(s, 'parlament', `Raport komisji śledczej: ${mocny ? `komisja opisuje poważne zaniedbania z czasów, gdy decydowała partia ${partia(s, k.cel).skrot}` : 'komisja nie ustaliła niczego nowego, a jej autorzy tłumaczą się z kosztów'}.`, k.kto, true);
-  s.parlament.sledcza = null;
-}
-
 // ---------- Rozłamy ----------
 
 /** Partia, która dramatycznie traci, może się podzielić. Dotyczy też partii gracza, ale tam ostrzegają odejścia posłów. */

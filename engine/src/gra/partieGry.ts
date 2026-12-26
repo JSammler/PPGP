@@ -146,9 +146,9 @@ function smiercLidera(w: Swiat, s: StanGry, p: Partia): void {
   s.spoleczenstwo.polaryzacja = Math.max(0, s.spoleczenstwo.polaryzacja - 4);
 }
 /** Następcę wybiera partia spośród swoich ludzi. `zostaje`: poprzedni lider wraca do szeregu, a nie odchodzi z polityki. */
-export function zmianaLidera(w: Swiat, s: StanGry, p: Partia, powod: string, zostaje = true): void {
+export function zmianaLidera(w: Swiat, s: StanGry, p: Partia, powod: string, zostaje = true, kto?: string): void {
   const stary = p.lider;
-  const nowy = s.osoby.filter((o) => o.partia === p.id).sort((a, b) => b.cechy.charyzma + 0.6 * b.ambicja + 0.4 * b.lojalnosc + (b.izba === 0 ? 8 : 0) - a.cechy.charyzma - 0.6 * a.ambicja - 0.4 * a.lojalnosc - (a.izba === 0 ? 8 : 0))[0];
+  const nowy = s.osoby.find((o) => o.id === kto && o.partia === p.id) ?? s.osoby.filter((o) => o.partia === p.id).sort((a, b) => b.cechy.charyzma + 0.6 * b.ambicja + 0.4 * b.lojalnosc + (b.izba === 0 ? 8 : 0) - a.cechy.charyzma - 0.6 * a.ambicja - 0.4 * a.lojalnosc - (a.izba === 0 ? 8 : 0))[0];
   if (nowy) { const { partia: _p, zaRzadem: _z, ...o } = nowy; p.lider = o; s.osoby = s.osoby.filter((x) => x !== nowy); } else p.lider = losujPolityka(w, s.ziarno, `${p.id}/${s.tydzien}`, nazwiskaZajete(s.partie));
   const funkcja = 'lider partii ' + p.skrot;
   zakoncz(stary, funkcja, s.data);

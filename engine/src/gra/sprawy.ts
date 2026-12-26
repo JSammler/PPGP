@@ -8,22 +8,28 @@ import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { NAZWA_GLOSU } from './glosowania.ts';
 import { mandaty, przenies, nowyDom, uzupelnijZaplecze } from './osoby.ts';
-import { zmianaLidera } from './partieGry.ts';
-import { checKoalicji, kosztProgramow, najlepszaKoalicja, odpowiedzRzadowi, partiaResortu, podzialTek, postulatyPartii, programyRzadu, uruchomProgram, czerwoneLinie, zebranySklad, powolajMinistra, wiekszoscIzby } from './rzad.ts';
+import { prawybory, rozstrzygnijPrzywodztwo } from './wyscigi.ts';
+import { checKoalicji, kosztProgramow, najlepszaKoalicja, odpowiedzRzadowi, partiaResortu, podzialTek, postulatyPartii, programyRzadu, uruchomProgram, czerwoneLinie, zebranySklad, powolajMinistra, wiekszoscIzby, wobecRzadu } from './rzad.ts';
 import { faza, zmienOcene } from './skutki.ts';
 import { kandydatNaUrzad } from './osoby.ts';
 import { rozstrzygnijGwiazde } from './gwiazdy.ts';
 import { rozstrzygnijUnie } from './unia.ts';
-import { nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Druk, type Glos, type Osoba, type Sprawa, type StanGry, type Swiat } from './stan.ts';
+import { mld, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Druk, type Glos, type Osoba, type Sprawa, type StanGry, type Swiat } from './stan.ts';
 import { drukId, KONCOWE, ocenaDruku, prognozaDruku, spelnij, szefRzadu, wniesProjekt, wToku } from './ustawy.ts';
 
+import { ustalObrone } from './sledcza.ts';
+import { rozstrzygnijSpolke } from './spolki.ts';
+import { rozstrzygnijOrganizacje } from './organizacje.ts';
+import { rozstrzygnijKryzys } from './kryzysy.ts';
+import { rozstrzygnijDyplomacje } from './dyplomacja.ts';
+import { szefKlubu } from './odprawa.ts';
 import { rozstrzygnijDebate } from './debaty.ts';
 import { drukBudzetu, propozycjaBudzetu } from './budzet.ts';
 import { zlozBudzet } from './posiedzenie.ts';
 import { rozstrzygnijInterakcje } from './interakcje.ts';
 import { rozstrzygnijKoalicjeLokalna, rozstrzygnijLokalna } from './samorzad.ts';
 import { rozstrzygnijZarzad } from './zarzad.ts';
-import { prawybory, rozstrzygnijDruga, wystawKandydata } from './glowa.ts';
+import { rozstrzygnijDruga, wystawKandydata } from './glowa.ts';
 import { rozstrzygnijZdarzenieKampanii } from './kampanie.ts';
 
 type Opcja = Sprawa['opcje'][number];
@@ -42,7 +48,6 @@ export function sprawaGlosowania(w: Swiat, s: StanGry, d: Druk): void {
   const dlug = s.parlament.wnioski[`dlug/${ja}/${d.kto}`] !== undefined;
   const p = prognozaDruku(w, s, d);
   const brakuje = p.potrzeba - p.za;
-  const rozstrzygamy = Math.abs(brakuje) <= moi + 6;
   if (dlug && x.glos !== 'za') {
     dodaj(s, {
       klucz: `druk/${d.id}`, typ: 'dlug', tytul: `${skr(s, d.kto)} prosi o wzajemność`, termin: d.termin, domyslna: 'za', dane: { druk: d.id },
@@ -52,13 +57,15 @@ export function sprawaGlosowania(w: Swiat, s: StanGry, d: Druk): void {
     return;
   }
   const wymiana = brakuje > 0 && brakuje <= moi && x.glos !== 'za' && x.wynik > -1.6 && d.tryb !== 'obywatelski';
-  if (!(d.rodzaj === 'konstytucja' || wymiana || (rozstrzygamy && Math.abs(x.wynik) < 0.6)) || s.sprawy.length >= 4) return;
+  // Zwykłe głosowania omawia odprawa przed posiedzeniem. Osobna karta jest tylko wtedy, gdy można się targować albo chodzi o ustrój państwa
+  if (!(d.rodzaj === 'konstytucja' || wymiana) || s.sprawy.length >= 4) return;
   const moj = wToku(s).find((y) => y.kto === ja && !y.umowy[d.kto] && ocenaDruku(w, s, y, d.kto).glos !== 'za');
   dodaj(s, {
-    klucz: `druk/${d.id}`, typ: 'glosowanie', tytul: `Jak głosujemy? ${d.nazwa}`, termin: d.termin, domyslna: 'linia', dane: { druk: d.id, ...(moj ? { moj: moj.id } : {}) },
-    tekst: `Druk nr ${d.id}, zgłasza ${partia(s, d.kto).nazwa}. Sztab liczy: ${p.za} za, ${p.przeciw} przeciw, potrzeba ${p.potrzeba}. Według linii partii: ${NAZWA_GLOSU[x.glos]}. ${x.powody.slice(0, 2).map((y) => y.tekst).join('. ')}.`,
+    klucz: `druk/${d.id}`, typ: 'glosowanie', tytul: `Jak głosujemy? ${d.nazwa}`, termin: d.termin, domyslna: 'szef', dane: { druk: d.id, ...(moj ? { moj: moj.id } : {}) },
+    tekst: `Druk nr ${d.id}, zgłasza ${partia(s, d.kto).nazwa}. Sztab liczy: ${p.za} za, ${p.przeciw} przeciw, potrzeba ${p.potrzeba}. ${szefKlubu(s).nazwa} (szef klubu) radzi: ${NAZWA_GLOSU[x.glos]}. ${x.powody.slice(0, 2).map((y) => y.tekst).join('. ')}.`,
     opcje: [
-      o('za', 'Za', x.wynik < -0.7 ? 'Wbrew linii: spadnie wiarygodność i lojalność klubu.' : 'Klub poprze projekt.'), o('przeciw', 'Przeciw', x.wynik > 0.7 ? 'Wbrew linii: spadnie wiarygodność i lojalność klubu.' : 'Klub zagłosuje przeciw.'),
+      o('szef', `Jak radzi szef klubu: ${NAZWA_GLOSU[x.glos]}`, 'Klub zna powody i nie będzie szemrał.'),
+      o('za', 'Za', x.wynik < -0.7 ? 'Wbrew programowi: spadnie wiarygodność i lojalność klubu.' : 'Klub poprze projekt.'), o('przeciw', 'Przeciw', x.wynik > 0.7 ? 'Wbrew programowi: spadnie wiarygodność i lojalność klubu.' : 'Klub zagłosuje przeciw.'),
       o('wstrzymuje', 'Wstrzymujemy się', 'Bezpiecznie, ale bez zysku.'), o('wolne', 'Bez dyscypliny', 'Każdy głosuje według własnych poglądów.'),
       ...(wymiana ? [o('wymiana', 'Za, ale coś za coś', moj ? `${skr(s, d.kto)} poprze w zamian wasz projekt: ${moj.nazwa}.` : `${skr(s, d.kto)} będzie wam winna głosy przy waszym projekcie.`)] : []),
     ],
@@ -95,9 +102,9 @@ export function noweSprawy(w: Swiat, s: StanGry, chetni: readonly Osoba[]): void
       opcje: [o('sam', 'Sam poprowadzę rozmowy', 'Wybierasz partnerów, ministerstwa i postulaty.'), o('sztab', 'Niech ułożą to negocjatorzy', 'Uczciwy podział według liczby mandatów.')],
     });
     else if (m[ja] && !zebranySklad(s).includes(ja)) dodaj(s, {
-      klucz: `zaufanie/${p.krok}/${p.kandydat}`, typ: 'zaufanie', tytul: `Wotum zaufania: ${nazwaOsoby(partia(s, p.kandydat).lider)}`, termin: p.termin, domyslna: 'linia',
+      klucz: `zaufanie/${p.krok}/${p.kandydat}`, typ: 'zaufanie', tytul: `Wotum zaufania: ${nazwaOsoby(partia(s, p.kandydat).lider)}`, termin: p.termin, domyslna: 'szef',
       tekst: `${zebranySklad(s).map((x) => partia(s, x).nazwa).join(', ')} ${zebranySklad(s).length > 1 ? 'chcą' : 'chce'} rządzić. Was w tej koalicji nie ma.`,
-      opcje: [o('przeciw', 'Przeciw', 'Zwykła rola opozycji.'), o('wstrzymuje', 'Wstrzymujemy się', 'Ułatwiacie powstanie rządu. Będą pamiętać.'), o('za', 'Za, bez wchodzenia do rządu', 'Duży dług wdzięczności, ale wyborcy mogą nie zrozumieć.')],
+      opcje: [o('szef', `Jak radzi ${szefKlubu(s).nazwa} (szef klubu): ${NAZWA_GLOSU[stanowiskoWotum(w, s, ja).glos]}`, `${stanowiskoWotum(w, s, ja).powody[0]?.tekst ?? 'Tak wynika z programu i relacji'}.`), o('przeciw', 'Przeciw', 'Zwykła rola opozycji.'), o('wstrzymuje', 'Wstrzymujemy się', 'Ułatwiacie powstanie rządu. Będą pamiętać.'), o('za', 'Za, bez wchodzenia do rządu', 'Duży dług wdzięczności, ale wyborcy mogą nie zrozumieć.')],
     });
   }
   if (r.ustepuje || faza(s) !== 'przed') return;
@@ -115,8 +122,8 @@ export function noweSprawy(w: Swiat, s: StanGry, chetni: readonly Osoba[]): void
       odnotuj(s, 'karta-rm');
       dodaj(s, {
         klucz: `rm/${s.tydzien}`, typ: 'rm', tytul: `Posiedzenie: ${w.t.kraj.ustroj.rada}`, termin: s.tydzien + 2, domyslna: 'nic',
-        tekst: `Ministrowie przygotowali propozycje. Na programy wydajecie już ${kosztProgramow(w, s)} mld zł rocznie. Pełna lista jest na ekranie „Rząd”.`,
-        opcje: [...trzy.map(([, d, x]) => o(d.id, d.nazwa, `${d.opis} ${d.kosztMld > 0 ? `Koszt ${d.kosztMld} mld zł.` : d.kosztMld < 0 ? `Dochód ${-d.kosztMld} mld zł.` : 'Bez kosztów.'} ${d.tryb === 'ustawa' ? 'Ustawa: zdecyduje parlament.' : 'Rozporządzenie: działa od razu.'}${x.przeciw.length ? ` Przeciw: ${x.przeciw.map((q) => skr(s, q)).join(', ')}.` : ''}`)), o('nic', 'Nic nowego', 'Rząd zajmuje się bieżącymi sprawami.')],
+        tekst: `Ministrowie przygotowali propozycje. Na programy wydajecie już ${mld(kosztProgramow(w, s))} mld zł rocznie. Pełna lista jest na ekranie „Rząd”.`,
+        opcje: [...trzy.map(([, d, x]) => o(d.id, d.nazwa, `${d.opis} ${d.kosztMld > 0 ? `Koszt ${mld(d.kosztMld)} mld zł.` : d.kosztMld < 0 ? `Dochód ${mld(-d.kosztMld)} mld zł.` : 'Bez kosztów.'} ${d.tryb === 'ustawa' ? 'Ustawa: zdecyduje parlament.' : 'Rozporządzenie: działa od razu.'}${x.przeciw.length ? ` Przeciw: ${x.przeciw.map((q) => skr(s, q)).join(', ')}.` : ''}`)), o('nic', 'Nic nowego', 'Rząd zajmuje się bieżącymi sprawami.')],
       });
     }
   }
@@ -130,17 +137,12 @@ export function noweSprawy(w: Swiat, s: StanGry, chetni: readonly Osoba[]): void
     dodaj(s, {
       klucz: `zadanie/${q}/${s.tydzien}`, typ: 'zadanie', tytul: `${partia(s, q).nazwa} stawia warunek`, termin: s.tydzien + 2, domyslna: 'nie', dane: { partia: q, program: chce },
       tekst: `Koalicjant ma dość. Domaga się, żeby rząd przyjął: ${d.nazwa}. ${d.opis} Bez tego grozi wyjściem z koalicji.`,
-      opcje: [o('tak', 'Zgoda', `Projekt trafia na posiedzenie rządu.${d.kosztMld > 0 ? ` Koszt ${d.kosztMld} mld zł.` : ''}`), o('teka', 'Zamiast tego jedno ministerstwo', 'Oddajecie im jedno ze swoich.'), o('nie', 'Nie damy się szantażować', 'Mogą odejść. Rząd straci większość albo nie.')],
+      opcje: [o('tak', 'Zgoda', `Projekt trafia na posiedzenie rządu.${d.kosztMld > 0 ? ` Koszt ${mld(d.kosztMld)} mld zł.` : ''}`), o('teka', 'Zamiast tego jedno ministerstwo', 'Oddajecie im jedno ze swoich.'), o('nie', 'Nie damy się szantażować', 'Mogą odejść. Rząd straci większość albo nie.')],
     });
   }
-  const k = s.parlament.sledcza;
-  if (k?.cel === ja && s.tydzien - k.od === 9) dodaj(s, {
-    klucz: `sledcza/${k.od}`, typ: 'sledcza', tytul: 'Wezwanie przed komisję śledczą', termin: s.tydzien + 2, domyslna: 'atak',
-    tekst: 'Komisja chce przesłuchać kierownictwo partii. Obrady pokażą wszystkie stacje.',
-    opcje: [o('spokoj', 'Odpowiadać rzeczowo', 'Liczą się kompetencje i odporność lidera.'), o('atak', 'Zarzucić komisji stronniczość', 'Mobilizuje zwolenników, zniechęca pozostałych.'), o('przyznaj', 'Przyznać błędy', 'Krótki ból, za to sprawa szybciej się kończy.')],
-  });
 }
 
+const stanowiskoWotum = (w: Swiat, s: StanGry, id: string) => wobecRzadu(w, s, zebranySklad(s), id, {});
 export function rozstrzygnijSprawe(w: Swiat, s: StanGry, klucz: string, opcja: string): Odpowiedz {
   const x = s.sprawy.find((y) => y.klucz === klucz);
   if (!x) return { ok: false, powod: 'Ta sprawa jest już zamknięta.' };
@@ -178,7 +180,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
         s.parlament.stanowiska[d.id] = 'przeciw';
         return { ok: true, opis: `${q.skrot} mówi o złamanym słowie.` };
       }
-      if (opcja === 'linia') return { ok: true, opis: 'Klub głosuje zgodnie z linią partii.' };
+      if (opcja === 'szef') return { ok: true, opis: 'Klub głosuje tak, jak radzi jego szef.' };
       if (opcja === 'wymiana') {
         s.parlament.stanowiska[d.id] = 'za';
         const moj = x.dane['moj'] !== undefined ? drukId(s, Number(x.dane['moj'])) : undefined;
@@ -219,7 +221,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
       return { ok: true, opis: `Zebrany skład: ${zebranySklad(s).map((q) => skr(s, q)).join(', ')}.` };
     }
     case 'zaufanie': {
-      if (opcja === 'linia') return { ok: true, opis: 'Klub głosuje zgodnie z linią partii.' };
+      if (opcja === 'szef') return { ok: true, opis: 'Klub głosuje tak, jak radzi jego szef.' };
       s.parlament.stanowiska['rzad'] = opcja as Glos;
       const kand = s.rzad.proces?.kandydat;
       if (kand) { const q = partia(s, kand); q.relacje[ja.id] = ogranicz((q.relacje[ja.id] ?? 0) + (opcja === 'za' ? 22 : opcja === 'wstrzymuje' ? 10 : -3), -100, 100); if (opcja === 'za') zmienOcene(s, ja.id, 'wiarygodnosc', -1.5); }
@@ -255,14 +257,11 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
       zmien(-10);
       return { ok: true, opis: `${skr(s, q)} grozi zerwaniem koalicji.` };
     }
-    case 'sledcza': {
-      const k = s.parlament.sledcza;
-      const c = ja.lider.cechy;
-      if (opcja === 'spokoj') { const d = (c.kompetencje + c.odpornosc) / 2 - 52 + 24 * (strumien(s.ziarno, `przesluchanie/${s.tydzien}`).ulamek() - 0.5); zmienOcene(s, ja.id, 'lider', d / 8); zmienOcene(s, ja.id, 'wiarygodnosc', d / 10); return { ok: true, opis: d > 0 ? 'Lider wypadł przekonująco. Komisja nie znalazła punktu zaczepienia.' : 'Kilka pytań zostało bez odpowiedzi. Fragmenty krążą w sieci.' }; }
-      if (opcja === 'przyznaj') { zmienOcene(s, ja.id, 'wiarygodnosc', -1); zmienOcene(s, ja.id, 'lider', -1); if (k) k.do = Math.min(k.do, s.tydzien + 3); return { ok: true, opis: 'Komisja szybko kończy pracę. Temat przygasa.' }; }
-      s.spoleczenstwo.polaryzacja = ogranicz(s.spoleczenstwo.polaryzacja + 1.5, 0, 100); zmienOcene(s, ja.id, 'wiarygodnosc', -0.8); ja.kasa += 60_000;
-      return { ok: true, opis: 'Zwolennicy są po waszej stronie, reszta widzi awanturę.' };
-    }
+    case 'sledcza': return ustalObrone(s, opcja);
+    case 'spolka': return rozstrzygnijSpolke(w, s, x, opcja);
+    case 'zadanie-org': case 'protest': return rozstrzygnijOrganizacje(w, s, x, opcja);
+    case 'kryzys': case 'kryzys-opozycja': return rozstrzygnijKryzys(w, s, x, opcja);
+    case 'kontrasygnata': case 'gosc': case 'rozmowy-gosc': return rozstrzygnijDyplomacje(w, s, x, opcja);
     case 'glowa': {
       if (!s.glowa.wybory || s.glowa.wybory.zamkniete) return { ok: true, opis: 'Termin minął.' };
       if (opcja === 'prawybory') return prawybory(w, s);
@@ -271,12 +270,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
     case 'glowa-druga': return rozstrzygnijDruga(w, s, opcja);
     case 'kampania': return rozstrzygnijZdarzenieKampanii(w, s, x, opcja);
     case 'druga-miasta': s.samorzad.wskazanie = opcja; return { ok: true, opis: opcja === 'nikt' ? 'W każdym mieście zdecydują wyborcy.' : 'Lokalni ludzie dostają jasny sygnał.' };
-    case 'przywodztwo': {
-      if (opcja === 'nowy') { zmianaLidera(w, s, ja, `${nazwaOsoby(ja.lider)} rezygnuje po porażce wyborczej.`); for (const y of s.osoby) if (y.partia === ja.id) y.lojalnosc = Math.min(100, y.lojalnosc + 6); return { ok: true, opis: `Partię prowadzi teraz ${nazwaOsoby(ja.lider)}.` }; }
-      if (opcja === 'rozliczenie') { for (const y of s.osoby) if (y.partia === ja.id) y.lojalnosc = Math.max(0, y.lojalnosc - 3); zmienOcene(s, ja.id, 'wiarygodnosc', 1.5); return { ok: true, opis: 'Kongres był burzliwy, ale przywództwo się obroniło.' }; }
-      for (const y of s.osoby) if (y.partia === ja.id) y.lojalnosc = Math.max(0, y.lojalnosc - 8);
-      return { ok: true, opis: 'Nic się nie zmienia. W klubie szepczą.' };
-    }
+    case 'przywodztwo': return rozstrzygnijPrzywodztwo(w, s, opcja);
   }
   if (x.typ === 'zarzad') return rozstrzygnijZarzad(w, s, x, opcja);
   if (x.typ === 'miedzy') return rozstrzygnijInterakcje(w, s, x, opcja);

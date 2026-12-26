@@ -1,4 +1,5 @@
 /** Pełny stan gry: zwykłe dane, które można zapisać do pliku i odtworzyć co do bitu. */
+import type { Automat, BilansKadencji, Dyplomacja, Kryzys, KryzysMiniony, Obietnica, OrganizacjaGry, PoprawkaDruku, Referendum, Sledcza, SpolkiGry, ReferendumMinione, Wyscig } from './stanPanstwa.ts';
 import { polePrzestrzenne } from '../prognoza.ts';
 import { zbudujModel, type Model } from '../elektorat.ts';
 import type { Nastroje } from '../nastroje.ts';
@@ -11,7 +12,7 @@ import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul
 import { hareNiemeyer } from '../podzial.ts';
 import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 7;
+export const WERSJA_STANU = 8;
 export { CECHY, type Cecha } from './cechy.ts';
 /** Tyle o liderze podaje gracz przy zakładaniu partii. */
 export interface DaneLidera { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
@@ -101,19 +102,19 @@ export interface Druk {
   etap: EtapDruku; od: number; termin: number; data: string;
   /** Uzgodnione głosy klubów: wynik rozmów, a nie linii. */
   umowy: Record<string, Glos>; rozmowy: string[];
-  glosowania: Glosowanie[]; poprawki?: boolean; referendum?: { tak: number; frekwencja: number };
+  glosowania: Glosowanie[]; poprawki?: boolean; /** Poprawki klubów zgłoszone w komisji. */ wnioski: PoprawkaDruku[]; referendum?: { tak: number; frekwencja: number };
   /** Kolejne kroki projektu z datami. */
   przebieg: { data: string; krok: string; tekst: string; dobrze?: boolean }[];
   /** Co zrobiła głowa państwa i kto nią wtedy był. */
   decyzja?: { data: string; co: 'podpis' | 'weto' | 'trybunal'; kto: string; nazwa: string };
 }
-export interface Sledcza { problem: string; cel: string; kto: string; od: number; do: number; przewodniczy: string }
+export * from './stanPanstwa.ts';
 export interface Parlament {
   kadencja: number; od: string; koniec: string;
   /** Marszałkowie: id osoby. */
   marszalkowie: [string | null, string | null]; wicemarszalkowie: [string[], string[]];
   komisje: Record<string, string>; /** Szefowie klubów i kół: „izba/partia” -> id osoby. */ przewodniczacy: Record<string, string>; grupy: Record<string, 'klub' | 'koło'>; druki: Druk[]; numerDruku: number; /** Kolejny numer głosowania. */ numer: number; /** Pełny skład izb wybranych na tę kadencję. */ pelnySklad: [number, number]; sledcza: Sledcza | null;
-  /** Stanowisko klubu gracza w druku; bez wpisu klub głosuje zgodnie z linią. */
+  /** Decyzja lidera, jak głosuje klub gracza; bez wpisu obowiązuje rekomendacja szefa klubu. */
   stanowiska: Record<string, Glos | 'wolne'>;
   /** Jak ostro partia karze za wyłamanie się: 0 swoboda, 1 zwykła, 2 ostra. */
   dyscyplina: 0 | 1 | 2;
@@ -144,7 +145,7 @@ export interface SprawaTrybunalu { id: number; tryb: 'przed-podpisem' | 'skarga'
 export interface WyrokTrybunalu extends SprawaTrybunalu { dataWyroku: string; wynik: 'zgodna' | 'czesciowo' | 'niezgodna'; glosy: { id: string; nazwa: string; kto: string; zgodna: boolean }[]; ogloszony: boolean }
 export interface TrybunalGry {
   sedziowie: Sedzia[]; prezes: { id: string; do: string } | null; sprawy: SprawaTrybunalu[]; wyroki: WyrokTrybunalu[]; odroczone: { program: string; tydzien: number; wynik: 'czesciowo' | 'niezgodna' }[]; numer: number;
-  /** Ustawy, o których już orzeczono. */ badane: string[]; /** druk -> partia, która prosi o pytanie. */ prosby: Record<string, string>; wybor: string | null;
+  /** Ustawy, o których już orzeczono. */ badane: string[]; /** druk -> partia, która prosi o pytanie. */ prosby: Record<string, string>; /** Trwa zgłaszanie kandydatów na wolne miejsce. */ wybor: { termin: number; kandydaci: { kto: string; profil: string }[] } | null;
 }
 export type RodzajSprawySadowej = 'wyborcza' | 'dobra' | 'karna' | 'finanse' | 'administracyjna' | 'protest';
 export interface SprawaSadowa {
@@ -174,6 +175,7 @@ export interface GlowaPanstwa extends Polityk {
     pierwsza?: Record<string, number>; druga?: { data: string; finalisci: [string, string]; /** Kogo wskazuje partia; null: nikogo. */ poparcia: Record<string, string | null>; proszeni: string[]; dlugi: string[] };
   };
   /** Zwycięzca wyborów czekający na początek kadencji. */
+  /** Urząd zwolniła śmierć, a nie koniec kadencji. */ zmarla?: boolean;
   elekt?: { osoba: Polityk; partia: string; ostatnie: NonNullable<GlowaPanstwa['ostatnie']> };
   ostatnie?: { data: string; tury: Record<string, number>[]; kandydaci: Record<string, string> };
   /** Współpracownicy: stanowisko -> osoba. */
@@ -266,6 +268,10 @@ export interface WynikArchiwalny {
   jednostki?: number[][]; regiony: Record<string, number[]>; exit: number[]; kolejnosc: number[]; /** Inne urzędy i mandaty z tego samego dnia: nazwa -> lista -> liczba. */ dodatkowe: { nazwa: string; ile: Record<string, number> }[];
 }
 export interface StanGry {
+  /** Kongresy i prawybory w partiach. */
+  wyscigi: Record<string, Wyscig>; referenda: { trwa: Referendum | null; archiwum: ReferendumMinione[]; ostatnie: number }; spolki: SpolkiGry; organizacje: Record<string, OrganizacjaGry>;
+  kryzys: Kryzys | null; kryzysy: KryzysMiniony[]; dyplomacja: Dyplomacja; bilans: { obietnice: Obietnica[]; kadencje: BilansKadencji[] }; /** Dawni prezydenci i premierzy bez mandatu. */ seniorzy: Osoba[];
+  /** Co robią same klub, komisja i ministrowie, gdy szef partii się nie wtrąca. */ automat: Record<Automat, boolean>;
   kampanie: Partial<Record<RodzajKampanii, Kampania>>; wyniki: WynikArchiwalny[]; /** Wieczory wyborcze, których gracz jeszcze nie obejrzał. */ wieczory: string[];
   unia: Unia;
   samorzad: Samorzad;
@@ -409,6 +415,8 @@ export function znajdz<T extends { id: string }>(lista: readonly T[], id: string
 }
 export const partia = (s: StanGry, id: string): Partia => znajdz(s.partie, id, 'partia');
 export const nazwaOsoby = (p: Pick<Polityk, 'imie' | 'nazwisko'>): string => `${p.imie} ${p.nazwisko}`;
+/** Liczba do tekstu dla gracza, z przecinkiem dziesiętnym. */
+export const mld = (x: number): string => String(Math.round(x * 10) / 10).replace('.', ',');
 export const ogranicz = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
 export const wielkoscStruktur = (p: Partia): number => { const v = Object.values(p.struktury); return v.reduce((a, b) => a + b, 0) / (v.length || 1); };
 /** Partie, które może prowadzić człowiek albo komputer: bez zbiorczej kategorii i bez wycofanych. */
