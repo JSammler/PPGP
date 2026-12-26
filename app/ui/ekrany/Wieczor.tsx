@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Wieczor as DaneWieczoru } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
 import { Karta, Kropka, Tabela, uzyjGry, uzyjPartii, uzyjStron } from '../czesci.tsx';
+import { uzyjWspolnych } from './MenuGry.tsx';
 import { PasekLiderow, StudioWyborcze } from './StudioWyborcze.tsx';
 import { Mapa } from '../Mapa.tsx';
 import { Sala, Slupki } from '../wykresy.tsx';
@@ -14,7 +15,7 @@ export function Wieczor({ zamknij, dalej, menu }: { zamknij: () => void; dalej: 
   const partia = uzyjPartii();
   const [d, ustawD] = useState<DaneWieczoru | null>(null);
   const [k, ustawK] = useState(0);
-  const [program, ustawProgram] = useState(true);
+  const [program, ustawProgram] = useState(uzyjWspolnych()[0].noc !== 'bez');
   const [gra, ustawGre] = useState(false);
   const w = v.wybory.wynik!;
   useEffect(() => { void wolaj('wieczor').then(ustawD); }, []);

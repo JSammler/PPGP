@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { WieczorOgolny as Dane } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
 import { Karta, Kropka, Tabela, uzyjGry, uzyjPartii, uzyjStron } from '../czesci.tsx';
+import { uzyjWspolnych } from './MenuGry.tsx';
 import { PasekLiderow, StudioWyborcze, type Startujacy } from './StudioWyborcze.tsx';
 import { Mapa } from '../Mapa.tsx';
 import { Sala, Slupki } from '../wykresy.tsx';
@@ -16,7 +17,7 @@ export function WieczorOgolny({ id, zamknij }: { id: string; zamknij: () => void
   const partia = uzyjPartii();
   const [d, ustawD] = useState<Dane | null>(null);
   const [k, ustawK] = useState(0);
-  const [program, ustawProgram] = useState(true);
+  const [program, ustawProgram] = useState(uzyjWspolnych()[0].noc !== 'bez');
   const [gra, ustawGre] = useState(false);
   useEffect(() => { void wolaj('wieczorOgolny', { id }).then(ustawD); }, [id]);
   const n = d ? d.klatki.length - 1 : 1;

@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import type { Widok } from '../../../engine/src/index.ts';
 import type { OpisZapisu } from '../../wspolne/sesja.ts';
 import { wolaj } from '../klient.ts';
 import { Kropka, Okno } from '../czesci.tsx';
 import { dataDluga } from '../format.ts';
 
-export interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean; /** Które głosowania otwierają salę obrad. */ transmisje: 'wszystkie' | 'wazne' | 'nigdy' }
-const DOMYSLNE: Ustawienia = { motyw: 'auto', kontrast: false, tekst: 100, ruch: true, transmisje: 'wazne' };
+export interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean; /** Które głosowania otwierają salę obrad. */ transmisje: 'wszystkie' | 'wazne' | 'nigdy'; /** Jak ogłaszany jest exit poll. */ noc: 'sztaby' | 'slupki' | 'bez' }
+const DOMYSLNE: Ustawienia = { motyw: 'auto', kontrast: false, tekst: 100, ruch: true, transmisje: 'wazne', noc: 'sztaby' };
+export const KontekstUstawien = createContext<ReturnType<typeof uzyjUstawien>>([DOMYSLNE, () => {}]);
+export const uzyjWspolnych = (): ReturnType<typeof uzyjUstawien> => useContext(KontekstUstawien);
 export function uzyjUstawien(): [Ustawienia, (u: Partial<Ustawienia>) => void] {
   const [u, ustaw] = useState<Ustawienia>(() => { try { return { ...DOMYSLNE, ...(JSON.parse(localStorage.getItem('ustawienia') ?? '{}') as Partial<Ustawienia>) }; } catch { return DOMYSLNE; } });
   useEffect(() => {
@@ -25,6 +27,7 @@ export function uzyjUstawien(): [Ustawienia, (u: Partial<Ustawienia>) => void] {
 }
 export function PanelUstawien({ ustawienia: [u, zmien] }: { ustawienia: ReturnType<typeof uzyjUstawien> }) {
   return <div className="pola">
+    <label>Wieczór wyborczy<select value={u.noc} onChange={(e) => zmien({ noc: e.target.value as Ustawienia['noc'] })}><option value="sztaby">Sztaby na żywo, wynik po wyniku</option><option value="slupki">Słupki z liderami</option><option value="bez">Od razu liczenie głosów</option></select></label>
     <label>Motyw<select value={u.motyw} onChange={(e) => zmien({ motyw: e.target.value as Ustawienia['motyw'] })}><option value="auto">Jak w systemie</option><option value="jasny">Jasny</option><option value="ciemny">Ciemny</option></select></label>
     <label>Wielkość tekstu<select value={u.tekst} onChange={(e) => zmien({ tekst: Number(e.target.value) as Ustawienia['tekst'] })}>{[90, 100, 115, 130].map((x) => <option key={x} value={x}>{x}%</option>)}</select></label>
     <label>Głosowania na żywo<select value={u.transmisje} onChange={(e) => zmien({ transmisje: e.target.value as Ustawienia['transmisje'] })}><option value="wazne">Tylko ważne</option><option value="wszystkie">Wszystkie</option><option value="nigdy">Nie otwieraj sali</option></select></label>

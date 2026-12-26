@@ -4,7 +4,7 @@ import { wolaj } from './klient.ts';
 import { Oslona, Gra, Info, Okno, Znak, type Ekran, type Kontekst, type Odp } from './czesci.tsx';
 import { dataDluga, dzienTygodnia, ile, DNI, TYGODNIE, zl } from './format.ts';
 import { Start } from './ekrany/Start.tsx';
-import { MenuGry, uzyjUstawien } from './ekrany/MenuGry.tsx';
+import { KontekstUstawien, MenuGry, uzyjUstawien } from './ekrany/MenuGry.tsx';
 import { Zmiany } from './ekrany/Biuro.tsx';
 import { Pulpit } from './ekrany/Pulpit.tsx';
 import { Dzialania } from './ekrany/Dzialania.tsx';
@@ -59,7 +59,7 @@ export function App() {
   if (blad) return <main className="srodek-ekranu"><h1>Gra się nie uruchomiła</h1><p>{blad}</p></main>;
   if (!sl) return <main className="srodek-ekranu" aria-busy><p>Wczytuję kraj…</p></main>;
   if (!v) return <Start sl={sl} zacznij={ustawV} ustawienia={ustawienia} />;
-  return <Oslona><Rozgrywka key={v.ziarno} sl={sl} v={v} ustawV={ustawV} ustawienia={ustawienia} /></Oslona>;
+  return <KontekstUstawien value={ustawienia}><Oslona><Rozgrywka key={v.ziarno} sl={sl} v={v} ustawV={ustawV} ustawienia={ustawienia} /></Oslona></KontekstUstawien>;
 }
 
 function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; ustawV: (v: Widok | null) => void; ustawienia: ReturnType<typeof uzyjUstawien> }) {

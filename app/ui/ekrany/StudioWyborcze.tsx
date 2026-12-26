@@ -1,6 +1,7 @@
 /** Program specjalny: odliczanie do 21:00, exit poll odsłaniany na słupkach i wejścia na żywo ze sztabów. */
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { naKolorze } from '../czesci.tsx';
+import { uzyjWspolnych } from './MenuGry.tsx';
 import { dataDluga, dziesiate } from '../format.ts';
 import { dzialacz, Postac, type Nastroj, type Osoba } from '../postac.tsx';
 
@@ -59,11 +60,11 @@ function Ogloszenie({ lista, glowa, dalej }: { lista: readonly Startujacy[]; glo
     <footer className="tablica-wynikow"><ol>{alfabet.map((y) => { const k = l.indexOf(y); return <li key={y.id} className={`${k > i || (padl && (k === i || dwoje)) ? 'znany' : ''} ${y.moj ? 'moja' : ''}`} style={{ ['--p' as string]: y.kolor }}><b>{y.skrot}</b><span>{k > i || (padl && (k === i || dwoje)) ? `${dziesiate(y.exit)}%` : '?'}</span></li>; })}</ol><button type="button" onClick={nastepny}>Dalej</button></footer></div>;
 }
 /** Najpierw najsłabsi, zwycięzca na końcu. W pojedynku dwojga oba słupki ruszają razem. */
-function ExitPoll({ lista, tytul, dalej }: { lista: readonly Startujacy[]; tytul: string; dalej: () => void }) {
+function ExitPoll({ lista, tytul, dalej, szybko }: { lista: readonly Startujacy[]; tytul: string; dalej: () => void; /** Wyniki już padły, słupki tylko je podsumowują. */ szybko: boolean }) {
   const dwoje = lista.length === 2;
   const [n, ustaw] = useState(0);
   const razem = dwoje ? 1 : lista.length;
-  useEffect(() => { if (n >= razem) return; if (bezRuchu()) { ustaw(razem); return; } const t = setTimeout(() => ustaw(n + 1), n ? 160 : 400); return () => clearTimeout(t); }, [n, razem]);
+  useEffect(() => { if (n >= razem) return; if (bezRuchu()) { ustaw(razem); return; } const t = setTimeout(() => ustaw(n + 1), szybko ? (n ? 160 : 400) : n ? (n === razem - 1 ? 2100 : 1050) : 700); return () => clearTimeout(t); }, [n, razem, szybko]);
   const maks = Math.max(...lista.map((x) => x.exit), 1);
   const koniec = n >= razem;
   const pierwszy = lista[0]!;
@@ -109,10 +110,12 @@ function Sztaby({ lista, glowa, druga, dalej }: { lista: readonly Startujacy[]; 
 export function StudioWyborcze({ tytul, data, lista, glowa = false, druga = false, zamknij }: { tytul: string; data: string; lista: readonly Startujacy[]; glowa?: boolean; druga?: boolean; zamknij: () => void }) {
   const [c, ustaw] = useState<Czesc>('odliczanie');
   const l = useMemo(() => [...lista].sort((a, b) => b.exit - a.exit).filter((x, i) => i < 8 && x.exit >= 0.5 || x.moj), [lista]);
-  const doExit = useMemo(() => () => ustaw('ogloszenie'), []);
+  const [u, zmien] = uzyjWspolnych();
+  const slupki = u.noc === 'slupki';
+  const doExit = useCallback(() => ustaw(slupki ? 'exit' : 'ogloszenie'), [slupki]);
   return <main className={`studio-wyborcze cz-${c}`} aria-label={`Program specjalny: ${tytul}`}>
     <div className="gora-studia"><span className="logo-programu">Wybory <b>{data.slice(0, 4)}</b></span><span className="na-zywo-studio">● Na żywo</span><button type="button" onClick={zamknij}>Pomiń program</button></div>
-    {c === 'odliczanie' ? <Odliczanie tytul={tytul} data={data} lista={l} dalej={doExit} /> : c === 'ogloszenie' ? <Ogloszenie lista={l} glowa={glowa} dalej={() => ustaw('exit')} /> : c === 'exit' ? <ExitPoll lista={l} tytul={tytul} dalej={() => ustaw('sztaby')} /> : <Sztaby lista={l} glowa={glowa} druga={druga} dalej={zamknij} />}
+    {c === 'odliczanie' ? <><Odliczanie tytul={tytul} data={data} lista={l} dalej={doExit} /><div className="wybor-widoku" role="group" aria-label="Jak ogłosić wyniki"><button type="button" aria-pressed={!slupki} onClick={() => zmien({ noc: 'sztaby' })}>Sztaby na żywo</button><button type="button" aria-pressed={slupki} onClick={() => zmien({ noc: 'slupki' })}>Słupki z liderami</button></div></> : c === 'ogloszenie' ? <Ogloszenie lista={l} glowa={glowa} dalej={() => ustaw('exit')} /> : c === 'exit' ? <ExitPoll szybko={!slupki} lista={l} tytul={tytul} dalej={() => ustaw('sztaby')} /> : <Sztaby lista={l} glowa={glowa} druga={druga} dalej={zamknij} />}
   </main>;
 }
 /** Głowy startujących nad słupkami wyników podczas liczenia. */
