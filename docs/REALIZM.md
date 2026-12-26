@@ -1,6 +1,6 @@
 # Czy silnik odpowiada rzeczywistości?
 
-Audyt z 26.12.2026 (wersja 1.1.0). Trzy stopnie: **zgodne z danymi**, **zgodne z badaniami co do kierunku**, **założenie**.
+Audyt z 26.12.2026 (wersja 1.1.0, uzupełniony w 1.2.0). Trzy stopnie: **zgodne z danymi**, **zgodne z badaniami co do kierunku**, **założenie**.
 Powtórzenie pomiaru ruchliwości sondaży: `npm run realizm -- --gier 8 --tygodni 156`.
 
 ## Ruchliwość poparcia
@@ -45,7 +45,20 @@ W badaniach czytano streszczenia, nie pełne teksty.
 | Praca w Sejmie daje poparcie | **Najpewniej przeszacowane.** W rzeczywistości mało kto śledzi głosowania. Zostaje, bo Sejm ma być treścią gry |
 | Skutki ustaw dla problemów kraju | Szacunki autora, nie ocena skutków regulacji |
 
+## Upadki i wejścia na szczyt (wersja 1.2)
+Wzór: SLD miał 41% w 2001 r. i 11% w 2005 r., a lewica po latach ma około 6%. PO i PiS powstały w 2001 r. i już cztery lata później były dwiema największymi partiami.
+
+Pomiar na 16 grach po 6 lat, prowadzonych tylko przez komputer. Upadek to spadek średniej rocznej z co najmniej 18% poniżej połowy szczytu.
+- Upadek zdarzył się w 9 grach, w 7 nie było żadnego. W żadnej nie było więcej niż jednego.
+- Do połowy partie spadały od 80 do 204 tygodni po szczycie, najczęściej 2-3 lata.
+- Najniższa średnia roczna po upadku wynosiła 6-13%.
+- Niezdecydowanych było od 3 do 18%, w środku rozkładu około 10%.
+
+Po tym pomiarze wzmocniono jeszcze nagrodę za wyraźnie lepsze prowadzenie partii. W dwóch grach po 12 lat było potem 4 upadki, a na 25-26% weszły partie, które startowały z kilku procent.
+
+To próba mała i zgodna z życzeniem gracza co do kierunku. Nie jest to częstość wyliczona z historii.
+
 ## Czego brakuje
-- **Podział elektoratu.** Nowa partia zabiera wszystkim podobnym po trochu. W rzeczywistości uderza w jedną, tak jak Nowoczesna w PO. Dlatego duże partie są w grze zbyt stabilne.
+- **Podział elektoratu.** Od wersji 1.2 partia odbiera wyborców głównie podobnym i słabnącym. Nadal nie ma jednak uderzenia w jeden wybrany elektorat, takiego jak Nowoczesna w PO.
 - **Pogłębiona pamięć afer.** Afera w grze gaśnie, w rzeczywistości potrafi wrócić po latach.
 - **Wydarzenia z zewnątrz o skali wojny albo pandemii**, które przestawiają całą scenę.

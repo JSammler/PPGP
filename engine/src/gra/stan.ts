@@ -12,12 +12,13 @@ import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul
 import { hareNiemeyer } from '../podzial.ts';
 import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 9;
+export const WERSJA_STANU = 10;
 /** Zapis z poprzedniej wersji dostaje pola, których wtedy nie było. Nieznanych wersji nie rusza. */
 export function przeniesZapis(s: StanGry): void {
-  if (s.wersja !== 8) return;
+  if (s.wersja !== 8 && s.wersja !== 9) return;
   s.rozped ??= {}; s.boomy ??= []; s.boomyMinione ??= []; s.slady ??= []; s.relacjeMediow ??= {}; s.wiadomosci ??= [];
-  s.wersja = 9;
+  s.przeplywy ??= { zuzycie: {}, wpadki: {}, stale: {}, wahajacy: {}, tlo: 0.11, strumienie: {}, liderzy: {}, odplywy: {}, szczyty: {} };
+  s.wersja = 10;
 }
 export { CECHY, type Cecha } from './cechy.ts';
 /** Tyle o liderze podaje gracz przy zakładaniu partii. */
@@ -77,6 +78,8 @@ export interface Spoleczenstwo {
   /** [typ][oś], zmiana wobec startu */
   opinie: number[][];
   typy: number[];
+  /** [typ][oś], część zmiany poglądów, która została na stałe wraz z nowymi pokoleniami. */
+  trwale?: number[][];
   antysystem: number;
   polaryzacja: number;
   makro: Record<string, number>;
@@ -278,6 +281,14 @@ export interface WynikArchiwalny {
   id: string; rodzaj: RodzajWyborow; tura: 1 | 2 | null; tytul: string; data: string; frekwencja: number; listy: ListaWyniku[]; zwyciezca: string | null; opis: string;
   jednostki?: number[][]; regiony: Record<string, number[]>; exit: number[]; kolejnosc: number[]; /** Inne urzędy i mandaty z tego samego dnia: nazwa -> lista -> liczba. */ dodatkowe: { nazwa: string; ile: Record<string, number> }[];
 }
+/** Trwałe przepływy wyborców. Udziały liczone wśród wszystkich wyborców, `stale` w logarytmie szans. */
+export interface Przeplywy {
+  /** Żelazny elektorat: udział wyborców, którzy zostają przy partii mimo wszystko. */ rdzen?: Record<string, number>;
+  /** 0-100, utracone zaufanie. */ zuzycie: Record<string, number>; /** Suma złych ocen z bieżącego tygodnia. */ wpadki: Record<string, number>; stale: Record<string, number>;
+  /** Niezdecydowani według partii, z której odeszli. */ wahajacy: Record<string, number>; /** Niezdecydowani bez dawnej partii. */ tlo: number;
+  /** „skąd>dokąd”, wygasająca suma. */ strumienie: Record<string, number>; liderzy: Record<string, string>;
+  odplywy: Record<string, { od: number; zPoparcia: number; polowa?: boolean }>; /** Najwyższy próg, który nowa partia już przekroczyła. */ szczyty: Record<string, number>; /** Kto ostatnio prowadził w sondażach. */ pierwsza?: string;
+}
 /** Passa partii. `impet` od -100 do 100 szybko gaśnie; `baza` to elektorat, który został po dawnych passach (logarytm szans). */
 export interface RozpedPartii { impet: number; baza: number; zrodla: { opis: string; ile: number; tydzien: number }[]; /** Jak dużo z passy zostaje na stałe; brak = zwykle. */ trwalosc?: number }
 /** Wybicie albo zapaść partii, moda na ideę. Do `szczyt` siła działa, potem opada do `koniec`. */
@@ -288,6 +299,7 @@ export interface SladDecyzji { tydzien: number; data: string; co: string; opis: 
 /** Wiadomość z prawdziwego zdarzenia w grze i to, jak pokazały ją redakcje. */
 export interface Wiadomosc { tekst: string; rodzaj: RodzajWpisu; partia?: string; ujecia: { medium: string; ton: -1 | 0 | 1; pasek: string; komentarz: string }[] }
 export interface StanGry {
+  przeplywy: Przeplywy;
   /** redakcja -> partia -> stosunek od -100 do 100. */ relacjeMediow: Record<string, Record<string, number>>; wiadomosci: Wiadomosc[];
   rozped: Record<string, RozpedPartii>; boomy: Boom[]; boomyMinione: Boom[]; slady: SladDecyzji[];
   /** Kongresy i prawybory w partiach. */

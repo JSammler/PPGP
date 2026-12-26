@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { PrognozaGracza } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
 import { Info, Karta, Kropka, Tabela, uzyjGry } from '../czesci.tsx';
+import { Przeplywy } from './Przeplywy.tsx';
 import { Linie, Slupki } from '../wykresy.tsx';
 import { dataDluga, dataKrotka, dziesiate, liczba, zeZnakiem } from '../format.ts';
 
@@ -39,6 +40,7 @@ export function Sondaze() {
         : <Slupki opis="Średnia sondaży" linia={{ ile: v.prog.komitet, tekst: `próg ${v.prog.komitet}%` }} dane={partie.map((p) => ({ id: p.id, nazwa: p.skrot, kolor: p.kolor, ile: p.sondaz, tekst: `${dziesiate(p.sondaz)}%`, mocny: p.id === v.gracz }))} />}
       <WspolneListy />
     </Karta>
+    <Przeplywy />
     <div className="dwie">
       <Karta tytul="Gdyby wybory były dziś" dodatek={<Info>{liczba(200)} symulacji z realistycznym błędem sondaży. Słupek to wynik najbardziej typowy, a cienka kreska obejmuje 9 na 10 symulacji.</Info>}>
         {v.faza === 'po' ? <p>Wybory już się odbyły.</p> : !pr ? <p className="drobne" aria-busy>Liczę symulacje…</p> : <>

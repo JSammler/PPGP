@@ -182,7 +182,7 @@ export const NAZWY_PARAMETROW = [
   'grupaSila', 'antysystemSila', 'rozpoznawalnoscMin', 'rozpoznawalnoscMax', 'ruchProg', 'karaKoalicji', 'karaRoznicy', 'podpisyAkcja', 'podpisyStruktury', 'rejestracjaTygodnie', 'startNowejKasa',
   'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu', 'frekwencjaBaza', 'frekwencjaPolaryzacja', 'frekwencjaLos',
   'zakorzenienie', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu', 'progNaturalny', 'umowaMiejsca', 'umowaJedynki', 'frekwencjaGlowa1', 'frekwencjaGlowa2',
-  'rozpedSila', 'rozpedPamiec', 'rozpedSzum', 'wybiciaCzestosc', 'zapasciCzestosc', 'ideeCzestosc', 'wplatySympatykow',
+  'rozpedSila', 'rozpedPamiec', 'rozpedSzum', 'wybiciaCzestosc', 'zapasciCzestosc', 'ideeCzestosc', 'wplatySympatykow', 'zuzycieWpadki', 'zaufaniePamiec', 'odplywSila', 'rywalizacja', 'decyzjeNiezdecydowanych', 'przeplywyPamiec', 'pokoleniaTempo',
 ] as const;
 type Nazwa = (typeof NAZWY_PARAMETROW)[number];
 const ParametryGry = z.looseObject({ uwaga: z.string() }).transform((p, ctx): Record<Nazwa, number> => {

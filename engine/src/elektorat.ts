@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 const liczby = z.array(z.number());
 const tablica = z.array(liczby);
-export const PRZYCZYNY = ['poglady', 'kampania', 'lider', 'wiarygodnosc', 'rzad', 'gospodarka', 'kandydat', 'wydarzenie', 'mobilizacja', 'spoleczenstwo', 'rozpoznawalnosc', 'koalicja', 'samorzad', 'rozped'] as const;
+export const PRZYCZYNY = ['poglady', 'kampania', 'lider', 'wiarygodnosc', 'rzad', 'gospodarka', 'kandydat', 'wydarzenie', 'mobilizacja', 'spoleczenstwo', 'rozpoznawalnosc', 'koalicja', 'samorzad', 'rozped', 'przeplywy'] as const;
 export type Przyczyna = (typeof PRZYCZYNY)[number];
 
 /** Liczby policzone przez potok danych; opis pól w docs/MODEL.md. */

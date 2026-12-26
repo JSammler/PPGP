@@ -36,6 +36,6 @@ Lista autora kodu, nie obietnica. Kolejność w działach: od najlepszego stosun
 23. **Samouczek w biurze.** Pierwsze trzy tygodnie prowadzi szefowa sztabu.
 
 ## Silnik
-24. **Wieloletnia zmiana pokoleń** poglądów, a nie tylko wieku wyborców.
-25. **Przepływy wyborców między konkretnymi partiami** jako mapa po każdych wyborach.
-26. **Podziały elektoratu przez nową partię** z tego samego obozu, tak jak w 2015 r. Dziś nowa partia zabiera wszystkim po trochu.
+24. **Mapa przepływów po każdych wyborach**: kto komu zabrał głosy w każdym województwie. Przepływy w skali kraju są już w grze.
+25. **Uderzenie w jeden elektorat**: nowa partia wybiera rywala i odbiera wyborców głównie jemu, jak w 2015 r.
+26. **Zmiana szyldu**: nowa nazwa i logo, które pomagają raz, a przy każdej kolejnej zmianie coraz mniej, jak w historii UW.

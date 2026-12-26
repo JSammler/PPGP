@@ -1283,5 +1283,95 @@
     ]
    }
   }
+ },
+ {
+  "id": "rozmowy_niezdecydowani",
+  "nazwa": "Rozmowy z niezdecydowanymi",
+  "opis": "Lider siada z ludźmi, którzy jeszcze nie wiedzą. Najwięcej daje wtedy, gdy sypie się partia o podobnych poglądach.",
+  "koszt": 20000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "negocjacje",
+  "odstep": 3,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.9,
+   "kampania": 1.2
+  },
+  "wyniki": {
+   "szansa": 0.75,
+   "udany": {
+    "opis": "Kilka osób wychodzi ze zdaniem „dobrze, spróbujmy”.",
+    "skutki": [
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 6.0
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 1.5
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Rozmowa zeszła na pogodę i tam została.",
+    "skutki": [
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 1.5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "telefon_do_wyborcy",
+  "nazwa": "Telefon do byłego wyborcy",
+  "opis": "Wolontariusze dzwonią do osób, które dawniej głosowały na kogoś innego. Tanio, ale wolno.",
+  "koszt": 6000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 4,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.9,
+   "kampania": 1.2
+  },
+  "wyniki": {
+   "szansa": 0.7,
+   "udany": {
+    "opis": "Co dziesiąta osoba nie odłożyła słuchawki. To dobry wynik.",
+    "skutki": [
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 3.0
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Większość rozmów trwała cztery sekundy.",
+    "skutki": [
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 0.7
+     }
+    ]
+   }
+  }
  }
 ]

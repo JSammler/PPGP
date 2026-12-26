@@ -21,6 +21,7 @@ export function zmianyPoDecyzji(w: Swiat, przed: StanGry, po: StanGry): ZmianaSl
   dodaj('Ocena lidera', ob.lider - oa.lider, 1, 'pkt');
   dodaj('Wiarygodność', ob.wiarygodnosc - oa.wiarygodnosc, 1, 'pkt');
   dodaj('Rozpoznawalność', b.znajomosc - a.znajomosc, 1, 'pkt');
+  dodaj('Zużyte zaufanie', (po.przeplywy.zuzycie[id] ?? 0) - (przed.przeplywy.zuzycie[id] ?? 0), 0, 'pkt', -1, 1);
   dodaj('Kasa', b.kasa - a.kasa, 0, 'zł', 1, 500);
   dodaj('Członkowie', b.czlonkowie - a.czlonkowie, 0, '');
   dodaj('Struktury', wielkoscStruktur(b) - wielkoscStruktur(a), 1, 'pkt');

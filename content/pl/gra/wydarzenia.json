@@ -28180,5 +28180,770 @@
     }
    ]
   }
+ },
+ {
+  "id": "byli_wyborcy_rywala",
+  "kategoria": "opozycja",
+  "tytul": "Wyborcy bez adresu",
+  "tekst": "Partia, z którą walczysz o tych samych ludzi, traci zaufanie. Jej dawni wyborcy nie chcą już jej, ale nas też nie znają.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.9,
+  "warunki": [
+   {
+    "pole": "rywal.zuzycie",
+    "op": ">=",
+    "wartosc": 45
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 60,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Zaproś ich i nie wypominaj przeszłości",
+    "ryzyko": "Własni działacze mogą kręcić nosem.",
+    "wyniki": [
+     {
+      "szansa": 0.65,
+      "opis": "Sala pełna ludzi, których dotąd widywaliśmy po drugiej stronie.",
+      "skutki": [
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 9.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.35,
+      "opis": "Przyszli, posłuchali i wyszli zamyśleni.",
+      "skutki": [
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Dobij rywala: przypominaj afery",
+    "ryzyko": "Głośno, ale część ludzi ma dość wszystkich.",
+    "wyniki": [
+     {
+      "szansa": 0.55,
+      "opis": "Rywal tłumaczy się trzeci dzień z rzędu.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "najblizszy_rywal",
+        "delta": -9.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "najblizszy_rywal",
+        "delta": -2.0
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.45,
+      "opis": "Zostaje wrażenie, że wszyscy są tacy sami.",
+      "skutki": [
+       {
+        "co": "antysystem",
+        "delta": 1.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Rób swoje",
+    "ryzyko": "Ktoś inny może zapukać do nich pierwszy.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Program jest dobry. Kto szuka, ten znajdzie.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Telefon do nich wykonał ktoś inny.",
+   "skutki": []
+  }
+ },
+ {
+  "id": "panel_niezdecydowanych",
+  "kategoria": "media",
+  "tytul": "Studio pełne niezdecydowanych",
+  "tekst": "Telewizja zaprasza dwunastu niezdecydowanych i jednego polityka. Pytania zadają oni.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.5,
+  "warunki": [
+   {
+    "pole": "niezdecydowani",
+    "op": ">=",
+    "wartosc": 10
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 60,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Idzie lider, bez kartki",
+    "ryzyko": "Wszystko albo nic.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "„Nie wiem” padło trzy razy. Za każdym razem zyskaliśmy.",
+      "skutki": [
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 8.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Pani z trzeciego rzędu zapytała o cenę masła. Zapadła cisza.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -5.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Idzie ekspert od konkretów",
+    "ryzyko": "Bez fajerwerków.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Dwie osoby notowały. Jedna poprosiła o prezentację.",
+      "skutki": [
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Nikt nie idzie",
+    "ryzyko": "Puste krzesło też jest odpowiedzią.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Krzesło miało dobrą oglądalność.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -3.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Krzesło miało dobrą oglądalność.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -2.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "lista_grzechow",
+  "kategoria": "wnętrze partii",
+  "tytul": "Lista naszych grzechów",
+  "tekst": "Działacze z powiatów przysyłają dokument: 41 spraw, za które wstydzą się przed sąsiadami.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.9,
+  "warunki": [
+   {
+    "pole": "partia.zuzycie",
+    "op": ">=",
+    "wartosc": 30
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 52,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Opublikuj i odpowiedz na każdy punkt",
+    "ryzyko": "Boli od razu, leczy powoli.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Najdłuższa konferencja roku. Po drugiej godzinie dziennikarze przestali się śmiać.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -3.0
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Cytowany jest tylko punkt siedemnasty. Na nieszczęście ten z jachtem.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -8.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Napraw po cichu połowę",
+    "ryzyko": "Druga połowa może wypłynąć.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Powiaty widzą zmianę. Kraj na razie nie.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Dokument trafia do prasy z dopiskiem „tajne”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -4.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -6.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Znajdź autora",
+    "ryzyko": "Partia lubi porządek.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Autor się znalazł. Czterdzieści jeden kół przestało odbierać telefony.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -5.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Lista krąży dalej. Ktoś dopisał punkt 42.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "sondaz_nie_wiem",
+  "kategoria": "opozycja",
+  "tytul": "Wygrywa „nie wiem”",
+  "tekst": "W najnowszym badaniu niezdecydowanych jest więcej niż wyborców większości partii. Komentatorzy pytają, kto się do nich odezwie.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.6,
+  "warunki": [
+   {
+    "pole": "niezdecydowani",
+    "op": ">=",
+    "wartosc": 14
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 60,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Objazd: sto rozmów w sto miejsc",
+    "ryzyko": "Kosztuje pieniądze i siły.",
+    "wyniki": [
+     {
+      "szansa": 0.75,
+      "opis": "Na sto rozmów trzydzieści kończy się wymianą numerów.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -90000
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 8.0
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.25,
+      "opis": "Deszcz, mgła i autobus w rowie.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -90000
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Spot: „Nie wiesz? My też kiedyś nie wiedzieliśmy”",
+    "ryzyko": "Humor bywa zdradliwy.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Internet pokochał ten spot.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -60000
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 6.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 7.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Zostało tylko „my nie wiemy”.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -60000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -4.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zadbaj o własnych",
+    "ryzyko": "Pewni też potrzebują uwagi.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Wierni są zadowoleni. Niezdecydowani dalej nie wiedzą.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Niezdecydowani pozostali niezdecydowani.",
+   "skutki": []
+  }
+ },
+ {
+  "id": "transfer_z_tonacej",
+  "kategoria": "opozycja",
+  "tytul": "Szalupa z tonącego okrętu",
+  "tekst": "Troje posłów partii, która traci wyborców, chce przejść do nas. Mają nazwiska, wpływy i przeszłość.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.7,
+  "warunki": [
+   {
+    "pole": "rywal.zuzycie",
+    "op": ">=",
+    "wartosc": 50
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 60,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Bierzemy wszystkich",
+    "ryzyko": "Ich kłopoty też staną się nasze.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Za nimi przychodzą całe koła.",
+      "skutki": [
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 8.0
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Jeden z nich był bohaterem afery. Teraz jest naszym bohaterem.",
+      "skutki": [
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -5.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Tylko tych z czystą kartą",
+    "ryzyko": "Pozostali się obrażą.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Jedna osoba przechodzi, a dwie piszą książki.",
+      "skutki": [
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Nie zbieramy rozbitków",
+    "ryzyko": "Czysto i samotnie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Nasi biją brawo. Szalupa płynie dalej.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Szalupa dobiła do innego brzegu.",
+   "skutki": []
+  }
+ },
+ {
+  "id": "mlode_pokolenie",
+  "kategoria": "społeczeństwo",
+  "tytul": "Pierwszy raz przy urnie",
+  "tekst": "Do dorosłości dorasta rocznik, który nie pamięta poprzednich sporów i nie chce o nich słuchać. Pyta, co z mieszkaniem i pracą.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.35,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 90,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Oddaj im kawałek list",
+    "ryzyko": "Starsi działacze liczą miejsca.",
+    "wyniki": [
+     {
+      "szansa": 0.65,
+      "opis": "Najmłodsza kandydatka ma więcej obserwujących niż partia.",
+      "skutki": [
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 6.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 6.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -4.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.35,
+      "opis": "Młodzi mają pomysły, a starsi regulamin. Wygrał regulamin.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Posłuchaj ich na żywo, bez kamer",
+    "ryzyko": "Skutek przyjdzie później.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Dwie godziny pytań i żadnego oklasku. Wrócili za tydzień z kolegami.",
+      "skutki": [
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": 2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Lider tańczy w internecie",
+    "ryzyko": "Ryzyko mówi samo za siebie.",
+    "wyniki": [
+     {
+      "szansa": 0.35,
+      "opis": "O dziwo, w rytmie.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 12.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.65,
+      "opis": "Fragment trwa dziewięć sekund. To o dziewięć za długo.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -3.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -4.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Rocznik zakłada własny kanał. Nie o nas.",
+   "skutki": []
+  }
  }
 ]

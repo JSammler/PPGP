@@ -43,6 +43,9 @@ export function Spoleczenstwo() {
       <Karta tytul="Poglądy wyborców" dodatek={<Info>Średnia w skali 1-7. Zmiana liczona od początku gry.</Info>}>
         <table><tbody>{s.osie.map((o, i) => <tr key={o.id}><th scope="row">{sl.osie[i]!.nazwa}</th><td className="l">{setne(o.srednia)}</td><td className="l">{Math.abs(o.zmiana) < 0.01 ? <span className="drobne">bez zmian</span> : `${zeZnakiem(o.zmiana, setne)} w stronę „${(o.zmiana > 0 ? sl.osie[i]!.prawy : sl.osie[i]!.lewy).toLowerCase()}”`}</td></tr>)}</tbody></table>
       </Karta>
+      <Karta tytul="Dokąd idzie społeczeństwo" dodatek={<Info>To, co zmienia się na lata: nowe pokolenia i ślad po długich sporach. Mody i fale mijają, a poglądy wracają do tego poziomu, nie do dawnego.</Info>}>
+        <table><tbody>{v.przeplywy.pokolenia.map((p, i) => <tr key={p.os}><th scope="row">{sl.osie[i]!.nazwa}</th><td className="l">{Math.abs(p.zmiana) < 0.01 ? <span className="drobne">jak na początku gry</span> : `${setne(Math.abs(p.zmiana))} w stronę „${(p.zmiana > 0 ? sl.osie[i]!.prawy : sl.osie[i]!.lewy).toLowerCase()}”`}</td></tr>)}</tbody></table>
+      </Karta>
       <Karta tytul="Ludność" dodatek={<Info>Liczona co kwartał z prawdziwej struktury wieku i umieralności.</Info>}>
         <table><tbody><tr><th scope="row">Uprawnieni do głosowania</th><td className="l">{liczba(s.ludnosc.wyborcy)}</td></tr><tr><th scope="row">Zmarli od początku gry</th><td className="l">{liczba(s.ludnosc.zgony)}</td></tr><tr><th scope="row">Weszli w dorosłość</th><td className="l">{liczba(s.ludnosc.dorosli)}</td></tr></tbody></table>
       </Karta>

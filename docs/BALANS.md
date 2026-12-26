@@ -21,6 +21,14 @@ Zgłoszenie gracza: 3 lata partią PPPP, zwykle 1,5%, najwyżej 3%, w kasie ok. 
 
 Aktywna gra ponad dwukrotnie podnosi szczyt. Szczyt nie jest stałym poziomem: na koniec te partie miały 1-4%.
 
+### Od wersji 1.2: ta sama partia prowadzona przeciętnie i bardzo dobrze
+Automat gra nową partią przez 6 lat, cztery różne programy. „Bardzo dobrze” oznacza, że ocena lidera nie spada poniżej 80, a wiarygodność poniżej 86 na 100.
+
+| Prowadzenie | Najwyższe poparcie w grach | Co dalej |
+| --- | --- | --- |
+| przeciętne | 14; 11,5; 11; 10,8% | zwykle 3-9% |
+| bardzo dobre | 26,6; 34,9; 36,5; 29% | jedna partia utrzymała 160 mandatów, inne po błędach spadły do 3-11% |
+
 ## Wyniki
 | Co | Przed strojeniem (36 gier) | Wersja 1.0 (204 gry) |
 |---|---|---|

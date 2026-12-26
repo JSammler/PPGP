@@ -31,7 +31,15 @@ export const wrazliwosc = (u: number): number => 0.42 + 0.66 * Math.exp(-u / 0.1
 /** Skutek dla poparcia w logarytmie szans. */
 export function skutekRozpedu(w: Swiat, s: StanGry, id: string, u: number): number {
   const r = s.rozped[id];
-  return r ? wrazliwosc(u) * ((w.t.parametry.rozpedSila * r.impet) / 100 + r.baza) : 0;
+  // Wierni wyborcy dużej partii nie znikają w jednej złej passie: liczy się poparcie z ostatniego roku, inaczej spadek sam by się napędzał
+  const rok = s.historia.slice(-52).flatMap((h) => h.sondaze[id] ?? []);
+  const zwykle = Math.max(u, rok.reduce((a, b) => a + b, 0) / Math.max(1, rok.length));
+  const sila = r ? (w.t.parametry.rozpedSila * r.impet) / 100 + r.baza : 0;
+  // Dopóki duża partia nie zużyje zaufania, zła passa zabiera jej tylko najmniej przywiązanych
+  const wiernosc = sila < 0 ? 0.45 * (1 - Math.exp(-zwykle / 0.14)) * (1 - Math.min(1, (s.przeplywy.zuzycie[id] ?? 0) / 50)) : 0;
+  // Żelazny elektorat zostaje także w najgorszej passie
+  const doStracenia = sila < 0 ? Math.max(0, 1 - (s.przeplywy.rdzen?.[id] ?? 0) / Math.max(0.002, zwykle)) : 1;
+  return wrazliwosc(zwykle) * (1 - wiernosc) * doStracenia * sila;
 }
 
 export type FazaBoomu = 'zaplon' | 'szczyt' | 'opad';
@@ -46,7 +54,7 @@ function szansaWybicia(w: Swiat, s: StanGry, p: Partia, u: number): number {
   return w.t.parametry.wybiciaCzestosc * wielkosc * Math.exp(rozpedPartii(s, p.id).impet / 26 + (p.lider.cechy.charyzma - 58) / 45 + l.lider / 45) * (1 + (w.linia(p.linia).antysystem * (s.spoleczenstwo.antysystem - 45)) / 55) * (p.nowa ? 1.25 : 1);
 }
 const szansaZapasci = (w: Swiat, s: StanGry, p: Partia): number =>
-  w.t.parametry.zapasciCzestosc * Math.exp(-rozpedPartii(s, p.id).impet / 30 - (s.nastroje.oceny[p.id]!.lider + s.nastroje.oceny[p.id]!.wiarygodnosc) / 60) * (rozpedPartii(s, p.id).baza > 0.25 ? 1.8 : 1);
+  w.t.parametry.zapasciCzestosc * Math.exp(-rozpedPartii(s, p.id).impet / 30 - (s.nastroje.oceny[p.id]!.lider + s.nastroje.oceny[p.id]!.wiarygodnosc) / 60) * (rozpedPartii(s, p.id).baza > 0.25 ? 1.8 : 1) * (0.3 + (s.przeplywy.zuzycie[p.id] ?? 0) / 16);
 
 export function tydzienRozpedu(w: Swiat, s: StanGry, sprawa: (x: Omit<Sprawa, 'dane'> & { dane?: Sprawa['dane'] }) => void): void {
   const { parametry: par } = w.t;

@@ -91,6 +91,7 @@ function wartosc(w: Swiat, s: StanGry, id: string, skutki: readonly Skutek[]): n
       case 'wiarygodnosc': return a + x.delta * 0.32;
       case 'kasa': return a + (x.zl / Math.max(1_000_000, p.kasa)) * 2;
       case 'struktury': return a + x.delta * 0.3;
+      case 'niezdecydowani': return a + 0.4 * x.delta;
       case 'rozped': return a + x.delta * (x.kto === 'gracz' ? 0.25 : -0.1);
       case 'znajomosc': return a + (p.nowa ? x.delta * 0.3 : 0);
       case 'czlonkowie': return a + x.procent * 0.1;

@@ -47,6 +47,7 @@ import { obsadzZarzad, posiedzeniaZarzadow } from './zarzad.ts';
 import { noweWydarzenia, poTerminie } from './wydarzenia.ts';
 import { budzetNaStart, porzadekObradTygodnia, tydzienBudzetu } from './posiedzenie.ts';
 import { tydzienRozpedu } from './rozped.ts';
+import { pustePrzeplywy, tydzienPrzeplywow, zmianaPokolen } from './przeplywy.ts';
 import { tydzienMow } from './wystapienia.ts';
 import { obsadzKancelarie } from './kancelaria.ts';
 
@@ -70,7 +71,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
     });
   }
   const s: StanGry = {
-    rozped: {}, boomy: [], boomyMinione: [], slady: [], relacjeMediow: {}, wiadomosci: [], unia: pustaUnia(),
+    przeplywy: pustePrzeplywy(), rozped: {}, boomy: [], boomyMinione: [], slady: [], relacjeMediow: {}, wiadomosci: [], unia: pustaUnia(),
     samorzad: { naListy: [], doGlowy: null, dogrywki: [], koniec: '', data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {} },
     wersja: WERSJA_STANU, ziarno, data: t.kraj.start, tydzien: 0, dzien: 0, gracz: start.rodzaj === 'istniejaca' ? start.partia : ID_NOWEJ, tytulStartu: start.rodzaj, partie,
     nastroje: nastrojeStartowe(m, t.kraj.rzad, m.partie.map((p) => branza[p]!), t.kraj.listy), branza,
@@ -265,6 +266,8 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   // 5. Sondaże i media
   publikujSondaze(w, s, poparcieTeraz(w, s), faza(s) === 'kampania' ? 0.8 : 0.4);
   tydzienRozpedu(w, s, nowa);
+  tydzienPrzeplywow(w, s, nowa);
+  zmianaPokolen(w, s);
   tydzienMediow(w, s, poziomy);
   zapiszHistorie(w, s);
   // Zapis nie może rosnąć bez końca: stare badania i drobne wpisy nie są już potrzebne

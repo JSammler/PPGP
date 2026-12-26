@@ -9,6 +9,7 @@ export function Pomoc() {
       <li>Codzienną pracę wykonuje sztab według stałego planu, który wybierasz w Działaniach. Ty możesz zlecić coś ponad plan.</li>
       <li>W zakładce „Sejm i Senat” składasz projekty ustaw, przekonujesz kluby i ustalasz, jak głosują Wasi posłowie. Każdy klub podaje powody swojego głosu.</li>
       <li>Przed posiedzeniem szef klubu prowadzi odprawę: radzi, jak głosować, i podaje powody. Możesz przyjąć wszystkie rady jednym przyciskiem albo zmienić pojedyncze decyzje. W komisji zgłaszasz poprawki i targujesz się o nie z klubami.</li>
+      <li>Afery, wpadki i słabe rządy zużywają zaufanie. Po przekroczeniu 50 punktów wyborcy odchodzą do niezdecydowanych, a stamtąd do innych. Tak upadają nawet największe partie. Kto jest prowadzony lepiej niż partie o podobnych poglądach, odbiera im wyborców także bez cudzej wpadki. Śledzisz to na ekranie „Sondaże”.</li>
       <li>„Rozpęd” mówi, czy o partii mówi się jako o wschodzącej. Napędzają go wystąpienia, wygrane głosowania, wywiady i dobre decyzje. Czasem przeradza się w falę, na której mała partia rośnie kilkukrotnie, a czasem w zapaść. Fala opada, ale część wyborców zostaje.</li>
       <li>W „Mediach” dbasz o stosunki z redakcjami: briefing, materiał na wyłączność, rozmowa z naczelnym i sprostowanie. Każda redakcja pokazuje te same zdarzenia po swojemu.</li>
       <li>Rząd powstaje w trzech krokach: kandydat prezydenta, kandydat Sejmu i ostatnia próba. Gdy żaden się nie uda, będą nowe wybory.</li>

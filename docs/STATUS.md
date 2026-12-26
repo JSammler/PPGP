@@ -1,6 +1,6 @@
 # Status
 
-**Wersja 1.1.0, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0 działają.
+**Wersja 1.2.0, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0 i 1.1 działają.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - **Balans i wyniki symulacji: `docs/BALANS.md`**
@@ -65,6 +65,13 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady powiatów 2018, 2024 | 6244, 6170 | zgodne |
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
+
+## Wersja 1.2.0
+- Upadki dużych partii po serii afer, wpadek i słabych rządów. Spadek trwa lata i zatrzymuje się na żelaznym elektoracie.
+- Rywalizacja: lepiej prowadzona partia, także nowa, odbiera wyborców podobnym.
+- Niezdecydowani: odsetek na ekranach Biuro i Sondaże, przepływy skąd i dokąd, dwa nowe działania i sześć wydarzeń.
+- Trwała zmiana poglądów na ekranie Społeczeństwo.
+- Wybór widoku nocy wyborczej: sztaby na żywo, słupki z liderami albo od razu liczenie głosów.
 
 ## Wersja 1.1.0
 - **Szybkość:** tydzień liczy się ok. trzy razy szybciej (262 → 82 ms), a widok ponad cztery razy (64 → 14 ms). Rozpęd i media dołożyły potem trochę pracy.

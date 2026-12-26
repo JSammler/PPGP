@@ -1,0 +1,248 @@
+/**
+ * Trwałe przepływy wyborców: jak upadają duże partie i jak nowa wchodzi na szczyt. Te same zasady dla wszystkich.
+ * 1. Afery, wpadki, zwroty i słabe rządy zużywają zaufanie. Zużyte ponad próg uruchamia odpływ do niezdecydowanych.
+ * 2. Niezdecydowani wybierają na nowo: głównie w swoim obozie, a tam partię, która jest lepiej prowadzona i którą widać.
+ * 3. Rywalizacja: lepiej prowadzona partia odbiera wyborców podobnym także wtedy, gdy nikt się nie sypie.
+ * Rozpęd (rozped.ts) mija w miesiące, a to, co zmieni się tutaj, zostaje na lata.
+ */
+import { normalna, strumien } from '../losowosc.ts';
+import type { Odpowiedz } from './akcje.ts';
+import { faza, zmienOcene } from './skutki.ts';
+import { srednia } from './sondazeGry.ts';
+import { grajace, ogranicz, partia, wielkoscStruktur, zapisz, type Partia, type Przeplywy, type Sprawa, type StanGry, type Swiat } from './stan.ts';
+
+/** Od tego zużycia (0-100) wyborcy zaczynają odchodzić. */
+export const PROG_ODPLYWU = 50;
+const TYDZIEN_POLROKU = 26;
+const klamra = 4.5;
+/** Tyle złych ocen w tygodniu to codzienność, którą wyborcy wybaczają. */
+const PROG_WPADEK = 1.2;
+export const pustePrzeplywy = (): Przeplywy => ({ zuzycie: {}, wpadki: {}, stale: {}, wahajacy: {}, tlo: 0.11, strumienie: {}, liderzy: {}, odplywy: {}, szczyty: {} });
+
+/** Jak dobrze partia jest prowadzona na tle innych (ok. -2 do 2): lider, wiarygodność, passa, struktury, zużycie i odpowiedzialność za rząd. Partia, która jeszcze nie rządziła, ma atut świeżości, zwłaszcza gdy ludzie mają dość układu. */
+export function jakoscPartii(w: Swiat, s: StanGry): Map<string, number> {
+  const sr = srednia(w, s);
+  const surowe = grajace(w, s).map((p) => {
+    const o = s.nastroje.oceny[p.id]!;
+    const wina = s.rzad.udzial[p.id] ?? 0;
+    return [p.id, o.lider / 22 + o.wiarygodnosc / 22 + (s.rozped[p.id]?.impet ?? 0) / 90 + wielkoscStruktur(p) / 300 + (p.nowa && !wina ? 0.25 + (s.spoleczenstwo.antysystem - 45) / 80 : 0) - (s.przeplywy.zuzycie[p.id] ?? 0) / 55 + (wina * Math.min(5, s.nastroje.ocenaRzadu)) / 28, 0.02 + (sr[p.id] ?? 0)] as const;
+  });
+  const wagi = surowe.reduce((a, [, , u]) => a + u, 0);
+  const srednio = surowe.reduce((a, [, q, u]) => a + q * u, 0) / Math.max(1e-9, wagi);
+  return new Map(surowe.map(([id, q]) => [id, ogranicz(q - srednio, -2, 2)]));
+}
+/** 1 = te same poglądy, blisko 0 = przeciwne obozy. */
+export function podobienstwo(w: Swiat, s: StanGry, a: string, b: string): number {
+  const [x, y, osie] = [s.nastroje.pozycje[a], s.nastroje.pozycje[b], w.t.model.odchylenieOsi];
+  if (!x || !y) return 0.3;
+  return Math.exp((-0.55 * x.reduce((q, v, o) => q + ((v - y[o]!) / osie[o]!) ** 2, 0)) / x.length);
+}
+/** Nie da się wybrać kogoś, o kim się nie słyszało; partię z poparciem w okolicach zera mało kto bierze poważnie. */
+const widocznosc = (p: Partia, u: number): number => (p.znajomosc / 100) * (0.3 + 0.7 * Math.min(1, u / 0.06));
+
+const przelej = (x: Przeplywy, skad: string, dokad: string, ile: number): void => { const k = `${skad}>${dokad}`; x.strumienie[k] = (x.strumienie[k] ?? 0) + ile; };
+export const NIEZDECYDOWANI = '?';
+
+/** Udział osób bez wybranej partii wśród wszystkich pytanych. */
+export const niezdecydowani = (s: StanGry): number => ogranicz(s.przeplywy.tlo + 0.9 * Object.values(s.przeplywy.wahajacy).reduce((a, b) => a + b, 0), 0.03, 0.45);
+
+export function dodajZuzycie(s: StanGry, id: string, ile: number): void { s.przeplywy.zuzycie[id] = ogranicz((s.przeplywy.zuzycie[id] ?? 0) + ile, 0, 100); }
+
+/** Jaka część dawnego poparcia zostaje na zawsze: SLD miał 41% w 2001 r., a lewica po latach nadal około 6%. */
+const CZESC_WIERNYCH = 0.16;
+export const zelaznyElektorat = (s: StanGry, id: string): number => s.przeplywy.rdzen?.[id] ?? 0;
+/** Wiernych przybywa latami dużego poparcia, a po upadku ubywa ich bardzo powoli (połowa przez około 17 lat). */
+function dopiszWiernych(s: StanGry, u: ReadonlyMap<string, number>): void {
+  const r = (s.przeplywy.rdzen ??= {});
+  for (const [id, v] of u) {
+    const [jest, cel] = [r[id], CZESC_WIERNYCH * v];
+    r[id] = jest === undefined ? (partia(s, id).nowa ? 0 : cel) : cel > jest ? jest + 0.01 * (cel - jest) : Math.max(cel, jest * 0.9992);
+  }
+}
+
+function zuzyjZaufanie(w: Swiat, s: StanGry, partie: readonly Partia[]): void {
+  const x = s.przeplywy;
+  for (const p of partie) {
+    const bylo = x.zuzycie[p.id] ?? 0;
+    // Pojedyncza wpadka to drobiazg; seria waży więcej niż suma jej części
+    const wpadki = Math.max(0, (x.wpadki[p.id] ?? 0) - PROG_WPADEK);
+    const rzad = (s.rzad.udzial[p.id] ?? 0) * Math.max(0, -s.nastroje.ocenaRzadu - 6) * 0.07;
+    const zapasc = s.boomy.some((b) => b.partia === p.id && b.znak < 0 && s.tydzien < b.szczyt) ? 0.8 : 0;
+    const spory = p.frakcje.some((f) => f.zadowolenie < 25 && f.sila > 0.15) ? 0.35 : 0;
+    x.zuzycie[p.id] = ogranicz(bylo * w.t.parametry.zaufaniePamiec + w.t.parametry.zuzycieWpadki * wpadki * (1 + bylo / 60) + rzad + zapasc + spory, 0, 100);
+    const lider = `${p.lider.imie} ${p.lider.nazwisko}`;
+    if (x.liderzy[p.id] !== undefined && x.liderzy[p.id] !== lider) x.zuzycie[p.id]! *= 0.6; // nowa twarz to nowy kredyt
+    x.liderzy[p.id] = lider;
+  }
+  x.wpadki = {};
+}
+
+export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => void): void {
+  const { parametry: par } = w.t;
+  const x = s.przeplywy;
+  const partie = grajace(w, s);
+  zuzyjZaufanie(w, s, partie);
+  const sr = srednia(w, s);
+  const u = new Map(partie.map((p) => [p.id, Math.max(0.002, sr[p.id] ?? 0.002)]));
+  dopiszWiernych(s, u);
+  /** Ilu wyborców w ogóle da się stracić. */
+  const chwiejni = (id: string): number => Math.max(0, u.get(id)! - zelaznyElektorat(s, id));
+  const q = jakoscPartii(w, s);
+  const zmiana = new Map<string, number>();
+  const dodaj = (id: string, ile: number): void => { zmiana.set(id, (zmiana.get(id) ?? 0) + ile); };
+  const przedWyborami = faza(s) === 'kampania';
+  for (const k of Object.keys(x.strumienie)) { x.strumienie[k]! *= 1 - 1 / TYDZIEN_POLROKU; if (x.strumienie[k]! < 2e-5) delete x.strumienie[k]; }
+
+  // Odpływ po utracie zaufania
+  for (const p of partie) {
+    const z = x.zuzycie[p.id]!;
+    if (z > PROG_ODPLYWU) {
+      const ile = chwiejni(p.id) * par.odplywSila * Math.min(1.2, 0.25 + (z - PROG_ODPLYWU) / 30);
+      dodaj(p.id, -ile);
+      x.wahajacy[p.id] = (x.wahajacy[p.id] ?? 0) + ile;
+      przelej(x, p.id, NIEZDECYDOWANI, ile);
+    }
+    ogloszOdplyw(s, p, z, 100 * u.get(p.id)!, sprawa);
+  }
+  // Rywalizacja w obozie: przewaga jakości przyciąga cudzych wyborców bez pośrednictwa
+  for (const a of partie) {
+    const cele = partie.filter((b) => b !== a).map((b) => [b.id, podobienstwo(w, s, a.id, b.id) ** 1.5 * widocznosc(b, u.get(b.id)!) * Math.max(0, q.get(b.id)! - q.get(a.id)! - 0.15) ** 1.6] as const);
+    const razem = cele.reduce((t, [, v]) => t + v, 0);
+    if (razem <= 0) continue;
+    const ile = chwiejni(a.id) * Math.min(0.006, par.rywalizacja * razem);
+    for (const [b, v] of cele) { const c = (ile * v) / razem; dodaj(a.id, -c); dodaj(b, c); przelej(x, a.id, b, c); }
+  }
+  // Niezdecydowani wybierają; im bliżej wyborów, tym szybciej
+  const tempo = par.decyzjeNiezdecydowanych * (przedWyborami ? 2.5 : 1);
+  for (const [skad, ile] of Object.entries(x.wahajacy)) {
+    const wybiera = ile * tempo;
+    rozdziel(w, s, partie, u, q, skad, wybiera, dodaj);
+    x.wahajacy[skad] = ile * (1 - tempo) * 0.996; // część na dobre rezygnuje z polityki
+    if (x.wahajacy[skad]! < 1e-5) delete x.wahajacy[skad];
+  }
+  // Zwykły ruch: zawsze ktoś przestaje być pewny, a ktoś inny się decyduje
+  const obrot = 0.02 * x.tlo;
+  const wagi = partie.map((p) => [p.id, u.get(p.id)! ** 0.75 * widocznosc(p, u.get(p.id)!) * Math.exp(0.9 * q.get(p.id)!)] as const);
+  const suma = wagi.reduce((a, [, v]) => a + v, 0);
+  const calosc = [...u.values()].reduce((a, b) => a + b, 0);
+  for (const [id, v] of wagi) {
+    const [doPartii, odPartii] = [(obrot * v) / suma, (obrot * u.get(id)!) / calosc];
+    dodaj(id, doPartii - odPartii);
+    if (doPartii > odPartii) przelej(x, NIEZDECYDOWANI, id, doPartii - odPartii); else przelej(x, id, NIEZDECYDOWANI, odPartii - doPartii);
+  }
+  const cel = przedWyborami ? 0.075 : 0.125 + 0.0012 * (s.spoleczenstwo.antysystem - 45);
+  x.tlo = ogranicz(x.tlo + 0.1 * (cel - x.tlo) + 0.006 * normalna(strumien(s.ziarno, `niezdecydowani/${s.tydzien}`)), 0.03, 0.22);
+  for (const p of partie) {
+    const d = (zmiana.get(p.id) ?? 0) / u.get(p.id)!;
+    // Poniżej żelaznego elektoratu partia długo nie zostaje: najwierniejsi wracają
+    const powrot = 0.03 * Math.max(0, Math.log(zelaznyElektorat(s, p.id) / u.get(p.id)!));
+    x.stale[p.id] = ogranicz(((x.stale[p.id] ?? 0) * par.przeplywyPamiec) + ogranicz(d, -0.025, 0.09) + powrot, -klamra, klamra);
+  }
+  kamienieMilowe(s, partie, u);
+}
+function rozdziel(w: Swiat, s: StanGry, partie: readonly Partia[], u: ReadonlyMap<string, number>, q: ReadonlyMap<string, number>, skad: string, ile: number, dodaj: (id: string, ile: number) => void, faworyt?: string): void {
+  const wagi = partie.map((p) => [p.id, (p.id === skad ? 0.45 : podobienstwo(w, s, skad, p.id)) * Math.exp(1.5 * q.get(p.id)!) * widocznosc(p, u.get(p.id)!) * (u.get(p.id)! + 0.02) ** 0.5 * (p.id === faworyt ? 4 : 1)] as const);
+  const razem = wagi.reduce((a, [, v]) => a + v, 0);
+  if (razem <= 0) return;
+  for (const [id, v] of wagi) { dodaj(id, (ile * v) / razem); przelej(s.przeplywy, NIEZDECYDOWANI, id, (ile * v) / razem); }
+}
+/** Działanie skierowane do niezdecydowanych: część z nich wybiera od razu, i to najchętniej tę partię, która z nimi rozmawia. */
+export function pozyskajNiezdecydowanych(w: Swiat, s: StanGry, id: string, czesc: number): void {
+  const x = s.przeplywy;
+  const p = partia(s, id);
+  const u = Math.max(0.002, srednia(w, s)[id] ?? 0.002);
+  const q = jakoscPartii(w, s).get(id) ?? 0;
+  let ile = 0;
+  for (const [skad, n] of Object.entries(x.wahajacy)) { const y = Math.min(0.3, czesc * podobienstwo(w, s, skad, id)) * n; x.wahajacy[skad] = n - y; ile += y; }
+  const zTla = 0.35 * czesc * x.tlo * widocznosc(p, u) * Math.exp(0.6 * q) * Math.sqrt(u + 0.01);
+  x.tlo = Math.max(0.03, x.tlo - 0.1 * zTla); // na miejsce przekonanych szybko przychodzą nowi niepewni
+  ile += zTla;
+  x.stale[id] = ogranicz((x.stale[id] ?? 0) + Math.min(0.15, ile / u), -klamra, klamra);
+  przelej(x, NIEZDECYDOWANI, id, ile);
+}
+
+function ogloszOdplyw(s: StanGry, p: Partia, z: number, procent: number, sprawa: (x: Sprawa) => void): void {
+  const o = s.przeplywy.odplywy;
+  const trwa = o[p.id];
+  if (!trwa && z > PROG_ODPLYWU + 2) {
+    o[p.id] = { od: s.tydzien, zPoparcia: procent };
+    if (procent >= 4) zapisz(s, 'partie', `${p.nazwa} traci zaufanie własnych wyborców. Coraz więcej z nich mówi ankieterom: „nie wiem”.`, p.id, true);
+    if (p.id === s.gracz) sprawa(kartaOdplywu(s, p));
+    else zareaguj(s, p.id, (['rozliczenie', 'otwarcie', 'zaprzeczaj'] as const)[strumien(s.ziarno, `odplyw/${s.tydzien}/${p.id}`).calkowita(3)]!);
+  } else if (trwa && z < PROG_ODPLYWU - 15) {
+    delete o[p.id];
+    if (trwa.zPoparcia >= 4) zapisz(s, 'partie', `${p.nazwa} zatrzymuje odpływ wyborców. Przed kryzysem ${proc(trwa.zPoparcia)}, dziś ${proc(procent)}.`, p.id, p.id === s.gracz);
+  } else if (trwa && !trwa.polowa && procent < 0.5 * trwa.zPoparcia && trwa.zPoparcia >= 10) {
+    trwa.polowa = true;
+    zapisz(s, 'partie', `Upadek giganta: ${p.nazwa} straciła ponad połowę wyborców. Było ${proc(trwa.zPoparcia)}, jest ${proc(procent)}.`, p.id, true);
+  }
+}
+const proc = (x: number): string => `${x.toLocaleString('pl-PL', { maximumFractionDigits: 1 })}%`;
+const kartaOdplywu = (s: StanGry, p: Partia): Sprawa => ({
+  klucz: `odplyw/${s.tydzien}`, typ: 'odplyw', tytul: 'Wyborcy przestają nam wierzyć', termin: s.tydzien + 3, domyslna: 'zaprzeczaj', dane: {},
+  tekst: `Afery, wpadki i niespełnione zapowiedzi złożyły się w jedno. Dawni wyborcy partii ${p.nazwa} przechodzą do niezdecydowanych, a konkurencja już do nich dzwoni.`,
+  opcje: [
+    { id: 'rozliczenie', tekst: 'Rozliczamy winnych', opis: 'Odchodzą znani ludzie. Struktury i ocena lidera ucierpią, ale zaufanie wróci najszybciej.' },
+    { id: 'otwarcie', tekst: 'Nowe otwarcie', opis: 'Kongres, nowe twarze i kampania. Kosztuje do 1,5 mln zł. Bez pieniędzy wypadnie blado.' },
+    { id: 'zaprzeczaj', tekst: 'To nagonka', opis: 'Najwierniejsi się zmobilizują. Reszta zapamięta, że nie było przeprosin.' },
+  ],
+});
+function zareaguj(s: StanGry, id: string, co: string): string {
+  const p = partia(s, id);
+  const x = s.przeplywy.zuzycie;
+  switch (co) {
+    case 'rozliczenie':
+      for (const v of Object.keys(p.struktury)) p.struktury[v]! *= 0.92;
+      x[id] = (x[id] ?? 0) * 0.68; zmienOcene(s, id, 'lider', -3); zmienOcene(s, id, 'wiarygodnosc', 3);
+      return 'Kilka znanych nazwisk znika z list. Boli, ale wyborcy to zauważyli.';
+    case 'otwarcie': {
+      const zl = Math.min(1_500_000, Math.max(0, Math.round(p.kasa * 0.5)));
+      p.kasa -= zl; x[id] = (x[id] ?? 0) * (1 - 0.32 * Math.sqrt(zl / 1_500_000));
+      return zl > 600_000 ? 'Światła, nowe hasło i kilka świeżych twarzy. Partia dostaje drugą szansę.' : 'Nowe logo na starym banerze. Mało kto uwierzył.';
+    }
+    default: zmienOcene(s, id, 'lider', 1); dodajZuzycie(s, id, 5); return 'Twardy elektorat bije brawo. Pozostali słyszą, że nic się nie stało.';
+  }
+}
+export function rozstrzygnijOdplyw(s: StanGry, x: Sprawa, opcja: string): Odpowiedz {
+  const opis = zareaguj(s, s.gracz, opcja);
+  zapisz(s, 'decyzja', `${x.tytul}: ${opis}`, s.gracz, true);
+  return { ok: true, opis };
+}
+/** Chwile, które przechodzą do historii: nowa partia wśród dużych i zmiana na pierwszym miejscu. */
+function kamienieMilowe(s: StanGry, partie: readonly Partia[], u: ReadonlyMap<string, number>): void {
+  const x = s.przeplywy.szczyty;
+  for (const p of partie) {
+    const ile = 100 * u.get(p.id)!;
+    for (const prog of [10, 20, 30]) if (p.nowa && ile >= prog && (x[p.id] ?? 0) < prog) { x[p.id] = prog; zapisz(s, 'partie', `${p.nazwa}, partia założona od zera, ma już ${proc(ile)} w sondażach.`, p.id, true); }
+  }
+  const [a, b] = [...u].sort((p, q) => q[1] - p[1]);
+  const lider = s.przeplywy.pierwsza;
+  if (a && b && lider !== a[0] && a[1] > b[1] + 0.012) { if (lider) zapisz(s, 'partie', `Zmiana na szczycie: ${partia(s, a[0]).nazwa} prowadzi w sondażach.`, a[0], true); s.przeplywy.pierwsza = a[0]; }
+}
+
+/** Wieloletnia zmiana poglądów: nowe pokolenia i to, co z dzisiejszych sporów zostaje na stałe. */
+export function zmianaPokolen(w: Swiat, s: StanGry): void {
+  const sp = s.spoleczenstwo;
+  const trwale = (sp.trwale ??= sp.opinie.map((t) => t.map(() => 0)));
+  sp.trwale = trwale.map((t, i) => t.map((x, o) => {
+    // Kierunek epoki: przez kilka lat młodzi ciągną w jedną stronę, potem w inną
+    const epoka = normalna(strumien(s.ziarno, `epoka/${Math.floor((s.tydzien + 41 * o) / 312)}/${o}`));
+    return ogranicz(x + w.t.parametry.pokoleniaTempo * epoka + 0.0025 * (sp.opinie[i]![o]! - x), -1.6, 1.6);
+  }));
+}
+
+export function widokPrzeplywow(w: Swiat, s: StanGry) {
+  const x = s.przeplywy;
+  const pkt = (v: number): number => Math.round(1000 * v) / 10;
+  const jest = new Set(grajace(w, s).map((p) => p.id));
+  return {
+    niezdecydowani: pkt(niezdecydowani(s)),
+    skad: Object.entries(x.wahajacy).map(([id, v]) => ({ partia: id, ile: pkt(0.9 * v) })).filter((y) => y.ile >= 0.1).sort((a, b) => b.ile - a.ile),
+    /** Suma z ostatnich mniej więcej dwóch kwartałów, w punktach. */
+    strumienie: Object.entries(x.strumienie).map(([k, v]) => { const [skad, dokad] = k.split('>') as [string, string]; return { skad, dokad, ile: pkt(v) }; })
+      .filter((y) => y.ile >= 0.2 && [y.skad, y.dokad].every((id) => id === NIEZDECYDOWANI || jest.has(id))).sort((a, b) => b.ile - a.ile).slice(0, 14),
+    zuzycie: Object.fromEntries([...jest].map((id) => [id, Math.round(x.zuzycie[id] ?? 0)])), prog: PROG_ODPLYWU,
+    odplyw: Object.fromEntries(Object.entries(x.odplywy).filter(([id]) => jest.has(id)).map(([id, o]) => [id, { od: o.od, zPoparcia: Math.round(10 * o.zPoparcia) / 10 }])),
+    pokolenia: w.t.model.osie.map((os, o) => ({ os, zmiana: Math.round((100 * (s.spoleczenstwo.trwale ?? []).reduce((a, t) => a + t[o]!, 0)) / w.t.model.typy.length) / 100 })),
+  };
+}

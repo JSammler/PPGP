@@ -204,6 +204,13 @@
   "wartosc": 0.963,
   "opis": "OSZACOWANE z danych PKW: frekwencja w drugiej turze 1.06.2025 (71,63%) podzielona przez frekwencję z 15.10.2023 (74,38%)"
  },
+  "zuzycieWpadki": {"wartosc": 0.6, "opis": "ZAŁOŻENIE: Ile zaufania zużywa jeden punkt złej oceny lidera lub wiarygodności"},
+  "zaufaniePamiec": {"wartosc": 0.978, "opis": "ZAŁOŻENIE: Jaka część utraconego zaufania zostaje po tygodniu"},
+  "odplywSila": {"wartosc": 0.011, "opis": "ZAŁOŻENIE: Jaka część wyborców odchodzi w tygodniu, gdy zaufanie jest mocno zużyte"},
+  "rywalizacja": {"wartosc": 0.005, "opis": "ZAŁOŻENIE: Jak szybko lepiej prowadzona partia odbiera wyborców podobnej"},
+  "decyzjeNiezdecydowanych": {"wartosc": 0.045, "opis": "ZAŁOŻENIE: Jaka część niezdecydowanych wybiera w tygodniu; w kampanii 2,5 raza więcej"},
+  "przeplywyPamiec": {"wartosc": 0.9975, "opis": "ZAŁOŻENIE: Jaka część trwałych przepływów zostaje po tygodniu"},
+  "pokoleniaTempo": {"wartosc": 0.0016, "opis": "ZAŁOŻENIE: Tygodniowa zmiana poglądów wraz z pokoleniami, punkty skali 1-7"},
   "rozpedSila": { "wartosc": 1.95, "opis": "ZAŁOŻENIE dostrojone do ruchliwości prawdziwych sondaży: skutek pełnego rozpędu (100) dla bardzo małej partii, logarytm szans" },
   "rozpedPamiec": { "wartosc": 0.9, "opis": "Jaka część rozpędu zostaje po tygodniu" },
   "rozpedSzum": { "wartosc": 4.6, "opis": "Tygodniowe przypadkowe zmiany rozpędu, odchylenie standardowe" },

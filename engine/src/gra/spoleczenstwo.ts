@@ -149,7 +149,7 @@ export function tydzienSpoleczenstwa(w: Swiat, s: StanGry): void {
     if (s.tydzien - p.od <= d.opoznienie + d.czas) zmianaOpinii(w, s, o, par.termostat * (poglad - d.kierunek));
   }
   const wygasa = naTydzien(par.dryfWygasanie);
-  sp.opinie = sp.opinie.map((t, i) => t.map((x, o) => x * wygasa + 0.015 * los(`opinia/${i}/${o}`)));
+  sp.opinie = sp.opinie.map((t, i) => t.map((x, o) => { const t0 = sp.trwale?.[i]?.[o] ?? 0; return t0 + (x - t0) * wygasa + 0.015 * los(`opinia/${i}/${o}`); }));
   sp.typy = sp.typy.map((x) => x * wygasa);
   const srednieNiezadowolenie = w.t.grupy.reduce((a, g) => a + g.start - sp.grupy[g.id]!, 0) / w.t.grupy.length;
   sp.antysystem = ogranicz(sp.antysystem + 0.02 * (45 + 1.5 * srednieNiezadowolenie + problemy.reduce((a, p) => a + p.bunt * (sp.problemy[p.id]!.poziom - p.start), 0) - sp.antysystem) + 1.1 * los('antysystem'), 0, 100);
@@ -201,6 +201,8 @@ export function nastrojeZeStanu(w: Swiat, s: StanGry): Nastroje {
     dodatki.push({ przyczyna: 'spoleczenstwo', partia: p.id, sila });
     const pas = skutekRozpedu(w, s, p.id, sr[p.id] ?? 0);
     if (pas) dodatki.push({ przyczyna: 'rozped', partia: p.id, sila: pas });
+    const stale = s.przeplywy.stale[p.id];
+    if (stale) dodatki.push({ przyczyna: 'przeplywy', partia: p.id, sila: stale });
     if (p.wycofana !== undefined) dodatki.push({ przyczyna: 'wydarzenie', partia: p.id, sila: NIE_STARTUJE });
     if (p.nowa) dodatki.push({ przyczyna: 'rozpoznawalnosc', partia: p.id, sila: (par.rozpoznawalnoscMax - par.rozpoznawalnoscMin) * (p.znajomosc / 100) ** 0.7 });
   }
@@ -222,7 +224,8 @@ export function nastrojeZeStanu(w: Swiat, s: StanGry): Nastroje {
  */
 export function checGlosowania(w: Swiat, s: StanGry): number {
   const p = w.t.parametry;
-  return -p.frekwencjaBaza + p.frekwencjaPolaryzacja * (s.spoleczenstwo.polaryzacja - 60) + p.frekwencjaLos * normalna(strumien(s.ziarno, `frekwencja/${s.parlament.kadencja}`));
+  // Kto do końca nie wie, na kogo głosować, częściej zostaje w domu
+  return -p.frekwencjaBaza - 0.8 * (Object.values(s.przeplywy.wahajacy).reduce((a, b) => a + b, 0)) + p.frekwencjaPolaryzacja * (s.spoleczenstwo.polaryzacja - 60) + p.frekwencjaLos * normalna(strumien(s.ziarno, `frekwencja/${s.parlament.kadencja}`));
 }
 
 /** Średnia różnica stanowisk dwóch partii w punktach skali 1-7. */

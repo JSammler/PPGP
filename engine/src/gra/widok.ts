@@ -26,6 +26,7 @@ import { TONY } from './kadencja.ts';
 import { porzadekObradTygodnia } from './posiedzenie.ts';
 import { widokPanstwa, stronaSali } from './widokParlamentu.ts';
 import { widokMediow } from './media.ts';
+import { widokPrzeplywow } from './przeplywy.ts';
 import { widokRozpedu } from './rozped.ts';
 import { wstawNazwy } from './wydarzenia.ts';
 import type { Skutek, Wydarzenie } from './tresc.ts';
@@ -48,6 +49,7 @@ export function wskazowki(w: Swiat, o: Pick<Wydarzenie['opcje'][number], 'wyniki
       case 'wiarygodnosc': dodaj('wiarygodność', q.delta); break;
       case 'rozped': dodaj(q.kto === 'najblizszy_rywal' ? 'rozpęd rywala' : 'rozpęd', q.kto === 'najblizszy_rywal' ? -q.delta : q.delta); break;
       case 'znajomosc': dodaj('rozpoznawalność', q.delta); break;
+      case 'niezdecydowani': dodaj('niezdecydowani', q.delta); break;
       case 'struktury': dodaj('struktury', q.delta); break;
       case 'kasa': dodaj('kasa', q.zl); break;
       case 'czlonkowie': dodaj('członkowie', q.procent); break;
@@ -155,7 +157,7 @@ export function widok(w: Swiat, s: StanGry) {
     oferty: s.oferty.map((o) => ({ ...o, doListy: naLiscieZ(s, o.arena), tygodni: o.termin - s.tydzien, arenaNazwa: NAZWY_AREN[o.arena], prog: progiAreny(w, s, o.arena) })), porozumienia: s.porozumienia.parlament, wieczory: s.wieczory,
     /** Wybory, które już są w kalendarzu, najbliższe pierwsze. */
     najblizsze: [{ rodzaj: 'parlament' as const, data: s.wybory.wynik ? null : s.wybory.data }, ...(['glowa', 'samorzad', 'unia'] as const).map((rodzaj) => ({ rodzaj, data: dataKampanii(s, rodzaj) }))].flatMap((x) => (x.data && x.data > s.data ? [{ rodzaj: x.rodzaj, data: x.data, nazwa: NAZWY_WYBOROW[x.rodzaj], dni: dniMiedzy(s.data, x.data), druga: x.rodzaj === 'glowa' ? !!s.glowa.wybory?.druga : x.rodzaj === 'samorzad' && !s.samorzad.data }] : [])).sort((a, b) => a.dni - b.dni),
-    rozped: widokRozpedu(w, s), wiadomosci: s.wiadomosci, redakcje: widokMediow(w, s), slady: s.slady.slice(-25).reverse(),
+    rozped: widokRozpedu(w, s), przeplywy: widokPrzeplywow(w, s), wiadomosci: s.wiadomosci, redakcje: widokMediow(w, s), slady: s.slady.slice(-25).reverse(),
     media: s.media, kronika: s.kronika.slice(-450),
   };
 }

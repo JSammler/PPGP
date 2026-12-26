@@ -71,6 +71,7 @@ export function Kafle() {
   const m = v.moja;
   const pol = v.historia.slice(-26).flatMap((h) => { const x = h.sondaze[v.gracz]; return x === undefined ? [] : [100 * x]; });
   const r = v.rozped.partie[v.gracz]?.impet ?? 0;
+  const zuzycie = v.przeplywy.zuzycie[v.gracz] ?? 0;
   const starczy = m.bilans.razem < 0 ? Math.floor(m.kasa / -m.bilans.razem) : null;
   const rzadzimy = v.rzad.udzial[v.gracz];
   const bylo = pol.length > 4 ? pol.at(-5)! : null;
@@ -81,6 +82,7 @@ export function Kafle() {
     <Kafel nazwa="Kasa" klasa={m.kasa < 0 || (starczy !== null && starczy < 12) ? 'k-zly' : 'k-zloty'} ekran="partia" wartosc={zl(m.kasa)} pod={starczy === null ? `${zeZnakiem(m.bilans.razem, zl)} na tydzień` : m.kasa < 0 ? 'dług rośnie co tydzień' : `starczy na ${ile(starczy, TYGODNIE)} (${zeZnakiem(m.bilans.razem, zl)} tyg.)`} info="Pieniądze partii i stały bilans tygodnia, bez wydatków na działania." />
     <Kafel nazwa="Lider" ekran="partia" klasa={m.ocenaLidera <= 40 ? 'k-zly' : ''} wartosc={m.ocenaLidera} pod={wskaznik(m.ocenaLidera)} info="Ocena lidera w skali 0-100. 50 to ocena obojętna."><Wahadlo ile={2 * (m.ocenaLidera - 50)} opis={`Ocena lidera ${m.ocenaLidera} ze 100`} /></Kafel>
     <Kafel nazwa="Wiarygodność" ekran="partia" klasa={m.wiarygodnosc <= 40 ? 'k-zly' : ''} wartosc={m.wiarygodnosc} pod={wskaznik(m.wiarygodnosc)} info="Czy wyborcy wierzą partii, w skali 0-100. 50 to ocena obojętna."><Wahadlo ile={2 * (m.wiarygodnosc - 50)} opis={`Wiarygodność ${m.wiarygodnosc} ze 100`} /></Kafel>
+    <Kafel nazwa="Niezdecydowani" ekran="sondaze" klasa={zuzycie >= v.przeplywy.prog ? 'k-zly' : ''} wartosc={`${dziesiate(v.przeplywy.niezdecydowani)}%`} pod={zuzycie >= v.przeplywy.prog ? 'uwaga: odchodzą też nasi' : `nasze zużyte zaufanie: ${zuzycie} ze 100`} info={`Ilu pytanych nie wie, na kogo zagłosuje. Zużyte zaufanie rośnie po aferach, wpadkach i słabych rządach. Od ${v.przeplywy.prog} wyborcy zaczynają odchodzić na dobre.`} />
     <Kafel nazwa="Rząd" ekran="rzad" wartosc={rzadzimy === undefined ? 'Opozycja' : 'Rządzimy'} pod={`ocena rządu ${liczba(v.rzad.ocena)} ze 100`} info="Czy partia jest w rządzie i jak wyborcy oceniają rząd. 50 to ocena obojętna." />
   </div>;
 }

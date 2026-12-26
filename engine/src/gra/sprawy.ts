@@ -29,6 +29,7 @@ import { drukBudzetu, propozycjaBudzetu } from './budzet.ts';
 import { zlozBudzet } from './posiedzenie.ts';
 import { rozstrzygnijInterakcje } from './interakcje.ts';
 import { rozstrzygnijKoalicjeLokalna, rozstrzygnijLokalna } from './samorzad.ts';
+import { rozstrzygnijOdplyw } from './przeplywy.ts';
 import { rozstrzygnijBoom } from './rozped.ts';
 import { rozstrzygnijZarzad } from './zarzad.ts';
 import { rozstrzygnijDruga, wystawKandydata } from './glowa.ts';
@@ -275,6 +276,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
     case 'druga-miasta': s.samorzad.wskazanie = opcja; return { ok: true, opis: opcja === 'nikt' ? 'W każdym mieście zdecydują wyborcy.' : 'Lokalni ludzie dostają jasny sygnał.' };
     case 'przywodztwo': return rozstrzygnijPrzywodztwo(w, s, opcja);
   }
+  if (x.typ === 'odplyw') return rozstrzygnijOdplyw(s, x, opcja);
   if (x.typ === 'boom' || x.typ === 'idea') return rozstrzygnijBoom(w, s, x, opcja);
   if (x.typ === 'zarzad') return rozstrzygnijZarzad(w, s, x, opcja);
   if (x.typ === 'miedzy') return rozstrzygnijInterakcje(w, s, x, opcja);

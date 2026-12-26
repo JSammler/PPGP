@@ -164,7 +164,7 @@ Próby bez udziału gracza:
 
 KO traci średnio najwięcej, bo jest partią premiera, a rządzenie w modelu kosztuje poparcie każdą partię.
 
-Ograniczenia: brak efektu pokoleń (młodzi nie przenoszą poglądów w starszy wiek), ruch między województwami jest stały, a grupy społeczne nie mają własnych organizacji ani liderów.
+Trwałą zmianę poglądów opisuje rozdział 16. Ograniczenia: ruch między województwami jest stały, a grupy społeczne nie mają własnych organizacji ani liderów.
 
 ## 9. Parlament i rząd (etap 5)
 Wszystkie siły poniżej to ZAŁOŻENIA dobrane tak, żeby głosowania i koalicje wyglądały podobnie do rzeczywistych. Skład klubów na starcie jest ZMIERZONY (API Sejmu).
@@ -244,3 +244,15 @@ Siły w tej sekcji to ZAŁOŻENIA, chyba że napisano inaczej.
 - Skutek w logarytmie szans: `wrazliwosc(u) · (rozpedSila · impet / 100 + baza)`, gdzie `wrazliwosc(u) = 0,42 + 0,66 · exp(-u / 0,14)`, a `u` to poparcie.
 - Wybicie albo zapaść partii i moda na ideę to serie pchnięć przez kilka miesięcy, a potem odpływ.
 - Stosunek redakcji zmienia ton tekstów i wywiadów, a przez nie rozpęd. Sam wraca do poziomu wynikającego z poglądów i pracy rzecznika.
+
+## 16. Trwałe przepływy wyborców (wersja 1.2)
+Kod: `engine/src/gra/przeplywy.ts`. Rozpęd mija w miesiące, a przepływy zostają na lata. Zasady są takie same dla wszystkich partii.
+
+1. **Zużyte zaufanie (0-100).** Rośnie po wpadkach, które obniżają ocenę lidera i wiarygodność, a także przez źle oceniany rząd, zapaść, skłócone frakcje i rozłam. Pojedyncza wpadka znika. Seria waży więcej niż suma jej części. Nowy lider zdejmuje 40%.
+2. **Odpływ.** Powyżej 50 część wyborców odchodzi co tydzień do niezdecydowanych. Gracz dostaje wtedy kartę: rozliczyć winnych, zrobić nowe otwarcie albo zaprzeczać. Partie komputerowe mają te same trzy wyjścia.
+3. **Żelazny elektorat.** Partia zbiera wiernych latami dużego poparcia. Zostaje ich do 16% dawnego poparcia. Nie odchodzą ani przy odpływie, ani w złej passie, a wykruszają się przez dziesięciolecia. Nowa partia zaczyna bez nich.
+4. **Niezdecydowani.** Zwykle 5-15% pytanych. Więcej jest po upadkach i przy silnym buncie, mniej w kampanii. Wybierają głównie w swoim obozie, a tam partię lepiej prowadzoną i bardziej znaną. Im więcej jest takich, którzy odeszli i jeszcze nie wybrali, tym niższa frekwencja.
+5. **Rywalizacja.** Jakość prowadzenia to lider, wiarygodność, passa, struktury, zużyte zaufanie i odpowiedzialność za rząd. Partia z przewagą odbiera co tydzień małą część wyborców partiom podobnym.
+6. **Pokolenia.** Na każdej osi poglądy przesuwają się na stałe: przez epoki trwające po sześć lat i przez ślad po długich falach.
+
+Wszystkie siły w tym rozdziale to ZAŁOŻENIA dobrane do częstości i tempa dużych zmian, a nie wyliczone z danych.

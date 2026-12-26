@@ -1,4 +1,5 @@
 /** Życie dłuższe niż jedna kampania: nowa kadencja, wybory głowy państwa, komisje śledcze, rozłamy i koniec partii. */
+import { dodajZuzycie } from './przeplywy.ts';
 import { frakcjaOsoby } from './frakcje.ts';
 import { dodajDni, dodajMiesiace } from '../kalendarz.ts';
 import { strumien } from '../losowosc.ts';
@@ -251,6 +252,7 @@ export function rozlamy(w: Swiat, s: StanGry): void {
   }
 }
 export function podziel(w: Swiat, s: StanGry, p: Partia, ludzie: readonly string[], frakcja?: Frakcja): void {
+  dodajZuzycie(s, p.id, 14);
   const los = strumien(s.ziarno, `nazwa-rozlamu/${s.tydzien}`);
   const stara = { pozycje: [...w.linia(p.linia).pozycje] };
   const [dawna, os] = [w.linia(p.linia), frakcja?.os ? w.t.model.osie.indexOf(frakcja.os) : -1];

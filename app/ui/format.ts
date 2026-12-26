@@ -26,12 +26,12 @@ export const koszt = (x: number): string => (x > 0 ? `${x.toLocaleString('pl-PL'
 export const ZNAK: Record<Kierunek, string> = { plus: '+', minus: '−', ryzyko: '±', zmiana: '•' };
 export const PRZYCZYNA: Record<string, string> = {
   poglady: 'Poglądy i tematy', kampania: 'Kampania', lider: 'Ocena lidera', wiarygodnosc: 'Wiarygodność', rzad: 'Ocena rządu', gospodarka: 'Gospodarka', kandydat: 'Kandydaci', wydarzenie: 'Wydarzenia i media', mobilizacja: 'Zapał zwolenników',
-  spoleczenstwo: 'Nastroje społeczne', rozpoznawalnosc: 'Rozpoznawalność', koalicja: 'Wspólna lista', samorzad: 'Rządy w terenie', taktyka: 'Głosowanie taktyczne', wahania: 'Zwykłe wahania', ukryte: 'Stały elektorat', rozped: 'Rozpęd partii i mody na idee',
+  spoleczenstwo: 'Nastroje społeczne', rozpoznawalnosc: 'Rozpoznawalność', koalicja: 'Wspólna lista', samorzad: 'Rządy w terenie', taktyka: 'Głosowanie taktyczne', wahania: 'Zwykłe wahania', ukryte: 'Stały elektorat', rozped: 'Rozpęd partii i mody na idee', przeplywy: 'Trwałe przepływy wyborców',
 };
 export const PRZYCZYNA_OPIS: Record<string, string> = {
   poglady: 'Jak blisko wyborców leżą stanowiska partii i o czym się teraz mówi.', kampania: 'Objazdy, spoty, internet, plakaty, a także ataki rywali.', lider: 'Opinia o liderze.', wiarygodnosc: 'Czy wyborcy wierzą obietnicom.',
   rzad: 'Zadowolenie z rządu działa na partie rządzące.', gospodarka: 'Odczuwalna sytuacja gospodarcza.', wydarzenie: 'Skutki wydarzeń, decyzji i ton artykułów.', mobilizacja: 'Ilu zwolenników naprawdę pójdzie głosować.',
-  spoleczenstwo: 'Problemy, zadowolenie grup, bunt i polaryzacja.', rozpoznawalnosc: 'Ilu wyborców w ogóle słyszało o partii.', koalicja: 'Część wyborców nie akceptuje partnera.', samorzad: 'Jak mieszkańcy oceniają samorządy, którymi partia kieruje.', taktyka: 'Wyborcy unikają list, które mogą nie przekroczyć progu.', wahania: 'Zmiany bez uchwytnej przyczyny.', rozped: 'Dobra lub zła passa, wybicia i zapaści partii oraz mody na idee.',
+  spoleczenstwo: 'Problemy, zadowolenie grup, bunt i polaryzacja.', rozpoznawalnosc: 'Ilu wyborców w ogóle słyszało o partii.', koalicja: 'Część wyborców nie akceptuje partnera.', samorzad: 'Jak mieszkańcy oceniają samorządy, którymi partia kieruje.', taktyka: 'Wyborcy unikają list, które mogą nie przekroczyć progu.', wahania: 'Zmiany bez uchwytnej przyczyny.', przeplywy: 'Wyborcy, którzy na dłużej zmienili partię: odpływ po utracie zaufania i rywalizacja podobnych partii.', rozped: 'Dobra lub zła passa, wybicia i zapaści partii oraz mody na idee.',
 };
 export const ETAP: Record<string, string> = {
   podpisy: 'zbiórka podpisów', komisja: 'w komisji', czytanie: 'głosowanie w Sejmie', druga: 'w Senacie', ponownie: 'z powrotem w Sejmie', glowa: 'czeka na podpis prezydenta', trybunal: 'w Trybunale Konstytucyjnym', weto: 'zawetowana, Sejm głosuje ponownie',

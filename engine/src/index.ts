@@ -68,5 +68,6 @@ export * from './gra/dyplomacja.ts';
 export * from './gra/seniorzy.ts';
 export * from './gra/bilans.ts';
 export * from './gra/odprawa.ts';
+export * from './gra/przeplywy.ts';
 export * from './gra/rozped.ts';
 export * from './gra/slady.ts';

@@ -2,6 +2,7 @@
 import { grajace, ogranicz, partia, type StanGry, type Swiat } from './stan.ts';
 import { udzialy } from '../elektorat.ts';
 import { prawdziwePoparcie, srednia } from './sondazeGry.ts';
+import { niezdecydowani, pozyskajNiezdecydowanych } from './przeplywy.ts';
 import { pchnij } from './rozped.ts';
 import type { Skutek, Warunek } from './tresc.ts';
 import type { Wplyw } from '../nastroje.ts';
@@ -31,6 +32,7 @@ export function dodajWplyw(w: Swiat, s: StanGry, x: Pick<Wplyw, 'przyczyna' | 'o
 
 export function zmienOcene(s: StanGry, id: string, co: 'lider' | 'wiarygodnosc', delta: number): void {
   const o = s.nastroje.oceny[id]!;
+  if (delta < 0) s.przeplywy.wpadki[id] = (s.przeplywy.wpadki[id] ?? 0) - delta;
   // Im dalej od środka, tym trudniej pójść jeszcze dalej: kolejna pochwała niewiele dodaje, a kolejna wpadka niewiele odejmuje
   const hamulec = delta * o[co] > 0 ? 1 - Math.abs(o[co]) / 50 : 1;
   s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [id]: { ...o, [co]: ogranicz(o[co] + delta * hamulec, -50, 50) } } };
@@ -74,6 +76,7 @@ export function zastosuj(w: Swiat, s: StanGry, skutki: readonly Skutek[], kto: s
       case 'mobilizacja': for (const p of adresaci(x.kto)) dodajWplyw(w, s, { przyczyna: 'mobilizacja', opis, partia: p, sila: x.sila * w.t.parametry.skalaWydarzen * mnoznik }); break;
       case 'lider': case 'wiarygodnosc': for (const p of adresaci(x.kto)) { zmienOcene(s, p, x.co, x.delta * mnoznik); pchnij(s, p, 0.5 * x.delta * mnoznik, opis); s.rozglos[p] = (s.rozglos[p] ?? 0) + (x.delta * mnoznik) / 4; } break;
       case 'rozped': for (const p of adresaci(x.kto)) pchnij(s, p, x.delta * mnoznik, opis); break;
+      case 'niezdecydowani': pozyskajNiezdecydowanych(w, s, kto, (x.delta * mnoznik) / 100); break;
       case 'znajomosc': ja.znajomosc = ogranicz(ja.znajomosc + x.delta * mnoznik * (1 - ja.znajomosc / 100), 0, 100); break;
       case 'struktury': for (const v of Object.keys(ja.struktury)) ja.struktury[v] = ogranicz(ja.struktury[v]! + x.delta * mnoznik, 0, 100); break;
       case 'kasa': ja.kasa += x.zl * mnoznik; break;
@@ -129,6 +132,8 @@ export function spelniony(w: Swiat, s: StanGry, x: Warunek, kto: string): boolea
       case 'grupa': return s.spoleczenstwo.grupy[b!]!;
       case 'polaryzacja': case 'antysystem': return s.spoleczenstwo[a];
       case 'faza': return faza(s);
+      case 'niezdecydowani': return 100 * niezdecydowani(s);
+      case 'rywal': return s.przeplywy.zuzycie[najblizszyRywal(w, s, kto) ?? ''] ?? 0;
       case 'dniDoWyborow': return dniDoWyborow(s);
       case 'miesiac': return Number(s.data.slice(5, 7));
       case 'partia':
@@ -136,6 +141,7 @@ export function spelniony(w: Swiat, s: StanGry, x: Warunek, kto: string): boolea
         if (b === 'czlonkowie') return p.czlonkowie;
         if (b === 'lider') return 50 + s.nastroje.oceny[kto]!.lider;
         if (b === 'rozped') return s.rozped[kto]?.impet ?? 0;
+        if (b === 'zuzycie') return s.przeplywy.zuzycie[kto] ?? 0;
         if (b === 'boom') return s.boomy.find((q) => q.partia === kto)?.znak ?? 0;
         if (b === 'rzadzi') return s.rzad.udzial[kto] ? 1 : 0;
         if (b === 'premier') return s.rzad.udzial[kto] === 1 && !s.rzad.ustepuje ? 1 : 0;
