@@ -6,7 +6,7 @@ import { MagazynSqlite } from '../../app/glowny/sqlite.ts';
 import { AUTOZAPIS, METODY, obsluga, Sesja, type Magazyn } from '../../app/wspolne/sesja.ts';
 import { startNowej, wczytajTresc } from '../../engine/node/gra.ts';
 import { graj } from '../../engine/node/gra.ts';
-import { grajace, nowaGra, PUNKTY_CECH, przewin, Swiat, tura, wieczorWyborczy, type Start } from '../../engine/src/index.ts';
+import { grajace, nowaGra, przebiegTury, PUNKTY_CECH, przewin, Swiat, tura, wieczorWyborczy, type Start } from '../../engine/src/index.ts';
 
 const w = new Swiat(wczytajTresc());
 const psl: Start = { rodzaj: 'istniejaca', partia: 'psl' };
@@ -96,3 +96,17 @@ describe('przebieg gry', () => {
     expect(() => nowaGra(w, 'nowa', ze({ nazwa: grajace(w, nowaGra(w, 'x', psl))[0]!.nazwa }))).toThrow();
   });
 });
+
+test('noc wyborcza: każdy kandydat na prezydenta ma twarz, a exit poll zgadza się z listami', () => {
+  const s = nowaGra(w, 'noc', psl);
+  for (let i = 0; i < 400 && !s.wyniki.some((x) => x.rodzaj === 'glowa'); i++) przebiegTury(w, s);
+  const x = s.wyniki.find((y) => y.rodzaj === 'glowa')!;
+  expect(x.listy.length).toBeGreaterThan(2);
+  expect(x.exit).toHaveLength(x.listy.length);
+  expect(100 * x.exit.reduce((a, b) => a + b, 0)).toBeCloseTo(100, 0);
+  for (const l of x.listy) {
+    expect(l.osoba!.nazwa.endsWith(l.skrot)).toBe(true);
+    expect(['k', 'm']).toContain(l.osoba!.plec);
+    expect(l.osoba!.wiek).toBeGreaterThanOrEqual(35); // Konstytucja art. 127 ust. 3
+  }
+}, 90_000);

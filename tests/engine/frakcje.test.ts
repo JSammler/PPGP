@@ -70,7 +70,8 @@ describe('zaplecze i nowe działania', () => {
         const o = wykonaj(w, s, 'ko', a.id);
         expect(o.ok, a.id).toBe(true);
         if (o.ok) opisy.add(o.opis);
-        expect(p.kasa).toBeLessThanOrEqual(kasa);
+        // Zbiórka może się opłacić, reszta tylko kosztuje
+        expect(p.kasa).toBeLessThanOrEqual(kasa - a.koszt + Math.max(0, ...[a.wyniki!.udany, a.wyniki!.nieudany].flatMap((x) => x.skutki.map((y) => (y.co === 'kasa' ? y.zl : 0)))));
       }
       expect(opisy.size, a.id).toBe(2);
     }

@@ -206,8 +206,8 @@
  },
   "rozpedSila": { "wartosc": 1.95, "opis": "ZAŁOŻENIE dostrojone do ruchliwości prawdziwych sondaży: skutek pełnego rozpędu (100) dla bardzo małej partii, logarytm szans" },
   "rozpedPamiec": { "wartosc": 0.9, "opis": "Jaka część rozpędu zostaje po tygodniu" },
-  "rozpedSzum": { "wartosc": 5.5, "opis": "Tygodniowe przypadkowe zmiany rozpędu, odchylenie standardowe" },
-  "wybiciaCzestosc": { "wartosc": 0.0021, "opis": "Tygodniowa szansa na wybicie przeciętnej małej partii; w Polsce w latach 2011-2026 było ok. 0,7 wybicia rocznie" },
+  "rozpedSzum": { "wartosc": 4.6, "opis": "Tygodniowe przypadkowe zmiany rozpędu, odchylenie standardowe" },
+  "wybiciaCzestosc": { "wartosc": 0.0012, "opis": "Tygodniowa szansa na wybicie przeciętnej małej partii; w Polsce w latach 2011-2026 było ok. 0,7 wybicia rocznie" },
   "zapasciCzestosc": { "wartosc": 0.0016, "opis": "Tygodniowa szansa na zapaść przeciętnej partii" },
   "ideeCzestosc": { "wartosc": 0.013, "opis": "Tygodniowa szansa na nową modę na ideę, gdy żadna nie trwa" },
   "wplatySympatykow": { "wartosc": 24000, "opis": "ZAŁOŻENIE: regularne drobne wpłaty na tydzień dla partii bez subwencji przy 1,5% w sondażach, w zł" }

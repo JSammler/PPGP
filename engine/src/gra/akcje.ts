@@ -2,6 +2,8 @@
 import { wplywEkspertow } from './frakcje.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import { regula } from '../reguly.ts';
+import { stosunekRedakcji } from './media.ts';
+import { pchnij } from './rozped.ts';
 import { dodajWplyw, faza, zastosuj, zmienOcene } from './skutki.ts';
 import { badanieWewnetrzne, srednia } from './sondazeGry.ts';
 import { CECHY, mld, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type StanGry, type Swiat } from './stan.ts';
@@ -86,17 +88,18 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
     case 'konwencja': case 'spot': case 'internet':
       kampania(a.efekt * jakosc, a.wiek ? { wiek: a.wiek } : {});
       poznaj({ konwencja: 3, spot: 3, internet: 1.5 }[a.id] * jakosc);
-      if (a.id === 'konwencja') { dodajWplyw(w, s, { przyczyna: 'mobilizacja', opis: a.nazwa, partia: id, sila: 0.03 }); s.rozglos[id] = (s.rozglos[id] ?? 0) + 1.2 * jakosc; }
+      if (a.id === 'konwencja') { dodajWplyw(w, s, { przyczyna: 'mobilizacja', opis: a.nazwa, partia: id, sila: 0.03 }); pchnij(s, id, 7 * jakosc, a.nazwa); s.rozglos[id] = (s.rozglos[id] ?? 0) + 1.2 * jakosc; }
       opis = wSkaliKraju(`${a.nazwa} za nami.`);
       break;
     case 'wywiad': {
       const m = znajdz(w.t.media, cel!, 'medium');
-      const szansa = ogranicz(0.62 + (cecha - 50) / 130 - (m.ostrosc - 0.5) * 0.4, 0.15, 0.95);
+      const szansa = ogranicz(0.62 + (cecha - 50) / 130 - (m.ostrosc - 0.5) * 0.4 + stosunekRedakcji(s, m.id, id) / 350, 0.15, 0.95);
       const dobrze = los.ulamek() < szansa;
       kampania(a.efekt * (dobrze ? jakosc : -0.7) * (0.5 + 2 * m.zasieg), { wiek: m.wiek });
       poznaj(3 * m.zasieg);
       zmienOcene(s, id, 'lider', dobrze ? 0.6 : -1);
       s.rozglos[id] = (s.rozglos[id] ?? 0) + (dobrze ? 0.8 : -1);
+      pchnij(s, id, dobrze ? 2 + 5 * m.zasieg : -3, `Wywiad: ${m.nazwa}`);
       opis = dobrze ? `${m.nazwa}: rozmowa wypadła dobrze.` : `${m.nazwa}: jedno pytanie wytrąciło lidera z równowagi i o nim się mówi.`;
       break;
     }

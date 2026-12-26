@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Wieczor as DaneWieczoru } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
 import { Karta, Kropka, Tabela, uzyjGry, uzyjPartii, uzyjStron } from '../czesci.tsx';
+import { PasekLiderow, StudioWyborcze } from './StudioWyborcze.tsx';
 import { Mapa } from '../Mapa.tsx';
 import { Sala, Slupki } from '../wykresy.tsx';
 import { dataDluga, dziesiate, ile, liczba, MANDATY, procent, setne, zl } from '../format.ts';
@@ -13,6 +14,7 @@ export function Wieczor({ zamknij, dalej, menu }: { zamknij: () => void; dalej: 
   const partia = uzyjPartii();
   const [d, ustawD] = useState<DaneWieczoru | null>(null);
   const [k, ustawK] = useState(0);
+  const [program, ustawProgram] = useState(true);
   const [gra, ustawGre] = useState(false);
   const w = v.wybory.wynik!;
   useEffect(() => { void wolaj('wieczor').then(ustawD); }, []);
@@ -36,6 +38,8 @@ export function Wieczor({ zamknij, dalej, menu }: { zamknij: () => void; dalej: 
   }, [w, znane, sl, v]);
   if (!d || !klatka) return <main className="srodek-ekranu" aria-busy><p>Zamykają się lokale wyborcze…</p></main>;
   const koniec = k === n;
+  const startujacy = v.wybory.komitety.map((x) => { const l = partia(x.czlonkowie[0]!); const exit = 100 * (w.exitPoll[x.id] ?? 0); return { id: x.id, nazwa: x.nazwa, skrot: x.skrot, kolor: x.kolor, exit, osoba: l && !l.zbiorcza ? { nazwa: l.lider, plec: l.plecLidera, wiek: l.wiekLidera } : null, sondaz: x.czlonkowie.reduce((a, id) => a + (partia(id)?.sondaz ?? 0), 0), moj: x.czlonkowie.includes(v.gracz), podProgiem: exit < (x.rodzaj === 'koalicja' ? v.prog.koalicja : v.prog.komitet) }; });
+  if (program) return <StudioWyborcze tytul="Wybory parlamentarne" data={w.data} lista={startujacy} zamknij={() => ustawProgram(false)} />;
   const razem = Object.values(v.izby.listy).length ? v.izby.listy.mandaty : 0;
   const ranking = [...klatka.komitety].sort((a, b) => b.procent - a.procent);
   const nazwa = (id: string): string => komitet.get(id)!.skrot;
@@ -52,8 +56,9 @@ export function Wieczor({ zamknij, dalej, menu }: { zamknij: () => void; dalej: 
   return <main className="wieczor">
     <header><div><p className="nadtytul">{dataDluga(w.data)}, {zegar(k, n)}</p><h1>{k === 0 ? 'Exit poll' : koniec ? 'Oficjalne wyniki' : `Policzono ${Math.round(100 * klatka.policzono)}% głosów`}</h1></div>
       <div className="wiersz">{!koniec && <><button type="button" className="glowny" onClick={() => ustawGre(!gra)}>{gra ? 'Zatrzymaj' : k ? 'Licz dalej' : 'Zacznij liczenie'}</button><button type="button" onClick={() => { ustawGre(false); ustawK(Math.min(n, k + 1)); }}>Krok</button><button type="button" onClick={() => { ustawGre(false); ustawK(n); }}>Do końca</button></>}
-        {koniec && <button type="button" onClick={() => ustawK(0)}>Od początku</button>}<button type="button" onClick={menu}>Menu</button><button type="button" onClick={zamknij}>Wróć do gry</button>{koniec && <button type="button" className="glowny" disabled={zajete} onClick={dalej}>Nowa kadencja</button>}</div>
+        {koniec && <button type="button" onClick={() => ustawK(0)}>Od początku</button>}<button type="button" onClick={() => { ustawGre(false); ustawProgram(true); }}>Program jeszcze raz</button><button type="button" onClick={menu}>Menu</button><button type="button" onClick={zamknij}>Wróć do gry</button>{koniec && <button type="button" className="glowny" disabled={zajete} onClick={dalej}>Nowa kadencja</button>}</div>
       <progress max={n} value={k} aria-label="Postęp liczenia" /></header>
+    <PasekLiderow lista={ranking.flatMap((x) => { const q = startujacy.find((y) => y.id === x.id); return q && x.procent >= 0.5 ? [{ ...q, teraz: x.procent }] : []; })} />
     <div className="trzy">
       <Karta tytul={v.izby.listy.nazwa} dodatek={<span className="drobne">{koniec ? `frekwencja ${dziesiate((100 * w.glosyWazne) / w.uprawnieni)}%` : k ? 'mandaty: prognoza ze spływających głosów' : 'mandaty: prognoza z exit poll'}</span>}>
         <Sala razem={razem} kluby={kluby.map((x) => ({ id: x.id, nazwa: nazwa(x.id), kolor: komitet.get(x.id)!.kolor, ile: x.mandaty, strona: strona(komitet.get(x.id)!.czlonkowie) }))} />

@@ -229,7 +229,7 @@ function zapiszTure(w: Swiat, s: StanGry, kand: readonly Kandydatura[], g: numbe
   const data = tura === 1 ? s.glowa.wybory!.data : s.glowa.wybory!.druga!.data;
   zapiszWynik(w, s, {
     rodzaj: 'glowa', tura, tytul: `Wybory prezydenckie, ${tura === 1 ? 'pierwsza' : 'druga'} tura`, data, frekwencja: (100 * razem) / s.ludnosc.uprawnieni.reduce((a, b) => a + b, 0), jednostki: g, zwyciezca, opis,
-    listy: kand.map((x, i) => ({ id: x.p, nazwa: `${nazwaOsoby(x.o)} (${partia(s, x.p).skrot})`, skrot: x.o.nazwisko, czlonkowie: [x.p, ...Object.entries((tura === 2 ? s.glowa.wybory!.druga!.poparcia : s.glowa.wybory!.poparcia)).filter(([, q]) => q === x.p).map(([p]) => p)], forma: 'komitet' as const, kolor: partia(s, x.p).kolor, procent: (100 * suma[i]!) / razem, mandaty: null, podzial: {} })), dodatkowe: [],
+    listy: kand.map((x, i) => ({ id: x.p, nazwa: `${nazwaOsoby(x.o)} (${partia(s, x.p).skrot})`, skrot: x.o.nazwisko, osoba: { nazwa: nazwaOsoby(x.o), plec: x.o.plec, wiek: x.o.wiek }, czlonkowie: [x.p, ...Object.entries((tura === 2 ? s.glowa.wybory!.druga!.poparcia : s.glowa.wybory!.poparcia)).filter(([, q]) => q === x.p).map(([p]) => p)], forma: 'komitet' as const, kolor: partia(s, x.p).kolor, procent: (100 * suma[i]!) / razem, mandaty: null, podzial: {} })), dodatkowe: [],
   });
   return Object.fromEntries(kand.map((x, i) => [x.p, (100 * suma[i]!) / razem]));
 }

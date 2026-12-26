@@ -65,7 +65,7 @@ export const Wydarzenie = z.strictObject({
   warunki: z.array(Warunek), skutkiNaStart: z.array(Skutek), odstepTygodni: N, terminTygodni: N, opcje: z.array(Opcja).min(2).max(5), brakReakcji: z.strictObject({ opis: T, skutki: z.array(Skutek) }),
 });
 export type Wydarzenie = z.infer<typeof Wydarzenie>;
-export const Naglowki = z.strictObject({ problemGorzej: z.array(T), problemLepiej: z.array(T), problemStoi: z.array(T), partiaDobrze: z.array(T), partiaZle: z.array(T), partiaNeutralnie: z.array(T) });
+export const Naglowki = z.strictObject({ problemGorzej: z.array(T), problemLepiej: z.array(T), problemStoi: z.array(T), partiaDobrze: z.array(T), partiaZle: z.array(T), partiaNeutralnie: z.array(T), ujeciePrzychylne: z.array(T).min(1), ujecieNeutralne: z.array(T).min(1), ujecieKrytyczne: z.array(T).min(1), /** Słowa na pasku informacyjnym. */ pasek: z.array(T).min(1) });
 /** Kim był lider przed polityką: co daje na start. */
 export const Przeszlosc = z.strictObject({ id: T, nazwa: T, opis: T, cechy: z.record(T, N), skutki: z.array(Skutek), strukturyWRegionie: N });
 export const Resort = z.strictObject({ id: T, nazwa: T, minister: T, problemy: z.array(T).min(1), waga: N });

@@ -1,9 +1,11 @@
 # Status
 
-**Wersja 1.0.1, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 0.9.0 i 1.0.0 działają, starsze nie.
+**Wersja 1.1.0, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0 działają.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - **Balans i wyniki symulacji: `docs/BALANS.md`**
+- **Audyt realizmu: `docs/REALIZM.md`**
+- Pomysły na dalsze wersje: `docs/POMYSLY.md`
 - Plan i ryzyka: `docs/PLAN.md`
 - Źródła: `docs/DATA_SOURCES.md`; jakość i pochodzenie danych: `docs/DATA_QUALITY.md`
 - Prawo, ustawy w toku: `docs/LAW.md`
@@ -63,6 +65,15 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady powiatów 2018, 2024 | 6244, 6170 | zgodne |
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
+
+## Wersja 1.1.0
+- **Szybkość:** tydzień liczy się ok. trzy razy szybciej (262 → 82 ms), a widok ponad cztery razy (64 → 14 ms). Rozpęd i media dołożyły potem trochę pracy.
+- **Rozpęd, wybicia, zapaści i mody na idee**, dobrane do ruchliwości prawdziwych sondaży.
+- **Policzone skutki** przy każdej decyzji i dziennik decyzji.
+- **Biuro** z telewizorem, tablicą sondaży i kaflami zamiast pulpitu. Menu w pięciu działach i wyszukiwarka pod Ctrl+K.
+- **Media:** stosunki z redakcjami, serwisy z prawdziwych zdarzeń, briefing, wyłączność, rozmowa, sprostowanie.
+- **Noc wyborcza jako program specjalny:** odliczanie, exit poll na słupkach z liderami albo kandydatami, wejścia ze sztabów.
+- 24 nowe wydarzenia i 9 działań, w tym tanie dla małych partii.
 
 ## Poprawki po zgłoszeniu gracza (1.0.1)
 - Ekran „Wybory” nie otwierał się, gdy w kampanii samorządowej albo europejskiej startowała jakakolwiek koalicja wyborcza.
@@ -147,4 +158,4 @@ Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wybora
 - Sondaże i dane miesięczne odświeżyć po 1.01.2027, żeby start odpowiadał zamrożonej dacie.
 
 ## Następny krok
-Granie. Pomysły gracza na kolejne wersje: szybsze obliczenia oraz momentum i wybicia, dzięki którym mniejsza partia może w granicach rozsądku wejść do czołówki.
+Granie. Kolejne pomysły: `docs/POMYSLY.md`. Najważniejsza luka modelu: podział elektoratu między podobne partie (`docs/REALIZM.md`).

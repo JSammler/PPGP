@@ -25,6 +25,7 @@ import { mandaty as mandatyIzby, osoba } from './osoby.ts';
 import { TONY } from './kadencja.ts';
 import { porzadekObradTygodnia } from './posiedzenie.ts';
 import { widokPanstwa, stronaSali } from './widokParlamentu.ts';
+import { widokMediow } from './media.ts';
 import { widokRozpedu } from './rozped.ts';
 import { wstawNazwy } from './wydarzenia.ts';
 import type { Skutek, Wydarzenie } from './tresc.ts';
@@ -45,6 +46,7 @@ export function wskazowki(w: Swiat, o: Pick<Wydarzenie['opcje'][number], 'wyniki
       case 'mobilizacja': dodaj('zapał zwolenników', q.sila); break;
       case 'lider': dodaj('ocena lidera', q.delta); break;
       case 'wiarygodnosc': dodaj('wiarygodność', q.delta); break;
+      case 'rozped': dodaj(q.kto === 'najblizszy_rywal' ? 'rozpęd rywala' : 'rozpęd', q.kto === 'najblizszy_rywal' ? -q.delta : q.delta); break;
       case 'znajomosc': dodaj('rozpoznawalność', q.delta); break;
       case 'struktury': dodaj('struktury', q.delta); break;
       case 'kasa': dodaj('kasa', q.zl); break;
@@ -105,7 +107,7 @@ export function widok(w: Swiat, s: StanGry) {
       bloki: s.wybory.bloki.length ? s.wybory.bloki : bloki(w, s), pakt: s.wybory.pakt, planowane: komitety(w, s), otwarteNegocjacje: dniNaListy(w, s, 'parlament') > 0 && f !== 'po',
     },
     partie: s.partie.map((p) => ({
-      id: p.id, nazwa: p.nazwa, skrot: p.skrot, kolor: p.kolor, logo: p.logo ?? null, linia: p.linia, liniaNazwa: w.linia(p.linia).nazwa, lider: nazwaOsoby(p.lider), wiekLidera: p.lider.wiek, strona: stronaSali(w, s, p.id), zbiorcza: p.id === t.kraj.zbiorcza,
+      id: p.id, nazwa: p.nazwa, skrot: p.skrot, kolor: p.kolor, logo: p.logo ?? null, linia: p.linia, liniaNazwa: w.linia(p.linia).nazwa, lider: nazwaOsoby(p.lider), wiekLidera: p.lider.wiek, plecLidera: p.lider.plec, strona: stronaSali(w, s, p.id), zbiorcza: p.id === t.kraj.zbiorcza,
       nowa: p.nowa, zarejestrowana: p.zarejestrowana, rzadzi: s.rzad.udzial[p.id] ?? 0, wycofana: p.wycofana ?? null,
       sondaz: zaokr((sr[p.id] ?? 0) * 100), zmiana: zaokr(((sr[p.id] ?? 0) - (dawniej(4)?.sondaze[p.id] ?? 0)) * 100),
       pozycje: (s.nastroje.pozycje[p.id] ?? w.linia(p.linia).pozycje).map((x) => zaokr(x, 2)), obietnice: p.obietnice.map((o) => o.program), relacja: Math.round(ja.relacje[p.id] ?? 0),
@@ -153,7 +155,7 @@ export function widok(w: Swiat, s: StanGry) {
     oferty: s.oferty.map((o) => ({ ...o, doListy: naLiscieZ(s, o.arena), tygodni: o.termin - s.tydzien, arenaNazwa: NAZWY_AREN[o.arena], prog: progiAreny(w, s, o.arena) })), porozumienia: s.porozumienia.parlament, wieczory: s.wieczory,
     /** Wybory, które już są w kalendarzu, najbliższe pierwsze. */
     najblizsze: [{ rodzaj: 'parlament' as const, data: s.wybory.wynik ? null : s.wybory.data }, ...(['glowa', 'samorzad', 'unia'] as const).map((rodzaj) => ({ rodzaj, data: dataKampanii(s, rodzaj) }))].flatMap((x) => (x.data && x.data > s.data ? [{ rodzaj: x.rodzaj, data: x.data, nazwa: NAZWY_WYBOROW[x.rodzaj], dni: dniMiedzy(s.data, x.data), druga: x.rodzaj === 'glowa' ? !!s.glowa.wybory?.druga : x.rodzaj === 'samorzad' && !s.samorzad.data }] : [])).sort((a, b) => a.dni - b.dni),
-    rozped: widokRozpedu(w, s), slady: s.slady.slice(-25).reverse(),
+    rozped: widokRozpedu(w, s), wiadomosci: s.wiadomosci, redakcje: widokMediow(w, s), slady: s.slady.slice(-25).reverse(),
     media: s.media, kronika: s.kronika.slice(-450),
   };
 }

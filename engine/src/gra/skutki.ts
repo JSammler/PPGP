@@ -73,6 +73,7 @@ export function zastosuj(w: Swiat, s: StanGry, skutki: readonly Skutek[], kto: s
       } break;
       case 'mobilizacja': for (const p of adresaci(x.kto)) dodajWplyw(w, s, { przyczyna: 'mobilizacja', opis, partia: p, sila: x.sila * w.t.parametry.skalaWydarzen * mnoznik }); break;
       case 'lider': case 'wiarygodnosc': for (const p of adresaci(x.kto)) { zmienOcene(s, p, x.co, x.delta * mnoznik); pchnij(s, p, 0.5 * x.delta * mnoznik, opis); s.rozglos[p] = (s.rozglos[p] ?? 0) + (x.delta * mnoznik) / 4; } break;
+      case 'rozped': for (const p of adresaci(x.kto)) pchnij(s, p, x.delta * mnoznik, opis); break;
       case 'znajomosc': ja.znajomosc = ogranicz(ja.znajomosc + x.delta * mnoznik * (1 - ja.znajomosc / 100), 0, 100); break;
       case 'struktury': for (const v of Object.keys(ja.struktury)) ja.struktury[v] = ogranicz(ja.struktury[v]! + x.delta * mnoznik, 0, 100); break;
       case 'kasa': ja.kasa += x.zl * mnoznik; break;
@@ -134,6 +135,8 @@ export function spelniony(w: Swiat, s: StanGry, x: Warunek, kto: string): boolea
         if (b === 'struktury') return Object.values(p.struktury).reduce((q, v) => q + v, 0) / w.t.swiat.wojewodztwa.length;
         if (b === 'czlonkowie') return p.czlonkowie;
         if (b === 'lider') return 50 + s.nastroje.oceny[kto]!.lider;
+        if (b === 'rozped') return s.rozped[kto]?.impet ?? 0;
+        if (b === 'boom') return s.boomy.find((q) => q.partia === kto)?.znak ?? 0;
         if (b === 'rzadzi') return s.rzad.udzial[kto] ? 1 : 0;
         if (b === 'premier') return s.rzad.udzial[kto] === 1 && !s.rzad.ustepuje ? 1 : 0;
         if (b === 'mandaty') return s.osoby.filter((o) => o.partia === kto && o.izba === 0).length + (p.lider.izba === 0 ? 1 : 0);

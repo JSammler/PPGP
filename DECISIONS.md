@@ -117,3 +117,11 @@
 | 113 | 2026-12-26 | Po pierwszej nieudanej próbie rząd tworzy ten, kto ma gotową większość | Wcześniej misję dostawał największy klub bez partnerów, choć inny miał większość |
 | 114 | 2026-12-26 | Do listy, na której jest gracz, nowa partia wchodzi tylko za jego podpisem. Po odmowie nie pyta ponownie przez 40 tygodni | Zgłoszenie gracza: partner dopisywał kolejne partie bez pytania |
 | 115 | 2026-12-26 | Komputer nie wraca z zawetowaną ustawą, dopóki urzęduje ta sama głowa państwa i trwa ta sama kadencja. Raz, po pół roku, może przynieść łagodniejszą wersję. Odrzucona przez Sejm albo uchylona wraca najwcześniej po roku, a niezgodna z konstytucją w następnej kadencji. Gracza gra tylko ostrzega | Zgłoszenie gracza. ZAŁOŻENIE: prawo nie zakazuje ponawiania projektów, terminy są nasze |
+| 116 | 2026-12-26 | Rozpęd partii: osobna przyczyna poparcia, mocniejsza dla małych partii; część utrwala się zależnie od struktur | Prawdziwe sondaże ruszały się ponad dwa razy mocniej niż w grze (`docs/REALIZM.md`). ZAŁOŻENIE co do siły |
+| 117 | 2026-12-26 | Rozpęd jest względny: przeciętna wszystkich partii schodzi do zera | Bez tego wszystkie partie miały dodatni rozpęd, a traciła tylko ta, która robiła mniej |
+| 118 | 2026-12-26 | Skutek decyzji liczy porównanie stanu przed nią i po niej. Gracz widzi różnicę, nigdy prawdziwe poparcie | Zgłoszenie gracza: nie widać, czy decyzje coś zmieniają |
+| 119 | 2026-12-26 | Partia bez subwencji ma stałych drobnych wpłacających | Zgłoszenie gracza: nową partią nie było za co grać |
+| 120 | 2026-12-26 | Każda redakcja ma stosunek do każdej partii. Serwisy pokazują wyłącznie zdarzenia, które naprawdę zaszły w grze | Życzenie gracza: większa rola mediów. Redakcje pozostają fikcyjne |
+| 121 | 2026-12-26 | Stan zapisu ma numer 9; zapisy z numerem 8 (wersje 1.0) są przenoszone | Gracz nie traci swojej gry |
+| 122 | 2026-12-26 | Noc wyborcza zaczyna się programem specjalnym. Twarze są rysowane i wynikają ze zmyślonego nazwiska | Życzenie gracza. Nie przypominają prawdziwych polityków |
+| 123 | 2026-12-26 | Test kolejności partii mierzy średnią jej własnym błędem | Rozrzut gier wzrósł; w 40 parach żadna partia nie odbiegała istotnie od zera |

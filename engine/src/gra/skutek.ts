@@ -8,7 +8,7 @@ const Wiek = z.array(N);
 export const Skutek = z.discriminatedUnion('co', [
   z.strictObject({ co: z.literal('poparcie'), kto: Kto, sila: N, wiek: Wiek.optional(), przyczyna: z.literal('wydarzenie').optional() }),
   z.strictObject({ co: z.literal('mobilizacja'), kto: Kto, sila: N }),
-  z.strictObject({ co: z.enum(['lider', 'wiarygodnosc']), kto: Kto, delta: N }),
+  z.strictObject({ co: z.enum(['lider', 'wiarygodnosc', 'rozped']), kto: Kto, delta: N }),
   z.strictObject({ co: z.enum(['znajomosc', 'struktury']), kto: z.literal('gracz'), delta: N }),
   z.strictObject({ co: z.literal('kasa'), kto: z.literal('gracz'), zl: N }),
   /** Nieporządek w finansach partii, 0-100: od niego zależy, czy sprawozdanie zostanie przyjęte. */

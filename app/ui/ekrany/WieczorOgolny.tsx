@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { WieczorOgolny as Dane } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
 import { Karta, Kropka, Tabela, uzyjGry, uzyjPartii, uzyjStron } from '../czesci.tsx';
+import { PasekLiderow, StudioWyborcze, type Startujacy } from './StudioWyborcze.tsx';
 import { Mapa } from '../Mapa.tsx';
 import { Sala, Slupki } from '../wykresy.tsx';
 import { dataDluga, dziesiate, ile, MANDATY, procent, setne } from '../format.ts';
@@ -15,6 +16,7 @@ export function WieczorOgolny({ id, zamknij }: { id: string; zamknij: () => void
   const partia = uzyjPartii();
   const [d, ustawD] = useState<Dane | null>(null);
   const [k, ustawK] = useState(0);
+  const [program, ustawProgram] = useState(true);
   const [gra, ustawGre] = useState(false);
   useEffect(() => { void wolaj('wieczorOgolny', { id }).then(ustawD); }, [id]);
   const n = d ? d.klatki.length - 1 : 1;
@@ -33,6 +35,9 @@ export function WieczorOgolny({ id, zamknij }: { id: string; zamknij: () => void
   const opis = useCallback((i: number) => ({ tytul: sl.jednostki[i]!.nazwa, wiersze: !x || !znane.has(i) ? [['jeszcze liczą', '…'] as [string, string]] : !glosy(i) ? [['tu nie głosowano', '·'] as [string, string]] : x.listy.map((l, j) => [l.skrot, x.jednostki![i]![j]!] as const).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([s, g]) => [s, procent((100 * g) / glosy(i))] as [string, string]) }), [sl, x, znane, glosy]);
   if (!d || !x || !klatka) return <main className="srodek-ekranu" aria-busy><p>Zamykają się lokale wyborcze…</p></main>;
   const koniec = k === n;
+  const druga = x.rodzaj === 'glowa' && x.listy.length === 2;
+  const startujacy = x.listy.map((l, i): Startujacy => { const p = partia(l.czlonkowie[0]!); return { id: l.id, nazwa: l.nazwa, skrot: l.skrot, kolor: l.kolor, exit: 100 * x.exit[i]!, osoba: l.osoba ?? (x.rodzaj === 'glowa' ? { nazwa: l.nazwa.replace(/ \(.*$/, ''), plec: /^\S+a /.test(l.nazwa) ? 'k' : 'm', wiek: 52 } : p && !p.zbiorcza ? { nazwa: p.lider, plec: p.plecLidera, wiek: p.wiekLidera } : null), moj: l.czlonkowie[0] === v.gracz || (x.rodzaj !== 'glowa' && l.czlonkowie.includes(v.gracz)) }; });
+  if (program) return <StudioWyborcze tytul={x.tytul} data={x.data} lista={startujacy} glowa={x.rodzaj === 'glowa'} druga={druga} zamknij={() => ustawProgram(false)} />;
   const ranking = x.listy.map((l, i) => ({ l, procent: klatka.procent[i]!, mandaty: klatka.mandaty?.[i] ?? null, exit: 100 * x.exit[i]! })).sort((a, b) => b.procent - a.procent);
   const nasza = ranking.find((r) => r.l.czlonkowie.includes(v.gracz));
   const razem = klatka.mandaty?.reduce((a, b) => a + b, 0) ?? 0;
@@ -40,8 +45,9 @@ export function WieczorOgolny({ id, zamknij }: { id: string; zamknij: () => void
   return <main className="wieczor">
     <header><div><p className="nadtytul">{x.tytul} · {dataDluga(x.data)}, {zegar(k, n)}</p><h1>{k === 0 ? 'Exit poll' : koniec ? (zwyciezca && x.rodzaj === 'glowa' ? `Wygrywa ${zwyciezca.nazwa}` : 'Oficjalne wyniki') : `Policzono ${Math.round(100 * klatka.policzono)}% głosów`}</h1></div>
       <div className="wiersz">{!koniec && <><button type="button" className="glowny" onClick={() => ustawGre(!gra)}>{gra ? 'Zatrzymaj' : k ? 'Licz dalej' : 'Zacznij liczenie'}</button><button type="button" onClick={() => { ustawGre(false); ustawK(Math.min(n, k + 1)); }}>Krok</button><button type="button" onClick={() => { ustawGre(false); ustawK(n); }}>Do końca</button></>}
-        {koniec && <button type="button" onClick={() => ustawK(0)}>Od początku</button>}<button type="button" className={koniec ? 'glowny' : ''} onClick={zamknij}>Wróć do gry</button></div>
+        {koniec && <button type="button" onClick={() => ustawK(0)}>Od początku</button>}<button type="button" onClick={() => { ustawGre(false); ustawProgram(true); }}>Program jeszcze raz</button><button type="button" className={koniec ? 'glowny' : ''} onClick={zamknij}>Wróć do gry</button></div>
       <progress max={n} value={k} aria-label="Postęp liczenia" /></header>
+    <PasekLiderow lista={ranking.flatMap((r) => { const q = startujacy.find((y) => y.id === r.l.id); return q && r.procent >= 0.5 ? [{ ...q, teraz: r.procent }] : []; })} />
     <div className="z-boku">
       <Karta tytul={URZAD[x.rodzaj]} dodatek={<span className="drobne">{koniec ? `frekwencja ${dziesiate(x.frekwencja)}%` : k ? 'wyniki cząstkowe' : 'badanie przed lokalami'}</span>}>
         {x.rodzaj === 'unia' && klatka.mandaty && <Sala razem={razem} kluby={ranking.filter((r) => r.mandaty).map((r) => ({ id: r.l.id, nazwa: r.l.skrot, kolor: r.l.kolor, ile: r.mandaty!, strona: strona(r.l.czlonkowie) }))} />}

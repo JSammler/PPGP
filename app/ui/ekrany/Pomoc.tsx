@@ -5,10 +5,12 @@ export function Pomoc() {
   return <><h1>Pomoc</h1><div className="dwie">
     <Karta tytul="Jak grać"><ol>
       <li>Każda tura to tydzień. W ostatnich czterech tygodniach kampanii tura to jeden dzień.</li>
-      <li>Na pulpicie czekają wydarzenia. Możesz wybrać odpowiedź teraz albo później, ale po terminie skutki nastąpią same.</li>
+      <li>W biurze czekają wydarzenia. Po każdej decyzji zobaczysz policzone zmiany, a „Twoje decyzje i co zmieniły” pokazuje je wszystkie. Możesz wybrać odpowiedź teraz albo później, ale po terminie skutki nastąpią same.</li>
       <li>Codzienną pracę wykonuje sztab według stałego planu, który wybierasz w Działaniach. Ty możesz zlecić coś ponad plan.</li>
       <li>W zakładce „Sejm i Senat” składasz projekty ustaw, przekonujesz kluby i ustalasz, jak głosują Wasi posłowie. Każdy klub podaje powody swojego głosu.</li>
       <li>Przed posiedzeniem szef klubu prowadzi odprawę: radzi, jak głosować, i podaje powody. Możesz przyjąć wszystkie rady jednym przyciskiem albo zmienić pojedyncze decyzje. W komisji zgłaszasz poprawki i targujesz się o nie z klubami.</li>
+      <li>„Rozpęd” mówi, czy o partii mówi się jako o wschodzącej. Napędzają go wystąpienia, wygrane głosowania, wywiady i dobre decyzje. Czasem przeradza się w falę, na której mała partia rośnie kilkukrotnie, a czasem w zapaść. Fala opada, ale część wyborców zostaje.</li>
+      <li>W „Mediach” dbasz o stosunki z redakcjami: briefing, materiał na wyłączność, rozmowa z naczelnym i sprostowanie. Każda redakcja pokazuje te same zdarzenia po swojemu.</li>
       <li>Rząd powstaje w trzech krokach: kandydat prezydenta, kandydat Sejmu i ostatnia próba. Gdy żaden się nie uda, będą nowe wybory.</li>
       <li>W „Ustroju” zmienisz ordynację i Konstytucję. Zmiana działa od następnych wyborów.</li>
       <li>W „Samorządzie” zobaczysz, kto rządzi w województwach, powiatach i dużych miastach. Trzema miejscami możesz kierować osobiście. Wybory samorządowe są co pięć lat, najbliższe wiosną 2029 r.</li>
@@ -23,7 +25,7 @@ export function Pomoc() {
       <li>Kończysz turę przyciskiem u góry. Bilans każdej kadencji znajdziesz w „Kronice”. „Przewiń” puszcza czas, aż coś będzie wymagało uwagi.</li>
       <li>Po wyborach zaczyna się nowa kadencja i gra toczy się dalej. Partia potrzebuje {v.prog.komitet}% głosów w kraju, a koalicja {v.prog.koalicja}%, żeby wejść do Sejmu.</li></ol></Karta>
     <Karta tytul="Czego gra Ci nie powie"><p>Nie zobaczysz prawdziwego poparcia. Masz sondaże, a te mają błąd próby, stałe odchylenia pracowni i czasem wspólną pomyłkę. Rywale widzą dokładnie to samo.</p><p>Przy decyzjach widzisz, czego dotyczą skutki i gdzie leży ryzyko, ale nie szanse w procentach.</p><p className="wskazowki-opis"><b>+</b> na korzyść, <b>−</b> na niekorzyść, <b>±</b> może pójść w obie strony, <b>•</b> zmiana, która jednym partiom pomaga, a innym szkodzi.</p></Karta>
-    <Karta tytul="Klawisze"><table><tbody>{[['T', 'zakończ turę'], ['P', 'przewiń do zdarzenia'], ['1-9, 0', 'ekrany w kolejności z menu'], ['V', 'Wybory'], ['S', 'Sejm i Senat'], ['J', 'Trybunał i sądy'], ['W', 'Samorząd'], ['E', 'Unia'], ['U', 'Ustrój'], ['O', 'Organizacje'], ['L', 'Politycy'], ['H', 'pomoc'], ['Esc', 'menu, zapisy i ustawienia'], ['Tab', 'przejście między elementami'], ['← →', 'odczyt wykresu, gdy jest zaznaczony']].map(([k, o]) => <tr key={k}><th scope="row"><kbd>{k}</kbd></th><td>{o}</td></tr>)}</tbody></table></Karta>
+    <Karta tytul="Klawisze"><table><tbody>{[['Ctrl K', 'szukaj ekranu'], ['T', 'zakończ turę'], ['P', 'przewiń do zdarzenia'], ['1-9, 0', 'ekrany, klawisz widać przy nazwie w menu'], ['V', 'Wybory'], ['S', 'Sejm i Senat'], ['J', 'Trybunał i sądy'], ['W', 'Samorząd'], ['E', 'Unia'], ['U', 'Ustrój'], ['O', 'Organizacje'], ['L', 'Politycy'], ['H', 'pomoc'], ['Esc', 'menu, zapisy i ustawienia'], ['Tab', 'przejście między elementami'], ['← →', 'odczyt wykresu, gdy jest zaznaczony']].map(([k, o]) => <tr key={k}><th scope="row"><kbd>{k}</kbd></th><td>{o}</td></tr>)}</tbody></table></Karta>
     <Karta tytul="Skąd biorą się liczby"><p>Wyniki wyborów, ludność, wiek, wykształcenie i gospodarka na starcie to prawdziwe dane PKW, GUS i Eurostatu. Siła kampanii, wydarzeń i zmian społecznych to założenia dobrane tak, żeby sondaże ruszały się podobnie jak w rzeczywistości.</p><p>Partie są prawdziwe. Politycy, redakcje i pracownie sondażowe są zmyślone, tak jak wszystko, co wydarzy się po 1 stycznia 2027 r.</p></Karta>
   </div></>;
 }

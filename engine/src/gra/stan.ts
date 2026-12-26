@@ -16,7 +16,7 @@ export const WERSJA_STANU = 9;
 /** Zapis z poprzedniej wersji dostaje pola, których wtedy nie było. Nieznanych wersji nie rusza. */
 export function przeniesZapis(s: StanGry): void {
   if (s.wersja !== 8) return;
-  s.rozped ??= {}; s.boomy ??= []; s.boomyMinione ??= []; s.slady ??= [];
+  s.rozped ??= {}; s.boomy ??= []; s.boomyMinione ??= []; s.slady ??= []; s.relacjeMediow ??= {}; s.wiadomosci ??= [];
   s.wersja = 9;
 }
 export { CECHY, type Cecha } from './cechy.ts';
@@ -272,7 +272,7 @@ export type RodzajWyborow = Arena | 'glowa';
 export type RodzajKampanii = 'samorzad' | 'unia' | 'glowa';
 export interface PlanKampanii { temat: string | null; regiony: string[]; /** Rozpęd z wydarzeń kampanii, w logarytmie szans. */ impet: number; wyjazdy: Record<string, number> }
 export interface Kampania { data: string; od: number; partie: Record<string, PlanKampanii>; sondaze: { data: string; procent: Record<string, number> }[]; /** Karty, które już były. */ zdarzenia: string[]; nastepne: number; dziennik: { data: string; tekst: string }[] }
-export interface ListaWyniku { id: string; nazwa: string; skrot: string; czlonkowie: string[]; forma: 'komitet' | 'lista' | 'koalicja'; kolor: string; procent: number; mandaty: number | null; /** Partia -> mandaty z tej listy. */ podzial: Record<string, number> }
+export interface ListaWyniku { id: string; nazwa: string; skrot: string; czlonkowie: string[]; forma: 'komitet' | 'lista' | 'koalicja'; kolor: string; procent: number; mandaty: number | null; /** Partia -> mandaty z tej listy. */ podzial: Record<string, number>; /** Kandydat na urząd jednoosobowy. */ osoba?: { nazwa: string; plec: 'k' | 'm'; wiek: number } }
 /** Pełny wynik wyborów każdego rodzaju. Głosy są w kolejności list. */
 export interface WynikArchiwalny {
   id: string; rodzaj: RodzajWyborow; tura: 1 | 2 | null; tytul: string; data: string; frekwencja: number; listy: ListaWyniku[]; zwyciezca: string | null; opis: string;
@@ -285,7 +285,10 @@ export interface Boom { klucz: string; rodzaj: 'partia' | 'idea'; partia?: strin
 export interface ZmianaSladu { co: string; ile: number; jedn: string; /** 0: ani dobrze, ani źle. */ dobrze: -1 | 0 | 1 }
 /** Co się zmieniło po decyzji gracza; `sondaz`: średnia sondaży w tamtej chwili. */
 export interface SladDecyzji { tydzien: number; data: string; co: string; opis: string; zmiany: ZmianaSladu[]; sondaz: number }
+/** Wiadomość z prawdziwego zdarzenia w grze i to, jak pokazały ją redakcje. */
+export interface Wiadomosc { tekst: string; rodzaj: RodzajWpisu; partia?: string; ujecia: { medium: string; ton: -1 | 0 | 1; pasek: string; komentarz: string }[] }
 export interface StanGry {
+  /** redakcja -> partia -> stosunek od -100 do 100. */ relacjeMediow: Record<string, Record<string, number>>; wiadomosci: Wiadomosc[];
   rozped: Record<string, RozpedPartii>; boomy: Boom[]; boomyMinione: Boom[]; slady: SladDecyzji[];
   /** Kongresy i prawybory w partiach. */
   wyscigi: Record<string, Wyscig>; referenda: { trwa: Referendum | null; archiwum: ReferendumMinione[]; ostatnie: number }; spolki: SpolkiGry; organizacje: Record<string, OrganizacjaGry>;

@@ -54,9 +54,11 @@ export function tydzienRozpedu(w: Swiat, s: StanGry, sprawa: (x: Omit<Sprawa, 'd
   const partie = grajace(w, s);
   // Uwaga mediów jest ograniczona: liczy się prasa lepsza albo gorsza niż u innych
   const przecietny = partie.reduce((a, p) => a + (s.rozglos[p.id] ?? 0), 0) / Math.max(1, partie.length);
+  // Gdy wszyscy robią dużo, nikt się nie wyróżnia: przeciętna passa schodzi do zera
+  const przecietna = partie.reduce((a, p) => a + rozpedPartii(s, p.id).impet, 0) / Math.max(1, partie.length);
   for (const p of partie) {
     const r = rozpedPartii(s, p.id);
-    r.impet *= par.rozpedPamiec;
+    r.impet = (r.impet - 0.6 * przecietna) * par.rozpedPamiec;
     const g = (s.rozglos[p.id] ?? 0) - przecietny;
     pchnij(s, p.id, 3.2 * Math.tanh(g / 1.6), g > 0 ? 'Dobra prasa tygodnia' : 'Zła prasa tygodnia');
     pchnij(s, p.id, par.rozpedSzum * normalna(strumien(s.ziarno, `rozped/${s.tydzien}/${p.id}`)));

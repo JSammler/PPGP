@@ -1,0 +1,41 @@
+# Moje pomysły na dalsze wersje
+
+Lista autora kodu, nie obietnica. Kolejność w działach: od najlepszego stosunku efektu do pracy.
+
+## Media i oprawa
+1. **Debata telewizyjna jako widowisko.** Studio, zegar, riposty wybierane w kilka sekund gry i noty na żywo, w tej samej oprawie co noc wyborcza.
+2. **Noc wyborcza: rozmowy w studiu.** Między porcjami głosów prowadzący pyta lidera o koalicję, a odpowiedź działa na późniejsze rozmowy.
+3. **Własny kanał partii.** Partia buduje widownię w sieci. Dociera nią taniej, ale głównie do przekonanych.
+4. **Rzecznik jako osoba.** Ma styl, zalicza wpadki i może odejść do telewizji.
+5. **Archiwum wypowiedzi.** Redakcje wracają do obietnic gracza sprzed lat i pokazują sprzeczności.
+6. **Dźwięk.** Dżingiel wiadomości, gwar sali sejmowej i sztabu, z wyłącznikiem.
+
+## Małe partie
+7. **Jedna sprawa, jeden okręg.** Mała partia wybiera bastion i tam buduje pierwszy mandat.
+8. **Transfer posła jako fabuła.** Wątpliwości, rozmowy, cena i skutki dla obu klubów.
+9. **Rok próby po wybiciu.** Partia, która szybko urosła, dostaje falę karierowiczów. Kogo wpuścić?
+10. **Koalicja małych.** Wspólny klub albo koło kilku kół z rotacyjnym przewodnictwem.
+
+## Państwo
+11. **Komisja jako gra na punkty.** Przewodniczący ustala porządek i może przeczekać projekt.
+12. **Ustawa z autorem.** Wybór posła sprawozdawcy zmienia szanse i buduje jego nazwisko.
+13. **Skutki ustaw po latach.** Raport „co wyszło z reformy” z porównaniem do obietnic.
+14. **Kryzys konstytucyjny** o konkretny spór między prezydentem a rządem, z rolą sądów i ulicy.
+15. **Budżet jako suwaki** z natychmiastową reakcją grup i rynków.
+
+## Ludzie i partia
+16. **Następca.** Lider wychowuje zastępcę, a po oddaniu władzy gra toczy się nowym człowiekiem.
+17. **Przyjaźnie i urazy między politykami**, które przechodzą przez zmiany partii.
+18. **Sztab wyborczy z osobowościami**, które się kłócą i doradzają sprzecznie.
+
+## Wygoda i powtarzalność
+19. **Scenariusze startowe.** Rozłam w dużej partii, przyspieszone wybory, partia tuż po skandalu.
+20. **Osiągnięcia i kronika do udostępnienia.** Jedna plansza z historią partii po zakończeniu gry.
+21. **Porównanie „co by było”.** Powrót do ważnej decyzji i równoległy bieg wydarzeń.
+22. **Tryb szybkiej kadencji.** Tura trwa miesiąc, zostają tylko najważniejsze decyzje.
+23. **Samouczek w biurze.** Pierwsze trzy tygodnie prowadzi szefowa sztabu.
+
+## Silnik
+24. **Wieloletnia zmiana pokoleń** poglądów, a nie tylko wieku wyborców.
+25. **Przepływy wyborców między konkretnymi partiami** jako mapa po każdych wyborach.
+26. **Podziały elektoratu przez nową partię** z tego samego obozu, tak jak w 2015 r. Dziś nowa partia zabiera wszystkim po trochu.

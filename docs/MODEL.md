@@ -237,3 +237,10 @@ Siły w tej sekcji to ZAŁOŻENIA, chyba że napisano inaczej.
 - **Kryzysy**: w symulacjach średnio 4 na pięć lat. Wyborcy oceniają rząd za opanowanie.
 - **Dyplomacja**: szansa na podpis zależy od obozu, relacji i polaryzacji. Partyjny kandydat na ambasadora ma ją o 22 punkty procentowe mniejszą.
 - **Renoma**: urząd, dawne urzędy (słabną z czasem), przywództwo, charyzma, kompetencje, wiarygodność partii.
+
+## 15. Rozpęd i media (wersja 1.1)
+- `impet` (-100 do 100) rośnie i spada po wydarzeniach, wystąpieniach, głosowaniach i tekstach prasowych. Co tydzień zostaje 90%, a przeciętna partii schodzi do zera.
+- `baza` to część rozpędu, która zamieniła się w stały elektorat. Bez struktur znika szybciej.
+- Skutek w logarytmie szans: `wrazliwosc(u) · (rozpedSila · impet / 100 + baza)`, gdzie `wrazliwosc(u) = 0,42 + 0,66 · exp(-u / 0,14)`, a `u` to poparcie.
+- Wybicie albo zapaść partii i moda na ideę to serie pchnięć przez kilka miesięcy, a potem odpływ.
+- Stosunek redakcji zmienia ton tekstów i wywiadów, a przez nie rozpęd. Sam wraca do poziomu wynikającego z poglądów i pracy rzecznika.

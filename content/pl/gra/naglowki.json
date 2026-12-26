@@ -67,5 +67,33 @@
   "Dzień z partią {partia}",
   "{lider}: czego słucha w samochodzie",
   "{partia} i jej posłowie. Kto pracuje, kto milczy"
+ ],
+ "ujeciePrzychylne": [
+  "Redakcja nie kryje uznania.",
+  "Komentator stacji: „tak robi się politykę”.",
+  "W studiu ton pełen sympatii.",
+  "Prowadząca pyta gości głównie o to, skąd tak dobry pomysł.",
+  "Wydanie specjalne i ciepły portret lidera."
+ ],
+ "ujecieNeutralne": [
+  "Relacja bez komentarza.",
+  "W studiu po jednym gościu z każdej strony.",
+  "Redakcja przypomina fakty i kalendarz.",
+  "Reporter pyta przechodniów: zdania podzielone.",
+  "Krótka informacja między sportem a pogodą."
+ ],
+ "ujecieKrytyczne": [
+  "Redakcja pyta, kto za to zapłaci.",
+  "Komentator stacji: „to trzeba będzie odkręcać”.",
+  "W studiu trzech ekspertów i trzy różne zarzuty.",
+  "Czerwony pasek na dole ekranu nie schodzi od rana.",
+  "Prowadzący czyta archiwalne wypowiedzi. Długo."
+ ],
+ "pasek": [
+  "Pilne",
+  "Z ostatniej chwili",
+  "Tylko u nas",
+  "Na żywo",
+  "Temat dnia"
  ]
 }

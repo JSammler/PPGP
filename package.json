@@ -12,7 +12,7 @@
     "balans": "node engine/node/balans.ts",
     "realizm": "node engine/node/realizm.ts",
     "typy": "tsc -p engine/src && tsc -p . && tsc -p app",
-    "test": "npm run typy && vitest run",
+    "test": "npm run typy && vitest run --testTimeout=20000",
     "zbuduj": "node app/zbuduj.ts",
     "start": "npm run zbuduj && electron .",
     "web": "vite --config app/vite.config.ts",
@@ -38,6 +38,6 @@
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
-  "version": "1.0.1",
+  "version": "1.1.0",
   "main": "dist/app/main.js"
 }

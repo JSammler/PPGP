@@ -818,5 +818,470 @@
     ]
    }
   }
+ },
+ {
+  "id": "zbiorka_sieciowa",
+  "nazwa": "Zbiórka w internecie",
+  "opis": "Krótki film, jeden cel i licznik na żywo. Im większy rozpęd, tym lepiej działa.",
+  "koszt": 4000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "medialnosc",
+  "odstep": 7,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.8,
+   "kampania": 0.6
+  },
+  "wyniki": {
+   "szansa": 0.7,
+   "udany": {
+    "opis": "Licznik kręcił się do północy. Najczęstsza wpłata: 20 zł.",
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 120000
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 2.0
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Film obejrzeli głównie sami działacze.",
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 25000
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1.0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "kawiarnia_obywatelska",
+  "nazwa": "Kawiarnia obywatelska",
+  "opis": "Stolik, termos i pytanie: „Co byś zmienił w tym mieście?”. Tanio i blisko ludzi.",
+  "koszt": 3000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "negocjacje",
+  "odstep": 2,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.7,
+   "kampania": 0.6
+  },
+  "wyniki": {
+   "szansa": 0.8,
+   "udany": {
+    "opis": "Pięćdziesiąt rozmów i dwanaście nowych numerów telefonu.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 2.0
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.0
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Padało. Kawę wypili wolontariusze.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "petycja",
+  "nazwa": "Petycja w jednej sprawie",
+  "opis": "Jeden konkret, jedna strona i zbieranie podpisów w sieci i na ulicy.",
+  "koszt": 9000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 6,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.7,
+   "kampania": 0.7
+  },
+  "wyniki": {
+   "szansa": 0.7,
+   "udany": {
+    "opis": "Osiemdziesiąt tysięcy podpisów. Teraz wszyscy pytają o tę sprawę.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 5.0
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.0
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2.5
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Trzy tysiące podpisów, w tym dwóch Batmanów.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1.0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "transmisja_z_sejmu",
+  "nazwa": "Sejm bez cenzury",
+  "opis": "Posłowie tłumaczą na żywo, nad czym właśnie głosują i dlaczego.",
+  "koszt": 2000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "medialnosc",
+  "odstep": 3,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.7,
+   "kampania": 0.7
+  },
+  "wyniki": {
+   "szansa": 0.72,
+   "udany": {
+    "opis": "Czterdzieści tysięcy ludzi oglądało czytanie poprawek. Dobrowolnie.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4.0
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.0
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.5
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Zerwało połączenie w chwili głosowania.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -0.5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "akcja_uliczna",
+  "nazwa": "Happening na ulicy",
+  "opis": "Kartonowa ściana, wielki rachunek albo krasnal z transparentem. Byle było na co patrzeć.",
+  "koszt": 12000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 4,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.6,
+   "kampania": 0.8
+  },
+  "wyniki": {
+   "szansa": 0.62,
+   "udany": {
+    "opis": "Zdjęcie trafia do wieczornych serwisów.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 6.0
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 3.0
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Straż miejska przyszła przed kamerami.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -2.0
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "sniadanie_prasowe",
+  "nazwa": "Śniadanie z dziennikarzami",
+  "opis": "Dwie godziny bez kamer. Można tłumaczyć tło i słuchać plotek.",
+  "koszt": 5000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "medialnosc",
+  "odstep": 4,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.6,
+   "kampania": 0.6
+  },
+  "wyniki": {
+   "szansa": 0.75,
+   "udany": {
+    "opis": "Następnego dnia trzy redakcje piszą o Waszym projekcie.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4.0
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.5
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.5
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Zacytowano głównie uwagę o jajecznicy.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "trasa_autobusem",
+  "nazwa": "Autobus partyjny",
+  "opis": "Stary autobus, nowe malowanie i dziesięć miast w tydzień.",
+  "koszt": 220000,
+  "dni": 3,
+  "sztab": 2,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 12,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.3,
+   "kampania": 0.9
+  },
+  "wyniki": {
+   "szansa": 0.72,
+   "udany": {
+    "opis": "Na każdym przystanku ktoś macha. W ósmym mieście machają wszyscy.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 9.0
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 1.2
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 4.0
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.02
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Autobus zepsuł się pod Kutnem. Zdjęcia były ładne.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 1.0
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2.0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "raport_ekspercki",
+  "nazwa": "Raport ekspertów partii",
+  "opis": "Sześćdziesiąt stron, jedna tabela, o której będą mówić.",
+  "koszt": 55000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 10,
+  "grupa": "program",
+  "chec": {
+   "zwykla": 0.5,
+   "kampania": 0.3
+  },
+  "wyniki": {
+   "szansa": 0.7,
+   "udany": {
+    "opis": "Tabela ze strony 34 trafia do trzech programów publicystycznych.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3.0
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Na stronie 34 jest błąd. Znaleźli go wszyscy.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -2.0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "szkolenie_mediow",
+  "nazwa": "Trening przed kamerą",
+  "opis": "Reporter na niby, pytania na serio. Partia uczy się mówić krótko.",
+  "koszt": 18000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": null,
+  "odstep": 9,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.4,
+   "kampania": 0.3
+  },
+  "wyniki": {
+   "szansa": 0.85,
+   "udany": {
+    "opis": "Po trzeciej próbie wszyscy mieszczą się w dwudziestu sekundach.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 2.0
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Najlepiej wypadł kierowca.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ]
+   }
+  }
  }
 ]

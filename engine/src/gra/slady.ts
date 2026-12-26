@@ -33,6 +33,10 @@ export function zmianyPoDecyzji(w: Swiat, przed: StanGry, po: StanGry): ZmianaSl
   }
   for (const p of po.partie) if (p.id !== id && p.wycofana === undefined) dodaj(`Relacje: ${p.skrot}`, (b.relacje[p.id] ?? 0) - (a.relacje[p.id] ?? 0), 0, '', 1, 1);
   for (const f of b.frakcje) { const x = a.frakcje.find((y) => y.id === f.id); if (x) dodaj(`Frakcja: ${w.t.frakcje.find((y) => y.id === f.id)?.nazwa ?? f.id}`, f.zadowolenie - x.zadowolenie, 0, 'pkt', 1, 1); }
+  // Briefing rusza wszystkie redakcje naraz: wtedy podajemy średnią, a nie kilkanaście pozycji
+  const media = w.t.media.map((m) => ({ m, x: (po.relacjeMediow[m.id]?.[id] ?? 0) - (przed.relacjeMediow[m.id]?.[id] ?? 0) })).filter((q) => Math.abs(q.x) >= 0.5);
+  if (media.length > 1 && media.every((q) => Math.sign(q.x) === Math.sign(media[0]!.x))) dodaj('Redakcje średnio', media.reduce((q, y) => q + y.x, 0) / w.t.media.length, 0, 'pkt');
+  else for (const { m, x } of media.sort((q, y) => Math.abs(y.x) - Math.abs(q.x)).slice(0, 2)) dodaj(m.nazwa, x, 0, 'pkt', 1, 1);
   return l.slice(0, 12);
 }
 export function zapiszSlad(w: Swiat, s: StanGry, co: string, opis: string, zmiany: ZmianaSladu[]): void {

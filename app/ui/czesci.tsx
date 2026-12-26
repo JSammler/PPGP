@@ -1,14 +1,14 @@
 /** Małe wspólne elementy. */
 import { Component, createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { Slowniki, Widok, Wskazowka } from '../../engine/src/index.ts';
+import type { Slowniki, Widok, Wskazowka, ZmianaSladu } from '../../engine/src/index.ts';
 import type { Metoda, Argument, Wynik } from '../wspolne/sesja.ts';
 import { wolaj } from './klient.ts';
 import { ZNAK } from './format.ts';
 
 export type Ekran = 'pulpit' | 'dzialania' | 'partia' | 'mapa' | 'sondaze' | 'spoleczenstwo' | 'partie' | 'wybory' | 'parlament' | 'rzad' | 'sady' | 'samorzad' | 'unia' | 'organizacje' | 'ustroj' | 'ludzie' | 'media' | 'kronika' | 'pomoc';
-export type Rozkaz = Extract<Metoda, 'przyjmijRady' | 'automat' | 'zglosPoprawke' | 'targujPoprawke' | 'wniesReferendum' | 'stanowiskoReferendum' | 'kampaniaReferendum' | 'kongres' | 'ruchWyscigu' | 'zadajPytanie' | 'obrona' | 'dokonczPrzesluchanie' | 'obsadzSpolke' | 'politykaSpolek' | 'kontrolaSpolki' | 'spotkanieOrg' | 'ambasador' | 'naborDyplomatow' | 'wizyta' | 'akt' | 'prosbaOPodpis' | 'zglosTK' | 'frakcja' | 'zaplecze' | 'glosujUE' | 'stanowiskoUE' | 'negocjujUE' | 'ustepstwoUE' | 'sprawozdanieUE' | 'stanowiskoPE' | 'grupaPE' | 'zaprosPE' | 'zalozPE' | 'sciagnijUE' | 'lokomotywa' | 'kampaniaUE' | 'warunki' | 'przyjmijWarunki' | 'zakonczRozmowy' | 'temat' | 'regionyKampanii' | 'wyjazd' | 'kandydatGlowy' | 'prawybory' | 'podpisyGlowy' | 'kampaniaGlowy' | 'poparcieGlowy' | 'wieczorObejrzany' | 'podzialUE' | 'glosujTeraz' | 'stanowiskoSali' | 'wystap' | 'expose' | 'zlozBudzet' | 'opieka' | 'kierunekSamorzadu' | 'kandydatSamorzadu' | 'odwolanieSamorzadu' | 'kampaniaSamorzadowa' | 'bezKoalicji' | 'wojewoda' | 'zarzad' | 'szefKlubu' | 'probaDebaty' | 'inicjatywa' | 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program' | 'sprawa' | 'plan' | 'projekt' | 'stanowisko' | 'dyscyplina' | 'przekonaj' | 'tempo' | 'wycofaj' | 'skargaTK' | 'prosbaTK' | 'audyt' | 'zapros' | 'doStolu' | 'przyjmijZadania' | 'negocjujRzad' | 'odpowiedzRzad' | 'wotum' | 'nieufnosc' | 'odwolajMinistra' | 'minister' | 'priorytet' | 'rzadowe' | 'marszalek' | 'sledcza' | 'przemow'>;
+export type Rozkaz = Extract<Metoda, 'ruchMedialny' | 'przyjmijRady' | 'automat' | 'zglosPoprawke' | 'targujPoprawke' | 'wniesReferendum' | 'stanowiskoReferendum' | 'kampaniaReferendum' | 'kongres' | 'ruchWyscigu' | 'zadajPytanie' | 'obrona' | 'dokonczPrzesluchanie' | 'obsadzSpolke' | 'politykaSpolek' | 'kontrolaSpolki' | 'spotkanieOrg' | 'ambasador' | 'naborDyplomatow' | 'wizyta' | 'akt' | 'prosbaOPodpis' | 'zglosTK' | 'frakcja' | 'zaplecze' | 'glosujUE' | 'stanowiskoUE' | 'negocjujUE' | 'ustepstwoUE' | 'sprawozdanieUE' | 'stanowiskoPE' | 'grupaPE' | 'zaprosPE' | 'zalozPE' | 'sciagnijUE' | 'lokomotywa' | 'kampaniaUE' | 'warunki' | 'przyjmijWarunki' | 'zakonczRozmowy' | 'temat' | 'regionyKampanii' | 'wyjazd' | 'kandydatGlowy' | 'prawybory' | 'podpisyGlowy' | 'kampaniaGlowy' | 'poparcieGlowy' | 'wieczorObejrzany' | 'podzialUE' | 'glosujTeraz' | 'stanowiskoSali' | 'wystap' | 'expose' | 'zlozBudzet' | 'opieka' | 'kierunekSamorzadu' | 'kandydatSamorzadu' | 'odwolanieSamorzadu' | 'kampaniaSamorzadowa' | 'bezKoalicji' | 'wojewoda' | 'zarzad' | 'szefKlubu' | 'probaDebaty' | 'inicjatywa' | 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program' | 'sprawa' | 'plan' | 'projekt' | 'stanowisko' | 'dyscyplina' | 'przekonaj' | 'tempo' | 'wycofaj' | 'skargaTK' | 'prosbaTK' | 'audyt' | 'zapros' | 'doStolu' | 'przyjmijZadania' | 'negocjujRzad' | 'odpowiedzRzad' | 'wotum' | 'nieufnosc' | 'odwolajMinistra' | 'minister' | 'priorytet' | 'rzadowe' | 'marszalek' | 'sledcza' | 'przemow'>;
 export interface Powod { tekst: string; za: boolean }
-export interface Odp { ok: boolean; tekst: string; powody?: Powod[]; /** Głosowania, które właśnie się odbyły. */ nowe?: { id: number; ludzie: boolean }[] }
+export interface Odp { ok: boolean; tekst: string; powody?: Powod[]; /** Głosowania, które właśnie się odbyły. */ nowe?: { id: number; ludzie: boolean }[]; /** Policzone skutki. */ zmiany?: ZmianaSladu[] }
 export interface Kontekst {
   v: Widok; sl: Slowniki; idz: (e: Ekran) => void; zajete: boolean;
   /** Wykonuje rozkaz gracza, odświeża widok i pokazuje odpowiedź. */
@@ -20,7 +20,7 @@ export interface Kontekst {
   /** Otwiera życiorys. */
   osoba: (id: string) => void;
   /** Odpowiedzi na decyzje podjęte w tej turze. */
-  decyzje: { tytul: string; wybor: string; opis: string }[];
+  decyzje: { tytul: string; wybor: string; opis: string; zmiany: ZmianaSladu[] }[];
 }
 export const Gra = createContext<Kontekst | null>(null);
 export const uzyjGry = (): Kontekst => useContext(Gra)!;

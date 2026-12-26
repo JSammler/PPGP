@@ -1,4 +1,6 @@
-# Balans gry (wersja 1.0)
+# Balans gry
+
+> Tabele niżej dotyczą wersji 1.0. Wersję 1.1 sprawdzono tylko na 16 pełnych grach: powyżej 10% choć przez kwartał wchodzą Lewica (62%), KKP (44%), Razem (25%), Rozwój Plus (13%) i PSL (6%). Powyżej 20%: Lewica w 1 grze na 16. Pełny pomiar na 200 grach jest do powtórzenia.
 
 **ZMIERZONE w symulacjach gry**, nie w rzeczywistości: 204 pełne gry po 270 tygodni (nieco ponad 5 lat), grane bez człowieka. Każdą z dziewięciu partii prowadził sztab gracza, a w sprawach padała odpowiedź domyślna. Plan zakładał tysiąc gier; gracz zdecydował o wydaniu wersji po 204. Żadna gra nie przerwała się błędem.
 
@@ -6,6 +8,18 @@ Powtórzenie pomiaru:
 ```bash
 npm run balans -- --gier 200
 ```
+
+## Nowa partia od zera (wersja 1.1)
+Zgłoszenie gracza: 3 lata partią PPPP, zwykle 1,5%, najwyżej 3%, w kasie ok. 500 tys. zł. Zmierzone prostym programem: 4 programy partii, po 3 lata, raz z aktywnym liderem, raz biernie.
+
+| Program | Szczyt, aktywnie | Szczyt, biernie | Kasa aktywnej partii co pół roku, tys. zł |
+|---|---|---|---|
+| socjaldemokracja | 9,7% | 3,7% | 206-1712 |
+| liberalizm | 4,4% | 1,5% | 618-1489 |
+| socjalliberalizm | 9,5% (25 mandatów) | 4,0% | 1955-4179 |
+| liberalizm konserwatywny | 5,8% | 2,3% | 380-1580 |
+
+Aktywna gra ponad dwukrotnie podnosi szczyt. Szczyt nie jest stałym poziomem: na koniec te partie miały 1-4%.
 
 ## Wyniki
 | Co | Przed strojeniem (36 gier) | Wersja 1.0 (204 gry) |

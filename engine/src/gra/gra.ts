@@ -70,7 +70,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
     });
   }
   const s: StanGry = {
-    rozped: {}, boomy: [], boomyMinione: [], slady: [], unia: pustaUnia(),
+    rozped: {}, boomy: [], boomyMinione: [], slady: [], relacjeMediow: {}, wiadomosci: [], unia: pustaUnia(),
     samorzad: { naListy: [], doGlowy: null, dogrywki: [], koniec: '', data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {} },
     wersja: WERSJA_STANU, ziarno, data: t.kraj.start, tydzien: 0, dzien: 0, gracz: start.rodzaj === 'istniejaca' ? start.partia : ID_NOWEJ, tytulStartu: start.rodzaj, partie,
     nastroje: nastrojeStartowe(m, t.kraj.rzad, m.partie.map((p) => branza[p]!), t.kraj.listy), branza,
