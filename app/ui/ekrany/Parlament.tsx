@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Glos, WidokParlamentu } from '../../../engine/src/index.ts';
 import { Czlowiek, Info, Karta, Kropka, Stan, uzyjDanych, uzyjGry, uzyjPartii, Zakladki } from '../czesci.tsx';
 import { dataDluga, dataKrotka, dziesiate, ETAP, GLOS, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
 import { SalaObrad } from '../sala.tsx';
 import { KtoRzadzi, NaPosiedzeniu } from '../panstwo.tsx';
 import { Mownica } from './Mownica.tsx';
+import { Poprawki } from './Poprawki.tsx';
+import { Sledcza } from './Sledcza.tsx';
 
 type Druk = WidokParlamentu['druki'][number];
 type Glosowanie = Druk['glosowania'][number];
@@ -40,6 +42,13 @@ export function Droga({ d }: { d: Druk }) {
     {d.przebieg.length > 0 && <details open={d.przebieg.length <= 3}><summary>Przebieg prac ({d.przebieg.length})</summary><ul className="przebieg">{d.przebieg.map((x, i) => <li key={i}><time>{dataKrotka(x.data)}</time><b>{NAZWA_KROKU[x.krok] ?? x.krok}</b><span className={x.dobrze === undefined ? '' : x.dobrze ? 'dobrze' : 'zle'}>{x.dobrze === undefined ? '' : x.dobrze ? '✓ ' : '✕ '}{x.tekst}</span></li>)}</ul></details>}
   </div>;
 }
+/** Zawartość zwiniętej sekcji liczy się dopiero po jej otwarciu. */
+function Leniwe({ children }: { children: () => ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [otwarte, ustaw] = useState(false);
+  useEffect(() => { const d = ref.current?.closest('details'); if (!d) return; const f = (): void => { if (d.open) ustaw(true); }; f(); d.addEventListener('toggle', f); return () => d.removeEventListener('toggle', f); }, []);
+  return <div ref={ref}>{otwarte && children()}</div>;
+}
 const SPOSOBY = [['rozmowa', 'Przekonaj'], ['przysluga', 'Przysługa za przysługę'], ['lagodniej', 'Złagodź projekt']] as const;
 
 /** Rozmowy z klubem o jednym głosowaniu: można prosić o poparcie albo o głos przeciw. */
@@ -65,10 +74,11 @@ function Projekt({ d }: { d: Druk }) {
         <span className="drobne">{x.powody.map((p) => `${p.za ? '+' : '−'} ${p.tekst}`).join(' · ') || 'Brak wyraźnego zdania'}</span>
         {x.partia !== v.gracz && !d.rozmowy.includes(x.partia) && glosujemy && <Kuluary druk={d.id} klub={x.partia} glos={x.glos} nasz={d.moj} zlagodz={d.moj && d.rodzaj === 'program' && d.skala === 1} />}</li>)}</ul>
       <p className="drobne">Każda rozmowa zajmuje dzień lidera. Z jednym klubem można rozmawiać o projekcie tylko raz.</p></details>
+    {d.rodzaj === 'program' && (d.etap === 'komisja' || d.wnioski.length > 0) && <details><summary>Poprawki{d.wnioski.length ? ` (${d.wnioski.length})` : ''}</summary><Leniwe>{() => <Poprawki druk={d.id} />}</Leniwe></details>}
     <Droga d={d} />
     {d.glosowania.length > 0 && <div>{d.glosowania.map((g) => <WynikGlosowania key={g.id} g={g} />)}</div>}
     <div className="wiersz odstep">
-      {moj && glosujemy && !d.moj && <label>Nasz klub <select value={d.moje ?? ''} disabled={zajete} onChange={(e) => void rob('stanowisko', { druk: d.id, glos: (e.target.value || null) as Glos | 'wolne' | null })}><option value="">według linii{d.moje ? '' : ` (${GLOS[moj.glos]})`}</option>{(['za', 'przeciw', 'wstrzymuje', 'wolne'] as const).map((g) => <option key={g} value={g}>{GLOS[g]}</option>)}</select></label>}
+      {moj && glosujemy && !d.moj && <label>Nasz klub <select value={d.moje ?? ''} disabled={zajete} onChange={(e) => void rob('stanowisko', { druk: d.id, glos: (e.target.value || null) as Glos | 'wolne' | null })}><option value="">jak radzi szef klubu{d.moje ? '' : ` (${GLOS[moj.glos]})`}</option>{(['za', 'przeciw', 'wstrzymuje', 'wolne'] as const).map((g) => <option key={g} value={g}>{GLOS[g]}</option>)}</select></label>}
       {d.tempo && <><button type="button" disabled={zajete} onClick={() => void rob('tempo', { druk: d.id, szybciej: true })}>Przyspiesz prace</button><button type="button" disabled={zajete} onClick={() => void rob('tempo', { druk: d.id, szybciej: false })}>Do zamrażarki</button></>}
       {d.moj && ['podpisy', 'komisja'].includes(d.etap) && <button type="button" className="zly" disabled={zajete} onClick={() => void rob('wycofaj', { druk: d.id })}>Wycofaj projekt</button>}
     </div>
@@ -113,7 +123,7 @@ function Izby({ p }: { p: WidokParlamentu }) {
     <div className="dwie">
       <Karta tytul="Dyscyplina w klubie" dodatek={<Info>Posłowie mają własne poglądy i lojalność. Ostra dyscyplina zmniejsza liczbę buntów, ale zniechęca ludzi. Zniechęceni odchodzą do innych klubów.</Info>}><div className="wiersz" role="group" aria-label="Dyscyplina">{(['Swoboda', 'Zwykła', 'Ostra'] as const).map((n, i) => <button key={n} type="button" aria-pressed={p.dyscyplina === i} disabled={zajete} onClick={() => void rob('dyscyplina', { poziom: i as 0 | 1 | 2 })}>{n}</button>)}</div></Karta>
       <Karta tytul="Zmiana marszałka"><form className="wiersz" onSubmit={(e) => { e.preventDefault(); void rob('marszalek', { kandydat }); }}><label>Kandydat z klubu <select value={kandydat} onChange={(e) => ustawKandydata(e.target.value)}><option value="" disabled>Wybierz…</option>{kluby.map((k) => <option key={k.partia} value={k.partia}>{partia(k.partia)?.nazwa}</option>)}</select></label><button type="submit" disabled={zajete || !kandydat}>Złóż wniosek</button></form></Karta>
-      <Karta tytul="Komisja śledcza">{p.sledcza ? <><p>Pracuje komisja: {p.sledcza.problem.toLowerCase()}. Bada decyzje partii {partia(p.sledcza.cel)?.nazwa}.{p.sledcza.przewodniczy ? ' Przewodniczy ' : ''}{p.sledcza.przewodniczy && <Czlowiek {...p.sledcza.przewodniczy} />}</p><p className="drobne">Raport za {ile(Math.max(0, p.sledcza.tygodni), TYGODNIE)}.</p></>
+      <Karta tytul="Komisja śledcza">{p.sledcza ? <><p>Pracuje komisja: {p.sledcza.problem.toLowerCase()}. Bada decyzje partii {partia(p.sledcza.cel)?.nazwa}.{p.sledcza.przewodniczy ? ' Przewodniczy ' : ''}{p.sledcza.przewodniczy && <Czlowiek {...p.sledcza.przewodniczy} />}</p><p className="drobne">Raport za {ile(Math.max(0, p.sledcza.tygodni), TYGODNIE)}. Przesłuchania są w zakładce „Komisja śledcza”.</p></>
         : <form className="wiersz" onSubmit={(e) => { e.preventDefault(); void rob('sledcza', { cel, problem }); }}><label>Czyje decyzje <select value={cel} onChange={(e) => ustawCel(e.target.value)}><option value="" disabled>Wybierz…</option>{v.partie.filter((x) => x.id !== v.gracz && !x.zbiorcza && x.wycofana === null).map((x) => <option key={x.id} value={x.id}>{x.nazwa}</option>)}</select></label><label>Temat <select value={problem} onChange={(e) => ustawProblem(e.target.value)}><option value="" disabled>Wybierz…</option>{sl.problemy.map((x) => <option key={x.id} value={x.id}>{x.nazwa}</option>)}</select></label><button type="submit" disabled={zajete || !cel || !problem}>Złóż wniosek</button></form>}</Karta>
       <Karta tytul="Wcześniejsze wybory"><p>Sejm może skrócić swoją kadencję. Partie głosują za, gdy sondaże dają im więcej, niż mają teraz.</p><button type="button" disabled={zajete} onClick={() => void rob('rzadowe', { co: 'skrocenie' })}>Złóż wniosek o skrócenie kadencji</button></Karta>
     </div></>;
@@ -140,11 +150,12 @@ export function Parlament() {
   const koniec = p.druki.filter((d) => !d.trwa);
   return <><h1>Sejm i Senat</h1>
     <p className="wstep">{p.kadencja}. kadencja, do {dataDluga(p.koniec)}. {v.mandatyKlubow[v.gracz] ? `Wasz klub ma ${ile(v.mandatyKlubow[v.gracz]!, MANDATY)}.` : 'Nie macie nikogo w Sejmie. Możecie zbierać podpisy pod projektami obywatelskimi.'}</p>
-    <Zakladki lista={[['sala', 'Sala i głosowania'], ['mownica', 'Mównica'], ['obrady', `Projekty w toku (${p.druki.filter((d) => d.trwa).length})`], ['nowy', 'Złóż projekt'], ['glosowania', 'Zakończone'], ['kluby', 'Kluby i koła'], ['izby', 'Izby, marszałkowie, komisje']]} wybrana={z} wybierz={ustawZ} />
+    <Zakladki lista={[['sala', 'Sala i głosowania'], ['mownica', 'Mównica'], ['obrady', `Projekty w toku (${p.druki.filter((d) => d.trwa).length})`], ['nowy', 'Złóż projekt'], ['glosowania', 'Zakończone'], ['kluby', 'Kluby i koła'], ...(p.sledcza ? [['sledcza', 'Komisja śledcza'] as const] : []), ['izby', 'Izby, marszałkowie, komisje']]} wybrana={z} wybierz={ustawZ} />
     {z === 'obrady' && <><div className="filtry"><label>Czyje projekty<select value={kto} onChange={(e) => ustawKto(e.target.value)}><option value="">wszystkie</option><option value="moje">nasze</option>{[...new Set(p.druki.filter((d) => d.trwa && !d.moj).map((d) => d.kto))].map((x) => <option key={x} value={x}>{partia(x)?.nazwa}</option>)}</select></label></div>
       {toczace.length ? <div className="dwie">{toczace.map((d) => <Projekt key={d.id} d={d} />)}</div> : <p className="drobne">Żaden taki projekt nie jest teraz w toku.</p>}</>}
     {z === 'sala' && <><NaPosiedzeniu /><SalaObrad p={p} /></>}
     {z === 'mownica' && <Mownica />}
+    {z === 'sledcza' && <Sledcza />}
     {z === 'kluby' && <Kluby p={p} />}
     {z === 'nowy' && <NowyProjekt />}
     {z === 'glosowania' && <div className="dwie"><Karta tytul="Zakończone projekty">{koniec.length ? <ul className="programy">{koniec.map((d) => <li key={d.id}><b><Kropka kolor={partia(d.kto)?.kolor ?? '#888'} />{d.nazwa}</b><small>Druk {d.id} · {ETAP[d.etap]}{d.referendum ? ` · referendum: ${dziesiate(d.referendum.tak)}% za, frekwencja ${dziesiate(d.referendum.frekwencja)}%` : ''}</small>{d.glosowania.map((g) => <WynikGlosowania key={g.id} g={g} />)}</li>)}</ul> : <p className="drobne">Żaden projekt nie zakończył jeszcze drogi.</p>}</Karta>

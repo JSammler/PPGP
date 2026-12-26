@@ -6,6 +6,7 @@ import { dataDluga, GLOS } from '../format.ts';
 import { wolaj } from '../klient.ts';
 import { Lawy, tempo } from '../sala.tsx';
 import { Kuluary } from './Parlament.tsx';
+import { Odprawa } from './Odprawa.tsx';
 import { Glosy, WynikGlosowania } from './Parlament.tsx';
 
 type Punkt = WidokPosiedzenia[number];
@@ -80,7 +81,7 @@ function Debata({ p, glosuj }: { p: Punkt; glosuj: () => void }) {
     </Karta></div>
     <div>
       <Karta tytul="Decyzja klubu">
-        {moj ? <><div className="wiersz" role="group" aria-label="Jak głosuje nasz klub">{([['za', 'Za'], ['przeciw', 'Przeciw'], ['wstrzymuje', 'Wstrzymać się'], ['wolne', 'Każdy po swojemu'], [null, `Według linii (${GLOS[moj.glos]})`]] as const).map(([g, n]) => <button key={n} type="button" aria-pressed={p.moje === g} disabled={zajete || (p.nasz && g !== null && g !== 'za')} onClick={() => void rob('stanowiskoSali', { klucz: p.stanowiskoKlucz, glos: g as Glos | 'wolne' | null })}>{n}</button>)}</div>
+        {moj ? <><div className="wiersz" role="group" aria-label="Jak głosuje nasz klub">{([['za', 'Za'], ['przeciw', 'Przeciw'], ['wstrzymuje', 'Wstrzymać się'], ['wolne', 'Każdy po swojemu'], [null, p.moje === null ? `Jak radzi szef klubu (${GLOS[moj.glos]})` : 'Jak radzi szef klubu']] as const).map(([g, n]) => <button key={n} type="button" aria-pressed={p.moje === g} disabled={zajete || (p.nasz && g !== null && g !== 'za')} onClick={() => void rob('stanowiskoSali', { klucz: p.stanowiskoKlucz, glos: g as Glos | 'wolne' | null })}>{n}</button>)}</div>
           {p.mowy.map((m, i) => <p key={i} className="wyroznione odstep">{m.opis}</p>)}
           {p.mowa === null ? <div className="wiersz odstep"><label>Głos z mównicy <select value={ton} onChange={(e) => ustawTon(e.target.value)}>{sl.wystapienia.tony.map((t) => <option key={t.id} value={t.id}>{t.nazwa}</option>)}</select></label><button type="button" disabled={zajete} onClick={() => void rob('wystap', { okazja: 'debata', ton, druk: p.druk! })}>Zabierz głos</button><Info>{sl.wystapienia.tony.map((t) => `${t.nazwa}: ${t.opis}`).join(' ')} Dobre wystąpienie może zmienić zdanie klubu, który się waha.</Info></div> : p.druk !== null && !p.mowy.length && <p className="drobne">{p.mowa}</p>}</> : <p className="drobne">Nie macie w tej izbie nikogo, więc możecie tylko patrzeć.</p>}
         <p className="przyciski"><button type="button" className="glowny duzy" disabled={zajete || (p.tworze && !p.expose)} onClick={glosuj}>Rozpocznij głosowanie</button></p>
@@ -91,6 +92,8 @@ function Debata({ p, glosuj }: { p: Punkt; glosuj: () => void }) {
     </div></div>;
 }
 
+/** Tydzień, w którym odprawa już się odbyła. */
+let odprawiony = '';
 export function Posiedzenie({ relacje, zamknij, koniec }: { relacje: number[]; zamknij: () => void; /** Gdy sala otworzyła się przy końcu tygodnia. */ koniec: (() => void) | null }) {
   const { v, rob, zajete } = uzyjGry();
   const [kolejka, ustawKolejke] = useState(relacje);
@@ -99,6 +102,9 @@ export function Posiedzenie({ relacje, zamknij, koniec }: { relacje: number[]; z
   const punkty = uzyjDanych('posiedzenie');
   const tylkoRelacja = relacje.length > 0;
   const p = punkty?.find((x) => x.klucz === wybrany) ?? punkty?.[0];
+  const [odprawa, ustawOdprawe] = useState(odprawiony !== `${v.ziarno}/${v.tydzien}`);
+  const poOdprawie = (): void => { odprawiony = `${v.ziarno}/${v.tydzien}`; ustawOdprawe(false); };
+  const naOdprawie = odprawa && !tylkoRelacja && !kolejka.length && !!punkty?.some((x) => x.stanowiska.some((y) => y.partia === v.gracz));
   const dalej = (): void => { const reszta = kolejka.slice(1); ustawKolejke(reszta); ustawObejrzane((x) => x + 1); if (!reszta.length && tylkoRelacja) zamknij(); };
   const glosuj = async (): Promise<void> => {
     if (!p) return;
@@ -108,11 +114,12 @@ export function Posiedzenie({ relacje, zamknij, koniec }: { relacje: number[]; z
   };
   useEffect(() => { const f = (e: KeyboardEvent): void => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { e.stopImmediatePropagation(); zamknij(); } }; window.addEventListener('keydown', f, true); return () => window.removeEventListener('keydown', f, true); }, [zamknij]);
   return <main className="wieczor posiedzenie">
-    <header><div><p className="drobne">{dataDluga(v.data)} · {v.kadencja}. kadencja</p><h1>{kolejka.length ? 'Głosowanie na żywo' : 'Posiedzenie'}</h1></div>
+    <header><div><p className="drobne">{dataDluga(v.data)} · {v.kadencja}. kadencja</p><h1>{kolejka.length ? 'Głosowanie na żywo' : naOdprawie ? 'Przed posiedzeniem' : 'Posiedzenie'}</h1></div>
       <div className="wiersz">{!tylkoRelacja && koniec && <button type="button" className={punkty?.length ? '' : 'glowny'} disabled={zajete || kolejka.length > 0} onClick={koniec}>{punkty?.length ? 'Zostaw resztę klubowi i zakończ tydzień' : 'Zakończ posiedzenie i tydzień'}</button>}<button type="button" className="cichy" onClick={zamknij}>{tylkoRelacja ? 'Pomiń relacje' : 'Wyjdź z sali'}</button></div></header>
     {kolejka.length ? <Relacja key={kolejka[0]} id={kolejka[0]!} dalej={dalej} ostatnia={kolejka.length === 1} />
       : !punkty ? <p aria-busy>Posłowie zajmują miejsca…</p>
+      : naOdprawie ? <Odprawa dalej={poOdprawie} />
       : !p ? <Karta tytul="Porządek obrad wyczerpany"><p>{obejrzane ? 'Wszystkie głosowania tego tygodnia już się odbyły.' : 'W tym tygodniu nie ma głosowań. Projekty dojrzewają w komisjach.'}</p></Karta>
-      : <><nav className="porzadek" aria-label="Porządek obrad"><b>Porządek obrad</b>{punkty.map((x) => <button key={x.klucz} type="button" aria-pressed={x.klucz === p.klucz} onClick={() => ustawWybrany(x.klucz)}>{x.wazny && <em aria-label="ważne">!</em>}{x.tytul}<small>{x.komisjaNazwa ? 'komisja' : x.izba ? 'Senat' : 'Sejm'}</small></button>)}</nav><Debata key={`${p.klucz}/${p.faza}`} p={p} glosuj={() => void glosuj()} /></>}
+      : <><nav className="porzadek" aria-label="Porządek obrad"><b>Porządek obrad</b><button type="button" className="cichy" onClick={() => ustawOdprawe(true)}>Wróć do odprawy</button>{punkty.map((x) => <button key={x.klucz} type="button" aria-pressed={x.klucz === p.klucz} onClick={() => ustawWybrany(x.klucz)}>{x.wazny && <em aria-label="ważne">!</em>}{x.tytul}<small>{x.komisjaNazwa ? 'komisja' : x.izba ? 'Senat' : 'Sejm'}</small></button>)}</nav><Debata key={`${p.klucz}/${p.faza}`} p={p} glosuj={() => void glosuj()} /></>}
   </main>;
 }

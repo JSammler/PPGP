@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Info, Karta, Liczba, Pasek, Tabela, uzyjGry } from '../czesci.tsx';
+import { Wyscig } from './Wyscig.tsx';
 import { CECHA, dataDluga, ile, koszt, liczba, TYGODNIE, zeZnakiem, zl } from '../format.ts';
 import { Mapa, odcien, Skala } from '../Mapa.tsx';
 import { Slupki } from '../wykresy.tsx';
@@ -65,6 +66,7 @@ export function MojaPartia() {
       <Karta tytul={`${ja.lider}, ${m.lider.wiek} l.`} dodatek={<span className="drobne">{sl.przeszlosci.find((x) => x.id === m.lider.przeszlosc)?.nazwa}</span>}>
         <Slupki opis="Cechy lidera" max={100} dane={sl.cechy.map((c) => ({ id: c, nazwa: CECHA[c]![0], kolor: 'var(--akcent)', ile: m.lider.cechy[c], tekst: String(Math.round(m.lider.cechy[c])), dymek: CECHA[c]![1] }))} />
       </Karta>
+      <Wyscig />
       <Frakcje />
       <Zarzad />
       <Zaplecze />

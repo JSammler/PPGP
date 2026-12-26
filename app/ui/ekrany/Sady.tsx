@@ -30,6 +30,15 @@ function Stol({ sedziowie, wakaty, wyrok }: { sedziowie: readonly Sedzia[]; waka
     {wyrok && <text x={360} y={196} textAnchor="middle" className="wynik">{wyrok.glosy.filter((g) => g.zgodna).length} za zgodnością, {wyrok.glosy.filter((g) => !g.zgodna).length} przeciw</text>}
   </svg>;
 }
+/** Trwa zgłaszanie kandydatów: kandydata może mieć i koalicja, i opozycja. */
+function Kandydaci() {
+  const { rob, zajete } = uzyjGry();
+  const partia = uzyjPartii();
+  const k = uzyjDanych('kandydatTK');
+  if (!k) return null;
+  return <div className="pudlo"><p><b>Wolne miejsce w Trybunale.</b> Głosowanie za {ile(Math.max(1, k.tygodni), TYGODNIE)}. {k.kandydaci.length ? <>Zgłoszenia: {k.kandydaci.map((x) => <span key={x.kto} className="etykieta"><Kropka kolor={partia(x.kto)?.kolor ?? '#888'} />{partia(x.kto)?.skrot}: {x.profil.toLocaleLowerCase('pl')}</span>)}</> : 'Nikt nie zgłosił jeszcze kandydata.'}</p>
+    {k.przeszkoda ? <p className="drobne">{k.przeszkoda}</p> : <div className="opcje">{k.profile.map((p) => <button key={p.id} type="button" disabled={zajete} onClick={() => void rob('zglosTK', { profil: p.id })}><b>Zgłoś: {p.nazwa.toLocaleLowerCase('pl')}</b><span>{p.opis}</span></button>)}</div>}</div>;
+}
 function Trybunal({ d }: { d: WidokSadow }) {
   const { v, rob, zajete } = uzyjGry();
   const partia = uzyjPartii();
@@ -41,6 +50,7 @@ function Trybunal({ d }: { d: WidokSadow }) {
   return <>
     <Karta tytul={wyrok ? `Wyrok: ${wyrok.nazwa}` : 'Skład'} dodatek={wyrok ? <button type="button" className="cichy" onClick={() => ustaw(null)}>Wróć do składu</button> : <Info>Sędziów wybiera Sejm na dziewięć lat. Niezależni sędziowie patrzą głównie na ustawę, a bliscy partiom także na to, co o ustawie sądzi partia, która ich zgłosiła. Wzór jest taki sam dla wszystkich.</Info>}>
       <Stol sedziowie={d.sedziowie} wakaty={d.wakaty} wyrok={wyrok} />
+      {!wyrok && <Kandydaci />}
       <p className="legenda">{[...licz].sort((a, b) => b[1] - a[1]).map(([p, n]) => <span key={p}><Kropka kolor={partia(p)?.kolor ?? '#888'} />{partia(p)?.skrot ?? p}: {n}</span>)}</p>
       <details><summary>Lista sędziów</summary><div className="przewijana"><table><thead><tr><th scope="col">Sędzia</th><th scope="col">Zgłoszenie</th><th scope="col">Kadencja</th><th scope="col">Opinia prawników</th><th scope="col">Uwagi</th></tr></thead><tbody>{d.sedziowie.map((x) => <tr key={x.id}><th scope="row">{x.nazwa}{x.prezes ? ' (prezes)' : ''}</th><td><Kropka kolor={partia(x.kto)?.kolor ?? '#888'} />{partia(x.kto)?.skrot}</td><td>{dataKrotka(x.od)} {x.od.slice(0, 4)} – {dataKrotka(x.do)} {x.do.slice(0, 4)}</td><td>{x.opinia}</td><td className="drobne">{x.spor ?? ''}</td></tr>)}</tbody></table></div></details>
     </Karta>

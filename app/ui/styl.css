@@ -272,3 +272,16 @@ button.maly { padding: .2rem .55rem; font-size: .8125rem; } .odstep { margin-top
 .zaplecze > li { border-top: 1px solid var(--linia); padding-top: .6rem; }
 .zaplecze p { margin: .15rem 0; }
 @media (max-width: 900px) { .frakcje > li { grid-template-columns: 1fr; } }
+
+/* Odprawa klubu i moduły 0.9 */
+.wiersz input[type=checkbox] { flex: none; } label.wiersz { justify-content: flex-start; margin: .6rem 0; } .pudlo { border-left: 3px solid var(--akcent); padding-left: .75rem; margin: .5rem 0; } .odprawa > .karta { margin-bottom: 1rem; }
+.rady { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); gap: 1rem; align-items: start; }
+.rady > li { background: var(--karta); border: 1px solid var(--linia); border-radius: .5rem; padding: 1rem; margin: 0; } .rady > li.wazne { border-color: var(--akcent); }
+.rady header { display: flex; justify-content: space-between; gap: .75rem; align-items: baseline; flex-wrap: wrap; } .rady h3 { margin: 0; }
+.rada { display: flex; gap: .7rem; align-items: baseline; background: var(--tlo-2); border-radius: .4rem; padding: .6rem .8rem; } .rada > b { font-size: 1.3rem; } .rada.za > b { color: var(--dobrze); } .rada.przeciw > b { color: var(--zle); }
+.uwaga { color: var(--ryzyko); }
+.pola { display: grid; gap: .6rem; justify-items: start; } .pola .pole, .pola select { width: 100%; }
+.zeznania { list-style: none; padding: 0; display: grid; gap: .6rem; } .zeznania li { margin: 0; padding: .5rem .75rem; border-left: 3px solid var(--linia); } .zeznania li.my { border-color: var(--akcent); } .zeznania p { margin: .2rem 0; }
+.najwazniejsi .renoma { white-space: nowrap; } .najwazniejsi .renoma .pasek { display: inline-block; width: 6rem; vertical-align: middle; }
+.etykieta + .etykieta { margin-left: .35rem; } .etykieta { white-space: nowrap; }
+@media (max-width: 760px) { .rady { grid-template-columns: minmax(0, 1fr); } }

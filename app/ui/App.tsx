@@ -17,6 +17,7 @@ import { WieczorOgolny } from './ekrany/WieczorOgolny.tsx';
 import { Ludzie, OknoOsoby } from './ekrany/Ludzie.tsx';
 import { Parlament } from './ekrany/Parlament.tsx';
 import { Ustroj } from './ekrany/Ustroj.tsx';
+import { Organizacje } from './ekrany/Organizacje.tsx';
 import { Sady } from './ekrany/Sady.tsx';
 import { Rzad } from './ekrany/Rzad.tsx';
 import { Samorzad } from './ekrany/Samorzad.tsx';
@@ -29,9 +30,9 @@ import { Posiedzenie } from './ekrany/Posiedzenie.tsx';
 
 const EKRANY: readonly [Ekran, string, string][] = [
   ['pulpit', 'Pulpit', '1'], ['dzialania', 'Działania', '2'], ['partia', 'Moja partia', '3'], ['mapa', 'Mapa', '4'], ['sondaze', 'Sondaże', '5'], ['spoleczenstwo', 'Społeczeństwo', '6'],
-  ['partie', 'Partie i rozmowy', '7'], ['wybory', 'Wybory', 'V'], ['parlament', 'Sejm i Senat', 'S'], ['rzad', 'Rząd', '8'], ['sady', 'Trybunał i sądy', 'J'], ['samorzad', 'Samorząd', 'W'], ['unia', 'Unia', 'E'], ['ustroj', 'Ustrój', 'U'], ['ludzie', 'Ludzie', 'L'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
+  ['partie', 'Partie i rozmowy', '7'], ['wybory', 'Wybory', 'V'], ['parlament', 'Sejm i Senat', 'S'], ['rzad', 'Rząd', '8'], ['sady', 'Trybunał i sądy', 'J'], ['samorzad', 'Samorząd', 'W'], ['unia', 'Unia', 'E'], ['organizacje', 'Organizacje', 'O'], ['ustroj', 'Ustrój', 'U'], ['ludzie', 'Politycy', 'L'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
 ];
-const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, wybory: Wybory, parlament: Parlament, rzad: Rzad, sady: Sady, samorzad: Samorzad, unia: Unia, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
+const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, wybory: Wybory, parlament: Parlament, rzad: Rzad, sady: Sady, samorzad: Samorzad, unia: Unia, organizacje: Organizacje, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
 
 export function App() {
   const [sl, ustawSl] = useState<Slowniki | null>(null);

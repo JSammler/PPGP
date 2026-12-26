@@ -4,6 +4,9 @@ import { Czlowiek, Info, Karta, Kropka, Liczba, Pasek, Stan, uzyjDanych, uzyjGry
 import { dziesiate, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
 import { Glosy } from './Parlament.tsx';
 import { Budzet } from './Budzet.tsx';
+import { Dyplomacja } from './Dyplomacja.tsx';
+import { MinioneKryzysy, PasekKryzysu } from './Kryzys.tsx';
+import { Spolki } from './Spolki.tsx';
 
 type Proces = NonNullable<WidokRzadu['proces']>;
 type Partner = Proces['partnerzy'][number];
@@ -119,7 +122,7 @@ export function Rzad() {
     </dl>
     {r.ustepuje && !r.proces && <p className="wstep">Rząd podał się do dymisji i tylko administruje.</p>}
     {r.proces && <Tworzenie r={r} />}
-    <Zakladki lista={[['koalicja', 'Koalicja'], ['ministerstwa', 'Ministerstwa'], ['programy', 'Programy'], ['budzet', 'Budżet']]} wybrana={z} wybierz={ustawZ} />
+    <Zakladki lista={[['koalicja', 'Koalicja'], ['ministerstwa', 'Ministerstwa'], ['programy', 'Programy'], ['budzet', 'Budżet'], ['dyplomacja', 'Dyplomacja'], ['spolki', 'Spółki państwowe'], ['kryzysy', 'Kryzysy']]} wybrana={z} wybierz={ustawZ} />
     {z === 'koalicja' && <div className="dwie">
       <Karta tytul="Partie w rządzie"><ul className="programy">{r.koalicjanci.map((k) => <li key={k.partia}><b><Kropka kolor={partia(k.partia)?.kolor ?? '#888'} />{partia(k.partia)?.nazwa} <small>{ile(k.mandaty, MANDATY)}{k.partia === r.szef.partia ? ' · szef rządu' : ''}</small></b>
         {k.zadowolenie !== null && <small>Zadowolenie z koalicji: {k.zadowolenie} <Pasek ile={k.zadowolenie} znacznik={30} opis={`Zadowolenie: ${k.zadowolenie}`} /> {k.zadowolenie < 30 ? 'grozi wyjściem' : ''}</small>}
@@ -132,6 +135,9 @@ export function Rzad() {
       </Karta></div>}
     {z === 'ministerstwa' && <><p className="drobne">Minister z dużymi kompetencjami z tygodnia na tydzień poprawia sytuację w swojej dziedzinie. Słaby ją pogarsza.</p><ul className="resorty">{r.resorty.map((x) => <Resort key={x.id} x={x} r={r} />)}</ul></>}
     {z === 'budzet' && <Budzet />}
+    {z === 'dyplomacja' && <Dyplomacja />}
+    {z === 'spolki' && <Spolki />}
+    {z === 'kryzysy' && <><PasekKryzysu /><MinioneKryzysy /><p className="drobne">Powódź, blackout czy strajk na kolei potrafią trwać wiele tygodni. Rząd podejmuje decyzje na każdym etapie, a opozycja wybiera, czy pomagać, pytać, czy atakować.</p></>}
     {z === 'programy' && <Programy wRzadzie={r.wRzadzie} />}
   </>;
 }

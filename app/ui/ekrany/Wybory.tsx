@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { WidokWyborow } from '../../../engine/src/index.ts';
 import { Info, Karta, Kropka, Stan, Tabela, uzyjDanych, uzyjGry, uzyjPartii, Zakladki, type PartiaWidok } from '../czesci.tsx';
+import { Referenda } from './Referenda.tsx';
+import { Wyscig } from './Wyscig.tsx';
 import { Linie, Slupki } from '../wykresy.tsx';
 import { dataDluga, dataKrotka, DNI, dziesiate, ile, liczba, MANDATY, procent, setne, TYGODNIE, zl } from '../format.ts';
 
@@ -27,7 +29,7 @@ function Kandydaci({ w }: { w: WidokWyborow }) {
   const [kto, ustaw] = useState('');
   const naszPodpisy = g.kandydaci.find((k) => k.partia === v.gracz);
   const wybor = kto || g.moj || '';
-  return <Karta tytul={g.druga ? 'Przed drugą turą' : 'Kandydaci'} dodatek={<Info>Zgłoszenie wymaga {liczba(g.potrzeba)} podpisów. Wygrywa osoba, która zdobędzie ponad połowę głosów. Jeśli nikomu się to nie uda, dwie najlepsze spotykają się po dwóch tygodniach w drugiej turze.</Info>}>
+  return <><Wyscig tylko="glowa" /><Karta tytul={g.druga ? 'Przed drugą turą' : 'Kandydaci'} dodatek={<Info>Zgłoszenie wymaga {liczba(g.potrzeba)} podpisów. Wygrywa osoba, która zdobędzie ponad połowę głosów. Jeśli nikomu się to nie uda, dwie najlepsze spotykają się po dwóch tygodniach w drugiej turze.</Info>}>
     {g.druga && <><p>Druga tura: <b>{dataDluga(g.druga.data)}</b>. W grze: {g.druga.finalisci.map((p) => g.kandydaci.find((k) => k.partia === p)?.nazwa).join(' i ')}.</p>
       {g.druga.finalisci.includes(v.gracz) ? <><p>Wyborcy tych, którzy odpadli, często słuchają swoich partii. Poproś je o poparcie.</p><ul className="bez-numerow">{g.druga.partie.map((p) => <li key={p.id} className="wiersz"><Kropka kolor={partia(p.id)?.kolor ?? '#888'} /><b>{p.skrot}</b><span className="drobne">{procent(p.sondaz)}</span>
         {p.poparcie !== undefined ? <span>{p.poparcie === null ? 'nikogo nie wskazuje' : `wskazuje: ${partia(p.poparcie)?.skrot}`}</span> : p.proszona ? <span className="drobne">już po rozmowie</span> : <><button type="button" disabled={zajete || v.moja.dni < 1} onClick={() => void rob('poparcieGlowy', { partia: p.id, sposob: 'program' })}>Wspólny program</button><button type="button" disabled={zajete || v.moja.dni < 1} onClick={() => void rob('poparcieGlowy', { partia: p.id, sposob: 'obietnica' })}>Obiecać poparcie ich ustaw</button></>}</li>)}</ul></> : <ul className="bez-numerow">{g.druga.partie.filter((p) => p.poparcie !== undefined).map((p) => <li key={p.id}><b>{p.skrot}</b>: {p.poparcie === null ? 'nikogo nie wskazuje' : `wskazuje ${partia(p.poparcie!)?.skrot}`}</li>)}</ul>}</>}
@@ -39,7 +41,7 @@ function Kandydaci({ w }: { w: WidokWyborow }) {
       {naszPodpisy && !g.zamkniete && <p>Podpisy: <b>{liczba(naszPodpisy.podpisy)}</b> z {liczba(g.potrzeba)}. <button type="button" disabled={zajete || v.moja.dni < 1} onClick={() => void rob('podpisyGlowy')}>Dzień lidera przy zbiórce</button></p>}
     </>}
     <Tabela tekstowa opis="Kandydaci na urząd prezydenta" glowka={['Osoba', 'Partia', 'Popierają', 'Podpisy']} wiersze={g.kandydaci.map((k) => [<><button key="o" type="button" className="lacze" onClick={() => osoba(k.id)}>{k.nazwa}</button>{k.urzeduje && <small> (urzęduje)</small>}</>, <><Kropka kolor={partia(k.partia)?.kolor ?? '#888'} />{partia(k.partia)?.skrot}</>, k.poparcia.join(', ') || '·', k.odpadl ? '✕ za mało' : g.zamkniete ? '✓ komplet' : liczba(k.podpisy)])} />
-  </Karta>;
+  </Karta></>;
 }
 function PanelKampanii({ k, w }: { k: Kampania; w: WidokWyborow }) {
   const { v, sl, rob, zajete, idz } = uzyjGry();
@@ -168,9 +170,10 @@ export function Wybory() {
   const rozmowy = w.areny.reduce((n, x) => n + x.oferty.length + x.rozmowy.length, 0);
   return <><h1>Wybory</h1>
     <Kalendarz w={w} pokaz={ustaw} />
-    <Zakladki lista={[['kampanie', `Kampanie${kampanie.length ? ` (${kampanie.length})` : ''}`], ['listy', `Wspólne listy${rozmowy ? ` (${rozmowy})` : ''}`], ['archiwum', 'Wyniki i historia']]} wybrana={zakladka} wybierz={ustaw} />
+    <Zakladki lista={[['kampanie', `Kampanie${kampanie.length ? ` (${kampanie.length})` : ''}`], ['listy', `Wspólne listy${rozmowy ? ` (${rozmowy})` : ''}`], ['referendum', 'Referendum'], ['archiwum', 'Wyniki i historia']]} wybrana={zakladka} wybierz={ustaw} />
     {zakladka === 'kampanie' && (kampanie.length ? kampanie.map((k) => <PanelKampanii key={k.rodzaj} k={k} w={w} />) : <Karta tytul="Żadna z tych kampanii się nie toczy"><p>Kampania prezydencka, samorządowa i europejska otworzy się tutaj, gdy wybory zostaną zarządzone. Kampanię do Sejmu prowadzisz w Działaniach.</p><p>Urząd prezydenta sprawuje {w.urzad.osoba}, kadencja do {dataDluga(w.urzad.do)}.</p></Karta>)}
     {zakladka === 'listy' && <><Zakladki lista={w.areny.map((x) => [x.arena, `${x.nazwa}${x.umowa ? ' ✓' : ''}`] as const)} wybrana={a.arena} wybierz={ustawArene} /><ListyAreny key={a.arena} a={a} /></>}
+    {zakladka === 'referendum' && <Referenda />}
     {zakladka === 'archiwum' && <Archiwum w={w} obejrzyj={obejrzyjWieczor} />}
   </>;
 }
