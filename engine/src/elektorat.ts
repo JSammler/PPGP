@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 const liczby = z.array(z.number());
 const tablica = z.array(liczby);
-export const PRZYCZYNY = ['poglady', 'kampania', 'lider', 'wiarygodnosc', 'rzad', 'gospodarka', 'kandydat', 'wydarzenie', 'mobilizacja', 'spoleczenstwo', 'rozpoznawalnosc', 'koalicja', 'samorzad'] as const;
+export const PRZYCZYNY = ['poglady', 'kampania', 'lider', 'wiarygodnosc', 'rzad', 'gospodarka', 'kandydat', 'wydarzenie', 'mobilizacja', 'spoleczenstwo', 'rozpoznawalnosc', 'koalicja', 'samorzad', 'rozped'] as const;
 export type Przyczyna = (typeof PRZYCZYNY)[number];
 
 /** Liczby policzone przez potok danych; opis pól w docs/MODEL.md. */
@@ -108,53 +108,85 @@ export interface Poparcie {
   zwolennicy: Float64Array;
 }
 
-/** Poparcie i frekwencja przy danych skutkach. `rodzaj` wybiera frekwencję danego typu wyborów. */
+/** Dane modelu przepisane na płaskie tablice: ta sama treść, a liczenie poparcia kilka razy szybsze. */
+interface Plaskie { dane: DaneModelu; sklad: Float64Array; /** [jednostka][partia], logarytm. */ lokalny: Float64Array; powinowactwo: Float64Array; klasyPartii: Float64Array; /** Suma, przez którą dzielono udziały startowe [d*C + c]. */ sumy: Float64Array }
+const plaskie = new WeakMap<readonly (readonly number[])[], Plaskie>();
+function splaszcz(m: Model): Plaskie {
+  const { dane } = m;
+  let x = plaskie.get(dane.sklad);
+  if (x && x.dane.lokalny === dane.lokalny && x.dane.powinowactwo === dane.powinowactwo && x.dane.klasyPartii === dane.klasyPartii) return x;
+  const { D, C } = m;
+  const lokalny = Float64Array.from(dane.lokalny.flat());
+  const powinowactwo = Float64Array.from(dane.powinowactwo.flat());
+  const B = dane.partie.length;
+  const [eL, eP] = [lokalny.map(Math.exp), powinowactwo.map(Math.exp)];
+  const sumy = new Float64Array(D * C);
+  for (let d = 0; d < D; d++) for (let c = 0; c < C; c++) { let s = 0; for (let p = 0; p < B; p++) s += eL[d * B + p]! * eP[c * B + p]!; sumy[d * C + c] = s; }
+  x = { dane, sklad: Float64Array.from(dane.sklad.flat()), lokalny, powinowactwo, klasyPartii: Float64Array.from(dane.klasyPartii.flat()), sumy };
+  plaskie.set(dane.sklad, x);
+  return x;
+}
+
+/**
+ * Poparcie i frekwencja przy danych skutkach. `rodzaj` wybiera frekwencję danego typu wyborów.
+ * Wykładniki rozkładają się na część jednostki, komórki i klasy, dlatego w środku pętli zostaje samo mnożenie.
+ */
 export function policzPoparcie(m: Model, s: Skutki, rodzaj: string): Poparcie {
-  const { D, C, K, P, p0, klasy, dane } = m;
+  const { D, C, K, P, klasy, dane } = m;
   const B = dane.partie.length;
   const teren = dane.frekwencja[rodzaj];
   if (!teren || teren.length !== D) throw new Error(`Brak frekwencji dla rodzaju wyborów: ${rodzaj}`);
   const odchylka = dane.odchylkiRodzaju[rodzaj];
-  const eTeren = new Float64Array(D * P);
-  for (let d = 0; d < D; d++) for (let p = 0; p < P; p++) eTeren[d * P + p] = Math.exp(s.teren[d * P + p]! + (p < B ? m.par.pamiecRodzaju * (odchylka?.[d]![p] ?? 0) : 0));
-  const eKomorka = s.komorka.map(Math.exp);
-  // [klasa][partia]: udział klasy w elektoracie razy skutek; nowa partia bierze udział wprost z liczebności klasy
-  const eKlasa = new Float64Array(K * P);
+  const f = splaszcz(m);
+  const [eTeren, oporT] = [new Float64Array(D * P), new Float64Array(D * P)];
+  for (let d = 0; d < D; d++) {
+    const w = odchylka?.[d];
+    for (let p = 0; p < P; p++) {
+      const i = d * P + p;
+      eTeren[i] = Math.exp(s.teren[i]! + (p < B ? f.lokalny[d * B + p]! + m.par.pamiecRodzaju * (w?.[p] ?? 0) : 0));
+      // Odwrotność chęci głosowania: 1 / (1 + opór)
+      oporT[i] = Math.exp(-teren[d]! - s.mobilizacja[i]!);
+    }
+  }
+  const oporC = Float64Array.from(dane.frekwencja.komorka, (x) => Math.exp(-x));
+  // [komórka][klasa][partia]: udział klasy w elektoracie razy skutki; nowa partia bierze udział wprost z liczebności klasy
+  const eCK = new Float64Array(C * K * P);
   for (let k = 0; k < K; k++) {
-    for (let p = 0; p < B; p++) eKlasa[k * P + p] = dane.klasyPartii[k]![p]! * Math.exp(s.klasa[k * P + p]!);
-    for (let p = B; p < P; p++) {
-      const n = m.nowe[p - B]!;
-      eKlasa[k * P + p] = Math.exp(n.rozpoznawalnosc - dane.silaPogladow * odleglosc(dane, dane.typKlasy[k]!, n.pozycje) + s.klasa[k * P + p]!);
+    for (let p = 0; p < P; p++) {
+      let g: number;
+      if (p < B) g = f.klasyPartii[k * B + p]! * Math.exp(s.klasa[k * P + p]!);
+      else { const n = m.nowe[p - B]!; g = Math.exp(n.rozpoznawalnosc - dane.silaPogladow * odleglosc(dane, dane.typKlasy[k]!, n.pozycje) + s.klasa[k * P + p]!); }
+      for (let c = 0; c < C; c++) eCK[(c * K + k) * P + p] = g * Math.exp(s.komorka[c * P + p]! + (p < B ? f.powinowactwo[c * B + p]! : 0));
     }
   }
   const eLiczebnosc = s.liczebnosc.map(Math.exp);
-  const glosy = new Float64Array(D * P);
-  const zwolennicy = new Float64Array(D * P);
-  const wiersz = new Float64Array(P);
-  const q = new Float64Array(P);
-  const czesc = new Float64Array(P);
+  const [glosy, zwolennicy] = [new Float64Array(D * P), new Float64Array(D * P)];
+  const [q, czesc] = [new Float64Array(P), new Float64Array(P)];
   for (let d = 0; d < D; d++) {
+    const dP = d * P;
     for (let c = 0; c < C; c++) {
-      const osoby = dane.uprawnieni[d]! * dane.sklad[d]![c]!;
       const i = d * C + c;
-      for (let p = 0; p < P; p++) wiersz[p] = (p < B ? p0[i * B + p]! : 1) * eTeren[d * P + p]! * eKomorka[c * P + p]!;
+      const osoby = dane.uprawnieni[d]! * f.sklad[i]!;
+      const sumaStartowa = f.sumy[i]!;
       q.fill(0);
       let calosc = 0;
       for (let k = 0; k < K; k++) calosc += klasy[i * K + k]! * eLiczebnosc[k]!;
       for (let k = 0; k < K; k++) {
         const w0 = klasy[i * K + k]!;
-        const w = (w0 * eLiczebnosc[k]!) / calosc;
+        const j = (c * K + k) * P;
         let suma = 0;
-        for (let p = 0, j = k * P; p < P; p++, j++) suma += czesc[p] = wiersz[p]! * eKlasa[j]! * (p < B ? 1 : w0);
+        for (let p = 0; p < B; p++) suma += czesc[p] = eTeren[dP + p]! * eCK[j + p]!;
+        const nowa = w0 * sumaStartowa;
+        for (let p = B; p < P; p++) suma += czesc[p] = eTeren[dP + p]! * eCK[j + p]! * nowa;
         if (!(suma > 0)) continue;
-        const mnoznik = w / suma;
+        const mnoznik = (w0 * eLiczebnosc[k]!) / calosc / suma;
         for (let p = 0; p < P; p++) q[p]! += mnoznik * czesc[p]!;
       }
-      const chec = dane.frekwencja.komorka[c]! + teren[d]!;
+      const oc = oporC[c]!;
       for (let p = 0; p < P; p++) {
         const n = osoby * q[p]!;
-        zwolennicy[d * P + p]! += n;
-        glosy[d * P + p]! += n / (1 + Math.exp(-chec - s.mobilizacja[d * P + p]!));
+        zwolennicy[dP + p]! += n;
+        glosy[dP + p]! += n / (1 + oc * oporT[dP + p]!);
       }
     }
   }

@@ -1,4 +1,5 @@
 /** Społeczeństwo, które żyje własnym życiem: problemy, fale nastrojów, grupy, poglądy, bunt, gospodarka i skutki programów rządu. */
+import { skutekRozpedu } from './rozped.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import type { Dodatek, Nastroje } from '../nastroje.ts';
 import { spelniony, zastosuj } from './skutki.ts';
@@ -38,7 +39,7 @@ function gospodarka(w: Swiat, s: StanGry): void {
   const wahanie = (k: string): number => w.t.swiat.makro[k]!.miesieczneWahanie! / Math.sqrt(52 / 12);
   m['inflacja'] = ogranicz(m['inflacja']! + 0.012 * (2.8 - m['inflacja']!) + 0.004 * (m['wzrost']! - 3) + wahanie('inflacja') * los('inflacja'), -2, 25);
   m['bezrobocie'] = ogranicz(m['bezrobocie']! - 0.006 * (m['wzrost']! - 3) + wahanie('bezrobocie') * los('bezrobocie'), 1.5, 25);
-  const koszty = s.rzad.programy.reduce((a, p) => a + znajdz(w.t.programy, p.id, 'program').kosztMld * (p.skala ?? 1), 0);
+  const koszty = s.rzad.programy.reduce((a, p) => a + w.program(p.id).kosztMld * (p.skala ?? 1), 0);
   // Deficyt i dług w % PKB; PKB ok. 4,5 bln zł, więc 45 mld to 1 punkt
   m['deficyt'] = m['deficyt']! + 0.02 * (start('deficyt') + koszty / 45 + 0.5 * (budzetRoku(s)?.b.deficyt ?? 0) - 0.25 * (m['wzrost']! - 3) - m['deficyt']!);
   m['dlug'] = m['dlug']! + (m['deficyt']! - (0.01 * m['dlug']! * (m['wzrost']! + m['inflacja']!))) / 52;
@@ -53,7 +54,7 @@ function celMakro(w: Swiat, s: StanGry, id: string): number {
 
 function programy(w: Swiat, s: StanGry): void {
   for (const p of s.rzad.programy) {
-    const d = znajdz(w.t.programy, p.id, 'program');
+    const d = w.program(p.id);
     const wiek = s.tydzien - p.od;
     if (wiek === 1) {
       zastosuj(w, s, d.skutki, p.kto, d.nazwa, p.skala ?? 1);
@@ -142,7 +143,7 @@ export function tydzienSpoleczenstwa(w: Swiat, s: StanGry): void {
 
   // Termostat: im dalej program rządu idzie w jedną stronę, tym więcej osób chce iść w drugą
   for (const p of s.rzad.programy) {
-    const d = znajdz(w.t.programy, p.id, 'program');
+    const d = w.program(p.id);
     const o = w.t.model.osie.indexOf(d.os);
     const poglad = w.t.model.poglady.reduce((a, t) => a + t[o]!, 0) / w.t.model.typy.length;
     if (s.tydzien - p.od <= d.opoznienie + d.czas) zmianaOpinii(w, s, o, par.termostat * (poglad - d.kierunek));
@@ -198,6 +199,8 @@ export function nastrojeZeStanu(w: Swiat, s: StanGry): Nastroje {
     const bunt = Math.min(1, w.linia(p.linia).antysystem + (p.nowa ? 0.35 : 0)) - 0.3 - 0.3 * wina;
     const sila = par.antysystemSila * (sp.antysystem - 50) * bunt + par.polaryzacjaSila * (sp.polaryzacja - 60) * (najwieksze.has(p.id) ? 1 : -1);
     dodatki.push({ przyczyna: 'spoleczenstwo', partia: p.id, sila });
+    const pas = skutekRozpedu(w, s, p.id, sr[p.id] ?? 0);
+    if (pas) dodatki.push({ przyczyna: 'rozped', partia: p.id, sila: pas });
     if (p.wycofana !== undefined) dodatki.push({ przyczyna: 'wydarzenie', partia: p.id, sila: NIE_STARTUJE });
     if (p.nowa) dodatki.push({ przyczyna: 'rozpoznawalnosc', partia: p.id, sila: (par.rozpoznawalnoscMax - par.rozpoznawalnoscMin) * (p.znajomosc / 100) ** 0.7 });
   }

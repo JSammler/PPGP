@@ -8,7 +8,7 @@ import { ocenaDruku } from './ustawy.ts';
 
 const CIERPLIWOSC = 3;
 const nazwyTek = (w: Swiat, t: readonly string[]): string => t.map((x) => znajdz(w.t.resorty, x, 'resort').nazwa.replace(/^Ministerstwo /, '')).join(', ');
-const nazwyProgramow = (w: Swiat, t: readonly string[]): string => t.map((x) => znajdz(w.t.programy, x, 'program').nazwa).join(', ');
+const nazwyProgramow = (w: Swiat, t: readonly string[]): string => t.map((x) => w.program(x).nazwa).join(', ');
 /** Umowa jednym zdaniem: do historii rozmów i kroniki. */
 export const opisUmowy = (w: Swiat, o: Przydzial): string => [
   o.teki.length ? `ministerstwa: ${nazwyTek(w, o.teki)}` : 'bez ministerstw', o.postulaty.length ? `postulaty: ${nazwyProgramow(w, o.postulaty)}` : 'bez postulatów',
@@ -74,7 +74,7 @@ export function zaprosDoRzadu(w: Swiat, s: StanGry, partner: string, oferta: Prz
   const r = p.rozmowy![partner]!;
   if (r.cierpliwosc <= 0) return { ok: false, powod: 'Zerwali rozmowy i w tym kroku nie wrócą do stołu.' };
   oferta.teki.forEach((t) => znajdz(w.t.resorty, t, 'resort'));
-  [...oferta.postulaty, ...(oferta.rezygnacje ?? [])].forEach((t) => znajdz(w.t.programy, t, 'program'));
+  [...oferta.postulaty, ...(oferta.rezygnacje ?? [])].forEach((t) => w.program(t));
   const zajete = zajeteTeki(p, partner);
   if (oferta.teki.some((t) => zajete.has(t))) return { ok: false, powod: 'Jedno z tych ministerstw jest już obiecane komuś innemu.' };
   if (oferta.marszalek && zajetyMarszalek(p, partner)) return { ok: false, powod: 'Fotel marszałka jest już obiecany komuś innemu.' };
@@ -136,7 +136,7 @@ export function negocjujZaproszenie(w: Swiat, s: StanGry, chcemy: Przydzial): Od
   const o = p?.oferty[ja];
   if (!p?.kandydat || p.kandydat === ja || !o || p.odpowiedzi[ja] !== undefined) return { ok: false, powod: 'Ta oferta jest już nieaktualna.' };
   chcemy.teki.forEach((t) => znajdz(w.t.resorty, t, 'resort'));
-  [...chcemy.postulaty, ...(chcemy.rezygnacje ?? [])].forEach((t) => znajdz(w.t.programy, t, 'program'));
+  [...chcemy.postulaty, ...(chcemy.rezygnacje ?? [])].forEach((t) => w.program(t));
   const szef = partia(s, p.kandydat);
   const r = ((p.rozmowy ??= {})[ja] ??= { runda: 0, cierpliwosc: CIERPLIWOSC, propozycja: o, limit: koszt(w, s, szef.id, ja, o) + luz(s, szef.id, ja), historia: [{ kto: szef.id, tekst: `Proponują: ${opisUmowy(w, o)}.` }] });
   if (r.cierpliwosc <= 0) return { ok: false, powod: 'Kolejnych ustępstw nie będzie. Oferta leży na stole: tak albo nie.' };
@@ -174,7 +174,7 @@ export function sprawdzUmowe(w: Swiat, s: StanGry, kto: string, program: string)
     if (s.rzad.zadowolenie[id] !== undefined) s.rzad.zadowolenie[id] = ogranicz(s.rzad.zadowolenie[id]! - 22, 0, 100);
     q.relacje[kto] = ogranicz((q.relacje[kto] ?? 0) - 18, -100, 100);
     zmienOcene(s, kto, 'wiarygodnosc', -1.5);
-    zapisz(s, 'rzad', `${q.nazwa}: „${znajdz(w.t.programy, program, 'program').nazwa}” to złamanie umowy koalicyjnej.`, id, true);
+    zapisz(s, 'rzad', `${q.nazwa}: „${w.program(program).nazwa}” to złamanie umowy koalicyjnej.`, id, true);
   }
 }
 /** Obietnica fotela marszałka dotyczy pierwszej izby. */

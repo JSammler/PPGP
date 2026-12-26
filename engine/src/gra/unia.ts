@@ -760,7 +760,7 @@ function wdrazanie(w: Swiat, s: StanGry, dodaj: Dodaj): void {
       if ((po < 0 ? po >= -26 : po === PO_TERMINIE[x.krok]) && s.ostatnieWydarzenia[klucz] === undefined && s.sprawy.length < 5) {
         s.ostatnieWydarzenia[klucz] = s.tydzien;
         dodaj({ klucz, typ: 'unia', tytul: `${po < 0 ? 'Zbliża się termin' : 'Po terminie'}: ${malaLitera(nazwa)}`, termin: s.tydzien + 3, domyslna: 'pozniej', dane: { co: 'wdrozenie', program: x.program },
-          tekst: `${znajdz(w.t.programy, x.program, 'program').opis} ${po < 0 ? `Zostało ${-po} tygodni.` : `Etap: ${KROKI_NARUSZENIA[x.krok]}. Unijne pieniądze dla samorządów mogą się zmniejszyć.`}`,
+          tekst: `${w.program(x.program).opis} ${po < 0 ? `Zostało ${-po} tygodni.` : `Etap: ${KROKI_NARUSZENIA[x.krok]}. Unijne pieniądze dla samorządów mogą się zmniejszyć.`}`,
           opcje: [{ id: 'zloz', tekst: 'Złożyć ustawę w parlamencie', opis: 'Projekt rządowy. O reszcie zdecydują głosy.' }, { id: 'pozniej', tekst: 'Jeszcze nie teraz', opis: 'Zwłoka kosztuje: najpierw reputację, potem pieniądze.' }] });
       }
       continue;

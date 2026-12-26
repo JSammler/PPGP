@@ -29,6 +29,7 @@ import { drukBudzetu, propozycjaBudzetu } from './budzet.ts';
 import { zlozBudzet } from './posiedzenie.ts';
 import { rozstrzygnijInterakcje } from './interakcje.ts';
 import { rozstrzygnijKoalicjeLokalna, rozstrzygnijLokalna } from './samorzad.ts';
+import { rozstrzygnijBoom } from './rozped.ts';
 import { rozstrzygnijZarzad } from './zarzad.ts';
 import { rozstrzygnijDruga, wystawKandydata } from './glowa.ts';
 import { rozstrzygnijZdarzenieKampanii } from './kampanie.ts';
@@ -94,7 +95,7 @@ export function noweSprawy(w: Swiat, s: StanGry, chetni: readonly Osoba[]): void
       const sklad = [p.kandydat, ...Object.keys(p.oferty)];
       dodaj(s, {
         klucz: `rzad/${p.krok}/${p.kandydat}`, typ: 'oferta-rzadu', tytul: `${partia(s, p.kandydat).nazwa} zaprasza do rządu`, termin: p.termin, domyslna: checKoalicji(w, s, ja, sklad, f).wynik > 0 ? 'tak' : 'nie',
-        tekst: `Skład: ${sklad.map((x) => skr(s, x)).join(', ')}. Dla was: ${f.teki.map((t) => znajdz(w.t.resorty, t, 'resort').nazwa).join(', ') || 'bez ministerstw'}. Wasze postulaty w umowie: ${f.postulaty.map((t) => znajdz(w.t.programy, t, 'program').nazwa).join(', ') || 'żadnych'}.${f.marszalek ? ' Do tego fotel marszałka.' : ''}${f.rezygnacje?.length ? ` Rząd nie ruszy tematu: ${f.rezygnacje.map((t) => znajdz(w.t.programy, t, 'program').nazwa).join(', ')}.` : ''}`,
+        tekst: `Skład: ${sklad.map((x) => skr(s, x)).join(', ')}. Dla was: ${f.teki.map((t) => znajdz(w.t.resorty, t, 'resort').nazwa).join(', ') || 'bez ministerstw'}. Wasze postulaty w umowie: ${f.postulaty.map((t) => w.program(t).nazwa).join(', ') || 'żadnych'}.${f.marszalek ? ' Do tego fotel marszałka.' : ''}${f.rezygnacje?.length ? ` Rząd nie ruszy tematu: ${f.rezygnacje.map((t) => w.program(t).nazwa).join(', ')}.` : ''}`,
         opcje: [o('tak', 'Wchodzimy', 'Wpływ na rząd, ale też odpowiedzialność za jego oceny.'), o('rozmowy', 'Siadamy do negocjacji', 'Ministerstwa, postulaty, marszałek i czerwone linie. Rozmowy toczą się na ekranie „Rząd”.'), o('nie', 'Zostajemy w opozycji', 'Bez wpływu na rząd, za to z wolnymi rękami.')],
       });
     } else if (p.kandydat === ja) dodaj(s, {
@@ -112,7 +113,7 @@ export function noweSprawy(w: Swiat, s: StanGry, chetni: readonly Osoba[]): void
   // Posiedzenie rządu: gotowe pomysły zamiast przeglądania całego katalogu
   if (r.udzial[ja] && !niedawno(s, 'karta-rm', szefRzadu(s) === ja ? 4 : 9) && s.sprawy.length < 4) {
     const pomysly = programyRzadu(w, s, ja).filter((x) => x.przeszkoda === null && x.uwaga === null).map((x) => {
-      const d = znajdz(w.t.programy, x.id, 'program');
+      const d = w.program(x.id);
       const pr = s.spoleczenstwo.problemy[d.problem]!;
       const umowa = r.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.6 : 0;
       return [ocenaDruku(w, s, { rodzaj: 'program', tresc: [x.id], skala: 1, kto: ja, tryb: 'poselski' }, ja).wynik + (pr.uwaga * pr.poziom) / 2200 + umowa - 0.6 * x.przeciw.length + 0.8 * strumien(s.ziarno, `rm/${s.tydzien}/${x.id}`).ulamek(), d, x] as const;
@@ -134,7 +135,7 @@ export function noweSprawy(w: Swiat, s: StanGry, chetni: readonly Osoba[]): void
     const chce = [...r.postulaty.filter((x) => x.partia === q && !x.spelniony).map((x) => x.program), ...postulatyPartii(w, s, q, 12)].find((x) => moze.has(x));
     if (!chce) continue;
     odnotuj(s, `zadanie/${q}`);
-    const d = znajdz(w.t.programy, chce, 'program');
+    const d = w.program(chce);
     dodaj(s, {
       klucz: `zadanie/${q}/${s.tydzien}`, typ: 'zadanie', tytul: `${partia(s, q).nazwa} stawia warunek`, termin: s.tydzien + 2, domyslna: 'nie', dane: { partia: q, program: chce },
       tekst: `Koalicjant ma dość. Domaga się, żeby rząd przyjął: ${d.nazwa}. ${d.opis} Bez tego grozi wyjściem z koalicji.`,
@@ -242,7 +243,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
       if (s.rzad.zadowolenie[q] === undefined) return { ok: true, opis: 'Ta partia nie jest już w koalicji.' };
       const zmien = (y: number): void => { s.rzad.zadowolenie[q] = ogranicz(s.rzad.zadowolenie[q]! + y, 0, 100); };
       if (opcja === 'tak') {
-        const d = znajdz(w.t.programy, program, 'program');
+        const d = w.program(program);
         if (d.tryb === 'ustawa') { const z = wniesProjekt(w, s, q, { rodzaj: 'program', tresc: [program], tryb: 'rzadowy' }); if (!z.ok) return { ...z, zostaw: true }; } else if (!s.rzad.programy.some((y) => y.id === program)) { s.rzad.programy.push({ id: program, od: s.tydzien, kto: q }); spelnij(w, s, program); }
         zmien(24);
         return { ok: true, opis: `${skr(s, q)} jest zadowolona. ${d.nazwa}: ${d.tryb === 'ustawa' ? 'projekt trafia do parlamentu' : 'rozporządzenie podpisane'}.` };
@@ -274,6 +275,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
     case 'druga-miasta': s.samorzad.wskazanie = opcja; return { ok: true, opis: opcja === 'nikt' ? 'W każdym mieście zdecydują wyborcy.' : 'Lokalni ludzie dostają jasny sygnał.' };
     case 'przywodztwo': return rozstrzygnijPrzywodztwo(w, s, opcja);
   }
+  if (x.typ === 'boom' || x.typ === 'idea') return rozstrzygnijBoom(w, s, x, opcja);
   if (x.typ === 'zarzad') return rozstrzygnijZarzad(w, s, x, opcja);
   if (x.typ === 'miedzy') return rozstrzygnijInterakcje(w, s, x, opcja);
   if (x.typ === 'debata') return rozstrzygnijDebate(s, x, opcja);

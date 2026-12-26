@@ -1,8 +1,8 @@
 [
- { "id": "gospodarka", "nazwa": "Gospodarka", "lewy": "Więcej państwa", "prawy": "Więcej rynku" },
- { "id": "swiatopoglad", "nazwa": "Światopogląd", "lewy": "Swobody obyczajowe", "prawy": "Tradycja" },
- { "id": "europa", "nazwa": "Unia Europejska", "lewy": "Głębsza integracja", "prawy": "Mniej władzy Brukseli" },
- { "id": "klimat", "nazwa": "Klimat", "lewy": "Szybka transformacja", "prawy": "Najpierw koszty energii" },
- { "id": "migracja", "nazwa": "Migracja", "lewy": "Bardziej otwarta", "prawy": "Bardziej zamknięta" },
- { "id": "ukraina", "nazwa": "Ukraina", "lewy": "Większe wsparcie", "prawy": "Mniejsze wsparcie" }
+ { "id": "gospodarka", "nazwa": "Gospodarka", "lewy": "Więcej państwa", "prawy": "Więcej rynku", "fale": ["Moda na państwo opiekuńcze", "Moda na wolny rynek"] },
+ { "id": "swiatopoglad", "nazwa": "Światopogląd", "lewy": "Swobody obyczajowe", "prawy": "Tradycja", "fale": ["Fala postępowa", "Fala konserwatywna"] },
+ { "id": "europa", "nazwa": "Unia Europejska", "lewy": "Głębsza integracja", "prawy": "Mniej władzy Brukseli", "fale": ["Fala proeuropejska", "Fala eurosceptyczna"] },
+ { "id": "klimat", "nazwa": "Klimat", "lewy": "Szybka transformacja", "prawy": "Najpierw koszty energii", "fale": ["Moda na zieloną politykę", "Bunt przeciw polityce klimatycznej"] },
+ { "id": "migracja", "nazwa": "Migracja", "lewy": "Bardziej otwarta", "prawy": "Bardziej zamknięta", "fale": ["Fala otwartości", "Sprzeciw wobec migracji"] },
+ { "id": "ukraina", "nazwa": "Ukraina", "lewy": "Większe wsparcie", "prawy": "Mniejsze wsparcie", "fale": ["Fala solidarności z Ukrainą", "Zmęczenie pomocą dla Ukrainy"] }
 ]

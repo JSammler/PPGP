@@ -2,6 +2,7 @@
 import { grajace, ogranicz, partia, type StanGry, type Swiat } from './stan.ts';
 import { udzialy } from '../elektorat.ts';
 import { prawdziwePoparcie, srednia } from './sondazeGry.ts';
+import { pchnij } from './rozped.ts';
 import type { Skutek, Warunek } from './tresc.ts';
 import type { Wplyw } from '../nastroje.ts';
 
@@ -68,9 +69,10 @@ export function zastosuj(w: Swiat, s: StanGry, skutki: readonly Skutek[], kto: s
       case 'poparcie': for (const p of adresaci(x.kto)) {
         dodajWplyw(w, s, { przyczyna: 'wydarzenie', opis, partia: p, sila: x.sila * w.t.parametry.skalaWydarzen * mnoznik }, x.wiek);
         s.rozglos[p] = (s.rozglos[p] ?? 0) + x.sila * 40 * mnoznik;
+        pchnij(s, p, x.sila * 130 * mnoznik, opis);
       } break;
       case 'mobilizacja': for (const p of adresaci(x.kto)) dodajWplyw(w, s, { przyczyna: 'mobilizacja', opis, partia: p, sila: x.sila * w.t.parametry.skalaWydarzen * mnoznik }); break;
-      case 'lider': case 'wiarygodnosc': for (const p of adresaci(x.kto)) { zmienOcene(s, p, x.co, x.delta * mnoznik); s.rozglos[p] = (s.rozglos[p] ?? 0) + (x.delta * mnoznik) / 4; } break;
+      case 'lider': case 'wiarygodnosc': for (const p of adresaci(x.kto)) { zmienOcene(s, p, x.co, x.delta * mnoznik); pchnij(s, p, 0.5 * x.delta * mnoznik, opis); s.rozglos[p] = (s.rozglos[p] ?? 0) + (x.delta * mnoznik) / 4; } break;
       case 'znajomosc': ja.znajomosc = ogranicz(ja.znajomosc + x.delta * mnoznik * (1 - ja.znajomosc / 100), 0, 100); break;
       case 'struktury': for (const v of Object.keys(ja.struktury)) ja.struktury[v] = ogranicz(ja.struktury[v]! + x.delta * mnoznik, 0, 100); break;
       case 'kasa': ja.kasa += x.zl * mnoznik; break;

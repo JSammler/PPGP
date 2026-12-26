@@ -320,7 +320,7 @@ export function tydzienSamorzadu(w: Swiat, s: StanGry, dodaj: Dodaj): void {
     j.szef = null; j.zarzad = [];
     if (!x.data) x.terminy.push({ typ: 'szef', id, data: niedzielaPo(s.data, 80) });
   }
-  const cel = 1 + s.rzad.programy.reduce((a, p) => a + (znajdz(w.t.programy, p.id, 'program').samorzad ?? 0) * (p.skala ?? 1), 0) / 100 + 0.012 * (s.spoleczenstwo.makro['wzrost']! - w.t.swiat.makro['wzrost']!.start) + funduszeWDochodach(w, s);
+  const cel = 1 + s.rzad.programy.reduce((a, p) => a + (w.program(p.id).samorzad ?? 0) * (p.skala ?? 1), 0) / 100 + 0.012 * (s.spoleczenstwo.makro['wzrost']! - w.t.swiat.makro['wzrost']!.start) + funduszeWDochodach(w, s);
   x.indeks += 0.04 * (cel - x.indeks);
   // Samorządowcy reagują na to, co krajowe i unijne decyzje robią z ich pieniędzmi
   if ((x.indeks < 0.985 || x.indeks > 1.03) && s.tydzien - (s.ostatnieWydarzenia['samorzad/pieniadze'] ?? -99) > 39) {

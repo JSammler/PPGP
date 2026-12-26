@@ -3,6 +3,7 @@ import { normalna, strumien } from '../losowosc.ts';
 import { budzetRoku, korzysc } from './budzet.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { mandaty, osoba, wIzbie, type Czlowiek } from './osoby.ts';
+import { pchnij } from './rozped.ts';
 import { dodajWplyw, faza, zmienOcene } from './skutki.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Expose, type Mowa, type StanGry, type Swiat } from './stan.ts';
 import { izbaPl, KONCOWE, ocenaDruku, szefRzadu } from './ustawy.ts';
@@ -50,7 +51,7 @@ export function wystap(w: Swiat, s: StanGry, id: string, x: Wystapienie): Odpowi
   const p = partia(s, id);
   p.dni -= o.dni;
   s.parlament.wnioski[d ? `mowa/debata/${d.id}/${d.etap}/${id}` : `mowa/${x.okazja}/${id}`] = s.tydzien;
-  const problem = d ? (d.rodzaj === 'budzet' ? 'finanse' : d.rodzaj === 'program' || d.rodzaj === 'uchylenie' ? znajdz(w.t.programy, d.tresc[0]!, 'program').problem : null) : x.temat!;
+  const problem = d ? (d.rodzaj === 'budzet' ? 'finanse' : d.rodzaj === 'program' || d.rodzaj === 'uchylenie' ? w.program(d.tresc[0]!).problem : null) : x.temat!;
   const mowa = przemowienie(w, s, id, kto, x, problem, d?.nazwa);
   // Niezdecydowany klub może po dobrym wystąpieniu zrezygnować z głosowania przeciw
   let extra = '';
@@ -77,6 +78,7 @@ function przemowienie(w: Swiat, s: StanGry, id: string, kto: Czlowiek, x: Wystap
   zmienOcene(s, id, 'wiarygodnosc', t.wiarygodnosc * sila * (ocena > -0.35 ? 1 : -0.6));
   if (kto.lider) zmienOcene(s, id, 'lider', t.lider * sila * (ocena > -0.35 ? 1 : -0.8)); else zmienOcene(s, id, 'lider', 0.3 * t.lider * ocena);
   s.rozglos[id] = (s.rozglos[id] ?? 0) + 0.6 * sila * (ocena > -0.35 ? 1 : -1);
+  pchnij(s, id, 2.6 * sila * (ocena > -0.35 ? 1 : -1), `Mównica: ${nazwaTematu}`);
   const p = partia(s, id);
   p.znajomosc = ogranicz(p.znajomosc + 0.8 * sila * (1 - p.znajomosc / 100), 0, 100);
   if (temat) {

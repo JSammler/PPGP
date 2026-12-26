@@ -56,7 +56,7 @@ export function obsadzFrakcje(w: Swiat, s: StanGry, p: Partia): void {
     if (!o) f.lider = [...moi].filter((x) => !zajeci.has(x.id)).sort((a, b) => (frakcjaOsoby(p, b.id) === f ? 40 : 0) + b.ambicja + b.cechy.charyzma - (frakcjaOsoby(p, a.id) === f ? 40 : 0) - a.ambicja - a.cechy.charyzma || (a.id < b.id ? -1 : 1))[0]?.id ?? '';
     zajeci.add(f.lider);
     if (!f.postulat || s.rzad.programy.some((x) => x.id === f.postulat)) {
-      if (f.postulat) { f.zadowolenie = ogranicz(f.zadowolenie + 12, 0, 100); if (p.id === s.gracz) zapisz(s, 'partie', `${znajdz(w.t.frakcje, f.id, 'frakcja').nazwa}: postulat spełniony, działa „${znajdz(w.t.programy, f.postulat, 'program').nazwa}”.`, p.id); }
+      if (f.postulat) { f.zadowolenie = ogranicz(f.zadowolenie + 12, 0, 100); if (p.id === s.gracz) zapisz(s, 'partie', `${znajdz(w.t.frakcje, f.id, 'frakcja').nazwa}: postulat spełniony, działa „${w.program(f.postulat).nazwa}”.`, p.id); }
       f.postulat = nowyPostulat(w, s, p, f);
     }
   }
@@ -108,7 +108,7 @@ function bunt(w: Swiat, s: StanGry, p: Partia, f: Frakcja, dodaj: (x: Sprawa) =>
   p.ostatnio[`bunt/${f.id}`] = s.tydzien;
   const d = znajdz(w.t.frakcje, f.id, 'frakcja');
   const o = s.osoby.find((x) => x.id === f.lider);
-  const pr = f.postulat ? znajdz(w.t.programy, f.postulat, 'program') : null;
+  const pr = f.postulat ? w.program(f.postulat) : null;
   dodaj({
     klucz: `frakcja/${f.id}/${s.tydzien}`, typ: 'frakcja', tytul: `${d.nazwa}: ultimatum`, termin: s.tydzien + 2, domyslna: 'rozmowa', dane: { frakcja: f.id },
     tekst: `To ok. ${Math.round(100 * f.sila)}% partii i mówi dziś jednym głosem${o ? `. W ich imieniu występuje ${nazwaOsoby(o)}` : ''}. Zarzut: partia o nich zapomniała.${pr ? ` Żądają punktu programu: ${pr.nazwa}.` : ''}`,
@@ -159,7 +159,7 @@ export function przyjmijPostulat(w: Swiat, s: StanGry, id: string): Odpowiedz {
   const p = partia(s, s.gracz);
   const f = p.frakcje.find((x) => x.id === id);
   if (!f?.postulat) return { ok: false, powod: 'Ta frakcja niczego teraz nie żąda.' };
-  const pr = znajdz(w.t.programy, f.postulat, 'program');
+  const pr = w.program(f.postulat);
   if (p.obietnice.some((x) => x.program === pr.id)) return { ok: false, powod: 'To już jest w programie partii.' };
   p.obietnice.push({ program: pr.id, tydzien: s.tydzien });
   f.zadowolenie = ogranicz(f.zadowolenie + 20, 0, 100);
@@ -218,7 +218,7 @@ export function widokFrakcji(w: Swiat, s: StanGry) {
   const p = partia(s, s.gracz);
   const klub = s.osoby.filter((o) => o.partia === p.id && o.izba !== null);
   return {
-    frakcje: p.frakcje.map((f) => { const d = znajdz(w.t.frakcje, f.id, 'frakcja'); const o = s.osoby.find((x) => x.id === f.lider); return { id: f.id, nazwa: d.nazwa, opis: d.opis, sila: Math.round(100 * f.sila), zadowolenie: Math.round(f.zadowolenie), lider: o ? { id: o.id, nazwa: nazwaOsoby(o), partia: p.id } : null, wKlubie: klub.filter((x) => frakcjaOsoby(p, x.id) === f).length, postulat: f.postulat ? { id: f.postulat, nazwa: znajdz(w.t.programy, f.postulat, 'program').nazwa, przyjety: p.obietnice.some((x) => x.program === f.postulat) } : null, powody: powodyFrakcji(w, s, p, f), rozmowaZa: Math.max(0, 6 - (s.tydzien - (p.ostatnio[`frakcja/${f.id}`] ?? -99))) }; }),
+    frakcje: p.frakcje.map((f) => { const d = znajdz(w.t.frakcje, f.id, 'frakcja'); const o = s.osoby.find((x) => x.id === f.lider); return { id: f.id, nazwa: d.nazwa, opis: d.opis, sila: Math.round(100 * f.sila), zadowolenie: Math.round(f.zadowolenie), lider: o ? { id: o.id, nazwa: nazwaOsoby(o), partia: p.id } : null, wKlubie: klub.filter((x) => frakcjaOsoby(p, x.id) === f).length, postulat: f.postulat ? { id: f.postulat, nazwa: w.program(f.postulat).nazwa, przyjety: p.obietnice.some((x) => x.program === f.postulat) } : null, powody: powodyFrakcji(w, s, p, f), rozmowaZa: Math.max(0, 6 - (s.tydzien - (p.ostatnio[`frakcja/${f.id}`] ?? -99))) }; }),
     zaplecze: w.t.zaplecze.map((z) => ({ id: z.id, nazwa: z.nazwa, opis: z.opis, skutek: z.skutek, poziom: p.zaplecze[z.id], maks: z.wejscie.length, stan: z.poziomy[p.zaplecze[z.id]]!, nastepny: z.poziomy[p.zaplecze[z.id] + 1] ?? null, koszt: z.wejscie[p.zaplecze[z.id]] ?? null, tydzien: p.zaplecze[z.id] ? z.tydzien[p.zaplecze[z.id] - 1]! : 0, tydzienPo: z.tydzien[p.zaplecze[z.id]] ?? null })),
   };
 }

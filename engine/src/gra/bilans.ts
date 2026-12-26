@@ -45,6 +45,6 @@ export function zamknijKadencje(w: Swiat, s: StanGry): void {
 const SLOWA = ['', 'kadencja stracona', 'słaba kadencja', 'przeciętna kadencja', 'dobra kadencja', 'bardzo dobra kadencja', 'kadencja, o której uczą w szkole'] as const;
 export function widokBilansu(w: Swiat, s: StanGry) {
   const teraz = zloz(w, s, s.parlament.od > w.t.kraj.start ? s.parlament.od : w.t.kraj.start, false);
-  const opis = (b: BilansKadencji, trwa: boolean) => ({ ...b, trwa, slowo: SLOWA[Math.round(b.ocena)]!, problemy: b.problemy.map((p) => ({ ...p, nazwa: znajdz(w.t.problemy, p.id, 'problem').nazwa })).sort((x, y) => (y.przed - y.po) - (x.przed - x.po)), obietnice: b.obietnice.map((o) => ({ ...o, nazwa: znajdz(w.t.programy, o.program, 'program').nazwa })) });
+  const opis = (b: BilansKadencji, trwa: boolean) => ({ ...b, trwa, slowo: SLOWA[Math.round(b.ocena)]!, problemy: b.problemy.map((p) => ({ ...p, nazwa: znajdz(w.t.problemy, p.id, 'problem').nazwa })).sort((x, y) => (y.przed - y.po) - (x.przed - x.po)), obietnice: b.obietnice.map((o) => ({ ...o, nazwa: w.program(o.program).nazwa })) });
   return [opis(teraz, true), ...[...s.bilans.kadencje].reverse().map((b) => opis(b, false))];
 }

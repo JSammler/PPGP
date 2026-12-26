@@ -203,7 +203,7 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
   if (faza(s) === 'kampania' && KAMPANIJNE.has(a.id)) p.wydatkiKampanii += a.koszt;
   return { ok: true, opis };
 }
-export const kosztObietnic = (w: Swiat, p: Partia): number => p.obietnice.reduce((q, o) => q + znajdz(w.t.programy, o.program, 'program').kosztMld, 0);
+export const kosztObietnic = (w: Swiat, p: Partia): number => p.obietnice.reduce((q, o) => q + w.program(o.program).kosztMld, 0);
 
 /** Kredyt w banku pod zastaw przyszłej subwencji. */
 export function wezKredyt(w: Swiat, s: StanGry, id: string, zl: number): Odpowiedz {

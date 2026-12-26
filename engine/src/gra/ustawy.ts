@@ -1,4 +1,5 @@
 /** Droga projektu: od złożenia przez obie izby do podpisu. Kluby głosują według linii, interesu wyborców, umów i relacji. */
+import { pchnij } from './rozped.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
 import { sprawdzUmowe } from './koalicja.ts';
 import { pytanieGlowy, wagaProsby, watpliwosci, wyrokPrzedPodpisem } from './trybunal.ts';
@@ -23,12 +24,12 @@ export const szefRzadu = (s: StanGry): string => Object.entries(s.rzad.udzial).s
 export const izbaPl = (w: Swiat, i: Izba) => w.t.kraj.ustroj.izby[i];
 const tygodnie = (dni: number): number => Math.max(1, Math.round(dni / 7));
 const ustroj = (w: Swiat, d: Druk): ZmianaUstroju[] => d.tresc.map((t) => znajdz(w.t.ustroj, t, 'zmiana ustroju'));
-export const programDruku = (w: Swiat, d: Druk): Program => znajdz(w.t.programy, d.tresc[0]!, 'program');
+export const programDruku = (w: Swiat, d: Druk): Program => w.program(d.tresc[0]!);
 /** Kierunek po złagodzeniu przesuwa się w stronę środka skali. */
 export const kierunekSkali = (k: number, skala: number): number => (skala < 1 ? 4 + (k - 4) * 0.6 : k);
 
 type Czesc = Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'> & Partial<Pick<Druk, 'umowy' | 'nowa' | 'id' | 'budzet' | 'wnioski'>>;
-const budzet = (w: Swiat, s: StanGry): number => budzetProgramow(w, s) - s.rzad.programy.reduce((a, p) => a + znajdz(w.t.programy, p.id, 'program').kosztMld * (p.skala ?? 1), 0);
+const budzet = (w: Swiat, s: StanGry): number => budzetProgramow(w, s) - s.rzad.programy.reduce((a, p) => a + w.program(p.id).kosztMld * (p.skala ?? 1), 0);
 /** Ile rocznie można wydać na nowe programy: zależy od limitu długu i od tego, jak dług rośnie. */
 export const budzetProgramow = (w: Swiat, s: StanGry): number => Math.round(Math.max(5, w.t.parametry.budzetNaProgramy + 1.5 * (w.ustroj<number>(s, 'ustroj.limitDlugu') - 60) - 1.5 * Math.max(0, s.spoleczenstwo.makro['dlug']! - w.t.swiat.makro['dlug']!.start) + 6 * Math.max(0, (s.tydzien / 52) - 1) + 8 * (budzetRoku(s)?.b.deficyt ?? 0)));
 
@@ -39,7 +40,7 @@ export function interesGrup(w: Swiat, s: StanGry, id: string, skutki: readonly S
 
 const OS_SUMIENIA = 'swiatopoglad';
 /** Klauzula sumienia z umowy koalicyjnej zwalnia klub z lojalności w sprawach światopoglądowych. */
-const sumienie = (w: Swiat, s: StanGry, d: Pick<Czesc, 'rodzaj' | 'tresc'>, id: string): boolean => !!s.rzad.umowa[id]?.sumienie && (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') && znajdz(w.t.programy, d.tresc[0]!, 'program').os === OS_SUMIENIA;
+const sumienie = (w: Swiat, s: StanGry, d: Pick<Czesc, 'rodzaj' | 'tresc'>, id: string): boolean => !!s.rzad.umowa[id]?.sumienie && (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') && w.program(d.tresc[0]!).os === OS_SUMIENIA;
 /** Co klub myśli o projekcie i dlaczego. Ta sama funkcja dla wszystkich partii, także gracza. */
 export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowisko {
   const powody: Powod[] = [];
@@ -54,7 +55,7 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
   if (d.budzet && wRzadzie) x += dodaj(0.4 + (s.rzad.zadowolenie[id] ?? 70) / 60, 'To budżet naszego rządu', '');
   if (d.budzet) for (const p of [...powodyBudzetu(w, s, d.budzet, id, srednia(w, s)[id] ?? 0), ...ostatniaProba(w, s, d.budzet.rok, id)]) { powody.push(p); x += p.sila; }
   else if (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') {
-    const p = znajdz(w.t.programy, d.tresc[0]!, 'program');
+    const p = w.program(d.tresc[0]!);
     const znak = d.rodzaj === 'uchylenie' ? -1 : 1;
     const os = znajdz(w.t.osie, p.os, 'oś').nazwa.toLowerCase();
     x += dodaj(znak * rozna(p.os, kierunekSkali(p.kierunek, d.skala)), `Zgodne z linią partii (${os})`, `Sprzeczne z linią partii (${os})`);
@@ -63,7 +64,7 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
     const wrazliwosc = 0.4 + (poz[oIndeks(w.t.model.osie[0]!)]! - 1) / 6;
     const koszt = znak * p.kosztMld * d.skala;
     x += dodaj(koszt > 0 ? -(koszt / 30) * wrazliwosc : (-koszt / 60) * wrazliwosc, 'Oszczędność dla budżetu', 'Za drogie');
-    if (wRzadzie && koszt > Math.max(0, budzet(w, s))) x += dodaj(-1.6, '', 'Minister finansów: brak pieniędzy');
+    if (wRzadzie && koszt > 0 && koszt > Math.max(0, budzet(w, s))) x += dodaj(-1.6, '', 'Minister finansów: brak pieniędzy');
     if (znak > 0 && partia(s, id).obietnice.some((o) => o.program === p.id)) x += dodaj(1, 'To nasza obietnica', '');
     const termin = p.ue && znak > 0 ? s.unia.wdrozenia.find((q) => q.program === p.id) : undefined;
     if (termin) x += dodaj((wRzadzie ? 1 : 0.45) + 0.2 * termin.krok, 'Unijny termin: zwłoka kosztuje', '');
@@ -212,8 +213,8 @@ export function przeszkodaProjektu(w: Swiat, s: StanGry, id: string, n: NowyProj
     const dziala = s.rzad.programy.some((p) => p.id === n.tresc[0]);
     if (n.rodzaj === 'program' && dziala) return 'To już obowiązuje.';
     if (n.rodzaj === 'uchylenie' && !dziala) return 'Nie ma czego uchylać.';
-    if (znajdz(w.t.programy, n.tresc[0]!, 'program').tryb === 'rozporzadzenie' && n.rodzaj === 'program') return 'To decyzja rządu, a nie ustawa.';
-    if (znajdz(w.t.programy, n.tresc[0]!, 'program').ue) {
+    if (w.program(n.tresc[0]!).tryb === 'rozporzadzenie' && n.rodzaj === 'program') return 'To decyzja rządu, a nie ustawa.';
+    if (w.program(n.tresc[0]!).ue) {
       if (n.rodzaj === 'uchylenie') return 'Te przepisy wdrażają prawo unijne. Samo uchylenie łamałoby traktat.';
       if (!s.unia.wdrozenia.some((x) => x.program === n.tresc[0])) return 'Ta ustawa wdraża dyrektywę, której Unia jeszcze nie przyjęła.';
     }
@@ -241,7 +242,7 @@ export const sygnatariusze = (w: Swiat, s: StanGry, id: string, n: NowyProjekt):
 
 const nazwaProjektu = (w: Swiat, n: NowyProjekt): string => {
   if (n.nowa) return 'Nowa Konstytucja';
-  const x = n.tresc.map((t) => (n.rodzaj === 'program' || n.rodzaj === 'uchylenie' ? znajdz(w.t.programy, t, 'program') : znajdz(w.t.ustroj, t, 'zmiana')).nazwa);
+  const x = n.tresc.map((t) => (n.rodzaj === 'program' || n.rodzaj === 'uchylenie' ? w.program(t) : znajdz(w.t.ustroj, t, 'zmiana')).nazwa);
   return n.rodzaj === 'uchylenie' ? `Uchylenie: ${x[0]}` : n.rodzaj === 'konstytucja' ? `Zmiana Konstytucji: ${x.join('; ')}` : x.join('; ');
 };
 const PRACA = { rzadowy: 4, poselski: 13, obywatelski: 20, 'drugiej-izby': 9 } as const;
@@ -263,7 +264,7 @@ export function wniesProjekt(w: Swiat, s: StanGry, id: string, n: NowyProjekt): 
 export const opisTrybu = (w: Swiat, s: StanGry, d: Pick<Druk, 'tryb' | 'kto'>): string => ({ rzadowy: `projekt rządowy, ${partia(s, d.kto).skrot}`, poselski: `projekt klubu ${partia(s, d.kto).skrot}`, obywatelski: 'projekt obywatelski', 'drugiej-izby': `projekt ${izbaPl(w, 1).d}` })[d.tryb];
 /** Komisja właściwa dla projektu. */
 export function komisjaDruku(w: Swiat, d: Pick<Druk, 'rodzaj' | 'tresc'>, izba: Izba = 0): string {
-  const problem = d.rodzaj === 'budzet' ? 'finanse' : d.rodzaj === 'program' || d.rodzaj === 'uchylenie' ? znajdz(w.t.programy, d.tresc[0]!, 'program').problem : 'ustroj';
+  const problem = d.rodzaj === 'budzet' ? 'finanse' : d.rodzaj === 'program' || d.rodzaj === 'uchylenie' ? w.program(d.tresc[0]!).problem : 'ustroj';
   return (w.t.komisje.find((k) => k.izba === izba && k.problemy.includes(problem)) ?? w.t.komisje.find((k) => k.izba === izba && k.problemy.includes('ustroj'))!).id;
 }
 /** Marszałek układa porządek obrad, a przewodniczący komisji decyduje o tempie prac. */
@@ -525,6 +526,7 @@ function skutkiGlosowania(w: Swiat, s: StanGry, d: Druk, g: Glosowanie): void {
   // Własny projekt pod głosowaniem pokazuje wyborcom, czego partia chce, nawet gdy przepadnie
   if (d.tryb !== 'rzadowy' && d.tryb !== 'obywatelski') { zmienOcene(s, d.kto, 'wiarygodnosc', 0.9); s.rozglos[d.kto] = (s.rozglos[d.kto] ?? 0) + 0.7; if (d.rodzaj === 'program') { const q = s.spoleczenstwo.problemy[programDruku(w, d).problem]!; q.uwaga = ogranicz(q.uwaga + 3, 0, 100); } }
   if (d.rodzaj === 'budzet' && !g.przyjete) { s.nastroje = { ...s.nastroje, ocenaRzadu: ogranicz(s.nastroje.ocenaRzadu - 2, -50, 50) }; }
+  if (d.tryb !== 'obywatelski' && d.rodzaj !== 'budzet') pchnij(s, d.kto, d.tryb === 'rzadowy' ? (g.przyjete ? 0.6 : -3) : g.przyjete ? 6 : 1.6, `${g.przyjete ? 'Wygrane głosowanie' : d.tryb === 'rzadowy' ? 'Przegrane głosowanie' : 'Własny projekt na sali'}: ${d.nazwa}`);
   if (d.tryb !== 'rzadowy' && g.przyjete && !s.rzad.udzial[d.kto]) { zmienOcene(s, d.kto, 'lider', 1.5); s.rozglos[d.kto] = (s.rozglos[d.kto] ?? 0) + 0.8; }
   // Głosowanie wbrew linii albo danemu słowu kosztuje, i gracza, i komputer
   for (const id of Object.keys(g.kluby)) {

@@ -113,11 +113,15 @@ export const sztabTygodnia = (w: Swiat, p: Partia): number => w.t.parametry.szta
 
 /** Przy pustej kasie biura pracują na pół gwizdka: zostają wolontariusze i najtańsze lokale. */
 export const oszczednie = (p: Partia): boolean => p.kasa < 300_000;
+/** Ludzie wpłacają na zwycięzców: passa zwiększa darowizny, zła passa je zmniejsza. */
+const hojnosc = (s: StanGry, p: Partia): number => { const i = s.rozped[p.id]?.impet ?? 0; return i > 0 ? 1 + i / 45 : 1 + i / 180; };
 export function bilansTygodnia(w: Swiat, s: StanGry, p: Partia) {
   const { parametry: par } = w.t;
   const x = {
     skladki: Math.round(p.czlonkowie * par.skladka),
-    darowizny: Math.round((srednia(w, s)[p.id] ?? 0) * 100 * par.darowiznyTydzien * wplywZarzadu(s, p, 'skarbnik')),
+    darowizny: Math.round((srednia(w, s)[p.id] ?? 0) * 100 * par.darowiznyTydzien * wplywZarzadu(s, p, 'skarbnik') * hojnosc(s, p)),
+    // Partia bez subwencji żyje z drobnych, regularnych wpłat; płacą chętniej, gdy widać, że coś z tego będzie
+    ...(p.subwencja ? {} : { sympatycy: Math.round(par.wplatySympatykow * Math.min(2.2, Math.sqrt((srednia(w, s)[p.id] ?? 0) / 0.015)) * hojnosc(s, p)) }),
     subwencja: Math.round(p.subwencja / 52),
     biura: -Math.round((oszczednie(p) ? 0.55 : 1) * (par.pensjaSztabu * (0.35 + p.czlonkowie / 40000) + wielkoscStruktur(p) * (0.4 + wielkoscStruktur(p) / 167) * par.kosztStruktury)),
     zaplecze: -kosztZaplecza(w, p),

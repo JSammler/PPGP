@@ -88,6 +88,27 @@ const zanik = (m: Model, w: Wplyw, tydzien: number): number => {
   return polowa === undefined ? 1 : 0.5 ** (Math.max(0, tydzien - w.tydzien) / polowa);
 };
 
+const klucze = new WeakMap<Zasieg, string>();
+const kluczZasiegu = (z: Zasieg): string => {
+  let k = klucze.get(z);
+  if (k === undefined) klucze.set(z, (k = z.jednostki || z.komorki || z.typy ? JSON.stringify([z.jednostki && [...z.jednostki].sort(), z.komorki && [...z.komorki].sort(), z.typy && [...z.typy].sort()]) : ''));
+  return k;
+};
+/**
+ * Skutki tej samej przyczyny, partii i zasięgu słabną w tym samym tempie, więc ich sumę można zapisać jako jeden wpis bez zmiany wyniku.
+ * Bez tego zapis gry puchł o setki kilobajtów.
+ */
+export function polaczWplywy(m: Model, wplywy: readonly Wplyw[], tydzien: number): Wplyw[] {
+  const x = new Map<string, Wplyw>();
+  for (const w of wplywy) {
+    const klucz = `${w.przyczyna}|${w.partia}|${kluczZasiegu(w.zasieg)}`;
+    const sila = w.sila * zanik(m, w, tydzien);
+    const jest = x.get(klucz);
+    x.set(klucz, jest ? { ...jest, sila: jest.sila + sila } : { ...w, sila, tydzien });
+  }
+  return [...x.values()];
+}
+
 /** Następny tydzień: skutki słabną, a poparcie losowo się waha. Ten sam stan i ziarno dają zawsze ten sam wynik. */
 export function nastepnyTydzien(m: Model, n: Nastroje, ziarno: string | number): Nastroje {
   const tydzien = n.tydzien + 1;
@@ -95,7 +116,7 @@ export function nastepnyTydzien(m: Model, n: Nastroje, ziarno: string | number):
   const powrot = 0.5 ** (1 / polowaSzumu);
   return {
     ...n, tydzien,
-    wplywy: n.wplywy.filter((w) => Math.abs(w.sila) * zanik(m, w, tydzien) > 1e-4),
+    wplywy: polaczWplywy(m, n.wplywy, tydzien).filter((w) => Math.abs(w.sila) > 1e-4),
     // Osobny strumień na partię i tydzień: nowa partia nie zmienia losów pozostałych
     szum: Object.fromEntries(m.partie.map((p) => [p, (n.szum[p] ?? 0) * powrot + m.dane.bledy.tydzien * udzialSzumu * normalna(strumien(ziarno, `nastroje/${tydzien}/${p}`))])),
   };
@@ -185,8 +206,7 @@ export function skutkiWedlugPrzyczyn(m: Model, n: Nastroje, taktyka?: Taktyka): 
   const grupy = new Map<string, { w: Wplyw; sila: number }>();
   for (const w of n.wplywy) {
     if (!m.indeks.has(w.partia)) throw new Error(`Nieznana partia: ${w.partia}`);
-    const { jednostki, komorki, typy } = w.zasieg;
-    const klucz = JSON.stringify([w.przyczyna, w.partia, jednostki && [...jednostki].sort(), komorki && [...komorki].sort(), typy && [...typy].sort()]);
+    const klucz = `${w.przyczyna}|${w.partia}|${kluczZasiegu(w.zasieg)}`;
     const g = grupy.get(klucz);
     const sila = w.sila * zanik(m, w, n.tydzien);
     if (g) g.sila += sila;

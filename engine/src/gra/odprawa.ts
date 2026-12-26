@@ -39,7 +39,7 @@ export function odprawa(w: Swiat, s: StanGry) {
       const bez = { za: p.prognoza.za - (teraz === 'za' ? moi : 0), przeciw: p.prognoza.przeciw - (teraz === 'przeciw' ? moi : 0) };
       const prog = p.prognoza.potrzeba;
       const wazymy = !p.komisja && bez.za < prog && bez.za + moi >= prog;
-      const pr = d && (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') ? znajdz(w.t.programy, d.tresc[0]!, 'program') : null;
+      const pr = d && (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') ? w.program(d.tresc[0]!) : null;
       const znak = d?.rodzaj === 'uchylenie' ? -1 : 1;
       const grupy = pr ? pr.skutki.flatMap((x) => (x.co === 'grupa' ? [{ nazwa: znajdz(w.t.grupy, x.id, 'grupa').nazwa, ile: x.delta * znak }] : [])).sort((a, b) => Math.abs(b.ile) - Math.abs(a.ile)) : [];
       const buntownicy = pr ? wIzbie(s, p.izba).filter((x) => x.partia === ja && x.o.lojalnosc < 46).length : 0;

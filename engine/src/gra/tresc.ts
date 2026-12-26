@@ -182,6 +182,7 @@ export const NAZWY_PARAMETROW = [
   'grupaSila', 'antysystemSila', 'rozpoznawalnoscMin', 'rozpoznawalnoscMax', 'ruchProg', 'karaKoalicji', 'karaRoznicy', 'podpisyAkcja', 'podpisyStruktury', 'rejestracjaTygodnie', 'startNowejKasa',
   'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu', 'frekwencjaBaza', 'frekwencjaPolaryzacja', 'frekwencjaLos',
   'zakorzenienie', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu', 'progNaturalny', 'umowaMiejsca', 'umowaJedynki', 'frekwencjaGlowa1', 'frekwencjaGlowa2',
+  'rozpedSila', 'rozpedPamiec', 'rozpedSzum', 'wybiciaCzestosc', 'zapasciCzestosc', 'ideeCzestosc', 'wplatySympatykow',
 ] as const;
 type Nazwa = (typeof NAZWY_PARAMETROW)[number];
 const ParametryGry = z.looseObject({ uwaga: z.string() }).transform((p, ctx): Record<Nazwa, number> => {
@@ -223,7 +224,7 @@ export const Tresc = z.strictObject({
   }),
   reguly: ZbiorRegul, regulyPartii: ZbiorRegul, regulyUstroju: ZbiorRegul, dniWolne: DniWolne, model: DaneModelu, parametryModelu: Parametry, pracownie: z.array(Pracownia), swiat: DaneSwiata,
   /** Opis osi poglądów: co znaczy lewy (1) i prawy (7) koniec skali. */
-  osie: z.array(z.strictObject({ id: T, nazwa: T, lewy: T, prawy: T })),
+  osie: z.array(z.strictObject({ id: T, nazwa: T, lewy: T, prawy: T, /** Nazwy fal opinii: ku lewemu i prawemu końcowi osi. */ fale: z.tuple([T, T]) })),
   linie: z.array(Linia), partie: z.array(PartiaStartowa), problemy: z.array(Problem), grupy: z.array(Grupa), fale: z.array(Fala), programy: z.array(Program), akcje: z.array(Akcja),
   poprawki: z.array(WzorPoprawki).min(5), referenda: z.array(PytanieReferendum).min(5), sledcza: TrescSledczej, spolki: TrescSpolek, organizacje: TrescOrganizacji, kryzysy: TrescKryzysow, dyplomacja: TrescDyplomacji, urzedy: TrescUrzedow,
   media: z.array(Medium), wydarzenia: z.array(Wydarzenie), naglowki: Naglowki, nazwy: Nazwy, przeszlosci: z.array(Przeszlosc).min(1),

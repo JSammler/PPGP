@@ -46,6 +46,7 @@ import { pustaUnia, tydzienUnii, uniaNaStart } from './unia.ts';
 import { obsadzZarzad, posiedzeniaZarzadow } from './zarzad.ts';
 import { noweWydarzenia, poTerminie } from './wydarzenia.ts';
 import { budzetNaStart, porzadekObradTygodnia, tydzienBudzetu } from './posiedzenie.ts';
+import { tydzienRozpedu } from './rozped.ts';
 import { tydzienMow } from './wystapienia.ts';
 import { obsadzKancelarie } from './kancelaria.ts';
 
@@ -69,7 +70,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
     });
   }
   const s: StanGry = {
-    unia: pustaUnia(),
+    rozped: {}, boomy: [], boomyMinione: [], slady: [], unia: pustaUnia(),
     samorzad: { naListy: [], doGlowy: null, dogrywki: [], koniec: '', data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {} },
     wersja: WERSJA_STANU, ziarno, data: t.kraj.start, tydzien: 0, dzien: 0, gracz: start.rodzaj === 'istniejaca' ? start.partia : ID_NOWEJ, tytulStartu: start.rodzaj, partie,
     nastroje: nastrojeStartowe(m, t.kraj.rzad, m.partie.map((p) => branza[p]!), t.kraj.listy), branza,
@@ -263,6 +264,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   rejestracjaList(w, s);
   // 5. Sondaże i media
   publikujSondaze(w, s, poparcieTeraz(w, s), faza(s) === 'kampania' ? 0.8 : 0.4);
+  tydzienRozpedu(w, s, nowa);
   tydzienMediow(w, s, poziomy);
   zapiszHistorie(w, s);
   // Zapis nie może rosnąć bez końca: stare badania i drobne wpisy nie są już potrzebne
@@ -274,7 +276,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
     const po = nastrojeWyborcze(w, s);
     if (m.P === przed.m.P) {
       const i = m.indeks.get(s.gracz)!;
-      const x = wyjasnijZmiane(m, przed.n, po.n, w.t.kraj.listy, { taktykaA: przed.t, taktykaB: po.t });
+      const x = wyjasnijZmiane(m, przed.n, po.n, w.t.kraj.listy, { taktykaA: przed.t, taktykaB: po.t, kroki: 1 });
       s.wyjasnienie = [...x.wklady].map(([przyczyna, v]) => ({ przyczyna, punkty: 100 * v[i]! })).filter((y) => Math.abs(y.punkty) >= 0.005).sort((a, b) => Math.abs(b.punkty) - Math.abs(a.punkty));
     }
   }

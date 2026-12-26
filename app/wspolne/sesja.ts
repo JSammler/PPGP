@@ -5,7 +5,7 @@
 import {
   glosujUE, kampaniaPE, lokomotywy, negocjujUE, podzialFunduszy, sciagnij, sprawozdanieUE, stanowiskoUE, ustepstwoUE, widokAktu, widokUnii, zabiegajOStanowisko, zalozGrupe, zaprosDelegacje, zmienGrupe, type SposobUE,
   bledyNowejPartii, katalogProjektow, losujPolityka, mapaSondazowa, nazwaOsoby, nieufnoscMinistra, nowaGra, ocenaPakietu, odpowiedzNaOferte, odwolajMarszalka, partia, podajSieDoDymisji, porzadekObrad, powodPauzy, powolajSledcza, prognozaGracza,
-  prosbaOZaufanie, przekonaj, przemow, przewin, rozstrzygnijSprawe, samorozwiazanie, slowniki, tura, uruchomProgram, ustawPakt, ustawPriorytet, wezKredyt, WERSJA_STANU, widok, widokLudzi, widokOsoby, widokParlamentu, widokRzadu, widokUstroju, wieczorWyborczy,
+  prosbaOZaufanie, przekonaj, przemow, przewin, rozstrzygnijSprawe, samorozwiazanie, slowniki, tura, uruchomProgram, ustawPakt, ustawPriorytet, wezKredyt, WERSJA_STANU, widok, widokLudzi, widokOsoby, widokParlamentu, widokRzadu, widokUstroju, wieczorWyborczy, przeniesZapis, zapiszSlad, zmianyPoDecyzji, type ZmianaSladu,
   kandydatNaSzefa, odwolajSzefa, powolajNamiestnika, ustawBezKoalicji, ustawKampanie, ustawKierunek, wezPodOpieke, widokJednostki, widokSamorzadu,
   szefRzadu, glosujTeraz, ocenaBudzetu, transmisja, widokBudzetu, widokMownicy, widokPosiedzenia, wyglosExpose, wystap, zlozBudzet, type Budzet, type Wystapienie,
   glosyNaSali, inicjatywa, powolajDoZarzadu, przygotujDebate, wyznaczSzefaKlubu, wniesProjekt, wotumNieufnosci, wotumZaufania, wycofaj, wyjdzZKoalicji, wykonaj, wymienMinistra, zlozSkarge, poprosOPytanie, audyt, przyjmijPostulat, rozmowaZFrakcja, zmienZaplecze, type RodzajZaplecza, widokSadow, otworzRozmowy, przyjmijZadania, negocjujZaproszenie, odpowiedzRzadowi, type Przydzial, przyjmijWarunki, rozpocznijRozmowy, zakonczRozmowy, zaproponujWarunki, ustawTemat, ustawRegiony, wyjazd, wystawKandydata, prawybory, zbiorkaPodpisow, poziomKampaniiGlowy, prosOPoparcie, widokWyborow, wieczorOgolny, type Arena, type WarunkiListy, type RodzajKampanii, zaprosDoRzadu, zdecyduj, zerwij, type Druk, type Glos, type NowyProjekt, type Odpowiedz, type Sposob, type Slowniki, type StanGry, type Start, type Swiat,
@@ -43,7 +43,7 @@ export class Sesja {
 
   private get stan(): StanGry { if (!this.s) throw new Error('Najpierw rozpocznij albo wczytaj grę.'); return this.s; }
   /** Zmiana na kopii: gdy coś pójdzie źle w połowie, gra zostaje w poprzednim stanie. */
-  private zmien<T>(f: (s: StanGry) => T): T {
+  private zmien<T>(f: (s: StanGry) => T, co = ''): T {
     const przed = this.stan;
     const kopia = JSON.parse(JSON.stringify(przed)) as StanGry;
     // Pamięć podręczna modelu i średniej rozpoznaje dane po tablicach
@@ -52,8 +52,13 @@ export class Sesja {
     kopia.sondaze = przed.sondaze;
     const x = f(kopia);
     this.s = kopia;
+    this.zmiany = [];
+    // Skutek mierzymy, zamiast go zapowiadać: gracz widzi, co naprawdę drgnęło po decyzji
+    const opis = typeof x === 'string' ? x : (x as Partial<Odpowiedz> | undefined)?.ok ? (x as { opis: string }).opis : null;
+    if (opis !== null) { this.zmiany = zmianyPoDecyzji(this.w, przed, kopia); zapiszSlad(this.w, kopia, co, opis, this.zmiany); }
     return x;
   }
+  private zmiany: ZmianaSladu[] = [];
   /** Głosowania z ostatniego polecenia, których gracz jeszcze nie widział: interfejs pokazuje je na sali. */
   private widziane = 0;
   private noweGlosowania(): { id: number; ludzie: boolean }[] {
@@ -62,7 +67,8 @@ export class Sesja {
     this.widziane = p.numer;
     return l;
   }
-  private po(odpowiedz: Odpowiedz & { powody?: { tekst: string; za: boolean }[] }) { return { odpowiedz, nowe: this.noweGlosowania(), widok: widok(this.w, this.stan) }; }
+  private po(odpowiedz: Odpowiedz & { powody?: { tekst: string; za: boolean }[] }) { return { odpowiedz, zmiany: odpowiedz.ok ? this.zmiany : [], nowe: this.noweGlosowania(), widok: widok(this.w, this.stan) }; }
+  private tytulWydarzenia(klucz: string): string { const a = this.stan.aktywne.find((x) => x.klucz === klucz); return this.w.t.wydarzenia.find((x) => x.id === a?.id)?.tytul ?? ''; }
   private async utrwal(id: string, nazwa: string): Promise<void> {
     const s = this.stan;
     const p = partia(s, s.gracz);
@@ -91,8 +97,8 @@ export class Sesja {
     await this.utrwal(AUTOZAPIS, 'Zapis automatyczny');
     return { powod: x.powod, tur: x.tur, nowe: this.noweGlosowania(), widok: widok(this.w, this.stan) };
   }
-  async akcja(d: { id: string; cel?: string }) { return this.po(this.zmien((s) => wykonaj(this.w, s, s.gracz, d.id, d.cel))); }
-  async decyzja(d: { klucz: string; opcja: number }) { return this.po({ ok: true, opis: this.zmien((s) => zdecyduj(this.w, s, d.klucz, d.opcja)) }); }
+  async akcja(d: { id: string; cel?: string }) { return this.po(this.zmien((s) => wykonaj(this.w, s, s.gracz, d.id, d.cel), this.w.t.akcje.find((a) => a.id === d.id)?.nazwa)); }
+  async decyzja(d: { klucz: string; opcja: number }) { return this.po({ ok: true, opis: this.zmien((s) => zdecyduj(this.w, s, d.klucz, d.opcja), this.tytulWydarzenia(d.klucz)) }); }
   async kredyt(d: { zl: number }) { return this.po(this.zmien((s) => wezKredyt(this.w, s, s.gracz, d.zl))); }
   async lista(d: { partner: string; forma: 'koalicja' | 'lista'; arena: Arena }) { return this.po(this.zmien((s) => rozpocznijRozmowy(this.w, s, d.partner, d.forma, d.arena))); }
   async warunki(d: { partner: string; arena: Arena; warunki: WarunkiListy }) { return this.po(this.zmien((s) => zaproponujWarunki(this.w, s, d.arena, d.partner, d.warunki))); }
@@ -119,12 +125,12 @@ export class Sesja {
   async wieczorOgolny(d: { id: string }) { return wieczorOgolny(this.w, this.stan, d.id); }
   async pakt(d: { zgoda: boolean }) { return this.po(this.zmien((s) => ustawPakt(s, d.zgoda))); }
   async program(d: { id: string }) { return this.po(this.zmien((s) => uruchomProgram(this.w, s, s.gracz, d.id))); }
-  async sprawa(d: { klucz: string; opcja: string }) { return this.po(this.zmien((s) => rozstrzygnijSprawe(this.w, s, d.klucz, d.opcja))); }
+  async sprawa(d: { klucz: string; opcja: string }) { return this.po(this.zmien((s) => rozstrzygnijSprawe(this.w, s, d.klucz, d.opcja), this.stan.sprawy.find((x) => x.klucz === d.klucz)?.tytul)); }
   async plan(d: { id: string; budzet: number | null; lider: boolean }) {
     if (!this.w.t.plany.some((p) => p.id === d.id)) throw new Error('Nie ma takiego planu.');
     return this.po(this.zmien((s) => { s.plan = { id: d.id, budzet: d.budzet === null ? null : Math.max(0, Math.min(5_000_000, Math.round(Number(d.budzet) || 0))), lider: !!d.lider }; return { ok: true as const, opis: d.id === 'brak' ? 'Sztab czeka na polecenia. Nic nie zrobi sam.' : 'Sztab zna zadanie. Raport zobaczysz po zakończeniu tury.' }; }));
   }
-  async projekt(d: NowyProjekt) { return this.po(this.zmien((s) => wniesProjekt(this.w, s, s.gracz, d))); }
+  async projekt(d: NowyProjekt) { return this.po(this.zmien((s) => wniesProjekt(this.w, s, s.gracz, d), 'Projekt ustawy')); }
   async stanowisko(d: { druk: number; glos: Glos | 'wolne' | null }) {
     return this.po(this.zmien((s) => { if (d.glos) s.parlament.stanowiska[d.druk] = d.glos; else delete s.parlament.stanowiska[d.druk]; return { ok: true as const, opis: d.glos ? 'Klub zna decyzję kierownictwa.' : 'Klub zagłosuje tak, jak radzi jego szef.' }; }));
   }
@@ -164,7 +170,7 @@ export class Sesja {
   async stanowiskoSali(d: { klucz: string; glos: Glos | 'wolne' | null }) {
     return this.po(this.zmien((s) => { if (d.glos) s.parlament.stanowiska[d.klucz] = d.glos; else delete s.parlament.stanowiska[d.klucz]; return { ok: true as const, opis: d.glos ? 'Klub zna decyzję kierownictwa.' : 'Klub zagłosuje tak, jak radzi jego szef.' }; }));
   }
-  async wystap(d: Wystapienie) { return this.po(this.zmien((s) => wystap(this.w, s, s.gracz, d))); }
+  async wystap(d: Wystapienie) { return this.po(this.zmien((s) => wystap(this.w, s, s.gracz, d), 'Wystąpienie w Sejmie')); }
   async expose(d: { priorytety: string[]; ton: string }) { return this.po(this.zmien((s) => (s.rzad.proces?.kandydat === s.gracz ? wyglosExpose(this.w, s, d.priorytety, d.ton) : { ok: false as const, powod: 'Teraz nie Ty tworzysz rząd.' }))); }
   async zlozBudzet(d: Pick<Budzet, 'deficyt' | 'wiecej' | 'mniej'>) { return this.po(this.zmien((s) => (szefRzadu(s) === s.gracz ? zlozBudzet(this.w, s, d) : { ok: false as const, powod: 'Projekt budżetu składa szef rządu.' }))); }
   async posiedzenie() { return widokPosiedzenia(this.w, this.stan); }
@@ -243,6 +249,7 @@ export class Sesja {
     const x = await this.magazyn.wczytaj(d.id);
     if (!x) throw new Error('Nie ma takiego zapisu.');
     const s = JSON.parse(await rozpakuj(x)) as StanGry;
+    przeniesZapis(s);
     if (s.wersja !== WERSJA_STANU) throw new Error(`Zapis pochodzi z innej wersji gry (${s.wersja}, a potrzebna jest ${WERSJA_STANU}).`);
     this.s = s;
     this.widziane = s.parlament.numer;

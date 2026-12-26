@@ -91,7 +91,7 @@
       "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
     },
     "wydarzenie": {
-      "wartosc": 0.2,
+      "wartosc": 0.3,
       "status": "ZAŁOŻENIE",
       "opis": "Najwyższy łączny skutek tej przyczyny (logarytm szans); kolejne działania dają coraz mniej"
     },

@@ -11,7 +11,7 @@ type Dane = Swiat['t']['organizacje']['lista'][number];
 type Dodaj = (x: Sprawa) => void;
 const dane = (w: Swiat, id: string): Dane => znajdz(w.t.organizacje.lista, id, 'organizacja');
 const metoda = (w: Swiat, id: string) => znajdz(w.t.organizacje.metody, id, 'metoda');
-const program = (w: Swiat, id: string) => znajdz(w.t.programy, id, 'program');
+const program = (w: Swiat, id: string) => w.program(id);
 /** Do czego dąży stosunek do partii, gdy nic się nie dzieje: do podobieństwa poglądów. */
 const zPogladow = (w: Swiat, s: StanGry, d: Dane, p: string): number => ogranicz(34 - 15 * Math.abs(d.kierunek - pozycjaPartii(w, s, p, d.os)), -45, 40);
 

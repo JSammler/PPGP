@@ -205,8 +205,8 @@ export function widokReferendow(w: Swiat, s: StanGry) {
   return {
     trwa: r ? { ...r, ...pytanieKrotko(w, r.pytanie), potrzeba: potrzebnePodpisy(w, s), dni: r.data ? Math.round((Date.parse(r.data) - Date.parse(s.data)) / 86_400_000) : null, moje: r.stanowiska[s.gracz] ?? 'milczy', izba: izbaPl(w, r.droga === 'glowa' ? 1 : 0).m, prognoza: r.etap === 'wniosek' ? prognozaWniosku(w, s, r.pytanie, r.kto, r.droga === 'glowa' ? 1 : 0) : null } : null,
     poziomy: KAMPANIA_REFERENDUM.map((k, i) => ({ id: i, ...k })),
-    pytania: w.t.referenda.map((q) => ({ id: q.id, nazwa: q.nazwa, pytanie: q.pytanie, problem: q.problem, uwaga: Math.round(s.spoleczenstwo.problemy[q.problem]!.uwaga), nasze: Math.round(10 * wobecPytania(w, s, s.gracz, q.id)) / 10, badanie: Math.round(procentTak(w, s, q.id, {}, {}) / 5) * 5, program: q.program ? znajdz(w.t.programy, q.program, 'program').nazwa : null, drogi: drogi.map((d) => ({ id: d, przeszkoda: przeszkodaReferendum(w, s, s.gracz, q.id, d) })) })),
+    pytania: w.t.referenda.map((q) => ({ id: q.id, nazwa: q.nazwa, pytanie: q.pytanie, problem: q.problem, uwaga: Math.round(s.spoleczenstwo.problemy[q.problem]!.uwaga), nasze: Math.round(10 * wobecPytania(w, s, s.gracz, q.id)) / 10, badanie: Math.round(procentTak(w, s, q.id, {}, {}) / 5) * 5, program: q.program ? w.program(q.program).nazwa : null, drogi: drogi.map((d) => ({ id: d, przeszkoda: przeszkodaReferendum(w, s, s.gracz, q.id, d) })) })),
     archiwum: [...s.referenda.archiwum].reverse().map((x) => ({ ...x, ...pytanieKrotko(w, x.pytanie) })),
   };
 }
-const pytanieKrotko = (w: Swiat, id: string) => { const q = pytanie(w, id); return { nazwa: q.nazwa, tresc: q.pytanie, program: q.program ? znajdz(w.t.programy, q.program, 'program').nazwa : null }; };
+const pytanieKrotko = (w: Swiat, id: string) => { const q = pytanie(w, id); return { nazwa: q.nazwa, tresc: q.pytanie, program: q.program ? w.program(q.program).nazwa : null }; };

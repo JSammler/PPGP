@@ -25,6 +25,7 @@ import { mandaty as mandatyIzby, osoba } from './osoby.ts';
 import { TONY } from './kadencja.ts';
 import { porzadekObradTygodnia } from './posiedzenie.ts';
 import { widokPanstwa, stronaSali } from './widokParlamentu.ts';
+import { widokRozpedu } from './rozped.ts';
 import { wstawNazwy } from './wydarzenia.ts';
 import type { Skutek, Wydarzenie } from './tresc.ts';
 
@@ -152,6 +153,7 @@ export function widok(w: Swiat, s: StanGry) {
     oferty: s.oferty.map((o) => ({ ...o, doListy: naLiscieZ(s, o.arena), tygodni: o.termin - s.tydzien, arenaNazwa: NAZWY_AREN[o.arena], prog: progiAreny(w, s, o.arena) })), porozumienia: s.porozumienia.parlament, wieczory: s.wieczory,
     /** Wybory, które już są w kalendarzu, najbliższe pierwsze. */
     najblizsze: [{ rodzaj: 'parlament' as const, data: s.wybory.wynik ? null : s.wybory.data }, ...(['glowa', 'samorzad', 'unia'] as const).map((rodzaj) => ({ rodzaj, data: dataKampanii(s, rodzaj) }))].flatMap((x) => (x.data && x.data > s.data ? [{ rodzaj: x.rodzaj, data: x.data, nazwa: NAZWY_WYBOROW[x.rodzaj], dni: dniMiedzy(s.data, x.data), druga: x.rodzaj === 'glowa' ? !!s.glowa.wybory?.druga : x.rodzaj === 'samorzad' && !s.samorzad.data }] : [])).sort((a, b) => a.dni - b.dni),
+    rozped: widokRozpedu(w, s), slady: s.slady.slice(-25).reverse(),
     media: s.media, kronika: s.kronika.slice(-450),
   };
 }

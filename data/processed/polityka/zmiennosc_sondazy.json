@@ -1,0 +1,49 @@
+{
+ "opis": "Odchylenie standardowe zmiany logarytmu poparcia partii między miesiącami; mediany miesięczne z co najmniej dwóch sondaży, październik 2011 - grudzień 2026",
+ "zrodlo": "Wikipedia, Opinion polling for the 2015, 2019, 2023 and next Polish parliamentary election (CC BY-SA 4.0), pobrane 2026-12-26",
+ "status": "ZMIERZONE; dla partii poniżej 5% część zmian to błąd próby i zaokrąglenia",
+ "odchylenie": {
+  "1 mies. <5": 0.31,
+  "1 mies. 5-10": 0.18,
+  "1 mies. 10-20": 0.17,
+  "1 mies. 20+": 0.07,
+  "6 mies. <5": 0.64,
+  "6 mies. 5-10": 0.37,
+  "6 mies. 10-20": 0.33,
+  "6 mies. 20+": 0.18,
+  "12 mies. <5": 0.74,
+  "12 mies. 5-10": 0.5,
+  "12 mies. 10-20": 0.47,
+  "12 mies. 20+": 0.24
+ },
+ "wybicia": [
+  {
+   "partia": "Nowoczesna",
+   "z": 4,
+   "na": 22,
+   "od": "2015-07",
+   "do": "2016-01"
+  },
+  {
+   "partia": "Polska 2050",
+   "z": 6,
+   "na": 22,
+   "od": "2020-12",
+   "do": "2021-06"
+  },
+  {
+   "partia": "Konfederacja",
+   "z": 3,
+   "na": 8.5,
+   "od": "2020-12",
+   "do": "2021-03"
+  },
+  {
+   "partia": "Konfederacja Korony Polskiej",
+   "z": 3.5,
+   "na": 9,
+   "od": "2025-08",
+   "do": "2026-02"
+  }
+ ]
+}

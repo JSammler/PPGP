@@ -120,7 +120,7 @@ function kolejny(s: StanGry): string | null {
 export function watpliwosci(w: Swiat, s: Pick<StanGry, 'ziarno'>, d: Pick<Druk, 'rodzaj' | 'tresc' | 'skala'>): number {
   const u = strumien(s.ziarno, `watpliwosci/${d.rodzaj === 'budzet' ? 'budzet' : [...d.tresc].sort().join('+')}`).ulamek();
   if (d.rodzaj === 'budzet') return 0.1 + 0.3 * u;
-  const k = d.tresc.map((t) => (d.rodzaj === 'ustroj' ? znajdz(w.t.ustroj, t, 'zmiana') : znajdz(w.t.programy, t, 'program')).kierunek);
+  const k = d.tresc.map((t) => (d.rodzaj === 'ustroj' ? znajdz(w.t.ustroj, t, 'zmiana') : w.program(t)).kierunek);
   const skrajnosc = k.reduce((a, x) => a + Math.abs(x - 4), 0) / Math.max(1, k.length);
   // Dobre zaplecze eksperckie wyłapuje błędy, zanim zrobi to sąd
   const autor = 'partie' in s ? (s as StanGry).partie.find((p) => p.id === (d as Druk).kto) : undefined;
@@ -196,7 +196,7 @@ export function zlozSkarge(w: Swiat, s: StanGry, kto: string, program: string): 
   const x = znajdz(mozliweSkargi(w, s, kto).map((y) => ({ ...y, id: y.program })), program, 'ustawa');
   if (x.przeszkoda) return { ok: false, powod: x.przeszkoda };
   const p = s.rzad.programy.find((y) => y.id === program)!;
-  const d = znajdz(w.t.programy, program, 'program');
+  const d = w.program(program);
   const termin = s.tydzien + czasSprawy(w, s, jakDruk(program, p.kto, p.skala), `skarga/${s.tydzien}/${program}`) + 8;
   s.trybunal.sprawy.push({ id: ++s.trybunal.numer, tryb: 'skarga', program, nazwa: d.nazwa, kto, od: s.tydzien, data: s.data, termin });
   s.parlament.wnioski[`skarga/${kto}`] = s.tydzien;
@@ -227,9 +227,9 @@ function wykonaj(w: Swiat, s: StanGry, program: string, wynik: 'czesciowo' | 'ni
   const p = s.rzad.programy.find((x) => x.id === program);
   if (!p) return;
   if (wynik === 'czesciowo') p.skala = Math.min(p.skala ?? 1, 0.5); else s.rzad.programy = s.rzad.programy.filter((x) => x !== p);
-  zapisz(s, 'rzad', `${wynik === 'czesciowo' ? 'Część przepisów traci moc' : 'Ustawa traci moc'} po wyroku: ${znajdz(w.t.programy, program, 'program').nazwa}.`, p.kto, true);
+  zapisz(s, 'rzad', `${wynik === 'czesciowo' ? 'Część przepisów traci moc' : 'Ustawa traci moc'} po wyroku: ${w.program(program).nazwa}.`, p.kto, true);
 }
-function odroczenie(w: Swiat, s: StanGry, program: string): number { return Math.abs(znajdz(w.t.programy, program, 'program').kosztMld) >= 5 ? w.ustroj<number>(s, 'trybunal.odroczenieTygodni') : 0; }
+function odroczenie(w: Swiat, s: StanGry, program: string): number { return Math.abs(w.program(program).kosztMld) >= 5 ? w.ustroj<number>(s, 'trybunal.odroczenieTygodni') : 0; }
 function przyjmijWyrok(w: Swiat, s: StanGry, x: WyrokTrybunalu): void {
   const t = odroczenie(w, s, x.program!);
   if (t) { s.trybunal.odroczone.push({ program: x.program!, tydzien: s.tydzien + t, wynik: x.wynik as 'czesciowo' | 'niezgodna' }); zapisz(s, 'rzad', `Przepisy „${x.nazwa}” stracą moc za ${t} tygodni. Tyle czasu ma parlament na poprawki.`, undefined, true); } else wykonaj(w, s, x.program!, x.wynik as 'czesciowo' | 'niezgodna');

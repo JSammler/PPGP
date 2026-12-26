@@ -12,7 +12,7 @@ import { roznicaPogladow } from './spoleczenstwo.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Glosowanie, type Przydzial, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
 import { budzetProgramow, izbaPl, NEUTRALNE, ocenaDruku, przeszkodaProjektu, spelnij, szefRzadu, wniesProjekt, zaWczesnie } from './ustawy.ts';
 
-export const kosztProgramow = (w: Swiat, s: StanGry): number => Math.round(10 * s.rzad.programy.reduce((a, p) => a + znajdz(w.t.programy, p.id, 'program').kosztMld * (p.skala ?? 1), 0)) / 10;
+export const kosztProgramow = (w: Swiat, s: StanGry): number => Math.round(10 * s.rzad.programy.reduce((a, p) => a + w.program(p.id).kosztMld * (p.skala ?? 1), 0)) / 10;
 const suma = (x: Readonly<Record<string, number>>): number => Object.values(x).reduce((a, b) => a + b, 0);
 export const wiekszoscIzby = (s: StanGry): number => Math.floor(suma(mandaty(s, 0)) / 2) + 1;
 /** Posłowie, na których rząd może liczyć: koalicja i przychylni jej niezrzeszeni. */
@@ -584,7 +584,7 @@ export function programyRzadu(w: Swiat, s: StanGry, wnioskodawca: string): Mozli
 export function uruchomProgram(w: Swiat, s: StanGry, id: string, program: string): Odpowiedz {
   const x = znajdz(programyRzadu(w, s, id), program, 'program');
   if (x.przeszkoda) return { ok: false, powod: x.przeszkoda };
-  const d = znajdz(w.t.programy, program, 'program');
+  const d = w.program(program);
   if (d.tryb !== 'ustawa') sprawdzUmowe(w, s, id, program);
   // Przegłosowany koalicjant to zapamięta
   for (const p of x.przeciw) {

@@ -12,7 +12,13 @@ import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul
 import { hareNiemeyer } from '../podzial.ts';
 import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 8;
+export const WERSJA_STANU = 9;
+/** Zapis z poprzedniej wersji dostaje pola, których wtedy nie było. Nieznanych wersji nie rusza. */
+export function przeniesZapis(s: StanGry): void {
+  if (s.wersja !== 8) return;
+  s.rozped ??= {}; s.boomy ??= []; s.boomyMinione ??= []; s.slady ??= [];
+  s.wersja = 9;
+}
 export { CECHY, type Cecha } from './cechy.ts';
 /** Tyle o liderze podaje gracz przy zakładaniu partii. */
 export interface DaneLidera { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
@@ -272,7 +278,15 @@ export interface WynikArchiwalny {
   id: string; rodzaj: RodzajWyborow; tura: 1 | 2 | null; tytul: string; data: string; frekwencja: number; listy: ListaWyniku[]; zwyciezca: string | null; opis: string;
   jednostki?: number[][]; regiony: Record<string, number[]>; exit: number[]; kolejnosc: number[]; /** Inne urzędy i mandaty z tego samego dnia: nazwa -> lista -> liczba. */ dodatkowe: { nazwa: string; ile: Record<string, number> }[];
 }
+/** Passa partii. `impet` od -100 do 100 szybko gaśnie; `baza` to elektorat, który został po dawnych passach (logarytm szans). */
+export interface RozpedPartii { impet: number; baza: number; zrodla: { opis: string; ile: number; tydzien: number }[]; /** Jak dużo z passy zostaje na stałe; brak = zwykle. */ trwalosc?: number }
+/** Wybicie albo zapaść partii, moda na ideę. Do `szczyt` siła działa, potem opada do `koniec`. */
+export interface Boom { klucz: string; rodzaj: 'partia' | 'idea'; partia?: string; os?: string; znak: 1 | -1; od: number; szczyt: number; koniec: number; sila: number; zPoparcia: number; naj?: number; tytul: string; wybor?: string }
+export interface ZmianaSladu { co: string; ile: number; jedn: string; /** 0: ani dobrze, ani źle. */ dobrze: -1 | 0 | 1 }
+/** Co się zmieniło po decyzji gracza; `sondaz`: średnia sondaży w tamtej chwili. */
+export interface SladDecyzji { tydzien: number; data: string; co: string; opis: string; zmiany: ZmianaSladu[]; sondaz: number }
 export interface StanGry {
+  rozped: Record<string, RozpedPartii>; boomy: Boom[]; boomyMinione: Boom[]; slady: SladDecyzji[];
   /** Kongresy i prawybory w partiach. */
   wyscigi: Record<string, Wyscig>; referenda: { trwa: Referendum | null; archiwum: ReferendumMinione[]; ostatnie: number }; spolki: SpolkiGry; organizacje: Record<string, OrganizacjaGry>;
   kryzys: Kryzys | null; kryzysy: KryzysMiniony[]; dyplomacja: Dyplomacja; bilans: { obietnice: Obietnica[]; kadencje: BilansKadencji[] }; /** Dawni prezydenci i premierzy bez mandatu. */ seniorzy: Osoba[];
@@ -399,6 +413,13 @@ export class Swiat {
     return x;
   }
   private baza_: Model | undefined;
+  private programy_: ReadonlyMap<string, Tresc['programy'][number]> | undefined;
+  /** Program po identyfikatorze: ustawy oceniane są tysiące razy na tydzień. */
+  program(id: string): Tresc['programy'][number] {
+    const p = (this.programy_ ??= new Map(this.t.programy.map((x) => [x.id, x]))).get(id);
+    if (!p) throw new Error(`Nieznane: program ${id}`);
+    return p;
+  }
   linia(id: string): Linia { return znajdz(this.t.linie, id, 'linia'); }
 
   /** Model z aktualną ludnością i partiami. Budowany ponownie tylko wtedy, gdy coś się w nich zmieni. */

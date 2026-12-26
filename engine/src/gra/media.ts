@@ -1,6 +1,7 @@
 /** Media wybierają temat tygodnia i bohaterów. Każda redakcja ma własną widownię i linię, a reguła jest wspólna dla wszystkich partii. */
 import { strumien } from '../losowosc.ts';
 import { dodajWplyw } from './skutki.ts';
+import { pchnij } from './rozped.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, nazwaOsoby, ogranicz, type Naglowek, type StanGry, type Swiat } from './stan.ts';
 
@@ -37,6 +38,7 @@ export function tydzienMediow(w: Swiat, s: StanGry, poziomyPrzed: Readonly<Recor
     const zdania = w.t.naglowki[znak > 0 ? 'partiaDobrze' : znak < 0 ? 'partiaZle' : 'partiaNeutralnie'];
     naglowki.push({ medium: m.id, ton: znak, partia: p.id, tekst: zdania[los.calkowita(zdania.length)]!.replaceAll('{partia}', p.nazwa).replaceAll('{lider}', nazwaOsoby(p.lider)) });
     dodajWplyw(w, s, { przyczyna: 'wydarzenie', opis: `Media: ${m.nazwa}`, partia: p.id, sila: w.t.parametry.mediaSila * m.zasieg * ton }, m.wiek);
+    pchnij(s, p.id, 7 * m.zasieg * ton, `Media: ${m.nazwa}`);
     p.znajomosc = ogranicz(p.znajomosc + 3 * m.zasieg * (1 - p.znajomosc / 100), 0, 100);
   }
   const temat = [...licznik].sort((a, b) => b[1] - a[1])[0]![0];

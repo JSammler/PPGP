@@ -127,7 +127,7 @@ export function ruchParlamentu(w: Swiat, s: StanGry): void {
     const kolej = Object.keys(s.rzad.udzial).filter((p) => p !== s.gracz);
     const kto = los.ulamek() < 0.6 ? szef : kolej[los.calkowita(kolej.length)]!;
     const wybor = programyRzadu(w, s, kto).filter((x) => x.przeszkoda === null).map((x) => {
-      const d = znajdz(w.t.programy, x.id, 'program');
+      const d = w.program(x.id);
       const pr = s.spoleczenstwo.problemy[d.problem]!;
       const o = ocenaDruku(w, s, { rodzaj: 'program', tresc: [x.id], skala: 1, kto, tryb: 'poselski' }, kto).wynik - 3;
       return [(pr.uwaga * pr.poziom) / 1500 + 0.9 * o + (s.rzad.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.8 : 0) - (zakazaneUmowa(s, x.id, kto).length ? 3 : 0) - Math.max(0, d.kosztMld) / 14 - 0.5 * x.przeciw.length - (d.tryb === 'ustawa' && !s.rzad.udzial[s.glowa.partia] && zdanieGlowy(w, s, x.id, kto, 1) < -0.35 ? 1.2 : 0) + 1.4 * los.ulamek(), x.id] as const;
@@ -141,7 +141,7 @@ export function ruchParlamentu(w: Swiat, s: StanGry): void {
     const wRzadzie = !!s.rzad.udzial[p.id];
     if (u.ulamek() < (wRzadzie ? 0.02 : 0.055)) {
       const program = postulatyPartii(w, s, p.id, 6)[u.calkowita(6)];
-      if (program && znajdz(w.t.programy, program, 'program').tryb === 'ustawa') {
+      if (program && w.program(program).tryb === 'ustawa') {
         const poselski = wniesProjekt(w, s, p.id, { rodzaj: 'program', tresc: [program], tryb: 'poselski' });
         if (!poselski.ok && !m[p.id] && u.ulamek() < 0.15) wniesProjekt(w, s, p.id, { rodzaj: 'program', tresc: [program], tryb: 'obywatelski' });
       }
@@ -163,11 +163,11 @@ function kompromis(w: Swiat, s: StanGry, szef: string): boolean {
     const [rodzaj, id] = klucz.split('/') as [string, string];
     if (rodzaj !== 'program' || p.etap !== 'zawetowany' || p.glowa !== s.glowa.id || s.rzad.programy.some((x) => x.id === id)) continue;
     const n = { rodzaj: 'program' as const, tresc: [id], skala: SKALA_KOMPROMISU, tryb: 'rzadowy' as const };
-    if (zdanieGlowy(w, s, id, szef, SKALA_KOMPROMISU) < -0.2 || kosztProgramow(w, s) + SKALA_KOMPROMISU * znajdz(w.t.programy, id, 'program').kosztMld > budzetProgramow(w, s)) continue;
+    if (zdanieGlowy(w, s, id, szef, SKALA_KOMPROMISU) < -0.2 || kosztProgramow(w, s) + SKALA_KOMPROMISU * w.program(id).kosztMld > budzetProgramow(w, s)) continue;
     if (Object.keys(s.rzad.udzial).some((q) => ocenaDruku(w, s, { ...n, kto: szef }, q).wynik < 0)) continue;
     if (!wniesProjekt(w, s, szef, n).ok) continue;
     s.parlament.wnioski['rm'] = s.tydzien;
-    zapisz(s, 'parlament', `Po wecie rząd wraca z łagodniejszą wersją ustawy „${znajdz(w.t.programy, id, 'program').nazwa}”.`, szef, true);
+    zapisz(s, 'parlament', `Po wecie rząd wraca z łagodniejszą wersją ustawy „${w.program(id).nazwa}”.`, szef, true);
     return true;
   }
   return false;
