@@ -122,7 +122,10 @@ export function wyrokPrzedPodpisem(w: Swiat, s: StanGry, d: Druk): WyrokTrybunal
     if (!x.czeka) { x.czeka = true; zapisz(s, 'parlament', `${trybunal(w)} nie ma pełnego składu: orzekać może ${sklad.length} sędziów z wymaganych ${pelny}. Sprawa „${d.nazwa}” czeka.`, d.kto, true); }
     return null;
   }
-  return zapiszWyrok(w, s, x, orzeknij(w, s, sklad, d, `d${d.id}`), d.kto);
+  const wyrok = zapiszWyrok(w, s, x, orzeknij(w, s, sklad, d, `d${d.id}`), d.kto);
+  // Tej samej ustawy nie bada się drugi raz
+  if (d.rodzaj === 'program') s.trybunal.badane.push(d.tresc[0]!);
+  return wyrok;
 }
 
 // ---------- Skargi na obowiązujące ustawy ----------

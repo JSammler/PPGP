@@ -87,6 +87,9 @@ export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
   const { parametry: par } = w.t;
   const u = srednia(w, s)[p.id] ?? 0;
   p.kasa += bilansTygodnia(w, s, p).razem;
+  // Opinia o liderze i wiarygodności blednie: bez nowych powodów połowa znika w półtora roku
+  const op = s.nastroje.oceny[p.id]!;
+  s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...op, lider: op.lider * 0.991, wiarygodnosc: op.wiarygodnosc * 0.991 } } };
   p.wydatkiKampanii = faza(s) === 'kampania' ? p.wydatkiKampanii : 0;
   // Bez pracy organizacyjnej struktury i członkowie powoli się wykruszają, a partie z sondażowym wiatrem same rosną
   for (const v of Object.keys(p.struktury)) p.struktury[v] = ogranicz(p.struktury[v]! * 0.998 + 0.12 * Math.min(1, u * 8) + 0.3 * (wplywZarzadu(s, p, 'sekretarz') - 1), 0, 100);

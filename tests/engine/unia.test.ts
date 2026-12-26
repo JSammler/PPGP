@@ -220,7 +220,7 @@ test('głosowanie obejrzane na żywo daje ten sam wynik co głosowanie przy koń
 test('jedna ustawa w kraju: Komisja i Rada mrożą fundusze, samorządy tracą dochody i oceny, a rząd poparcie', () => {
   const zmiana = Object.entries(w.t.unia.praworzadnosc.zmiany).sort((a, b) => a[1] - b[1])[0]![0];
   const ocena = (s: StanGry): number => { const j = Object.values(s.samorzad.jednostki); return j.reduce((a, x) => a + x.ocena, 0) / j.length; };
-  const roznice = ['a', 'b', 'c'].map((ziarno) => {
+  const roznice = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((ziarno) => {
     const start = gra('ko', `trzy-poziomy-${ziarno}`);
     // Większość, która uchwali wszystko: sama decyzja ma być jedyną różnicą między dwoma światami
     for (const izba of [0, 1] as const) { const ilu = start.osoby.filter((o) => o.izba === izba).length; for (const o of start.osoby.filter((x) => x.izba === izba && x.partia !== 'ko')) if (start.osoby.filter((x) => x.izba === izba && x.partia === 'ko').length < 0.75 * ilu) o.partia = 'ko'; }
@@ -238,6 +238,6 @@ test('jedna ustawa w kraju: Komisja i Rada mrożą fundusze, samorządy tracą d
   });
   // Samorządy: mniejsze dochody i gorsze oceny gospodarzy miast i powiatów
   for (const r of roznice) { expect(r.dochody).toBeLessThan(-0.005); expect(r.oceny).toBeLessThan(-0.3); expect(r.rzad).toBeLessThan(-1); }
-  // I z powrotem do kraju: partia premiera traci wyborców
+  // I z powrotem do kraju: partia premiera traci wyborców. Dwa światy różnią się też losowymi wydarzeniami, więc liczy się średnia z ośmiu par
   expect(roznice.reduce((a, r) => a + r.partia, 0)).toBeLessThan(0);
-}, 30_000);
+}, 60_000);

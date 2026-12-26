@@ -18,7 +18,7 @@ function Stol({ sedziowie, wakaty, wyrok }: { sedziowie: readonly Sedzia[]; waka
   const srodek = Math.ceil(reszta.length / 2);
   const kolej = prezes ? [...reszta.slice(0, srodek), prezes, ...reszta.slice(srodek)] : reszta;
   const n = kolej.length + wakaty;
-  const miejsce = (i: number): { x: number; y: number } => { const t = n > 1 ? i / (n - 1) : 0.5; const a = Math.PI * (0.93 - 0.86 * t); return { x: 360 + 320 * Math.cos(a), y: 205 - 165 * Math.sin(a) }; };
+  const miejsce = (i: number): { x: number; y: number } => { const t = n > 1 ? i / (n - 1) : 0.5; const [x, y] = [32 + 656 * t, 2 * t - 1]; return { x, y: 44 + 150 * y * y }; };
   const glos = (id: string): boolean | undefined => wyrok?.glosy.find((g) => g.id === id)?.zgodna;
   return <svg className="stol-tk" viewBox="0 0 720 250" role="img" aria-label={wyrok ? `Głosy sędziów w sprawie ${wyrok.nazwa}` : `Skład: ${kolej.length} sędziów, wolnych miejsc ${wakaty}`}>
     <path d="M 60 232 Q 360 -62 660 232" className="blat" />
@@ -45,7 +45,7 @@ function Trybunal({ d }: { d: WidokSadow }) {
       <details><summary>Lista sędziów</summary><div className="przewijana"><table><thead><tr><th scope="col">Sędzia</th><th scope="col">Zgłoszenie</th><th scope="col">Kadencja</th><th scope="col">Opinia prawników</th><th scope="col">Uwagi</th></tr></thead><tbody>{d.sedziowie.map((x) => <tr key={x.id}><th scope="row">{x.nazwa}{x.prezes ? ' (prezes)' : ''}</th><td><Kropka kolor={partia(x.kto)?.kolor ?? '#888'} />{partia(x.kto)?.skrot}</td><td>{dataKrotka(x.od)} {x.od.slice(0, 4)} – {dataKrotka(x.do)} {x.do.slice(0, 4)}</td><td>{x.opinia}</td><td className="drobne">{x.spor ?? ''}</td></tr>)}</tbody></table></div></details>
     </Karta>
     <div className="dwie">
-      <Karta tytul="Czekają na wyrok">{d.sprawy.length ? <ul className="programy">{d.sprawy.map((x) => <li key={x.id}><b>{x.nazwa}</b><small>{x.tryb === 'skarga' ? `skarga: ${kto(x.kto)}` : 'pytanie prezydenta przed podpisem'} · {x.czeka ? 'brakuje sędziów do pełnego składu' : x.tygodni ? `ok. ${ile(x.tygodni, TYGODNIE)}` : 'lada dzień'}</small></li>)}</ul> : <p>Żadna ustawa nie czeka na wyrok.</p>}
+      <Karta tytul="Czekają na wyrok">{d.sprawy.length ? <ul className="programy">{d.sprawy.map((x) => <li key={x.id}><b>{x.nazwa}</b><small>{x.tryb === 'skarga' ? `skarga: ${kto(x.kto)}` : 'pytanie prezydenta przed podpisem'} · {x.czeka ? 'brakuje sędziów do pełnego składu' : x.tygodni ? `ok. ${x.tygodni} tyg.` : 'lada dzień'}</small></li>)}</ul> : <p>Żadna ustawa nie czeka na wyrok.</p>}
         {d.odroczone.length > 0 && <><h3>Przepisy tracą moc</h3><ul className="programy">{d.odroczone.map((x) => <li key={x.program}><b>{x.nazwa}</b><small>za {ile(x.tygodni, TYGODNIE)}</small></li>)}</ul></>}
       </Karta>
       <Karta tytul="Wyroki">{d.wyroki.length ? <ul className="programy">{d.wyroki.slice(0, 12).map((x) => { const [z, t, k] = WYNIK[x.wynik]; return <li key={x.id}><button type="button" className="lacze" onClick={() => ustaw(x.id)}>{x.nazwa}</button><small><span className={k}>{z} {t}</span> · {dataKrotka(x.data)} {x.data.slice(0, 4)}{x.ogloszony ? '' : ' · rząd nie ogłosił wyroku'}</small></li>; })}</ul> : <p>Pierwsze wyroki pojawią się, gdy prezydent lub posłowie skierują tu ustawę.</p>}</Karta>
@@ -57,7 +57,7 @@ function Trybunal({ d }: { d: WidokSadow }) {
 }
 function Lista({ lista }: { lista: readonly (Sprawa & { tygodni?: number })[] }) {
   const partia = uzyjPartii();
-  return <ul className="programy">{lista.map((x) => { const p = x.pozwany ?? x.powod; return <li key={x.id}><b>{p && <Kropka kolor={partia(p)?.kolor ?? '#888'} />}{x.tytul}</b><small>{RODZAJ[x.rodzaj]} · {x.sad}{x.instancja === 2 && x.rodzaj !== 'finanse' ? ', druga instancja' : ''}{x.stan === 'toczy' ? ` · ${x.tygodni ? `za ok. ${ile(x.tygodni, TYGODNIE)}` : 'lada dzień'}` : ''}</small>
+  return <ul className="programy">{lista.map((x) => { const p = x.pozwany ?? x.powod; return <li key={x.id}><b>{p && <Kropka kolor={partia(p)?.kolor ?? '#888'} />}{x.tytul}</b><small>{RODZAJ[x.rodzaj]} · {x.sad}{x.instancja === 2 && x.rodzaj !== 'finanse' ? ', druga instancja' : ''}{x.stan === 'toczy' ? ` · ${x.tygodni ? `za ok. ${x.tygodni} tyg.` : 'lada dzień'}` : ''}</small>
     <details><summary>Przebieg</summary><p>{x.opis}</p><ol className="historia-rozmow">{x.historia.map((h, i) => <li key={i}><b>{dataKrotka(h.data)}</b> {h.tekst}</li>)}</ol></details></li>; })}</ul>;
 }
 function Procesy({ d }: { d: WidokSadow }) {

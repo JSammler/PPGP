@@ -135,3 +135,18 @@ PiS 147, KO 154, Rozwój Plus 41, PSL-TD 32, Lewica 21, Konfederacja 16, Centrum
 | United Surveys, 4-6.12, n=1000 | 28,9 | 18,2 | 14,7 | 7,7 | 7,0 | 6,4 | 5,1 | 5,0 |
 
 Źródła: [TVN24](https://tvn24.pl/polska/sondaz-partyjny-ibris-dla-rzeczpospolitej-grudzien-2026-st9388474), [WP](https://wiadomosci.wp.pl/nowy-sondaz-partyjny-dwie-najwieksze-partie-znow-zyskuja-7361798663772640a). Liczby pochodzą ze streszczeń wyszukiwarki i przed użyciem w grze trzeba je sprawdzić w publikacjach.
+
+## Trybunał, sądy i sprawozdania (etap 8)
+
+| Temat | Podstawa | W grze |
+|---|---|---|
+| Pytanie prezydenta przed podpisem | Konstytucja art. 122 ust. 3 i 4 | ustawy uznanej za zgodną nie można już zawetować |
+| Kto może skarżyć | Konstytucja art. 191 | 50 posłów albo 30 senatorów |
+| Skład Trybunału | Konstytucja art. 194; ustawa o TK art. 37 | 15 sędziów na 9 lat, pełny skład co najmniej 11 |
+| Skutek i ogłoszenie wyroku | Konstytucja art. 190 | „niezwłocznie”; utratę mocy ustawy można odroczyć najwyżej o 18 miesięcy |
+| Budżet | Konstytucja art. 224 i 225 | bez weta; cztery miesiące na uchwalenie. **Trzy próby głosowania to reguła gry, nie prawo** |
+| Immunitet | Konstytucja art. 105; ustawa o wykonywaniu mandatu art. 7b i 7c | uchyla izba bezwzględną większością ustawowej liczby |
+| Ważność wyborów | Konstytucja art. 101 i 129; Kodeks wyborczy art. 82, 244, 321, 324, 392-394 | orzeka Sąd Najwyższy, w samorządach sąd okręgowy |
+| Tryb wyborczy | Kodeks wyborczy art. 111 | 24 godziny |
+
+Wybór sędziego Trybunału: bezwzględna większość głosów (regulamin Sejmu art. 31 ust. 1), kandydata zgłasza Prezydium Sejmu albo co najmniej 50 posłów (art. 30 ust. 1). Sprawdzone 26.12.2026 w tekście MP 2026 poz. 573.

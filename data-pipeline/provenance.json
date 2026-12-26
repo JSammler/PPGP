@@ -228,5 +228,10 @@
   "zrodlo": "data-pipeline/ppgp_data/build_ue.py: Eurostat (ludność 1.01.2026), Parlament Europejski (skład), CHES 2024 (pozycje partii), en.wikipedia.org (rządy i terminy wyborów, odczyt 25.12.2026)",
   "status": "OSZACOWANE",
   "uwaga": "Ludność i liczby posłów są ZMIERZONE. Pozycja rządu to średnia partii rządzących ważona wynikiem wyborów, a pozycja grupy PE to średnia jej największych partii. Rządów Bułgarii i Luksemburga nie ma w CHES, więc ich pozycje to ZAŁOŻENIE. Podział polskich mandatów między partie wynika z list z 2024 r.; przejścia do Rozwoju Plus są nieznane, więc posłowie zostają w PiS."
+ },
+ "model/historia.json": {
+  "zrodlo": "data-pipeline/ppgp_data/build_historia.py: PKW (wyniki wyborów 2018-2025), en.wikipedia.org (składy list)",
+  "status": "ZMIERZONE",
+  "uwaga": "Głosy, procenty i mandaty pochodzą z plików PKW. Przypisanie komitetów do partii i składy wspólnych list wpisano ręcznie. W wyborach prezydenckich wynik jest pokazany przy partii, która wystawiła kandydaturę, bez nazwisk."
  }
 }

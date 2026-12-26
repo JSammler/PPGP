@@ -90,3 +90,5 @@ Pełna lista pobranych plików z adresami, licencjami i sumami kontrolnymi: `dat
 | Exit poll 2019-2025, sondaże przed wyborami 2023 i 2024 | ✅ z Wikipedii (źródło wtórne, CC BY-SA) |
 | Wykształcenie według wieku | ✅ Eurostat, `edat_lfse_03` |
 
+| Wyniki wyborów 2018-2025 w archiwum gry | ✅ PKW; składy wspólnych list wpisane ręcznie |
+| Skład Trybunału na starcie | ⚠️ en.wikipedia.org i prasa; w grze obóz zgłaszający, nazwiska zmyślone |

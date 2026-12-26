@@ -498,7 +498,7 @@
   {"od": "2009-12-01", "do": null, "wartosc": 3, "podstawa": "Ustawa o partiach politycznych art. 38d: odrzucone sprawozdanie odbiera subwencję na 3 lata"}
  ],
  "glosowania.sedzia": [
-  {"od": "2009-12-01", "do": null, "wartosc": {"typ": "bezwzgledna"}, "podstawa": "Regulamin Sejmu: wybór sędziego bezwzględną większością głosów"}
+  {"od": "2009-12-01", "do": null, "wartosc": {"typ": "bezwzgledna"}, "podstawa": "Regulamin Sejmu art. 31 ust. 1 (MP 2026 poz. 573): wybór bezwzględną większością głosów"}
  ],
  "glosowania.immunitet": [
   {"od": "2009-12-01", "do": null, "wartosc": {"typ": "ustawowa", "czesc": [1, 2]}, "podstawa": "Ustawa o wykonywaniu mandatu posła i senatora art. 7c ust. 6: bezwzględna większość ustawowej liczby posłów"}

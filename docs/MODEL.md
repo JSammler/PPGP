@@ -215,3 +215,12 @@ Test `tests/engine/unia.test.ts` prowadzi dwa identyczne światy przez 41 tygodn
 | Kraj | ocena rządu niższa o 2,3-4,0 punktu, partia premiera traci wyborców |
 
 Dochody samorządów spadają powoli, dlatego po 41 tygodniach widać dopiero część skutku.
+
+## 13. Trybunał, sądy, frakcje i zaplecze (etap 8)
+Wszystkie siły w tej sekcji to ZAŁOŻENIA, do strojenia w etapie 9.
+- **Trybunał**: każda ustawa ma poziom wątpliwości prawnych. Sędzia łączy go ze swoimi poglądami; im bardziej niezależny, tym mniej liczą się poglądy. Pełny skład to 11 sędziów, zwykły 5. Prezydent pyta przed podpisem, grupa parlamentarzystów skarży ustawę już obowiązującą.
+- **Sądy**: ważność wyborów, tryb wyborczy, dobra osobiste, sprawozdania finansowe i sprawy karne. Sprawa idzie przez instancje tygodniami. Immunitet uchyla izba.
+- **Frakcje**: siła zależy od liczby ludzi. Zadowolenie zmieniają miejsca w zarządzie, linia partii, wynik w sondażach i postulat, który czeka. Ultimatum zostawione bez zgody może skończyć się rozłamem.
+- **Zaplecze**: młodzieżówka (członkowie i młodzi wyborcy), biuro prasowe (ton tekstów), eksperci (siła obietnic, mniej wątpliwości prawnych). Trzy poziomy, koszt co tydzień.
+- **Opinia o partii i liderze**: zmiana słabnie w miarę oddalania się od środka, a co tydzień wygasa 0,9%.
+- **Budżet**: trzy próby głosowania, potem nowe wybory.

@@ -6,7 +6,7 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 
 | Wynik | Kontrola | Szczegóły |
 |---|---|---|
-| ✅ | Każdy plik i kolumna mają źródło i status | 45 plików |
+| ✅ | Każdy plik i kolumna mają źródło i status | 46 plików |
 | ✅ | sejm2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 1955; 10 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | sejm2023: suma powiatów = obwieszczenie PKW | Dz.U. 2023 poz. 2234; 11 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | pe2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 989; 9 komitetów, uprawnieni, głosy ważne i nieważne |
@@ -125,3 +125,4 @@ Silnik przeliczył 16 wyborów z lat 2018-2025 i porównał je z protokołami. R
 | model/swiat.json | OSZACOWANE | data-pipeline/ppgp_data/build_swiat.py: GUS, Eurostat (umieralność 2024), PKW (Senat 2023), Sejm | Wskaźniki województw, ludność i umieralność do gry. Roczne urodzenia i migracje to podwojone pierwsze półrocze 2026 r. Podział Wrocławia, Łodzi, Krakowa i Warszawy na okręgi senackie z wyników 2023 r. |
 | model/samorzad.json | OSZACOWANE | data-pipeline/ppgp_data/build_samorzad.py: PKW (rady i prezydenci miast 2018 i 2024), GUS (budżety 2025, ludność), en.wikipedia.org/wiki/Voivodeship_sejmik (koalicje i składy klubów, 1.10.2025) | Składy rad z wyborów 2024 r. (ZMIERZONE), a w sejmikach dolnośląskim i podlaskim po późniejszych zmianach klubów. Komitety lokalne, Bezpartyjni Samorządowcy i mniejszość niemiecka tworzą grupę „inne”. Podział Trzeciej Drogi na PSL (80%) i Polskę 2050 to ZAŁOŻENIE. Budżety województw to suma krajowa rozłożona według ludności. Przejścia radnych PiS do Rozwoju Plus są nieznane, więc zostają w PiS. |
 | model/ue.json | OSZACOWANE | data-pipeline/ppgp_data/build_ue.py: Eurostat (ludność 1.01.2026), Parlament Europejski (skład), CHES 2024 (pozycje partii), en.wikipedia.org (rządy i terminy wyborów, odczyt 25.12.2026) | Ludność i liczby posłów są ZMIERZONE. Pozycja rządu to średnia partii rządzących ważona wynikiem wyborów, a pozycja grupy PE to średnia jej największych partii. Rządów Bułgarii i Luksemburga nie ma w CHES, więc ich pozycje to ZAŁOŻENIE. Podział polskich mandatów między partie wynika z list z 2024 r.; przejścia do Rozwoju Plus są nieznane, więc posłowie zostają w PiS. |
+| model/historia.json | ZMIERZONE | data-pipeline/ppgp_data/build_historia.py: PKW (wyniki wyborów 2018-2025), en.wikipedia.org (składy list) | Głosy, procenty i mandaty pochodzą z plików PKW. Przypisanie komitetów do partii i składy wspólnych list wpisano ręcznie. W wyborach prezydenckich wynik jest pokazany przy partii, która wystawiła kandydaturę, bez nazwisk. |

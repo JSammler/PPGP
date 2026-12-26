@@ -85,3 +85,15 @@
 | 81 | 2026-12-25 | Za zamrożone fundusze płacą partie rządzące według udziału w rządzie | Test trzech poziomów pokazał, że bez tego rząd tracił ocenę, ale nie wyborców |
 | 82 | 2026-12-25 | Przy szukaniu koalicji mandaty i odległości programowe liczone są raz | Najwolniejszy tydzień skrócił się z 1,1 s do 0,3 s; wyniki bez zmian |
 | 83 | 2026-12-25 | Stan zapisu ma numer 6; starsze zapisy nie są przenoszone | Brakuje w nich Unii, budżetu i kancelarii |
+| 84 | 2026-12-26 | Kadencja jest skracana po trzech przegranych głosowaniach nad budżetem | Prośba gracza. To reguła gry ponad Konstytucję: prawo zna tylko termin czterech miesięcy (art. 225), który też działa |
+| 85 | 2026-12-26 | Historyczne wybory prezydenckie są pokazane przy partiach, bez nazwisk | W grze wszyscy politycy są zmyśleni; archiwum nie miesza ich z prawdziwymi |
+| 86 | 2026-12-26 | Skład Trybunału na starcie: prawdziwa jest liczba miejsc i obóz, który zgłosił sędziego, nazwiska są zmyślone | Ta sama zasada co w decyzji 54 |
+| 87 | 2026-12-26 | Sędzia głosuje według wątpliwości prawnych ustawy, swoich poglądów i niezależności; wzór jest taki sam dla nominatów każdej partii | ZAŁOŻENIE. Neutralność: o wyniku decyduje skład, nie nazwa partii |
+| 88 | 2026-12-26 | Tej samej ustawy Trybunał nie bada drugi raz | Inaczej opozycja skarżyłaby w kółko ustawę uznaną za zgodną |
+| 89 | 2026-12-26 | Sprawy karne dotyczą zawsze zmyślonych osób i opisane są tylko nazwą czynu | Nie przypisujemy prawdziwym ludziom przestępstw |
+| 90 | 2026-12-26 | Każda partia ma do czterech frakcji; ultimatum pada przy zadowoleniu poniżej 34 | ZAŁOŻENIE dobrane w próbach: kilka sporów na kadencję, rozłam rzadko |
+| 91 | 2026-12-26 | Partie komputera mają te same frakcje i też mogą się rozpaść | Mechanika ta sama dla wszystkich |
+| 92 | 2026-12-26 | Koszty i skutki nowych projektów ustaw to szacunki autora do balansu gry | OSZACOWANE rzędem wielkości; nie są oceną skutków regulacji |
+| 93 | 2026-12-26 | Nowe działania partii są opisane danymi w pliku treści | Kolejne dopisuje się bez zmian w silniku |
+| 94 | 2026-12-26 | Pochwały i wpadki działają słabiej, im dalej opinia jest od środka, a stara opinia blednie o połowę w półtora roku | Po dwóch latach niemal wszystkie partie miały wiarygodność bliską 100 i przestała ona cokolwiek znaczyć |
+| 95 | 2026-12-26 | Stan zapisu ma numer 7; starsze zapisy nie są przenoszone | Brakuje w nich Trybunału, sądów, frakcji i zaplecza |

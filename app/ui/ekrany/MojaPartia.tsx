@@ -24,7 +24,7 @@ function Frakcje() {
   const { v, rob, zajete, osoba } = uzyjGry();
   const ja = v.partie.find((p) => p.id === v.gracz)!;
   const stan = (x: number): readonly [string, string, string] => (x < 34 ? ['▼', 'bunt blisko', 'zle'] : x < 45 ? ['▽', 'niezadowolenie', 'ryzyko'] : x < 62 ? ['•', 'spokój', 'drobne'] : ['▲', 'poparcie', 'dobrze']);
-  return <Karta tytul="Frakcje w partii" klasa="szeroka" dodatek={<Info>Frakcja to grupa ludzi z własnym liderem i postulatem. Niezadowolona obniża lojalność posłów, a poniżej 34 stawia ultimatum. Silna i wściekła potrafi odejść i założyć własną partię. W innych partiach działa to tak samo.</Info>}>
+  return <Karta tytul="Frakcje w partii" klasa="szeroko" dodatek={<Info>Frakcja to grupa ludzi z własnym liderem i postulatem. Niezadowolona obniża lojalność posłów, a poniżej 34 stawia ultimatum. Silna i wściekła potrafi odejść i założyć własną partię. W innych partiach działa to tak samo.</Info>}>
     {!v.wnetrze.frakcje.length ? <p className="drobne">Partia jest za mała na frakcje. Pojawią się, gdy będzie w niej więcej polityków.</p> : <ul className="frakcje">{v.wnetrze.frakcje.map((f) => { const [z, n, k] = stan(f.zadowolenie); return <li key={f.id}>
       <div><b>{f.nazwa}</b> <span className={k}>{z} {n}</span><p className="drobne">{f.opis}{f.lider && <> Na czele: <button type="button" className="lacze" onClick={() => osoba(f.lider!.id)}>{f.lider.nazwa}</button>.</>} W parlamencie: {f.wKlubie}.</p></div>
       <dl><dt>Siła w partii</dt><dd><Pasek ile={f.sila} max={100} opis={`Siła: ${f.sila}%`} kolor={ja.kolor} /> {f.sila}%</dd><dt>Zadowolenie</dt><dd><Pasek ile={f.zadowolenie} max={100} opis={`Zadowolenie: ${f.zadowolenie} na 100`} /> {f.zadowolenie}</dd></dl>

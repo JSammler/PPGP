@@ -1,6 +1,6 @@
 # Status
 
-**Etap 7 (Unia Europejska i połączenie poziomów): gotowy, czeka na akceptację.** Wersja 0.7.0. Zapisy z wcześniejszych etapów nie działają w tej wersji.
+**Etap 8 (treść, frakcje, zaplecze partii) i uwagi gracza po 2,5 roku gry: gotowe, czekają na akceptację.** Wersja 0.8.0. Zapisy z wcześniejszych etapów nie działają w tej wersji.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - Plan i ryzyka: `docs/PLAN.md`
@@ -62,6 +62,20 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
 
+## Etap 8 w liczbach
+| Treść | Było | Jest |
+|---|---|---|
+| Projekty ustaw | 173 | 345 |
+| Wydarzenia | 121 | 231 |
+| Sprawy między partiami | 17 | 37 |
+| Linie ideowe | 33 | 45 |
+| Posiedzenia zarządu | 18 | 27 |
+| Działania | 17 | 29 |
+| Dylematy | 21 | 33 |
+
+- Nowe: ekran „Wybory” z archiwum 2018-2025, wspólne listy i podział miejsc, wieczory wyborcze i kampanie wszystkich szczebli, rozmowy koalicyjne, Trybunał, sądy, frakcje, zaplecze, namawianie przeciw ustawie.
+- Naprawione przy okazji: wiarygodność wszystkich partii rosła do 100, a test trzech poziomów liczy teraz średnią z ośmiu par światów (przy trzech decydował przypadek).
+
 ## Co sprawdzono w etapie 7
 - Jedna zmiana Konstytucji zmienia pieniądze z Unii, dochody i oceny samorządów oraz ocenę rządu i poparcie jego partii (`docs/MODEL.md`, sekcja 12).
 - Większość w Radzie, mniejszość blokująca, jednomyślność, próg własnej grupy, 53 mandaty w 13 okręgach, postępowanie naruszeniowe i odejścia do Brukseli mają testy.
@@ -86,7 +100,9 @@ Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wybora
 - Dług samorządów na starcie to założenie: brakuje danych o długu poszczególnych jednostek.
 - Unia: pozostałe 26 państw jest uproszczone (jeden rząd, jedna pozycja, bez nazwisk). Nie ma komisji Parlamentu Europejskiego posiedzenie po posiedzeniu ani Trybunału Sprawiedliwości jako osobnego miejsca.
 - Kwota funduszy (70 mld zł rocznie) i ich udział w dochodach samorządów to założenia.
-- Młodzieżówka, biuro prasowe, eksperci i frakcje w partii: etap 8.
+- Koszty i skutki 172 nowych projektów ustaw to szacunki do balansu gry.
+- Duże partie gromadzą zbyt dużo pieniędzy (KO kilkadziesiąt milionów po dwóch latach): etap 9.
+- Kandydatów na sędziów Trybunału zgłasza tylko koalicja; regulamin pozwala na to też grupie 50 posłów opozycji.
 - Instalator dla Windows. Aplikację sprawdzono na Linuksie, na Windows jeszcze nie.
 - Siła lidera, rządu, gospodarki i kampanii to założenia; strojenie w etapie 9.
 - Regulamin Sejmu sprawdzono w tekście z obwieszczenia MP 2026 poz. 573; późniejszych zmian z 2026 r. (poz. 665, 901, 925, 1175, 1215) jeszcze nie.
@@ -98,4 +114,4 @@ Zmierzone prostym programem grającym Lewicą przez 3-4 kadencje: wynik w wybora
 - Sondaże i dane miesięczne odświeżyć po 1.01.2027, żeby start odpowiadał zamrożonej dacie.
 
 ## Następny krok
-Etap 8 (więcej treści: wydarzenia, linie ideowe, frakcje, młodzieżówka) po akceptacji.
+Etap 9 (ostatni w planie: tysiąc symulacji, balans, strojenie sił) po akceptacji.

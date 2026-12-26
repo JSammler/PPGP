@@ -30,7 +30,9 @@ export function dodajWplyw(w: Swiat, s: StanGry, x: Pick<Wplyw, 'przyczyna' | 'o
 
 export function zmienOcene(s: StanGry, id: string, co: 'lider' | 'wiarygodnosc', delta: number): void {
   const o = s.nastroje.oceny[id]!;
-  s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [id]: { ...o, [co]: ogranicz(o[co] + delta, -50, 50) } } };
+  // Im dalej od środka, tym trudniej pójść jeszcze dalej: kolejna pochwała niewiele dodaje, a kolejna wpadka niewiele odejmuje
+  const hamulec = delta * o[co] > 0 ? 1 - Math.abs(o[co]) / 50 : 1;
+  s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [id]: { ...o, [co]: ogranicz(o[co] + delta * hamulec, -50, 50) } } };
 }
 export function zmienOpinie(w: Swiat, s: StanGry, os: string, delta: number, typ?: string): void {
   const o = w.t.model.osie.indexOf(os);
