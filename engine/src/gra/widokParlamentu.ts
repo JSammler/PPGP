@@ -4,7 +4,7 @@ import { wzorPoprawki } from './poprawki.ts';
 import { renoma } from './seniorzy.ts';
 import { mowcy, pokrycieExpose, przeszkodaMowy } from './wystapienia.ts';
 import { glosOsoby, opisWiekszosci, prognozaGlosowania, type Stanowisko } from './glosowania.ts';
-import { progKlubu, TONY } from './kadencja.ts';
+import { progKlubu } from './kadencja.ts';
 import { mandaty, osoba, wIzbie, wszyscy, zyciorys, type Czlowiek } from './osoby.ts';
 import { checKoalicji, czerwoneLinie, funkcjaMinistra, kosztProgramow, partiaResortu, podzialTek, postulatyPartii, prognozaRzadu, przeszkodaNieufnosci, wiekszoscIzby, zapleczeRzadu, zebranySklad } from './rzad.ts';
 import { nazwaOsoby, znajdz, type Druk, type Glosowanie, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
@@ -13,6 +13,14 @@ import { budzetProgramow, izbaPl, komisjaDruku, KONCOWE, MIN_NOWA, obowiazuje, o
 const kluby = (w: Swiat, s: StanGry, izba: 0 | 1): string[] => { const m = mandaty(s, izba); return Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza && m[p]).sort((a, b) => m[b]! - m[a]! || (a < b ? -1 : 1)); };
 const krotko = (s: StanGry, id: string | null) => { const x = osoba(s, id); return x ? { id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia } : null; };
 const pokazGlosowanie = (g: Glosowanie) => { const { odstepstwa: _, sklad: _2, ...reszta } = g; return { ...reszta, wymog: opisWiekszosci(g.wiekszosc) }; };
+/** Miejsce partii od lewej do prawej strony sali: suma jej poglądów na wszystkich osiach. Kto nie ma własnych poglądów, siada pośrodku. */
+export const stronaSali = (w: Swiat, s: StanGry, partia: string): number => (s.nastroje.pozycje[partia] ?? w.t.model.osie.map(() => 4)).reduce((a, b) => a + b, 0);
+/** Kto gdzie siedzi: sektory od lewicy do prawicy, w sektorze najpierw osoby z funkcjami. */
+function miejscaNaSali(w: Swiat, s: StanGry, ludzie: readonly Czlowiek[], znaki: (id: string) => RodzajZnaku[]) {
+  const strona = Object.fromEntries([...new Set(ludzie.map((x) => x.partia))].map((p) => [p, stronaSali(w, s, p)]));
+  return ludzie.map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, znaki: znaki(x.o.id) }))
+    .sort((a, b) => strona[a.partia]! - strona[b.partia]! || (a.partia < b.partia ? -1 : a.partia > b.partia ? 1 : 0) || b.znaki.length - a.znaki.length || (a.id < b.id ? -1 : 1));
+}
 export type RodzajZnaku = 'lider' | 'premier' | 'minister' | 'marszalek' | 'wicemarszalek' | 'szef';
 /** Funkcje, które widać na sali. Najważniejsza na początku. */
 function znakiOsoby(s: StanGry): (id: string) => RodzajZnaku[] {
@@ -63,8 +71,7 @@ export function widokParlamentu(w: Swiat, s: StanGry) {
     izby: ([0, 1] as const).map((i) => ({
       ...izbaPl(w, i), razem: s.parlament.pelnySklad[i], kluby: [...(i ? k1 : k0), ...((i ? m1 : m0)[t.kraj.zbiorcza] ? [t.kraj.zbiorcza] : [])]
         .map((p) => ({ partia: p, ile: (i ? m1 : m0)[p]!, grupa: s.parlament.grupy[`${i}/${p}`] ?? null, szef: krotko(s, s.parlament.przewodniczacy[`${i}/${p}`] ?? null) })),
-      // Kto gdzie siedzi: sektory klubów od największego, w sektorze najpierw osoby z funkcjami
-      sala: wIzbie(s, i).map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, znaki: znaki(x.o.id) })).sort((a, b) => (i ? m1 : m0)[b.partia]! - (i ? m1 : m0)[a.partia]! || (a.partia < b.partia ? -1 : a.partia > b.partia ? 1 : 0) || b.znaki.length - a.znaki.length || (a.id < b.id ? -1 : 1)),
+      sala: miejscaNaSali(w, s, wIzbie(s, i), znaki),
       progi: { klub: progKlubu(w, s, i), kolo: w.ustroj<number>(s, 'progi.kolo') },
       szef: krotko(s, s.parlament.marszalkowie[i]), zastepcy: s.parlament.wicemarszalkowie[i].map((x) => krotko(s, x)).filter((x) => x !== null),
       komisje: t.komisje.filter((k) => k.izba === i).map((k) => ({ id: k.id, nazwa: k.nazwa, partia: s.parlament.komisje[k.id] ?? null })),
@@ -98,10 +105,9 @@ export function transmisja(w: Swiat, s: StanGry, id: number) {
   const start = s.parlament.od;
   const ludzie = g.sklad ? g.sklad.map((i) => osoba(s, i)).filter((o) => !!o) : wIzbie(s, g.izba);
   const glosy = Object.fromEntries(ludzie.flatMap((o) => { const k = glosOsoby(g, o, mandatOd(w, o, g.izba, start)); return k === null ? [] : [[o.o.id, k] as const]; }));
-  const m = mandaty(s, g.izba);
   return {
     g: { ...pokazGlosowanie(g), druk: x.druk ?? null }, glosy, komisja: g.komisja ? znajdz(w.t.komisje, g.komisja, 'komisja').nazwa : null, izba: izbaPl(w, g.izba).m, razem: g.sklad ? ludzie.length : s.parlament.pelnySklad[g.izba],
-    sala: ludzie.map((o) => ({ id: o.o.id, nazwa: nazwaOsoby(o.o), partia: o.partia, znaki: znaki(o.o.id) })).sort((a, b) => (m[b.partia] ?? 0) - (m[a.partia] ?? 0) || (a.partia < b.partia ? -1 : a.partia > b.partia ? 1 : 0) || b.znaki.length - a.znaki.length || (a.id < b.id ? -1 : 1)),
+    sala: miejscaNaSali(w, s, ludzie, znaki),
   };
 }
 export type Transmisja = NonNullable<ReturnType<typeof transmisja>>;
@@ -133,7 +139,6 @@ export function katalogProjektow(w: Swiat, s: StanGry, rodzaj: Druk['rodzaj']) {
   if (rodzaj === 'uchylenie') return s.rzad.programy.map((p) => ({ id: p.id, ...opis(p.id) }));
   return w.t.ustroj.filter((z) => rodzaj === 'konstytucja' || z.droga === 'ustawa').map((z) => ({ id: z.id, ...opis(z.id) }));
 }
-export type PozycjaKatalogu = ReturnType<typeof katalogProjektow>[number];
 
 /** Ocena całego pakietu zmian ustroju: kto poprze i czego brakuje. */
 export function ocenaPakietu(w: Swiat, s: StanGry, n: NowyProjekt) {
@@ -141,7 +146,6 @@ export function ocenaPakietu(w: Swiat, s: StanGry, n: NowyProjekt) {
   const wynik = (izba: 0 | 1) => prognozaGlosowania(w, s, { izba, wiekszosc: wymaganaWiekszosc(w, s, { rodzaj: n.rodzaj, etap: 'czytanie' }, izba), klub, rzad: zdanieRzadu(s, klub) });
   return { przeszkoda: przeszkodaProjektu(w, s, s.gracz, n), izby: n.tresc.length ? [wynik(0), wynik(1)] : [], wymog: ([0, 1] as const).map((i) => opisWiekszosci(wymaganaWiekszosc(w, s, { rodzaj: n.rodzaj, etap: 'czytanie' }, i))), kluby: n.tresc.length ? kluby(w, s, 0).map((p) => { const o = klub(p); return { partia: p, ile: mandaty(s, 0)[p]!, glos: o.glos, powody: powody(o) }; }) : [] };
 }
-export type OcenaPakietu = ReturnType<typeof ocenaPakietu>;
 
 export function widokUstroju(w: Swiat, s: StanGry) {
   const u = <T>(id: string): T => w.ustroj<T>(s, id);
@@ -156,7 +160,6 @@ export function widokUstroju(w: Swiat, s: StanGry) {
     historia: s.zmianyRegul.map((z) => ({ od: z.od, podstawa: z.podstawa, regula: z.regula })), uchwalone: s.parlament.druki.filter((d) => d.etap === 'obowiazuje' && (d.rodzaj === 'ustroj' || d.rodzaj === 'konstytucja')).map((d) => ({ id: d.id, nazwa: d.nazwa, tresc: d.tresc })),
   };
 }
-export type WidokUstroju = ReturnType<typeof widokUstroju>;
 
 export function widokRzadu(w: Swiat, s: StanGry) {
   const { t } = w;
@@ -209,7 +212,6 @@ export function widokLudzi(w: Swiat, s: StanGry, id?: string) {
   const wazny = (x: Czlowiek): number => (x.o.id === s.rzad.premier ? 9 : 0) + (x.lider ? 7 : 0) + (Object.values(s.rzad.ministrowie).includes(x.o.id) ? 5 : 0) + (s.parlament.marszalkowie.includes(x.o.id) ? 6 : 0) + (s.parlament.wicemarszalkowie.flat().includes(x.o.id) ? 3 : 0) + (x.o.izba === 0 ? 1 : x.o.izba === 1 ? 1.1 : 0) + x.o.cechy.medialnosc / 200;
   return l.map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, wiek: x.o.wiek, region: x.o.region, izba: x.o.izba, funkcja: funkcja(w, x), waga: wazny(x), lojalnosc: x.partia === s.gracz && !x.lider ? Math.round(x.o.lojalnosc) : null })).sort((a, b) => b.waga - a.waga);
 }
-export type OsobaNaLiscie = ReturnType<typeof widokLudzi>[number];
 const dawny = (s: StanGry, id: string): Czlowiek | undefined => { const o = s.seniorzy.find((y) => y.id === id); return o && { o, partia: o.partia, lider: false, zaRzadem: false }; };
 export function widokOsoby(w: Swiat, s: StanGry, id: string) {
   const g = s.glowa;
@@ -223,5 +225,3 @@ export function widokOsoby(w: Swiat, s: StanGry, id: string) {
     ...zyciorys(w, s, x), swoj: x.partia === s.gracz, poziomLojalnosci: x.partia === s.gracz && !x.lider ? Math.round(o.lojalnosc) : null,
   };
 }
-export type WidokOsoby = NonNullable<ReturnType<typeof widokOsoby>>;
-export const tonyPrzemowienia = TONY;

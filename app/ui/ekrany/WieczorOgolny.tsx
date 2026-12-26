@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { WieczorOgolny as Dane } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
-import { Karta, Kropka, Tabela, uzyjGry, uzyjPartii } from '../czesci.tsx';
+import { Karta, Kropka, Tabela, uzyjGry, uzyjPartii, uzyjStron } from '../czesci.tsx';
 import { Mapa } from '../Mapa.tsx';
 import { Sala, Slupki } from '../wykresy.tsx';
 import { dataDluga, dziesiate, ile, MANDATY, procent, setne } from '../format.ts';
@@ -25,6 +25,7 @@ export function WieczorOgolny({ id, zamknij }: { id: string; zamknij: () => void
     return () => clearTimeout(t);
   }, [gra, k, n]);
   const x = d?.wynik;
+  const strona = uzyjStron();
   const klatka = d?.klatki[k];
   const znane = useMemo(() => new Set(klatka && x ? x.kolejnosc.slice(0, klatka.jednostek) : []), [klatka, x]);
   const glosy = useCallback((i: number): number => (x?.jednostki?.[i] ?? []).reduce((a, b) => a + b, 0), [x]);
@@ -43,7 +44,7 @@ export function WieczorOgolny({ id, zamknij }: { id: string; zamknij: () => void
       <progress max={n} value={k} aria-label="Postęp liczenia" /></header>
     <div className="z-boku">
       <Karta tytul={URZAD[x.rodzaj]} dodatek={<span className="drobne">{koniec ? `frekwencja ${dziesiate(x.frekwencja)}%` : k ? 'wyniki cząstkowe' : 'badanie przed lokalami'}</span>}>
-        {x.rodzaj === 'unia' && klatka.mandaty && <Sala razem={razem} kluby={ranking.filter((r) => r.mandaty).map((r) => ({ id: r.l.id, nazwa: r.l.skrot, kolor: r.l.kolor, ile: r.mandaty! }))} />}
+        {x.rodzaj === 'unia' && klatka.mandaty && <Sala razem={razem} kluby={ranking.filter((r) => r.mandaty).map((r) => ({ id: r.l.id, nazwa: r.l.skrot, kolor: r.l.kolor, ile: r.mandaty!, strona: strona(r.l.czlonkowie) }))} />}
         <Slupki opis="Wynik procentowy" {...(x.rodzaj === 'glowa' ? { linia: { ile: 50, tekst: 'połowa głosów' }, max: Math.max(55, ranking[0]!.procent) } : {})} dane={ranking.filter((r) => r.procent > 0.3).map((r) => ({ id: r.l.id, nazwa: r.l.skrot, kolor: r.l.kolor, ile: r.procent, tekst: `${dziesiate(r.procent)}%${r.mandaty === null ? '' : ` · ${r.mandaty}`}`, mocny: r === nasza, dymek: `${r.l.nazwa}${r.mandaty === null ? '' : `: ${ile(r.mandaty, MANDATY)}`}` }))} />
         {koniec && x.opis && <p>{x.opis}</p>}
         {koniec && nasza && <div className="podsumowanie"><h3>Twoja partia</h3><p className="wielka-liczba">{setne(nasza.procent)}%{nasza.mandaty === null ? '' : `, ${ile(nasza.l.podzial[v.gracz] ?? nasza.mandaty, MANDATY)}`}</p><p className="drobne">{nasza.l.nazwa}. Exit poll dawał {dziesiate(nasza.exit)}%.</p></div>}

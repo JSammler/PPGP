@@ -24,7 +24,7 @@ import { FUNKCJE_ZARZADU, wplywZarzadu } from './zarzad.ts';
 import { mandaty as mandatyIzby, osoba } from './osoby.ts';
 import { TONY } from './kadencja.ts';
 import { porzadekObradTygodnia } from './posiedzenie.ts';
-import { widokPanstwa } from './widokParlamentu.ts';
+import { widokPanstwa, stronaSali } from './widokParlamentu.ts';
 import { wstawNazwy } from './wydarzenia.ts';
 import type { Skutek, Wydarzenie } from './tresc.ts';
 
@@ -104,7 +104,7 @@ export function widok(w: Swiat, s: StanGry) {
       bloki: s.wybory.bloki.length ? s.wybory.bloki : bloki(w, s), pakt: s.wybory.pakt, planowane: komitety(w, s), otwarteNegocjacje: dniNaListy(w, s, 'parlament') > 0 && f !== 'po',
     },
     partie: s.partie.map((p) => ({
-      id: p.id, nazwa: p.nazwa, skrot: p.skrot, kolor: p.kolor, logo: p.logo ?? null, linia: p.linia, liniaNazwa: w.linia(p.linia).nazwa, lider: nazwaOsoby(p.lider), wiekLidera: p.lider.wiek, zbiorcza: p.id === t.kraj.zbiorcza,
+      id: p.id, nazwa: p.nazwa, skrot: p.skrot, kolor: p.kolor, logo: p.logo ?? null, linia: p.linia, liniaNazwa: w.linia(p.linia).nazwa, lider: nazwaOsoby(p.lider), wiekLidera: p.lider.wiek, strona: stronaSali(w, s, p.id), zbiorcza: p.id === t.kraj.zbiorcza,
       nowa: p.nowa, zarejestrowana: p.zarejestrowana, rzadzi: s.rzad.udzial[p.id] ?? 0, wycofana: p.wycofana ?? null,
       sondaz: zaokr((sr[p.id] ?? 0) * 100), zmiana: zaokr(((sr[p.id] ?? 0) - (dawniej(4)?.sondaze[p.id] ?? 0)) * 100),
       pozycje: (s.nastroje.pozycje[p.id] ?? w.linia(p.linia).pozycje).map((x) => zaokr(x, 2)), obietnice: p.obietnice.map((o) => o.program), relacja: Math.round(ja.relacje[p.id] ?? 0),
@@ -186,7 +186,6 @@ export function prognozaGracza(w: Swiat, s: StanGry, losowania = 200) {
   };
 }
 export type PrognozaGracza = ReturnType<typeof prognozaGracza>;
-export const grajaceId = (w: Swiat, s: StanGry): string[] => grajace(w, s).map((p) => p.id);
 
 function widokZarzadu(s: StanGry) {
   const p = partia(s, s.gracz);

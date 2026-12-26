@@ -21,7 +21,7 @@ function rozstaw(razem: number) {
   const m = pr.flatMap((r) => { narasta += (razem * r) / suma; const n = Math.round(narasta) - dane; dane += n; return Array.from({ length: n }, (_, k) => ({ r, a: n > 1 ? Math.PI * (k / (n - 1)) : Math.PI / 2 })); });
   return { miejsca: m.sort((x, y) => y.a - x.a || x.r - y.r).map(({ r, a }): [number, number] => [r * Math.cos(a), r * Math.sin(a)]), promien: Math.min(16, odstep * 0.36, ((suma * Math.PI) / razem) * 0.43), dol: pr.at(-1)! };
 }
-/** Komisja: wszyscy wokół jednego długiego stołu, kluby obok siebie. */
+/** Komisja: wszyscy wokół jednego długiego stołu, od lewicy po prawicę. */
 const STOL = { r: 66, brzeg: 27, odstep: 42 };
 function przyStole(ile: number) {
   const { r } = STOL;
@@ -39,6 +39,8 @@ function przyStole(ile: number) {
     d -= prosta;
     return [-prosta / 2 - r * Math.sin(d / r), r * Math.cos(d / r)];
   });
+  // Od lewego końca stołu do prawego, żeby lewica i prawica siedziały po swoich stronach
+  miejsca.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   return { miejsca, promien: 15, dol: r, szer: prosta / 2 + r, stol: { w: prosta + 2 * (r - STOL.brzeg), h: 2 * (r - STOL.brzeg) } };
 }
 interface Postac { id: string; nazwa: string; partia: string; rola: string; litera: string; x: number; y: number; r: number; glosuje: boolean }
@@ -49,6 +51,7 @@ export interface DaneSali { ludzie: readonly Miejsce[]; nazwa: string; /** Prezy
 /**
  * Sala od strony ław poselskich: u góry galeria z głową państwa, pod nią prezydium z marszałkiem, niżej mównica,
  * a po jej lewej stronie ławy rządowe (tylko w pierwszej izbie). Kto siedzi w prezydium albo w rządzie, nie zajmuje już fotela w ławach.
+ * Kluby siedzą od lewicy przez środek do prawicy, patrząc na ekran od strony ław.
  * W drugiej izbie nie ma ław rządowych: jej członkowie w rządzie siedzą na swoich zwykłych miejscach.
  */
 export function Lawy({ ludzie, glosy, kandydaci, nazwa, izba, ujawnione = 1, mowca }: DaneSali) {
@@ -62,8 +65,11 @@ export function Lawy({ ludzie, glosy, kandydaci, nazwa, izba, ujawnione = 1, mow
     const l: Postac[] = [];
     const prowadzi = P.marszalkowie[izba]?.osoba;
     if (prowadzi) l.push({ ...prowadzi, rola: P.marszalkowie[izba]!.izba, litera: 'M', x: 0, y: -118, r: 21, glosuje: naSali.has(prowadzi.id) });
-    // Dwoje sekretarzy obrad z dwóch największych klubów
-    const zwykli = [...new Set(ludzie.map((x) => x.partia))].slice(0, 2).map((p) => ludzie.filter((x) => x.partia === p && !x.znaki.length).at(-1)).filter((x) => !!x);
+    // Dwoje sekretarzy obrad z dwóch największych klubów, każde po swojej stronie sali
+    const kluby = [...new Set(ludzie.map((x) => x.partia))];
+    const licz = (p: string) => ludzie.filter((x) => x.partia === p).length;
+    const najwieksze = [...kluby].sort((a, b) => licz(b) - licz(a)).slice(0, 2);
+    const zwykli = kluby.filter((p) => najwieksze.includes(p)).map((p) => ludzie.filter((x) => x.partia === p && !x.znaki.length).at(-1)).filter((x) => !!x);
     zwykli.forEach((x, i) => l.push({ id: x.id, nazwa: x.nazwa, partia: x.partia, rola: 'sekretarz obrad', litera: '', x: i ? 54 : -54, y: -112, r: 13, glosuje: true }));
     const rzad = izba === 1 ? [] : [...(P.szef ? [{ ...P.szef, rola: 'szef rządu', litera: 'P' }] : []), ...P.ministrowie.filter((m) => m.id !== P.szef?.id).map((m) => ({ id: m.id, nazwa: m.nazwa, partia: m.partia, rola: `minister (${m.resort.replace('Ministerstwo ', '')})`, litera: 'R' }))].filter((m) => m.id !== prowadzi?.id);
     const kol = Math.ceil(rzad.length / 2);

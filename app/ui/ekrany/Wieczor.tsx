@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Wieczor as DaneWieczoru } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
-import { Karta, Kropka, Tabela, uzyjGry, uzyjPartii } from '../czesci.tsx';
+import { Karta, Kropka, Tabela, uzyjGry, uzyjPartii, uzyjStron } from '../czesci.tsx';
 import { Mapa } from '../Mapa.tsx';
 import { Sala, Slupki } from '../wykresy.tsx';
 import { dataDluga, dziesiate, ile, liczba, MANDATY, procent, setne, zl } from '../format.ts';
@@ -24,6 +24,7 @@ export function Wieczor({ zamknij, dalej, menu }: { zamknij: () => void; dalej: 
     return () => clearTimeout(t);
   }, [gra, k, n]);
   const komitet = useMemo(() => new Map(v.wybory.komitety.map((x) => [x.id, x])), [v]);
+  const strona = uzyjStron();
   const klatka = d?.klatki[k];
   const znane = useMemo(() => new Set(klatka ? w.kolejnosc.slice(0, klatka.jednostek) : []), [klatka, w]);
   const zwyciezca = useCallback((i: number): string => v.wybory.komitety[w.glosy[i]!.indexOf(Math.max(...w.glosy[i]!))]!.id, [v, w]);
@@ -55,7 +56,7 @@ export function Wieczor({ zamknij, dalej, menu }: { zamknij: () => void; dalej: 
       <progress max={n} value={k} aria-label="Postęp liczenia" /></header>
     <div className="trzy">
       <Karta tytul={v.izby.listy.nazwa} dodatek={<span className="drobne">{koniec ? `frekwencja ${dziesiate((100 * w.glosyWazne) / w.uprawnieni)}%` : k ? 'mandaty: prognoza ze spływających głosów' : 'mandaty: prognoza z exit poll'}</span>}>
-        <Sala razem={razem} kluby={kluby.map((x) => ({ id: x.id, nazwa: nazwa(x.id), kolor: komitet.get(x.id)!.kolor, ile: x.mandaty }))} />
+        <Sala razem={razem} kluby={kluby.map((x) => ({ id: x.id, nazwa: nazwa(x.id), kolor: komitet.get(x.id)!.kolor, ile: x.mandaty, strona: strona(komitet.get(x.id)!.czlonkowie) }))} />
         <Slupki opis="Wynik procentowy" linia={{ ile: v.prog.komitet, tekst: `próg ${v.prog.komitet}% (koalicje ${v.prog.koalicja}%)` }} dane={ranking.filter((x) => x.procent > 0.3).map((x) => ({ id: x.id, nazwa: nazwa(x.id), kolor: komitet.get(x.id)!.kolor, ile: x.procent, tekst: `${dziesiate(x.procent)}% · ${x.mandaty}`, mocny: x.id === mojKomitet?.id, dymek: `${komitet.get(x.id)!.nazwa}: ${ile(x.mandaty, MANDATY)}` }))} />
         <p>Obecna koalicja: <b>{ile(mandatyRzadu, MANDATY)}</b>, większość to {wiekszosc}.</p>
       </Karta>

@@ -27,6 +27,9 @@ export const uzyjGry = (): Kontekst => useContext(Gra)!;
 export type PartiaWidok = Widok['partie'][number];
 export const uzyjPartii = (): ((id: string) => PartiaWidok | undefined) => { const { v } = uzyjGry(); return (id) => v.partie.find((p) => p.id === id); };
 
+/** Gdzie na sali siada lista albo partia: im mniej, tym bardziej na lewo. */
+export const uzyjStron = (): ((partie: readonly string[]) => number) => { const p = uzyjPartii(); return (l) => l.reduce((a, id) => a + (p(id)?.strona ?? 24), 0) / Math.max(1, l.length); };
+
 /** Dane liczone na żądanie: odświeżają się po każdej zmianie stanu gry. undefined = jeszcze się wczytują. */
 export function uzyjDanych<M extends Metoda>(m: M, ...d: Argument<M> extends undefined ? [] : [Argument<M>]): Wynik<M> | undefined {
   const { v } = uzyjGry();

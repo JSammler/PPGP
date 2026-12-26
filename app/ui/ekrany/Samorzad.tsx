@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { WidokJednostki, WidokSamorzadu } from '../../../engine/src/index.ts';
-import { Info, Karta, Kropka, Liczba, Stan, Tabela, uzyjDanych, uzyjGry, uzyjPartii, Zakladki } from '../czesci.tsx';
+import { Info, Karta, Kropka, Liczba, Stan, Tabela, uzyjDanych, uzyjGry, uzyjPartii, uzyjStron, Zakladki } from '../czesci.tsx';
 import { dataDluga, dziesiate, ile, liczba, MANDATY, procent, TYGODNIE, zeZnakiem, zl } from '../format.ts';
 import { Mapa, odcien, Skala } from '../Mapa.tsx';
 import { Sala } from '../wykresy.tsx';
@@ -15,6 +15,7 @@ function Jednostka({ id, w }: { id: string; w: WidokSamorzadu }) {
   const partia = uzyjPartii();
   const j: WidokJednostki | undefined = uzyjDanych('samorzadJednostka', { id });
   if (!j) return <Karta><p aria-busy>Wczytuję…</p></Karta>;
+  const strona = uzyjStron();
   const skrot = (p: string): string => partia(p)?.skrot ?? p;
   const razem = j.sklad.reduce((a, x) => a + x.ile, 0);
   const rzadza = j.sklad.filter((x) => x.rzadzi).reduce((a, x) => a + x.ile, 0);
@@ -38,7 +39,7 @@ function Jednostka({ id, w }: { id: string; w: WidokSamorzadu }) {
         {!j.opieka && j.mozeOpieka && w.opieka.length >= w.maksOpieka && <span className="drobne">Masz już {w.maksOpieka} miejsca pod opieką.</span>}</div>
     </Karta>
     <Karta tytul={miejsce} dodatek={<span className={j.wiekszosc ? 'drobne' : 'zle'}>{rzadza} z {razem}, większość {j.potrzeba}</span>}>
-      <Sala razem={razem} kluby={j.sklad.map((x) => ({ id: x.partia, nazwa: partia(x.partia)?.nazwa ?? x.partia, kolor: partia(x.partia)?.kolor ?? '#888', ile: x.ile }))} />
+      <Sala razem={razem} kluby={j.sklad.map((x) => ({ id: x.partia, nazwa: partia(x.partia)?.nazwa ?? x.partia, kolor: partia(x.partia)?.kolor ?? '#888', ile: x.ile, strona: strona([x.partia]) }))} />
       <ul className="legenda">{j.sklad.map((x) => <li key={x.partia}><Kropka kolor={partia(x.partia)?.kolor ?? '#888'} />{skrot(x.partia)} <b>{x.ile}</b>{x.rzadzi && <span className="drobne">rządzi</span>}</li>)}</ul>
       {!j.wiekszosc && <p className="drobne">Rządzący nie mają większości. Rada może nie uchwalić budżetu i odmówić absolutorium.</p>}
     </Karta>
