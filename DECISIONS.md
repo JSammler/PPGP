@@ -125,3 +125,4 @@
 | 121 | 2026-12-26 | Stan zapisu ma numer 9; zapisy z numerem 8 (wersje 1.0) są przenoszone | Gracz nie traci swojej gry |
 | 122 | 2026-12-26 | Noc wyborcza zaczyna się programem specjalnym. Twarze są rysowane i wynikają ze zmyślonego nazwiska | Życzenie gracza. Nie przypominają prawdziwych polityków |
 | 123 | 2026-12-26 | Test kolejności partii mierzy średnią jej własnym błędem | Rozrzut gier wzrósł; w 40 parach żadna partia nie odbiegała istotnie od zera |
+| 124 | 2026-12-26 | Exit poll ogłaszany po jednej partii, od najsłabszej, z podziałem ekranu na czekające sztaby i cięciem na reakcję. Tablica jest alfabetyczna, żeby nie zdradzać wyniku | Wzór wskazany przez gracza: szwedzka noc wyborcza SVT. Obejrzano tylko miniatury filmu, nie nagranie |

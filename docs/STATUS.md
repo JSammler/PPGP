@@ -72,7 +72,7 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 - **Policzone skutki** przy każdej decyzji i dziennik decyzji.
 - **Biuro** z telewizorem, tablicą sondaży i kaflami zamiast pulpitu. Menu w pięciu działach i wyszukiwarka pod Ctrl+K.
 - **Media:** stosunki z redakcjami, serwisy z prawdziwych zdarzeń, briefing, wyłączność, rozmowa, sprostowanie.
-- **Noc wyborcza jako program specjalny:** odliczanie, exit poll na słupkach z liderami albo kandydatami, wejścia ze sztabów.
+- **Noc wyborcza jako program specjalny:** odliczanie, wyniki ogłaszane po kolei na podzielonym ekranie ze sztabami, słupki z liderami albo kandydatami, wystąpienia liderów.
 - 24 nowe wydarzenia i 9 działań, w tym tanie dla małych partii.
 
 ## Poprawki po zgłoszeniu gracza (1.0.1)
