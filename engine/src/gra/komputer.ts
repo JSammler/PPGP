@@ -1,7 +1,7 @@
 /** Partie prowadzone przez komputer. Znają tylko sondaże, własną kasę i jawne informacje, tak jak gracz. */
 import { zakazaneUmowa } from './koalicja.ts';
 import { strumien } from '../losowosc.ts';
-import { progPodpisow, przeszkoda, wykonaj } from './akcje.ts';
+import { progPodpisow, przeszkoda, swiezosc, wykonaj } from './akcje.ts';
 import { szukajPartnerow } from './listy.ts';
 import { powolajSledcza } from './kadencja.ts';
 import { mandaty } from './osoby.ts';
@@ -64,14 +64,14 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: Zlecen
       case 'atak': return kampania ? 0.9 : 0.3;
       case 'mobilizacja': return kampania && dni < 35 ? 2.2 : 0;
       case 'struktury': return struktury < 45 ? 1.3 : 0.4;
-      case 'werbunek': return kampania ? 0.2 : 0.7;
-      case 'darowizny': return p.kasa < 1_500_000 ? 2.4 : 0.6;
+      case 'werbunek': return (kampania ? 0.2 : 0.9) * swiezosc(w, p, id);
+      case 'darowizny': return (p.kasa < 1_500_000 ? 3.4 : 0.9) * swiezosc(w, p, id);
       case 'temat': return 0.7;
       case 'obietnica': return p.obietnice.length < 4 ? 0.9 : 0.05;
       case 'szkolenie': {
         // Trening co kilka tygodni, częściej u słabszych; w kampanii nie ma na to czasu
         const luka = s.tydzien - (p.ostatnio['szkolenie'] ?? -4);
-        return kampania || luka < 5 ? 0 : 1.5 * Math.max(0.25, (90 - Object.values(p.lider.cechy).reduce((a, b) => a + b, 0) / CECHY.length) / 30);
+        return kampania || luka < 9 ? 0 : 1.5 * Math.max(0.25, (90 - Object.values(p.lider.cechy).reduce((a, b) => a + b, 0) / CECHY.length) / 30);
       }
       case 'badanie': return zlecenie && s.tydzien - (p.ostatnio['badanie'] ?? -99) >= (kampania ? 3 : 9) ? 0.7 : 0;
       default: return w.t.akcje.find((a) => a.id === id)?.chec?.[kampania ? 'kampania' : 'zwykla'] ?? 0;
@@ -97,7 +97,7 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: Zlecen
 }
 const DUZE = new Set(['spot', 'konwencja', 'internet', 'mobilizacja', 'atak']);
 /** Rozsądny wydatek na tydzień: przed kampanią większość zostaje na koncie, w kampanii pieniądze mają się skończyć w dniu wyborów. */
-export const budzetSztabu = (s: StanGry, p: Partia): number => (faza(s) === 'kampania' ? (p.kasa / Math.max(1, dniDoWyborow(s) / 7)) * 1.4 : Math.max(0, p.kasa - 1_200_000) * 0.035 + 130_000);
+export const budzetSztabu = (s: StanGry, p: Partia): number => (faza(s) === 'kampania' ? (p.kasa / Math.max(1, dniDoWyborow(s) / 7)) * 1.4 : Math.max(0, p.kasa - 1_200_000) * 0.035 + Math.min(130_000, 25_000 + 0.07 * Math.max(0, p.kasa)));
 export function brakPodpisow(w: Swiat, s: StanGry, p: Partia): boolean {
   const mam = [...w.okregi(s).keys()].filter((o) => (p.podpisy[o] ?? 0) >= progPodpisow(w, s)).length;
   return mam < w.okregi(s).size;

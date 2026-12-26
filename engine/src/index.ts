@@ -57,6 +57,7 @@ export * from './gra/posiedzenie.ts';
 export * from './gra/widokSadow.ts';
 export * from './gra/opinia.ts';
 export * from './gra/wyscigi.ts';
+export * from './gra/upadki.ts';
 export * from './gra/referenda.ts';
 export * from './gra/poprawki.ts';
 export * from './gra/sledcza.ts';

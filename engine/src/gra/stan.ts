@@ -51,6 +51,7 @@ export interface Partia {
   wydatkiKampanii: number;
   dni: number; sztab: number;
   ostatnio: Record<string, number>;
+  /** Zmęczenie odbiorców powtarzanym działaniem: rośnie z każdym użyciem, spada z tygodnia na tydzień. */ wysilek?: Record<string, number>;
   obietnice: { program: string; tydzien: number }[];
   relacje: Record<string, number>;
   /** Funkcja w zarządzie -> id osoby. */
@@ -59,6 +60,7 @@ export interface Partia {
   /** Poziomy 0-3. */
   zaplecze: Record<'mlodziez' | 'prasa' | 'eksperci', number>;
   wycofana?: string;
+  /** Od ilu miesięcy partia spoza izb sobie nie radzi. */ zleMiesiace?: number;
 }
 export interface FalaTrwajaca { id: string; od: number; tygodni: number; ruchPowstal: boolean }
 export interface Spoleczenstwo {

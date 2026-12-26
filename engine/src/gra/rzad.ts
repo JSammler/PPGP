@@ -189,7 +189,10 @@ export function wobecRzadu(w: Swiat, s: StanGry, sklad: readonly string[], id: s
   const inne = klubyWIzbie(w, s).filter((p) => p !== id && !sklad.includes(p));
   const doSzefa = roznicaPogladow(w, s, id, sklad[0]!);
   const mniejszeZlo = krok > 1 && doSzefa < 1.95 && inne.some((p) => roznicaPogladow(w, s, id, p) > doSzefa + 0.8) ? 0.5 : 0;
-  const strach = krok === 3 && (srednia(w, s)[id] ?? 0) < 0.07 ? 0.7 : 0;
+  // Ostatnia próba: wybory opłacają się tylko temu, kto w sondażach stoi wyraźnie lepiej niż w izbie
+  const m = mandaty(s, 0);
+  const strata = (m[id] ?? 0) / Math.max(1, suma(m)) - (srednia(w, s)[id] ?? 0);
+  const strach = krok === 3 ? ogranicz(0.2 + 4 * strata + ((srednia(w, s)[id] ?? 0) < 0.07 ? 0.5 : 0), 0, 0.7) : 0;
   const wynik = c.wynik - 1.1 + mniejszeZlo + strach;
   return { glos: wynik > 0.35 ? 'za' : wynik > -0.05 ? 'wstrzymuje' : 'przeciw', wynik, powody: [{ tekst: 'Jesteśmy w opozycji', sila: -1.1 }, ...(mniejszeZlo ? [{ tekst: 'Inny rząd byłby dla nas gorszy', sila: mniejszeZlo }] : []), ...(strach ? [{ tekst: 'Boimy się nowych wyborów', sila: strach }] : []), ...c.powody.map((p) => ({ tekst: p.tekst, sila: p.za ? 0.5 : -0.5 }))] };
 }
@@ -224,10 +227,12 @@ function wyznaczKandydata(w: Swiat, s: StanGry): void {
   const razem = suma(m);
   const los = strumien(s.ziarno, `kandydat/${s.tydzien}/${p.krok}`);
   const prog = p.krok === 3 ? Math.ceil(razem * 0.36) : wiekszoscIzby(s);
+  // Po pierwszej porażce liczy się już przede wszystkim to, kto ma gotową większość
   const oceny = klubyWIzbie(w, s).map((id) => {
-    const k = najlepszaKoalicja(w, s, id, { prog: wiekszoscIzby(s) }) ?? (prog < wiekszoscIzby(s) ? najlepszaKoalicja(w, s, id, { prog }) : null);
+    const pelna = najlepszaKoalicja(w, s, id, { prog: wiekszoscIzby(s) });
+    const k = pelna ?? (prog < wiekszoscIzby(s) ? najlepszaKoalicja(w, s, id, { prog }) : null);
     const sympatia = p.krok === 2 ? 0 : ogranicz((partia(s, s.glowa.partia).relacje[id] ?? (s.glowa.partia === id ? 60 : 0)) / 130, -0.4, 0.5);
-    return [3 * ((m[id] ?? 0) / razem) + (k ? 1.1 + 0.5 * k.wynik : 0) + sympatia + (p.probowali.includes(id) ? -0.8 : 0) + 0.1 * los.ulamek(), id] as const;
+    return [3 * ((m[id] ?? 0) / razem) + (k ? 1.1 + 0.5 * k.wynik : 0) + (pelna && p.krok > 1 ? 1.2 : 0) + sympatia + (p.probowali.includes(id) && !pelna ? -0.8 : 0) + 0.1 * los.ulamek(), id] as const;
   }).sort((a, b) => b[0] - a[0]);
   p.kandydat = oceny[0]?.[1] ?? null;
   p.oferty = {};
@@ -559,14 +564,15 @@ export function programyRzadu(w: Swiat, s: StanGry, wnioskodawca: string): Mozli
   const koszt = kosztProgramow(w, s);
   const budzet = budzetProgramow(w, s);
   const rzadzace = grajace(w, s).filter((p) => s.rzad.udzial[p.id]);
+  const razem = rzadzace.reduce((a, p) => a + s.rzad.udzial[p.id]!, 0);
+  const dziala = new Set(s.rzad.programy.map((p) => p.id));
   const szef = szefRzadu(s);
   const wspolna = faza(s) === 'po' || s.rzad.ustepuje ? 'Ustępujący rząd tylko administruje.' : !s.rzad.udzial[wnioskodawca] ? 'Twoja partia nie jest w rządzie.' : s.tydzien - ostatni < ODSTEP ? `Następne posiedzenie rządu za ${ODSTEP - (s.tydzien - ostatni)} tyg.` : null;
   return w.programy(s).map((d) => {
     const ocena = (id: string): number => ocenaDruku(w, s, { rodzaj: 'program', tresc: [d.id], skala: 1, kto: wnioskodawca, tryb: 'rzadowy' }, id).wynik;
     const przeciw = rzadzace.filter((p) => p.id !== wnioskodawca && ocena(p.id) < -0.1).map((p) => p.id);
     const waga = (id: string): number => s.rzad.udzial[id]!;
-    const razem = rzadzace.reduce((a, p) => a + waga(p.id), 0);
-    const przeszkoda = s.rzad.programy.some((p) => p.id === d.id) ? 'To już działa.' : wspolna
+    const przeszkoda = dziala.has(d.id) ? 'To już działa.' : wspolna
       ?? (koszt + d.kosztMld > budzet && d.kosztMld > 0 ? 'Minister finansów: nie ma na to pieniędzy.'
         : przeciw.includes(szef) ? `Szef rządu się nie zgadza (${partia(s, szef).skrot}).`
           : przeciw.reduce((a, id) => a + waga(id), 0) * 2 > razem - waga(wnioskodawca) && wnioskodawca !== szef ? `Koalicjanci się nie zgadzają (${przeciw.map((id) => partia(s, id).skrot).join(', ')}).`
@@ -603,7 +609,7 @@ export function tydzienRzadu(w: Swiat, s: StanGry): void {
     if (!o || !s.rzad.udzial[o.partia]) { nowyMinister(w, s, resort, o?.partia ?? szefRzadu(s)); continue; }
     const cel = s.rzad.priorytety[resort];
     const r = znajdz(w.t.resorty, resort, 'resort');
-    if (cel) { const x = s.spoleczenstwo.problemy[cel]!; x.poziom = ogranicz(x.poziom - (s.rzad.ustepuje ? 0 : 0.0011 * r.waga * (o.o.cechy.kompetencje - 30)), 0, 100); }
+    if (cel) { const x = s.spoleczenstwo.problemy[cel]!; x.poziom = ogranicz(x.poziom - (s.rzad.ustepuje ? 0 : w.t.parametry.pracaMinistra * r.waga * (o.o.cechy.kompetencje - 30)), 0, 100); }
   }
   const p = s.rzad.proces;
   if (p && s.tydzien >= p.termin && !s.wybory.wynik) { wotumZaufania(w, s); return; }

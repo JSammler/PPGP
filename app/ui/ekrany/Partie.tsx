@@ -24,6 +24,7 @@ export function Partie() {
           {p.obietnice.length > 0 && <tr><th scope="row">Obiecuje</th><td>{p.obietnice.map((o) => sl.programy.find((x) => x.id === o)?.nazwa).join(', ')}</td></tr>}</tbody></table>
         <OsiePartii pozycje={p.pozycje} srednia={partia(v.gracz)!.pozycje} kolor={p.kolor} /><p className="drobne">Pełny punkt: {p.skrot}. Pusty: Twoja partia.</p>
         {v.inicjatywy[p.id] && <div className="rozmowa"><h3>Wasza inicjatywa</h3><p className="drobne">Każdy gest zajmuje dzień lidera. Druga strona odpowie zgodnie z relacjami i swoim stylem.</p><ul className="inicjatywy">{v.inicjatywy[p.id]!.map((d) => <li key={d.id}><button type="button" disabled={zajete || d.przeszkoda !== null} onClick={() => void rob('inicjatywa', { id: d.id, partner: p.id })}>{d.nazwa}</button>{d.przeszkoda && <span className="powod">{d.przeszkoda}</span>}</li>)}</ul></div>}
+        {p.wycofana !== null && <p className="wyroznione">Ta partia już nie działa: {p.wycofana}.</p>}
         {p.wycofana === null && p.rozmowa && (p.rozmowa.przeszkoda ? <p className="drobne">Wspólna lista do Sejmu: {p.rozmowa.przeszkoda}</p> : <p><button type="button" onClick={() => idz('wybory')}>Zaproponuj wspólną listę</button></p>)}
       </Karta>
     </div>

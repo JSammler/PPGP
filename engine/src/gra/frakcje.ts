@@ -191,7 +191,7 @@ export function zmienZaplecze(w: Swiat, s: StanGry, kto: string, id: RodzajZaple
 function tydzienZaplecza(w: Swiat, s: StanGry, p: Partia): void {
   const { mlodziez, prasa } = p.zaplecze;
   if (mlodziez) {
-    p.czlonkowie = Math.round(p.czlonkowie * (1 + 0.0006 * mlodziez) + mlodziez);
+    p.czlonkowie = Math.round(p.czlonkowie * (1 + 0.0003 * mlodziez) + mlodziez);
     if (s.tydzien % 4 === 2) dodajWplyw(w, s, { przyczyna: 'kampania', opis: 'Praca młodzieżówki', partia: p.id, sila: 0.004 * mlodziez }, [1, 0.4, 0, 0]);
     const los = strumien(s.ziarno, `talent/${s.tydzien}/${p.id}`);
     if (los.ulamek() < 0.004 * mlodziez) {

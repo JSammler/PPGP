@@ -95,7 +95,10 @@ export const pusteSkutki = (m: Model): Skutki => ({
   liczebnosc: new Float64Array(m.K),
 });
 export function dodajSkutki(do_: Skutki, co: Skutki, mnoznik = 1): void {
-  for (const k of ['teren', 'komorka', 'klasa', 'mobilizacja', 'liczebnosc'] as const) for (let i = 0; i < do_[k].length; i++) do_[k][i]! += mnoznik * co[k][i]!;
+  for (const k of ['teren', 'komorka', 'klasa', 'mobilizacja', 'liczebnosc'] as const) {
+    const [a, b] = [do_[k], co[k]];
+    for (let i = 0; i < a.length; i++) a[i]! += mnoznik * b[i]!;
+  }
 }
 
 export interface Poparcie {
@@ -129,6 +132,7 @@ export function policzPoparcie(m: Model, s: Skutki, rodzaj: string): Poparcie {
   const zwolennicy = new Float64Array(D * P);
   const wiersz = new Float64Array(P);
   const q = new Float64Array(P);
+  const czesc = new Float64Array(P);
   for (let d = 0; d < D; d++) {
     for (let c = 0; c < C; c++) {
       const osoby = dane.uprawnieni[d]! * dane.sklad[d]![c]!;
@@ -141,9 +145,10 @@ export function policzPoparcie(m: Model, s: Skutki, rodzaj: string): Poparcie {
         const w0 = klasy[i * K + k]!;
         const w = (w0 * eLiczebnosc[k]!) / calosc;
         let suma = 0;
-        for (let p = 0; p < P; p++) suma += wiersz[p]! * eKlasa[k * P + p]! * (p < B ? 1 : w0);
+        for (let p = 0, j = k * P; p < P; p++, j++) suma += czesc[p] = wiersz[p]! * eKlasa[j]! * (p < B ? 1 : w0);
         if (!(suma > 0)) continue;
-        for (let p = 0; p < P; p++) q[p]! += (w * wiersz[p]! * eKlasa[k * P + p]! * (p < B ? 1 : w0)) / suma;
+        const mnoznik = w / suma;
+        for (let p = 0; p < P; p++) q[p]! += mnoznik * czesc[p]!;
       }
       const chec = dane.frekwencja.komorka[c]! + teren[d]!;
       for (let p = 0; p < P; p++) {

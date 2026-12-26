@@ -51,6 +51,8 @@ export function dodajPodpisy(w: Swiat, s: StanGry, p: Partia, ile: number): void
   if (razem) for (const [o, x] of wagi) p.podpisy[o] = (p.podpisy[o] ?? 0) + Math.round((ile * x) / razem);
 }
 
+/** Ile zostaje ze skuteczności, gdy tę samą prośbę słyszą ci sami ludzie. */
+export const swiezosc = (w: Swiat, p: Partia, id: string): number => 1 / (1 + w.t.parametry.znuzenie * (p.wysilek?.[id] ?? 0));
 export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?: string): Odpowiedz {
   const p = partia(s, id);
   const a = znajdz(w.t.akcje, akcjaId, 'akcja');
@@ -116,20 +118,20 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
       break;
     case 'struktury':
       if (p.struktury[cel!] === undefined) return { ok: false, powod: 'Nie ma takiego województwa.' };
-      p.struktury[cel!] = ogranicz(p.struktury[cel!]! + a.efekt * jakosc * (1.2 - p.struktury[cel!]! / 100), 0, 100);
+      p.struktury[cel!] = ogranicz(p.struktury[cel!]! + a.efekt * jakosc * 1.15 * (1.02 - p.struktury[cel!]! / 100), 0, 100);
       p.czlonkowie += Math.round(40 * jakosc);
       opis = `Nowe koła i biura: woj. ${nazwaWoj(cel!)}.`;
       break;
     case 'werbunek': {
-      const nowi = Math.round((80 + 2 * Math.sqrt(p.czlonkowie) + 25 * (srednia(w, s)[id] ?? 0) * 100) * jakosc);
+      const nowi = Math.round(((p.nowa ? 70 : 30) + 0.35 * Math.sqrt(p.czlonkowie) + 4 * (srednia(w, s)[id] ?? 0) * 100) * jakosc * swiezosc(w, p, a.id));
       p.czlonkowie += nowi;
-      opis = `Do partii przystąpiło ${nowi} osób.`;
+      opis = `Do partii przystąpiło ${nowi} osób.${swiezosc(w, p, a.id) < 0.5 ? ' Chętni już się zapisali, warto poczekać.' : ''}`;
       break;
     }
     case 'darowizny': {
-      const zl = Math.round((w.t.parametry.darowiznyAkcja * jakosc * Math.sqrt(0.4 + (srednia(w, s)[id] ?? 0) * 12)) / 1000) * 1000;
+      const zl = Math.round((w.t.parametry.darowiznyAkcja * jakosc * swiezosc(w, p, a.id) * Math.sqrt(0.4 + (srednia(w, s)[id] ?? 0) * 12)) / 1000) * 1000;
       p.kasa += zl;
-      opis = `Zebrano ${zl.toLocaleString('pl-PL')} zł od obywateli.`;
+      opis = `Zebrano ${zl.toLocaleString('pl-PL')} zł od obywateli.${swiezosc(w, p, a.id) < 0.5 ? ' Darczyńcy są zmęczeni prośbami.' : ''}`;
       break;
     }
     case 'temat': {
@@ -197,6 +199,7 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
   p.dni -= a.dni;
   p.sztab -= a.sztab;
   p.ostatnio[a.id] = s.tydzien;
+  if (a.id === 'werbunek' || a.id === 'darowizny') (p.wysilek ??= {})[a.id] = (p.wysilek[a.id] ?? 0) + 1;
   if (faza(s) === 'kampania' && KAMPANIJNE.has(a.id)) p.wydatkiKampanii += a.koszt;
   return { ok: true, opis };
 }

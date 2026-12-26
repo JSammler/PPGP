@@ -5,7 +5,7 @@ import { bladPracowni, srednia } from './sondazeGry.ts';
 import { liczbaRegulyPartii } from './akcje.ts';
 import { dniDoWyborow, faza, zastosuj } from './skutki.ts';
 import { strumien, type Los } from '../losowosc.ts';
-import { CECHY, grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type DaneLidera, type Polityk, type StanGry, type Swiat } from './stan.ts';
+import { CECHY, grajace, nazwaOsoby, ogranicz, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type DaneLidera, type Polityk, type StanGry, type Swiat } from './stan.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
 import { FUNKCJE_ZARZADU, obsadzZarzad, wplywZarzadu } from './zarzad.ts';
 
@@ -87,14 +87,15 @@ export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
   const { parametry: par } = w.t;
   const u = srednia(w, s)[p.id] ?? 0;
   p.kasa += bilansTygodnia(w, s, p).razem;
-  // Opinia o liderze i wiarygodności blednie: bez nowych powodów połowa znika w półtora roku
+  // Opinia o liderze i wiarygodności blednie: bez nowych powodów połowa znika w niecały rok
   const op = s.nastroje.oceny[p.id]!;
-  s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...op, lider: op.lider * 0.991, wiarygodnosc: op.wiarygodnosc * 0.991 } } };
+  s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...op, lider: op.lider * 0.98, wiarygodnosc: op.wiarygodnosc * 0.985 } } };
   p.wydatkiKampanii = faza(s) === 'kampania' ? p.wydatkiKampanii : 0;
-  // Bez pracy organizacyjnej struktury i członkowie powoli się wykruszają, a partie z sondażowym wiatrem same rosną
-  for (const v of Object.keys(p.struktury)) p.struktury[v] = ogranicz(p.struktury[v]! * 0.998 + 0.12 * Math.min(1, u * 8) + 0.3 * (wplywZarzadu(s, p, 'sekretarz') - 1), 0, 100);
+  // Im gęstsza sieć biur, tym więcej pracy trzeba, żeby ją utrzymać. Bez pracy organizacyjnej struktury i członkowie powoli się wykruszają, a partie z sondażowym wiatrem same rosną
+  for (const v of Object.keys(p.struktury)) p.struktury[v] = ogranicz(p.struktury[v]! * (0.998 - 0.00006 * p.struktury[v]!) + 0.12 * Math.min(1, u * 8) + 0.3 * (wplywZarzadu(s, p, 'sekretarz') - 1), 0, 100);
   s.rozglos[p.id] = (s.rozglos[p.id] ?? 0) + 0.8 * (wplywZarzadu(s, p, 'rzecznik') - 1);
-  p.czlonkowie = Math.max(100, Math.round(p.czlonkowie * 0.998 + 700 * u));
+  p.czlonkowie = Math.max(100, Math.round(p.czlonkowie * 0.998 + 100 * u));
+  if (p.wysilek) for (const id of Object.keys(p.wysilek)) p.wysilek[id]! *= 0.8;
   p.znajomosc = ogranicz(p.znajomosc + (p.nowa ? 8 * u * (1 - p.znajomosc / 100) - 0.2 : 0), 0, 100);
   for (const [id, r] of Object.entries(p.relacje)) p.relacje[id] = r * 0.995;
   if (p.kasa < 0) {
@@ -110,13 +111,15 @@ export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
 }
 export const sztabTygodnia = (w: Swiat, p: Partia): number => w.t.parametry.sztabBaza + Math.floor(wielkoscStruktur(p) / 20) + (p.czlonkowie > 10000 ? 1 : 0);
 
+/** Przy pustej kasie biura pracują na pół gwizdka: zostają wolontariusze i najtańsze lokale. */
+export const oszczednie = (p: Partia): boolean => p.kasa < 300_000;
 export function bilansTygodnia(w: Swiat, s: StanGry, p: Partia) {
   const { parametry: par } = w.t;
   const x = {
     skladki: Math.round(p.czlonkowie * par.skladka),
     darowizny: Math.round((srednia(w, s)[p.id] ?? 0) * 100 * par.darowiznyTydzien * wplywZarzadu(s, p, 'skarbnik')),
     subwencja: Math.round(p.subwencja / 52),
-    biura: -Math.round(par.pensjaSztabu * (0.35 + p.czlonkowie / 40000) + wielkoscStruktur(p) * par.kosztStruktury),
+    biura: -Math.round((oszczednie(p) ? 0.55 : 1) * (par.pensjaSztabu * (0.35 + p.czlonkowie / 40000) + wielkoscStruktur(p) * (0.4 + wielkoscStruktur(p) / 167) * par.kosztStruktury)),
     zaplecze: -kosztZaplecza(w, p),
     odsetki: -Math.round((p.kredyt * 0.09) / 52),
   };
@@ -195,4 +198,3 @@ export function skrotNazwy(nazwa: string, partie: readonly Partia[]): string {
   return x;
 }
 export const przeciwnicy = (w: Swiat, s: StanGry, id: string): Partia[] => grajace(w, s).filter((p) => p.id !== id);
-export const szefPartii = (s: StanGry, id: string): string => nazwaOsoby(partia(s, id).lider);

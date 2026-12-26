@@ -126,7 +126,7 @@
   "id": "darowizny",
   "nazwa": "Spotkania z darczyńcami",
   "opis": "Wpłaty obywateli w granicach ustawowych limitów.",
-  "koszt": 20000,
+  "koszt": 0,
   "dni": 0,
   "sztab": 2,
   "cel": null,

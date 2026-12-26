@@ -237,7 +237,9 @@ test('jedna ustawa w kraju: Komisja i Rada mrożą fundusze, samorządy tracą d
     return { dochody: z.samorzad.indeks - bez.samorzad.indeks, oceny: ocena(z) - ocena(bez), rzad: z.nastroje.ocenaRzadu - bez.nastroje.ocenaRzadu, partia: udzialyPrawdziwe(w, z)['ko']! - udzialyPrawdziwe(w, { ...z, nastroje: { ...z.nastroje, ocenaRzadu: bez.nastroje.ocenaRzadu } })['ko']! };
   });
   // Samorządy: mniejsze dochody i gorsze oceny gospodarzy miast i powiatów
-  for (const r of roznice) { expect(r.dochody).toBeLessThan(-0.005); expect(r.oceny).toBeLessThan(-0.3); expect(r.rzad).toBeLessThan(-1); }
+  for (const r of roznice) { expect(r.dochody).toBeLessThan(-0.005); expect(r.oceny).toBeLessThan(-0.3); expect(r.rzad).toBeLessThan(-0.3); }
+  // Ocenę rządu w pojedynczym świecie zakłócają losowe wydarzenia, więc siłę skutku sprawdza średnia
+  expect(roznice.reduce((a, r) => a + r.rzad, 0) / roznice.length).toBeLessThan(-1.5);
   // I z powrotem do kraju: gorsza ocena rządu odbiera partii premiera wyborców. Dwa światy różnią się po 41 tygodniach także
   // losowymi wydarzeniami, a te znaczą więcej niż ta strata. Dlatego porównujemy ten sam świat z oceną rządu z drugiego świata.
   for (const r of roznice) expect(r.partia).toBeLessThan(0);

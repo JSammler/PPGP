@@ -1,4 +1,5 @@
 /** Droga projektu: od złożenia przez obie izby do podpisu. Kluby głosują według linii, interesu wyborców, umów i relacji. */
+import { roznicaPogladow } from './spoleczenstwo.ts';
 import { sprawdzUmowe } from './koalicja.ts';
 import { pytanieGlowy, wagaProsby, watpliwosci, wyrokPrzedPodpisem } from './trybunal.ts';
 import { dodajDni } from '../kalendarz.ts';
@@ -49,6 +50,8 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
   const rozna = (os: string, k: number): number => ogranicz(1.1 - 0.75 * Math.abs(k - poz[oIndeks(os)]!) * (linia.stanowcze.includes(os) ? 1.3 : 1), -2.2, 1.1);
   let x = 0;
   const wRzadzie = !!s.rzad.udzial[id];
+  // Budżet to sprawdzian całej koalicji: przeciw własnemu rządowi głosuje tylko partner, który i tak chce odejść
+  if (d.budzet && wRzadzie) x += dodaj(0.4 + (s.rzad.zadowolenie[id] ?? 70) / 60, 'To budżet naszego rządu', '');
   if (d.budzet) for (const p of [...powodyBudzetu(w, s, d.budzet, id, srednia(w, s)[id] ?? 0), ...ostatniaProba(w, s, d.budzet.rok, id)]) { powody.push(p); x += p.sila; }
   else if (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') {
     const p = znajdz(w.t.programy, d.tresc[0]!, 'program');
@@ -443,11 +446,15 @@ export function referendum(w: Swiat, s: StanGry, d: Druk): { tak: number; frekwe
 
 /** Przed ostatnią próbą każdy liczy, czy opłacają mu się wcześniejsze wybory: rządzący ratują gabinet, silna w sondażach opozycja nie ma powodu. */
 function ostatniaProba(w: Swiat, s: StanGry, rok: number, id: string): Powod[] {
-  if (straconeProby(s, rok) < w.ustroj<number>(s, 'ustroj.budzetProby') - 1) return [];
+  const stracone = straconeProby(s, rok);
+  // Po porażce rząd ustępuje w poprawkach tym, z którymi da się rozmawiać
+  const daleko = s.rzad.udzial[id] ? 9 : roznicaPogladow(w, s, id, szefRzadu(s));
+  const ustepstwa: Powod[] = stracone && daleko < 1.8 ? [{ tekst: 'Rząd uwzględnił nasze poprawki', sila: 0.45 * stracone }] : [];
+  if (stracone < w.ustroj<number>(s, 'ustroj.budzetProby') - 1) return ustepstwa;
   const m = mandaty(s, 0);
   const zysk = (srednia(w, s)[id] ?? 0) - (m[id] ?? 0) / Math.max(1, Object.values(m).reduce((a, b) => a + b, 0));
-  const sila = Math.round(100 * ((s.rzad.udzial[id] ? 0.9 : 0) + ogranicz(-6 * zysk, -0.5, 0.5))) / 100;
-  return Math.abs(sila) < 0.05 ? [] : [{ tekst: sila > 0 ? 'Upadek budżetu oznacza wybory, a na nich tracimy' : 'Upadek budżetu oznacza wybory, a na nich zyskujemy', sila }];
+  const sila = Math.round(100 * ((s.rzad.udzial[id] ? 0.9 : 0.6) + ogranicz(-8 * zysk, -0.7, 1.1))) / 100;
+  return Math.abs(sila) < 0.05 ? ustepstwa : [...ustepstwa, { tekst: sila > 0 ? 'Upadek budżetu oznacza wybory, których teraz nie chcemy' : 'Upadek budżetu oznacza wybory, a na nich zyskujemy', sila }];
 }
 /** Budżet, którego izba nie chce: po kilku nieudanych próbach rząd upada i odbywają się wybory. */
 function poOdrzuceniuBudzetu(w: Swiat, s: StanGry, d: Druk): void {

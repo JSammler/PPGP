@@ -94,7 +94,7 @@ Dwóch osi z briefu, **centralizacji i stosunku do elit, tu nie ma**. CHES opisu
 | Stanowisko KKP | ZAŁOŻENIE | jak Konfederacja, ale skrajne w sprawie UE i Ukrainy oraz o 0,5 bardziej konserwatywne |
 | `β` = 1,47 | OSZACOWANE | regresja: odległość tłumaczy 78% różnic poparcia między typami |
 | Połowa `β` dla zmian w czasie | ZAŁOŻENIE | różnice między ludźmi są większe niż skutki zmiany stanowiska |
-| Siła lidera, wiarygodności, rządu, gospodarki, nasycenie, zanik, taktyka | ZAŁOŻENIE | każdy z opisem w `content/pl/model/parametry.json`; do strojenia w etapie 9 |
+| Siła lidera, wiarygodności, rządu, gospodarki, nasycenie, zanik, taktyka | ZAŁOŻENIE | każdy z opisem w `content/pl/model/parametry.json`; dostrojone w tysiącu symulacji (`docs/BALANS.md`) |
 
 **Rozkład partii w powiatach (styczeń 2027).** Bierzemy względną siłę partii w powiecie i skalujemy do dzisiejszego poparcia:
 
@@ -217,12 +217,12 @@ Test `tests/engine/unia.test.ts` prowadzi dwa identyczne światy przez 41 tygodn
 Dochody samorządów spadają powoli, dlatego po 41 tygodniach widać dopiero część skutku.
 
 ## 13. Trybunał, sądy, frakcje i zaplecze (etap 8)
-Wszystkie siły w tej sekcji to ZAŁOŻENIA, do strojenia w etapie 9.
+Wszystkie siły w tej sekcji to ZAŁOŻENIA. Wynik strojenia: `docs/BALANS.md`.
 - **Trybunał**: każda ustawa ma poziom wątpliwości prawnych. Sędzia łączy go ze swoimi poglądami; im bardziej niezależny, tym mniej liczą się poglądy. Pełny skład to 11 sędziów, zwykły 5. Prezydent pyta przed podpisem, grupa parlamentarzystów skarży ustawę już obowiązującą.
 - **Sądy**: ważność wyborów, tryb wyborczy, dobra osobiste, sprawozdania finansowe i sprawy karne. Sprawa idzie przez instancje tygodniami. Immunitet uchyla izba.
 - **Frakcje**: siła zależy od liczby ludzi. Zadowolenie zmieniają miejsca w zarządzie, linia partii, wynik w sondażach i postulat, który czeka. Ultimatum zostawione bez zgody może skończyć się rozłamem.
 - **Zaplecze**: młodzieżówka (członkowie i młodzi wyborcy), biuro prasowe (ton tekstów), eksperci (siła obietnic, mniej wątpliwości prawnych). Trzy poziomy, koszt co tydzień.
-- **Opinia o partii i liderze**: zmiana słabnie w miarę oddalania się od środka, a co tydzień wygasa 0,9%.
+- **Opinia o partii i liderze**: zmiana słabnie w miarę oddalania się od środka, a co tydzień wygasa 2% oceny lidera i 1,5% wiarygodności.
 - **Budżet**: trzy próby głosowania, potem nowe wybory.
 
 ## 14. Moduły wersji 0.9

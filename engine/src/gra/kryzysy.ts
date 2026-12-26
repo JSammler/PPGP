@@ -70,7 +70,7 @@ export function tydzienKryzysu(w: Swiat, s: StanGry, dodaj: Dodaj): void {
   const los = strumien(s.ziarno, `kryzys-tydzien/${s.tydzien}`);
   if (!k) {
     const ostatni = s.kryzysy.at(-1);
-    if (s.tydzien < 8 || (ostatni && Date.parse(s.data) - Date.parse(ostatni.koniec) < 100 * 86_400_000) || faza(s) !== 'przed' || s.rzad.ustepuje || los.ulamek() > 1 / CO_ILE * 1.5) return;
+    if (s.tydzien < 8 || (ostatni && Date.parse(s.data) - Date.parse(ostatni.koniec) < 200 * 86_400_000) || faza(s) !== 'przed' || s.rzad.ustepuje || los.ulamek() > 1 / CO_ILE * 1.5) return;
     const m = Number(s.data.slice(5, 7));
     const mozna = w.t.kryzysy.lista.filter((z) => z.miesiace.includes(m) && !s.kryzysy.slice(-4).some((y) => y.id === z.id));
     let r = los.ulamek() * mozna.reduce((a, z) => a + z.szansa, 0);

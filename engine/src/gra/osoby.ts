@@ -31,14 +31,20 @@ export const wszyscy = (s: StanGry): Czlowiek[] => [
   ...s.partie.filter((p) => p.lider.id).map((p) => ({ o: p.lider, partia: p.id, lider: true, zaRzadem: false })),
   ...s.osoby.map((o) => ({ o: o as Polityk, partia: o.partia, lider: false, zaRzadem: o.zaRzadem ?? false })),
 ];
-export const osoba = (s: StanGry, id: string | null): Czlowiek | undefined => (id ? wszyscy(s).find((x) => x.o.id === id) : undefined);
+export function osoba(s: StanGry, id: string | null): Czlowiek | undefined {
+  if (!id) return undefined;
+  const p = s.partie.find((x) => x.lider.id === id);
+  if (p) return { o: p.lider, partia: p.id, lider: true, zaRzadem: false };
+  const o = s.osoby.find((x) => x.id === id);
+  return o && { o, partia: o.partia, lider: false, zaRzadem: o.zaRzadem ?? false };
+}
 export const wIzbie = (s: StanGry, izba: Izba): Czlowiek[] => wszyscy(s).filter((x) => x.o.izba === izba);
 export function mandaty(s: StanGry, izba: Izba): Record<string, number> {
   const m: Record<string, number> = {};
-  for (const x of wIzbie(s, izba)) m[x.partia] = (m[x.partia] ?? 0) + 1;
+  for (const p of s.partie) if (p.lider.id && p.lider.izba === izba) m[p.id] = 1;
+  for (const o of s.osoby) if (o.izba === izba) m[o.partia] = (m[o.partia] ?? 0) + 1;
   return m;
 }
-export const skladIzby = (s: StanGry, izba: Izba): number => wIzbie(s, izba).length;
 
 export function zacznij(o: Polityk, funkcja: string, od: string): void { if (!o.kariera.some((e) => e.funkcja === funkcja && !e.do)) o.kariera.push({ od, do: null, funkcja }); }
 export function zakoncz(o: Polityk, funkcja: string, kiedy: string): void { for (const e of o.kariera) if (e.funkcja === funkcja && !e.do) e.do = kiedy; }
@@ -95,7 +101,6 @@ export function uzupelnijZaplecze(w: Swiat, s: StanGry): void {
     for (let i = n; i < ZAPLECZE; i++) nowa(w, s, `zaplecze/${s.tydzien}/${p.id}/${i}`, p.id, (zajete ??= zajeteNazwiska(s)));
   }
 }
-export const nazwaPlus = (s: StanGry, x: Czlowiek): string => `${nazwaOsoby(x.o)} (${partia(s, x.partia).skrot})`;
 
 /** Usuwa kogoś z polityki i obsadza po nim mandat. */
 export function odejscie(w: Swiat, s: StanGry, x: Czlowiek): void {

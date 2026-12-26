@@ -5,7 +5,7 @@ import type { Odpowiedz } from './akcje.ts';
 import { osoba } from './osoby.ts';
 import { dniDoWyborow, dodajWplyw, faza, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
-import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Debata, type Polityk, type Sprawa, type StanGry, type Swiat, type TaktykaDebaty } from './stan.ts';
+import { grajace, nazwaOsoby, ogranicz, partia, zapisz, type Debata, type Polityk, type Sprawa, type StanGry, type Swiat, type TaktykaDebaty } from './stan.ts';
 
 export const TAKTYKI: readonly { id: TaktykaDebaty; nazwa: string; opis: string }[] = [
   { id: 'rzeczowa', nazwa: 'Fakty i liczby', opis: 'Wygrywa się kompetencjami. Bez nich brzmi jak wykład.' },
@@ -142,4 +142,3 @@ function debata(w: Swiat, s: StanGry, d: Debata): void {
 }
 /** Sztab sam robi próby, gdy lider ma wolny czas. */
 export function probyDebaty(s: StanGry): void { if (s.plan.lider && najblizszaDebata(s)?.uczestnicy[s.gracz]!.przygotowanie !== undefined && najblizszaDebata(s)!.uczestnicy[s.gracz]!.przygotowanie < 2 && dniDoWyborow(s) < 60) przygotujDebate(s, s.gracz); }
-export const debataPoId = (s: StanGry, id: string): Debata => znajdz(s.debaty, id, 'debata');

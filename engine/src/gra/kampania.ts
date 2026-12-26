@@ -36,7 +36,6 @@ export function kalendarzWyborow(w: Swiat, s: StanGry): void {
 /** Terminy kampanii; przy wyborach przedterminowych kalendarz się skraca. */
 export const terminKampanii = (w: Swiat, s: StanGry, id: 'kampania.komitetDni' | 'kampania.listyDni'): number => Math.round(liczbaRegulyPartii(w, s, id) * (s.wybory.przedterminowe ? 0.6 : 1));
 /** Ile dni zostało na zgłoszenie komitetów i wspólnych list. */
-export const tydzienKoncaListy = (w: Swiat, s: StanGry): number => (s.wybory.data ? dniDoWyborow(s) - terminKampanii(w, s, 'kampania.komitetDni') : 999);
 
 /** Zgoda gracza na wspólnych kandydatów w okręgach jednomandatowych. */
 export function ustawPakt(s: StanGry, zgoda: boolean): Odpowiedz {

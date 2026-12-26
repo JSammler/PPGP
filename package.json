@@ -9,6 +9,7 @@
     "wybory": "node engine/node/wybory.ts",
     "model": "node engine/node/model.ts",
     "gra": "node engine/node/gra.ts",
+    "balans": "node engine/node/balans.ts",
     "typy": "tsc -p engine/src && tsc -p . && tsc -p app",
     "test": "npm run typy && vitest run",
     "zbuduj": "node app/zbuduj.ts",

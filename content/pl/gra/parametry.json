@@ -1,5 +1,5 @@
 {
- "uwaga": "Wszystkie wartości to ZAŁOŻENIE do strojenia balansu (etap 9), chyba że opis mówi inaczej.",
+ "uwaga": "Wszystkie wartości to ZAŁOŻENIE dostrojone w tysiącu symulacji (docs/BALANS.md), chyba że opis mówi inaczej.",
  "dniLidera": {
   "wartosc": 5,
   "opis": "Dni pracy lidera w tygodniu"
@@ -23,6 +23,18 @@
  "darowiznyTydzien": {
   "wartosc": 9000,
   "opis": "Zwykłe wpłaty na tydzień na 1 pkt proc. poparcia w sondażach, w zł"
+ },
+ "znuzenie": {
+  "wartosc": 0.2,
+  "opis": "O ile słabnie zbiórka albo werbunek z każdym niedawnym powtórzeniem: skuteczność to 1 / (1 + znużenie × powtórzenia), a powtórzenia zapominane są w ok. 3 tygodnie"
+ },
+ "sprzezenia": {
+  "wartosc": 0.08,
+  "opis": "Jak mocno problemy państwa ciągną się nawzajem w górę i w dół"
+ },
+ "pracaMinistra": {
+  "wartosc": 0.0005,
+  "opis": "Tygodniowa poprawa problemu z listy priorytetów na punkt kompetencji ministra powyżej 30 i na punkt wagi resortu"
  },
  "darowiznyAkcja": {
   "wartosc": 190000,

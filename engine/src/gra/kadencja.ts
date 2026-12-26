@@ -7,6 +7,7 @@ import { glosuj, wynikTekst, zapiszGlosowanie, type Stanowisko } from './glosowa
 import { mandaty, obsadzIzbe, osoba, parytet, przenies, zacznij, zakoncz } from './osoby.ts';
 import { skrotNazwy, utworzPartie, zmianaLidera } from './partieGry.ts';
 import { najlepszaKoalicja, rozpocznijTworzenie, wyborMarszalka } from './rzad.ts';
+import { koniecPartii } from './upadki.ts';
 import { dodajWplyw, faza, udzialyPrawdziwe, zachowajPoparcie, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { skladSledczej, wagaSprawy } from './sledcza.ts';
@@ -199,7 +200,7 @@ function poWyborach(w: Swiat, s: StanGry, poprzednie: StanGry['archiwum'][number
       continue;
     }
     if (porazka && strumien(s.ziarno, `dymisja-lidera/${s.tydzien}/${p.id}`).ulamek() < 0.55) { const odchodzi = strumien(s.ziarno, `kto-odchodzi/${s.tydzien}/${p.id}`).ulamek() < 0.6; if (!zacznijWyscig(w, s, p, 'lider', odchodzi ? `${nazwaOsoby(p.lider)} rezygnuje po porażce wyborczej.` : 'Delegaci rozliczają porażkę.', odchodzi ? p.lider.id : null)) zmianaLidera(w, s, p, `${nazwaOsoby(p.lider)} rezygnuje po porażce wyborczej.`); }
-    if (teraz < 1 && !wynik[p.id]?.mandaty && p.nowa) { p.wycofana = 'rozwiązana po wyborach'; for (const o of s.osoby) if (o.partia === p.id && o.izba !== null) przenies(w, s, o, w.t.kraj.zbiorcza); zapisz(s, 'partie', `${p.nazwa} kończy działalność.`, p.id); }
+    if (teraz < 1 && !wynik[p.id]?.mandaty && p.nowa && !s.wyscigi[p.id] && s.glowa.partia !== p.id) koniecPartii(w, s, p);
   }
 }
 const mandatyDawniej = (x: StanGry['archiwum'][number]['partie'] | undefined, w: Swiat, id: string): number => x?.[id]?.mandaty ?? w.t.swiat.kluby[w.t.partie.find((p) => p.id === id)?.klub ?? ''] ?? 0;

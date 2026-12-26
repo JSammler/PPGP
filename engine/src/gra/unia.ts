@@ -63,7 +63,7 @@ export function pozycjaRzadu(w: Swiat, s: StanGry): number[] {
 }
 /** Jak głosuje nasz kraj: decyzja szefa rządu albo pogląd rządu i interes kraju. */
 export const glosKraju = (w: Swiat, s: StanGry, a: AktUnii): Glos => a.stanowisko ?? opiniaPanstwa(w, s, a, w.t.unia.kraj).glos;
-export const opiniaPartiiUE = (w: Swiat, s: StanGry, a: AktUnii, id: string): number => zgodnosc(kierunekAktu(w, a), s.nastroje.pozycje[id]![osNr(w, wzorAktu(w, a).os)]!) + 0.5 * (wzorAktu(w, a).interesy[w.t.unia.kraj] ?? 0);
+export const opiniaPartiiUE = (w: Swiat, s: StanGry, a: AktUnii, id: string): number => zgodnosc(kierunekAktu(w, a), s.nastroje.pozycje[id]?.[osNr(w, wzorAktu(w, a).os)] ?? 4) + 0.5 * (wzorAktu(w, a).interesy[w.t.unia.kraj] ?? 0);
 
 // ---------- Parlament ----------
 

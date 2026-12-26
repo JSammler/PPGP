@@ -122,7 +122,7 @@ export function tydzienSpoleczenstwa(w: Swiat, s: StanGry): void {
     const x = sp.problemy[p.id]!;
     // Poziomy ciągną się nawzajem: drożyzna i brak mieszkań pogarszają inne problemy
     const od = problemy.reduce((a, q) => a + (q.sprzezenia[p.id] ?? 0) * (przed[q.id]! - q.start), 0);
-    x.poziom = ogranicz(x.poziom + skutekBudzetu(s, p.id) + 0.012 * (p.naturalny + celMakro(w, s, p.id) - x.poziom) + od * 0.25 + p.wahanie * 0.45 * los(p.id), 0, 100);
+    x.poziom = ogranicz(x.poziom + skutekBudzetu(s, p.id) + 0.012 * (p.naturalny + celMakro(w, s, p.id) - x.poziom) + od * w.t.parametry.sprzezenia + p.wahanie * 0.45 * los(p.id), 0, 100);
     x.regiony = x.regiony.map((r, i) => r * 0.985 + 0.25 * p.wahanie * los(`${p.id}/${i}`));
     const cel = naturalnaUwaga(x.poziom);
     x.uwaga = ogranicz(cel + (x.uwaga - cel) * zanikUwagi + 6 * Math.max(0, x.poziom - przed[p.id]!), 0, 100);

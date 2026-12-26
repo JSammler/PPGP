@@ -1,4 +1,5 @@
 /** Początek gry i przebieg tury. Tura to tydzień, a pod koniec kampanii jeden dzień. */
+import { tydzienUpadkow } from './upadki.ts';
 import { obsadzFrakcje, tydzienFrakcji, zapleczeStartowe } from './frakcje.ts';
 import { tydzienSadow } from './sady.ts';
 import { skladStartowy, tydzienTrybunalu } from './trybunal.ts';
@@ -244,6 +245,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   posiedzeniaZarzadow(w, s, nowa);
   const chetni = tydzienLudzi(w, s);
   rozlamy(w, s);
+  tydzienUpadkow(w, s);
   obsadzKluby(w, s);
   tydzienMarszalkow(w, s);
   if (s.tydzien % 13 === 0) for (const izba of [0, 1] as const) obsadzWicemarszalkow(w, s, izba);

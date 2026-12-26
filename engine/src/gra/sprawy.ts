@@ -13,6 +13,7 @@ import { checKoalicji, kosztProgramow, najlepszaKoalicja, odpowiedzRzadowi, part
 import { faza, zmienOcene } from './skutki.ts';
 import { kandydatNaUrzad } from './osoby.ts';
 import { rozstrzygnijGwiazde } from './gwiazdy.ts';
+import { rozstrzygnijPrzejecie } from './upadki.ts';
 import { rozstrzygnijUnie } from './unia.ts';
 import { mld, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Druk, type Glos, type Osoba, type Sprawa, type StanGry, type Swiat } from './stan.ts';
 import { drukId, KONCOWE, ocenaDruku, prognozaDruku, spelnij, szefRzadu, wniesProjekt, wToku } from './ustawy.ts';
@@ -166,6 +167,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
     }
     case 'sad': return rozstrzygnijSad(w, s, x, opcja);
     case 'unia': return rozstrzygnijUnie(w, s, x, opcja);
+    case 'przejecie': return rozstrzygnijPrzejecie(w, s, x, opcja);
     case 'gwiazda': return rozstrzygnijGwiazde(w, s, x, opcja);
     case 'lokalna': return rozstrzygnijLokalna(w, s, x, opcja);
     case 'koalicja-lokalna': return rozstrzygnijKoalicjeLokalna(w, s, x, opcja);

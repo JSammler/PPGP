@@ -35,7 +35,6 @@ export function zgloszeni(_w: Swiat, s: StanGry): Kandydatura[] {
   if (!g) return [];
   return Object.entries(g.kandydaci).sort((a, b) => (a[0] < b[0] ? -1 : 1)).flatMap(([p, id]) => { const x = szukajKandydata(s, id); return x && partia(s, p).wycofana === undefined && !g.odpadli.includes(p) ? [{ p, id, o: x.o }] : []; });
 }
-export const zmianyKandydata = (w: Swiat, s: StanGry): boolean => !!s.glowa.wybory && !s.glowa.wybory.zamkniete && powszechne(w, s);
 
 /** Jak dobrze sam kandydat pociąga wyborców, niezależnie od partii. */
 export const silaKandydata = (s: StanGry, x: Kandydatura): number => (x.o.cechy.charyzma + x.o.cechy.medialnosc - 116) / 75 + (x.id === s.glowa.id ? 0.35 : 0);
@@ -340,11 +339,14 @@ function rozstrzygnij(w: Swiat, s: StanGry, kto: string, tury: Record<string, nu
   zapisz(s, 'wybory', `Wybory, urząd „${glowa}”: wygrywa ${nazwaOsoby(x.o)} (${partia(s, kto).skrot}), ${procent(tury.at(-1)![kto]!)}. ${od > s.data ? `Kadencja zaczyna się ${od}.` : 'Urząd obejmie od razu.'}`, kto, true);
   dodajWplyw(w, s, { przyczyna: 'wydarzenie', opis: 'Zwycięstwo w wyborach prezydenckich', partia: kto, sila: 0.06 });
   const wszyscy = Object.fromEntries(Object.entries(plan.kandydaci).filter(([p]) => p in tury[0]!).map(([p, id]) => [p, nazwaOsoby(szukajKandydata(s, id)?.o ?? x.o)]));
-  const nowa = JSON.parse(JSON.stringify(x.o)) as Polityk;
+  const nowa = samPolityk(x.o);
   g.elekt = { osoba: nowa, partia: kto, ostatnie: { data: plan.druga?.data ?? plan.data, tury, kandydaci: wszyscy } };
   delete g.wybory;
   if (g.elekt && s.data >= g.do) obejmijUrzad(w, s);
 }
+/** Kopia samej osoby. Urzędujący prezydent niesie też stan urzędu, a ten nie może przejść na nową kadencję: inaczej wybory rozegrałyby się drugi raz. */
+export const samPolityk = ({ id, region, izba, lojalnosc, ambicja, kariera, imie, nazwisko, plec, wiek, cechy, przeszlosc }: Polityk): Polityk =>
+  JSON.parse(JSON.stringify({ id, region, izba, lojalnosc, ambicja, kariera, imie, nazwisko, plec, wiek, cechy, przeszlosc })) as Polityk;
 function obejmijUrzad(w: Swiat, s: StanGry): void {
   const g = s.glowa;
   const { osoba: o, partia: p, ostatnie } = g.elekt!;
@@ -353,7 +355,7 @@ function obejmijUrzad(w: Swiat, s: StanGry): void {
   const zostaje = o.id === g.id;
   if (!zostaje) { zakoncz(g, glowa, od); if (!g.zmarla) doSeniorow(w, s, g, g.partia); }
   const swieza = osoba(s, o.id)?.o ?? o;
-  s.glowa = { ...(JSON.parse(JSON.stringify(swieza)) as Polityk), izba: null, partia: p, do: dodajMiesiace(od, 12 * ordynacjaGlowy(w, s).kadencjaLat), kadencja: zostaje ? g.kadencja + 1 : 1, ostatnie, kancelaria: zostaje ? g.kancelaria : {} };
+  s.glowa = { ...samPolityk(swieza), izba: null, partia: p, do: dodajMiesiace(od, 12 * ordynacjaGlowy(w, s).kadencjaLat), kadencja: zostaje ? g.kadencja + 1 : 1, ostatnie, kancelaria: zostaje ? g.kancelaria : {} };
   zapisz(s, 'wybory', `Zaprzysiężenie: ${nazwaOsoby(s.glowa)} obejmuje urząd „${glowa}”.`, p, true);
   if (zostaje) return;
   zacznij(s.glowa, glowa, od);
