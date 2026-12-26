@@ -125,7 +125,7 @@ export function prosbaOPodpis(s: StanGry, nr: number): Odpowiedz {
   if (a?.stan !== 'czeka') return { ok: false, powod: 'Ten dokument nie czeka już na podpis.' };
   if ((a.od === 'rzad' ? szefRzadu(s) : s.glowa.partia) !== ja.id) return { ok: false, powod: 'To nie jest wasz dokument.' };
   if (niedawno(s, `prosba/${nr}`, 20)) return { ok: false, powod: 'O tym już rozmawialiście.' };
-  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.' };
+  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' };
   ja.dni -= 1;
   odnotuj(s, `prosba/${nr}`);
   return { ok: true, opis: 'Rozmowa w cztery oczy trwała godzinę. Szansa na podpis rośnie.' };
@@ -159,7 +159,7 @@ export function zaplanujWizyte(w: Swiat, s: StanGry, panstwo: string, kto: Wizyt
   if (s.dyplomacja.wizyty.some((y) => y.stan === 'plan' && y.kierunek === 'tam' && y.kto === kto)) return { ok: false, powod: `W planie jest już wyjazd (${x.nazwa}).` };
   if (niedawno(s, `wizyta/${panstwo}`, 20)) return { ok: false, powod: `Niedawno byliście ${p.w}.` };
   if (stosunki(s, panstwo) < -55) return { ok: false, powod: 'Stosunki są zbyt złe, żeby ktoś was przyjął.' };
-  if (ja.dni < x.dni) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.' };
+  if (ja.dni < x.dni) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' };
   ja.dni -= x.dni;
   planuj(s, { panstwo, kierunek: 'tam', kto, temat, termin: s.tydzien + 2 });
   return { ok: true, opis: `Wizyta: ${p.stolica}, za dwa tygodnie. Ambasada układa program.` };
@@ -233,7 +233,7 @@ export function rozstrzygnijDyplomacje(w: Swiat, s: StanGry, x: Sprawa, opcja: s
   const zapiszWizyte = (ocena: number, wynik: string): void => { planuj(s, { panstwo: p.id, kierunek: 'tu', kto: rola, temat: '', termin: s.tydzien }); Object.assign(s.dyplomacja.wizyty.at(-1)!, { stan: 'odbyta', data: s.data, ocena, wynik }); };
   if (x.typ === 'gosc') {
     if (opcja === 'spotkaj') {
-      if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.', zostaw: true };
+      if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.', zostaw: true };
       ja.dni -= 1;
       zmienStosunki(s, p.id, 3 * skala);
       s.sprawy.push({ klucz: `rozmowy/${p.id}/${s.tydzien}`, typ: 'rozmowy-gosc', tytul: prosba.tytul, termin: s.tydzien + 1, domyslna: prosba.opcje[1]!.id, dane: { ...x.dane }, tekst: `${prosba.tekst}${rola === 'lider' ? ' Nie rządzicie, więc wasza odpowiedź to zapowiedź na przyszłość.' : ''}`, opcje: prosba.opcje.map((q) => ({ id: q.id, tekst: q.tekst, opis: q.opis })) });

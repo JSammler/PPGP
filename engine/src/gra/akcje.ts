@@ -22,15 +22,20 @@ export function limitWydatkow(w: Swiat, s: StanGry): number {
   return uprawnieni * (liczbaRegulyPartii(w, s, 'kampania.limitListyNaWyborce') + liczbaRegulyPartii(w, s, 'kampania.limitOkregiNaWyborce'));
 }
 
+/** Mała partia robi mniejszą kampanię: mniej spotów, mniejsza sala, kilka powiatów zamiast całego kraju. Pełną cenę płaci partia od 15% wzwyż. */
+export const skalaKosztow = (w: Swiat, s: StanGry, p: Partia): number => 0.2 + 0.8 * Math.min(1, (srednia(w, s)[p.id] ?? 0) / 0.15);
+export const kosztAkcji = (w: Swiat, s: StanGry, p: Partia, a: Akcja): number => Math.ceil((a.koszt * skalaKosztow(w, s, p)) / 1000) * 1000;
+
 /** null = można; tekst = dlaczego nie. */
 export function przeszkoda(w: Swiat, s: StanGry, p: Partia, a: Akcja): string | null {
   if (faza(s) === 'po') return 'Trwa noc wyborcza.';
   if (p.dni < a.dni) return `Lider ma już tylko ${Math.max(0, p.dni)} dni w tej turze.`;
-  if (p.sztab < a.sztab) return 'Sztab nie ma już wolnych rąk w tym tygodniu.';
-  if (a.koszt > 0 && p.kasa < a.koszt) return 'Za mało pieniędzy.';
+  if (p.sztab < a.sztab) return 'Sztab nie ma już wolnych rąk w tej turze.';
+  const koszt = kosztAkcji(w, s, p, a);
+  if (koszt > 0 && p.kasa < koszt) return 'Za mało pieniędzy.';
   const ostatnio = p.ostatnio[a.id];
   if (a.odstep && ostatnio !== undefined && s.tydzien - ostatnio < a.odstep) return `Można powtórzyć za ${a.odstep - (s.tydzien - ostatnio)} tyg.`;
-  if (faza(s) === 'kampania' && KAMPANIJNE.has(a.id) && p.wydatkiKampanii + a.koszt > limitWydatkow(w, s)) return 'Przekroczysz ustawowy limit wydatków na kampanię.';
+  if (faza(s) === 'kampania' && KAMPANIJNE.has(a.id) && p.wydatkiKampanii + koszt > limitWydatkow(w, s)) return 'Przekroczysz ustawowy limit wydatków na kampanię.';
   if (a.id === 'podpisy' && p.zarejestrowana && faza(s) !== 'kampania') return 'Podpisy pod listami wolno zbierać dopiero po zarządzeniu wyborów.';
   if (a.id === 'podpisy' && !p.zarejestrowana && p.wniosek !== null) return 'Wniosek o rejestrację jest już w sądzie.';
   return null;
@@ -61,6 +66,7 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
   const nie = przeszkoda(w, s, p, a);
   if (nie) return { ok: false, powod: nie };
   if (a.cel && !cel) return { ok: false, powod: 'Wybierz, czego dotyczy działanie.' };
+  const koszt = kosztAkcji(w, s, p, a);
   const los = strumien(s.ziarno, `akcja/${s.tydzien}/${s.dzien}/${id}/${akcjaId}/${cel ?? ''}/${p.dni}/${p.sztab}`);
   const cecha = a.cecha ? p.lider.cechy[a.cecha as Cecha] : 50;
   // Działania bez lidera prowadzi sztab, a obietnice i tematy przygotowuje rada programowa
@@ -198,12 +204,12 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
       opis = wynik.opis;
     }
   }
-  p.kasa -= a.koszt;
+  p.kasa -= koszt;
   p.dni -= a.dni;
   p.sztab -= a.sztab;
   p.ostatnio[a.id] = s.tydzien;
   if (a.id === 'werbunek' || a.id === 'darowizny') (p.wysilek ??= {})[a.id] = (p.wysilek[a.id] ?? 0) + 1;
-  if (faza(s) === 'kampania' && KAMPANIJNE.has(a.id)) p.wydatkiKampanii += a.koszt;
+  if (faza(s) === 'kampania' && KAMPANIJNE.has(a.id)) p.wydatkiKampanii += koszt;
   return { ok: true, opis };
 }
 export const kosztObietnic = (w: Swiat, p: Partia): number => p.obietnice.reduce((q, o) => q + w.program(o.program).kosztMld, 0);

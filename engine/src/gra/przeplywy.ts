@@ -77,6 +77,16 @@ function zuzyjZaufanie(w: Swiat, s: StanGry, partie: readonly Partia[]): void {
   x.wpadki = {};
 }
 
+/**
+ * Potencjał nowej partii: poparcie, do którego ciągnie ją to, jak jest prowadzona. Kto jest znany, ma ludzi w terenie i dobre oceny, ten wychodzi z dna.
+ * Bez tego strach przed zmarnowanym głosem zamykał każdą małą partię poniżej 1%, niezależnie od starań.
+ */
+export function potencjal(w: Swiat, s: StanGry, id: string, q = jakoscPartii(w, s).get(id) ?? 0) {
+  const p = partia(s, id);
+  const czynniki = { znajomosc: p.znajomosc / 100, struktury: Math.min(1.25, 0.55 + wielkoscStruktur(p) / 70), jakosc: Math.exp(1.1 * q) };
+  return { ile: ogranicz(w.t.parametry.potencjalNowej * czynniki.znajomosc * czynniki.struktury * czynniki.jakosc, 0.002, 0.25), czynniki };
+}
+
 export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => void): void {
   const { parametry: par } = w.t;
   const x = s.przeplywy;
@@ -118,7 +128,7 @@ export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => v
   for (const a of partie) {
     const maly = u.get(a.id)!;
     // Nikt nie boi się zmarnować głosu na partię, która jest dobrze prowadzona i rośnie
-    const strach = ogranicz(Math.exp(-1.6 * q.get(a.id)!) * (1 - (s.rozped[a.id]?.impet ?? 0) / 60), 0, 2);
+    const strach = ogranicz(Math.exp(-1.6 * q.get(a.id)!) * (1 - (s.rozped[a.id]?.impet ?? 0) / 60), 0, 2) * (a.nowa ? Math.min(1, maly / potencjal(w, s, a.id, q.get(a.id)).ile) ** 2 : 1);
     const cele = partie.filter((b) => u.get(b.id)! > 1.3 * maly).map((b) => [b.id, podobienstwo(w, s, a.id, b.id) * u.get(b.id)! * Math.exp(0.6 * q.get(b.id)!)] as const);
     const razem = cele.reduce((t, [, v]) => t + v, 0);
     if (razem <= 0) continue;
@@ -149,10 +159,11 @@ export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => v
     const d = (zmiana.get(p.id) ?? 0) / u.get(p.id)!;
     // Poniżej żelaznego elektoratu partia długo nie zostaje: najwierniejsi wracają
     const powrot = 0.03 * Math.max(0, Math.log(zelaznyElektorat(s, p.id) / u.get(p.id)!));
+    const pusto = p.nowa ? Math.min(0.2, par.potencjalTempo * Math.max(0, Math.log(potencjal(w, s, p.id, q.get(p.id)).ile / u.get(p.id)!))) : 0;
     // Kto głosował na partię przez kilka dobrych miesięcy, ten częściowo przy niej zostaje; zła passa utrwala się w pełni dopiero wtedy, gdy partia sama zapracowała na nieufność
     const passa = skutekRozpedu(w, s, p.id, u.get(p.id)!);
     const utrwalone = par.rozpedUtrwalanie * passa * (passa > 0 ? s.rozped[p.id]?.trwalosc ?? 1 : 0.25 + 0.75 * Math.min(1, x.zuzycie[p.id]! / PROG_ODPLYWU));
-    x.stale[p.id] = ogranicz(((x.stale[p.id] ?? 0) * par.przeplywyPamiec) + ogranicz(d, -0.025, 0.09) + powrot + utrwalone, -klamra, klamra);
+    x.stale[p.id] = ogranicz(((x.stale[p.id] ?? 0) * par.przeplywyPamiec) + ogranicz(d, -0.025, 0.09) + powrot + pusto + utrwalone, -klamra, klamra);
   }
   // Co jeden zyskał, inny stracił: bez tego wspólny poziom rósłby latami i każda nowa partia startowałaby z coraz większą stratą
   const poziom = partie.reduce((a, p) => a + u.get(p.id)! * x.stale[p.id]!, 0) / calosc;
@@ -250,12 +261,25 @@ export function zmianaPokolen(w: Swiat, s: StanGry): void {
   }));
 }
 
+/** Co hamuje partię gracza, od najważniejszego. Tylko dla partii założonych w grze: stare mają swoją historię. */
+function widokPotencjalu(w: Swiat, s: StanGry) {
+  const p = partia(s, s.gracz);
+  if (!p.nowa) return null;
+  const { ile, czynniki: c } = potencjal(w, s, p.id);
+  const o = s.nastroje.oceny[p.id]!;
+  // Ile zyskałaby partia, gdyby poprawiła tylko tę jedną rzecz do dobrego poziomu
+  const zysk = { znajomosc: 0.95 / Math.max(0.05, c.znajomosc), struktury: 1.1 / c.struktury, lider: Math.exp((1.1 * Math.max(0, 30 - o.lider)) / 22), wiarygodnosc: Math.exp((1.1 * Math.max(0, 40 - o.wiarygodnosc)) / 22), zaufanie: Math.exp((1.1 * (s.przeplywy.zuzycie[p.id] ?? 0)) / 55) };
+  // Sam potencjał zmienia się z tygodnia na tydzień i bywa dużo wyższy od tego, co partia utrzyma, więc gracz widzi tylko kierunek
+  const r = ile / Math.max(0.001, srednia(w, s)[p.id] ?? 0);
+  return { kierunek: r > 3 ? 'szybko' as const : r > 1.25 ? 'powoli' as const : r > 0.7 ? 'stoi' as const : 'ponad' as const, hamulce: Object.entries(zysk).map(([co, x]) => ({ co: co as keyof typeof zysk, zysk: Math.round(100 * (x - 1)) })).filter((x) => x.zysk >= 8).sort((a, b) => b.zysk - a.zysk) };
+}
+
 export function widokPrzeplywow(w: Swiat, s: StanGry) {
   const x = s.przeplywy;
   const pkt = (v: number): number => Math.round(1000 * v) / 10;
   const jest = new Set(grajace(w, s).map((p) => p.id));
   return {
-    niezdecydowani: pkt(niezdecydowani(s)),
+    niezdecydowani: pkt(niezdecydowani(s)), potencjal: widokPotencjalu(w, s),
     skad: Object.entries(x.wahajacy).map(([id, v]) => ({ partia: id, ile: pkt(0.9 * v) })).filter((y) => y.ile >= 0.1).sort((a, b) => b.ile - a.ile),
     /** Suma z ostatnich mniej więcej dwóch kwartałów, w punktach. */
     strumienie: Object.entries(x.strumienie).map(([k, v]) => { const [skad, dokad] = k.split('>') as [string, string]; return { skad, dokad, ile: pkt(v) }; })

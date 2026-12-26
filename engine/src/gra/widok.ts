@@ -3,8 +3,8 @@ import { doGlosowaniaUE, wzorAktu } from './unia.ts';
 import { mapaZSondazy, prognozuj } from '../prognoza.ts';
 import { dodajDni } from '../kalendarz.ts';
 import { ordynacja, regula } from '../reguly.ts';
-import { kosztObietnic, liczbaRegulyPartii, limitWydatkow, maksKredyt, progPodpisow, przeszkoda } from './akcje.ts';
-import { turaDzienna, mandatyRazem } from './gra.ts';
+import { kosztAkcji, kosztObietnic, liczbaRegulyPartii, limitWydatkow, maksKredyt, progPodpisow, przeszkoda } from './akcje.ts';
+import { dlugoscTury, turaDzienna, mandatyRazem } from './gra.ts';
 import { bloki, komitety, terminKampanii, zgloszenia } from './kampania.ts';
 import { dniNaListy, naLiscieZ, NAZWY_AREN, progiAreny, ocenPropozycje, przeszkodaPorozumienia } from './listy.ts';
 import { dataKampanii, dniMiedzy } from './kampanie.ts';
@@ -15,7 +15,7 @@ import { dniDoWyborow, faza, wagaGlosu } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { fazaFali, poziomRegionu, roznicaPogladow } from './spoleczenstwo.ts';
 import { CECHY, grajace, nazwaOsoby, partia, wielkoscStruktur, znajdz, type StanGry, type Swiat } from './stan.ts';
-import { budzetProgramow, KONCOWE, szefRzadu } from './ustawy.ts';
+import { budzetProgramow, CO_ILE_POSIEDZENIE, KONCOWE, szefRzadu } from './ustawy.ts';
 import { przeszkodaInicjatywy } from './interakcje.ts';
 import { LIMIT_BUDZETU } from './budzet.ts';
 import { budzetSztabu } from './komputer.ts';
@@ -101,7 +101,7 @@ export function widok(w: Swiat, s: StanGry) {
   const osie = t.model.osie.map((os, o) => ({ id: os, zmiana: zaokr(sp.opinie.reduce((a, x) => a + x[o]!, 0) / sp.opinie.length, 2), srednia: zaokr(t.model.poglady.reduce((a, x, i) => a + x[o]! + sp.opinie[i]![o]!, 0) / t.model.typy.length, 2) }));
   const ocenaRzadu = (x: number): number => zaokr(50 + x);
   return {
-    data: s.data, tydzien: s.tydzien, dzien: s.dzien, dzienna: turaDzienna(w, s), faza: f, gracz: s.gracz, ziarno: s.ziarno, kraj: t.kraj.nazwa,
+    data: s.data, tydzien: s.tydzien, dzien: s.dzien, dzienna: turaDzienna(w, s), tura: dlugoscTury(w, s), faza: f, gracz: s.gracz, ziarno: s.ziarno, kraj: t.kraj.nazwa,
     izby: { listy: { nazwa: lista.nazwa, mandaty }, jednomandatowe: { nazwa: ordynacja(w.reguly(s).wybory, t.kraj.jednomandatowe, s.data).nazwa } }, prog: lista.prog,
     wybory: {
       data: s.wybory.data, dni: s.wybory.data ? dni : null, komitety: s.wybory.komitety, niezarejestrowane: s.wybory.niezarejestrowane, wynik: s.wybory.wynik,
@@ -128,7 +128,7 @@ export function widok(w: Swiat, s: StanGry) {
       listy: { potrzeba: potrzebaPodpisow, okregi: moja.map((z) => ({ okreg: z.okreg, podpisy: z.podpisy, kandydaci: z.kobiety + z.mezczyzni, mandaty: w.okregi(s).get(z.okreg)! })), zwolnienie: lista.podpisy.zwolnieniePoCzesciOkregow ?? null },
       wyjasnienie: s.wyjasnienie.map((x) => ({ ...x, punkty: zaokr(x.punkty, 2) })),
     },
-    akcje: t.akcje.map((a) => ({ ...a, przeszkoda: przeszkoda(w, s, ja, a) })),
+    akcje: t.akcje.map((a) => ({ ...a, koszt: kosztAkcji(w, s, ja, a), przeszkoda: przeszkoda(w, s, ja, a) })),
     sondaze: s.sondaze.slice(-60).map((x) => ({ ...x, nazwa: t.pracownie.find((p) => p.id === x.pracownia)?.nazwa ?? x.pracownia })), wewnetrzne: s.wewnetrzne,
     historia: s.historia.slice(-160),
     spoleczenstwo: {
@@ -207,9 +207,9 @@ function widokDebat(s: StanGry) {
     uczestnicy: Object.entries(d.uczestnicy).map(([id, u]) => ({ partia: id, nazwa: nazwaOsoby(osoba(s, u.osoba)?.o ?? partia(s, id).lider), osoba: u.osoba, nieobecny: !!u.nieobecny, nota: d.noty?.[id] ?? null, ...(id === s.gracz ? { przygotowanie: u.przygotowanie, taktyka: u.taktyka } : {}) })).sort((a, b) => (b.nota ?? 0) - (a.nota ?? 0)),
   }));
 }
-/** Co działo się w izbach w ostatnim tygodniu: głosowania i podpisy, żeby nic nie szło bokiem. */
+/** Co działo się w izbach od poprzedniego posiedzenia: głosowania i podpisy, żeby nic nie szło bokiem. */
 function wTygodniu(s: StanGry) {
-  const od = dodajDni(s.data, -7);
+  const od = dodajDni(s.data, -7 * CO_ILE_POSIEDZENIE);
   const druki = s.parlament.druki;
   return {
     glosowania: [...s.parlament.glosowania.map((g) => ({ g, druk: null as number | null })), ...druki.flatMap((d) => d.glosowania.map((g) => ({ g, druk: d.id as number | null })))].filter(({ g }) => g.data >= od).sort((a, b) => b.g.id - a.g.id).slice(0, 8)

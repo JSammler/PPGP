@@ -1,7 +1,7 @@
 /** Partie prowadzone przez komputer. Znają tylko sondaże, własną kasę i jawne informacje, tak jak gracz. */
 import { zakazaneUmowa } from './koalicja.ts';
 import { strumien } from '../losowosc.ts';
-import { progPodpisow, przeszkoda, swiezosc, wykonaj } from './akcje.ts';
+import { kosztAkcji, progPodpisow, przeszkoda, swiezosc, wykonaj } from './akcje.ts';
 import { szukajPartnerow } from './listy.ts';
 import { powolajSledcza } from './kadencja.ts';
 import { mandaty } from './osoby.ts';
@@ -81,16 +81,17 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: Zlecen
   const dostepne = (a: Akcja): number => (a.id === 'podpisy' ? p.kasa : DUZE.has(a.id) ? Math.max(zostalo, zapas) : zostalo);
   const powtorki: Record<string, number> = {};
   for (let krok = 0; krok < 9; krok++) {
-    const mozliwe = w.t.akcje.filter((a) => (!zlecenie || zlecenie.lider || a.dni === 0) && a.koszt <= dostepne(a) && przeszkoda(w, s, p, a) === null)
+    const mozliwe = w.t.akcje.filter((a) => (!zlecenie || zlecenie.lider || a.dni === 0) && kosztAkcji(w, s, p, a) <= dostepne(a) && przeszkoda(w, s, p, a) === null)
       .map((a) => [chec(a.id) * (zlecenie?.mnozniki[a.id] ?? 1) * (styl[a.id] ?? 1) * (0.4 + 1.2 * los.ulamek()) * (a.id === 'podpisy' ? 1 : 0.6 ** (powtorki[a.id] ?? 0)), a] as const).filter(([v]) => v > 0.15).sort((a, b) => b[0] - a[0]);
     const a = mozliwe[0]?.[1];
     if (!a) break;
     const cel = a.cel && a.cel in cele ? cele[a.cel as keyof typeof cele]() : undefined;
+    const koszt = kosztAkcji(w, s, p, a);
     const o = wykonaj(w, s, p.id, a.id, cel);
     if (!o.ok) break;
-    zostalo = Math.max(0, zostalo - a.koszt);
+    zostalo = Math.max(0, zostalo - koszt);
     powtorki[a.id] = (powtorki[a.id] ?? 0) + 1;
-    wpisy.push({ akcja: a.id, nazwa: a.nazwa, kto: a.dni > 0 ? 'lider' : 'sztab', dni: a.dni, koszt: a.koszt, opis: o.opis, ...(cel ? { cel } : {}) });
+    wpisy.push({ akcja: a.id, nazwa: a.nazwa, kto: a.dni > 0 ? 'lider' : 'sztab', dni: a.dni, koszt, opis: o.opis, ...(cel ? { cel } : {}) });
   }
   if (p.id !== s.gracz) szukajPartnerow(w, s, p.id);
   return wpisy;

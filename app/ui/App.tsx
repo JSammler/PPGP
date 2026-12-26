@@ -113,9 +113,9 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
 
   // Sprawy, o których łatwo zapomnieć przed końcem tury
   const uwagi = useMemo(() => [
-    ...v.wydarzenia.filter((w) => w.termin <= 1).map((w) => `Mija termin decyzji: ${w.tytul}.`),
-    ...v.sprawy.filter((w) => w.tygodni <= 1).map((w) => `Mija termin decyzji: ${w.tytul}.`),
-    ...(v.moja.dni >= 3 && !v.dzienna ? [`Lider ma jeszcze ${ile(v.moja.dni, DNI)} wolnego czasu.`] : []),
+    ...v.wydarzenia.filter((w) => w.termin <= (v.tura.dni ? 1 : v.tura.ile)).map((w) => `Mija termin decyzji: ${w.tytul}.`),
+    ...v.sprawy.filter((w) => w.tygodni <= (v.tura.dni ? 1 : v.tura.ile)).map((w) => `Mija termin decyzji: ${w.tytul}.`),
+    ...(v.moja.dni >= 3 && !v.dzienna && !v.plan.lider ? [`Lider ma jeszcze ${ile(v.moja.dni, DNI)} wolnego czasu.`] : []),
   ], [v]);
   const koniecTury = useCallback((m: 'tura' | 'przewin') => {
     void zablokuj(async () => {
@@ -155,6 +155,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const ja = v.partie.find((p) => p.id === v.gracz)!;
   const doDecyzji = v.wydarzenia.length + v.oferty.length + v.sprawy.length;
   const znaczek: Partial<Record<Ekran, number>> = { pulpit: doDecyzji, parlament: v.posiedzenie.length, media: v.redakcje.sprostowania.length };
+  const nazwaTury = v.tura.dni ? (v.tura.ile === 1 ? 'Następny dzień' : `Dalej o ${ile(v.tura.ile, DNI)}`) : v.faza === 'kampania' ? 'Zakończ tydzień' : 'Do następnego posiedzenia';
   const kontekst = useMemo<Kontekst>(() => ({ v, sl, idz, rob, zajete, decyzje, osoba: ustawCzlowieka, naSale, obejrzyjWieczor: ustawArchiwalny }), [v, sl, idz, rob, zajete, decyzje, naSale]);
   const Tresc = TRESC[ekran];
   const menuOkno = menu && <MenuGry v={v} zamknij={() => ustawMenu(false)} wczytaj={(x) => { ustawV(x); ustawMenu(false); }} wyjdz={() => ustawV(null)} ustawienia={ustawienia} />;
@@ -177,13 +178,13 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
         <div className="data"><b>{dataDluga(v.data)}</b><small>{v.dzienna ? dzienTygodnia(v.data) : `tydzień ${v.tydzien + 1}`}{v.najblizsze[0] && v.najblizsze[0].rodzaj !== 'parlament' ? ` · ${v.najblizsze[0].nazwa.toLowerCase()} za ${ile(v.najblizsze[0].dni, DNI)}` : v.wybory.dni !== null && v.faza !== 'po' ? ` · do wyborów ${ile(v.wybory.dni, DNI)}` : v.faza === 'po' ? ' · po wyborach' : ` · ${v.kadencja}. kadencja`}</small></div>
         <dl className="zasoby">
           <div className={v.moja.kasa < 0 ? 'zle' : ''}><dt>Kasa</dt><dd>{zl(v.moja.kasa)}</dd></div>
-          <div><dt>Czas lidera <Info>Dni, które lider może w tej turze przeznaczyć na działania. Niewykorzystane przepadają.</Info></dt><dd>{ile(Math.max(0, v.moja.dni), DNI)}</dd></div>
-          <div><dt>Sztab <Info>Ile zadań naraz udźwignie sztab. Rośnie razem ze strukturami i liczbą członków.</Info></dt><dd>{Math.max(0, v.moja.sztab)} wolne</dd></div>
+          <div><dt>Czas lidera <Info>Dni, które lider może w tej turze przeznaczyć na działania: pięć na każdy tydzień. Resztę zagospodaruje sztab, jeśli mu na to pozwolisz.</Info></dt><dd>{ile(Math.max(0, v.moja.dni), DNI)}</dd></div>
+          <div><dt>Sztab <Info>Ile zadań sztab wykona jeszcze w tej turze. Rośnie razem ze strukturami i liczbą członków.</Info></dt><dd>{Math.max(0, v.moja.sztab)} wolne</dd></div>
           <div><dt>Sondaże</dt><dd>{ja.sondaz.toLocaleString('pl-PL')}%</dd></div>
         </dl>
         {v.faza === 'po' ? <div className="tura"><button type="button" onClick={() => ustawWieczor(true)}>Wieczór wyborczy</button><button type="button" className="glowny" disabled={zajete} onClick={dalej}>Nowa kadencja</button></div> : <div className="tura">
           <button type="button" onClick={() => zakoncz('przewin')} disabled={zajete} title="Klawisz P. Czas płynie, aż coś się wydarzy.">Przewiń</button>
-          <button type="button" className="glowny" onClick={() => zakoncz('tura')} disabled={zajete} title="Klawisz T">{v.dzienna ? 'Następny dzień' : 'Zakończ tydzień'}</button>
+          <button type="button" className="glowny" onClick={() => zakoncz('tura')} disabled={zajete} title="Klawisz T. Tura skończy się wcześniej, jeśli coś będzie wymagało Twojej decyzji.">{nazwaTury}</button>
         </div>}
       </header>
       <main id="tresc" ref={main} tabIndex={-1}><Oslona key={ekran}><Tresc /></Oslona></main>

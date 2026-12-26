@@ -47,6 +47,8 @@ Polska ma tylko jedną historię, z falą upadków z lat 2000-2005. W wyborach w
 - **Wybicia** (wzrost co najmniej 1,8 raza w pół roku, do 7% i więcej): jedna mała partia wybija się w Polsce raz na 4,7 roku, w grze raz na 4,5. W grze jest ich razem więcej (1,5 wobec 0,9 rocznie), bo dziś małych partii jest więcej niż średnio od 1997 r.
 - **Niezdecydowani:** w badaniach z lat 2023-2026 zwykle 5-9%, w latach 2005-2007 11-17%. W grze zwykle 9-12%.
 
+- **Wersja 1.4** (8 gier po 6 lat, mniejsza próba niż w 1.3): efektywna liczba partii 4,3, wybicia 1,29 rocznie, upadki 1,2 na 10 lat, do połowy w 33,5 miesiąca. Zmiany dla nowych partii nie rozchwiały sceny.
+
 ## Co wykrył ten pomiar
 Pięciu błędów nie było widać w krótkiej grze:
 1. Scena polityczna rozpadała się z roku na rok na coraz mniejsze partie. Brakowało lęku przed zmarnowanym głosem.

@@ -199,7 +199,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
       const os = s.osoby.find((y) => y.id === tekst('osoba'));
       if (!os || os.partia !== ja.id) return { ok: true, opis: 'Sprawa jest już nieaktualna.' };
       if (opcja === 'rozmowa') {
-        if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.', zostaw: true };
+        if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.', zostaw: true };
         ja.dni -= 1;
         if (strumien(s.ziarno, `namowy/${s.tydzien}/${os.id}`).ulamek() < 0.35 + (ja.lider.cechy.negocjacje - 45) / 80) { os.lojalnosc = 66; return { ok: true, opis: `${nazwaOsoby(os)} zostaje w klubie.` }; }
       } else if (opcja === 'funkcja') {

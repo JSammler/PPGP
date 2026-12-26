@@ -49,7 +49,7 @@ export function wniesReferendum(w: Swiat, s: StanGry, kto: string, q: string, dr
   const nie = przeszkodaReferendum(w, s, kto, q, droga);
   if (nie) return { ok: false, powod: nie };
   const p = partia(s, kto);
-  if (kto === s.gracz) { if (p.dni < 1) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.' }; p.dni -= 1; }
+  if (kto === s.gracz) { if (p.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' }; p.dni -= 1; }
   s.referenda.ostatnie = s.tydzien;
   s.referenda.trwa = { pytanie: q, kto, droga, etap: droga === 'obywatele' ? 'podpisy' : 'wniosek', od: s.tydzien, termin: s.tydzien + (droga === 'obywatele' ? 14 : 2), podpisy: 0, stanowiska: {}, sila: {}, poziom: 1, sondaze: [] };
   zapisz(s, 'parlament', `${droga === 'glowa' ? `${w.t.kraj.ustroj.glowa} chce referendum` : `${p.nazwa} ${droga === 'obywatele' ? 'zbiera podpisy pod wnioskiem o referendum' : 'składa wniosek o referendum'}`}: ${pytanie(w, q).nazwa.toLowerCase()}.`, kto, true);

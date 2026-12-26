@@ -9,6 +9,8 @@ export const wstawNazwy = (s: StanGry, tekst: string, id: string): string => {
   return tekst.replaceAll('{partia}', p.nazwa).replaceAll('{lider}', nazwaOsoby(p.lider));
 };
 const MAKS_NARAZ = 3;
+/** Ta sama historia nie wraca przez całą kadencję, a potem też rzadziej niż coś nowego. */
+const BEZ_POWTOREK = 208;
 
 export function noweWydarzenia(w: Swiat, s: StanGry): void {
   if (faza(s) === 'po') return;
@@ -35,7 +37,9 @@ export function noweWydarzenia(w: Swiat, s: StanGry): void {
 const klucz = (d: Wydarzenie, id: string): string => (d.zasieg === 'kraj' ? d.id : `${d.id}/${id}`);
 function dozwolone(w: Swiat, s: StanGry, d: Wydarzenie, id: string): boolean {
   if (id === s.gracz && s.aktywne.length >= MAKS_NARAZ && !d.pewne) return false;
-  return s.tydzien - (s.ostatnieWydarzenia[klucz(d, id)] ?? -999) >= d.odstepTygodni && d.warunki.every((x) => spelniony(w, s, x, id));
+  const temu = s.tydzien - (s.ostatnieWydarzenia[klucz(d, id)] ?? -999);
+  const odstep = d.pewne || d.kategoria === 'kampania' ? d.odstepTygodni : Math.max(d.odstepTygodni, BEZ_POWTOREK);
+  return temu >= odstep && (temu > 900 || !!d.pewne || strumien(s.ziarno, `powtorka/${s.tydzien}/${d.id}/${id}`).ulamek() < 0.4) && d.warunki.every((x) => spelniony(w, s, x, id));
 }
 
 function uruchom(w: Swiat, s: StanGry, d: Wydarzenie, id: string): void {

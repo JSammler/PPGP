@@ -10,7 +10,7 @@ import { faza, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { dodajSprawe, opcjaSprawy, sprawaGlosowania } from './sprawy.ts';
 import { nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Budzet, type Druk, type Izba, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
-import { drukId, izbaPl, krokDruku, krokNaZywo, NEUTRALNE, ocenaDruku, prognozaDruku, prognozaKomisji, przedGlosowaniem, stanowisko, szefRzadu, wymaganaWiekszosc } from './ustawy.ts';
+import { drukId, izbaPl, krokDruku, krokNaZywo, naPosiedzenie, NEUTRALNE, ocenaDruku, prognozaDruku, prognozaKomisji, przedGlosowaniem, stanowisko, szefRzadu, wymaganaWiekszosc } from './ustawy.ts';
 import { glosyKlubow, przeszkodaMowy } from './wystapienia.ts';
 
 // ---------- Porządek obrad ----------
@@ -193,7 +193,7 @@ export function tydzienBudzetu(w: Swiat, s: StanGry): void {
   }
   const a = s.rzad.wykonawcy;
   if (a && a.rok === rok - 1 && !s.parlament.absolutorium && s.data.slice(5) > `${String(w.ustroj<number>(s, 'terminy.sprawozdanie') + 1).padStart(2, '0')}-20`) {
-    s.parlament.absolutorium = { rok: a.rok, termin: s.tydzien + 2, partie: a.partie };
+    s.parlament.absolutorium = { rok: a.rok, termin: naPosiedzenie(s, s.tydzien + 3), partie: a.partie };
     s.rzad.wykonawcy = null;
     zapisz(s, 'parlament', `Do ${izbaPl(w, 0).d} trafia sprawozdanie z wykonania budżetu za ${a.rok} r. Opinię przygotowuje kontrola państwowa.`, a.partie[0]);
   }

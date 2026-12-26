@@ -17,6 +17,6 @@ export function KtoRzadzi() {
 export function NaPosiedzeniu() {
   const { v, naSale } = uzyjGry();
   if (!v.posiedzenie.length) return null;
-  return <Karta tytul="Głosowania w tym tygodniu" klasa="wydarzenie" dodatek={<button type="button" className="glowny" onClick={() => naSale()}>Wejdź na salę obrad</button>}>
+  return <Karta tytul="Głosowania na tym posiedzeniu" klasa="wydarzenie" dodatek={<button type="button" className="glowny" onClick={() => naSale()}>Wejdź na salę obrad</button>}>
     <ul className="zadania">{v.posiedzenie.map((p) => <li key={p.klucz} className={p.wazny ? 'pilne' : ''}>{p.wazny && <span aria-label="Ważne">!</span>}{p.tytul} <span className="drobne">{p.komisja ?? (p.izba ? 'Senat' : 'Sejm')}, {p.faza}</span></li>)}</ul></Karta>;
 }

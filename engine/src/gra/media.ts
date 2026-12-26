@@ -53,8 +53,8 @@ export function przeszkodaRuchu(s: StanGry, id: RuchMedialny, medium?: string): 
   const r = RUCHY_MEDIALNE.find((x) => x.id === id);
   const ja = partia(s, s.gracz);
   if (!r) return 'Nie ma takiej możliwości.';
-  if (ja.dni < r.dni) return 'Lider nie ma w tym tygodniu czasu.';
-  if (ja.sztab < r.sztab) return 'Sztab nie ma już wolnych rąk w tym tygodniu.';
+  if (ja.dni < r.dni) return 'Lider nie ma w tej turze czasu.';
+  if (ja.sztab < r.sztab) return 'Sztab nie ma już wolnych rąk w tej turze.';
   const zostalo = r.odstep - (s.tydzien - (ja.ostatnio[`media/${id}`] ?? -99));
   if (zostalo > 0) return `Można powtórzyć za ${zostalo} tyg.`;
   if (id === 'sprostowanie' && medium && !s.media.naglowki.some((n) => n.medium === medium && n.partia === ja.id && n.ton < 0) && !s.wiadomosci.some((x) => x.partia === ja.id && x.ujecia.some((u) => u.medium === medium && u.ton < 0))) return 'Ta redakcja nie skrytykowała nas w tym tygodniu.';

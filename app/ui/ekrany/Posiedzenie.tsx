@@ -115,11 +115,11 @@ export function Posiedzenie({ relacje, zamknij, koniec }: { relacje: number[]; z
   useEffect(() => { const f = (e: KeyboardEvent): void => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { e.stopImmediatePropagation(); zamknij(); } }; window.addEventListener('keydown', f, true); return () => window.removeEventListener('keydown', f, true); }, [zamknij]);
   return <main className="wieczor posiedzenie">
     <header><div><p className="drobne">{dataDluga(v.data)} · {v.kadencja}. kadencja</p><h1>{kolejka.length ? 'Głosowanie na żywo' : naOdprawie ? 'Przed posiedzeniem' : 'Posiedzenie'}</h1></div>
-      <div className="wiersz">{!tylkoRelacja && koniec && <button type="button" className={punkty?.length ? '' : 'glowny'} disabled={zajete || kolejka.length > 0} onClick={koniec}>{punkty?.length ? 'Zostaw resztę klubowi i zakończ tydzień' : 'Zakończ posiedzenie i tydzień'}</button>}<button type="button" className="cichy" onClick={zamknij}>{tylkoRelacja ? 'Pomiń relacje' : 'Wyjdź z sali'}</button></div></header>
+      <div className="wiersz">{!tylkoRelacja && koniec && <button type="button" className={punkty?.length ? '' : 'glowny'} disabled={zajete || kolejka.length > 0} onClick={koniec}>{punkty?.length ? 'Zostaw resztę klubowi i zakończ turę' : 'Zakończ posiedzenie i turę'}</button>}<button type="button" className="cichy" onClick={zamknij}>{tylkoRelacja ? 'Pomiń relacje' : 'Wyjdź z sali'}</button></div></header>
     {kolejka.length ? <Relacja key={kolejka[0]} id={kolejka[0]!} dalej={dalej} ostatnia={kolejka.length === 1} />
       : !punkty ? <p aria-busy>Posłowie zajmują miejsca…</p>
       : naOdprawie ? <Odprawa dalej={poOdprawie} />
-      : !p ? <Karta tytul="Porządek obrad wyczerpany"><p>{obejrzane ? 'Wszystkie głosowania tego tygodnia już się odbyły.' : 'W tym tygodniu nie ma głosowań. Projekty dojrzewają w komisjach.'}</p></Karta>
+      : !p ? <Karta tytul="Porządek obrad wyczerpany"><p>{obejrzane ? 'Wszystkie głosowania tego posiedzenia już się odbyły.' : 'Na tym posiedzeniu nie ma głosowań. Projekty dojrzewają w komisjach.'}</p></Karta>
       : <><nav className="porzadek" aria-label="Porządek obrad"><b>Porządek obrad</b><button type="button" className="cichy" onClick={() => ustawOdprawe(true)}>Wróć do odprawy</button>{punkty.map((x) => <button key={x.klucz} type="button" aria-pressed={x.klucz === p.klucz} onClick={() => ustawWybrany(x.klucz)}>{x.wazny && <em aria-label="ważne">!</em>}{x.tytul}<small>{x.komisjaNazwa ? 'komisja' : x.izba ? 'Senat' : 'Sejm'}</small></button>)}</nav><Debata key={`${p.klucz}/${p.faza}`} p={p} glosuj={() => void glosuj()} /></>}
   </main>;
 }

@@ -62,12 +62,16 @@ function PlanSztabu() {
 export function RaportSztabu({ tygodni }: { tygodni: number }) {
   const { v, idz } = uzyjGry();
   const nazwaCelu = uzyjNazwyCelu();
-  const raporty = [...v.raporty].reverse().slice(0, tygodni);
+  const nowe = [...v.raporty].reverse();
+  // Na pulpicie jeden wspólny raport z całej tury, na ekranie działań tydzień po tygodniu
+  const z = nowe.filter((r) => r.tydzien > v.tydzien - 4 && r.tydzien < v.tydzien).slice(0, 3);
+  const raporty = tygodni === 1 ? (z.length ? [{ ...z[0]!, data: z.at(-1)!.data, wpisy: [...z].reverse().flatMap((r) => r.wpisy) }] : nowe.slice(0, 1)) : nowe.slice(0, tygodni);
   const suma = (r: Widok['raporty'][number]): number => r.wpisy.reduce((a, x) => a + x.koszt, 0);
   return <Karta tytul={tygodni > 1 ? 'Raporty tygodniowe' : 'Co zrobił sztab i lider'} dodatek={tygodni === 1 ? <button type="button" className="lacze" onClick={() => idz('dzialania')}>Zmień plan</button> : undefined}>
-    {!raporty.length && <p className="drobne">{v.plan.id === 'brak' ? 'Sztab czeka na polecenia. Wybierz plan, żeby działał sam.' : 'Pierwszy raport pojawi się po zakończeniu tygodnia.'}</p>}
-    {raporty.map((r, i) => { const poprzedni = v.raporty[v.raporty.length - 2 - i]; return <details key={r.tydzien} open={i === 0} className="raport"><summary>Tydzień od {dataKrotka(r.data)}: {ile(r.wpisy.length, DZIALAN)}, {zl(suma(r))}</summary>
-      {r.wpisy.length ? <ul>{r.wpisy.map((x, n) => <li key={n}><span className={`kto ${x.kto}`}>{x.kto === 'lider' ? 'Lider' : 'Sztab'}</span><div><b>{x.nazwa}{x.cel ? `: ${nazwaCelu(x.akcja, x.cel)}` : ''}</b> <small>{x.koszt ? zl(x.koszt) : 'bez kosztów'}{x.dni ? `, ${ile(x.dni, DNI)}` : ''}</small><p>{x.opis}</p></div></li>)}</ul> : <p className="drobne">Nic. Zabrakło pieniędzy, dni albo ludzi.</p>}
+    {!raporty.length && <p className="drobne">{v.plan.id === 'brak' ? 'Sztab czeka na polecenia. Wybierz plan, żeby działał sam.' : 'Pierwszy raport pojawi się po zakończeniu tury.'}</p>}
+    {raporty.map((r, i) => { const poprzedni = v.raporty[v.raporty.length - 1 - i - (tygodni === 1 ? Math.max(1, z.length) : 1)]; return <details key={r.tydzien} open={i === 0} className="raport"><summary>{tygodni === 1 ? 'Od' : 'Tydzień od'} {dataKrotka(r.data)}: {ile(r.wpisy.length, DZIALAN)}, {zl(suma(r))}</summary>
+      {r.wpisy.length ? <ul>{(tygodni === 1 ? [...r.wpisy].sort((a, b) => b.koszt + 20_000 * (b.dni ?? 0) - a.koszt - 20_000 * (a.dni ?? 0)).slice(0, 5) : r.wpisy).map((x, n) => <li key={n}><span className={`kto kto-${x.kto}`}>{x.kto === 'lider' ? 'Lider' : 'Sztab'}</span><div><b>{x.nazwa}{x.cel ? `: ${nazwaCelu(x.akcja, x.cel)}` : ''}</b> <small>{x.koszt ? zl(x.koszt) : 'bez kosztów'}{x.dni ? `, ${ile(x.dni, DNI)}` : ''}</small><p>{x.opis}</p></div></li>)}</ul> : <p className="drobne">Nic. Zabrakło pieniędzy, dni albo ludzi.</p>}
+      {tygodni === 1 && r.wpisy.length > 5 && <p className="drobne">Pozostałe: {ile(r.wpisy.length - 5, DZIALAN)}. Pełna lista jest w zakładce Działania.</p>}
       {poprzedni && <p className="drobne">Od poprzedniego raportu: członkowie {zeZnakiem(r.czlonkowie - poprzedni.czlonkowie, liczba)}, struktury {zeZnakiem(r.struktury - poprzedni.struktury)}.</p>}</details>; })}
   </Karta>;
 }

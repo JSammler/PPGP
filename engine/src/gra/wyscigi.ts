@@ -154,12 +154,12 @@ export function ruchWyscigu(s: StanGry, ruch: string, id: string): Odpowiedz {
     return { ok: true, opis: `Kierownictwo popiera kandydaturę: ${nazwaOsoby(osoba(s, id)!.o)}.` };
   }
   if (!k.wskazany && ruch === 'objazd') return { ok: false, powod: 'Najpierw zdecyduj, kogo popierasz.' };
-  if (p.dni < 1) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.' };
+  if (p.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' };
   if (ruch === 'debata') {
     if (s.tydzien - (p.ostatnio['debataWPartii'] ?? -9) < 3) return { ok: false, powod: 'Kolejna debata dopiero za kilka tygodni.' };
     p.ostatnio['debataWPartii'] = s.tydzien;
     p.dni -= 1; k.debata = true;
-    return { ok: true, opis: 'Debata odbędzie się w tym tygodniu. Może wszystko zmienić.' };
+    return { ok: true, opis: 'Debata odbędzie się w najbliższych dniach. Może wszystko zmienić.' };
   }
   if (ruch !== 'objazd') return { ok: false, powod: 'Nie ma takiej możliwości.' };
   p.dni -= 1;

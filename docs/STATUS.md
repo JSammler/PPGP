@@ -1,6 +1,6 @@
 # Status
 
-**Wersja 1.3.0, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0-1.2 działają.
+**Wersja 1.4.0, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0-1.3 działają.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - **Balans i wyniki symulacji: `docs/BALANS.md`**
@@ -65,6 +65,14 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady powiatów 2018, 2024 | 6244, 6170 | zgodne |
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
+
+## Wersja 1.4.0
+- Tura trwa do następnego posiedzenia, zwykle trzy tygodnie. Głosowania nad ustawami zapadają na posiedzeniach.
+- Nowa partia może wyjść z dna. Karta „Dokąd zmierzamy” pokazuje kierunek i to, co ją hamuje.
+- Ceny działań zależą od wielkości partii, a dług małej partii nie rośnie sam.
+- Wydarzenia nie wracają przez cztery lata. Doszło 37 nowych, razem jest ich 298.
+- Zapis można pobrać do pliku i wczytać z pliku.
+- Poprawiona plakietka „Sztab” w raporcie.
 
 ## Wersja 1.3.0
 - Upadki, wybicia i żelazny elektorat dopasowane do danych: 2622 polskie sondaże z lat 1997-2026 i wybory w 31 krajach od 1990 r.

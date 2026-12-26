@@ -24,7 +24,7 @@ export function przeszkodaMowy(w: Swiat, s: StanGry, id: string, okazja: Okazja,
   if (!ile) return `Nie macie nikogo w ${i0.ms}.`;
   if (x.kto === 'klub' && !s.parlament.grupy[`0/${id}`] && ile < 15) return 'To prawo klubów, kół i większych grup. Zostają oświadczenia.';
   if (okazja === 'informacja' && s.parlament.grupy[`0/${id}`] !== 'klub' && ile < 15) return 'Wniosek składa klub albo grupa 15 osób.';
-  if (partia(s, id).dni < x.dni) return 'Lider nie ma już czasu w tym tygodniu.';
+  if (partia(s, id).dni < x.dni) return 'Lider nie ma już czasu w tej turze.';
   if (okazja === 'debata') {
     const d = s.parlament.druki.find((y) => y.id === druk);
     if (!d || KONCOWE.has(d.etap)) return 'Nad tym projektem nie ma już debaty.';

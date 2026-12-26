@@ -210,7 +210,7 @@ export function poprosOPytanie(s: StanGry, druk: number): Odpowiedz {
   if (!d || !['czytanie', 'druga', 'ponownie', 'glowa'].includes(d.etap)) return { ok: false, powod: 'Na to jest za wcześnie albo za późno.' };
   if (d.rodzaj === 'konstytucja') return { ok: false, powod: 'Zmiany konstytucji nie da się zaskarżyć w tym trybie.' };
   if (s.trybunal.prosby[druk]) return { ok: false, powod: 'Taka prośba już leży na biurku.' };
-  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.' };
+  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' };
   ja.dni -= 1;
   s.trybunal.prosby[druk] = ja.id;
   return { ok: true, opis: s.glowa.partia === ja.id || (partia(s, s.glowa.partia).relacje[ja.id] ?? 0) > 15 ? 'Rozmowa była dobra. Decyzja zapadnie przy podpisie.' : 'Wysłuchano was uprzejmie. To niczego nie gwarantuje.' };

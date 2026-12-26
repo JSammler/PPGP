@@ -34,6 +34,23 @@ Automat gra nową partią. Wersja 1.2: 6 lat, cztery programy. Wersja 1.3: 4 lat
 
 W 1.3 jest trudniej, bo wyborcy małej partii boją się zmarnować głos. Wynik mocno zależy od programu.
 
+### Wersja 1.4: wyjście z dna i ceny
+Osiem gier nową partią, 2,5-3 lata, automat grający przeciętnie:
+
+| Program | Poparcie na końcu | Najwyższe |
+| --- | --- | --- |
+| liberalizm (3 gry) | 4,8; 4,8; 5,1% | 4,8; 5,8; 18,9% |
+| centryzm (2 gry) | 8,5; 5,0% | 10,4; 9,2% |
+| libertarianizm | 4,1% | 5,0% |
+| socjaldemokracja | 3,6% | 11,8% |
+| agraryzm | 12,8% | 16,3% |
+
+W pierwszych dwóch grach liberalizm miał w 1.3 od 0,1 do 1,1%. Partia bez żadnych działań (6 gier) miała 0-0,1%.
+
+Zapis z 1.3 (tydzień 138, poparcie poniżej 0,1%, kasa −14 tys. zł) po wczytaniu i dalszej grze: w jednej grze do 4,6% po 9 miesiącach (potem 3,2%), w drugiej, ze słabym liderem, 2,2% po 15 miesiącach. W obu dług spłacił się w kilka tygodni. Te dwie próby wykonano przed jednorazową korektą zapisu, więc teraz odbicie jest szybsze.
+
+Ceny przy poparciu 0,6%: spot 1,4 mln → 325 tys. zł, konwencja 900 → 209 tys., internet 450 → 105 tys., plakaty 180 → 42 tys., struktury 120 → 28 tys., objazd 60 → 14 tys.
+
 ## Partie po 5 latach w wersji 1.3
 16 gier prowadzonych przez komputer. Tabela „Wyniki” niżej pochodzi z wersji 1.0.
 

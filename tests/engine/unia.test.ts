@@ -228,7 +228,7 @@ test('jedna ustawa w kraju: Komisja i Rada mrożą fundusze, samorządy tracą d
     // Ta jedna decyzja
     expect(wniesProjekt(w, z, 'ko', { rodzaj: 'konstytucja', tresc: [zmiana], tryb: 'poselski' }).ok).toBe(true);
     const zgoda = (s: StanGry): void => { for (const d of s.parlament.druki) if (d.tresc.includes(zmiana)) for (const p of s.partie) d.umowy[p.id] = 'za'; };
-    for (const s of [bez, z]) tygodnie(s, 41, zgoda);
+    for (const s of [bez, z]) tygodnie(s, 44, zgoda);
     // Kraj: ustawa obowiązuje. Unia: ocena praworządności spada pod próg, a Rada zamraża pieniądze
     expect(praworzadnosc(w, z)).toBeLessThan(w.t.unia.praworzadnosc.prog);
     expect(praworzadnosc(w, bez)).toBeGreaterThan(w.t.unia.praworzadnosc.odblokowanie);

@@ -6,7 +6,7 @@ import { MagazynSqlite } from '../../app/glowny/sqlite.ts';
 import { AUTOZAPIS, METODY, obsluga, Sesja, type Magazyn } from '../../app/wspolne/sesja.ts';
 import { startNowej, wczytajTresc } from '../../engine/node/gra.ts';
 import { graj } from '../../engine/node/gra.ts';
-import { grajace, nowaGra, przebiegTury, PUNKTY_CECH, przewin, Swiat, tura, wieczorWyborczy, type Start } from '../../engine/src/index.ts';
+import { grajace, nowaGra, przebiegTury, PUNKTY_CECH, przewin, Swiat, turaGracza, wieczorWyborczy, type Start } from '../../engine/src/index.ts';
 
 const w = new Swiat(wczytajTresc());
 const psl: Start = { rodzaj: 'istniejaca', partia: 'psl' };
@@ -33,6 +33,16 @@ describe('sesja', () => {
     expect(await b.widok()).toEqual(dalej);
     expect((await b.usunZapis({ id })).some((z) => z.id === id)).toBe(false);
     druga.zamknij();
+  });
+
+  test('zapis przenosi się plikiem do innej przeglądarki, a obcy plik jest odrzucany słowami', async () => {
+    const pamiec = (): Magazyn => { const m = new Map<string, string>(); return { lista: async () => [], zapisz: async (o, x) => { m.set(o.id, x); }, wczytaj: async (id) => m.get(id) ?? null, usun: async () => {} }; };
+    const [a, b] = [new Sesja(w, pamiec()), new Sesja(w, pamiec())];
+    await a.nowa({ ziarno: 'plik', start: psl });
+    await a.tura();
+    const dane = await a.doPliku({ id: AUTOZAPIS });
+    expect((await b.zPliku({ dane })).widok).toEqual(await a.widok());
+    await expect(b.zPliku({ dane: 'nie zapis' })).rejects.toThrow('To nie jest plik');
   });
 
   test('widok gracza nie zdradza prawdziwego poparcia ani ukrytych liczb', async () => {
@@ -63,10 +73,11 @@ describe('przebieg gry', () => {
     // Pierwsza narada czeka od początku, więc odliczamy tury od stanu po przewinięciu
     const x = przewin(w, s, 5);
     let t = s;
-    for (let i = 0; i < 5 && t.tydzien < x.stan.tydzien; i++) t = tura(w, t);
+    for (let i = 0; i < 5 && t.tydzien < x.stan.tydzien; i++) t = turaGracza(w, t).stan;
     expect(x.stan.tydzien).toBeGreaterThan(0);
     expect(t.sondaze).toEqual(x.stan.sondaze);
     expect(t.kronika).toEqual(x.stan.kronika);
+    expect(x.tur).toBe(x.stan.tydzien);
   });
 
   test('wieczór wyborczy kończy się dokładnie oficjalnym wynikiem', { timeout: 30_000 }, () => {

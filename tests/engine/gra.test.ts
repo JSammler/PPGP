@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
+  kosztAkcji,
   brakPodpisow, dniDoWyborow, faza, fazaFali, grajace, komitety, limitWydatkow, mapaSondazowa, nowaGra, partia, podpisz, prawdziwePoparcie, profilFali, prognozaGracza, przebiegTury, przesunLudnosc, przeszkodaPorozumienia, srednia,
   subwencjaRoczna, Swiat, tura, udzialy, uruchomProgram, programyRzadu, widok, wskazowki, wykonaj, rozpocznijRozmowy, zdecyduj, zerwij, Tresc, type StanGry,
 } from '../../engine/src/index.ts';
@@ -155,13 +156,14 @@ describe('działania i pieniądze', () => {
       const p = partia(s, s.gracz);
       p.kasa = 5_000_000;
       const przed = { dni: p.dni, sztab: p.sztab };
+      const koszt = kosztAkcji(w, s, p, a);
       const o = wykonaj(w, s, s.gracz, a.id, a.cel ? cele[a.cel] : undefined);
       expect(o.ok, a.id).toBe(true);
       expect(p.dni).toBe(przed.dni - a.dni);
       expect(p.sztab).toBe(przed.sztab - a.sztab);
       // Zbiórki przynoszą dokładnie tyle, ile zapisano w ich wyniku
       const wplywy = a.wyniki ? [a.wyniki.udany, a.wyniki.nieudany].map((x) => x.skutki.reduce((q, y) => q + (y.co === 'kasa' ? y.zl : 0), 0)) : [0];
-      if (a.id !== 'darowizny') expect(wplywy.map((x) => 5_000_000 - a.koszt + x), a.id).toContain(p.kasa);
+      if (a.id !== 'darowizny') expect(wplywy.map((x) => 5_000_000 - koszt + x), a.id).toContain(p.kasa);
       p.kasa = 0; p.dni = 0; p.sztab = 0;
       const nie = wykonaj(w, s, s.gracz, a.id, a.cel ? cele[a.cel] : undefined);
       expect(nie.ok, a.id).toBe(false);

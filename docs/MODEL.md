@@ -266,3 +266,15 @@ Udział żelaznego elektoratu policzono z danych. Pozostałe siły dobrano tak, 
 - **Minister** poprawia sprawy dopiero powyżej 50 punktów kompetencji. Słabszy je pogarsza.
 - **Poglądy** tym trudniej przesunąć, im dalej odeszły od początkowych.
 - **Korekta programu.** Raz w roku partia komputerowa idzie za połową zmiany poglądów, a w sprawach, w których jej zwolennicy są stanowczy, za 15%. Program gracza zmienia tylko gracz.
+
+## 18. Potencjał nowej partii (wersja 1.4)
+Dotyczy tylko partii założonych w grze.
+
+`potencjał = 4,5% × rozpoznawalność/100 × min(1,25; 0,55 + struktury/70) × exp(1,1 × jakość)`, od 0,2% do 25%.
+
+- Jakość to ta sama ocena, którą liczą przepływy: lider, wiarygodność, rozpęd i zużyte zaufanie na tle innych partii.
+- Poniżej potencjału partia co tydzień odrabia 7,5% dystansu (w logarytmie), najwyżej 0,2.
+- Strach przed zmarnowanym głosem mnoży się przez `(poparcie / potencjał)²`, więc słabnie, gdy partia jest dużo mniejsza, niż na to zasługuje.
+- Powyżej potencjału wzór niczego nie zmienia: działają zwykłe przepływy.
+
+**ZAŁOŻENIE:** 4,5%, wykładnik i tempo dobrano w próbach, nie z danych. Granice są takie: partia bez żadnych działań ma zostać poniżej 1%, a prowadzona przeciętnie ma dojść do kilku procent.

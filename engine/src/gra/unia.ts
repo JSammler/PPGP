@@ -202,7 +202,7 @@ function krokAktu(w: Swiat, s: StanGry, a: AktUnii): void {
 /** Gracz ogląda głosowanie na żywo: odbywa się teraz, a nie przy zakończeniu tygodnia. */
 export function glosujUE(w: Swiat, s: StanGry, nr: number): Odpowiedz {
   const a = aktNr(s, nr);
-  if (!a || !doGlosowaniaUE(s).includes(a)) return nie('To głosowanie nie odbywa się w tym tygodniu.');
+  if (!a || !doGlosowaniaUE(s).includes(a)) return nie('To głosowanie nie odbywa się teraz.');
   krokAktu(w, s, a);
   s.sprawy = s.sprawy.filter((x) => x.klucz !== `unia/rada/${nr}`);
   return { ok: true, opis: a.etap === 'odrzucony' ? 'Projekt przepadł.' : a.etap === 'rada' ? 'Projekt idzie do Rady.' : 'Projekt przyjęty.' };
@@ -240,7 +240,7 @@ export function negocjujUE(w: Swiat, s: StanGry, nr: number, kraj: string, sposo
   if (!a || !wGrze(a)) return nie('Ten projekt nie czeka już na głosowanie.');
   const p = s.unia.panstwa[kraj];
   if (!p || kraj === w.t.unia.kraj) return nie('Wybierz inne państwo.');
-  if (s.unia.rozmowy >= ROZMOWY_W_TYGODNIU) return nie(`W tygodniu starczy czasu na ${ROZMOWY_W_TYGODNIU} rozmowy.`);
+  if (s.unia.rozmowy >= ROZMOWY_W_TYGODNIU) return nie('W tej turze nie ma już czasu na rozmowy.');
   const cel = glosKraju(w, s, a);
   if (cel === 'wstrzymuje') return nie('Najpierw ustal nasze stanowisko: za albo przeciw.');
   if (opiniaPanstwa(w, s, a, kraj).glos === cel) return nie(`${p.nazwa} już myśli tak jak my.`);
@@ -265,7 +265,7 @@ export function ustepstwoUE(w: Swiat, s: StanGry, nr: number): Odpowiedz {
   if (!maRzad(s)) return nie('Poprawki w Radzie zgłasza rząd, a Wasza partia nim nie kieruje.');
   if (!a || a.etap !== 'rada') return nie('Poprawki w Radzie są możliwe dopiero po głosowaniu Parlamentu.');
   if (a.skala < 0.6) return nie('Z projektu już niewiele zostało. Dalsze poprawki nie mają sensu.');
-  if (s.unia.rozmowy >= ROZMOWY_W_TYGODNIU) return nie('W tym tygodniu nie ma już czasu na rozmowy.');
+  if (s.unia.rozmowy >= ROZMOWY_W_TYGODNIU) return nie('W tej turze nie ma już czasu na rozmowy.');
   s.unia.rozmowy += 1;
   a.skala = Math.round(100 * (a.skala - 0.2)) / 100;
   void w;

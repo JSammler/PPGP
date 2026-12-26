@@ -115,7 +115,7 @@ describe('społeczeństwo i zapis', () => {
     const s = nowaGra(w, 'w', startNowej(w, 'próba'));
     for (let i = 0; i < 6; i++) przebiegTury(w, s);
     const v = widok(w, s).przeplywy;
-    expect(Object.keys(v).sort()).toEqual(['niezdecydowani', 'odplyw', 'pokolenia', 'prog', 'skad', 'strumienie', 'zuzycie'].sort());
+    expect(Object.keys(v).sort()).toEqual(['niezdecydowani', 'odplyw', 'potencjal', 'pokolenia', 'prog', 'skad', 'strumienie', 'zuzycie'].sort());
     expect(Object.keys(v.zuzycie).sort()).toEqual(grajace(w, s).map((p) => p.id).sort());
     expect(JSON.stringify(v)).not.toMatch(/stale|wpadki/);
   });

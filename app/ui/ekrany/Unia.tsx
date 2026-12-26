@@ -112,7 +112,7 @@ function Rozmowy({ nr, w }: { nr: number; w: WidokUnii }) {
   const cel = a.kraj.glos;
   const lista = a.panstwa.filter((p) => p.id !== w.kraj && (filtr === 'wszyscy' || p.glos !== cel));
   return <div className="rozmowy">
-    <div className="wiersz"><b>Rozmowy ze stolicami</b><span className="drobne">Zostało w tym tygodniu: {w.rozmowy.zostalo} z {w.rozmowy.razem}</span>
+    <div className="wiersz"><b>Rozmowy ze stolicami</b><span className="drobne">Zostało w tej turze: {w.rozmowy.zostalo} z {w.rozmowy.razem}</span>
       <label>Pokaż<select value={filtr} onChange={(e) => ustawFiltr(e.target.value as typeof filtr)}><option value="inni">myślących inaczej niż my</option><option value="wszyscy">wszystkie państwa</option></select></label></div>
     {a.bezNas === true && <p className="drobne">Według dyplomatów projekt przejdzie także bez naszego głosu.</p>}
     <Tabela tekstowa opis="Stanowiska państw" glowka={['Państwo', 'Dziś', 'Dlaczego', 'Stosunki', '']} wiersze={lista.map((p) => [

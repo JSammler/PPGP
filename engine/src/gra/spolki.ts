@@ -60,7 +60,7 @@ export function kontrolaSpolki(w: Swiat, s: StanGry, id: string, dodaj: (x: Spra
   if (!x) return { ok: false, powod: 'Nie ma takiej spółki.' };
   if (x.partia === ja.id) return { ok: false, powod: 'Tę spółkę obsadziliście sami.' };
   if (s.tydzien - (ja.ostatnio[`kontrola/${id}`] ?? -99) < 20) return { ok: false, powod: 'Ta spółka była sprawdzana niedawno.' };
-  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.' };
+  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' };
   ja.dni -= 1;
   ja.ostatnio[`kontrola/${id}`] = s.tydzien;
   if (strumien(s.ziarno, `kontrola/${id}/${s.tydzien}`).ulamek() > (x.ryzyko / 100) ** 1.5 * 0.7) return { ok: true, opis: 'Dokumenty są w porządku. Kamery odjechały po kwadransie.' };

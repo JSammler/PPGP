@@ -132,7 +132,7 @@ export function spotkanieZOrganizacja(w: Swiat, s: StanGry, id: string, sposob: 
   if (s.tydzien - o.spotkanie < 8) return { ok: false, powod: 'Niedawno rozmawialiście. Daj im czas.' };
   if (sposob === 'obietnica' && !o.zadanie) return { ok: false, powod: 'Ta organizacja niczego teraz nie żąda.' };
   if (sposob === 'obietnica' && ja.obietnice.some((x) => x.program === o.zadanie!.program)) return { ok: false, powod: 'To już jest w programie partii.' };
-  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.' };
+  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' };
   ja.dni -= 1; o.spotkanie = s.tydzien;
   const d = dane(w, id);
   const ile = sposob === 'obietnica' ? 16 : 4 + (0.6 * ja.lider.cechy.negocjacje + 0.4 * ja.lider.cechy.charyzma) / 12;

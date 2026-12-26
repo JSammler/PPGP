@@ -183,7 +183,7 @@ export const NAZWY_PARAMETROW = [
   'dniLidera', 'sztabBaza', 'pensjaSztabu', 'kosztStruktury', 'skladka', 'darowiznyTydzien', 'darowiznyAkcja', 'znuzenie', 'sprzezenia', 'pracaMinistra', 'dryfWygasanie', 'uwagaWygasanie', 'grupaPowrot', 'termostat', 'cenaRzadzenia',
   'grupaSila', 'antysystemSila', 'rozpoznawalnoscMin', 'rozpoznawalnoscMax', 'ruchProg', 'karaKoalicji', 'karaRoznicy', 'podpisyAkcja', 'podpisyStruktury', 'rejestracjaTygodnie', 'startNowejKasa',
   'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu', 'frekwencjaBaza', 'frekwencjaPolaryzacja', 'frekwencjaLos',
-  'zakorzenienie', 'zelaznyUdzial', 'zelaznyPamiec', 'zuzycieRzadu', 'rozpedUtrwalanie', 'glosZmarnowany', 'oczekiwaniaTempo', 'korektaProgramu', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu', 'progNaturalny', 'umowaMiejsca', 'umowaJedynki', 'frekwencjaGlowa1', 'frekwencjaGlowa2',
+  'zakorzenienie', 'zelaznyUdzial', 'zelaznyPamiec', 'zuzycieRzadu', 'rozpedUtrwalanie', 'glosZmarnowany', 'potencjalNowej', 'potencjalTempo', 'oczekiwaniaTempo', 'korektaProgramu', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu', 'progNaturalny', 'umowaMiejsca', 'umowaJedynki', 'frekwencjaGlowa1', 'frekwencjaGlowa2',
   'rozpedSila', 'rozpedPamiec', 'rozpedSzum', 'wybiciaCzestosc', 'zapasciCzestosc', 'ideeCzestosc', 'wplatySympatykow', 'zuzycieWpadki', 'zaufaniePamiec', 'odplywSila', 'rywalizacja', 'decyzjeNiezdecydowanych', 'przeplywyPamiec', 'pokoleniaTempo',
 ] as const;
 type Nazwa = (typeof NAZWY_PARAMETROW)[number];

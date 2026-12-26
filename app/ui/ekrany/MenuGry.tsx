@@ -41,13 +41,23 @@ export function ListaZapisow({ wczytaj }: { wczytaj: (v: Widok) => void }) {
   const [usuwany, ustawUsuwany] = useState<string | null>(null);
   const b = (e: Error): void => ustawBlad(e.message);
   useEffect(() => { wolaj('zapisy').then(ustaw, b); }, []);
+  const pobierz = (z: OpisZapisu): void => { wolaj('doPliku', { id: z.id }).then((x) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([x], { type: 'text/plain' }));
+    a.download = `PPGP ${z.partia} ${z.data}.ppgp`.replace(/[\\/:*?"<>|]/g, '');
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }, b); };
+  const zPliku = (p: File | undefined): void => { if (p) p.text().then((dane) => wolaj('zPliku', { dane })).then((x) => wczytaj(x.widok), b); };
   if (!lista) return <p className="drobne">{blad || 'Sprawdzam zapisy…'}</p>;
   return <>{blad && <p className="zle" role="alert">{blad}</p>}
     {!lista.length ? <p className="drobne">Nie ma jeszcze zapisanych gier.</p> : <ul className="zapisy">{lista.map((z) => <li key={z.id}>
       <span><b><Kropka kolor={z.kolor} />{z.partia}</b><small>{z.nazwa} · {dataDluga(z.data)}{z.koniec ? ' · po wyborach' : ''}</small></span>
       <button type="button" onClick={() => { wolaj('wczytaj', { id: z.id }).then((x) => wczytaj(x.widok), b); }}>Wczytaj</button>
+      <button type="button" className="cichy" onClick={() => pobierz(z)}>Do pliku</button>
       {usuwany === z.id ? <button type="button" className="zly" onClick={() => { wolaj('usunZapis', { id: z.id }).then((x) => { ustaw(x); ustawUsuwany(null); }, b); }}>Na pewno usuń</button> : <button type="button" className="cichy" onClick={() => ustawUsuwany(z.id)}>Usuń</button>}
-    </li>)}</ul>}</>;
+    </li>)}</ul>}
+    <label className="drobne z-pliku">Wczytaj grę z pliku: <input type="file" onChange={(e) => zPliku(e.target.files?.[0])} /></label></>;
 }
 export function MenuGry({ v, zamknij, wczytaj, wyjdz, ustawienia }: { v: Widok; zamknij: () => void; wczytaj: (v: Widok) => void; wyjdz: () => void; ustawienia: ReturnType<typeof uzyjUstawien> }) {
   const [nazwa, ustawNazwe] = useState(`${v.moja.skrot}, ${dataDluga(v.data)}`);

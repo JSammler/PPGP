@@ -257,7 +257,7 @@ export function wniesProjekt(w: Swiat, s: StanGry, id: string, n: NowyProjekt): 
   if (n.rodzaj === 'program') sprawdzUmowe(w, s, id, n.tresc[0]!);
   krokDruku(s, d, 'zlozony', `Złożony: ${opisTrybu(w, s, d)}`);
   s.parlament.druki.push(d);
-  if (n.tryb === 'obywatelski') { d.etap = 'podpisy'; d.termin = s.tydzien + 13; } else d.termin = s.tydzien + czasPracy(w, s, d);
+  if (n.tryb === 'obywatelski') { d.etap = 'podpisy'; d.termin = s.tydzien + 13; } else d.termin = naPosiedzenie(s, s.tydzien + czasPracy(w, s, d));
   zapisz(s, 'parlament', n.tryb === 'obywatelski' ? `${partia(s, id).skrot} zbiera podpisy pod projektem: ${d.nazwa}.` : `Druk nr ${d.id} (${opisTrybu(w, s, d)}): ${d.nazwa}.`, id, n.rodzaj === 'konstytucja');
   return { ok: true, opis: n.tryb === 'obywatelski' ? `Zbiórka ruszyła. Potrzeba ${w.ustroj<number>(s, 'progi.obywatele').toLocaleString('pl-PL')} podpisów w trzy miesiące.` : `Projekt ma numer ${d.id}. Prace potrwają ok. ${d.termin - s.tydzien} tyg.` };
 }
@@ -333,11 +333,26 @@ export function wycofaj(s: StanGry, id: string, druk: number): Odpowiedz {
   return { ok: true, opis: 'Projekt wycofany.' };
 }
 
+/** Izby zbierają się co trzy tygodnie. */
+export const CO_ILE_POSIEDZENIE = 3;
+/** Głosowania wypadają na posiedzeniach: termin przesuwa się na najbliższe wcześniejsze, a gdy już minęło, na następne. */
+export function naPosiedzenie(s: StanGry, termin: number): number {
+  const wczesniej = Math.floor(termin / CO_ILE_POSIEDZENIE) * CO_ILE_POSIEDZENIE;
+  return wczesniej > s.tydzien ? wczesniej : Math.ceil((s.tydzien + 1) / CO_ILE_POSIEDZENIE) * CO_ILE_POSIEDZENIE;
+}
+function wyrownajTerminy(s: StanGry): void {
+  for (const d of wToku(s)) if (GLOSOWANE.has(d.etap) && d.termin % CO_ILE_POSIEDZENIE) {
+    const nowy = naPosiedzenie(s, d.termin);
+    for (const x of s.sprawy) if (x.dane['druk'] === d.id && x.termin === d.termin) x.termin = nowy;
+    d.termin = nowy;
+  }
+}
 /** Wywołania zwrotne: karta decyzji powstaje, gdy druk dochodzi do głosowania. */
 export interface Skrzynka { druk: (d: Druk) => void }
 /** Tydzień prac parlamentu: każdy druk, któremu minął termin, idzie krok dalej. */
 export function tydzienDrukow(w: Swiat, s: StanGry, o: Skrzynka): void {
   for (const d of wToku(s)) { poprawkiKlubow(w, s, d); if (d.termin <= s.tydzien) krok(w, s, d, o); }
+  wyrownajTerminy(s);
   // Archiwum: w stanie zostają ustawy obowiązujące i ostatnie z zakończonych
   const stare = s.parlament.druki.filter((d) => KONCOWE.has(d.etap) && s.tydzien - d.termin > 30);
   for (const d of stare) d.glosowania = [];

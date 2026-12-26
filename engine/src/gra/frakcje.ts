@@ -149,7 +149,7 @@ export function rozmowaZFrakcja(w: Swiat, s: StanGry, id: string): Odpowiedz {
   const f = p.frakcje.find((x) => x.id === id);
   if (!f) return { ok: false, powod: 'Nie ma takiej frakcji.' };
   if (s.tydzien - (p.ostatnio[`frakcja/${id}`] ?? -99) < 6) return { ok: false, powod: 'Niedawno rozmawialiście. Daj im czas.' };
-  if (p.dni < 1) return { ok: false, powod: 'Lider nie ma w tym tygodniu czasu.' };
+  if (p.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' };
   p.dni -= 1; p.ostatnio[`frakcja/${id}`] = s.tydzien;
   const ile = 5 + p.lider.cechy.negocjacje / 9;
   f.zadowolenie = ogranicz(f.zadowolenie + ile, 0, 100);

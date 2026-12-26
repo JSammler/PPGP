@@ -5,7 +5,7 @@
 import {
   glosujUE, kampaniaPE, lokomotywy, negocjujUE, podzialFunduszy, sciagnij, sprawozdanieUE, stanowiskoUE, ustepstwoUE, widokAktu, widokUnii, zabiegajOStanowisko, zalozGrupe, zaprosDelegacje, zmienGrupe, type SposobUE,
   bledyNowejPartii, katalogProjektow, losujPolityka, mapaSondazowa, nazwaOsoby, nieufnoscMinistra, nowaGra, ocenaPakietu, odpowiedzNaOferte, odwolajMarszalka, partia, podajSieDoDymisji, porzadekObrad, powodPauzy, powolajSledcza, prognozaGracza,
-  prosbaOZaufanie, przekonaj, przemow, przewin, rozstrzygnijSprawe, samorozwiazanie, slowniki, tura, uruchomProgram, ustawPakt, ustawPriorytet, wezKredyt, WERSJA_STANU, widok, widokLudzi, widokOsoby, widokParlamentu, widokRzadu, widokUstroju, wieczorWyborczy, przeniesZapis, zapiszSlad, zmianyPoDecyzji, type ZmianaSladu, ruchMedialny, type RuchMedialny,
+  prosbaOZaufanie, przekonaj, przemow, przewin, rozstrzygnijSprawe, samorozwiazanie, slowniki, turaGracza, uruchomProgram, ustawPakt, ustawPriorytet, wezKredyt, WERSJA_STANU, widok, widokLudzi, widokOsoby, widokParlamentu, widokRzadu, widokUstroju, wieczorWyborczy, przeniesZapis, zapiszSlad, zmianyPoDecyzji, type ZmianaSladu, ruchMedialny, type RuchMedialny,
   kandydatNaSzefa, odwolajSzefa, powolajNamiestnika, ustawBezKoalicji, ustawKampanie, ustawKierunek, wezPodOpieke, widokJednostki, widokSamorzadu,
   szefRzadu, glosujTeraz, ocenaBudzetu, transmisja, widokBudzetu, widokMownicy, widokPosiedzenia, wyglosExpose, wystap, zlozBudzet, type Budzet, type Wystapienie,
   glosyNaSali, inicjatywa, powolajDoZarzadu, przygotujDebate, wyznaczSzefaKlubu, wniesProjekt, wotumNieufnosci, wotumZaufania, wycofaj, wyjdzZKoalicji, wykonaj, wymienMinistra, zlozSkarge, poprosOPytanie, audyt, przyjmijPostulat, rozmowaZFrakcja, zmienZaplecze, type RodzajZaplecza, widokSadow, otworzRozmowy, przyjmijZadania, negocjujZaproszenie, odpowiedzRzadowi, type Przydzial, przyjmijWarunki, rozpocznijRozmowy, zakonczRozmowy, zaproponujWarunki, ustawTemat, ustawRegiony, wyjazd, wystawKandydata, prawybory, zbiorkaPodpisow, poziomKampaniiGlowy, prosOPoparcie, widokWyborow, wieczorOgolny, type Arena, type WarunkiListy, type RodzajKampanii, zaprosDoRzadu, zdecyduj, zerwij, type Druk, type Glos, type NowyProjekt, type Odpowiedz, type Sposob, type Slowniki, type StanGry, type Start, type Swiat,
@@ -87,9 +87,10 @@ export class Sesja {
   async widok() { return widok(this.w, this.stan); }
   async tura() {
     const przed = this.stan;
-    this.s = tura(this.w, przed, { wyjasniaj: true });
+    const x = turaGracza(this.w, przed);
+    this.s = x.stan;
     await this.utrwal(AUTOZAPIS, 'Zapis automatyczny');
-    return { powod: powodPauzy(this.w, przed, this.stan), tur: 1, nowe: this.noweGlosowania(), widok: widok(this.w, this.stan) };
+    return { powod: powodPauzy(this.w, przed, this.stan), tur: x.krokow, nowe: this.noweGlosowania(), widok: widok(this.w, this.stan) };
   }
   async przewin() {
     const x = przewin(this.w, this.stan);
@@ -249,7 +250,23 @@ export class Sesja {
   async wczytaj(d: { id: string }) {
     const x = await this.magazyn.wczytaj(d.id);
     if (!x) throw new Error('Nie ma takiego zapisu.');
-    const s = JSON.parse(await rozpakuj(x)) as StanGry;
+    return this.otworz(JSON.parse(await rozpakuj(x)) as StanGry);
+  }
+  /** Zapis jako tekst do pliku. Dzięki temu grę da się przenieść do innej przeglądarki albo nowszej wersji. */
+  async doPliku(d: { id: string }) {
+    const x = await this.magazyn.wczytaj(d.id);
+    if (!x) throw new Error('Nie ma takiego zapisu.');
+    return x;
+  }
+  async zPliku(d: { dane: string }) {
+    let s: StanGry;
+    try { s = JSON.parse(await rozpakuj(d.dane.trim())) as StanGry; } catch { throw new Error('To nie jest plik z zapisem gry.'); }
+    const x = this.otworz(s);
+    await this.utrwal('plik', 'Wczytany z pliku');
+    return x;
+  }
+  private otworz(s: StanGry) {
+    if (!s?.partie || !s.parlament) throw new Error('To nie jest plik z zapisem gry.');
     przeniesZapis(s);
     if (s.wersja !== WERSJA_STANU) throw new Error(`Zapis pochodzi z innej wersji gry (${s.wersja}, a potrzebna jest ${WERSJA_STANU}).`);
     this.s = s;
@@ -264,7 +281,7 @@ export const METODY = [
   'glosujUE', 'stanowiskoUE', 'negocjujUE', 'ustepstwoUE', 'sprawozdanieUE', 'stanowiskoPE', 'grupaPE', 'zaprosPE', 'zalozPE', 'sciagnijUE', 'lokomotywa', 'kampaniaUE', 'podzialUE', 'unia', 'uniaAkt',
   'glosujTeraz', 'stanowiskoSali', 'wystap', 'expose', 'zlozBudzet', 'posiedzenie', 'transmisja', 'mownica', 'budzet', 'ocenaBudzetu',
   'odprawa', 'przyjmijRady', 'automat', 'poprawki', 'zglosPoprawke', 'targujPoprawke', 'referenda', 'wniesReferendum', 'stanowiskoReferendum', 'kampaniaReferendum', 'wyscig', 'kongres', 'ruchWyscigu', 'komisjaSledcza', 'zadajPytanie', 'obrona', 'dokonczPrzesluchanie', 'spolki', 'obsadzSpolke', 'politykaSpolek', 'kontrolaSpolki', 'organizacje', 'spotkanieOrg', 'kryzys', 'dyplomacja', 'ambasador', 'naborDyplomatow', 'wizyta', 'akt', 'prosbaOPodpis', 'kandydatTK', 'zglosTK', 'najwazniejsi', 'bilans',
-  'parlament', 'katalog', 'pakiet', 'ustroj', 'rzad', 'ludzie', 'osoba', 'mapa', 'prognoza', 'wieczor', 'zapisy', 'zapisz', 'usunZapis', 'wczytaj',
+  'parlament', 'katalog', 'pakiet', 'ustroj', 'rzad', 'ludzie', 'osoba', 'mapa', 'prognoza', 'wieczor', 'zapisy', 'zapisz', 'usunZapis', 'wczytaj', 'doPliku', 'zPliku',
 ] as const satisfies readonly (keyof Sesja)[];
 export type Metoda = (typeof METODY)[number];
 export type Argument<M extends Metoda> = Parameters<Sesja[M]>[0];

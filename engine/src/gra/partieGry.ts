@@ -100,8 +100,8 @@ export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
   for (const [id, r] of Object.entries(p.relacje)) p.relacje[id] = r * 0.995;
   if (p.kasa < 0) {
     // Brak pieniędzy: partia zwalnia ludzi i traci struktury
-    for (const v of Object.keys(p.struktury)) p.struktury[v]! *= 0.97;
-    s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...s.nastroje.oceny[p.id]!, wiarygodnosc: s.nastroje.oceny[p.id]!.wiarygodnosc - 0.3 } } };
+    for (const v of Object.keys(p.struktury)) p.struktury[v]! *= p.subwencja ? 0.97 : 0.995;
+    s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...s.nastroje.oceny[p.id]!, wiarygodnosc: s.nastroje.oceny[p.id]!.wiarygodnosc - (p.subwencja ? 0.3 : 0.1) } } };
   }
   p.dni = Math.min(par.dniLidera, par.dniLidera + Math.min(0, p.dni));
   p.sztab = sztabTygodnia(w, p);
@@ -122,12 +122,14 @@ export function bilansTygodnia(w: Swiat, s: StanGry, p: Partia) {
     skladki: Math.round(p.czlonkowie * par.skladka),
     darowizny: Math.round((srednia(w, s)[p.id] ?? 0) * 100 * par.darowiznyTydzien * wplywZarzadu(s, p, 'skarbnik') * hojnosc(s, p)),
     // Partia bez subwencji żyje z drobnych, regularnych wpłat; płacą chętniej, gdy widać, że coś z tego będzie
-    ...(p.subwencja ? {} : { sympatycy: Math.round(par.wplatySympatykow * Math.min(2.2, Math.sqrt((srednia(w, s)[p.id] ?? 0) / 0.015)) * hojnosc(s, p)) }),
+    ...(p.subwencja ? {} : { sympatycy: Math.round(par.wplatySympatykow * ogranicz(Math.sqrt((srednia(w, s)[p.id] ?? 0) / 0.015), 0.6, 2.2) * hojnosc(s, p)) }),
     subwencja: Math.round(p.subwencja / 52),
-    biura: -Math.round((oszczednie(p) ? 0.55 : 1) * (par.pensjaSztabu * (0.35 + p.czlonkowie / 40000) + wielkoscStruktur(p) * (0.4 + wielkoscStruktur(p) / 167) * par.kosztStruktury)),
+    biura: -Math.round((oszczednie(p) ? 0.55 : 1) * (p.subwencja ? 1 : 0.6) * (par.pensjaSztabu * (0.35 + p.czlonkowie / 40000) + wielkoscStruktur(p) * (0.4 + wielkoscStruktur(p) / 167) * par.kosztStruktury)),
     zaplecze: -kosztZaplecza(w, p),
     odsetki: -Math.round((p.kredyt * 0.09) / 52),
   };
+  // Bez subwencji i zapasów nikt nie wynajmuje biur na kredyt: zostaje tyle, na ile starcza z wpłat, a resztę robią wolontariusze
+  if (!p.subwencja && oszczednie(p)) x.biura = -Math.min(-x.biura, Math.round(0.7 * (x.skladki + x.darowizny + (x.sympatycy ?? 0))));
   return { ...x, razem: Object.values(x).reduce((a, b) => a + b, 0) };
 }
 

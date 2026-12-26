@@ -210,6 +210,8 @@
   "zelaznyPamiec": {"wartosc": 0.99834, "opis": "Tygodniowa pamięć żelaznego elektoratu: dawne poparcie traci połowę wagi po 8 latach"},
   "zuzycieRzadu": {"wartosc": 0.13, "opis": "Ile zaufania zużywa w tygodniu źle oceniany rząd; dostrojone do tego, że partie rządzące upadają dwa razy częściej"},
   "glosZmarnowany": {"wartosc": 0.0075, "opis": "Jaka część wyborców bardzo małej partii przechodzi w tygodniu do większej, żeby nie zmarnować głosu; w kampanii 2,5 raza więcej. Dostrojone do efektywnej liczby partii w polskich sondażach 1997-2026"},
+  "potencjalNowej": {"wartosc": 0.045, "opis": "ZAŁOŻENIE: poparcie, do którego dąży znana nowa partia z przeciętnym liderem i średnimi strukturami; jakość prowadzenia je mnoży"},
+  "potencjalTempo": {"wartosc": 0.075, "opis": "ZAŁOŻENIE: jak szybko w tygodniu nowa partia zbliża się do swojego potencjału"},
   "oczekiwaniaTempo": {"wartosc": 0.0045, "opis": "ZAŁOŻENIE: Jaka część różnicy między stanem kraju a oczekiwaniami znika w tygodniu, bo ludzie się przyzwyczajają; połowa w 3 lata"},
   "korektaProgramu": {"wartosc": 0.5, "opis": "ZAŁOŻENIE: Za jaką częścią zmiany poglądów społeczeństwa idzie program partii prowadzonej przez komputer"},
   "rozpedUtrwalanie": {"wartosc": 0.028, "opis": "Jaka część skutku passy zostaje co tydzień na stałe; dostrojone do ruchów prawdziwych partii w 1-4 lata"},
@@ -224,5 +226,5 @@
   "wybiciaCzestosc": {"wartosc": 0.0003, "opis": "Tygodniowa szansa na wybicie przeciętnej małej partii; razem ze zwykłymi wahaniami daje tyle wybić na jedną małą partię, ile było w Polsce w latach 1997-2026"},
   "zapasciCzestosc": { "wartosc": 0.0016, "opis": "Tygodniowa szansa na zapaść przeciętnej partii" },
   "ideeCzestosc": { "wartosc": 0.013, "opis": "Tygodniowa szansa na nową modę na ideę, gdy żadna nie trwa" },
-  "wplatySympatykow": { "wartosc": 24000, "opis": "ZAŁOŻENIE: regularne drobne wpłaty na tydzień dla partii bez subwencji przy 1,5% w sondażach, w zł" }
+  "wplatySympatykow": { "wartosc": 32000, "opis": "ZAŁOŻENIE: regularne drobne wpłaty na tydzień dla partii bez subwencji przy 1,5% w sondażach, w zł" }
 }

@@ -12,13 +12,15 @@ import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul
 import { hareNiemeyer } from '../podzial.ts';
 import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 10;
+export const WERSJA_STANU = 11;
 /** Zapis z poprzedniej wersji dostaje pola, których wtedy nie było. Nieznanych wersji nie rusza. */
 export function przeniesZapis(s: StanGry): void {
-  if (s.wersja !== 8 && s.wersja !== 9) return;
+  if (![8, 9, 10].includes(s.wersja)) return;
   s.rozped ??= {}; s.boomy ??= []; s.boomyMinione ??= []; s.slady ??= []; s.relacjeMediow ??= {}; s.wiadomosci ??= [];
   s.przeplywy ??= { zuzycie: {}, wpadki: {}, stale: {}, wahajacy: {}, tlo: 0.11, strumienie: {}, liderzy: {}, odplywy: {}, szczyty: {} };
-  s.wersja = 10;
+  // Wersja 1.3 karała małe nowe partie za sam rozmiar i ta strata rosła bez końca. Zdejmujemy ją, żeby gracz nie musiał jej odrabiać
+  for (const p of s.partie) if (p.nowa) s.przeplywy.stale[p.id] = Math.max(-0.5, s.przeplywy.stale[p.id] ?? 0);
+  s.wersja = WERSJA_STANU;
 }
 export { CECHY, type Cecha } from './cechy.ts';
 /** Tyle o liderze podaje gracz przy zakładaniu partii. */
