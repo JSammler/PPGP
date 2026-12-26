@@ -24,8 +24,9 @@ describe('odprawa klubu', () => {
     expect(spraw).toBeGreaterThan(5);
   });
   test('klub bez decyzji lidera głosuje tak, jak radził jego szef', () => {
-    const s = gra('pis', 'rada');
+    // Trzy gry: poprawka z tego samego tygodnia czasem zmienia zdanie klubu, więc jedna gra to za mała próba
     let zgodne = 0, wszystkie = 0;
+    for (const s of ['rada', 'a', 'b'].map((z) => gra('pis', z)))
     graj(s, 35, () => {
       const rady = odprawa(w, s).punkty.filter((p) => !p.nasz && p.moje === null);
       const kopia = structuredClone(s);
@@ -35,7 +36,7 @@ describe('odprawa klubu', () => {
     });
     expect(wszystkie).toBeGreaterThan(4);
     expect(zgodne / wszystkie).toBeGreaterThan(0.9);
-  });
+  }, 90_000);
 });
 
 describe('poprawki', () => {

@@ -48,7 +48,7 @@ export const niezdecydowani = (s: StanGry): number => ogranicz(s.przeplywy.tlo +
 
 export function dodajZuzycie(s: StanGry, id: string, ile: number): void { s.przeplywy.zuzycie[id] = ogranicz((s.przeplywy.zuzycie[id] ?? 0) + ile, 0, 100); }
 
-/** Jaka część dawnego poparcia zostaje na zawsze: SLD miał 41% w 2001 r., a lewica po latach nadal około 6%. */
+/** Jaka część dawnego poparcia zostaje: wzór i źródło w docs/REALIZM.md. */
 const CZESC_WIERNYCH = 0.16;
 export const zelaznyElektorat = (s: StanGry, id: string): number => s.przeplywy.rdzen?.[id] ?? 0;
 /** Wiernych przybywa latami dużego poparcia, a po upadku ubywa ich bardzo powoli (połowa przez około 17 lat). */
@@ -226,7 +226,7 @@ export function zmianaPokolen(w: Swiat, s: StanGry): void {
   const trwale = (sp.trwale ??= sp.opinie.map((t) => t.map(() => 0)));
   sp.trwale = trwale.map((t, i) => t.map((x, o) => {
     // Kierunek epoki: przez kilka lat młodzi ciągną w jedną stronę, potem w inną
-    const epoka = normalna(strumien(s.ziarno, `epoka/${Math.floor((s.tydzien + 41 * o) / 312)}/${o}`));
+    const epoka = normalna(strumien(s.ziarno, `epoka/${Math.floor((s.tydzien + 43 * o) / 312)}/${o}`));
     return ogranicz(x + w.t.parametry.pokoleniaTempo * epoka + 0.0025 * (sp.opinie[i]![o]! - x), -1.6, 1.6);
   }));
 }

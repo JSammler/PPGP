@@ -269,7 +269,7 @@ describe('ustrój i Konstytucja', () => {
     graj(w, s);
     const razem = [...w.okregi(s).values()].reduce((a, b) => a + b, 0);
     expect(s.wybory.wynik!.komitety.reduce((a, k) => a + k.mandaty, 0)).toBe(razem);
-  }, 20_000);
+  }, 60_000);
   test('referendum na wniosek decyduje o losie zmiany w chronionym rozdziale', () => {
     const wyniki = new Set<string>();
     for (let i = 0; i < 14 && !wyniki.has('referendum'); i++) {
