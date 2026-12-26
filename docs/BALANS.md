@@ -22,12 +22,34 @@ Zgłoszenie gracza: 3 lata partią PPPP, zwykle 1,5%, najwyżej 3%, w kasie ok. 
 Aktywna gra ponad dwukrotnie podnosi szczyt. Szczyt nie jest stałym poziomem: na koniec te partie miały 1-4%.
 
 ### Od wersji 1.2: ta sama partia prowadzona przeciętnie i bardzo dobrze
-Automat gra nową partią przez 6 lat, cztery różne programy. „Bardzo dobrze” oznacza, że ocena lidera nie spada poniżej 80, a wiarygodność poniżej 86 na 100.
+Automat gra nową partią. Wersja 1.2: 6 lat, cztery programy. Wersja 1.3: 4 lata, sześć programów (bardzo dobrze) i cztery (przeciętnie). „Bardzo dobrze” oznacza, że ocena lidera nie spada poniżej 80, a wiarygodność poniżej 86 na 100.
 
 | Prowadzenie | Najwyższe poparcie w grach | Co dalej |
 | --- | --- | --- |
-| przeciętne | 14; 11,5; 11; 10,8% | zwykle 3-9% |
-| bardzo dobre | 26,6; 34,9; 36,5; 29% | jedna partia utrzymała 160 mandatów, inne po błędach spadły do 3-11% |
+| przeciętne, 1.2 | 14; 11,5; 11; 10,8% | zwykle 3-9% |
+| bardzo dobre, 1.2 | 26,6; 34,9; 36,5; 29% | jedna partia utrzymała 160 mandatów, inne po błędach spadły do 3-11% |
+| przeciętne, 1.3 | 14; 6; 3; 4; 17; 2% | zwykle 1-6% |
+| bardzo dobre, 1.3 | 39; 17; 18; 19; 30; 11% | zwykle 7-19% |
+| bierne, 1.3 | 1-1,4% | poniżej 1% |
+
+W 1.3 jest trudniej, bo wyborcy małej partii boją się zmarnować głos. Wynik mocno zależy od programu.
+
+## Partie po 5 latach w wersji 1.3
+16 gier prowadzonych przez komputer. Tabela „Wyniki” niżej pochodzi z wersji 1.0.
+
+| Poparcie, % | Średnio (10%-90% gier) | Najwięcej w jakiejkolwiek grze |
+|---|---|---|
+| KO | 32 (12-45) | 59 |
+| PiS | 18 (9-26) | 44 |
+| Konfederacja | 13 (2-29) | 43 |
+| Lewica | 10 (2-21) | 46 |
+| Razem | 5 (1-9) | 20 |
+| Rozwój Plus | 4 (0-9) | 34 |
+| Polska 2050 | 4 (0-8) | 29 |
+| PSL | 4 (2-5) | 15 |
+| Konfederacja Korony Polskiej | 4 (0-9) | 18 |
+
+Bunt przeciw klasie politycznej (start 50) mieści się zwykle między 26 a 58, średni poziom problemów państwa wynosi 46.
 
 ## Wyniki
 | Co | Przed strojeniem (36 gier) | Wersja 1.0 (204 gry) |
@@ -58,7 +80,6 @@ Automat gra nową partią przez 6 lat, cztery różne programy. „Bardzo dobrze
 - Pojedyncza gra liczy tydzień średnio 0,024 s, najdłużej 0,17 s.
 
 ## Co jest do poprawy
-- **Małe partie nie wybijają się bez gracza.** Powyżej 20% weszły w 1 na 200 gier (Lewica, Konfederacja), a Razem i PSL nigdy. Nie zmierzono, ile osiąga nimi aktywny gracz.
 - PiS z czasem średnio zyskuje, a Konfederacja traci. Mechanika jest wspólna, ale przyczyny nie rozebrano na części.
 - Oceny liderów i wiarygodność wszystkich partii rosną średnio o 15-25 punktów ponad start.
 - Partia prowadzona przez sztab gracza ma o 4-8 punktów niższą wiarygodność niż ta sama partia u komputera.

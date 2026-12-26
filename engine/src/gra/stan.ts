@@ -80,6 +80,8 @@ export interface Spoleczenstwo {
   typy: number[];
   /** [typ][oś], część zmiany poglądów, która została na stałe wraz z nowymi pokoleniami. */
   trwale?: number[][];
+  /** Do czego ludzie przywykli: poziom problemów, a pod kluczem `grupa/…` ile przywilejów grupa uważa już za oczywiste. */
+  oczekiwania?: Record<string, number>;
   antysystem: number;
   polaryzacja: number;
   makro: Record<string, number>;

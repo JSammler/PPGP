@@ -1,0 +1,254 @@
+{
+ "opis": "Wybory parlamentarne w 31 krajach Europy, 1990-2023. Zmiana: wynik w następnych wyborach (po co najmniej 2,5 roku) podzielony przez poprzedni",
+ "zrodlo": "ParlGov 2024 (Döring, Manow), CC0 1.0, doi.org/10.7910/DVN/2VZ5ZC",
+ "status": "ZMIERZONE",
+ "zmiany_miedzy_wyborami": {
+  "cala_europa": {
+   "<5": {
+    "n": 504,
+    "odchylenie_log": 0.62,
+    "stracila_ponad_polowe": 0.089,
+    "q05": 0.39,
+    "q25": 0.81,
+    "q50": 1.06,
+    "q75": 1.6,
+    "q95": 3.44
+   },
+   "5-10": {
+    "n": 396,
+    "odchylenie_log": 0.54,
+    "stracila_ponad_polowe": 0.121,
+    "q05": 0.36,
+    "q25": 0.72,
+    "q50": 0.94,
+    "q75": 1.24,
+    "q95": 2.13
+   },
+   "10-20": {
+    "n": 315,
+    "odchylenie_log": 0.54,
+    "stracila_ponad_polowe": 0.152,
+    "q05": 0.3,
+    "q25": 0.67,
+    "q50": 0.91,
+    "q75": 1.18,
+    "q95": 1.8
+   },
+   "20+": {
+    "n": 391,
+    "odchylenie_log": 0.42,
+    "stracila_ponad_polowe": 0.09,
+    "q05": 0.36,
+    "q25": 0.77,
+    "q50": 0.93,
+    "q75": 1.06,
+    "q95": 1.32
+   }
+  },
+  "europa_srodkowa": {
+   "<5": {
+    "n": 126,
+    "odchylenie_log": 0.76,
+    "stracila_ponad_polowe": 0.143,
+    "q05": 0.36,
+    "q25": 0.69,
+    "q50": 1.07,
+    "q75": 1.9,
+    "q95": 4.71
+   },
+   "5-10": {
+    "n": 148,
+    "odchylenie_log": 0.68,
+    "stracila_ponad_polowe": 0.182,
+    "q05": 0.3,
+    "q25": 0.58,
+    "q50": 0.94,
+    "q75": 1.3,
+    "q95": 2.54
+   },
+   "10-20": {
+    "n": 121,
+    "odchylenie_log": 0.71,
+    "stracila_ponad_polowe": 0.264,
+    "q05": 0.23,
+    "q25": 0.48,
+    "q50": 0.78,
+    "q75": 1.2,
+    "q95": 2.16
+   },
+   "20+": {
+    "n": 124,
+    "odchylenie_log": 0.6,
+    "stracila_ponad_polowe": 0.177,
+    "q05": 0.23,
+    "q25": 0.63,
+    "q50": 0.87,
+    "q75": 1.09,
+    "q95": 1.45
+   }
+  },
+  "europa_zachodnia": {
+   "<5": {
+    "n": 378,
+    "odchylenie_log": 0.57,
+    "stracila_ponad_polowe": 0.071,
+    "q05": 0.42,
+    "q25": 0.84,
+    "q50": 1.05,
+    "q75": 1.54,
+    "q95": 2.8
+   },
+   "5-10": {
+    "n": 248,
+    "odchylenie_log": 0.43,
+    "stracila_ponad_polowe": 0.085,
+    "q05": 0.43,
+    "q25": 0.78,
+    "q50": 0.94,
+    "q75": 1.18,
+    "q95": 1.87
+   },
+   "10-20": {
+    "n": 194,
+    "odchylenie_log": 0.39,
+    "stracila_ponad_polowe": 0.082,
+    "q05": 0.39,
+    "q25": 0.77,
+    "q50": 0.94,
+    "q75": 1.17,
+    "q95": 1.57
+   },
+   "20+": {
+    "n": 267,
+    "odchylenie_log": 0.29,
+    "stracila_ponad_polowe": 0.049,
+    "q05": 0.5,
+    "q25": 0.81,
+    "q50": 0.94,
+    "q75": 1.05,
+    "q95": 1.27
+   }
+  }
+ },
+ "duze_partie_od_18": {
+  "wszystkie": {
+   "n": 438,
+   "odchylenie_log": 0.44,
+   "stracila_ponad_polowe": 0.105,
+   "q05": 0.34,
+   "q25": 0.76,
+   "q50": 0.93,
+   "q75": 1.06,
+   "q95": 1.33
+  },
+  "europa_srodkowa": {
+   "n": 143,
+   "odchylenie_log": 0.61,
+   "stracila_ponad_polowe": 0.217,
+   "q05": 0.23,
+   "q25": 0.56,
+   "q50": 0.81,
+   "q75": 1.08,
+   "q95": 1.45
+  },
+  "w_rzadzie": {
+   "n": 281,
+   "odchylenie_log": 0.46,
+   "stracila_ponad_polowe": 0.128,
+   "q05": 0.3,
+   "q25": 0.69,
+   "q50": 0.89,
+   "q75": 1.01,
+   "q95": 1.19
+  },
+  "w_opozycji": {
+   "n": 157,
+   "odchylenie_log": 0.37,
+   "stracila_ponad_polowe": 0.064,
+   "q05": 0.45,
+   "q25": 0.86,
+   "q50": 1.03,
+   "q75": 1.2,
+   "q95": 1.46
+  },
+  "srodkowa_w_rzadzie": {
+   "n": 91,
+   "odchylenie_log": 0.64,
+   "stracila_ponad_polowe": 0.264,
+   "q05": 0.21,
+   "q25": 0.48,
+   "q50": 0.76,
+   "q75": 1.0,
+   "q95": 1.29
+  },
+  "srodkowa_w_opozycji": {
+   "n": 52,
+   "odchylenie_log": 0.51,
+   "stracila_ponad_polowe": 0.135,
+   "q05": 0.28,
+   "q25": 0.74,
+   "q50": 0.92,
+   "q75": 1.26,
+   "q95": 1.51
+  }
+ },
+ "co_zostaje_po_upadku": {
+  "nowa": {
+   "n": 35,
+   "zniknela": 0.83,
+   "zostalo_mediana": 0.0,
+   "zostalo_q25": 0.0,
+   "zostalo_q75": 0.0
+  },
+  "1-3 wcześniejsze wybory": {
+   "n": 26,
+   "zniknela": 0.35,
+   "zostalo_mediana": 0.18,
+   "zostalo_q25": 0.0,
+   "zostalo_q75": 0.4
+  },
+  "4 i więcej": {
+   "n": 27,
+   "zniknela": 0.15,
+   "zostalo_mediana": 0.28,
+   "zostalo_q25": 0.21,
+   "zostalo_q75": 0.41
+  }
+ },
+ "minimum_do_zakorzenienia": 0.351,
+ "z_ponizej_8_na_20": {
+  "n": 770,
+  "razy": 7
+ },
+ "niezdecydowani_w_polskich_sondazach": {
+  "2005-2007": {
+   "badan": 84,
+   "q05": 6.0,
+   "q25": 11.0,
+   "q50": 15.0,
+   "q75": 17.0,
+   "q95": 20.0
+  },
+  "2023": {
+   "badan": 32,
+   "q05": 5.1,
+   "q25": 7.0,
+   "q50": 8.0,
+   "q75": 9.0,
+   "q95": 19.2
+  },
+  "2023-2026": {
+   "badan": 278,
+   "q05": 3.7,
+   "q25": 5.4,
+   "q50": 7.1,
+   "q75": 9.3,
+   "q95": 14.0
+  }
+ },
+ "nowe_partie": {
+  "wyborow": 252,
+  "od_10": 74,
+  "od_20": 26
+ }
+}

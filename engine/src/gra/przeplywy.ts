@@ -7,6 +7,7 @@
  */
 import { normalna, strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
+import { skutekRozpedu } from './rozped.ts';
 import { faza, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, ogranicz, partia, wielkoscStruktur, zapisz, type Partia, type Przeplywy, type Sprawa, type StanGry, type Swiat } from './stan.ts';
@@ -48,28 +49,27 @@ export const niezdecydowani = (s: StanGry): number => ogranicz(s.przeplywy.tlo +
 
 export function dodajZuzycie(s: StanGry, id: string, ile: number): void { s.przeplywy.zuzycie[id] = ogranicz((s.przeplywy.zuzycie[id] ?? 0) + ile, 0, 100); }
 
-/** Jaka część dawnego poparcia zostaje: wzór i źródło w docs/REALIZM.md. */
-const CZESC_WIERNYCH = 0.16;
+/**
+ * Żelazny elektorat: część średniego poparcia z ostatnich lat, w której dawne wyniki powoli tracą wagę.
+ * Udział i pamięć zmierzono na upadkach partii w wyborach 31 krajów (docs/REALIZM.md). Kto długo był duży, ma do czego wracać; kto urósł wczoraj, może zniknąć zupełnie.
+ */
 export const zelaznyElektorat = (s: StanGry, id: string): number => s.przeplywy.rdzen?.[id] ?? 0;
-/** Wiernych przybywa latami dużego poparcia, a po upadku ubywa ich bardzo powoli (połowa przez około 17 lat). */
-function dopiszWiernych(s: StanGry, u: ReadonlyMap<string, number>): void {
+function dopiszWiernych(w: Swiat, s: StanGry, u: ReadonlyMap<string, number>): void {
+  const { zelaznyUdzial: udzial, zelaznyPamiec: pamiec } = w.t.parametry;
   const r = (s.przeplywy.rdzen ??= {});
-  for (const [id, v] of u) {
-    const [jest, cel] = [r[id], CZESC_WIERNYCH * v];
-    r[id] = jest === undefined ? (partia(s, id).nowa ? 0 : cel) : cel > jest ? jest + 0.01 * (cel - jest) : Math.max(cel, jest * 0.9992);
-  }
+  for (const [id, v] of u) r[id] = r[id] === undefined ? (udzial * (w.t.partie.find((p) => p.id === id)?.korzenie ?? 0)) / 100 : pamiec * r[id]! + (1 - pamiec) * udzial * v;
 }
 
 function zuzyjZaufanie(w: Swiat, s: StanGry, partie: readonly Partia[]): void {
-  const x = s.przeplywy;
+  const [x, par] = [s.przeplywy, w.t.parametry];
   for (const p of partie) {
     const bylo = x.zuzycie[p.id] ?? 0;
     // Pojedyncza wpadka to drobiazg; seria waży więcej niż suma jej części
     const wpadki = Math.max(0, (x.wpadki[p.id] ?? 0) - PROG_WPADEK);
-    const rzad = (s.rzad.udzial[p.id] ?? 0) * Math.max(0, -s.nastroje.ocenaRzadu - 6) * 0.07;
+    const rzad = (s.rzad.udzial[p.id] ?? 0) * Math.max(0, -s.nastroje.ocenaRzadu - 6) * par.zuzycieRzadu;
     const zapasc = s.boomy.some((b) => b.partia === p.id && b.znak < 0 && s.tydzien < b.szczyt) ? 0.8 : 0;
     const spory = p.frakcje.some((f) => f.zadowolenie < 25 && f.sila > 0.15) ? 0.35 : 0;
-    x.zuzycie[p.id] = ogranicz(bylo * w.t.parametry.zaufaniePamiec + w.t.parametry.zuzycieWpadki * wpadki * (1 + bylo / 60) + rzad + zapasc + spory, 0, 100);
+    x.zuzycie[p.id] = ogranicz(bylo * par.zaufaniePamiec + par.zuzycieWpadki * wpadki * (1 + bylo / 60) + rzad + zapasc + spory, 0, 100);
     const lider = `${p.lider.imie} ${p.lider.nazwisko}`;
     if (x.liderzy[p.id] !== undefined && x.liderzy[p.id] !== lider) x.zuzycie[p.id]! *= 0.6; // nowa twarz to nowy kredyt
     x.liderzy[p.id] = lider;
@@ -84,7 +84,7 @@ export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => v
   zuzyjZaufanie(w, s, partie);
   const sr = srednia(w, s);
   const u = new Map(partie.map((p) => [p.id, Math.max(0.002, sr[p.id] ?? 0.002)]));
-  dopiszWiernych(s, u);
+  dopiszWiernych(w, s, u);
   /** Ilu wyborców w ogóle da się stracić. */
   const chwiejni = (id: string): number => Math.max(0, u.get(id)! - zelaznyElektorat(s, id));
   const q = jakoscPartii(w, s);
@@ -109,7 +109,20 @@ export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => v
     const cele = partie.filter((b) => b !== a).map((b) => [b.id, podobienstwo(w, s, a.id, b.id) ** 1.5 * widocznosc(b, u.get(b.id)!) * Math.max(0, q.get(b.id)! - q.get(a.id)! - 0.15) ** 1.6] as const);
     const razem = cele.reduce((t, [, v]) => t + v, 0);
     if (razem <= 0) continue;
-    const ile = chwiejni(a.id) * Math.min(0.006, par.rywalizacja * razem);
+    // Wyborca, który ufa swojej partii, rzadko słucha konkurencji; po serii wpadek słucha chętnie
+    const otwartosc = 0.45 + Math.min(1.1, x.zuzycie[a.id]! / PROG_ODPLYWU);
+    const ile = chwiejni(a.id) * Math.min(0.006, par.rywalizacja * razem) * otwartosc;
+    for (const [b, v] of cele) { const c = (ile * v) / razem; dodaj(a.id, -c); dodaj(b, c); przelej(x, a.id, b, c); }
+  }
+  // Głos zmarnowany: wyborcy małych partii z czasem wybierają większą, w której coś znaczą. Bez tego scena rozpadałaby się na coraz drobniejsze kawałki
+  for (const a of partie) {
+    const maly = u.get(a.id)!;
+    // Nikt nie boi się zmarnować głosu na partię, która jest dobrze prowadzona i rośnie
+    const strach = ogranicz(Math.exp(-1.6 * q.get(a.id)!) * (1 - (s.rozped[a.id]?.impet ?? 0) / 60), 0, 2);
+    const cele = partie.filter((b) => u.get(b.id)! > 1.3 * maly).map((b) => [b.id, podobienstwo(w, s, a.id, b.id) * u.get(b.id)! * Math.exp(0.6 * q.get(b.id)!)] as const);
+    const razem = cele.reduce((t, [, v]) => t + v, 0);
+    if (razem <= 0) continue;
+    const ile = chwiejni(a.id) * par.glosZmarnowany * (przedWyborami ? 2.5 : 1) * Math.exp(-maly / 0.1) * strach;
     for (const [b, v] of cele) { const c = (ile * v) / razem; dodaj(a.id, -c); dodaj(b, c); przelej(x, a.id, b, c); }
   }
   // Niezdecydowani wybierają; im bliżej wyborów, tym szybciej
@@ -122,7 +135,7 @@ export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => v
   }
   // Zwykły ruch: zawsze ktoś przestaje być pewny, a ktoś inny się decyduje
   const obrot = 0.02 * x.tlo;
-  const wagi = partie.map((p) => [p.id, u.get(p.id)! ** 0.75 * widocznosc(p, u.get(p.id)!) * Math.exp(0.9 * q.get(p.id)!)] as const);
+  const wagi = partie.map((p) => [p.id, u.get(p.id)! ** 0.92 * widocznosc(p, u.get(p.id)!) * Math.exp(0.6 * q.get(p.id)!)] as const);
   const suma = wagi.reduce((a, [, v]) => a + v, 0);
   const calosc = [...u.values()].reduce((a, b) => a + b, 0);
   for (const [id, v] of wagi) {
@@ -136,12 +149,18 @@ export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => v
     const d = (zmiana.get(p.id) ?? 0) / u.get(p.id)!;
     // Poniżej żelaznego elektoratu partia długo nie zostaje: najwierniejsi wracają
     const powrot = 0.03 * Math.max(0, Math.log(zelaznyElektorat(s, p.id) / u.get(p.id)!));
-    x.stale[p.id] = ogranicz(((x.stale[p.id] ?? 0) * par.przeplywyPamiec) + ogranicz(d, -0.025, 0.09) + powrot, -klamra, klamra);
+    // Kto głosował na partię przez kilka dobrych miesięcy, ten częściowo przy niej zostaje; zła passa utrwala się w pełni dopiero wtedy, gdy partia sama zapracowała na nieufność
+    const passa = skutekRozpedu(w, s, p.id, u.get(p.id)!);
+    const utrwalone = par.rozpedUtrwalanie * passa * (passa > 0 ? s.rozped[p.id]?.trwalosc ?? 1 : 0.25 + 0.75 * Math.min(1, x.zuzycie[p.id]! / PROG_ODPLYWU));
+    x.stale[p.id] = ogranicz(((x.stale[p.id] ?? 0) * par.przeplywyPamiec) + ogranicz(d, -0.025, 0.09) + powrot + utrwalone, -klamra, klamra);
   }
+  // Co jeden zyskał, inny stracił: bez tego wspólny poziom rósłby latami i każda nowa partia startowałaby z coraz większą stratą
+  const poziom = partie.reduce((a, p) => a + u.get(p.id)! * x.stale[p.id]!, 0) / calosc;
+  for (const p of partie) x.stale[p.id]! -= poziom;
   kamienieMilowe(s, partie, u);
 }
 function rozdziel(w: Swiat, s: StanGry, partie: readonly Partia[], u: ReadonlyMap<string, number>, q: ReadonlyMap<string, number>, skad: string, ile: number, dodaj: (id: string, ile: number) => void, faworyt?: string): void {
-  const wagi = partie.map((p) => [p.id, (p.id === skad ? 0.45 : podobienstwo(w, s, skad, p.id)) * Math.exp(1.5 * q.get(p.id)!) * widocznosc(p, u.get(p.id)!) * (u.get(p.id)! + 0.02) ** 0.5 * (p.id === faworyt ? 4 : 1)] as const);
+  const wagi = partie.map((p) => [p.id, (p.id === skad ? 0.8 : podobienstwo(w, s, skad, p.id)) * Math.exp(1.5 * q.get(p.id)!) * widocznosc(p, u.get(p.id)!) * (u.get(p.id)! + 0.02) ** 0.75 * (p.id === faworyt ? 4 : 1)] as const);
   const razem = wagi.reduce((a, [, v]) => a + v, 0);
   if (razem <= 0) return;
   for (const [id, v] of wagi) { dodaj(id, (ile * v) / razem); przelej(s.przeplywy, NIEZDECYDOWANI, id, (ile * v) / razem); }
@@ -227,7 +246,7 @@ export function zmianaPokolen(w: Swiat, s: StanGry): void {
   sp.trwale = trwale.map((t, i) => t.map((x, o) => {
     // Kierunek epoki: przez kilka lat młodzi ciągną w jedną stronę, potem w inną
     const epoka = normalna(strumien(s.ziarno, `epoka/${Math.floor((s.tydzien + 43 * o) / 312)}/${o}`));
-    return ogranicz(x + w.t.parametry.pokoleniaTempo * epoka + 0.0025 * (sp.opinie[i]![o]! - x), -1.6, 1.6);
+    return ogranicz(x + w.t.parametry.pokoleniaTempo * epoka + 0.0025 * (sp.opinie[i]![o]! - x), -1, 1);
   }));
 }
 

@@ -158,6 +158,11 @@ def kontrole():
     x = a[a.pracownia == "CBOS"].assign(miesiac=lambda d: d.koniec_badania.str[:7]).merge(c, on=["miesiac", "partia"])
     x = x[x.partia != "inne"]   # Wikipedia dolicza tu Centrum
     yield "Sondaże CBOS z zestawienia = oryginały CBOS", len(x) > 80 and (x.proc_x - x.proc_y).abs().max() < .051, f"{len(x)} liczb"
+    r = wczytaj("polityka/sondaze_miesieczne.csv")
+    sumy = r.groupby("miesiac").udzial.sum()
+    yield "Sondaże miesięczne 1997-2026: sumy blisko 100%", len(sumy) > 330 and sumy.between(80, 112).mean() > .97, f"{len(sumy)} miesięcy, {sumy.min():.0f}-{sumy.max():.0f}%"
+    ost = r[r.miesiac < "2001-10"].groupby("partia").last().udzial
+    yield "Sondaże miesięczne: wrzesień 2001 blisko wyniku wyborów (lewica 41%)", abs(ost["lewica"] - 41) < 8, f"lewica {ost['lewica']}%"
     u = wczytaj("polityka/subwencje_wykonanie_2025.csv").pivot(index="pozycja", columns="partia", values="zl")
     rozn = (u.loc["wydatki_razem"] - u.drop(["wydatki_razem", "otrzymana_subwencja"]).sum()).abs().max()
     yield "Subwencje 2025: pozycje sumują się do wydatków", rozn <= 10, f"największa różnica {rozn} zł (ucięte grosze)"

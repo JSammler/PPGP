@@ -13,7 +13,8 @@
    "subwencja": 23875901,
    "styl": "wyrachowany",
    "klub": "KO",
-   "rok": 2001
+   "rok": 2001,
+   "korzenie": 26.3
   },
   {
    "id": "pis",
@@ -27,7 +28,8 @@
    "subwencja": 13403863,
    "styl": "ofensywny",
    "klub": "PiS",
-   "rok": 2001
+   "rok": 2001,
+   "korzenie": 31.3
   },
   {
    "id": "konfederacja",
@@ -41,7 +43,8 @@
    "subwencja": 8320202,
    "styl": "internetowy",
    "klub": "Konfederacja",
-   "rok": 2018
+   "rok": 2018,
+   "korzenie": 4.0
   },
   {
    "id": "kkp",
@@ -55,7 +58,8 @@
    "subwencja": 0,
    "styl": "radykalny",
    "klub": "Konfederacja_KP",
-   "rok": 2019
+   "rok": 2019,
+   "korzenie": 0.0
   },
   {
    "id": "lewica",
@@ -69,7 +73,8 @@
    "subwencja": 9822680,
    "styl": "wyrachowany",
    "klub": "Lewica",
-   "rok": 1999
+   "rok": 1999,
+   "korzenie": 10.3
   },
   {
    "id": "razem",
@@ -83,7 +88,8 @@
    "subwencja": 0,
    "styl": "internetowy",
    "klub": "Razem",
-   "rok": 2015
+   "rok": 2015,
+   "korzenie": 0.6
   },
   {
    "id": "rozwoj_plus",
@@ -97,7 +103,8 @@
    "subwencja": 0,
    "styl": "ofensywny",
    "klub": "RozwojPlus",
-   "rok": 2026
+   "rok": 2026,
+   "korzenie": 0.0
   },
   {
    "id": "psl",
@@ -111,7 +118,8 @@
    "subwencja": 7525362,
    "styl": "terenowy",
    "klub": "PSL-TD",
-   "rok": 1990
+   "rok": 1990,
+   "korzenie": 6.7
   },
   {
    "id": "pl2050",
@@ -125,7 +133,8 @@
    "subwencja": 7525362,
    "styl": "wyrachowany",
    "klub": "Polska2050",
-   "rok": 2021
+   "rok": 2021,
+   "korzenie": 1.8
   },
   {
    "id": "inne",

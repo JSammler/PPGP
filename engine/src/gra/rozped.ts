@@ -1,7 +1,7 @@
 /**
  * Rozpęd: dobra i zła passa partii, nagłe wybicia, zapaści i mody na idee. Te same zasady dla wszystkich partii.
  * Impet szybko rośnie i szybko gaśnie. Utrzymany powoli zamienia się w stały elektorat (`baza`), a ile z niego zostanie, zależy od struktur.
- * Siły dobrano do ruchliwości prawdziwych sondaży z lat 2011-2026 (data/processed/polityka/zmiennosc_sondazy.json, npm run realizm).
+ * Siły dobrano do ruchliwości prawdziwych sondaży z lat 1997-2026 (data/processed/polityka/sondaze_miesieczne.csv, npm run realizm).
  */
 import { normalna, strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
@@ -27,7 +27,7 @@ export function pchnij(s: StanGry, id: string, ile: number, opis?: string): void
 }
 
 /** Mała partia rośnie albo znika w kilka miesięcy, duża ma wiernych wyborców. Kształt z ruchliwości prawdziwych sondaży. */
-export const wrazliwosc = (u: number): number => 0.42 + 0.66 * Math.exp(-u / 0.14);
+export const wrazliwosc = (u: number): number => 0.62 + 0.46 * Math.exp(-u / 0.14);
 /** Skutek dla poparcia w logarytmie szans. */
 export function skutekRozpedu(w: Swiat, s: StanGry, id: string, u: number): number {
   const r = s.rozped[id];
@@ -36,7 +36,7 @@ export function skutekRozpedu(w: Swiat, s: StanGry, id: string, u: number): numb
   const zwykle = Math.max(u, rok.reduce((a, b) => a + b, 0) / Math.max(1, rok.length));
   const sila = r ? (w.t.parametry.rozpedSila * r.impet) / 100 + r.baza : 0;
   // Dopóki duża partia nie zużyje zaufania, zła passa zabiera jej tylko najmniej przywiązanych
-  const wiernosc = sila < 0 ? 0.45 * (1 - Math.exp(-zwykle / 0.14)) * (1 - Math.min(1, (s.przeplywy.zuzycie[id] ?? 0) / 50)) : 0;
+  const wiernosc = sila < 0 ? 0.6 * (1 - Math.exp(-zwykle / 0.14)) * (1 - Math.min(1, (s.przeplywy.zuzycie[id] ?? 0) / 50)) : 0;
   // Żelazny elektorat zostaje także w najgorszej passie
   const doStracenia = sila < 0 ? Math.max(0, 1 - (s.przeplywy.rdzen?.[id] ?? 0) / Math.max(0.002, zwykle)) : 1;
   return wrazliwosc(zwykle) * (1 - wiernosc) * doStracenia * sila;

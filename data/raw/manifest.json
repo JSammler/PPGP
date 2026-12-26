@@ -272,6 +272,20 @@
   "sha256": "b3d99abcf2b40ac0343a29c97708936714f5ea9cb81d10655adb57f807d75c64",
   "bajty": 1839691
  },
+ "parlgov/cabinets.csv": {
+  "url": "https://raw.githubusercontent.com/datasets/parlgov/1022d7d23e0672eeadb232b96330bd54807ddb3c/data/cabinets.csv",
+  "licencja": "ParlGov 2024 (Döring, Manow), CC0 1.0",
+  "pobrano": "2026-12-26",
+  "sha256": "5ced45595d94e8502f268844d502154ef1ec561e8d6d7794d11f3b4b477e678a",
+  "bajty": 1772998
+ },
+ "parlgov/elections.csv": {
+  "url": "https://raw.githubusercontent.com/datasets/parlgov/1022d7d23e0672eeadb232b96330bd54807ddb3c/data/elections.csv",
+  "licencja": "ParlGov 2024 (Döring, Manow), CC0 1.0",
+  "pobrano": "2026-12-26",
+  "sha256": "660d7f3fab2bc4afbbb06077a79d4b7d8fee2b5ac05dd30d8cb3e09c0e22cc9a",
+  "bajty": 1135438
+ },
  "pe2019/kandydaci_csv.zip": {
   "url": "https://pe2019.pkw.gov.pl/pe2019/data/csv/kandydaci_csv.zip",
   "licencja": "PKW, informacja publiczna",
@@ -628,6 +642,62 @@
   "pobrano": "2026-12-25",
   "sha256": "ebaa8cb7d15e4cc9c501a488beaf28db53f6e11adaa3715a6768f4f3b30b4b21",
   "bajty": 1103245
+ },
+ "sondaze_historia/2001.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2001_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-26",
+  "sha256": "b46d4b7d81b9498ae2571d6a4b2490ae5dd8ae3d4d022b5144763cfc0ac24b96",
+  "bajty": 385183
+ },
+ "sondaze_historia/2005.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2005_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-26",
+  "sha256": "0a2dabe56896ee72bcb53c485c3c3618e1571bacf2790da213090cc9d69ae3bb",
+  "bajty": 342965
+ },
+ "sondaze_historia/2007.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2007_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-26",
+  "sha256": "08c9a02d800890c91526f669c4677a3905e73bfa2fce8689d19ecb0e2d08c427",
+  "bajty": 275504
+ },
+ "sondaze_historia/2011.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2011_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-26",
+  "sha256": "e3f69bb57dde7d883b7e4fca21e3bc6e56691b4eba609e4463cb1ad7eb457fdc",
+  "bajty": 267757
+ },
+ "sondaze_historia/2015.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2015_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-26",
+  "sha256": "92b663c250008cb65b8ed050580467723ed85b9b090832dcc66c891c065dbd9e",
+  "bajty": 520808
+ },
+ "sondaze_historia/2019.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2019_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-26",
+  "sha256": "6ad86a01e6da5417332433f575c626008f3d2a48fcf3f79c3f028a93ed911e96",
+  "bajty": 1070445
+ },
+ "sondaze_historia/2023.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2023_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-26",
+  "sha256": "5f0460e95798bdb8b8b179c66c78345cd7044daa4dab80c35d4339d2d7efe315",
+  "bajty": 2011253
+ },
+ "sondaze_historia/next.html": {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Polish_parliamentary_election",
+  "licencja": "CC BY-SA 4.0",
+  "pobrano": "2026-12-26",
+  "sha256": "896f63631ed09a3ca952c45063b193c79240589502b9c531ab24fcf8ef563871",
+  "bajty": 1099994
  },
  "wikipedia/2019_Polish_parliamentary_election.html": {
   "url": "https://en.wikipedia.org/wiki/2019_Polish_parliamentary_election",

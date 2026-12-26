@@ -1,6 +1,6 @@
 # Status
 
-**Wersja 1.2.0, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0 i 1.1 działają.
+**Wersja 1.3.0, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0-1.2 działają.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - **Balans i wyniki symulacji: `docs/BALANS.md`**
@@ -65,6 +65,13 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady powiatów 2018, 2024 | 6244, 6170 | zgodne |
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
+
+## Wersja 1.3.0
+- Upadki, wybicia i żelazny elektorat dopasowane do danych: 2622 polskie sondaże z lat 1997-2026 i wybory w 31 krajach od 1990 r.
+- Rządzenie zużywa partie dwa razy szybciej niż opozycja, tak jak w danych.
+- Małe partie tracą przez strach przed zmarnowanym głosem, więc scena się nie rozpada.
+- Ludzie przyzwyczajają się do stanu kraju i do przywilejów, a partie komputerowe raz w roku poprawiają program.
+- Część każdej passy zostaje na stałe.
 
 ## Wersja 1.2.0
 - Upadki dużych partii po serii afer, wpadek i słabych rządów. Spadek trwa lata i zatrzymuje się na żelaznym elektoracie.

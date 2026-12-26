@@ -609,7 +609,7 @@ export function tydzienRzadu(w: Swiat, s: StanGry): void {
     if (!o || !s.rzad.udzial[o.partia]) { nowyMinister(w, s, resort, o?.partia ?? szefRzadu(s)); continue; }
     const cel = s.rzad.priorytety[resort];
     const r = znajdz(w.t.resorty, resort, 'resort');
-    if (cel) { const x = s.spoleczenstwo.problemy[cel]!; x.poziom = ogranicz(x.poziom - (s.rzad.ustepuje ? 0 : w.t.parametry.pracaMinistra * r.waga * (o.o.cechy.kompetencje - 30)), 0, 100); }
+    if (cel) { const x = s.spoleczenstwo.problemy[cel]!; x.poziom = ogranicz(x.poziom - (s.rzad.ustepuje ? 0 : w.t.parametry.pracaMinistra * r.waga * (o.o.cechy.kompetencje - 50)), 0, 100); }
   }
   const p = s.rzad.proces;
   if (p && s.tydzien >= p.termin && !s.wybory.wynik) { wotumZaufania(w, s); return; }

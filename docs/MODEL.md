@@ -241,18 +241,28 @@ Siły w tej sekcji to ZAŁOŻENIA, chyba że napisano inaczej.
 ## 15. Rozpęd i media (wersja 1.1)
 - `impet` (-100 do 100) rośnie i spada po wydarzeniach, wystąpieniach, głosowaniach i tekstach prasowych. Co tydzień zostaje 90%, a przeciętna partii schodzi do zera.
 - `baza` to część rozpędu, która zamieniła się w stały elektorat. Bez struktur znika szybciej.
-- Skutek w logarytmie szans: `wrazliwosc(u) · (rozpedSila · impet / 100 + baza)`, gdzie `wrazliwosc(u) = 0,42 + 0,66 · exp(-u / 0,14)`, a `u` to poparcie.
+- Skutek w logarytmie szans: `wrazliwosc(u) · (rozpedSila · impet / 100 + baza)`, gdzie `wrazliwosc(u) = 0,62 + 0,46 · exp(-u / 0,14)`, a `u` to poparcie.
 - Wybicie albo zapaść partii i moda na ideę to serie pchnięć przez kilka miesięcy, a potem odpływ.
 - Stosunek redakcji zmienia ton tekstów i wywiadów, a przez nie rozpęd. Sam wraca do poziomu wynikającego z poglądów i pracy rzecznika.
 
-## 16. Trwałe przepływy wyborców (wersja 1.2)
+## 16. Trwałe przepływy wyborców (wersje 1.2 i 1.3)
 Kod: `engine/src/gra/przeplywy.ts`. Rozpęd mija w miesiące, a przepływy zostają na lata. Zasady są takie same dla wszystkich partii.
 
 1. **Zużyte zaufanie (0-100).** Rośnie po wpadkach, które obniżają ocenę lidera i wiarygodność, a także przez źle oceniany rząd, zapaść, skłócone frakcje i rozłam. Pojedyncza wpadka znika. Seria waży więcej niż suma jej części. Nowy lider zdejmuje 40%.
 2. **Odpływ.** Powyżej 50 część wyborców odchodzi co tydzień do niezdecydowanych. Gracz dostaje wtedy kartę: rozliczyć winnych, zrobić nowe otwarcie albo zaprzeczać. Partie komputerowe mają te same trzy wyjścia.
-3. **Żelazny elektorat.** Partia zbiera wiernych latami dużego poparcia. Zostaje ich do 16% dawnego poparcia. Nie odchodzą ani przy odpływie, ani w złej passie, a wykruszają się przez dziesięciolecia. Nowa partia zaczyna bez nich.
+3. **Żelazny elektorat.** To 35% średniego poparcia z dawnych lat, w której wynik sprzed 8 lat waży połowę. Na starcie liczy się wybory od 2001 r. (`zakorzenienie.csv`). Wierni nie odchodzą ani przy odpływie, ani w złej passie. Nowa partia zaczyna bez nich.
 4. **Niezdecydowani.** Zwykle 5-15% pytanych. Więcej jest po upadkach i przy silnym buncie, mniej w kampanii. Wybierają głównie w swoim obozie, a tam partię lepiej prowadzoną i bardziej znaną. Im więcej jest takich, którzy odeszli i jeszcze nie wybrali, tym niższa frekwencja.
-5. **Rywalizacja.** Jakość prowadzenia to lider, wiarygodność, passa, struktury, zużyte zaufanie i odpowiedzialność za rząd. Partia z przewagą odbiera co tydzień małą część wyborców partiom podobnym.
+5. **Rywalizacja.** Jakość prowadzenia to lider, wiarygodność, passa, struktury, zużyte zaufanie i odpowiedzialność za rząd. Partia z przewagą odbiera co tydzień małą część wyborców partiom podobnym, a najłatwiej tym, które zużyły zaufanie.
 6. **Pokolenia.** Na każdej osi poglądy przesuwają się na stałe: przez epoki trwające po sześć lat i przez ślad po długich falach.
 
-Wszystkie siły w tym rozdziale to ZAŁOŻENIA dobrane do częstości i tempa dużych zmian, a nie wyliczone z danych.
+7. **Utrwalanie passy.** Co tydzień 2,8% skutku rozpędu zostaje na stałe. Zła passa utrwala się w pełni dopiero przy zużytym zaufaniu.
+8. **Zmarnowany głos.** Wyborcy małych partii przechodzą powoli do większych i podobnych, w kampanii 2,5 raza szybciej. Partii, która jest dobrze prowadzona i rośnie, to prawie nie dotyczy.
+9. **Suma zerowa.** Średnia ważona trwałych przepływów wynosi zawsze zero.
+
+Udział żelaznego elektoratu policzono z danych. Pozostałe siły dobrano tak, żeby gra odtwarzała częstość, wielkość i tempo prawdziwych zmian (`docs/REALIZM.md`).
+
+## 17. Przyzwyczajenie i programy (wersja 1.3)
+- **Oczekiwania.** Zadowolenie grup i bunt zależą od różnicy między stanem kraju a tym, do czego ludzie przywykli. Połowa różnicy znika w 3 lata, a wdzięczność za przywileje mija dwa razy szybciej.
+- **Minister** poprawia sprawy dopiero powyżej 50 punktów kompetencji. Słabszy je pogarsza.
+- **Poglądy** tym trudniej przesunąć, im dalej odeszły od początkowych.
+- **Korekta programu.** Raz w roku partia komputerowa idzie za połową zmiany poglądów, a w sprawach, w których jej zwolennicy są stanowczy, za 15%. Program gracza zmienia tylko gracz.

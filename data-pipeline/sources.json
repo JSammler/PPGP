@@ -336,6 +336,54 @@
   ]
  },
  {
+  "id": "sondaze_historia",
+  "baza": "https://en.wikipedia.org/wiki/",
+  "licencja": "CC BY-SA 4.0",
+  "pliki": [
+   {
+    "nazwa": "2001.html",
+    "url": "Opinion_polling_for_the_2001_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "2005.html",
+    "url": "Opinion_polling_for_the_2005_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "2007.html",
+    "url": "Opinion_polling_for_the_2007_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "2011.html",
+    "url": "Opinion_polling_for_the_2011_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "2015.html",
+    "url": "Opinion_polling_for_the_2015_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "2019.html",
+    "url": "Opinion_polling_for_the_2019_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "2023.html",
+    "url": "Opinion_polling_for_the_2023_Polish_parliamentary_election"
+   },
+   {
+    "nazwa": "next.html",
+    "url": "Opinion_polling_for_the_next_Polish_parliamentary_election"
+   }
+  ]
+ },
+ {
+  "id": "parlgov",
+  "baza": "https://raw.githubusercontent.com/datasets/parlgov/1022d7d23e0672eeadb232b96330bd54807ddb3c/data/",
+  "licencja": "ParlGov 2024 (Döring, Manow), CC0 1.0",
+  "pliki": [
+   "elections.csv",
+   "cabinets.csv"
+  ]
+ },
+ {
   "id": "wikipedia",
   "baza": "https://en.wikipedia.org/wiki/",
   "licencja": "CC BY-SA 4.0",

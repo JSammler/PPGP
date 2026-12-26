@@ -21,6 +21,8 @@ export const PartiaStartowa = z.strictObject({
   id: T, nazwa: T, skrot: T, kolor: z.string().regex(/^#[0-9a-f]{6}$/i), linia: T, czlonkowie: N, struktury: N, kasa: N, subwencja: N, styl: T, klub: z.string(),
   /** Od kiedy partia działa: potrzebne w życiorysach jej ludzi. */
   rok: N,
+  /** Średni wynik w dawnych wyborach w procentach, świeże ważą więcej: z niego wynika żelazny elektorat. */
+  korzenie: N.default(0),
 });
 export const Problem = z.strictObject({
   id: T, nazwa: T, opis: T, start: N, naturalny: N, wahanie: N, winaRzadu: N, osie: z.record(T, N), regiony: z.record(T, N), grupy: z.record(T, N), sprzezenia: z.record(T, N),
@@ -181,7 +183,7 @@ export const NAZWY_PARAMETROW = [
   'dniLidera', 'sztabBaza', 'pensjaSztabu', 'kosztStruktury', 'skladka', 'darowiznyTydzien', 'darowiznyAkcja', 'znuzenie', 'sprzezenia', 'pracaMinistra', 'dryfWygasanie', 'uwagaWygasanie', 'grupaPowrot', 'termostat', 'cenaRzadzenia',
   'grupaSila', 'antysystemSila', 'rozpoznawalnoscMin', 'rozpoznawalnoscMax', 'ruchProg', 'karaKoalicji', 'karaRoznicy', 'podpisyAkcja', 'podpisyStruktury', 'rejestracjaTygodnie', 'startNowejKasa',
   'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu', 'frekwencjaBaza', 'frekwencjaPolaryzacja', 'frekwencjaLos',
-  'zakorzenienie', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu', 'progNaturalny', 'umowaMiejsca', 'umowaJedynki', 'frekwencjaGlowa1', 'frekwencjaGlowa2',
+  'zakorzenienie', 'zelaznyUdzial', 'zelaznyPamiec', 'zuzycieRzadu', 'rozpedUtrwalanie', 'glosZmarnowany', 'oczekiwaniaTempo', 'korektaProgramu', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu', 'progNaturalny', 'umowaMiejsca', 'umowaJedynki', 'frekwencjaGlowa1', 'frekwencjaGlowa2',
   'rozpedSila', 'rozpedPamiec', 'rozpedSzum', 'wybiciaCzestosc', 'zapasciCzestosc', 'ideeCzestosc', 'wplatySympatykow', 'zuzycieWpadki', 'zaufaniePamiec', 'odplywSila', 'rywalizacja', 'decyzjeNiezdecydowanych', 'przeplywyPamiec', 'pokoleniaTempo',
 ] as const;
 type Nazwa = (typeof NAZWY_PARAMETROW)[number];

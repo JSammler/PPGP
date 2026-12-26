@@ -2,11 +2,11 @@
 
 Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 
-**Kontrole: 48 z 48 zaliczone.**
+**Kontrole: 50 z 50 zaliczone.**
 
 | Wynik | Kontrola | Szczegóły |
 |---|---|---|
-| ✅ | Każdy plik i kolumna mają źródło i status | 46 plików |
+| ✅ | Każdy plik i kolumna mają źródło i status | 49 plików |
 | ✅ | sejm2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 1955; 10 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | sejm2023: suma powiatów = obwieszczenie PKW | Dz.U. 2023 poz. 2234; 11 komitetów, uprawnieni, głosy ważne i nieważne |
 | ✅ | pe2019: suma powiatów = obwieszczenie PKW | Dz.U. 2019 poz. 989; 9 komitetów, uprawnieni, głosy ważne i nieważne |
@@ -40,6 +40,8 @@ Plik tworzy `data-pipeline/ppgp_data/validate.py`. Nie edytować ręcznie.
 | ✅ | Mieszkania 2025: suma powiatów = GUS (208 297) |  |
 | ✅ | Sejm: 460 posłów, kluby i okręgi zgodne |  |
 | ✅ | Sondaże CBOS z zestawienia = oryginały CBOS | 113 liczb |
+| ✅ | Sondaże miesięczne 1997-2026: sumy blisko 100% | 349 miesięcy, 86-118% |
+| ✅ | Sondaże miesięczne: wrzesień 2001 blisko wyniku wyborów (lewica 41%) | lewica 48.71% |
 | ✅ | Subwencje 2025: pozycje sumują się do wydatków | największa różnica 2 zł (ucięte grosze) |
 | ✅ | Exit poll: udziały w każdej grupie sumują się do 88-100,5% | 68 grup, najmniej 92.5; reszta to mniejsze komitety |
 | ✅ | Exit poll: ogółem blisko wyniku PKW (±2 pkt) | największa różnica 0.7 pkt |
@@ -126,3 +128,6 @@ Silnik przeliczył 16 wyborów z lat 2018-2025 i porównał je z protokołami. R
 | model/samorzad.json | OSZACOWANE | data-pipeline/ppgp_data/build_samorzad.py: PKW (rady i prezydenci miast 2018 i 2024), GUS (budżety 2025, ludność), en.wikipedia.org/wiki/Voivodeship_sejmik (koalicje i składy klubów, 1.10.2025) | Składy rad z wyborów 2024 r. (ZMIERZONE), a w sejmikach dolnośląskim i podlaskim po późniejszych zmianach klubów. Komitety lokalne, Bezpartyjni Samorządowcy i mniejszość niemiecka tworzą grupę „inne”. Podział Trzeciej Drogi na PSL (80%) i Polskę 2050 to ZAŁOŻENIE. Budżety województw to suma krajowa rozłożona według ludności. Przejścia radnych PiS do Rozwoju Plus są nieznane, więc zostają w PiS. |
 | model/ue.json | OSZACOWANE | data-pipeline/ppgp_data/build_ue.py: Eurostat (ludność 1.01.2026), Parlament Europejski (skład), CHES 2024 (pozycje partii), en.wikipedia.org (rządy i terminy wyborów, odczyt 25.12.2026) | Ludność i liczby posłów są ZMIERZONE. Pozycja rządu to średnia partii rządzących ważona wynikiem wyborów, a pozycja grupy PE to średnia jej największych partii. Rządów Bułgarii i Luksemburga nie ma w CHES, więc ich pozycje to ZAŁOŻENIE. Podział polskich mandatów między partie wynika z list z 2024 r.; przejścia do Rozwoju Plus są nieznane, więc posłowie zostają w PiS. |
 | model/historia.json | ZMIERZONE | data-pipeline/ppgp_data/build_historia.py: PKW (wyniki wyborów 2018-2025), en.wikipedia.org (składy list) | Głosy, procenty i mandaty pochodzą z plików PKW. Przypisanie komitetów do partii i składy wspólnych list wpisano ręcznie. W wyborach prezydenckich wynik jest pokazany przy partii, która wystawiła kandydaturę, bez nazwisk. |
+| polityka/sondaze_miesieczne.csv | ZMIERZONE | Wikipedia (CC BY-SA 4.0), osiem stron z sondażami przed wyborami 2001-2027 | Mediana z co najmniej dwóch badań w miesiącu, po odjęciu niezdecydowanych i innych. Źródło wtórne. SLD, Zjednoczona Lewica i Lewica to jedna partia, tak samo PO i KO; miesiące zjednoczeń i rozpadów list pomija npm run realizm. |
+| polityka/upadki_partii.json | ZMIERZONE | ParlGov 2024 (Döring, Manow), CC0; niezdecydowani z Wikipedii | Koalicje wyborcze i połączenia partii wyglądają w tych danych jak zniknięcie, więc odsetek partii, które zniknęły, jest zawyżony. |
+| polityka/zakorzenienie.csv | OSZACOWANE | ParlGov 2024 i PKW (2023) | Średnia z wyborów od 2001 r., wynik traci połowę wagi po 8 latach. Głosy Trzeciej Drogi z 2023 r. podzielone po równo między PSL i Polskę 2050. ZAŁOŻENIE: okres 8 lat. |

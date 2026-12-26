@@ -42,7 +42,10 @@ export function zmienOpinie(w: Swiat, s: StanGry, os: string, delta: number, typ
   w.t.model.typy.forEach((t, i) => {
     if (typ && t !== typ) return;
     const bylo = w.t.model.poglady[i]![o]!;
-    s.spoleczenstwo.opinie[i]![o] = ogranicz(bylo + s.spoleczenstwo.opinie[i]![o]! + delta, 1, 7) - bylo;
+    const jest = s.spoleczenstwo.opinie[i]![o]!;
+    // Im dalej społeczeństwo odeszło od dawnych poglądów, tym trudniej przesunąć je jeszcze dalej
+    const opor = delta * jest > 0 ? Math.max(0, 1 - Math.abs(jest) / 1.4) : 1;
+    s.spoleczenstwo.opinie[i]![o] = ogranicz(bylo + jest + delta * opor, 1, 7) - bylo;
   });
 }
 

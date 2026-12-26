@@ -1,23 +1,59 @@
 # Czy silnik odpowiada rzeczywistości?
 
-Audyt z 26.12.2026 (wersja 1.1.0, uzupełniony w 1.2.0). Trzy stopnie: **zgodne z danymi**, **zgodne z badaniami co do kierunku**, **założenie**.
-Powtórzenie pomiaru ruchliwości sondaży: `npm run realizm -- --gier 8 --tygodni 156`.
+Audyt z 26.12.2026, pomiary powtórzone w wersji 1.3.0. Trzy stopnie: **zgodne z danymi**, **zgodne z badaniami co do kierunku**, **założenie**.
+Powtórzenie: `npm run realizm -- --gier 4 --tygodni 312`. Prawdziwe sondaże i sondaże z gry liczy ten sam kod (`engine/node/ruchliwosc.ts`).
+
+## Dane
+- **Polska, 1997-2026:** 2622 badania z ośmiu stron Wikipedii, zebrane w mediany miesięczne (`data/processed/polityka/sondaze_miesieczne.csv`). Miesięcy, w których partie łączyły albo dzieliły listy, miara nie liczy.
+- **Europa, 1990-2023:** wybory w 31 krajach z bazy ParlGov (`upadki_partii.json`). Dla partii od 18% to 438 par kolejnych wyborów, w tym 143 w Europie Środkowej.
+- **Gra 1.3:** 24 gry po 6 lat prowadzone przez komputer, inne niż te, na których dobierano siły.
+
+Cel strojenia to Europa Środkowa, bo tam partie są młodsze i mniej trwałe niż na Zachodzie, tak jak w Polsce.
 
 ## Ruchliwość poparcia
-Odchylenie standardowe zmiany logarytmu poparcia. Rzeczywistość: polskie sondaże 2011-2026 (tabele z Wikipedii, `data/processed/polityka/zmiennosc_sondazy.json`). Gra: 8 gier po 3 lata.
+Odchylenie standardowe zmiany logarytmu poparcia.
 
-| Okres, wielkość partii | Prawdziwe | Gra 1.0 | Gra 1.1 |
+| Okres | Partia | Polska | Gra 1.2 | Gra 1.3 |
+|---|---|---|---|---|
+| 6 miesięcy | poniżej 5% | 0,57 | 0,54 | 0,62 |
+| 6 miesięcy | 5-10% | 0,40 | 0,37 | 0,43 |
+| 6 miesięcy | 10-20% | 0,32 | 0,29 | 0,31 |
+| 6 miesięcy | powyżej 20% | 0,22 | 0,15 | 0,16 |
+| rok | 10-20% | 0,42 | 0,34 | 0,39 |
+| rok | powyżej 20% | 0,30 | 0,19 | 0,21 |
+| 2 lata | 10-20% | 0,64 | 0,42 | 0,53 |
+| 2 lata | powyżej 20% | 0,46 | 0,27 | 0,31 |
+| 4 lata | poniżej 5% | 0,97 | 0,74 | 1,05 |
+| 4 lata | 10-20% | 1,03 | 0,55 | 0,72 |
+| 4 lata | powyżej 20% | 0,65 | 0,40 | 0,47 |
+
+Polska ma tylko jedną historię, z falą upadków z lat 2000-2005. W wyborach w Europie Środkowej odchylenie wynosi 0,71 dla partii 10-20% i 0,60 dla partii powyżej 20%, więc pierwsza grupa już pasuje, a największe partie nadal są trochę za spokojne.
+
+## Upadki
+| Partie od 18%, zmiana w 4 lata | Europa | Europa Środkowa | Gra 1.3 |
 |---|---|---|---|
-| 6 miesięcy, poniżej 5% | 0,64 | ok. 0,28 | 0,55 |
-| 6 miesięcy, 5-10% | 0,37 | ok. 0,19 | 0,40 |
-| 6 miesięcy, 10-20% | 0,33 | ok. 0,16 | 0,25 |
-| 6 miesięcy, powyżej 20% | 0,18 | 0,08 | 0,15 |
-| 12 miesięcy, poniżej 5% | 0,74 | 0,34 | 0,59 |
-| 12 miesięcy, powyżej 20% | 0,24 | 0,10 | 0,18 |
+| Ponad połowę traci partia rządząca | 13% | 26% | 26% |
+| Ponad połowę traci partia opozycyjna | 6% | 13,5% | 14% |
+| Typowa partia rządząca zachowuje | 0,89 | 0,76 | 0,74 |
+| Typowa partia opozycyjna zachowuje | 1,03 | 0,92 | 1,00 |
+| Rozkład (5, 25, 50, 75, 95% partii) | 0,34; 0,76; 0,93; 1,06; 1,33 | 0,23; 0,56; 0,81; 1,08; 1,45 | 0,30; 0,55; 0,89; 1,13; 1,49 |
 
-**Wniosek:** w wersji 1.0 poparcie ruszało się ponad dwa razy za mało. To był największy błąd silnika i powód, dla którego decyzji prawie nie było widać. Partie 10-20% w skali roku nadal są za spokojne (0,26 wobec 0,47).
+- **Tempo:** w Polsce od szczytu do połowy mijało zwykle 31 miesięcy (AWS 31, SLD 31, Samoobrona 19, Nowoczesna 12, PO 87), w grze 38.
+- **Częstość:** w Polsce 7 upadków w 29 lat, czyli 2,4 na dekadę. W grze 1,7. Nie zdarzają się w każdej grze.
+- **Żelazny elektorat.** Z partii, które miały za sobą co najmniej cztery wybory, znikło 15%, a typowej zostało 28% szczytu. Z nowych znikło 83%. Dlatego żelazny elektorat to 35% średniego poparcia z dawnych wyborów, w której wynik sprzed 8 lat waży połowę. Na starcie daje to PiS 11%, KO 9%, Lewicy 3,6%, PSL 2,3%, a KKP i Rozwojowi Plus zero.
 
-**Wybicia** (wzrost co najmniej 1,8 raza w pół roku, do 7% i więcej): w Polsce ok. 0,7 rocznie, w grze 1.0 ok. 0,2, teraz ok. 1,4. To więcej niż w rzeczywistości, w części dlatego, że w grze powstaje więcej nowych partii i rozłamów. Skok powyżej 20% (Nowoczesna, Polska 2050) pozostaje w grze rzadszy.
+## Liczba partii i wybicia
+- **Efektywna liczba partii:** w Polsce średnio 4,0 (2,4-6,2), w grze 1.3 średnio 4,6 (2,9-8,5). Przed poprawką po 5-6 latach dochodziła zwykle do 6-8.
+- **Wybicia** (wzrost co najmniej 1,8 raza w pół roku, do 7% i więcej): jedna mała partia wybija się w Polsce raz na 4,7 roku, w grze raz na 4,5. W grze jest ich razem więcej (1,5 wobec 0,9 rocznie), bo dziś małych partii jest więcej niż średnio od 1997 r.
+- **Niezdecydowani:** w badaniach z lat 2023-2026 zwykle 5-9%, w latach 2005-2007 11-17%. W grze zwykle 9-12%.
+
+## Co wykrył ten pomiar
+Pięciu błędów nie było widać w krótkiej grze:
+1. Scena polityczna rozpadała się z roku na rok na coraz mniejsze partie. Brakowało lęku przed zmarnowanym głosem.
+2. Bunt przeciw klasie politycznej po 4 latach spadał prawie do zera i tam zostawał, bo ludzie porównywali kraj z rokiem 2027.
+3. Zadowolenie grup rosło po każdej ustawie i nie mijało, co podtrzymywało każdy rząd.
+4. Partie komputerowe przez całą grę nie zmieniały programu, choć społeczeństwo zmieniało poglądy.
+5. Trwałe przepływy rosły wszystkim naraz, więc partia założona później startowała z ukrytą stratą.
 
 ## Co się zgadza
 | Mechanizm | Podstawa |
@@ -37,7 +73,9 @@ W badaniach czytano streszczenia, nie pełne teksty.
 ## Co jest założeniem
 | Mechanizm | Ocena |
 |---|---|
-| Siła rozpędu | Dobrana tak, żeby sondaże ruszały się jak prawdziwe. Badania potwierdzają kierunek, nie wielkość |
+| Siła rozpędu, odpływu i rywalizacji | Dobrana tak, żeby zmiany w skali od miesiąca do 4 lat były jak prawdziwe. Dane mówią, ile partie zyskują i tracą, ale nie dowodzą, że dokładnie z tych powodów |
+| Pamięć żelaznego elektoratu (połowa po 8 latach) | Sam okres to założenie; udział 35% policzono przy nim z danych |
+| Przyzwyczajanie się do stanu kraju, korekta programów | Kierunek prawdopodobny, tempo wymyślone |
 | Ocena lidera i wiarygodność | Kierunek oczywisty, siła nieznana. W Polsce lider znaczy pewnie więcej, niż zakłada gra |
 | Media i stosunki z redakcjami | Kierunek prawdopodobny, siła wymyślona. Redakcje są fikcyjne |
 | Skutki wydarzeń, organizacji, afer | Dobrane do balansu |
@@ -45,22 +83,9 @@ W badaniach czytano streszczenia, nie pełne teksty.
 | Praca w Sejmie daje poparcie | **Najpewniej przeszacowane.** W rzeczywistości mało kto śledzi głosowania. Zostaje, bo Sejm ma być treścią gry |
 | Skutki ustaw dla problemów kraju | Szacunki autora, nie ocena skutków regulacji |
 
-## Upadki i wejścia na szczyt (wersja 1.2)
-Wzór: SLD miał 41% w 2001 r. i 11% w 2005 r., a lewica po latach ma około 6%. PO i PiS powstały w 2001 r. i już cztery lata później były dwiema największymi partiami.
-
-Pomiar na 16 grach po 6 lat, prowadzonych tylko przez komputer. Upadek to spadek średniej rocznej z co najmniej 18% poniżej połowy szczytu.
-- Upadek zdarzył się w 8 grach, w 8 nie było żadnego. W jednej grze upadły dwie partie.
-- Do połowy partie spadały od 76 do 196 tygodni po szczycie, zwykle około 2-3 lat.
-- Najniższa średnia roczna po upadku wynosiła 5-17%.
-- Niezdecydowanych było od 3 do 18%, w środku rozkładu około 10%.
-
-W dwóch osobnych grach po 12 lat były 4 upadki, a na 25-26% weszły partie, które startowały z kilku procent.
-
-Ruchliwość sondaży w wersji 1.2 (4 gry po 3 lata) pozostała zbliżona do prawdziwej: w pół roku 0,52 wobec 0,64 dla partii poniżej 5% i 0,14 wobec 0,18 dla partii powyżej 20%. Partie 10-20% nadal są za spokojne w skali roku (0,31 wobec 0,47).
-
-To próba mała i zgodna z życzeniem gracza co do kierunku. Nie jest to częstość wyliczona z historii.
-
 ## Czego brakuje
+- **Nowa partia na szczycie bez gracza.** W Europie w co dziesiątych wyborach zupełnie nowa partia zdobywa od razu ponad 20% (26 na 252, razem z nowymi koalicjami). W grze z 49 nowych partii komputera 6 doszło do 10%, a jedna do 20%. Na szczyt częściej wchodzą małe partie, które już istniały.
+- **Największe partie** nadal ruszają się wolniej niż w Polsce.
 - **Podział elektoratu.** Od wersji 1.2 partia odbiera wyborców głównie podobnym i słabnącym. Nadal nie ma jednak uderzenia w jeden wybrany elektorat, takiego jak Nowoczesna w PO.
 - **Pogłębiona pamięć afer.** Afera w grze gaśnie, w rzeczywistości potrafi wrócić po latach.
 - **Wydarzenia z zewnątrz o skali wojny albo pandemii**, które przestawiają całą scenę.

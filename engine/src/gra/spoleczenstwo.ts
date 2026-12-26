@@ -135,10 +135,15 @@ export function tydzienSpoleczenstwa(w: Swiat, s: StanGry): void {
     gospodarka: ogranicz(3 * (sp.makro['wzrost']! - w.t.swiat.makro['wzrost']!.start) - 2.2 * (sp.makro['inflacja']! - w.t.swiat.makro['inflacja']!.start) - 4 * (sp.makro['bezrobocie']! - w.t.swiat.makro['bezrobocie']!.start), -50, 50),
   };
 
+  // Ludzie porównują kraj z tym, do czego przywykli, a nie z dawną datą: poprawa cieszy, dopóki jest nowa, a stary kłopot powszednieje
+  const ocz = (sp.oczekiwania ??= Object.fromEntries(problemy.map((p) => [p.id, p.start])));
+  for (const p of problemy) ocz[p.id]! += par.oczekiwaniaTempo * (sp.problemy[p.id]!.poziom - ocz[p.id]!);
   const powrot = naTydzien(par.grupaPowrot);
   for (const g of w.t.grupy) {
-    const cel = g.start - problemy.reduce((a, p) => a + (p.grupy[g.id] ?? 0) * (sp.problemy[p.id]!.poziom - p.start), 0) * 0.8;
+    const cel = g.start - problemy.reduce((a, p) => a + (p.grupy[g.id] ?? 0) * (sp.problemy[p.id]!.poziom - ocz[p.id]!), 0) * 0.8 - (ocz[`grupa/${g.id}`] ?? 0);
     sp.grupy[g.id] = ogranicz(cel + (sp.grupy[g.id]! - cel) * powrot + 0.7 * los(`grupa/${g.id}`), 0, 100);
+    // Do przywilejów i do krzywd też się przywyka: wdzięczność za dawną ustawę mija szybciej niż pamięć o stanie kraju
+    ocz[`grupa/${g.id}`] = (ocz[`grupa/${g.id}`] ?? 0) + 2 * par.oczekiwaniaTempo * (sp.grupy[g.id]! - g.start);
   }
 
   // Termostat: im dalej program rządu idzie w jedną stronę, tym więcej osób chce iść w drugą
@@ -152,7 +157,7 @@ export function tydzienSpoleczenstwa(w: Swiat, s: StanGry): void {
   sp.opinie = sp.opinie.map((t, i) => t.map((x, o) => { const t0 = sp.trwale?.[i]?.[o] ?? 0; return t0 + (x - t0) * wygasa + 0.015 * los(`opinia/${i}/${o}`); }));
   sp.typy = sp.typy.map((x) => x * wygasa);
   const srednieNiezadowolenie = w.t.grupy.reduce((a, g) => a + g.start - sp.grupy[g.id]!, 0) / w.t.grupy.length;
-  sp.antysystem = ogranicz(sp.antysystem + 0.02 * (45 + 1.5 * srednieNiezadowolenie + problemy.reduce((a, p) => a + p.bunt * (sp.problemy[p.id]!.poziom - p.start), 0) - sp.antysystem) + 1.1 * los('antysystem'), 0, 100);
+  sp.antysystem = ogranicz(sp.antysystem + 0.02 * (45 + 1.5 * srednieNiezadowolenie + problemy.reduce((a, p) => a + p.bunt * (sp.problemy[p.id]!.poziom - ocz[p.id]!), 0) - sp.antysystem) + 1.1 * los('antysystem'), 0, 100);
   sp.polaryzacja = ogranicz(sp.polaryzacja + 0.02 * (60 - sp.polaryzacja) + 0.8 * los('polaryzacja'), 0, 100);
 }
 function zmianaOpinii(w: Swiat, s: StanGry, o: number, delta: number): void {

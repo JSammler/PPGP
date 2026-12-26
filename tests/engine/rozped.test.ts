@@ -23,7 +23,7 @@ describe('rozpęd', () => {
   test('ta sama passa mocniej porusza małą partię niż dużą', () => {
     const s = gra();
     rozpedPartii(s, 'psl').impet = 50;
-    expect(skutekRozpedu(w, s, 'psl', 0.03)).toBeGreaterThan(1.8 * skutekRozpedu(w, s, 'psl', 0.35));
+    expect(skutekRozpedu(w, s, 'psl', 0.03)).toBeGreaterThan(1.4 * skutekRozpedu(w, s, 'psl', 0.35));
   });
   test('wybicia i mody zdarzają się, ale rzadko, i nie wyróżniają żadnej partii', () => {
     let [boomy, tygodnie] = [0, 0];

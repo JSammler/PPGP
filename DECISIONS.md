@@ -133,3 +133,9 @@
 | 129 | 2026-12-26 | Zła passa zabiera dużej partii mniej, dopóki ma ona zaufanie. Zapaści trafiają głównie w partie, które je zużyły | W pomiarze duża partia traciła ponad połowę poparcia od samej złej prasy |
 | 130 | 2026-12-26 | Poglądy społeczeństwa zmieniają się na stałe, a mody mijają. Opinie wracają do przesuniętego poziomu, nie do początkowego | Pytanie gracza, czy poglądy są stałe. Tempo to ZAŁOŻENIE |
 | 131 | 2026-12-26 | Zapis w wersji 10. Zapisy 8 i 9 wczytują się z pustymi przepływami | Gry zaczęte w 1.0 i 1.1 da się dokończyć |
+| 132 | 2026-12-26 | Upadki, ruchliwość i wybicia stroimy do danych: polskie sondaże 1997-2026 i wybory w Europie Środkowej z ParlGov. Grę i rzeczywistość liczy ten sam kod | Prośba gracza, żeby oprzeć to na danych. Zachód Europy ma starsze i stabilniejsze partie niż Polska |
+| 133 | 2026-12-26 | Żelazny elektorat to 35% średniego poparcia z dawnych wyborów (połowa wagi po 8 latach). Zastępuje decyzję 128 | Policzone na 53 upadkach partii, które startowały wcześniej. Nowe partie po upadku zwykle znikają |
+| 134 | 2026-12-26 | Wyborcy małych partii przechodzą do większych ze strachu przed zmarnowanym głosem. Nie dotyczy to partii dobrze prowadzonych i rosnących | Bez tego efektywna liczba partii rosła z 4,5 do około 7, a w Polsce wynosi średnio 4,0 |
+| 135 | 2026-12-26 | Ludzie przyzwyczajają się do stanu kraju i do przywilejów | Bunt spadał prawie do zera w każdej z 9 sprawdzonych gier, a zadowolenie grup rosło bez końca. Tempo to ZAŁOŻENIE |
+| 136 | 2026-12-26 | Partie komputerowe raz w roku poprawiają program w stronę zmian poglądów. Gracz robi to sam | Partia opozycyjna upadała bez własnej winy, bo stała w miejscu, gdy społeczeństwo się zmieniało |
+| 137 | 2026-12-26 | Część passy zostaje na stałe, a rywal odbiera wyborców głównie partii, która zużyła zaufanie | Skoki wracały do punktu wyjścia, więc zmiany w 1-4 lata były za małe |

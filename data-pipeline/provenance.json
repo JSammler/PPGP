@@ -233,5 +233,20 @@
   "zrodlo": "data-pipeline/ppgp_data/build_historia.py: PKW (wyniki wyborów 2018-2025), en.wikipedia.org (składy list)",
   "status": "ZMIERZONE",
   "uwaga": "Głosy, procenty i mandaty pochodzą z plików PKW. Przypisanie komitetów do partii i składy wspólnych list wpisano ręcznie. W wyborach prezydenckich wynik jest pokazany przy partii, która wystawiła kandydaturę, bez nazwisk."
+ },
+ "polityka/sondaze_miesieczne.csv": {
+  "zrodlo": "Wikipedia (CC BY-SA 4.0), osiem stron z sondażami przed wyborami 2001-2027",
+  "status": "ZMIERZONE",
+  "uwaga": "Mediana z co najmniej dwóch badań w miesiącu, po odjęciu niezdecydowanych i innych. Źródło wtórne. SLD, Zjednoczona Lewica i Lewica to jedna partia, tak samo PO i KO; miesiące zjednoczeń i rozpadów list pomija npm run realizm."
+ },
+ "polityka/upadki_partii.json": {
+  "zrodlo": "ParlGov 2024 (Döring, Manow), CC0; niezdecydowani z Wikipedii",
+  "status": "ZMIERZONE",
+  "uwaga": "Koalicje wyborcze i połączenia partii wyglądają w tych danych jak zniknięcie, więc odsetek partii, które zniknęły, jest zawyżony."
+ },
+ "polityka/zakorzenienie.csv": {
+  "zrodlo": "ParlGov 2024 i PKW (2023)",
+  "status": "OSZACOWANE",
+  "uwaga": "Średnia z wyborów od 2001 r., wynik traci połowę wagi po 8 latach. Głosy Trzeciej Drogi z 2023 r. podzielone po równo między PSL i Polskę 2050. ZAŁOŻENIE: okres 8 lat."
  }
 }

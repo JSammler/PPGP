@@ -80,6 +80,8 @@ Pełna lista pobranych plików z adresami, licencjami i sumami kontrolnymi: `dat
 | BDL P2410, P2414, P2627, P2644: budżety starostw, gmin i 66 miast, 2025 | ✅ jak wyżej |
 | BDL P3824: mieszkania oddane w 2025 r. | ✅ jak wyżej |
 | Sondaże wielu pracowni | ✅ zestawienie z Wikipedii (CC BY-SA), kontrola z oryginałami CBOS |
+| Sondaże 1997-2026 | ✅ osiem stron Wikipedii (CC BY-SA), źródło wtórne; `build_ruchy.py` |
+| Wybory w 31 krajach od 1945 r. | ✅ ParlGov 2024 (Döring, Manow; CC0), kopia na GitHubie `datasets/parlgov` w ustalonej wersji |
 | CHES 2024 | ✅ 7 polskich partii; brak Rozwoju Plus, KKP i Centrum |
 | ESS (poglądy wyborców) | Niepotrzebne: zastąpione badaniem CBOS 43/2025 (12 kwestii, typy wyborców) i exit poll Ipsos |
 | Rada UE (wagi głosów) | ✅ liczone z ludności Eurostatu |

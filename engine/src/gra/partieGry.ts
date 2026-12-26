@@ -108,6 +108,7 @@ export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
   rejestracja(w, s, p);
   smiercLidera(w, s, p);
   obsadzZarzad(s, p);
+  korektaProgramu(w, s, p);
 }
 export const sztabTygodnia = (w: Swiat, p: Partia): number => w.t.parametry.sztabBaza + Math.floor(wielkoscStruktur(p) / 20) + (p.czlonkowie > 10000 ? 1 : 0);
 
@@ -169,6 +170,28 @@ export function zmianaLidera(w: Swiat, s: StanGry, p: Partia, powod: string, zos
   const o = s.nastroje.oceny[p.id]!;
   s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...o, lider: o.lider * 0.2 + (p.lider.cechy.charyzma - 55) / 6 } } };
   zapisz(s, 'partie', `${powod} ${p.nazwa}: na czele staje ${nazwaOsoby(p.lider)}.`, p.id, true);
+}
+
+/**
+ * Program idzie za społeczeństwem: raz w roku partia prowadzona przez komputer dopasowuje się do części zmian poglądów.
+ * Spraw, w których jej zwolennicy są stanowczy, prawie nie rusza. Gracz zmienia program sam.
+ */
+export function korektaProgramu(w: Swiat, s: StanGry, p: Partia): void {
+  if (p.id === s.gracz || (s.tydzien + p.id.length * 7) % 52 || s.wybory.data) return;
+  const linia = w.linia(p.linia);
+  const m = w.model(s);
+  const wlasne = m.dane.pozycje[p.id] ?? m.nowe.find((n) => n.id === p.id)?.pozycje ?? linia.pozycje;
+  const zmiany: string[] = [];
+  const poz = s.nastroje.pozycje[p.id]!.map((x, o) => {
+    const os = w.t.osie.find((y) => y.id === w.t.model.osie[o])!;
+    const przesuniecie = s.spoleczenstwo.opinie.reduce((a, t) => a + t[o]!, 0) / s.spoleczenstwo.opinie.length;
+    const cel = wlasne[o]! + w.t.parametry.korektaProgramu * (linia.stanowcze.includes(os.id) ? 0.3 : 1) * przesuniecie;
+    const krok = ogranicz(cel - x, -0.4, 0.4);
+    if (Math.abs(krok) >= 0.2) zmiany.push(`${os.nazwa.toLowerCase()} (${(krok < 0 ? os.lewy : os.prawy).toLowerCase()})`);
+    return ogranicz(x + krok, 1, 7);
+  });
+  s.nastroje = { ...s.nastroje, pozycje: { ...s.nastroje.pozycje, [p.id]: poz } };
+  if (zmiany.length) zapisz(s, 'partie', `Kongres programowy: ${p.nazwa} idzie za zmianą nastrojów. Nowe akcenty: ${zmiany.join(', ')}.`, p.id);
 }
 
 /** Z fali społecznej może wyrosnąć nowa partia prowadzona przez komputer. */
