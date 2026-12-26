@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Slowniki, Widok } from '../../engine/src/index.ts';
 import { wolaj } from './klient.ts';
-import { Gra, Info, Okno, Znak, type Ekran, type Kontekst, type Odp } from './czesci.tsx';
+import { Oslona, Gra, Info, Okno, Znak, type Ekran, type Kontekst, type Odp } from './czesci.tsx';
 import { dataDluga, dzienTygodnia, ile, DNI, TYGODNIE, zl } from './format.ts';
 import { Start } from './ekrany/Start.tsx';
 import { MenuGry, uzyjUstawien } from './ekrany/MenuGry.tsx';
@@ -43,7 +43,7 @@ export function App() {
   if (blad) return <main className="srodek-ekranu"><h1>Gra się nie uruchomiła</h1><p>{blad}</p></main>;
   if (!sl) return <main className="srodek-ekranu" aria-busy><p>Wczytuję kraj…</p></main>;
   if (!v) return <Start sl={sl} zacznij={ustawV} ustawienia={ustawienia} />;
-  return <Rozgrywka key={v.ziarno} sl={sl} v={v} ustawV={ustawV} ustawienia={ustawienia} />;
+  return <Oslona><Rozgrywka key={v.ziarno} sl={sl} v={v} ustawV={ustawV} ustawienia={ustawienia} /></Oslona>;
 }
 
 function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; ustawV: (v: Widok | null) => void; ustawienia: ReturnType<typeof uzyjUstawien> }) {
@@ -144,7 +144,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   // Najpierw głosowania z tego tygodnia, potem noc wyborcza
   const noc = archiwalny ?? v.wieczory[0];
   if (noc && !sala) return <Gra.Provider value={kontekst}><WieczorOgolny key={noc} id={noc} zamknij={() => { if (archiwalny) ustawArchiwalny(null); else void rob('wieczorObejrzany', { id: noc }).then(() => { ustawDymek(null); idz('wybory'); }); }} /></Gra.Provider>;
-  if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} zamknij={() => ustawSale(null)} koniec={sala.koniec ? () => koniecTury(sala.koniec!) : null} />{dymki}{czlowiek && <OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} />}</Gra.Provider>;
+  if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} zamknij={() => ustawSale(null)} koniec={sala.koniec ? () => koniecTury(sala.koniec!) : null} />{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
   return <Gra.Provider value={kontekst}>
     <a className="pomin" href="#tresc">Przejdź do treści</a>
     <div className="uklad" style={{ ['--moj' as string]: ja.kolor }}>
@@ -166,11 +166,11 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
           <button type="button" className="glowny" onClick={() => zakoncz('tura')} disabled={zajete} title="Klawisz T">{v.dzienna ? 'Następny dzień' : 'Zakończ tydzień'}</button>
         </div>}
       </header>
-      <main id="tresc" ref={main} tabIndex={-1}><Tresc /></main>
+      <main id="tresc" ref={main} tabIndex={-1}><Oslona key={ekran}><Tresc /></Oslona></main>
     </div>
     {dymki}
     {pominiete && <Okno tytul="Na pewno kończysz turę?" zamknij={() => ustawPominiete(false)}><ul>{uwagi.map((u) => <li key={u}>{u}</li>)}</ul><p className="przyciski"><button type="button" onClick={() => ustawPominiete(false)}>Wróć do gry</button><button type="button" className="glowny" onClick={() => zakoncz('tura')}>Zakończ turę</button></p></Okno>}
-    {czlowiek && <OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} />}
+    {czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}
     {menuOkno}
   </Gra.Provider>;
 }

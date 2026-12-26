@@ -1,5 +1,5 @@
 /** Małe wspólne elementy. */
-import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Component, createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Slowniki, Widok, Wskazowka } from '../../engine/src/index.ts';
 import type { Metoda, Argument, Wynik } from '../wspolne/sesja.ts';
 import { wolaj } from './klient.ts';
@@ -34,14 +34,25 @@ export const uzyjStron = (): ((partie: readonly string[]) => number) => { const 
 export function uzyjDanych<M extends Metoda>(m: M, ...d: Argument<M> extends undefined ? [] : [Argument<M>]): Wynik<M> | undefined {
   const { v } = uzyjGry();
   const klucz = JSON.stringify(d);
-  const [x, ustaw] = useState<{ klucz: string; dane: Wynik<M> }>();
+  const [x, ustaw] = useState<{ klucz: string; dane?: Wynik<M>; blad?: Error }>();
   useEffect(() => {
     let aktualne = true;
-    void wolaj(m, ...d).then((dane) => { if (aktualne) ustaw({ klucz, dane }); });
+    wolaj(m, ...d).then((dane) => { if (aktualne) ustaw({ klucz, dane }); }, (e: unknown) => { if (aktualne) ustaw({ klucz, blad: e instanceof Error ? e : new Error(String(e)) }); });
     return () => { aktualne = false; };
     // Argumenty porównujemy po treści
   }, [m, klucz, v]);
+  // Błąd pokazuje osłona ekranu, zamiast wiecznego „Wczytuję…”
+  if (x?.klucz === klucz && x.blad) throw x.blad;
   return x?.klucz === klucz ? x.dane : undefined;
+}
+/** Osłona ekranu: awaria jednego ekranu nie zatrzymuje reszty gry i mówi, co się stało. */
+export class Oslona extends Component<{ children: ReactNode }, { blad: Error | null }> {
+  override state = { blad: null as Error | null };
+  static getDerivedStateFromError(blad: Error): { blad: Error } { return { blad }; }
+  override render(): ReactNode {
+    const { blad } = this.state;
+    return blad ? <><h1>Ten ekran się nie otworzył</h1><p>To błąd gry, a nie Twoja wina. Reszta działa i możesz grać dalej. Treść błędu, którą warto przesłać:</p><p className="powod">{blad.message}</p><button type="button" onClick={() => this.setState({ blad: null })}>Spróbuj ponownie</button></> : this.props.children;
+  }
 }
 export function Czlowiek({ id, nazwa, partia }: { id: string; nazwa: string; partia: string }) {
   const { osoba } = uzyjGry();

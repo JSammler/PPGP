@@ -79,6 +79,9 @@ export function przeszkodaPorozumienia(w: Swiat, s: StanGry, a: string, b: strin
   return weto ? `Na tej liście jest już ${partia(s, weto).nazwa}, a ona nie zgadza się na nowego partnera.` : null;
 }
 
+/** Partie, z którymi gracz ma już wspólną listę. */
+export const naLiscieZ = (s: StanGry, arena: Arena): string[] => porozumienie(s, arena, s.gracz)?.czlonkowie.filter((x) => x !== s.gracz) ?? [];
+
 /** Ilu głosów wspólnej listy spodziewa się każda strona. */
 const waga = (sr: Readonly<Record<string, number>>, kto: readonly string[]): number => kto.reduce((a, x) => a + (sr[x] ?? 0), 0);
 /** Uczciwa część dla strony `b`, w procentach: według sondaży. */
@@ -94,6 +97,8 @@ export function podpisz(w: Swiat, s: StanGry, a: string, b: string, forma: 'koal
   const [ka, kb] = [porozumienie(s, arena, a), porozumienie(s, arena, b)];
   const fair = uczciwaCzesc(w, s, arena, a, b);
   const x = warunki ?? { udzial: fair, jedynki: fair, subwencja: fair, nazwa: '' };
+  // Kto dołącza do gotowej listy, przyjmuje jej formę
+  forma = (ka ?? kb)?.forma ?? forma;
   const strony = [[ka?.czlonkowie ?? [a], ka, (n: number) => 100 - n], [kb?.czlonkowie ?? [b], kb, (n: number) => n]] as const;
   const dziel = (co: 'udzialy' | 'jedynki' | 'subwencja', ile: number): Record<string, number> => Object.fromEntries(strony.flatMap(([kto, k, czesc]) => { const r = k?.[co]; const razem = r ? suma(r) : 1; return kto.map((id): [string, number] => [id, (czesc(ile) / 100) * (r ? r[id]! / razem : 1)]); }));
   const czlonkowie = [...strony[0][0], ...strony[1][0]].sort((p, q) => (sr[q] ?? 0) - (sr[p] ?? 0) || (p < q ? -1 : 1));
@@ -157,6 +162,7 @@ export function rozpocznijRozmowy(w: Swiat, s: StanGry, partner: string, forma: 
   const nie = przeszkodaPorozumienia(w, s, s.gracz, partner, arena);
   if (nie) return { ok: false, powod: nie };
   if (s.rozmowy.some((r) => r.arena === arena && r.partner === partner)) return { ok: false, powod: 'Te rozmowy już trwają.' };
+  forma = porozumienie(s, arena, s.gracz)?.forma ?? porozumienie(s, arena, partner)?.forma ?? forma;
   const p = partia(s, s.gracz);
   const klucz = `negocjacje/${arena}/${partner}`;
   if (s.tydzien - (p.ostatnio[klucz] ?? -99) < 3) return { ok: false, powod: 'Rozmowy niedawno się rozbiły. Wróć do nich za kilka tygodni.' };
@@ -222,7 +228,7 @@ export function odpowiedzNaOferte(w: Swiat, s: StanGry, od: string, arena: Arena
   if (!o) return { ok: false, powod: 'Ta propozycja jest już nieaktualna.' };
   const bez = (): void => { s.oferty = s.oferty.filter((x) => x !== o); };
   const q = partia(s, od);
-  if (co === 'nie') { bez(); q.relacje[s.gracz] = ogranicz((q.relacje[s.gracz] ?? 0) - 5, -100, 100); return { ok: true, opis: `${q.nazwa} szuka partnera gdzie indziej.` }; }
+  if (co === 'nie') { bez(); if (naLiscieZ(s, arena).length) q.ostatnio[`odmowa/${arena}`] = s.tydzien; q.relacje[s.gracz] = ogranicz((q.relacje[s.gracz] ?? 0) - 5, -100, 100); return { ok: true, opis: naLiscieZ(s, arena).length ? `${q.nazwa} nie dołączy do Waszej listy.` : `${q.nazwa} szuka partnera gdzie indziej.` }; }
   const nie = przeszkodaPorozumienia(w, s, s.gracz, od, arena);
   if (nie) return { ok: false, powod: nie };
   if (co === 'tak') { bez(); const k = podpisz(w, s, s.gracz, od, o.forma, arena, o.warunki); return { ok: true, opis: `Umowa podpisana: ${k.nazwa}.` }; }
@@ -268,9 +274,14 @@ export function szukajPartnerow(w: Swiat, s: StanGry, id: string): void {
     if ((sr[id] ?? 0) > (arena === 'samorzad' ? 0.1 : 0.06) || strumien(s.ziarno, `szukaj/${arena}/${s.tydzien}/${id}`).ulamek() > 0.4) continue;
     const kandydaci = grajace(w, s).filter((q) => q.id !== id && przeszkodaPorozumienia(w, s, id, q.id, arena) === null && roznicaPogladow(w, s, id, q.id) < 1.4).sort((a, b) => roznicaPogladow(w, s, id, a.id) - roznicaPogladow(w, s, id, b.id) || (a.id < b.id ? -1 : 1));
     szukanie: for (const q of kandydaci) for (const forma of ['lista', 'koalicja'] as const) {
+      const lista = porozumienie(s, arena, q.id);
+      if (lista && lista.forma !== forma) continue;
       const moja = ocenPropozycje(w, s, id, q.id, forma, id, arena);
       if (!moja.zgoda) continue;
-      if (q.id === s.gracz) {
+      // Do listy, na której jest gracz, nikt nie wejdzie bez jego podpisu, nawet gdy partner już się zgadza
+      if (lista?.czlonkowie.includes(s.gracz) || q.id === s.gracz) {
+        if (q.id !== s.gracz && !ocenPropozycje(w, s, id, q.id, forma, q.id, arena).zgoda) continue;
+        if (lista && s.tydzien - (p.ostatnio[`odmowa/${arena}`] ?? -99) < 40) continue;
         if (s.oferty.some((o) => o.od === id && o.arena === arena) || s.rozmowy.some((r) => r.partner === id && r.arena === arena) || s.tydzien - (p.ostatnio[`oferta/${arena}`] ?? -99) < 5) continue;
         p.ostatnio[`oferta/${arena}`] = s.tydzien;
         // Kto bardziej potrzebuje umowy, ten prosi o mniej
@@ -284,6 +295,6 @@ export function szukajPartnerow(w: Swiat, s: StanGry, id: string): void {
   }
 }
 export function tydzienRozmow(w: Swiat, s: StanGry): void {
-  s.oferty = s.oferty.filter((x) => x.termin > s.tydzien && dniNaListy(w, s, x.arena) > 0);
+  s.oferty = s.oferty.filter((x) => x.termin > s.tydzien && przeszkodaPorozumienia(w, s, s.gracz, x.od, x.arena) === null);
   s.rozmowy = s.rozmowy.filter((r) => r.termin > s.tydzien && dniNaListy(w, s, r.arena) > 0 && partia(s, r.partner).wycofana === undefined);
 }

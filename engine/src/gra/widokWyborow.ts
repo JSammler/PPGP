@@ -3,7 +3,7 @@ import { dodajDni } from '../kalendarz.ts';
 import { ordynacjaTypu } from '../reguly.ts';
 import { dniMiedzy, MAKS_REGIONOW, POZIOMY_GLOWY, wartoscTematu, dataKampanii } from './kampanie.ts';
 import { mozeKandydowac, potrzebnePodpisy, szukajKandydata, zgloszeni } from './glowa.ts';
-import { ARENY, dataAreny, dniNaListy, NAZWY_AREN, ocenPropozycje, porozumienie, progiAreny, przeszkodaPorozumienia, uczciwaCzesc } from './listy.ts';
+import { ARENY, dataAreny, dniNaListy, naLiscieZ, NAZWY_AREN, ocenPropozycje, porozumienie, progiAreny, przeszkodaPorozumienia, uczciwaCzesc } from './listy.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, nazwaOsoby, partia, type RodzajKampanii, type StanGry, type Swiat } from './stan.ts';
 import { KAMPANIE } from './samorzad.ts';
@@ -21,14 +21,17 @@ function kampania(w: Swiat, s: StanGry, r: RodzajKampanii) {
   const listy = r === 'glowa' ? [] : listyAreny(s, r, [...grajace(w, s).map((p) => p.id), ...(r === 'samorzad' ? [w.t.kraj.zbiorcza] : [])]);
   const opis = (id: string): { nazwa: string; kolor: string } => {
     if (r === 'glowa') { const o = szukajKandydata(s, s.glowa.wybory?.kandydaci[id] ?? '')?.o; return { nazwa: o ? `${nazwaOsoby(o)} (${partia(s, id).skrot})` : partia(s, id).skrot, kolor: partia(s, id).kolor }; }
+    // Koalicja z dawnego sondażu mogła się od tamtej pory rozpaść: wtedy zostaje partia, która ją zgłaszała
     const l = listy.find((x) => x.id === id);
-    return { nazwa: id === w.t.kraj.zbiorcza ? 'lokalne' : (l?.skrot ?? partia(s, id).skrot), kolor: l?.kolor ?? partia(s, id).kolor };
+    if (l) return { nazwa: id === w.t.kraj.zbiorcza ? 'lokalne' : l.skrot, kolor: l.kolor };
+    const p = partia(s, id.replace(/^koalicja-/, ''));
+    return { nazwa: p.skrot, kolor: p.kolor };
   };
   const [poziom, poziomy] = r === 'glowa' ? [s.glowa.wybory?.poziom ?? 0, POZIOMY_GLOWY] as const : r === 'samorzad' ? [s.samorzad.kampania, KAMPANIE] as const : [s.unia.kampania, KAMPANIE_PE] as const;
   return {
     poziom, poziomy: poziomy.map((x) => ({ nazwa: x.nazwa, zl: x.zl })), rodzaj: r, data, dni: dniMiedzy(s.data, data), temat: moj?.temat ?? null, regiony: moj?.regiony ?? [], wyjazdy: moj?.wyjazdy ?? {}, tempo: tempo(moj?.impet ?? 0), maksRegionow: MAKS_REGIONOW, dziennik: [...k.dziennik].reverse(),
     tematy: [...w.t.problemy].map((p) => ({ id: p.id, nazwa: p.nazwa, wartosc: zaokr(100 * wartoscTematu(w, s, s.gracz, p.id)), uwaga: Math.round(s.spoleczenstwo.problemy[p.id]!.uwaga) })).sort((a, b) => b.wartosc - a.wartosc),
-    sondaze: k.sondaze.map((x) => ({ data: x.data, wyniki: Object.entries(x.procent).map(([id, procent]) => ({ id, procent, skrot: partia(s, id).skrot, ...opis(id) })).sort((a, b) => b.procent - a.procent) })),
+    sondaze: k.sondaze.map((x) => ({ data: x.data, wyniki: Object.entries(x.procent).map(([id, procent]) => ({ id, procent, skrot: r === 'glowa' ? partia(s, id).skrot : opis(id).nazwa, nasza: id === s.gracz || !!listy.find((l) => l.id === id)?.czlonkowie.includes(s.gracz), ...opis(id) })).sort((a, b) => b.procent - a.procent) })),
     rywale: grajace(w, s).filter((p) => p.id !== s.gracz && k.partie[p.id] && (r !== 'glowa' || s.glowa.wybory?.kandydaci[p.id])).map((p) => ({ id: p.id, skrot: p.skrot, temat: k.partie[p.id]!.temat, regiony: k.partie[p.id]!.regiony })),
   };
 }
@@ -52,7 +55,7 @@ export function widokWyborow(w: Swiat, s: StanGry) {
       const zostalo = dniNaListy(w, s, arena);
       return {
         arena, nazwa: NAZWY_AREN[arena], data: dataAreny(s, arena), zostalo: zostalo === 999 ? null : zostalo, prog: progiAreny(w, s, arena), umowa: moja ?? null, inne: s.porozumienia[arena].filter((k) => k !== moja),
-        rozmowy: s.rozmowy.filter((r) => r.arena === arena).map((r) => ({ ...r, uczciwie: Math.round(uczciwaCzesc(w, s, arena, s.gracz, r.partner)), tygodni: r.termin - s.tydzien })), oferty: s.oferty.filter((o) => o.arena === arena).map((o) => ({ ...o, tygodni: o.termin - s.tydzien, uczciwie: Math.round(uczciwaCzesc(w, s, arena, s.gracz, o.od)) })),
+        rozmowy: s.rozmowy.filter((r) => r.arena === arena).map((r) => ({ ...r, uczciwie: Math.round(uczciwaCzesc(w, s, arena, s.gracz, r.partner)), tygodni: r.termin - s.tydzien })), oferty: s.oferty.filter((o) => o.arena === arena).map((o) => ({ ...o, doListy: naLiscieZ(s, arena), tygodni: o.termin - s.tydzien, uczciwie: Math.round(uczciwaCzesc(w, s, arena, s.gracz, o.od)) })),
         partie: inne.map((p) => ({ id: p.id, sondaz: zaokr(100 * (sr[p.id] ?? 0)), przeszkoda: przeszkodaPorozumienia(w, s, s.gracz, p.id, arena), uczciwie: Math.round(uczciwaCzesc(w, s, arena, s.gracz, p.id)), lista: ocenPropozycje(w, s, s.gracz, p.id, 'lista', s.gracz, arena), koalicja: ocenPropozycje(w, s, s.gracz, p.id, 'koalicja', s.gracz, arena) })).sort((a, b) => Number(a.przeszkoda !== null) - Number(b.przeszkoda !== null) || b.lista.wynik - a.lista.wynik),
       };
     }),

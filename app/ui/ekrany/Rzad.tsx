@@ -101,7 +101,7 @@ function Programy({ wRzadzie }: { wRzadzie: boolean }) {
       {!lista.length && <p>{r.mozliwe.find((m) => /posiedzenie/.test(m.przeszkoda ?? ''))?.przeszkoda ?? 'Teraz nic nie da się przyjąć. Wyłącz filtr, żeby zobaczyć powody.'}</p>}
       <ul className="programy siatka">{lista.map((m) => { const os = sl.osie.find((o) => o.id === m.d.os)!; return <li key={m.id}><b>{m.d.nazwa}</b><p>{m.d.opis}</p><small>{sl.problemy.find((x) => x.id === m.d.problem)?.nazwa} · {koszt(m.d.kosztMld)} · {m.d.tryb === 'ustawa' ? 'wymaga ustawy' : 'rozporządzenie'} <Info nazwa="Kierunek">{os.nazwa}: {m.d.kierunek < 3.5 ? os.lewy.toLowerCase() : m.d.kierunek > 4.5 ? os.prawy.toLowerCase() : 'środek skali'}. Pierwsze skutki ok. {ile(m.d.opoznienie, TYGODNIE)} po wejściu w życie.</Info></small>
         {m.przeciw.length > 0 && <small className="zle">Przeciw: {m.przeciw.map((x) => partia(x)?.skrot).join(', ')}</small>}
-        {wRzadzie && <><button type="button" className="maly" disabled={zajete || m.przeszkoda !== null} onClick={() => void rob('program', { id: m.id })}>{m.d.tryb === 'ustawa' ? 'Wyślij do Sejmu' : 'Przyjmij'}</button>{m.przeszkoda && <span className="powod">{m.przeszkoda}</span>}</>}</li>; })}</ul>
+        {wRzadzie && <><button type="button" className="maly" disabled={zajete || m.przeszkoda !== null} onClick={() => void rob('program', { id: m.id })}>{m.d.tryb === 'ustawa' ? 'Wyślij do Sejmu' : 'Przyjmij'}</button>{m.przeszkoda && <span className="powod">{m.przeszkoda}</span>}{!m.przeszkoda && m.uwaga && <span className="powod">{m.uwaga} Może znów przepaść.</span>}</>}</li>; })}</ul>
     </Karta></>;
 }
 export function Rzad() {

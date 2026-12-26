@@ -6,10 +6,10 @@ import { szukajPartnerow } from './listy.ts';
 import { powolajSledcza } from './kadencja.ts';
 import { mandaty } from './osoby.ts';
 import { dniDoWyborow, faza, najblizszyRywal } from './skutki.ts';
-import { CECHY, grajace, partia, wielkoscStruktur, znajdz, type Partia, type StanGry, type Swiat, type WpisRaportu } from './stan.ts';
+import { CECHY, grajace, partia, wielkoscStruktur, zapisz, znajdz, type Partia, type StanGry, type Swiat, type WpisRaportu } from './stan.ts';
 import type { Akcja } from './tresc.ts';
-import { nieufnoscMinistra, postulatyPartii, programyRzadu, uruchomProgram } from './rzad.ts';
-import { obowiazuje, ocenaDruku, przeszkodaProjektu, szefRzadu, wniesProjekt } from './ustawy.ts';
+import { kosztProgramow, nieufnoscMinistra, postulatyPartii, programyRzadu, uruchomProgram } from './rzad.ts';
+import { budzetProgramow, obowiazuje, ocenaDruku, przeszkodaProjektu, SKALA_KOMPROMISU, szefRzadu, wniesProjekt } from './ustawy.ts';
 
 /** Skłonności stylu: mnożniki zainteresowania działaniem. */
 const STYLE: Record<string, Record<string, number>> = {
@@ -130,9 +130,9 @@ export function ruchParlamentu(w: Swiat, s: StanGry): void {
       const d = znajdz(w.t.programy, x.id, 'program');
       const pr = s.spoleczenstwo.problemy[d.problem]!;
       const o = ocenaDruku(w, s, { rodzaj: 'program', tresc: [x.id], skala: 1, kto, tryb: 'poselski' }, kto).wynik - 3;
-      return [(pr.uwaga * pr.poziom) / 1500 + 0.9 * o + (s.rzad.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.8 : 0) - (zakazaneUmowa(s, x.id, kto).length ? 3 : 0) - Math.max(0, d.kosztMld) / 14 - 0.5 * x.przeciw.length + 1.4 * los.ulamek(), x.id] as const;
+      return [(pr.uwaga * pr.poziom) / 1500 + 0.9 * o + (s.rzad.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.8 : 0) - (zakazaneUmowa(s, x.id, kto).length ? 3 : 0) - Math.max(0, d.kosztMld) / 14 - 0.5 * x.przeciw.length - (d.tryb === 'ustawa' && !s.rzad.udzial[s.glowa.partia] && zdanieGlowy(w, s, x.id, kto, 1) < -0.35 ? 1.2 : 0) + 1.4 * los.ulamek(), x.id] as const;
     }).sort((a, b) => b[0] - a[0])[0];
-    if (wybor && wybor[0] > 0) uruchomProgram(w, s, kto, wybor[1]);
+    if (!kompromis(w, s, szef) && wybor && wybor[0] > 0) uruchomProgram(w, s, kto, wybor[1]);
   }
   if (kampania && dniDoWyborow(s) < 60) return;
   for (const p of grajace(w, s)) {
@@ -155,6 +155,22 @@ export function ruchParlamentu(w: Swiat, s: StanGry): void {
       if (cel) powolajSledcza(w, s, p.id, cel.id, w.t.problemy[u.calkowita(w.t.problemy.length)]!.id);
     }
   }
+}
+const zdanieGlowy = (w: Swiat, s: StanGry, program: string, kto: string, skala: number): number => ocenaDruku(w, s, { rodzaj: 'program', tresc: [program], skala, kto, tryb: 'rzadowy' }, s.glowa.partia).wynik + 0.35;
+/** Po wecie rząd wraca z ustawą tylko raz, w łagodniejszej wersji, i tylko wtedy, gdy głowa państwa ma szansę ją podpisać. */
+function kompromis(w: Swiat, s: StanGry, szef: string): boolean {
+  for (const [klucz, p] of Object.entries(s.parlament.porazki ?? {})) {
+    const [rodzaj, id] = klucz.split('/') as [string, string];
+    if (rodzaj !== 'program' || p.etap !== 'zawetowany' || p.glowa !== s.glowa.id || s.rzad.programy.some((x) => x.id === id)) continue;
+    const n = { rodzaj: 'program' as const, tresc: [id], skala: SKALA_KOMPROMISU, tryb: 'rzadowy' as const };
+    if (zdanieGlowy(w, s, id, szef, SKALA_KOMPROMISU) < -0.2 || kosztProgramow(w, s) + SKALA_KOMPROMISU * znajdz(w.t.programy, id, 'program').kosztMld > budzetProgramow(w, s)) continue;
+    if (Object.keys(s.rzad.udzial).some((q) => ocenaDruku(w, s, { ...n, kto: szef }, q).wynik < 0)) continue;
+    if (!wniesProjekt(w, s, szef, n).ok) continue;
+    s.parlament.wnioski['rm'] = s.tydzien;
+    zapisz(s, 'parlament', `Po wecie rząd wraca z łagodniejszą wersją ustawy „${znajdz(w.t.programy, id, 'program').nazwa}”.`, szef, true);
+    return true;
+  }
+  return false;
 }
 /** Rządzący cofają ustawy poprzedników, które im najbardziej przeszkadzają. */
 function uchylCudze(w: Swiat, s: StanGry, id: string): void {

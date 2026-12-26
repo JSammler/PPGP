@@ -111,7 +111,7 @@ export function noweSprawy(w: Swiat, s: StanGry, chetni: readonly Osoba[]): void
   if (r.ustepuje || faza(s) !== 'przed') return;
   // Posiedzenie rządu: gotowe pomysły zamiast przeglądania całego katalogu
   if (r.udzial[ja] && !niedawno(s, 'karta-rm', szefRzadu(s) === ja ? 4 : 9) && s.sprawy.length < 4) {
-    const pomysly = programyRzadu(w, s, ja).filter((x) => x.przeszkoda === null).map((x) => {
+    const pomysly = programyRzadu(w, s, ja).filter((x) => x.przeszkoda === null && x.uwaga === null).map((x) => {
       const d = znajdz(w.t.programy, x.id, 'program');
       const pr = s.spoleczenstwo.problemy[d.problem]!;
       const umowa = r.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.6 : 0;

@@ -48,7 +48,7 @@ function PanelKampanii({ k, w }: { k: Kampania; w: WidokWyborow }) {
   const [woj, ustawWoj] = useState(sl.wojewodztwa[0]!.id);
   const { rodzaj } = k;
   const ostatni = k.sondaze.at(-1);
-  const linie = ostatni ? ostatni.wyniki.slice(0, 7).map((x) => ({ id: x.id, nazwa: rodzaj === 'glowa' ? x.skrot : x.nazwa, kolor: x.kolor, gruba: x.id === v.gracz, punkty: k.sondaze.map((s) => s.wyniki.find((y) => y.id === x.id)?.procent ?? null) })) : [];
+  const linie = ostatni ? ostatni.wyniki.slice(0, 7).map((x) => ({ id: x.id, nazwa: rodzaj === 'glowa' ? x.skrot : x.nazwa, kolor: x.kolor, gruba: x.nasza, punkty: k.sondaze.map((s) => s.wyniki.find((y) => y.id === x.id)?.procent ?? null) })) : [];
   const przelacz = (id: string): void => void rob('regionyKampanii', { rodzaj, regiony: k.regiony.includes(id) ? k.regiony.filter((x) => x !== id) : [...k.regiony, id] });
   const naTurze = rodzaj !== 'glowa' || w.glowa!.moj !== null;
   return <section aria-label={w.kalendarz.find((x) => x.rodzaj === rodzaj)?.nazwa}>
@@ -92,11 +92,14 @@ function PanelRozmow({ r }: { r: Rozmowy }) {
   </Karta>;
 }
 /** Propozycja innej partii: te same trzy odpowiedzi na Pulpicie i na ekranie wyborów. */
-export function KartaOferty({ o }: { o: { od: string; arena: string; arenaNazwa: string; forma: 'lista' | 'koalicja'; tygodni: number; warunki: { udzial: number; jedynki: number; subwencja: number }; prog: { komitet: number; koalicja: number } } }) {
+export function KartaOferty({ o }: { o: { od: string; doListy: string[]; arena: string; arenaNazwa: string; forma: 'lista' | 'koalicja'; tygodni: number; warunki: { udzial: number; jedynki: number; subwencja: number }; prog: { komitet: number; koalicja: number } } }) {
   const { rob, zajete, idz } = uzyjGry();
-  const p = uzyjPartii()(o.od)!;
+  const partia = uzyjPartii();
+  const p = partia(o.od)!;
+  const partnerzy = o.doListy.map((id) => partia(id)?.skrot).join(', ');
   const odpowiedz = (co: 'tak' | 'nie' | 'negocjuj'): void => void rob('oferta', { od: o.od, arena: o.arena as Arena['arena'], co }).then((x) => { if (x.ok && co === 'negocjuj') idz('wybory'); });
-  return <Karta tytul={`${p.nazwa} proponuje ${o.forma === 'lista' ? 'wspólną listę' : 'koalicję wyborczą'}`} klasa="wydarzenie" dodatek={<span className="termin">{o.arenaNazwa} · {ile(o.tygodni, TYGODNIE)} na odpowiedź</span>}>
+  return <Karta tytul={partnerzy ? `${p.nazwa} chce dołączyć do naszej listy` : `${p.nazwa} proponuje ${o.forma === 'lista' ? 'wspólną listę' : 'koalicję wyborczą'}`} klasa="wydarzenie" dodatek={<span className="termin">{o.arenaNazwa} · {ile(o.tygodni, TYGODNIE)} na odpowiedź</span>}>
+    {partnerzy && <p>Na liście jesteście już z: <b>{partnerzy}</b>. Partnerzy się zgadzają, ale bez Waszego podpisu nikt nie dołączy.</p>}
     <p>{p.nazwa} ma w sondażach {procent(p.sondaz)}. Chce dla siebie {o.warunki.udzial}% miejsc biorących, {o.warunki.jedynki}% pierwszych miejsc i {o.warunki.subwencja}% pieniędzy po wyborach. {o.forma === 'lista' ? `Próg wyniesie ${o.prog.komitet}%.` : `Koalicja zachowuje obie nazwy, a jej próg to ${o.prog.koalicja}%.`}</p>
     <div className="opcje"><button type="button" disabled={zajete} onClick={() => odpowiedz('tak')}><b>Zgadzamy się</b><span>Podpisujemy na tych warunkach.</span></button><button type="button" disabled={zajete} onClick={() => odpowiedz('negocjuj')}><b>Siadamy do rozmów</b><span>Miejsca, jedynki i pieniądze do uzgodnienia.</span></button><button type="button" disabled={zajete} onClick={() => odpowiedz('nie')}><b>Odmawiamy</b><span>Relacje trochę się pogorszą.</span></button></div>
   </Karta>;

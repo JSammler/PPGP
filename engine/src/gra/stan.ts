@@ -110,6 +110,7 @@ export interface Druk {
   /** Co zrobiła głowa państwa i kto nią wtedy był. */
   decyzja?: { data: string; co: 'podpis' | 'weto' | 'trybunal'; kto: string; nazwa: string };
 }
+export interface Porazka { etap: EtapDruku; tydzien: number; glowa: string; kadencja: number; ile: number }
 export * from './stanPanstwa.ts';
 export interface Parlament {
   kadencja: number; od: string; koniec: string;
@@ -123,6 +124,8 @@ export interface Parlament {
   glosowania: Glosowanie[];
   /** Ostatni wniosek danego rodzaju: tydzień. */
   wnioski: Record<string, number>;
+  /** Projekty, które przepadły: pamięć na lata, żeby rząd i kluby nie wracały w kółko z tym samym. */
+  porazki?: Record<string, Porazka>;
   /** Głosowanie nad absolutorium dla rządu, który wykonywał budżet. */
   absolutorium: { rok: number; termin: number; partie: string[] } | null;
 }

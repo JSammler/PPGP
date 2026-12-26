@@ -10,7 +10,7 @@ import { mandaty, wIzbie, type Czlowiek } from './osoby.ts';
 import { hareNiemeyer } from '../podzial.ts';
 import { faza, zmienOcene, zastosuj } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
-import { grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Druk, type Glosowanie, type Izba, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
+import { grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Druk, type Glosowanie, type Izba, type Porazka, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
 import type { Program, Skutek, ZmianaUstroju } from './tresc.ts';
 import { budzetRoku, powodyBudzetu, straconeProby } from './budzet.ts';
 import { skrocKadencje } from './rzad.ts';
@@ -158,6 +158,34 @@ export function wymaganaWiekszosc(w: Swiat, s: StanGry, d: Pick<Druk, 'rodzaj' |
 export const prognozaDruku = (w: Swiat, s: StanGry, d: Druk, izba: Izba = d.etap === 'druga' ? 1 : 0) => prognozaGlosowania(w, s, przygotuj(w, s, d, izba, wymaganaWiekszosc(w, s, d, izba)));
 
 export interface NowyProjekt { rodzaj: Druk['rodzaj']; tresc: string[]; skala?: number; tryb: Druk['tryb']; nowa?: boolean }
+const kluczTresci = (d: Pick<Druk, 'rodzaj' | 'tresc'>): string => `${d.rodzaj}/${[...d.tresc].sort().join()}`;
+function zapamietaj(s: StanGry, d: Druk): void {
+  if (d.budzet) return;
+  const p = (s.parlament.porazki ??= {});
+  const klucz = kluczTresci(d);
+  if (d.etap === 'obowiazuje') {
+    delete p[klucz];
+    // Świeżo uchylona ustawa też nie wraca następnego dnia
+    if (d.rodzaj === 'uchylenie') p[`program/${d.tresc[0]}`] = { etap: 'odrzucony', tydzien: d.termin, glowa: s.glowa.id, kadencja: s.parlament.kadencja, ile: 1 };
+  }
+  else if (d.etap === 'zawetowany' || d.etap === 'odrzucony' || d.etap === 'niekonstytucyjny') p[klucz] = { etap: d.etap, tydzien: d.termin, glowa: d.decyzja?.kto ?? s.glowa.id, kadencja: s.parlament.kadencja, ile: (p[klucz]?.kadencja === s.parlament.kadencja ? p[klucz]!.ile : 0) + 1 };
+}
+export function porazka(s: StanGry, n: Pick<Druk, 'rodzaj' | 'tresc'>): Porazka | undefined {
+  // Zapis sprzed tej pamięci: zostały w nim jeszcze niedawne druki
+  if (!s.parlament.porazki) { s.parlament.porazki = {}; for (const d of s.parlament.druki) if (KONCOWE.has(d.etap)) zapamietaj(s, d); }
+  return s.parlament.porazki[kluczTresci(n)];
+}
+/** Złagodzona wersja, z którą rząd może raz wrócić po wecie. */
+export const SKALA_KOMPROMISU = 0.6;
+/** Czy na powrót z projektem jest za wcześnie, bo nic się nie zmieniło. Komputer się tego trzyma, a gracza tylko ostrzegamy. */
+export function zaWczesnie(s: StanGry, n: Pick<NowyProjekt, 'rodzaj' | 'tresc' | 'skala'>): string | null {
+  const p = porazka(s, n);
+  if (!p || p.kadencja !== s.parlament.kadencja) return null;
+  if (p.etap === 'niekonstytucyjny') return 'Sąd uznał to za niezgodne z konstytucją.';
+  if (p.etap === 'odrzucony') return p.ile < 2 && s.tydzien - p.tydzien >= 52 ? null : 'Ta izba już to odrzuciła.';
+  if (p.glowa !== s.glowa.id || ((n.skala ?? 1) < 1 && p.ile < 2 && s.tydzien - p.tydzien >= 26)) return null;
+  return 'Ta sama głowa państwa już to zawetowała.';
+}
 const LIMIT = { rzadowy: 6, poselski: 2, obywatelski: 1, 'drugiej-izby': 1 } as const;
 export const MIN_NOWA = 6;
 /** null = można złożyć projekt; tekst = dlaczego nie. */
@@ -179,6 +207,7 @@ export function przeszkodaProjektu(w: Swiat, s: StanGry, id: string, n: NowyProj
   if (taki) return `Taki projekt jest już w ${i0.ms} (druk nr ${taki.id}).`;
   const niedawno = s.parlament.druki.find((d) => d.etap === 'odrzucony' && d.rodzaj === n.rodzaj && d.tresc.join() === n.tresc.join() && d.kto === id && s.tydzien - d.termin < 26);
   if (niedawno) return 'Ten projekt niedawno przepadł. Wróć do niego za kilka miesięcy.';
+  if (id !== s.gracz) { const nie = zaWczesnie(s, n); if (nie) return nie; }
   if (n.rodzaj === 'program' || n.rodzaj === 'uchylenie') {
     const dziala = s.rzad.programy.some((p) => p.id === n.tresc[0]);
     if (n.rodzaj === 'program' && dziala) return 'To już obowiązuje.';
@@ -323,7 +352,7 @@ export function prognozaKomisji(w: Swiat, s: StanGry, d: Druk, izba: Izba) {
 }
 /** Przeprowadza najbliższy krok druku od razu, na oczach gracza. */
 export const krokNaZywo = (w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void => krok(w, s, d, o);
-const koniec = (s: StanGry, d: Druk, etap: Druk['etap']): void => { d.etap = etap; d.termin = s.tydzien; };
+const koniec = (s: StanGry, d: Druk, etap: Druk['etap']): void => { d.etap = etap; d.termin = s.tydzien; zapamietaj(s, d); };
 
 function krok(w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void {
   const [i0, i1] = [izbaPl(w, 0), izbaPl(w, 1)];

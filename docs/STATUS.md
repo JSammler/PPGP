@@ -1,6 +1,6 @@
 # Status
 
-**Wersja 1.0.0, wydana 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 0.9.0 działają, starsze nie.
+**Wersja 1.0.1, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 0.9.0 i 1.0.0 działają, starsze nie.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - **Balans i wyniki symulacji: `docs/BALANS.md`**
@@ -63,6 +63,12 @@ python3 -m venv .venv && .venv/bin/pip install -r data-pipeline/requirements.txt
 | Rady powiatów 2018, 2024 | 6244, 6170 | zgodne |
 | Rady 66 miast 2018, 2024 | 1711, 1685 | zgodne poza 1 okręgiem z luką w danych i 2 okręgami z remisem (`docs/DATA_QUALITY.md`) |
 | Prezydenci 66 miast 2018, 2024 | 66, 66 | zgodni |
+
+## Poprawki po zgłoszeniu gracza (1.0.1)
+- Ekran „Wybory” nie otwierał się, gdy w kampanii samorządowej albo europejskiej startowała jakakolwiek koalicja wyborcza.
+- Nowa partia wchodzi na wspólną listę gracza tylko za jego zgodą.
+- Rząd i kluby pamiętają o wetach i przegranych głosowaniach, więc nie składają w kółko tych samych ustaw.
+- Awaria jednego ekranu pokazuje treść błędu zamiast wiecznego „Wczytuję…”.
 
 ## Etap 9 (1.0.0)
 - Partie siedzą na każdej sali od lewicy do prawicy, według swoich poglądów.

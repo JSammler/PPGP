@@ -10,7 +10,7 @@ import { dodajWplyw, faza, zachowajPoparcie, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Glosowanie, type Przydzial, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
-import { budzetProgramow, izbaPl, NEUTRALNE, ocenaDruku, przeszkodaProjektu, spelnij, szefRzadu, wniesProjekt } from './ustawy.ts';
+import { budzetProgramow, izbaPl, NEUTRALNE, ocenaDruku, przeszkodaProjektu, spelnij, szefRzadu, wniesProjekt, zaWczesnie } from './ustawy.ts';
 
 export const kosztProgramow = (w: Swiat, s: StanGry): number => Math.round(10 * s.rzad.programy.reduce((a, p) => a + znajdz(w.t.programy, p.id, 'program').kosztMld * (p.skala ?? 1), 0)) / 10;
 const suma = (x: Readonly<Record<string, number>>): number => Object.values(x).reduce((a, b) => a + b, 0);
@@ -557,7 +557,7 @@ export function odwolajMarszalka(w: Swiat, s: StanGry, id: string, kandydat: str
 // ---------- Rada Ministrów ----------
 
 const ODSTEP = 2;
-export interface MozliwyProgram { id: string; przeszkoda: string | null; przeciw: string[] }
+export interface MozliwyProgram { id: string; przeszkoda: string | null; przeciw: string[]; /** Ustawa już w tej kadencji przepadła i nic się od tamtej pory nie zmieniło. */ uwaga: string | null }
 /** Co Rada Ministrów może teraz przyjąć: rozporządzenie od razu, a ustawę jako projekt rządowy. */
 export function programyRzadu(w: Swiat, s: StanGry, wnioskodawca: string): MozliwyProgram[] {
   const ostatni = s.parlament.wnioski['rm'] ?? -99;
@@ -577,7 +577,7 @@ export function programyRzadu(w: Swiat, s: StanGry, wnioskodawca: string): Mozli
         : przeciw.includes(szef) ? `Szef rządu się nie zgadza (${partia(s, szef).skrot}).`
           : przeciw.reduce((a, id) => a + waga(id), 0) * 2 > razem - waga(wnioskodawca) && wnioskodawca !== szef ? `Koalicjanci się nie zgadzają (${przeciw.map((id) => partia(s, id).skrot).join(', ')}).`
             : d.tryb === 'ustawa' ? przeszkodaProjektu(w, s, wnioskodawca, { rodzaj: 'program', tresc: [d.id], tryb: 'rzadowy' }) : null);
-    return { id: d.id, przeszkoda, przeciw };
+    return { id: d.id, przeszkoda, przeciw, uwaga: d.tryb === 'ustawa' ? zaWczesnie(s, { rodzaj: 'program', tresc: [d.id] }) : null };
   });
 }
 /** Decyzja rządu: rozporządzenie działa od razu, ustawa idzie do parlamentu. */
@@ -619,7 +619,7 @@ export function tydzienRzadu(w: Swiat, s: StanGry): void {
   for (const id of Object.keys(s.rzad.zadowolenie)) {
     if (!s.rzad.udzial[id]) { delete s.rzad.zadowolenie[id]; continue; }
     const relacja = partia(s, id).relacje[szef] ?? 0;
-    const czeka = s.rzad.postulaty.filter((q) => q.partia === id && !q.spelniony).length;
+    const czeka = s.rzad.postulaty.filter((q) => q.partia === id && !q.spelniony && !zaWczesnie(s, { rodzaj: 'program', tresc: [q.program] })).length; // Za weto partner nie wini szefa rządu
     const trwa = s.tydzien - s.rzad.od;
     const cel = 62 + relacja / 4 + s.nastroje.ocenaRzadu / 3 - (trwa > 40 ? 6 * czeka : 0) - 8 * Math.max(0, roznicaPogladow(w, s, id, szef) - 1);
     s.rzad.zadowolenie[id] = ogranicz(s.rzad.zadowolenie[id]! + 0.04 * (cel - s.rzad.zadowolenie[id]!), 0, 100);
