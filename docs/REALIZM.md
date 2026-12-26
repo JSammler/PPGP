@@ -49,12 +49,14 @@ W badaniach czytano streszczenia, nie pełne teksty.
 Wzór: SLD miał 41% w 2001 r. i 11% w 2005 r., a lewica po latach ma około 6%. PO i PiS powstały w 2001 r. i już cztery lata później były dwiema największymi partiami.
 
 Pomiar na 16 grach po 6 lat, prowadzonych tylko przez komputer. Upadek to spadek średniej rocznej z co najmniej 18% poniżej połowy szczytu.
-- Upadek zdarzył się w 9 grach, w 7 nie było żadnego. W żadnej nie było więcej niż jednego.
-- Do połowy partie spadały od 80 do 204 tygodni po szczycie, najczęściej 2-3 lata.
-- Najniższa średnia roczna po upadku wynosiła 6-13%.
+- Upadek zdarzył się w 8 grach, w 8 nie było żadnego. W jednej grze upadły dwie partie.
+- Do połowy partie spadały od 76 do 196 tygodni po szczycie, zwykle około 2-3 lat.
+- Najniższa średnia roczna po upadku wynosiła 5-17%.
 - Niezdecydowanych było od 3 do 18%, w środku rozkładu około 10%.
 
-Po tym pomiarze wzmocniono jeszcze nagrodę za wyraźnie lepsze prowadzenie partii. W dwóch grach po 12 lat było potem 4 upadki, a na 25-26% weszły partie, które startowały z kilku procent.
+W dwóch osobnych grach po 12 lat były 4 upadki, a na 25-26% weszły partie, które startowały z kilku procent.
+
+Ruchliwość sondaży w wersji 1.2 (4 gry po 3 lata) pozostała zbliżona do prawdziwej: w pół roku 0,52 wobec 0,64 dla partii poniżej 5% i 0,14 wobec 0,18 dla partii powyżej 20%. Partie 10-20% nadal są za spokojne w skali roku (0,31 wobec 0,47).
 
 To próba mała i zgodna z życzeniem gracza co do kierunku. Nie jest to częstość wyliczona z historii.
 
