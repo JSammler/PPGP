@@ -1,6 +1,6 @@
 /** Droga do wyborów i sam dzień głosowania: terminy, wspólne listy, pakty, rejestracja, wyniki, pieniądze po wyborach. */
 import { policzPoparcie, type Model } from '../elektorat.ts';
-import { skutkiLacznie, dystrybuanta, type Taktyka } from '../nastroje.ts';
+import { skutkiLacznie, type Taktyka } from '../nastroje.ts';
 import { dniWolneWOknie, dodajDni, niedziela, oknoPrzedterminowe, oknoZwykle } from '../kalendarz.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import { hareNiemeyer } from '../podzial.ts';
@@ -9,10 +9,12 @@ import { ordynacja, regula } from '../reguly.ts';
 import { rejestrujListy, type Zgloszenie } from '../rejestracja.ts';
 import { podzielWOkregach, wiekszosciowo, type Komitet } from '../wybory.ts';
 import { liczbaRegulyPartii, type Odpowiedz } from './akcje.ts';
-import { dniDoWyborow, faza, udzialyPrawdziwe } from './skutki.ts';
+import { mandatyWLiscie, skrotListy } from './listy.ts';
+import { zapiszWynik } from './wyniki.ts';
+import { dniDoWyborow, udzialyPrawdziwe } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { NIE_STARTUJE, nastrojeZeStanu, roznicaPogladow } from './spoleczenstwo.ts';
-import { grajace, ogranicz, partia, wielkoscStruktur, zapisz, type KomitetWyborczy, type Partia, type StanGry, type Swiat, type WynikWyborow } from './stan.ts';
+import { grajace, partia, wielkoscStruktur, zapisz, type KomitetWyborczy, type Partia, type StanGry, type Swiat, type WynikWyborow } from './stan.ts';
 
 /** Zarządzenie wyborów: dzień wolny w oknie wynikającym z końca kadencji, ogłoszony nieco przed ostatecznym terminem. */
 export function kalendarzWyborow(w: Swiat, s: StanGry): void {
@@ -36,108 +38,17 @@ export const terminKampanii = (w: Swiat, s: StanGry, id: 'kampania.komitetDni' |
 /** Ile dni zostało na zgłoszenie komitetów i wspólnych list. */
 export const tydzienKoncaListy = (w: Swiat, s: StanGry): number => (s.wybory.data ? dniDoWyborow(s) - terminKampanii(w, s, 'kampania.komitetDni') : 999);
 
-export interface Ocena { zgoda: boolean; wynik: number; powody: { tekst: string; za: boolean }[] }
-/** Ocena wspólnej listy oczami partii `oczami`. Zna tylko sondaże, dlatego może się pomylić. */
-export function ocenPropozycje(w: Swiat, s: StanGry, a: string, b: string, forma: 'koalicja' | 'lista', oczami: string): Ocena {
-  const sr = srednia(w, s);
-  const { prog } = w.ordynacjaList(s);
-  const inny = oczami === a ? b : a;
-  const [moje, jego] = [sr[oczami] ?? 0, sr[inny] ?? 0];
-  const wejscie = (x: number, p: number): number => dystrybuanta(Math.log(Math.max(x, 1e-3) / p) / 0.2);
-  const samodzielnie = wejscie(moje, prog.komitet / 100);
-  const roznica = roznicaPogladow(w, s, a, b);
-  const razem = (moje + jego) * (1 - 0.05 * roznica);
-  const wspolnie = wejscie(razem, (forma === 'koalicja' ? prog.koalicja : prog.komitet) / 100);
-  const relacja = partia(s, oczami).relacje[inny] ?? 0;
-  const p = partia(s, inny).lider.cechy.negocjacje;
-  const gosc = moje < jego && forma === 'lista';
-  const powody: Ocena['powody'] = [];
-  const dodaj = (x: number, tak: string, nie: string): number => { if (Math.abs(x) > 0.04) powody.push({ tekst: x > 0 ? tak : nie, za: x > 0 }); return x; };
-  const wynik = dodaj(1.6 * (wspolnie - samodzielnie), 'Razem łatwiej przekroczyć próg', 'Samodzielnie szansa na próg jest większa')
-    + dodaj(moje > 0 ? 0.6 * Math.min(0.5, jego / Math.max(moje, 0.01)) - 0.05 : 0, 'Partner wnosi sporo głosów', 'Partner wnosi za mało głosów')
-    + dodaj(0.35 - 0.38 * roznica, 'Programy są podobne', 'Programy za bardzo się różnią')
-    + dodaj(relacja / 120, 'Dobre relacje', 'Złe relacje')
-    + dodaj((p - 55) / 200, 'Przekonujący rozmówca', 'Słaby rozmówca')
-    + (gosc ? dodaj(-0.12, '', 'Utrata własnego szyldu') : 0);
-  return { zgoda: wynik > 0.25, wynik, powody };
-}
-
-export function przeszkodaPorozumienia(w: Swiat, s: StanGry, a: string, b: string): string | null {
-  const [x, y] = [partia(s, a), partia(s, b)];
-  if (faza(s) === 'po') return 'Wybory już się odbyły.';
-  if (a === b || y.wycofana !== undefined || b === w.t.kraj.zbiorcza) return 'Z tym ugrupowaniem nie da się rozmawiać.';
-  if (!x.zarejestrowana || !y.zarejestrowana) return `${!x.zarejestrowana ? x.nazwa : y.nazwa} nie jest jeszcze zarejestrowaną partią.`;
-  if (s.porozumienia.some((k) => k.czlonkowie.includes(a) && k.czlonkowie.includes(b))) return 'Macie już wspólną listę.';
-  const [ka, kb] = [a, b].map((id) => s.porozumienia.find((k) => k.czlonkowie.includes(id)));
-  if (ka && kb) return 'Partia może być tylko w jednym komitecie, a obie strony mają już swój.';
-  if ((ka ?? kb)?.czlonkowie.length === 4) return 'Ta wspólna lista ma już czterech partnerów i więcej nie przyjmie.';
-  if (tydzienKoncaListy(w, s) <= 0) return 'Minął termin zgłaszania komitetów.';
-  return null;
-}
-
-export function podpisz(w: Swiat, s: StanGry, a: string, b: string, forma: 'koalicja' | 'lista'): void {
-  const sr = srednia(w, s);
-  const stare = s.porozumienia.find((k) => k.czlonkowie.includes(a) || k.czlonkowie.includes(b));
-  const czlonkowie = [...new Set([...(stare?.czlonkowie ?? []), a, b])].sort((x, y) => (sr[y] ?? 0) - (sr[x] ?? 0) || (x < y ? -1 : 1));
-  s.porozumienia = [...s.porozumienia.filter((k) => k !== stare), { forma, czlonkowie, gospodarz: czlonkowie[0]!, nazwa: forma === 'lista' ? partia(s, czlonkowie[0]!).nazwa : czlonkowie.map((x) => partia(s, x).skrot).join(' + ') }];
-  s.oferty = s.oferty.filter((o) => !czlonkowie.includes(o.od));
-  zapisz(s, 'partie', `${partia(s, a).nazwa} i ${partia(s, b).nazwa} ${forma === 'lista' ? 'wystartują z jednej listy partyjnej' : 'zawiązują koalicję wyborczą'}.`, a, true);
-}
-
-export function zaproponujListe(w: Swiat, s: StanGry, id: string, partner: string, forma: 'koalicja' | 'lista'): Odpowiedz & { powody?: Ocena['powody'] } {
-  const nie = przeszkodaPorozumienia(w, s, id, partner);
-  if (nie) return { ok: false, powod: nie };
-  const p = partia(s, id);
-  if (p.dni < 1) return { ok: false, powod: 'Negocjacje wymagają jednego dnia lidera.' };
-  const klucz = `negocjacje/${partner}`;
-  if (s.tydzien - (p.ostatnio[klucz] ?? -99) < 3) return { ok: false, powod: 'Odmówili niedawno. Wróć do rozmów za kilka tygodni.' };
-  p.dni -= 1;
-  const o = ocenPropozycje(w, s, id, partner, forma, partner);
-  if (!o.zgoda) { p.ostatnio[klucz] = s.tydzien; return { ok: false, powod: `${partia(s, partner).nazwa} odmawia.`, powody: o.powody }; }
-  podpisz(w, s, id, partner, forma);
-  return { ok: true, opis: `${partia(s, partner).nazwa} się zgadza.`, powody: o.powody };
-}
-/** Odpowiedź gracza na propozycję innej partii. */
-export function odpowiedzNaOferte(w: Swiat, s: StanGry, od: string, przyjmij: boolean): Odpowiedz {
-  const o = s.oferty.find((x) => x.od === od);
-  if (!o) return { ok: false, powod: 'Ta propozycja jest już nieaktualna.' };
-  if (!przyjmij) {
-    s.oferty = s.oferty.filter((x) => x !== o);
-    const q = partia(s, od);
-    q.relacje[s.gracz] = ogranicz((q.relacje[s.gracz] ?? 0) - 5, -100, 100);
-    return { ok: true, opis: `${q.nazwa} szuka partnera gdzie indziej.` };
-  }
-  const nie = przeszkodaPorozumienia(w, s, s.gracz, od);
-  if (nie) return { ok: false, powod: nie };
-  podpisz(w, s, s.gracz, od, o.forma);
-  return { ok: true, opis: `Umowa podpisana: ${partia(s, od).nazwa}.` };
-}
 /** Zgoda gracza na wspólnych kandydatów w okręgach jednomandatowych. */
 export function ustawPakt(s: StanGry, zgoda: boolean): Odpowiedz {
   if (s.wybory.komitety.length) return { ok: false, powod: 'Kandydaci są już zgłoszeni.' };
   s.wybory.pakt = zgoda;
   return { ok: true, opis: zgoda ? 'Partia jest gotowa na wspólnych kandydatów.' : 'Partia wystawi własnych kandydatów wszędzie, gdzie zdoła.' };
 }
-/** Wyjście ze wspólnej listy przed terminem zgłoszenia komitetów. */
-export function zerwij(w: Swiat, s: StanGry, id: string): Odpowiedz {
-  const k = s.porozumienia.find((x) => x.czlonkowie.includes(id));
-  if (!k) return { ok: false, powod: 'Nie macie wspólnej listy.' };
-  if (tydzienKoncaListy(w, s) <= 0) return { ok: false, powod: 'Komitet jest już zgłoszony.' };
-  const reszta = k.czlonkowie.filter((x) => x !== id);
-  s.porozumienia = s.porozumienia.filter((x) => x !== k);
-  if (reszta.length > 1) s.porozumienia.push({ ...k, czlonkowie: reszta, gospodarz: reszta[0]!, nazwa: k.forma === 'lista' ? partia(s, reszta[0]!).nazwa : reszta.map((x) => partia(s, x).skrot).join(' + ') });
-  for (const x of reszta) { const q = partia(s, x); q.relacje[id] = ogranicz((q.relacje[id] ?? 0) - 40, -100, 100); }
-  const o = s.nastroje.oceny[id]!;
-  s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [id]: { ...o, wiarygodnosc: o.wiarygodnosc - 5 } } };
-  zapisz(s, 'partie', `${partia(s, id).nazwa} zrywa umowę o wspólnej liście.`, id, true);
-  return { ok: true, opis: 'Umowa zerwana. Dotychczasowi partnerzy tego nie zapomną.' };
-}
-
 export const komitety = (w: Swiat, s: StanGry): KomitetWyborczy[] => {
-  const zajete = new Set(s.porozumienia.flatMap((k) => k.czlonkowie));
+  const zajete = new Set(s.porozumienia.parlament.flatMap((k) => k.czlonkowie));
   return [
-    ...s.porozumienia.map((k): KomitetWyborczy => ({ id: k.forma === 'lista' ? k.gospodarz : `koalicja-${k.gospodarz}`, nazwa: k.nazwa, rodzaj: k.forma === 'lista' ? 'komitet' : 'koalicja', czlonkowie: k.czlonkowie, kolor: partia(s, k.gospodarz).kolor })),
-    ...s.partie.filter((p) => !zajete.has(p.id) && p.wycofana === undefined).map((p): KomitetWyborczy => ({ id: p.id, nazwa: p.nazwa, rodzaj: 'komitet', czlonkowie: [p.id], kolor: p.kolor })),
+    ...s.porozumienia.parlament.map((k): KomitetWyborczy => ({ id: k.forma === 'lista' ? k.gospodarz : `koalicja-${k.gospodarz}`, nazwa: k.nazwa, skrot: skrotListy(s, k), rodzaj: k.forma === 'lista' ? 'komitet' : 'koalicja', czlonkowie: k.czlonkowie, kolor: partia(s, k.gospodarz).kolor })),
+    ...s.partie.filter((p) => !zajete.has(p.id) && p.wycofana === undefined).map((p): KomitetWyborczy => ({ id: p.id, nazwa: p.nazwa, skrot: p.skrot, rodzaj: 'komitet', czlonkowie: [p.id], kolor: p.kolor })),
   ].filter((k) => k.id !== w.t.kraj.zbiorcza || s.partie.some((p) => p.id === k.id));
 };
 
@@ -178,7 +89,7 @@ export function bloki(w: Swiat, s: StanGry): string[][] {
   const sr = srednia(w, s);
   const wolne = grajace(w, s).filter((p) => p.zarejestrowana && !s.wybory.niezarejestrowane.includes(p.id)).sort((a, b) => (sr[b.id] ?? 0) - (sr[a.id] ?? 0) || (a.id < b.id ? -1 : 1));
   const wynik: string[][] = [];
-  const razem = (a: string, b: string): boolean => s.porozumienia.some((k) => k.czlonkowie.includes(a) && k.czlonkowie.includes(b));
+  const razem = (a: string, b: string): boolean => s.porozumienia.parlament.some((k) => k.czlonkowie.includes(a) && k.czlonkowie.includes(b));
   while (wolne.length) {
     const a = wolne.shift()!;
     const blok = [a.id];
@@ -320,13 +231,13 @@ export function dzienWyborow(w: Swiat, s: StanGry): void {
   for (const k of listy) {
     const x = poKomitecie.get(k.id)!;
     const glosyCzlonkow = k.czlonkowie.map((id) => ({ id, glosy: Math.max(1, suma(id)) }));
-    // Mandaty i subwencję wspólnej listy dzieli umowa: proporcjonalnie do głosów, które wniosła każda partia
-    const podzial = hareNiemeyer(glosyCzlonkow, x.mandaty, { los: strumien(s.ziarno, `wybory/umowa/${s.wybory.data}/${k.id}`), protokol: [] });
-    const razem = glosyCzlonkow.reduce((a, g) => a + g.glosy, 0);
+    // Mandaty i subwencję wspólnej listy dzieli umowa stron
+    const umowa = s.porozumienia.parlament.find((y) => y.czlonkowie.includes(k.czlonkowie[0]!));
+    const podzial = mandatyWLiscie(w, umowa, k.czlonkowie, (id) => glosyCzlonkow.find((g) => g.id === id)!.glosy, x.mandaty, s.ziarno, `wybory/umowa/${s.wybory.data}/${k.id}`);
     const subwencja = subwencjaRoczna(w, s, x.glosy, wynik.glosyWazne, k.rodzaj);
     for (const g of glosyCzlonkow) partie[g.id] = {
       mandaty: podzial.get(g.id) ?? 0, drugaIzba: jednomandatowe.filter((j) => j.zwyciezca === g.id).length,
-      subwencja: Math.round((subwencja * g.glosy) / razem), zwrot: 0, procentSzacowany: (100 * g.glosy) / wynik.glosyWazne,
+      subwencja: Math.round(subwencja * (umowa ? umowa.subwencja[g.id]! : 1)), zwrot: 0, procentSzacowany: (100 * g.glosy) / wynik.glosyWazne,
     };
   }
   const zMandatem = Object.entries(partie).filter(([, x]) => x.mandaty + x.drugaIzba > 0);
@@ -347,6 +258,8 @@ export function dzienWyborow(w: Swiat, s: StanGry): void {
     exitPoll: Object.fromEntries(surowy.map(([id, x]) => [id, x / razemExit])), glosy, kolejnosc,
     okregi: Object.fromEntries([...wynik.okregi].map(([id, x]) => [id, Object.fromEntries(x)])), jednomandatowe, partie,
   };
+  const okregOsoby = listy.map((k) => { const x = poKomitecie.get(k.id)!; return { id: k.id, nazwa: k.nazwa, skrot: k.skrot, czlonkowie: k.czlonkowie, forma: k.rodzaj === 'koalicja' ? 'koalicja' as const : k.czlonkowie.length > 1 ? 'lista' as const : 'komitet' as const, kolor: k.kolor, procent: x.procent, mandaty: x.mandaty, podzial: Object.fromEntries(k.czlonkowie.map((id) => [id, partie[id]!.mandaty])) }; });
+  zapiszWynik(w, s, { rodzaj: 'parlament', tura: null, tytul: 'Wybory parlamentarne', data: s.wybory.data!, frekwencja: (100 * wynik.glosyWazne) / s.wybory.wynik.uprawnieni, listy: okregOsoby, zwyciezca: null, opis: '', jednostki: glosy, dodatkowe: [{ nazwa: ordynacja(w.reguly(s).wybory, w.t.kraj.jednomandatowe, s.data).nazwa, ile: Object.fromEntries(listy.map((k) => [k.id, k.czlonkowie.reduce((a, id) => a + partie[id]!.drugaIzba, 0)])) }] }, false);
   const nazwaCiala = (typ: string): string => ordynacja(w.reguly(s).wybory, typ, s.data).nazwa;
   const pierwszy = [...wynik.komitety].sort((a, b) => b.glosy - a.glosy)[0]!;
   zapisz(s, 'wybory', `Wyniki wyborów (${nazwaCiala(w.t.kraj.listy)}): wygrywa ${listy.find((k) => k.id === pierwszy.id)!.nazwa}, ${pierwszy.procent.toFixed(1).replace('.', ',')}% głosów i ${pierwszy.mandaty} mandatów.`, undefined, true);

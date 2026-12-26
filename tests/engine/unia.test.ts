@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import {
   chetneDelegacje, czyPrzechodzi, doGlosowaniaUE, dodajDni, glosKraju, glosujUE, grajace, grupaPartiiPE, izolowana, kampaniaPE, lokomotywy, naUrzedzieLokalnym, negocjujUE, nowaGra, opiniaPanstwa, osoba, policzPE, policzRade, poslowiePartii,
   praworzadnosc, przebiegTury, przeszkodaProjektu, rozdzielStanowiska, rozstrzygnijSprawe, sciagnij, skladPE, sprawozdanieUE, stanowiskoUE, stanWlasnej, Swiat, szansaRozmowy, szefRzadu, ustepstwoUE, widokAktu, widokUnii, wGrze, wniesProjekt,
-  wspolnaListaPE, wyplatyFunduszy, zalozGrupe, zmienGrupe, udzialyPrawdziwe, type AktUnii, type Glos, type StanGry,
+  wyplatyFunduszy, zalozGrupe, zmienGrupe, udzialyPrawdziwe, type AktUnii, type Glos, type StanGry,
 } from '../../engine/src/index.ts';
 import { wczytajTresc } from '../../engine/node/gra.ts';
 
@@ -188,7 +188,6 @@ describe('Szczyty, komisarz i wybory', () => {
     const kto = s.osoby.find((o) => o.partia === 'ko' && o.izba === 0 && !naUrzedzieLokalnym(s, o.id) && s.rzad.premier !== o.id)!.id;
     expect(lokomotywy(s, kto, true).ok).toBe(true);
     expect(kampaniaPE(s, 2).ok).toBe(true);
-    expect(wspolnaListaPE(w, s, null).ok).toBe(true);
     const miejsca = (y: StanGry): number => [...grajace(w, y)].reduce((a) => a, 0) + y.osoby.filter((o) => o.izba === 0).length + y.partie.filter((p) => p.lider.izba === 0).length;
     const przed = miejsca(s);
     doDaty(s, dodajDni(s.unia.koniec, 1));

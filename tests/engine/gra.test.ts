@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import {
   brakPodpisow, dniDoWyborow, faza, fazaFali, grajace, komitety, limitWydatkow, mapaSondazowa, nowaGra, partia, podpisz, prawdziwePoparcie, profilFali, prognozaGracza, przebiegTury, przesunLudnosc, przeszkodaPorozumienia, srednia,
-  subwencjaRoczna, Swiat, tura, udzialy, uruchomProgram, programyRzadu, widok, wskazowki, wykonaj, zaproponujListe, zdecyduj, zerwij, Tresc, type StanGry,
+  subwencjaRoczna, Swiat, tura, udzialy, uruchomProgram, programyRzadu, widok, wskazowki, wykonaj, rozpocznijRozmowy, zdecyduj, zerwij, Tresc, type StanGry,
 } from '../../engine/src/index.ts';
 import { graj, startNowej, surowaTresc, wczytajTresc } from '../../engine/node/gra.ts';
 
@@ -187,16 +187,16 @@ describe('koalicje i rząd', () => {
     podpisz(w, s, 'psl', 'pl2050', 'koalicja');
     expect(przeszkodaPorozumienia(w, s, 'lewica', 'psl')).toMatch(/obie strony/);
     podpisz(w, s, 'ko', 'lewica', 'lista');
-    expect(s.porozumienia).toHaveLength(2);
+    expect(s.porozumienia.parlament).toHaveLength(2);
     const k = komitety(w, s);
     expect(new Set(k.map((x) => x.id)).size).toBe(k.length);
     expect(k.flatMap((x) => x.czlonkowie).sort()).toEqual(s.partie.map((p) => p.id).sort());
     expect(zerwij(w, s, 'lewica').ok).toBe(true);
-    expect(s.porozumienia.find((x) => x.czlonkowie.includes('ko'))!.czlonkowie).toEqual(['ko', 'razem']);
+    expect(s.porozumienia.parlament.find((x) => x.czlonkowie.includes('ko'))!.czlonkowie).toEqual(['ko', 'razem']);
   });
   test('odmowa ma podane powody, a odległe programowo partie odmawiają', () => {
     const s = stara('razem');
-    const o = zaproponujListe(w, s, 'razem', 'kkp', 'koalicja');
+    const o = rozpocznijRozmowy(w, s, 'kkp', 'koalicja', 'parlament');
     expect(o.ok).toBe(false);
     expect(o.powody!.some((x) => !x.za)).toBe(true);
   });

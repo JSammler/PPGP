@@ -16,6 +16,8 @@ export const Skutek = z.discriminatedUnion('co', [
   z.strictObject({ co: z.enum(['lider', 'wiarygodnosc']), kto: Kto, delta: N }),
   z.strictObject({ co: z.enum(['znajomosc', 'struktury']), kto: z.literal('gracz'), delta: N }),
   z.strictObject({ co: z.literal('kasa'), kto: z.literal('gracz'), zl: N }),
+  /** Nieporządek w finansach partii, 0-100: od niego zależy, czy sprawozdanie zostanie przyjęte. */
+  z.strictObject({ co: z.literal('uchybienia'), kto: z.literal('gracz'), delta: N }),
   z.strictObject({ co: z.literal('czlonkowie'), kto: z.literal('gracz'), procent: N }),
   z.strictObject({ co: z.enum(['rzad', 'antysystem', 'polaryzacja', 'dni']), delta: N }),
   z.strictObject({ co: z.enum(['uwaga', 'problem', 'grupa', 'typ']), id: T, delta: N, opoznienie: N.optional() }),
@@ -106,6 +108,18 @@ export const PunktZarzadu = z.strictObject({
   opcje: z.array(z.strictObject({ tekst: T, opis: T, wynik: T, kto: z.array(z.enum(['zastepca', 'sekretarz', 'skarbnik', 'sztab', 'rzecznik', 'program'])), odwazna: z.boolean().optional(), skutki: z.array(Skutek) })).min(2).max(4),
 });
 export type PunktZarzadu = z.infer<typeof PunktZarzadu>;
+const SkutekKampanii = z.strictObject({ opis: T, /** Zmiana rozpędu kampanii, w logarytmie szans. */ impet: N, skutki: z.array(Skutek) });
+/** Zdarzenie w kampanii prezydenckiej, samorządowej albo europejskiej. {kandydat} to osoba, która firmuje kampanię. */
+export const ZdarzenieKampanii = z.strictObject({
+  id: T, rodzaje: z.array(z.enum(['glowa', 'samorzad', 'unia'])).min(1), tura: z.literal(2).optional(), warunek: z.enum(['kandydat', 'bezKandydata', 'finalista', 'rzadzi', 'opozycja']).optional(), tytul: T, tekst: T, domyslna: N.optional(),
+  opcje: z.array(z.strictObject({ tekst: T, opis: T, cecha: z.enum(['charyzma', 'kompetencje', 'negocjacje', 'medialnosc', 'odpornosc']).optional(), szansa: N, udany: SkutekKampanii, nieudany: SkutekKampanii.optional() })).min(2).max(4),
+});
+export type ZdarzenieKampanii = z.infer<typeof ZdarzenieKampanii>;
+/** Prawdziwe wybory sprzed początku gry. */
+export const WynikHistoryczny = z.strictObject({
+  id: T, rodzaj: z.enum(['parlament', 'glowa', 'samorzad', 'unia']), tura: z.union([z.literal(1), z.literal(2)]).nullable(), tytul: T, data: T, frekwencja: N,
+  listy: z.array(z.strictObject({ id: T, skrot: T, nazwa: T, procent: N, mandaty: N.nullable() })), regiony: z.record(z.string(), z.array(N)), dodatkowe: z.array(z.strictObject({ nazwa: T, ile: z.record(z.string(), N) })),
+});
 /** Zdarzenie między dwiema partiami: {a} zaczyna, {b} odpowiada. */
 const Zakres = z.tuple([N, N]);
 export const Interakcja = z.strictObject({
@@ -177,7 +191,7 @@ export const NAZWY_PARAMETROW = [
   'dniLidera', 'sztabBaza', 'pensjaSztabu', 'kosztStruktury', 'skladka', 'darowiznyTydzien', 'darowiznyAkcja', 'dryfWygasanie', 'uwagaWygasanie', 'grupaPowrot', 'termostat', 'cenaRzadzenia',
   'grupaSila', 'antysystemSila', 'rozpoznawalnoscMin', 'rozpoznawalnoscMax', 'ruchProg', 'karaKoalicji', 'karaRoznicy', 'podpisyAkcja', 'podpisyStruktury', 'rejestracjaTygodnie', 'startNowejKasa',
   'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu', 'frekwencjaBaza', 'frekwencjaPolaryzacja', 'frekwencjaLos',
-  'zakorzenienie', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu',
+  'zakorzenienie', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu', 'progNaturalny', 'umowaMiejsca', 'umowaJedynki', 'frekwencjaGlowa1', 'frekwencjaGlowa2',
 ] as const;
 type Nazwa = (typeof NAZWY_PARAMETROW)[number];
 const ParametryGry = z.looseObject({ uwaga: z.string() }).transform((p, ctx): Record<Nazwa, number> => {
@@ -199,6 +213,17 @@ export const DaneSwiata = z.strictObject({
   podzieloneJednostki: z.record(T, z.record(T, z.record(T, N))), okregJednomandatowy: z.record(T, T), kluby: z.record(T, N),
 });
 
+const TekstSporu = z.strictObject({ id: T, my: T, oni: T });
+/** Trybunał i sądy: skład startowy, nazwy sądów, zarzuty i powody sporów. */
+export const Sady = z.strictObject({
+  trybunal: z.strictObject({
+    zrodlo: T, sedziowie: z.array(z.strictObject({ od: T, kto: T, prezes: T.optional(), spor: T.optional() })), profile: z.array(z.strictObject({ id: T, nazwa: T, opis: T, niezaleznosc: z.tuple([N, N]) })).min(1),
+  }),
+  sady: z.strictObject({ okregowy: T, apelacyjny: T, najwyzszy: T, administracyjny: T, nsa: T, komisja: T }),
+  zarzuty: z.array(z.strictObject({ id: T, nazwa: T, opis: T })).min(1), wyborcze: z.array(TekstSporu).min(1), dobra: z.array(TekstSporu).min(1), administracyjne: z.array(z.strictObject({ id: T, tytul: T, opis: T })).min(1),
+});
+export type Sady = z.infer<typeof Sady>;
+
 export const Tresc = z.strictObject({
   kraj: z.strictObject({
     nazwa: T, start: T, rzad: z.record(T, N), listy: T, jednomandatowe: T, koniecKadencji: T, kadencja: N, zbiorcza: T, ustroj: Ustroj,
@@ -209,7 +234,7 @@ export const Tresc = z.strictObject({
   osie: z.array(z.strictObject({ id: T, nazwa: T, lewy: T, prawy: T })),
   linie: z.array(Linia), partie: z.array(PartiaStartowa), problemy: z.array(Problem), grupy: z.array(Grupa), fale: z.array(Fala), programy: z.array(Program), akcje: z.array(Akcja),
   media: z.array(Medium), wydarzenia: z.array(Wydarzenie), naglowki: Naglowki, nazwy: Nazwy, przeszlosci: z.array(Przeszlosc).min(1),
-  resorty: z.array(Resort), komisje: z.array(Komisja), ustroj: z.array(ZmianaUstroju), zyciorysy: Zyciorysy, plany: z.array(PlanSztabu), zarzad: z.array(PunktZarzadu), interakcje: z.array(Interakcja), debaty: Debaty, wystapienia: Wystapienia, samorzad: TrescSamorzadu, unia: TrescUnii, parametry: ParametryGry,
+  resorty: z.array(Resort), komisje: z.array(Komisja), ustroj: z.array(ZmianaUstroju), zyciorysy: Zyciorysy, plany: z.array(PlanSztabu), zarzad: z.array(PunktZarzadu), kampanie: z.array(ZdarzenieKampanii), sady: Sady, historia: z.array(WynikHistoryczny), interakcje: z.array(Interakcja), debaty: Debaty, wystapienia: Wystapienia, samorzad: TrescSamorzadu, unia: TrescUnii, parametry: ParametryGry,
 }).superRefine((t, ctx) => {
   // Każde odwołanie w treści musi do czegoś prowadzić
   const idki = (x: readonly { id: string }[]): Set<string> => new Set(x.map((y) => y.id));
@@ -223,6 +248,7 @@ export const Tresc = z.strictObject({
   });
   for (const e of t.wydarzenia) { skutki([...e.skutkiNaStart, ...e.brakReakcji.skutki, ...e.opcje.flatMap((o) => o.wyniki.flatMap((w) => w.skutki))], e.id); }
   for (const e of t.zarzad) skutki(e.opcje.flatMap((o) => o.skutki), e.id);
+  for (const e of t.kampanie) skutki(e.opcje.flatMap((o) => [...o.udany.skutki, ...(o.nieudany?.skutki ?? [])]), e.id);
   for (const e of t.interakcje) skutki(e.opcje.flatMap((o) => [...o.skutki, ...o.skutkiA]), e.id);
   for (const d of t.samorzad.dylematy) skutki(d.opcje.flatMap((o) => o.skutki), d.id);
   for (const k of t.samorzad.kierunki) Object.keys(k.problemy).forEach((p) => wymagaj(zbiory.problem.has(p), `${k.id}: nieznany problem ${p}`));
@@ -245,7 +271,7 @@ export const Tresc = z.strictObject({
     Object.keys(p.regiony).forEach((g) => wymagaj(g in t.swiat.wskazniki, `${p.id}: nieznany wskaźnik ${g}`));
     Object.keys(p.osie).forEach((o) => wymagaj(os.has(o), `${p.id}: nieznana oś ${o}`));
   }
-  for (const [nazwa, lista] of Object.entries({ linie: t.linie, problemy: t.problemy, grupy: t.grupy, fale: t.fale, programy: t.programy, ustroj: t.ustroj, resorty: t.resorty, komisje: t.komisje, akcje: t.akcje, media: t.media, wydarzenia: t.wydarzenia, zarzad: t.zarzad, interakcje: t.interakcje, kierunki: t.samorzad.kierunki, dylematy: t.samorzad.dylematy, samorzady: t.samorzad.jednostki, akty: t.unia.akty, szczyty: t.unia.szczyty, panstwa: t.unia.panstwa })) wymagaj(idki(lista).size === lista.length, `${nazwa}: powtórzony identyfikator`);
+  for (const [nazwa, lista] of Object.entries({ linie: t.linie, problemy: t.problemy, grupy: t.grupy, fale: t.fale, programy: t.programy, ustroj: t.ustroj, resorty: t.resorty, komisje: t.komisje, akcje: t.akcje, media: t.media, wydarzenia: t.wydarzenia, zarzad: t.zarzad, kampanie: t.kampanie, interakcje: t.interakcje, kierunki: t.samorzad.kierunki, dylematy: t.samorzad.dylematy, samorzady: t.samorzad.jednostki, akty: t.unia.akty, szczyty: t.unia.szczyty, panstwa: t.unia.panstwa })) wymagaj(idki(lista).size === lista.length, `${nazwa}: powtórzony identyfikator`);
   wymagaj(t.osie.map((o) => o.id).join() === t.model.osie.join(), 'Osie poglądów inne niż w modelu');
   for (const l of t.linie) wymagaj(l.rodzina in t.nazwy.partie && l.pozycje.length === os.size, `${l.id}: brak nazw partii dla rodziny albo zła liczba osi`);
 });

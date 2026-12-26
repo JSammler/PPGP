@@ -2,7 +2,7 @@
 import { dodajDni, dodajMiesiace } from '../kalendarz.ts';
 import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
-import { bladBudzetu, drukBudzetu, NAZWA_DEFICYTU, propozycjaBudzetu, rokGry } from './budzet.ts';
+import { bladBudzetu, drukBudzetu, straconeProby, NAZWA_DEFICYTU, propozycjaBudzetu, rokGry } from './budzet.ts';
 import { glosuj, opisWiekszosci, prognozaGlosowania, wynikTekst, zapiszGlosowanie, type Stanowisko } from './glosowania.ts';
 import { mandaty } from './osoby.ts';
 import { prognozaRzadu, skrocKadencje, wobecRzadu, wotumZaufania, zebranySklad } from './rzad.ts';
@@ -107,7 +107,7 @@ export function widokPosiedzenia(w: Swiat, s: StanGry) {
       prognoza = prognozaGlosowania(w, s, g);
       wymog = opisWiekszosci(g.wiekszosc);
     }
-    const stanowiska = kluby.map((id) => { const o = klub(id); return { partia: id, ile: m[id]!, glos: o.glos, umowa: d?.umowy[id] === 'za', niepewny: Math.abs(o.wynik) < 0.5, powody: powody(o), rozmowa: !!d && id !== ja && o.glos !== 'za' && !d.rozmowy.includes(id) }; });
+    const stanowiska = kluby.map((id) => { const o = klub(id); return { partia: id, ile: m[id]!, glos: o.glos, umowa: !!d?.umowy[id], niepewny: Math.abs(o.wynik) < 0.5, powody: powody(o), rozmowa: !!d && id !== ja && !d.rozmowy.includes(id) }; });
     return {
       ...p, wymog, prognoza, stanowiska, komisjaNazwa: p.komisja ? znajdz(w.t.komisje, p.komisja, 'komisja').nazwa : null, kto: d?.kto ?? s.rzad.proces?.kandydat ?? null, budzet: d?.budzet ?? null,
       debata: glosyKlubow(w, s, stanowiska, `${p.klucz}/${p.faza}`), mowy: s.mowy.filter((x) => x.okazja === 'debata' && x.tydzien === s.tydzien && x.temat === p.tytul.replace(/\.$/, '')),
@@ -131,7 +131,7 @@ export function zlozBudzet(w: Swiat, s: StanGry, b: Omit<Budzet, 'przedlozony' |
   if (blad) return { ok: false, powod: blad };
   const los = strumien(s.ziarno, `budzet/${rok}/${s.tydzien}`);
   // Projekt złożony po terminie parlament rozpatruje szybciej
-  const praca = s.data.slice(5) < '10-10' && s.data.slice(5) > '08-31' ? 9 : 4;
+  const praca = straconeProby(s, rok) ? 1 : s.data.slice(5) < '10-10' && s.data.slice(5) > '08-31' ? 9 : 4;
   const d: Druk = {
     id: ++s.parlament.numerDruku, rodzaj: 'budzet', budzet: { rok, deficyt: b.deficyt, wiecej: [...b.wiecej], mniej: [...b.mniej], przedlozony: s.data }, tresc: [], nazwa: `Ustawa budżetowa na ${rok} r.`, skala: 1, kto: szef, tryb: 'rzadowy',
     etap: 'komisja', od: s.tydzien, termin: s.tydzien + praca + los.calkowita(2), data: s.data, umowy: {}, rozmowy: [], glosowania: [], przebieg: [],
@@ -161,19 +161,22 @@ export function tydzienBudzetu(w: Swiat, s: StanGry): void {
   }
   if (faza(s) === 'po') return;
   const cel = rokBudzetuDoZlozenia(w, s);
-  if (cel !== null && s.tydzien - s.rzad.od >= 2) {
+  // Po odrzuconym projekcie nie ma na co czekać: rząd od razu szykuje następny
+  if (cel !== null && (s.tydzien - s.rzad.od >= 2 || straconeProby(s, cel))) {
     const szef = szefRzadu(s);
     const sklad = Object.keys(s.rzad.udzial).sort((a, b) => s.rzad.udzial[b]! - s.rzad.udzial[a]! || (a < b ? -1 : 1));
     const [m, dzien] = w.ustroj<[number, number]>(s, 'terminy.budzetPrzedlozenie');
     const ostatni = `${cel - 1}-${String(m).padStart(2, '0')}-${String(dzien).padStart(2, '0')}`;
-    const spozniony = dodajDni(s.data, 7) > ostatni;
+    const proba = straconeProby(s, cel) + 1;
+    const prob = w.ustroj<number>(s, 'ustroj.budzetProby');
+    const spozniony = proba > 1 || dodajDni(s.data, 7) > ostatni;
     const klucz = `budzet/${cel}/${s.parlament.druki.filter((d) => d.budzet?.rok === cel).length}/${s.rzad.od}`;
     if (szef === s.gracz && s.parlament.wnioski[klucz] === undefined) {
       s.parlament.wnioski[klucz] = s.tydzien;
       const termin = spozniony ? s.tydzien + 2 : s.tydzien + Math.max(1, Math.floor((Date.parse(ostatni) - Date.parse(s.data)) / 604_800_000));
       dodajSprawe(s, {
-        klucz, typ: 'budzet', tytul: `Budżet na ${cel} r.`, termin, domyslna: String(propozycjaBudzetu(w, s, cel, sklad).deficyt), dane: { rok: cel },
-        tekst: `Minister finansów przynosi trzy wersje projektu. Trzeba go złożyć ${spozniony ? 'jak najszybciej' : `najpóźniej ${ostatni}`}. Bez budżetu w cztery miesiące ${w.t.kraj.ustroj.glowa} może skrócić kadencję.`,
+        klucz, typ: 'budzet', tytul: proba > 1 ? `Budżet na ${cel} r.: próba ${proba} z ${prob}` : `Budżet na ${cel} r.`, termin, domyslna: String(propozycjaBudzetu(w, s, cel, sklad).deficyt), dane: { rok: cel },
+        tekst: `${proba > 1 ? `${izbaPl(w, 0).m} odrzuca poprzedni projekt. ${proba >= prob ? 'To ostatnia próba: jeśli i ten projekt przepadnie, rząd zostanie rozwiązany i odbędą się wybory. ' : ''}` : ''}Minister finansów przynosi trzy wersje projektu. Trzeba go złożyć ${spozniony ? 'jak najszybciej' : `najpóźniej ${ostatni}`}. Bez budżetu w cztery miesiące ${w.t.kraj.ustroj.glowa} może skrócić kadencję.`,
         opcje: [...([-1, 0, 1] as const).map((d) => { const b = propozycjaBudzetu(w, s, cel, sklad, d); const n = (l: readonly string[]): string => l.map((p) => znajdz(w.t.problemy, p, 'problem').nazwa.toLowerCase()).join(', '); return opcjaSprawy(String(d), { '-1': 'Oszczędny', 0: 'Zrównoważony', 1: 'Rozwojowy' }[String(d) as '0']!, `Więcej: ${n(b.wiecej) || 'nic'}. Mniej: ${n(b.mniej) || 'nic'}. ${d > 0 ? 'Dług rośnie szybciej.' : d < 0 ? 'Dług hamuje.' : ''}`); }), opcjaSprawy('sam', 'Sam ułożę priorytety', 'Otwiera się zakładka „Budżet” na ekranie rządu. Jeśli nie zdążysz, projekt złoży minister.')],
       });
     } else if (!s.sprawy.some((x) => x.klucz === klucz) && (szef === s.gracz ? s.tydzien - s.parlament.wnioski[klucz]! >= (spozniony ? 2 : 1) && spozniony : spozniony)) zlozBudzet(w, s, propozycjaBudzetu(w, s, cel, sklad));
@@ -201,7 +204,7 @@ export function widokBudzetu(w: Swiat, s: StanGry) {
   const sklad = Object.keys(s.rzad.udzial).sort((a, b) => s.rzad.udzial[b]! - s.rzad.udzial[a]! || (a < b ? -1 : 1));
   const rok = rokBudzetuDoZlozenia(w, s);
   const druki = s.parlament.druki.filter((d) => d.budzet).map((d) => ({ id: d.id, ...d.budzet!, etap: d.etap, kto: d.kto, nazwaDeficytu: opisBudzetu(d.budzet!.deficyt) })).reverse();
-  return { rok, moge: rok !== null && szefRzadu(s) === s.gracz, propozycja: rok !== null ? propozycjaBudzetu(w, s, rok, sklad) : null, druki, dlug: Math.round(10 * s.spoleczenstwo.makro['dlug']!) / 10, deficyt: Math.round(10 * s.spoleczenstwo.makro['deficyt']!) / 10 };
+  return { rok, proby: { stracone: rok === null ? 0 : straconeProby(s, rok), limit: w.ustroj<number>(s, 'ustroj.budzetProby') }, moge: rok !== null && szefRzadu(s) === s.gracz, propozycja: rok !== null ? propozycjaBudzetu(w, s, rok, sklad) : null, druki, dlug: Math.round(10 * s.spoleczenstwo.makro['dlug']!) / 10, deficyt: Math.round(10 * s.spoleczenstwo.makro['deficyt']!) / 10 };
 }
 export const ocenaBudzetu = (w: Swiat, s: StanGry, b: Omit<Budzet, 'przedlozony'>) => {
   const blad = bladBudzetu(w, b);

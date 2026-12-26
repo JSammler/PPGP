@@ -12,9 +12,12 @@ import { EkranMapy } from './ekrany/EkranMapy.tsx';
 import { Sondaze } from './ekrany/Sondaze.tsx';
 import { Spoleczenstwo } from './ekrany/Spoleczenstwo.tsx';
 import { Partie } from './ekrany/Partie.tsx';
+import { Wybory } from './ekrany/Wybory.tsx';
+import { WieczorOgolny } from './ekrany/WieczorOgolny.tsx';
 import { Ludzie, OknoOsoby } from './ekrany/Ludzie.tsx';
 import { Parlament } from './ekrany/Parlament.tsx';
 import { Ustroj } from './ekrany/Ustroj.tsx';
+import { Sady } from './ekrany/Sady.tsx';
 import { Rzad } from './ekrany/Rzad.tsx';
 import { Samorzad } from './ekrany/Samorzad.tsx';
 import { Unia } from './ekrany/Unia.tsx';
@@ -26,9 +29,9 @@ import { Posiedzenie } from './ekrany/Posiedzenie.tsx';
 
 const EKRANY: readonly [Ekran, string, string][] = [
   ['pulpit', 'Pulpit', '1'], ['dzialania', 'Działania', '2'], ['partia', 'Moja partia', '3'], ['mapa', 'Mapa', '4'], ['sondaze', 'Sondaże', '5'], ['spoleczenstwo', 'Społeczeństwo', '6'],
-  ['partie', 'Partie i rozmowy', '7'], ['parlament', 'Sejm i Senat', 'S'], ['rzad', 'Rząd', '8'], ['samorzad', 'Samorząd', 'W'], ['unia', 'Unia', 'E'], ['ustroj', 'Ustrój', 'U'], ['ludzie', 'Ludzie', 'L'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
+  ['partie', 'Partie i rozmowy', '7'], ['wybory', 'Wybory', 'V'], ['parlament', 'Sejm i Senat', 'S'], ['rzad', 'Rząd', '8'], ['sady', 'Trybunał i sądy', 'J'], ['samorzad', 'Samorząd', 'W'], ['unia', 'Unia', 'E'], ['ustroj', 'Ustrój', 'U'], ['ludzie', 'Ludzie', 'L'], ['media', 'Media', '9'], ['kronika', 'Kronika', '0'], ['pomoc', 'Pomoc', 'H'],
 ];
-const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, parlament: Parlament, rzad: Rzad, samorzad: Samorzad, unia: Unia, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
+const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, wybory: Wybory, parlament: Parlament, rzad: Rzad, sady: Sady, samorzad: Samorzad, unia: Unia, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
 
 export function App() {
   const [sl, ustawSl] = useState<Slowniki | null>(null);
@@ -52,6 +55,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const [wieczor, ustawWieczor] = useState(v.faza === 'po');
   const [czlowiek, ustawCzlowieka] = useState<string | null>(null);
   const [sala, ustawSale] = useState<{ relacje: number[]; koniec: 'tura' | 'przewin' | null } | null>(null);
+  const [archiwalny, ustawArchiwalny] = useState<string | null>(null);
   const { transmisje } = ustawienia[0];
   const blokada = useRef(false);
   const main = useRef<HTMLElement>(null);
@@ -114,7 +118,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const zakoncz = useCallback((m: 'tura' | 'przewin') => { if (uwagi.length && !pominiete) ustawPominiete(true); else if (doSali) { ustawPominiete(false); ustawSale({ relacje: [], koniec: m }); } else koniecTury(m); }, [uwagi, pominiete, koniecTury, doSali]);
 
   useEffect(() => {
-    if (sala) return;
+    if (sala || archiwalny || v.wieczory.length) return;
     const f = (e: KeyboardEvent): void => {
       if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (e.target as HTMLElement).closest('input:not([type=checkbox], [type=radio], [type=range]), select, textarea')) return;
       const x = EKRANY.find(([, , k]) => k === e.key.toUpperCase());
@@ -127,15 +131,18 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
     };
     window.addEventListener('keydown', f);
     return () => window.removeEventListener('keydown', f);
-  }, [idz, zakoncz, v.faza, sala]);
+  }, [idz, zakoncz, v.faza, v.wieczory, archiwalny, sala]);
 
   const ja = v.partie.find((p) => p.id === v.gracz)!;
   const doDecyzji = v.wydarzenia.length + v.oferty.length + v.sprawy.length;
-  const kontekst = useMemo<Kontekst>(() => ({ v, sl, idz, rob, zajete, decyzje, osoba: ustawCzlowieka, naSale }), [v, sl, idz, rob, zajete, decyzje, naSale]);
+  const kontekst = useMemo<Kontekst>(() => ({ v, sl, idz, rob, zajete, decyzje, osoba: ustawCzlowieka, naSale, obejrzyjWieczor: ustawArchiwalny }), [v, sl, idz, rob, zajete, decyzje, naSale]);
   const Tresc = TRESC[ekran];
   const menuOkno = menu && <MenuGry v={v} zamknij={() => ustawMenu(false)} wczytaj={(x) => { ustawV(x); ustawMenu(false); }} wyjdz={() => ustawV(null)} ustawienia={ustawienia} />;
   if (v.faza === 'po' && wieczor) return <Gra.Provider value={kontekst}><Wieczor zamknij={() => ustawWieczor(false)} dalej={dalej} menu={() => ustawMenu(true)} />{menuOkno}</Gra.Provider>;
   const dymki = <div className="dymki" aria-live="polite">{dymek && <div className={`komunikat ${dymek.ok ? '' : 'zly'}`}><div><p>{dymek.tekst}</p>{dymek.powody && <ul>{dymek.powody.map((p) => <li key={p.tekst}>{p.za ? '＋' : '−'} {p.tekst}</li>)}</ul>}</div><button type="button" className="cichy" aria-label="Zamknij komunikat" onClick={() => ustawDymek(null)}>✕</button></div>}</div>;
+  // Najpierw głosowania z tego tygodnia, potem noc wyborcza
+  const noc = archiwalny ?? v.wieczory[0];
+  if (noc && !sala) return <Gra.Provider value={kontekst}><WieczorOgolny key={noc} id={noc} zamknij={() => { if (archiwalny) ustawArchiwalny(null); else void rob('wieczorObejrzany', { id: noc }).then(() => { ustawDymek(null); idz('wybory'); }); }} /></Gra.Provider>;
   if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} zamknij={() => ustawSale(null)} koniec={sala.koniec ? () => koniecTury(sala.koniec!) : null} />{dymki}{czlowiek && <OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} />}</Gra.Provider>;
   return <Gra.Provider value={kontekst}>
     <a className="pomin" href="#tresc">Przejdź do treści</a>
@@ -146,7 +153,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
         <button type="button" className="cichy menu" onClick={() => ustawMenu(true)}>Menu i zapisy <kbd>Esc</kbd></button>
       </nav>
       <header className="gora">
-        <div className="data"><b>{dataDluga(v.data)}</b><small>{v.dzienna ? dzienTygodnia(v.data) : `tydzień ${v.tydzien + 1}`}{v.wybory.dni !== null && v.faza !== 'po' ? ` · do wyborów ${ile(v.wybory.dni, DNI)}` : v.faza === 'po' ? ' · po wyborach' : ` · ${v.kadencja}. kadencja`}</small></div>
+        <div className="data"><b>{dataDluga(v.data)}</b><small>{v.dzienna ? dzienTygodnia(v.data) : `tydzień ${v.tydzien + 1}`}{v.najblizsze[0] && v.najblizsze[0].rodzaj !== 'parlament' ? ` · ${v.najblizsze[0].nazwa.toLowerCase()} za ${ile(v.najblizsze[0].dni, DNI)}` : v.wybory.dni !== null && v.faza !== 'po' ? ` · do wyborów ${ile(v.wybory.dni, DNI)}` : v.faza === 'po' ? ' · po wyborach' : ` · ${v.kadencja}. kadencja`}</small></div>
         <dl className="zasoby">
           <div className={v.moja.kasa < 0 ? 'zle' : ''}><dt>Kasa</dt><dd>{zl(v.moja.kasa)}</dd></div>
           <div><dt>Czas lidera <Info>Dni, które lider może w tej turze przeznaczyć na działania. Niewykorzystane przepadają.</Info></dt><dd>{ile(Math.max(0, v.moja.dni), DNI)}</dd></div>

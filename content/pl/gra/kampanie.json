@@ -1,0 +1,3818 @@
+[
+ {
+  "id": "konwencja",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Konwencja otwierająca kampanię",
+  "tekst": "Hala, światła i trzy tysiące ludzi. {kandydat} ma dwadzieścia minut, żeby pokazać, po co ta kandydatura.",
+  "opcje": [
+   {
+    "tekst": "Wielka hala i transmisja",
+    "opis": "Drogo, ale widać z daleka.",
+    "cecha": "charyzma",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Hala wstaje trzy razy. Wieczorne serwisy pokazują najlepszy fragment.",
+     "impet": 0.04,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -900000
+      },
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.05
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Nagłośnienie siada w połowie przemówienia. Sieć ma używanie.",
+     "impet": -0.015,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -900000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Rynek małego miasta",
+    "opis": "Skromnie i blisko ludzi.",
+    "cecha": "medialnosc",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Zdjęcia z rynku wyglądają naturalnie, a to dziś rzadkość.",
+     "impet": 0.025,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -150000
+      },
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Pada. Na rynku stoi głównie sztab.",
+     "impet": -0.01,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -150000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Rozmowa zamiast przemówienia",
+    "opis": "Kandydat odpowiada na pytania z sali.",
+    "cecha": "kompetencje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Dwie godziny pytań i żadnej ucieczki. Komentatorzy są zaskoczeni.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -200000
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Jedno pytanie o budżet kończy się długim milczeniem.",
+     "impet": -0.02,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -1
+      },
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -200000
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "komitet_honorowy",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Kto podpisze się pod kandydaturą",
+  "tekst": "Sztab układa komitet honorowy. Od nazwisk zależy, do kogo ta kampania mówi.",
+  "opcje": [
+   {
+    "tekst": "Naukowcy i lekarze",
+    "opis": "Powaga i fachowość.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Lista robi wrażenie na wyborcach z dużych miast.",
+     "impet": 0.015,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Sportowcy i artyści",
+    "opis": "Rozgłos zamiast programu.",
+    "cecha": "medialnosc",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Zdjęcia krążą po sieci przez tydzień.",
+     "impet": 0.022,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 3
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Jedna z twarzy szybko tłumaczy, że nie czytała programu.",
+     "impet": -0.012,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zwykli ludzie z całego kraju",
+    "opis": "Kierowca, pielęgniarka, sołtys.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Pomysł prosty, ale zapamiętany.",
+     "impet": 0.014,
+     "skutki": [
+      {
+       "co": "poparcie",
+       "kto": "gracz",
+       "sila": 0.01
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "zwiad_cyfrowy",
+  "rodzaje": [
+   "glowa",
+   "unia"
+  ],
+  "tytul": "Fala fałszywych kont",
+  "tekst": "Analitycy widzą setki nowych kont, które od wczoraj wychwalają jednych kandydatów i wyśmiewają innych. Nie wiadomo, kto za tym stoi.",
+  "opcje": [
+   {
+    "tekst": "Zgłosić służbom i mówić o tym otwarcie",
+    "opis": "Uczciwie, choć część ludzi uzna to za wymówkę.",
+    "cecha": "kompetencje",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Platformy usuwają konta, a temat bezpieczeństwa wyborów wraca do rozmów.",
+     "impet": 0.012,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "uwaga",
+       "id": "bezpieczenstwo_wew",
+       "delta": 5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Komentatorzy pytają, czy to próba zajęcia uwagi czymś innym.",
+     "impet": -0.008,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "bezpieczenstwo_wew",
+       "delta": 3
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zignorować",
+    "opis": "Nie nagłaśniać cudzej roboty.",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Fala opada sama po kilku dniach.",
+     "impet": 0.004,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Fałszywe nagranie dociera do milionów, zanim ktoś je sprostuje.",
+     "impet": -0.025,
+     "skutki": [
+      {
+       "co": "antysystem",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Wspólne oświadczenie wszystkich sztabów",
+    "opis": "Trudne do zorganizowania w środku kampanii.",
+    "cecha": "negocjacje",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Podpisują się prawie wszyscy. Rzadka chwila zgody.",
+     "impet": 0.018,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": -2
+      },
+      {
+       "co": "problem",
+       "id": "zaufanie_panstwa",
+       "delta": -1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Dwa sztaby odmawiają i zaczyna się kłótnia o to, kto pierwszy.",
+     "impet": -0.004,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "debata_tv",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Wielka debata prezydencka",
+  "tekst": "Wszyscy kandydaci w jednym studiu, dziesięć milionów widzów i jedna minuta na odpowiedź.",
+  "opcje": [
+   {
+    "tekst": "Mówić o konkretach",
+    "opis": "Liczby i daty zamiast haseł.",
+    "cecha": "kompetencje",
+    "szansa": 0.58,
+    "udany": {
+     "opis": "Rywale mylą się w liczbach, {kandydat} nie. Sondaż po debacie jest dobry.",
+     "impet": 0.05,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Zabrakło czasu. Zdanie urwane w połowie krąży jako mem.",
+     "impet": -0.03,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zaatakować faworyta",
+    "opis": "Kto uderza w lidera, ten staje obok niego.",
+    "cecha": "charyzma",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Celne pytanie i trzy sekundy ciszy po drugiej stronie. Tę scenę pokażą wszyscy.",
+     "impet": 0.06,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1.5
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Faworyt odbija piłkę jednym zdaniem i zbiera brawa.",
+     "impet": -0.04,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1.5
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -1.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Spokój głowy państwa",
+    "opis": "Bez zaczepek, z uśmiechem.",
+    "cecha": "odpornosc",
+    "szansa": 0.68,
+    "udany": {
+     "opis": "Na tle kłótni wypada to po prostu poważnie.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Następnego dnia nikt nie pamięta tego występu.",
+     "impet": -0.012,
+     "skutki": []
+    }
+   }
+  ],
+  "domyslna": 2
+ },
+ {
+  "id": "majatek",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Pytania o oświadczenie majątkowe",
+  "tekst": "Dziennikarze porównali oświadczenia wszystkich kandydatów. W dokumentach, które złożył Wasz sztab, brakuje jednej działki.",
+  "opcje": [
+   {
+    "tekst": "Przyznać się do pomyłki i poprawić",
+    "opis": "Krótki wstyd zamiast długiego śledztwa.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Sprostowanie wychodzi tego samego dnia. Temat żyje dobę.",
+     "impet": -0.006,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Pokazać wszystkie dokumenty dziennikarzom",
+    "opis": "Ryzykowne, jeśli jest w nich coś jeszcze.",
+    "cecha": "odpornosc",
+    "szansa": 0.72,
+    "udany": {
+     "opis": "Teczka leży na stole przez trzy godziny. Nikt nic nie znajduje.",
+     "impet": 0.02,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Znajdują drugą nieścisłość i sprawa trwa cały tydzień.",
+     "impet": -0.035,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -2
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Oskarżyć media o nagonkę",
+    "opis": "Twardzi zwolennicy to lubią.",
+    "cecha": "charyzma",
+    "szansa": 0.4,
+    "udany": {
+     "opis": "Zwolennicy się mobilizują, a temat przysycha.",
+     "impet": 0.012,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.04
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 1.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Każdy kolejny dzień zaczyna się od pytania o działkę.",
+     "impet": -0.04,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -2
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 1.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "malzonek",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Rodzina w kampanii",
+  "tekst": "Tygodnik proponuje okładkę: {kandydat} z bliskimi, w domu, bez garnituru. Rodzina ma mieszane uczucia.",
+  "opcje": [
+   {
+    "tekst": "Zgodzić się na jedną sesję",
+    "opis": "Ocieplenie wizerunku.",
+    "cecha": "medialnosc",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Ciepłe zdjęcia i spokojna rozmowa. Listy od czytelników są życzliwe.",
+     "impet": 0.024,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Zdjęcia wyglądają na ustawione co do centymetra.",
+     "impet": -0.01,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Chronić prywatność",
+    "opis": "Rodzina nie kandyduje.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Część wyborców szanuje tę granicę.",
+     "impet": 0.006,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zaprosić całą rodzinę na trasę",
+    "opis": "Wszystko albo nic.",
+    "cecha": "charyzma",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Najmłodszy uczestnik kampanii podbija sieć.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 3
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Zmęczenie widać na każdym nagraniu.",
+     "impet": -0.018,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "zagranica_wizyta",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Zaproszenie z zagranicy",
+  "tekst": "Przywódca ważnego sojusznika proponuje krótkie spotkanie. Zdjęcie byłoby bezcenne, ale rywale zapytają, czyim kandydatem jest {kandydat}.",
+  "opcje": [
+   {
+    "tekst": "Lecieć",
+    "opis": "Obraz osoby gotowej do urzędu.",
+    "cecha": "negocjacje",
+    "szansa": 0.62,
+    "udany": {
+     "opis": "Uścisk dłoni i wspólny komunikat. Wygląda to jak prezydentura na próbę.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "obronnosc",
+       "delta": 4
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Gospodarz myli nazwisko gościa. Nagranie żyje własnym życiem.",
+     "impet": -0.025,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Podziękować i zostać w kraju",
+    "opis": "Kampania toczy się tutaj.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Dzień w dwóch miastach zamiast na lotnisku.",
+     "impet": 0.008,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zaproponować rozmowę po wyborach",
+    "opis": "Uprzejmie i bez ryzyka.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Obie strony są zadowolone, choć nikt o tym nie napisze.",
+     "impet": 0.002,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "weta_obietnica",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Czego nie podpiszesz?",
+  "tekst": "W studiu pada pytanie, na które każdy kandydat musi odpowiedzieć: których ustaw prezydent nigdy nie podpisze.",
+  "opcje": [
+   {
+    "tekst": "Podać jasną listę",
+    "opis": "Swoi będą zachwyceni, reszta się zapamięta.",
+    "cecha": "charyzma",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Wyraźna deklaracja porządkuje kampanię.",
+     "impet": 0.026,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.05
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Lista jest długa i robi się z niej karykatura.",
+     "impet": -0.015,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "„Każdą ustawę przeczytam”",
+    "opis": "Odpowiedź państwowca.",
+    "cecha": "kompetencje",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Brzmi rozsądnie i trudno się do tego przyczepić.",
+     "impet": 0.018,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Prowadzący pyta cztery razy. Cztery razy pada to samo zdanie.",
+     "impet": -0.015,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zadać to samo pytanie rywalom",
+    "opis": "Ucieczka do przodu.",
+    "cecha": "odpornosc",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Rywal traci spokój pierwszy.",
+     "impet": 0.022,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Widzowie zauważają unik.",
+     "impet": -0.015,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -0.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "trasa_autobus",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Autobus staje w szczerym polu",
+  "tekst": "Autobus kampanijny psuje się czterdzieści kilometrów od miasta, w którym czekają ludzie. Kamera jest włączona.",
+  "opcje": [
+   {
+    "tekst": "Złapać stopa",
+    "opis": "Albo legenda, albo wstyd.",
+    "cecha": "charyzma",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Zatrzymuje się pan z przyczepą ziemniaków. To najlepszy materiał tej kampanii.",
+     "impet": 0.035,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 3
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Czterdzieści minut machania na pustej drodze, na żywo.",
+     "impet": -0.015,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Połączyć się z rynkiem przez telefon",
+    "opis": "Przeprosić i porozmawiać na odległość.",
+    "cecha": "medialnosc",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Telefon przy mikrofonie i dużo śmiechu.",
+     "impet": 0.014,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Zasięg znika po minucie.",
+     "impet": -0.012,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Odwołać spotkanie",
+    "opis": "Zdrowie i bezpieczeństwo.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Ludzie rozchodzą się do domów.",
+     "impet": -0.008,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "kandydat_niezalezny",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Kandydat bez partii rośnie",
+  "tekst": "Osoba znana z sieci zbiera tłumy i mówi, że wszystkie partie są takie same. Zabiera głosy każdemu po trochu.",
+  "opcje": [
+   {
+    "tekst": "Potraktować poważnie i zaprosić do rozmowy",
+    "opis": "Słuchać, na co ludzie są źli.",
+    "cecha": "negocjacje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Rozmowa jest uprzejma. Część niezadowolonych słucha też Was.",
+     "impet": 0.02,
+     "skutki": [
+      {
+       "co": "antysystem",
+       "delta": -1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Gość opowiada przez godzinę, że zaproszenie to dowód strachu.",
+     "impet": -0.015,
+     "skutki": [
+      {
+       "co": "antysystem",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Pokazać puste miejsca w programie",
+    "opis": "Pytać o liczby.",
+    "cecha": "kompetencje",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Po trzecim pytaniu o budżet zapada cisza.",
+     "impet": 0.022,
+     "skutki": [
+      {
+       "co": "antysystem",
+       "delta": -0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Wygląda to jak lekcja z góry.",
+     "impet": -0.018,
+     "skutki": [
+      {
+       "co": "antysystem",
+       "delta": 1.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Nie zauważać",
+    "opis": "Moda minie.",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Mija po trzech tygodniach.",
+     "impet": 0.004,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Nie mija.",
+     "impet": -0.018,
+     "skutki": [
+      {
+       "co": "antysystem",
+       "delta": 1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "orędzie_urzedujacy",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "kandydat",
+  "tytul": "Urzędująca głowa państwa zabiera głos",
+  "tekst": "Trwa kampania, a z pałacu płynie orędzie, w którym trudno nie usłyszeć poparcia dla jednego z kandydatów.",
+  "opcje": [
+   {
+    "tekst": "Wezwać do bezstronności",
+    "opis": "Uprzejmie, z powołaniem na powagę urzędu.",
+    "cecha": "odpornosc",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Komentatorzy przyznają rację.",
+     "impet": 0.014,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Wychodzi z tego dwudniowa kłótnia o jedno zdanie.",
+     "impet": -0.006,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Odpowiedzieć własnym orędziem w sieci",
+    "opis": "Szybko i z humorem.",
+    "cecha": "medialnosc",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Nagranie ma więcej wyświetleń niż oryginał.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Żart nie śmieszy, a scenografia przypomina szkolny teatr.",
+     "impet": -0.02,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Robić swoje",
+    "opis": "Nie wszystko wymaga komentarza.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Sztab nie traci dnia.",
+     "impet": 0.004,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "bez_kandydata_glos",
+  "rodzaje": [
+   "glowa"
+  ],
+  "warunek": "bezKandydata",
+  "tytul": "Wasi wyborcy pytają, co robić",
+  "tekst": "Partia nie ma własnego kandydata, a w skrzynce zbierają się setki pytań. Ktoś w końcu to opisze.",
+  "opcje": [
+   {
+    "tekst": "Rozesłać pytania programowe do wszystkich sztabów",
+    "opis": "Odpowiedzi opublikujecie obok siebie.",
+    "cecha": "kompetencje",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Zestawienie staje się najczęściej cytowanym materiałem tygodnia.",
+     "impet": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.5
+      },
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Odpowiada tylko jeden sztab.",
+     "impet": 0,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zorganizować własną debatę kandydatów",
+    "opis": "Gospodarz, nie uczestnik.",
+    "cecha": "negocjacje",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Przyjeżdża pięcioro kandydatów. Wasze logo stoi za każdym z nich.",
+     "impet": 0,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 4
+      },
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Przyjeżdża dwoje, w tym jedno pomyliło miasta.",
+     "impet": 0,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -0.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zająć się pracą w parlamencie",
+    "opis": "Kampania się skończy, ustawy zostaną.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Mało kto to zauważa, ale praca idzie.",
+     "impet": 0,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ii_debata",
+  "rodzaje": [
+   "glowa"
+  ],
+  "tura": 2,
+  "warunek": "finalista",
+  "tytul": "Debata przed drugą turą",
+  "tekst": "Dwa pulpity, dwoje kandydatów i kraj podzielony na pół. To najważniejsze dziewięćdziesiąt minut tej kampanii.",
+  "opcje": [
+   {
+    "tekst": "Mówić do wyborców, którzy odpadli",
+    "opis": "Szukać głosów w środku.",
+    "cecha": "negocjacje",
+    "szansa": 0.62,
+    "udany": {
+     "opis": "Trzy razy pada „rozumiem tych, którzy głosowali inaczej”. Działa.",
+     "impet": 0.06,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": -1.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Rywal pyta, w co właściwie {kandydat} wierzy.",
+     "impet": -0.035,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zmobilizować swoich",
+    "opis": "Kto pójdzie do urn, ten wygra.",
+    "cecha": "charyzma",
+    "szansa": 0.58,
+    "udany": {
+     "opis": "Ostatnie minuty porywają zwolenników.",
+     "impet": 0.055,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.08
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Swoi klaszczą, wahający się przełączają kanał.",
+     "impet": -0.035,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 2
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Czekać na błąd rywala",
+    "opis": "Nerwy ze stali.",
+    "cecha": "odpornosc",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Błąd przychodzi w siedemdziesiątej minucie.",
+     "impet": 0.05,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Rywal się nie myli.",
+     "impet": -0.03,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "ii_ostatni_tydzien",
+  "rodzaje": [
+   "glowa"
+  ],
+  "tura": 2,
+  "warunek": "finalista",
+  "tytul": "Ostatni tydzień",
+  "tekst": "Zostało kilka dni, dwa autobusy i jedna mapa. Gdzie jechać?",
+  "opcje": [
+   {
+    "tekst": "Tam, gdzie wygraliśmy",
+    "opis": "Podnieść frekwencję u siebie.",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Na rynkach tłumy, jakich nie było od lat.",
+     "impet": 0.035,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.06
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Przekonani i tak przyszliby głosować.",
+     "impet": 0.004,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Do miast rywala",
+    "opis": "Odważnie, na obcym terenie.",
+    "cecha": "charyzma",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Obcy rynek słucha. Kilka osób bije brawo i to one trafiają do serwisów.",
+     "impet": 0.05,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": -1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Gwizdy zagłuszają pierwsze zdanie.",
+     "impet": -0.03,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Do małych miejscowości, gdzie nikt nie był",
+    "opis": "Dziesięć przystanków dziennie.",
+    "cecha": "odpornosc",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Lokalne gazety piszą o tym na pierwszych stronach.",
+     "impet": 0.035,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Na szóstym przystanku kończy się głos.",
+     "impet": -0.012,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "ii_nagranie",
+  "rodzaje": [
+   "glowa"
+  ],
+  "tura": 2,
+  "warunek": "finalista",
+  "tytul": "Nagranie w ostatniej chwili",
+  "tekst": "Na dwa dni przed ciszą do Waszego sztabu trafia nagranie rywala z zamkniętego spotkania. Autentyczności nikt nie potwierdził.",
+  "opcje": [
+   {
+    "tekst": "Nie używać i powiedzieć o tym publicznie",
+    "opis": "Zasady są ważniejsze.",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Gest zostaje zauważony. Rywal dziękuje przez zęby.",
+     "impet": 0.022,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 2.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Nagranie i tak wypływa, a Wy tracicie dzień na tłumaczenie.",
+     "impet": -0.012,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Przekazać dziennikarzom do sprawdzenia",
+    "opis": "Niech ocenią zawodowcy.",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Redakcja potwierdza część rozmowy i publikuje ją z kontekstem.",
+     "impet": 0.028,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Redakcja pisze o tym, kto przyniósł nagranie.",
+     "impet": -0.03,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -2
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zniszczyć i zapomnieć",
+    "opis": "Nie było tematu.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Kampania kończy się tak, jak się toczyła.",
+     "impet": 0.002,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "ii_kingmaker",
+  "rodzaje": [
+   "glowa"
+  ],
+  "tura": 2,
+  "tytul": "Telefony nie milkną",
+  "tekst": "Pierwsza tura za nami, a Wasi wyborcy mogą przesądzić o wyniku. Dziennikarze stoją pod biurem.",
+  "opcje": [
+   {
+    "tekst": "Przedstawić warunki obu stronom",
+    "opis": "Pięć punktów na jednej kartce.",
+    "cecha": "negocjacje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Obaj finaliści odpowiadają na piśmie. Rzadko kiedy program małej partii jest tak czytany.",
+     "impet": 0,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 4
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Finaliści udają, że kartki nie widzieli.",
+     "impet": 0,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Skrytykować obu",
+    "opis": "Nikt nas nie kupi.",
+    "cecha": "charyzma",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Trafiacie w nastrój ludzi zmęczonych tym wyborem.",
+     "impet": 0,
+     "skutki": [
+      {
+       "co": "poparcie",
+       "kto": "gracz",
+       "sila": 0.02
+      },
+      {
+       "co": "antysystem",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Brzmi to jak żal po przegranej.",
+     "impet": 0,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -0.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Wezwać do udziału w głosowaniu",
+    "opis": "Bez wskazywania nikogo.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Krótkie, uczciwe wystąpienie.",
+     "impet": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      },
+      {
+       "co": "polaryzacja",
+       "delta": -0.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "billboardy_dziury",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Nowy asfalt na miesiąc przed głosowaniem",
+  "tekst": "W trzydziestu miastach naraz ruszyły remonty ulic. Mieszkańcy nie są pewni, czy to zbieg okoliczności.",
+  "opcje": [
+   {
+    "tekst": "Pokazać mapę remontów i daty wyborów",
+    "opis": "Jedna grafika, dużo śmiechu.",
+    "cecha": "medialnosc",
+    "szansa": 0.62,
+    "udany": {
+     "opis": "Grafikę udostępniają nawet burmistrzowie.",
+     "impet": 0.028,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Na mapie są też Wasze miasta.",
+     "impet": -0.022,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zaproponować stały plan remontów z głosowaniem mieszkańców",
+    "opis": "Nudne, ale ważne.",
+    "cecha": "kompetencje",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Kilka miast przejmuje pomysł jeszcze przed wyborami.",
+     "impet": 0.02,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "transport",
+       "delta": 3
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Nikt nie doczytał do końca.",
+     "impet": 0,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Przecinać wstęgi razem z innymi",
+    "opis": "Zdjęcie to zdjęcie.",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Zdjęć jest dużo i wszystkie słoneczne.",
+     "impet": 0.012,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Internauta liczy: jedna droga, cztery otwarcia.",
+     "impet": -0.018,
+     "skutki": [
+      {
+       "co": "antysystem",
+       "delta": 0.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "listy_konflikt",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Awantura o jedynki na listach",
+  "tekst": "W trzech województwach działacze nie chcą zaakceptować kolejności na listach. Jeden z zarządów grozi, że nie zarejestruje niczego.",
+  "opcje": [
+   {
+    "tekst": "Oddać decyzję regionom",
+    "opis": "Będzie po ichniemu.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Spokój wraca w dwa dni, choć nie wszystkie nazwiska da się obronić.",
+     "impet": -0.004,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Pojechać i rozmawiać do skutku",
+    "opis": "Długa noc w Rzeszowie, Kielcach i Olsztynie.",
+    "cecha": "negocjacje",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Nad ranem lista jest podpisana, a skłóceni piją kawę przy jednym stole.",
+     "impet": 0.022,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Dwóch działaczy zakłada własny komitet.",
+     "impet": -0.022,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Rozwiązać zbuntowany zarząd",
+    "opis": "Partia to nie klub dyskusyjny.",
+    "cecha": "odpornosc",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Reszta kraju rozumie sygnał.",
+     "impet": 0.008,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Zbuntowani zabierają bazę kontaktów i lokalne radio.",
+     "impet": -0.03,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": -2.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "szpital_powiatowy",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Szpital powiatowy zamyka oddział",
+  "tekst": "Dyrekcja szpitala zawiesza porodówkę. Do najbliższej jest teraz siedemdziesiąt kilometrów, a do wyborów kilka tygodni.",
+  "opcje": [
+   {
+    "tekst": "Plan ratunkowy z podpisami trzech powiatów",
+    "opis": "Wspólny szpital zamiast trzech słabych.",
+    "cecha": "negocjacje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Starostowie podpisują list intencyjny przed kamerami.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "zdrowie",
+       "delta": 5
+      },
+      {
+       "co": "problem",
+       "id": "zdrowie",
+       "delta": -0.6
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Każdy powiat chce, żeby szpital był u niego.",
+     "impet": -0.012,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "zdrowie",
+       "delta": 4
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Stanąć z mieszkańcami pod szpitalem",
+    "opis": "Najpierw być, potem liczyć.",
+    "cecha": "charyzma",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Protest pokazują wszystkie stacje.",
+     "impet": 0.028,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "zdrowie",
+       "delta": 6
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Ktoś z tłumu pyta, gdzie byliście rok temu.",
+     "impet": -0.018,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "zdrowie",
+       "delta": 5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Powiedzieć prawdę o kosztach",
+    "opis": "Oddział bez lekarzy jest niebezpieczny.",
+    "cecha": "kompetencje",
+    "szansa": 0.45,
+    "udany": {
+     "opis": "Rzeczowa rozmowa z położnymi zmienia ton całej dyskusji.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Zostaje jedno zdanie wyrwane z całości.",
+     "impet": -0.035,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "zdrowie",
+       "delta": 4
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "komitet_lokalny",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Popularny komitet lokalny szuka partnera",
+  "tekst": "Ruch mieszkańców ma w kilku miastach lepsze notowania niż wszystkie partie razem. Szyldów partyjnych się boi.",
+  "opcje": [
+   {
+    "tekst": "Poprzeć ich bez szyldu",
+    "opis": "Wasi ludzie na ich listach.",
+    "cecha": "negocjacje",
+    "szansa": 0.68,
+    "udany": {
+     "opis": "Wspólne plakaty bez logo. Mieszkańcy wiedzą swoje.",
+     "impet": 0.018,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Lokalna gazeta pisze o koniu trojańskim.",
+     "impet": -0.014,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zaproponować im miejsca pod Waszym szyldem",
+    "opis": "Wszystko albo nic.",
+    "cecha": "charyzma",
+    "szansa": 0.4,
+    "udany": {
+     "opis": "Trzy znane nazwiska przechodzą do Was.",
+     "impet": 0.035,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Odmawiają głośno, na konferencji.",
+     "impet": -0.02,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Konkurować",
+    "opis": "To jednak rywale.",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Wyborcy doceniają jasny wybór.",
+     "impet": 0.008,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "W dwóch miastach nie zostaje Wam nic.",
+     "impet": -0.016,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "spadochroniarz",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Spadochroniarz na liście",
+  "tekst": "Do rady miasta kandyduje u Was osoba, która mieszka w nim od trzech miesięcy. Dziennikarz pyta ją o nazwę rzeki.",
+  "opcje": [
+   {
+    "tekst": "Zdjąć z listy",
+    "opis": "Szybko i bez dyskusji.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Temat gaśnie przed weekendem.",
+     "impet": -0.004,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Bronić: liczą się umiejętności",
+    "opis": "Doświadczenie z innych miast też jest coś warte.",
+    "cecha": "kompetencje",
+    "szansa": 0.45,
+    "udany": {
+     "opis": "Rzeczowa rozmowa o wodociągach zamyka temat.",
+     "impet": 0.018,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Rzeka zostaje bohaterem kampanii.",
+     "impet": -0.028,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Obrócić w żart",
+    "opis": "Wycieczka nad rzekę z kamerą.",
+    "cecha": "medialnosc",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Nagranie z kajaka zdobywa miasto.",
+     "impet": 0.028,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Kajak się wywraca. Dosłownie.",
+     "impet": -0.014,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "budzet_obywatelski",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Mieszkańcy chcą decydować",
+  "tekst": "Do Was zgłaszają się autorzy projektów, które przepadły w budżetach obywatelskich. Są źli i dobrze zorganizowani.",
+  "opcje": [
+   {
+    "tekst": "Wpisać ich projekty do programu",
+    "opis": "Każdy z nich ma stu znajomych.",
+    "szansa": 0.75,
+    "udany": {
+     "opis": "Program pęcznieje, ale na spotkania przychodzą nowi ludzie.",
+     "impet": 0.022,
+     "skutki": [
+      {
+       "co": "czlonkowie",
+       "kto": "gracz",
+       "procent": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Rywal sumuje koszty i pokazuje wynik na planszy.",
+     "impet": -0.012,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zaprosić na listy",
+    "opis": "Zamiast obiecywać, dać miejsce.",
+    "cecha": "negocjacje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Kilkunastu społeczników startuje z ostatnich miejsc i ciągnie całe listy.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Starzy działacze czują się pominięci.",
+     "impet": -0.008,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Obiecać więcej pieniędzy na takie budżety",
+    "opis": "Prosto i ogólnie.",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Brzmi dobrze i nikt nie pyta skąd.",
+     "impet": 0.012,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Pytają skąd.",
+     "impet": -0.01,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -0.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "obwodnica",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Obwodnica, która dzieli powiat",
+  "tekst": "Jedna wieś dostanie ciszę, druga ekrany akustyczne. Obie mają prawo głosu.",
+  "opcje": [
+   {
+    "tekst": "Poprzeć wariant ekspertów",
+    "opis": "Najkrótszy i najtańszy.",
+    "cecha": "kompetencje",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Rzeczowe argumenty przekonują radnych, a trochę też mieszkańców.",
+     "impet": 0.02,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "transport",
+       "delta": 4
+      },
+      {
+       "co": "problem",
+       "id": "transport",
+       "delta": -0.4
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Druga wieś wiesza Wasz plakat do góry nogami.",
+     "impet": -0.018,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "transport",
+       "delta": 3
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zorganizować głosowanie mieszkańców",
+    "opis": "Niech zdecydują sami.",
+    "cecha": "negocjacje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Frekwencja jest wyższa niż w wyborach.",
+     "impet": 0.024,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "problem",
+       "id": "zaufanie_panstwa",
+       "delta": -0.4
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Wynik: remis z dokładnością do jednego głosu.",
+     "impet": -0.004,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Obiecać obu stronom, że będzie dobrze",
+    "opis": "Aż do dnia wyborów.",
+    "cecha": "medialnosc",
+    "szansa": 0.4,
+    "udany": {
+     "opis": "Nikt nie porównał nagrań.",
+     "impet": 0.016,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Ktoś porównał nagrania.",
+     "impet": -0.03,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -2
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ulotki_przeciwnika",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Zrywane plakaty",
+  "tekst": "W kilku miastach znikają Wasze plakaty, a na ich miejscu wiszą cudze. Młodzi wolontariusze chcą się odwdzięczyć tym samym.",
+  "opcje": [
+   {
+    "tekst": "Zakazać odwetu i zgłosić sprawę",
+    "opis": "Straż miejska i spokój.",
+    "cecha": "odpornosc",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Monitoring pokazuje sprawców. Rywal przeprasza.",
+     "impet": 0.018,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Sprawa ciągnie się do dnia po wyborach.",
+     "impet": -0.004,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zrobić z tego akcję w sieci",
+    "opis": "„Tu wisiał nasz plakat”.",
+    "cecha": "medialnosc",
+    "szansa": 0.62,
+    "udany": {
+     "opis": "Puste słupy robią większe wrażenie niż plakaty.",
+     "impet": 0.026,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Okazuje się, że jeden zdjął wiatr.",
+     "impet": -0.01,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Rozwiesić dwa razy więcej",
+    "opis": "Papier jest tani.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Miasto jest oklejone. Mieszkańcy wzdychają.",
+     "impet": 0.006,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -250000
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "smieci_ceny",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Opłaty za śmieci w górę",
+  "tekst": "Tuż przed wyborami mieszkańcy dostają pisma o nowych stawkach. Pytają o to na każdym spotkaniu.",
+  "opcje": [
+   {
+    "tekst": "Pokazać, jak obniżyć koszty w związku powiatów",
+    "opis": "Wspólny przetarg zamiast dziesięciu małych.",
+    "cecha": "kompetencje",
+    "szansa": 0.62,
+    "udany": {
+     "opis": "Przykład z jednego powiatu przekonuje resztę.",
+     "impet": 0.024,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "ceny",
+       "delta": 3
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Wykres jest zbyt skomplikowany na ulotkę.",
+     "impet": -0.004,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Obwinić rząd",
+    "opis": "Przepisy przyszły z góry.",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Pasuje do tego, co ludzie i tak myślą.",
+     "impet": 0.014,
+     "skutki": [
+      {
+       "co": "rzad",
+       "delta": -1.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Ktoś przypomina, kto głosował za tymi przepisami.",
+     "impet": -0.02,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Obiecać zamrożenie stawek",
+    "opis": "Popularne i kosztowne.",
+    "cecha": "charyzma",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Brawa na każdej sali.",
+     "impet": 0.026,
+     "skutki": [
+      {
+       "co": "problem",
+       "id": "finanse",
+       "delta": 0.3,
+       "opoznienie": 8
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Prezydent miasta pyta, z czego zapłaci za wywóz.",
+     "impet": -0.02,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "debaty_lokalne",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Sto debat w stu miastach",
+  "tekst": "Lokalne redakcje zapraszają na debaty w tym samym tygodniu. Ludzi i czasu wystarczy na część.",
+  "opcje": [
+   {
+    "tekst": "Wysłać lokalnych kandydatów z porządnym przygotowaniem",
+    "opis": "Dwudniowe szkolenie.",
+    "cecha": "kompetencje",
+    "szansa": 0.66,
+    "udany": {
+     "opis": "W większości miast Wasi ludzie wypadają solidnie.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -200000
+      },
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Szkolenie było dobre, ale trema lepsza.",
+     "impet": -0.006,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -200000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Lider bierze na siebie dziesięć największych",
+    "opis": "Ogólnopolska twarz w lokalnej sprawie.",
+    "cecha": "charyzma",
+    "szansa": 0.52,
+    "udany": {
+     "opis": "Sale pękają w szwach.",
+     "impet": 0.032,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Pada pytanie o konkretną ulicę. Zapada cisza.",
+     "impet": -0.022,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Odpuścić",
+    "opis": "Są ważniejsze sprawy.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Puste krzesła z Waszym logo stoją w kilkudziesięciu salach.",
+     "impet": -0.018,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "kobiety_listy",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Kto prowadzi listy?",
+  "tekst": "Organizacje społeczne policzyły, kto otwiera listy poszczególnych partii. U Was na pierwszych miejscach dominują ludzie z zarządu.",
+  "opcje": [
+   {
+    "tekst": "Przebudować połowę list",
+    "opis": "Nowe twarze kosztem starych.",
+    "cecha": "negocjacje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Nowe nazwiska okazują się znane tam, gdzie trzeba.",
+     "impet": 0.028,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": -0.5
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Odsunięci działacze przestają rozwozić ulotki.",
+     "impet": -0.015,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": -1.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zostawić, liczą się wyniki",
+    "opis": "Doświadczenie wygrywa.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Raport żyje jeden dzień.",
+     "impet": -0.005,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zmienić kolejność w kilku miastach",
+    "opis": "Kompromis.",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Wystarcza na dobry nagłówek.",
+     "impet": 0.01,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Organizacje piszą o listku figowym.",
+     "impet": -0.008,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "komunikacja_powiat",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tytul": "Ostatni autobus odjechał",
+  "tekst": "W wielu powiatach w weekend nie kursuje ani jedna linia. Film z pustego przystanku obiega kraj.",
+  "opcje": [
+   {
+    "tekst": "Obiecać autobus w każdej miejscowości",
+    "opis": "Hasło proste jak przystanek.",
+    "cecha": "charyzma",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "To zdanie powtarzają wszyscy.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "transport",
+       "delta": 6
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Ktoś liczy kierowców, których nie ma.",
+     "impet": -0.012,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "transport",
+       "delta": 5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Pokazać działający związek powiatowy",
+    "opis": "Dowód zamiast obietnicy.",
+    "cecha": "kompetencje",
+    "szansa": 0.66,
+    "udany": {
+     "opis": "Dziennikarze jadą sprawdzić. Autobus przyjeżdża punktualnie.",
+     "impet": 0.028,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "uwaga",
+       "id": "transport",
+       "delta": 4
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Autobus się spóźnia.",
+     "impet": -0.014,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Przejechać kraj samymi autobusami",
+    "opis": "Tydzień z rozkładem jazdy.",
+    "cecha": "odpornosc",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Relacja z trasy ma swoich fanów.",
+     "impet": 0.034,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      },
+      {
+       "co": "uwaga",
+       "id": "transport",
+       "delta": 4
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Trzeciego dnia trzeba dzwonić po samochód.",
+     "impet": -0.02,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "wizyta_premiera_miasto",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "warunek": "opozycja",
+  "tytul": "Rząd rozdaje czeki",
+  "tekst": "Ministrowie jeżdżą po kraju z kartonowymi czekami na drogi i świetlice. Większość trafia tam, gdzie rządzą swoi.",
+  "opcje": [
+   {
+    "tekst": "Policzyć i opublikować",
+    "opis": "Tabela: kto ile dostał.",
+    "cecha": "kompetencje",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Tabela trafia do wszystkich redakcji.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "rzad",
+       "delta": -2
+      },
+      {
+       "co": "problem",
+       "id": "zaufanie_panstwa",
+       "delta": 0.3
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Rząd pokazuje własną tabelę. Nikt już nic nie rozumie.",
+     "impet": 0.002,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Stanąć obok z małym, prawdziwym czekiem",
+    "opis": "Happening przed ratuszem.",
+    "cecha": "charyzma",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Zdjęcie dwóch czeków wygrywa tydzień.",
+     "impet": 0.032,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Wygląda na zazdrość.",
+     "impet": -0.012,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Podziękować za każdą drogę",
+    "opis": "Mieszkańcy i tak się cieszą.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Spokojny ton bywa zauważony.",
+     "impet": 0.006,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": -0.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "rzad_czeki",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "warunek": "rzadzi",
+  "tytul": "Jak dzielić pieniądze przed wyborami",
+  "tekst": "Program inwestycji lokalnych czeka na rozstrzygnięcie. Wasi działacze liczą, że ich powiaty będą pierwsze.",
+  "opcje": [
+   {
+    "tekst": "Podział według wzoru",
+    "opis": "Ludność i zamożność, nic więcej.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Swoi marudzą, eksperci chwalą.",
+     "impet": 0.006,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 2
+      },
+      {
+       "co": "problem",
+       "id": "zaufanie_panstwa",
+       "delta": -0.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Trochę więcej dla swoich",
+    "opis": "Każdy tak robił.",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Wstęgi przecinane są co dwa dni.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Dziennikarze układają mapę i wszystko widać.",
+     "impet": -0.035,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -2.5
+      },
+      {
+       "co": "antysystem",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Przesunąć decyzję na po wyborach",
+    "opis": "Bez pretensji, ale i bez zysku.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Nikt nie może powiedzieć złego słowa.",
+     "impet": 0.002,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "m2_niespodzianka",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tura": 2,
+  "tytul": "Dogrywka o każdy głos",
+  "tekst": "W kilku miastach różnica po pierwszej turze to kilkaset głosów. Lokalne sztaby proszą o pomoc centrali.",
+  "opcje": [
+   {
+    "tekst": "Skierować wszystkich do trzech miast",
+    "opis": "Skupić siły.",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "W dwóch z trzech miast atmosfera wyraźnie się odwraca.",
+     "impet": 0.05,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Miejscowi pytają, skąd nagle tylu obcych.",
+     "impet": -0.012,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zaprosić pokonanych do wspólnego programu",
+    "opis": "Dwa punkty od każdego.",
+    "cecha": "negocjacje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Kilkoro pokonanych staje obok na schodach ratusza.",
+     "impet": 0.055,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Targi trwają do piątku wieczór.",
+     "impet": -0.01,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zostawić to miejscowym",
+    "opis": "Znają swoje ulice.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Robią, co mogą.",
+     "impet": 0.012,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "m2_frekwencja",
+  "rodzaje": [
+   "samorzad"
+  ],
+  "tura": 2,
+  "tytul": "Kto pójdzie głosować drugi raz?",
+  "tekst": "Druga tura zawsze przyciąga mniej ludzi. Wygra ten, kto dowiezie swoich do urn.",
+  "opcje": [
+   {
+    "tekst": "Od drzwi do drzwi",
+    "opis": "Trzy wieczory pukania.",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Wolontariusze wracają zmęczeni i zadowoleni.",
+     "impet": 0.045,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Leje przez wszystkie trzy wieczory.",
+     "impet": 0.006,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Dowóz starszych i chorych",
+    "opis": "Zgodnie z przepisami: transport organizuje gmina, Wy informujecie.",
+    "szansa": 0.75,
+    "udany": {
+     "opis": "Telefon informacyjny dzwoni bez przerwy.",
+     "impet": 0.035,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Mało kto wiedział, że można.",
+     "impet": 0.004,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Reklama w lokalnym radiu",
+    "opis": "Szybko i szeroko.",
+    "cecha": "medialnosc",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Dżingiel siedzi w głowie.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -150000
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Dżingiel siedzi w głowie, ale rywala.",
+     "impet": -0.006,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -150000
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ue_jedynki",
+  "rodzaje": [
+   "unia"
+  ],
+  "tytul": "Walka o miejsca biorące",
+  "tekst": "Do Brukseli chce jechać dwa razy więcej osób, niż jest miejsc z szansą na mandat. W kuluarach mówi się o wygodnej emeryturze.",
+  "opcje": [
+   {
+    "tekst": "Postawić na fachowców",
+    "opis": "Ludzie, którzy znają prawo i języki.",
+    "cecha": "kompetencje",
+    "szansa": 0.65,
+    "udany": {
+     "opis": "Listy zbierają dobre recenzje.",
+     "impet": 0.024,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Nikt tych nazwisk nie zna.",
+     "impet": -0.01,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Postawić na znane twarze",
+    "opis": "Niech ciągną listy.",
+    "cecha": "medialnosc",
+    "szansa": 0.62,
+    "udany": {
+     "opis": "Rozgłos jest od pierwszego dnia.",
+     "impet": 0.032,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Pytanie o pracę w komisjach kończy się żartem.",
+     "impet": -0.016,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Nagrodzić zasłużonych",
+    "opis": "Spokój w partii.",
+    "szansa": 1,
+    "udany": {
+     "opis": "W partii cisza, w komentarzach „emeryci”.",
+     "impet": -0.012,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ue_po_co",
+  "rodzaje": [
+   "unia"
+  ],
+  "tytul": "„Po co nam w ogóle te wybory?”",
+  "tekst": "Na spotkaniu ktoś pyta wprost, co europoseł zrobił kiedykolwiek dla jego wsi.",
+  "opcje": [
+   {
+    "tekst": "Wymienić pięć konkretów z okolicy",
+    "opis": "Droga, oczyszczalnia, świetlica.",
+    "cecha": "kompetencje",
+    "szansa": 0.66,
+    "udany": {
+     "opis": "Po trzecim przykładzie sala zaczyna dopowiadać własne.",
+     "impet": 0.028,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Oczyszczalnia nie działa od roku.",
+     "impet": -0.018,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Przyznać, że Bruksela bywa daleko",
+    "opis": "I powiedzieć, co chcecie zmienić.",
+    "cecha": "odpornosc",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Szczerość działa lepiej niż folder.",
+     "impet": 0.024,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Zostaje samo „bywa daleko”.",
+     "impet": -0.012,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Opowiedzieć o wielkiej polityce",
+    "opis": "Bezpieczeństwo, handel, przyszłość.",
+    "cecha": "charyzma",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Sala milknie i słucha.",
+     "impet": 0.026,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "obronnosc",
+       "delta": 3
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Pytanie pada drugi raz, tym razem głośniej.",
+     "impet": -0.02,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "ue_debata",
+  "rodzaje": [
+   "unia"
+  ],
+  "tytul": "Debata europejska",
+  "tekst": "Telewizja zaprasza szefów list. Tematy: pieniądze, granice, klimat. Widzów będzie mało, ale za to uważnych.",
+  "opcje": [
+   {
+    "tekst": "Fakty i liczby",
+    "opis": "Trzeba znać budżet Unii.",
+    "cecha": "kompetencje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Jedyna osoba w studiu, która zna różnicę między Radą a Radą Europejską.",
+     "impet": 0.036,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Liczby się mylą, a rywal ma kartkę.",
+     "impet": -0.022,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Interes kraju przede wszystkim",
+    "opis": "Emocje zamiast tabel.",
+    "cecha": "charyzma",
+    "szansa": 0.58,
+    "udany": {
+     "opis": "Najmocniejsze zdanie wieczoru należy do Was.",
+     "impet": 0.034,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.04
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Prowadzący prosi o konkrety. Trzy razy.",
+     "impet": -0.022,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Szukać zgody ponad podziałami",
+    "opis": "W Brukseli i tak trzeba się dogadać.",
+    "cecha": "negocjacje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Widzowie doceniają brak krzyku.",
+     "impet": 0.026,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": -1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Wszyscy się zgadzają, więc nikt niczego nie zapamięta.",
+     "impet": -0.004,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "ue_rolnicy",
+  "rodzaje": [
+   "unia"
+  ],
+  "tytul": "Rolnicy blokują drogi przed wyborami",
+  "tekst": "Traktory stoją na trasach dojazdowych. Rolnicy pytają kandydatów o import i o normy środowiskowe.",
+  "opcje": [
+   {
+    "tekst": "Pojechać na blokadę",
+    "opis": "Rozmowa przy ognisku.",
+    "cecha": "charyzma",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Zostajecie do trzeciej w nocy. Zdjęcia robią swoje.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "rolnictwo",
+       "delta": 6
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Ktoś odczytuje, jak głosowali Wasi europosłowie.",
+     "impet": -0.024,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "rolnictwo",
+       "delta": 5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zaproponować mechanizm ochronny",
+    "opis": "Na papierze, z terminami.",
+    "cecha": "kompetencje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Organizacje rolnicze przyjmują projekt jako swój.",
+     "impet": 0.026,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "rolnictwo",
+       "delta": 4
+      },
+      {
+       "co": "problem",
+       "id": "rolnictwo",
+       "delta": -0.6
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Nikt nie czyta załączników na blokadzie.",
+     "impet": -0.004,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "rolnictwo",
+       "delta": 4
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Stanąć po stronie kierowców",
+    "opis": "Drogi muszą być przejezdne.",
+    "cecha": "odpornosc",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Miasta oddychają z ulgą.",
+     "impet": 0.016,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Traktory przyjeżdżają pod Wasze biuro.",
+     "impet": -0.022,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ue_grupa",
+  "rodzaje": [
+   "unia"
+  ],
+  "tytul": "Z kim usiądziecie w Parlamencie?",
+  "tekst": "Dziennikarze pytają, do jakiej grupy trafią Wasi posłowie. Jeden z zagranicznych partnerów właśnie powiedział coś, czego nie da się obronić.",
+  "opcje": [
+   {
+    "tekst": "Odciąć się od tej wypowiedzi",
+    "opis": "Jasno i od razu.",
+    "szansa": 0.8,
+    "udany": {
+     "opis": "Sprawa zamknięta w jeden dzień.",
+     "impet": 0.01,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Partner obraża się publicznie.",
+     "impet": -0.008,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Tłumaczyć kontekst",
+    "opis": "Partner to partner.",
+    "cecha": "negocjacje",
+    "szansa": 0.4,
+    "udany": {
+     "opis": "Udaje się przenieść rozmowę na program.",
+     "impet": 0.008,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Kontekst jest gorszy niż cytat.",
+     "impet": -0.03,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zapowiedzieć niezależność w głosowaniach",
+    "opis": "Grupa to nie rozkaz.",
+    "cecha": "odpornosc",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Brzmi stanowczo.",
+     "impet": 0.018,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.02
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Eksperci pytają, ile razy tak było. Odpowiedź: dwa.",
+     "impet": -0.01,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "ue_spot",
+  "rodzaje": [
+   "unia"
+  ],
+  "tytul": "Spot, który ma obudzić wyborców",
+  "tekst": "Frekwencja zapowiada się marnie. Agencja przynosi trzy scenariusze.",
+  "opcje": [
+   {
+    "tekst": "Śmieszny",
+    "opis": "Urzędnik mierzy banana.",
+    "cecha": "medialnosc",
+    "szansa": 0.55,
+    "udany": {
+     "opis": "Milion wyświetleń w dobę.",
+     "impet": 0.034,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      },
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Urzędnicy piszą list otwarty.",
+     "impet": -0.016,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Wzruszający",
+    "opis": "Dziadek, granica i paszport.",
+    "cecha": "charyzma",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Udostępniają go nawet przeciwnicy.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Ktoś rozpoznaje aktora z reklamy leków.",
+     "impet": -0.012,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Straszny",
+    "opis": "Co będzie, jeśli nie pójdziesz.",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Działa na zdecydowanych.",
+     "impet": 0.024,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      },
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.06
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Działa głównie na nerwy.",
+     "impet": -0.018,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -300000
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 2
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ue_fundusze_kontrola",
+  "rodzaje": [
+   "unia"
+  ],
+  "tytul": "Kontrola projektu z funduszy",
+  "tekst": "Urząd do walki z nadużyciami bada projekt, którym chwalił się jeden z Waszych kandydatów. To dopiero kontrola, nie zarzut.",
+  "opcje": [
+   {
+    "tekst": "Zawiesić kandydata do wyjaśnienia",
+    "opis": "Ostrożność.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Komentarze są umiarkowanie życzliwe.",
+     "impet": -0.008,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Pokazać całą dokumentację",
+    "opis": "Nic do ukrycia.",
+    "cecha": "odpornosc",
+    "szansa": 0.68,
+    "udany": {
+     "opis": "Kontrola kończy się po tygodniu bez uwag.",
+     "impet": 0.018,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "W dokumentach brakuje dwóch podpisów.",
+     "impet": -0.028,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Poczekać na wynik",
+    "opis": "Może zdąży po wyborach.",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Zdąża po wyborach.",
+     "impet": 0.002,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Nie zdąża.",
+     "impet": -0.026,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "ue_partnerzy",
+  "rodzaje": [
+   "unia"
+  ],
+  "tytul": "Gość z zagranicy na wiecu",
+  "tekst": "Znany przywódca partii z Waszej rodziny politycznej chce przyjechać na wiec. U siebie właśnie wygrał wybory.",
+  "opcje": [
+   {
+    "tekst": "Zaprosić na wspólny wiec",
+    "opis": "Dwie flagi na jednej scenie.",
+    "cecha": "charyzma",
+    "szansa": 0.58,
+    "udany": {
+     "opis": "Dobre zdjęcia i jedno zdanie po polsku, prawie bez błędu.",
+     "impet": 0.028,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -200000
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Tłumacz się gubi, a pointa razem z nim.",
+     "impet": -0.014,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -200000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Poprosić o nagranie",
+    "opis": "Bezpiecznie i tanio.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Nagranie dobrze działa w sieci.",
+     "impet": 0.01,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Grzecznie odmówić",
+    "opis": "To nasze wybory.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Część wyborców to docenia.",
+     "impet": 0.006,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ue_klimat",
+  "rodzaje": [
+   "unia"
+  ],
+  "tytul": "Rachunek za klimat",
+  "tekst": "Nowe przepisy o emisjach stają się głównym tematem kampanii. Każdy ma inną tabelę kosztów.",
+  "opcje": [
+   {
+    "tekst": "Bronić przepisów, żądać pieniędzy na zmiany",
+    "opis": "Tak, ale z osłoną.",
+    "cecha": "kompetencje",
+    "szansa": 0.56,
+    "udany": {
+     "opis": "Tabela z osłonami trafia do przekonania.",
+     "impet": 0.024,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "energia",
+       "delta": 4
+      },
+      {
+       "co": "uwaga",
+       "id": "srodowisko",
+       "delta": 3
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Zostaje „tak”, osłony giną.",
+     "impet": -0.018,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "energia",
+       "delta": 4
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zapowiedzieć renegocjację",
+    "opis": "Inne tempo dla biedniejszych krajów.",
+    "cecha": "negocjacje",
+    "szansa": 0.56,
+    "udany": {
+     "opis": "Trzy inne kraje mówią to samo.",
+     "impet": 0.026,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "energia",
+       "delta": 4
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Bruksela odpowiada, że termin minął.",
+     "impet": -0.016,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "energia",
+       "delta": 4
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Nazwać przepisy szaleństwem",
+    "opis": "Mocno i krótko.",
+    "cecha": "charyzma",
+    "szansa": 0.54,
+    "udany": {
+     "opis": "Najgłośniejszy cytat tygodnia.",
+     "impet": 0.03,
+     "skutki": [
+      {
+       "co": "uwaga",
+       "id": "energia",
+       "delta": 5
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 1.5
+      },
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.03
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Przypominają Wam głosowanie sprzed trzech lat.",
+     "impet": -0.024,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "sondaz_zly",
+  "rodzaje": [
+   "glowa",
+   "samorzad",
+   "unia"
+  ],
+  "tytul": "Zły sondaż z rana",
+  "tekst": "Nowe badanie pokazuje wyraźny spadek. Telefony od działaczy zaczynają się przed siódmą.",
+  "opcje": [
+   {
+    "tekst": "Zmienić plan na ostatnie tygodnie",
+    "opis": "Więcej terenu, mniej studia.",
+    "cecha": "odpornosc",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Ruch w terenie poprawia nastroje, a potem liczby.",
+     "impet": 0.026,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Nerwowe ruchy widać z daleka.",
+     "impet": -0.018,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Podważyć metodologię",
+    "opis": "Nieładnie, ale skutecznie.",
+    "cecha": "medialnosc",
+    "szansa": 0.45,
+    "udany": {
+     "opis": "Pracownia przyznaje się do błędu w próbie.",
+     "impet": 0.014,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Trzy kolejne badania mówią to samo.",
+     "impet": -0.022,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Pokazać badanie z lepszym wynikiem",
+    "opis": "Zawsze jakieś jest.",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Dziennik pokazuje oba obok siebie.",
+     "impet": 0.004,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Okazuje się, że zamówił je Wasz sztab.",
+     "impet": -0.018,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -0.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "wolontariusz",
+  "rodzaje": [
+   "glowa",
+   "samorzad",
+   "unia"
+  ],
+  "tytul": "Wolontariusz i niefortunny wpis",
+  "tekst": "Osoba roznosząca Wasze ulotki napisała w sieci coś, czego nie da się bronić. Rywale już mają zrzut ekranu.",
+  "opcje": [
+   {
+    "tekst": "Pożegnać się natychmiast",
+    "opis": "Bez dyskusji.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Sprawa kończy się przed południem.",
+     "impet": -0.003,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Porozmawiać i opublikować przeprosiny",
+    "opis": "Każdy popełnia błędy.",
+    "cecha": "negocjacje",
+    "szansa": 0.58,
+    "udany": {
+     "opis": "Przeprosiny brzmią szczerze i to one się niosą.",
+     "impet": 0.012,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Przeprosiny zawierają słowo „jeżeli”.",
+     "impet": -0.022,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Milczeć",
+    "opis": "Nikt nie zna tego nazwiska.",
+    "szansa": 0.45,
+    "udany": {
+     "opis": "Nikt nie zna tego nazwiska.",
+     "impet": 0.002,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Od wieczora znają je wszyscy.",
+     "impet": -0.026,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "pieniadze_koniec",
+  "rodzaje": [
+   "glowa",
+   "samorzad",
+   "unia"
+  ],
+  "tytul": "Skarbnik puka do drzwi",
+  "tekst": "Budżet kampanii topnieje szybciej niż plan. Trzeba wybrać, co zostaje.",
+  "opcje": [
+   {
+    "tekst": "Zostawić internet, zdjąć plakaty",
+    "opis": "Taniej i celniej.",
+    "cecha": "medialnosc",
+    "szansa": 0.62,
+    "udany": {
+     "opis": "Młodsi widzą Was codziennie.",
+     "impet": 0.016,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": 200000
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "W mniejszych miejscowościach ginie po Was ślad.",
+     "impet": -0.012,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": 200000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Poprosić darczyńców o jeszcze jedną wpłatę",
+    "opis": "Tylko jawnie i w limitach.",
+    "cecha": "charyzma",
+    "szansa": 0.62,
+    "udany": {
+     "opis": "W tydzień zbieracie więcej, niż zakładano.",
+     "impet": 0.014,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": 700000
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Darczyńcy też mają dość.",
+     "impet": -0.004,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": 100000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Dołożyć z rezerwy partii",
+    "opis": "Po wyborach będzie chudo.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Kampania idzie pełną parą.",
+     "impet": 0.024,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -900000
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "hejt_kandydatka",
+  "rodzaje": [
+   "glowa",
+   "samorzad",
+   "unia"
+  ],
+  "tytul": "Fala nienawiści w sieci",
+  "tekst": "Jedna z osób z Waszych list dostaje setki obraźliwych wiadomości dziennie. Rozważa rezygnację.",
+  "opcje": [
+   {
+    "tekst": "Pomoc prawna i psychologiczna, głośne wsparcie",
+    "opis": "Partia stoi murem.",
+    "szansa": 0.85,
+    "udany": {
+     "opis": "Zostaje. Jej słowa o tym tygodniu cytują wszystkie media.",
+     "impet": 0.022,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.5
+      },
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -60000
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Zostaje, ale już się nie uśmiecha.",
+     "impet": 0.004,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -60000
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Zaprosić do wspólnego apelu rywali",
+    "opis": "To dotyka każdej partii.",
+    "cecha": "negocjacje",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Apel podpisują wszyscy liczący się kandydaci.",
+     "impet": 0.018,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": -2
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Jeden ze sztabów odpowiada „witamy w polityce”.",
+     "impet": 0.004,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Uszanować decyzję o odejściu",
+    "opis": "Zdrowie jest ważniejsze.",
+    "szansa": 1,
+    "udany": {
+     "opis": "Odchodzi po cichu. Szkoda.",
+     "impet": -0.01,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "pytanie_dziecka",
+  "rodzaje": [
+   "glowa",
+   "samorzad",
+   "unia"
+  ],
+  "tytul": "Pytanie z pierwszego rzędu",
+  "tekst": "Na spotkaniu w szkole dziecko pyta przez mikrofon: „A co się stanie, jak pani albo pan przegra?”",
+  "opcje": [
+   {
+    "tekst": "Odpowiedzieć szczerze",
+    "opis": "Bez polityki.",
+    "cecha": "charyzma",
+    "szansa": 0.7,
+    "udany": {
+     "opis": "Krótka odpowiedź rozczula całą salę, a potem kraj.",
+     "impet": 0.024,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Odpowiedź trwa cztery minuty. Dziecko ziewa.",
+     "impet": -0.004,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Zażartować",
+    "opis": "Lekko i szybko.",
+    "cecha": "medialnosc",
+    "szansa": 0.62,
+    "udany": {
+     "opis": "Śmieje się nawet dyrekcja.",
+     "impet": 0.018,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Żartu nie rozumie nikt poniżej czterdziestki.",
+     "impet": -0.006,
+     "skutki": []
+    }
+   },
+   {
+    "tekst": "Oddać pytanie rywalowi",
+    "opis": "„Jego trzeba zapytać”.",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Sala się śmieje.",
+     "impet": 0.01,
+     "skutki": [
+      {
+       "co": "polaryzacja",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Wypada to nieładnie.",
+     "impet": -0.012,
+     "skutki": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "alarm_pogodowy",
+  "rodzaje": [
+   "glowa",
+   "samorzad",
+   "unia"
+  ],
+  "tytul": "Nawałnica w środku kampanii",
+  "tekst": "Nocna burza zrywa dachy w kilku powiatach. Strażacy pracują, a sztaby zastanawiają się, co wypada.",
+  "opcje": [
+   {
+    "tekst": "Zawiesić kampanię i posłać ludzi do pomocy",
+    "opis": "Bez logo i bez kamer.",
+    "szansa": 0.85,
+    "udany": {
+     "opis": "Ktoś i tak zrobi zdjęcie. Będzie dobre, bo nieustawione.",
+     "impet": 0.022,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Rywale jeżdżą dalej i zyskują dzień.",
+     "impet": 0.002,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Przyjechać na miejsce z liderem",
+    "opis": "Pokazać, że państwo jest obecne.",
+    "cecha": "charyzma",
+    "szansa": 0.5,
+    "udany": {
+     "opis": "Rozmowa ze strażakami jest konkretna i krótka.",
+     "impet": 0.02,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    "nieudany": {
+     "opis": "Mieszkańcy proszą, żeby nie przeszkadzać.",
+     "impet": -0.024,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "tekst": "Kontynuować kampanię gdzie indziej",
+    "opis": "Kalendarz jest napięty.",
+    "szansa": 0.6,
+    "udany": {
+     "opis": "Mało kto to zauważa.",
+     "impet": 0.006,
+     "skutki": []
+    },
+    "nieudany": {
+     "opis": "Zauważają wszyscy.",
+     "impet": -0.024,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

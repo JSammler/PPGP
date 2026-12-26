@@ -350,6 +350,14 @@
    "podstawa": "Konstytucja art. 127 ust. 1"
   }
  ],
+ "ustroj.budzetProby": [
+  {
+   "od": "2027-01-01",
+   "do": null,
+   "wartosc": 3,
+   "podstawa": "Reguła gry: po trzecim odrzuceniu budżetu rząd zostaje rozwiązany, a kadencja skrócona. Konstytucja (art. 225) zna tylko termin 4 miesięcy, który działa obok"
+  }
+ ],
  "ustroj.limitDlugu": [
   {
    "od": "2027-01-01",
@@ -458,5 +466,41 @@
    "wartosc": 5,
    "podstawa": "TUE art. 17 ust. 3: kadencja Komisji trwa 5 lat"
   }
+ ],
+ "ustroj.podpisyGlowy": [
+  {"od": "2011-08-01", "do": null, "wartosc": 100000, "podstawa": "KW 296: kandydata zgłasza co najmniej 100 000 obywateli; Konstytucja 127 ust. 3"}
+ ],
+ "trybunal.liczba": [
+  {"od": "2009-12-01", "do": null, "wartosc": 15, "podstawa": "Konstytucja art. 194 ust. 1: 15 sędziów wybieranych indywidualnie przez Sejm"}
+ ],
+ "trybunal.kadencjaLat": [
+  {"od": "2009-12-01", "do": null, "wartosc": 9, "podstawa": "Konstytucja art. 194 ust. 1: 9 lat, bez ponownego wyboru"}
+ ],
+ "trybunal.pelny": [
+  {"od": "2009-12-01", "do": null, "wartosc": 11, "podstawa": "Ustawa o organizacji i trybie postępowania przed TK art. 37: pełny skład to co najmniej 11 sędziów; tak orzeka się o wniosku prezydenta przed podpisem"}
+ ],
+ "trybunal.zwykly": [
+  {"od": "2009-12-01", "do": null, "wartosc": 5, "podstawa": "Ustawa o TK art. 37: zgodność ustawy z Konstytucją bada pięciu sędziów"}
+ ],
+ "trybunal.wniosek": [
+  {"od": "2009-12-01", "do": null, "wartosc": [50, 30], "podstawa": "Konstytucja art. 191 ust. 1 pkt 1: 50 posłów albo 30 senatorów"}
+ ],
+ "trybunal.odroczenieTygodni": [
+  {"od": "2009-12-01", "do": null, "wartosc": 26, "podstawa": "Konstytucja art. 190 ust. 3: Trybunał może odroczyć utratę mocy ustawy do 18 miesięcy; ZAŁOŻENIE: w grze pół roku przy drogich programach"}
+ ],
+ "trybunal.prezesLat": [
+  {"od": "2009-12-01", "do": null, "wartosc": 6, "podstawa": "Ustawa o TK art. 10: kadencja prezesa trwa 6 lat"}
+ ],
+ "sady.protestTygodni": [
+  {"od": "2009-12-01", "do": null, "wartosc": {"glowa": 4, "parlament": 13, "unia": 13, "samorzad": 5}, "podstawa": "KW 244 (90 dni), 324 (30 dni), 336, 392–394 (30 dni w sądzie okręgowym)"}
+ ],
+ "sady.bezSubwencjiLat": [
+  {"od": "2009-12-01", "do": null, "wartosc": 3, "podstawa": "Ustawa o partiach politycznych art. 38d: odrzucone sprawozdanie odbiera subwencję na 3 lata"}
+ ],
+ "glosowania.sedzia": [
+  {"od": "2009-12-01", "do": null, "wartosc": {"typ": "bezwzgledna"}, "podstawa": "Regulamin Sejmu: wybór sędziego bezwzględną większością głosów"}
+ ],
+ "glosowania.immunitet": [
+  {"od": "2009-12-01", "do": null, "wartosc": {"typ": "ustawowa", "czesc": [1, 2]}, "podstawa": "Ustawa o wykonywaniu mandatu posła i senatora art. 7c ust. 6: bezwzględna większość ustawowej liczby posłów"}
  ]
 }

@@ -1,24 +1,64 @@
 import { useState } from 'react';
-import type { WidokRzadu } from '../../../engine/src/index.ts';
+import type { Slowniki, WidokRzadu } from '../../../engine/src/index.ts';
 import { Czlowiek, Info, Karta, Kropka, Liczba, Pasek, Stan, uzyjDanych, uzyjGry, uzyjPartii, Zakladki, Zmiana } from '../czesci.tsx';
 import { dziesiate, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
 import { Glosy } from './Parlament.tsx';
 import { Budzet } from './Budzet.tsx';
 
-type Partner = NonNullable<WidokRzadu['proces']>['partnerzy'][number];
-/** Jedna oferta koalicyjna: ministerstwa i postulaty. */
+type Proces = NonNullable<WidokRzadu['proces']>;
+type Partner = Proces['partnerzy'][number];
+type Oferta = Partner['prosi'] & { marszalek?: boolean; sumienie?: boolean; rezygnacje?: string[] };
+const zmienListe = (l: readonly string[], id: string): string[] => (l.includes(id) ? l.filter((y) => y !== id) : [...l, id]);
+/** Treść oferty w kilku krótkich liniach. */
+function opisz(sl: Slowniki, o: Oferta, r: WidokRzadu): [string, string][] {
+  const programy = (l: readonly string[]): string => l.map((x) => sl.programy.find((y) => y.id === x)?.nazwa).join(', ');
+  return [['Ministerstwa', o.teki.map((t) => r.resorty.find((x) => x.id === t)?.nazwa.replace('Ministerstwo ', '')).join(', ') || 'żadne'], ['Postulaty', programy(o.postulaty) || 'żadne'],
+    ...(o.marszalek ? [['Izba', 'fotel marszałka Sejmu'] as [string, string]] : []), ...(o.sumienie ? [['Światopogląd', 'wolne głosowania'] as [string, string]] : []), ...(o.rezygnacje?.length ? [['Rząd nie ruszy', programy(o.rezygnacje)] as [string, string]] : [])];
+}
+function Warunki({ o, r }: { o: Oferta; r: WidokRzadu }) {
+  const { sl } = uzyjGry();
+  return <dl className="warunki">{opisz(sl, o, r).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>;
+}
+const Historia = ({ historia }: { historia: readonly { kto: string; tekst: string }[] }) => { const partia = uzyjPartii(); return <ol className="historia-rozmow">{historia.map((h, i) => <li key={i}><b>{partia(h.kto)?.skrot}:</b> {h.tekst}</li>)}</ol>; };
+const Cierpliwosc = ({ ile: n }: { ile: number }) => <span className="drobne">cierpliwość <span aria-label={`${n} z 3`}>{'●'.repeat(n)}{'○'.repeat(3 - n)}</span></span>;
+/** Formularz oferty: ten sam, gdy dajemy, i gdy żądamy. */
+function Formularz({ o, ustaw, r, wolneTeki, postulaty, linie, komu }: { o: Oferta; ustaw: (o: Oferta) => void; r: WidokRzadu; wolneTeki: (id: string) => boolean; postulaty: readonly string[]; linie: readonly string[]; komu: string }) {
+  const { sl } = uzyjGry();
+  const program = (t: string) => sl.programy.find((y) => y.id === t)!;
+  return <><fieldset className="pola"><legend>Ministerstwa dla: {komu}</legend>{r.resorty.filter((t) => wolneTeki(t.id)).map((t) => <label key={t.id}><input type="checkbox" checked={o.teki.includes(t.id)} onChange={() => ustaw({ ...o, teki: zmienListe(o.teki, t.id) })} />{t.nazwa.replace('Ministerstwo ', '')}</label>)}</fieldset>
+    <fieldset className="pola"><legend>Postulaty zapisane w umowie</legend>{postulaty.map((t) => <label key={t} title={program(t).opis}><input type="checkbox" checked={o.postulaty.includes(t)} onChange={() => ustaw({ ...o, postulaty: zmienListe(o.postulaty, t) })} />{program(t).nazwa} ({koszt(program(t).kosztMld)})</label>)}</fieldset>
+    <fieldset className="pola"><legend>Pozostałe warunki</legend><label><input type="checkbox" checked={!!o.marszalek} onChange={() => ustaw({ ...o, marszalek: !o.marszalek })} />Fotel marszałka Sejmu</label><label><input type="checkbox" checked={!!o.sumienie} onChange={() => ustaw({ ...o, sumienie: !o.sumienie })} />Wolne głosowania w sprawach światopoglądowych</label>
+      {linie.map((t) => <label key={t} title={program(t).opis}><input type="checkbox" checked={!!o.rezygnacje?.includes(t)} onChange={() => ustaw({ ...o, rezygnacje: zmienListe(o.rezygnacje ?? [], t) })} />Rząd nie ruszy: {program(t).nazwa}</label>)}</fieldset></>;
+}
+/** Stół z jednym partnerem: ich żądania, nasza oferta i przebieg rozmów. */
 function Rozmowy({ x, r }: { x: Partner; r: WidokRzadu }) {
-  const { sl, rob, zajete } = uzyjGry();
+  const { v, rob, zajete } = uzyjGry();
+  const p = uzyjPartii()(x.partia)!;
+  const [o, ustaw] = useState<Oferta>({ teki: x.prosi.teki, postulaty: x.prosi.postulaty.slice(0, 2), marszalek: false, sumienie: false, rezygnacje: [] });
+  const zajeteTeki = new Set(r.proces!.oferty.filter((y) => y.zgoda).flatMap((y) => y.teki));
+  const n = x.rozmowy;
+  const zerwane = n && n.cierpliwosc <= 0;
+  return <details className="rozmowy" open={!!n && !zerwane}><summary><Kropka kolor={p.kolor} /><b>{p.nazwa}</b> <span className="drobne">{ile(x.mandaty, MANDATY)} · {zerwane ? 'zerwali rozmowy' : x.nastawienie} </span>{n && !zerwane && <Cierpliwosc ile={n.cierpliwosc} />}</summary>
+    <ul className="powody">{x.powody.map((q) => <li key={q.tekst} className={q.za ? 'dobrze' : 'zle'}>{q.za ? '＋' : '−'} {q.tekst}</li>)}</ul>
+    {!n && <button type="button" className="glowny" disabled={zajete} onClick={() => void rob('doStolu', { partner: x.partia })}>Zaproś do stołu</button>}
+    {n && <div className="dwie bez-dolu"><div>{!zerwane && <><h3>Czego chcą</h3><Warunki o={n.propozycja} r={r} /><button type="button" disabled={zajete} onClick={() => void rob('przyjmijZadania', { partner: x.partia })}>Podpisz na ich warunkach</button></>}<h3>Przebieg rozmów</h3><Historia historia={n.historia} /></div>
+      {!zerwane && <div><h3>Nasza oferta</h3><Formularz o={o} ustaw={ustaw} r={r} komu={p.skrot} wolneTeki={(t) => !zajeteTeki.has(t)} postulaty={[...new Set([...x.prosi.postulaty, ...n.propozycja.postulaty])]} linie={[...new Set([...x.linie, ...(n.propozycja.rezygnacje ?? [])])]} />
+        <div className="wiersz"><button type="button" className="glowny" disabled={zajete} onClick={() => void rob('zapros', { partner: x.partia, oferta: { ...o, teki: o.teki.filter((t) => !zajeteTeki.has(t)) } })}>Złóż ofertę</button><button type="button" className="cichy" onClick={() => ustaw({ ...n.propozycja })}>Przepisz ich żądania</button></div><p className="drobne">{partiaSkrot(v)} rezygnuje z tego, co zapisze w umowie. Złamana umowa kosztuje zaufanie partnera i wiarygodność.</p></div>}</div>}
+  </details>;
+}
+const partiaSkrot = (v: { gracz: string; partie: readonly { id: string; skrot: string }[] }): string => v.partie.find((p) => p.id === v.gracz)!.skrot;
+/** To nas zapraszają do rządu: możemy podpisać, żądać więcej albo odmówić. */
+function Zaproszenie({ r }: { r: WidokRzadu }) {
+  const { v, rob, zajete } = uzyjGry();
   const partia = uzyjPartii();
-  const [teki, ustawTeki] = useState<string[]>(x.prosi.teki);
-  const [post, ustawPost] = useState<string[]>(x.prosi.postulaty.slice(0, 2));
-  const zajeteTeki = new Set(r.proces!.oferty.filter((o) => o.zgoda).flatMap((o) => o.teki));
-  const zmien = (l: string[], id: string): string[] => (l.includes(id) ? l.filter((y) => y !== id) : [...l, id]);
-  return <details className="rozmowy"><summary><Kropka kolor={partia(x.partia)?.kolor ?? '#888'} /><b>{partia(x.partia)?.nazwa}</b> <span className="drobne">{ile(x.mandaty, MANDATY)} · {x.nastawienie}{x.proby ? ` · odmówili ${x.proby} z 3 razy` : ''}</span></summary>
-    <ul className="powody">{x.powody.map((p) => <li key={p.tekst} className={p.za ? 'dobrze' : 'zle'}>{p.za ? '＋' : '−'} {p.tekst}</li>)}</ul>
-    <fieldset className="pola"><legend>Ministerstwa dla nich <small>(prosili o zaznaczone na początku)</small></legend>{r.resorty.filter((t) => !zajeteTeki.has(t.id)).map((t) => <label key={t.id}><input type="checkbox" checked={teki.includes(t.id)} onChange={() => ustawTeki(zmien(teki, t.id))} />{t.nazwa.replace('Ministerstwo ', '')}</label>)}</fieldset>
-    <fieldset className="pola"><legend>Ich postulaty w umowie</legend>{x.prosi.postulaty.map((t) => { const p = sl.programy.find((y) => y.id === t)!; return <label key={t} title={p.opis}><input type="checkbox" checked={post.includes(t)} onChange={() => ustawPost(zmien(post, t))} />{p.nazwa} ({koszt(p.kosztMld)})</label>; })}</fieldset>
-    <button type="button" className="glowny" disabled={zajete} onClick={() => void rob('zapros', { partner: x.partia, teki: teki.filter((t) => !zajeteTeki.has(t)), postulaty: post })}>Złóż ofertę</button></details>;
+  const z = r.proces!.zaproszenie!;
+  const [o, ustaw] = useState<Oferta>(z.oferta);
+  const szef = partia(r.proces!.kandydat)!;
+  const cierpliwosc = z.rozmowy?.cierpliwosc ?? 3;
+  return <div className="dwie bez-dolu"><div><h3>{szef.nazwa} daje <Cierpliwosc ile={Math.max(0, cierpliwosc)} /></h3><Warunki o={z.oferta} r={r} />
+    <div className="wiersz"><button type="button" className="glowny" disabled={zajete} onClick={() => void rob('odpowiedzRzad', { tak: true })}>Podpisujemy</button><button type="button" className="zly" disabled={zajete} onClick={() => void rob('odpowiedzRzad', { tak: false })}>Zostajemy w opozycji</button></div>
+    {z.rozmowy && <><h3>Przebieg rozmów</h3><Historia historia={z.rozmowy.historia} /></>}</div>
+    <div><h3>Czego chcemy</h3><Formularz o={o} ustaw={ustaw} r={r} komu={partiaSkrot(v)} wolneTeki={() => true} postulaty={[...new Set([...z.oferta.postulaty, ...z.postulaty])]} linie={[...new Set([...(z.oferta.rezygnacje ?? []), ...z.linie])]} /><button type="button" disabled={zajete || cierpliwosc <= 0} onClick={() => void rob('negocjujRzad', { chcemy: o })}>Postaw warunki</button></div></div>;
 }
 function Tworzenie({ r }: { r: WidokRzadu }) {
   const { naSale, zajete } = uzyjGry();
@@ -28,6 +68,7 @@ function Tworzenie({ r }: { r: WidokRzadu }) {
     <p>{p.tworze ? 'Misję ma Twoja partia. Zbierz koalicję, a potem wygłoś exposé i poproś Sejm o wotum zaufania.' : `Rząd próbuje złożyć ${partia(p.kandydat)?.nazwa}.`} {p.krok === 2 ? 'W tym kroku kandydata wybiera Sejm.' : p.krok === 3 ? 'To ostatnia próba: wystarczy więcej głosów za niż przeciw. Jeśli się nie uda, będą nowe wybory.' : ''}</p>
     <p>Skład: {p.sklad.map((x) => partia(x)?.skrot).join(', ')}, razem <b>{ile(p.mandaty, MANDATY)}</b>. Większość to {r.wiekszosc}.</p>
     <Glosy nazwa="Prognoza wotum zaufania" g={p.prognoza} />
+    {p.zaproszenie && <Zaproszenie key={p.kandydat} r={r} />}
     {p.tworze && <><h3>Z kim rozmawiać</h3>{p.partnerzy.map((x) => <Rozmowy key={`${p.krok}/${x.partia}`} x={x} r={r} />)}{!p.partnerzy.length && <p className="drobne">Wszystkie kluby są już w koalicji.</p>}<p className="przyciski"><button type="button" className="glowny" disabled={zajete} onClick={() => naSale()}>Exposé i głosowanie</button></p></>}
   </Karta>;
 }
@@ -61,7 +102,7 @@ function Programy({ wRzadzie }: { wRzadzie: boolean }) {
     </Karta></>;
 }
 export function Rzad() {
-  const { v, rob, zajete } = uzyjGry();
+  const { v, sl, rob, zajete } = uzyjGry();
   const partia = uzyjPartii();
   const [z, ustawZ] = useState('koalicja');
   const [kandydat, ustawKandydata] = useState('');
@@ -82,6 +123,7 @@ export function Rzad() {
     {z === 'koalicja' && <div className="dwie">
       <Karta tytul="Partie w rządzie"><ul className="programy">{r.koalicjanci.map((k) => <li key={k.partia}><b><Kropka kolor={partia(k.partia)?.kolor ?? '#888'} />{partia(k.partia)?.nazwa} <small>{ile(k.mandaty, MANDATY)}{k.partia === r.szef.partia ? ' · szef rządu' : ''}</small></b>
         {k.zadowolenie !== null && <small>Zadowolenie z koalicji: {k.zadowolenie} <Pasek ile={k.zadowolenie} znacznik={30} opis={`Zadowolenie: ${k.zadowolenie}`} /> {k.zadowolenie < 30 ? 'grozi wyjściem' : ''}</small>}
+        {k.umowa && <small>Umowa koalicyjna: {k.umowa.marszalek ? 'fotel marszałka, ' : ''}{k.umowa.sumienie ? 'wolne głosowania w sprawach światopoglądowych, ' : ''}{k.umowa.rezygnacje?.length ? `rząd nie rusza: ${k.umowa.rezygnacje.map((x) => sl.programy.find((y) => y.id === x)?.nazwa).join(', ')}, ` : ''}{ile(k.umowa.postulaty.length, ['postulat', 'postulaty', 'postulatów'])}</small>}
         {k.postulaty.length > 0 && <small>Postulaty z umowy: {k.postulaty.map((p) => `${p.nazwa}${p.spelniony ? ' ✓' : ''}`).join(', ')}</small>}</li>)}</ul></Karta>
       <Karta tytul={r.jestemSzefem ? 'Szef rządu może' : r.wRzadzie ? 'Jako koalicjant możecie' : 'Opozycja może'}>
         {r.jestemSzefem && <><p>Prośba o wotum zaufania uspokaja koalicjantów. Przegrane głosowanie oznacza dymisję.</p><p className="przyciski lewo"><button type="button" disabled={zajete} onClick={() => void rob('rzadowe', { co: 'zaufanie' })}>Poproś Sejm o zaufanie</button>{potwierdz('dymisja', 'Podaj rząd do dymisji')}</p></>}

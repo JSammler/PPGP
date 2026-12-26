@@ -1009,11 +1009,23 @@
   "rozdzial": "VIII",
   "kategoria": "Sądy, finanse, Unia, samorząd",
   "nazwa": "Nowy sposób wyboru Trybunału Konstytucyjnego",
-  "opis": "Sędziów wybiera się większością dwóch trzecich, po jednym na rok.",
+  "opis": "Sejm wybiera sędziów większością dwóch trzecich, więc rząd musi dogadać się z opozycją.",
   "os": "swiatopoglad",
   "kierunek": 3.4,
   "interes": null,
-  "zmiany": [],
+  "zmiany": [
+   {
+    "zbior": "ustroj",
+    "regula": "glosowania.sedzia",
+    "wartosc": {
+     "typ": "kwalifikowana",
+     "czesc": [
+      2,
+      3
+     ]
+    }
+   }
+  ],
   "skutki": [
    {
     "co": "problem",

@@ -1,12 +1,11 @@
 /** Partie prowadzone przez komputer. Znają tylko sondaże, własną kasę i jawne informacje, tak jak gracz. */
+import { zakazaneUmowa } from './koalicja.ts';
 import { strumien } from '../losowosc.ts';
 import { progPodpisow, przeszkoda, wykonaj } from './akcje.ts';
-import { ocenPropozycje, podpisz, przeszkodaPorozumienia, tydzienKoncaListy } from './kampania.ts';
+import { szukajPartnerow } from './listy.ts';
 import { powolajSledcza } from './kadencja.ts';
 import { mandaty } from './osoby.ts';
 import { dniDoWyborow, faza, najblizszyRywal } from './skutki.ts';
-import { srednia } from './sondazeGry.ts';
-import { roznicaPogladow } from './spoleczenstwo.ts';
 import { CECHY, grajace, partia, wielkoscStruktur, znajdz, type Partia, type StanGry, type Swiat, type WpisRaportu } from './stan.ts';
 import type { Akcja } from './tresc.ts';
 import { nieufnoscMinistra, postulatyPartii, programyRzadu, uruchomProgram } from './rzad.ts';
@@ -93,7 +92,7 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: Zlecen
     powtorki[a.id] = (powtorki[a.id] ?? 0) + 1;
     wpisy.push({ akcja: a.id, nazwa: a.nazwa, kto: a.dni > 0 ? 'lider' : 'sztab', dni: a.dni, koszt: a.koszt, opis: o.opis, ...(cel ? { cel } : {}) });
   }
-  if (p.id !== s.gracz) szukajPartnera(w, s, p, los.ulamek());
+  if (p.id !== s.gracz) szukajPartnerow(w, s, p.id);
   return wpisy;
 }
 const DUZE = new Set(['spot', 'konwencja', 'internet', 'mobilizacja', 'atak']);
@@ -102,22 +101,6 @@ export const budzetSztabu = (s: StanGry, p: Partia): number => (faza(s) === 'kam
 export function brakPodpisow(w: Swiat, s: StanGry, p: Partia): boolean {
   const mam = [...w.okregi(s).keys()].filter((o) => (p.podpisy[o] ?? 0) >= progPodpisow(w, s)).length;
   return mam < w.okregi(s).size;
-}
-
-/** Partie zagrożone progiem szukają wspólnej listy, zanim minie termin zawiadomienia o komitecie. */
-function szukajPartnera(w: Swiat, s: StanGry, p: Partia, u: number): void {
-  if (faza(s) !== 'kampania' || !p.zarejestrowana || tydzienKoncaListy(w, s) <= 0 || u > 0.4 || s.porozumienia.some((k) => k.czlonkowie.includes(p.id))) return;
-  const sr = srednia(w, s);
-  if ((sr[p.id] ?? 0) > 0.06) return;
-  const kandydaci = grajace(w, s).filter((q) => q.id !== p.id && przeszkodaPorozumienia(w, s, p.id, q.id) === null && roznicaPogladow(w, s, p.id, q.id) < 1.4).sort((a, b) => roznicaPogladow(w, s, p.id, a.id) - roznicaPogladow(w, s, p.id, b.id));
-  for (const q of kandydaci) for (const forma of ['lista', 'koalicja'] as const) {
-    if (!ocenPropozycje(w, s, p.id, q.id, forma, p.id).zgoda) continue;
-    if (q.id === s.gracz) {
-      if (!s.oferty.some((o) => o.od === p.id)) { s.oferty.push({ od: p.id, forma, termin: s.tydzien + 2 }); return; }
-      continue;
-    }
-    if (ocenPropozycje(w, s, p.id, q.id, forma, q.id).zgoda) { podpisz(w, s, p.id, q.id, forma); return; }
-  }
 }
 
 /** Stałe zlecenie: sztab planuje też to, czego gracz nie zrobił sam, i zostawia z tego raport. */
@@ -147,7 +130,7 @@ export function ruchParlamentu(w: Swiat, s: StanGry): void {
       const d = znajdz(w.t.programy, x.id, 'program');
       const pr = s.spoleczenstwo.problemy[d.problem]!;
       const o = ocenaDruku(w, s, { rodzaj: 'program', tresc: [x.id], skala: 1, kto, tryb: 'poselski' }, kto).wynik - 3;
-      return [(pr.uwaga * pr.poziom) / 1500 + 0.9 * o + (s.rzad.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.8 : 0) - Math.max(0, d.kosztMld) / 14 - 0.5 * x.przeciw.length + 1.4 * los.ulamek(), x.id] as const;
+      return [(pr.uwaga * pr.poziom) / 1500 + 0.9 * o + (s.rzad.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.8 : 0) - (zakazaneUmowa(s, x.id, kto).length ? 3 : 0) - Math.max(0, d.kosztMld) / 14 - 0.5 * x.przeciw.length + 1.4 * los.ulamek(), x.id] as const;
     }).sort((a, b) => b[0] - a[0])[0];
     if (wybor && wybor[0] > 0) uruchomProgram(w, s, kto, wybor[1]);
   }

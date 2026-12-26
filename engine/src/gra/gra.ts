@@ -1,4 +1,6 @@
 /** Początek gry i przebieg tury. Tura to tydzień, a pod koniec kampanii jeden dzień. */
+import { tydzienSadow } from './sady.ts';
+import { skladStartowy, tydzienTrybunalu } from './trybunal.ts';
 import { dodajDni, dodajMiesiace } from '../kalendarz.ts';
 import { ordynacjaTypu } from '../reguly.ts';
 import { zbudujModel } from '../elektorat.ts';
@@ -8,8 +10,12 @@ import { skutkiLacznie } from '../nastroje.ts';
 import { wyjasnijZmiane } from '../wyjasnienie.ts';
 import { dodajPodpisy, podpisyZAkcji } from './akcje.ts';
 import { dzienWyborow, kalendarzWyborow, nastrojeWyborcze, rejestracjaList } from './kampania.ts';
-import { obsadzFunkcje, obsadzKluby, obsadzWicemarszalkow, nowaKadencja, rozlamy, tydzienGlowy, tydzienSledczej } from './kadencja.ts';
+import { obsadzFunkcje, obsadzKluby, obsadzWicemarszalkow, nowaKadencja, rozlamy, tydzienSledczej } from './kadencja.ts';
 import { ruchKomputera, ruchParlamentu, ruchSztabu } from './komputer.ts';
+import { tydzienRozmow } from './listy.ts';
+import { dniDoInnych, tydzienKampanii } from './kampanie.ts';
+import { tydzienGlowy } from './glowa.ts';
+import { NAZWY_WYBOROW } from './wyniki.ts';
 import { ludnoscStartowa, przesunLudnosc } from './ludnosc.ts';
 import { tydzienMediow } from './media.ts';
 import { bledyNowejPartii, nazwiskaZajete, noweRuchy, relacjaStartowa, sztabTygodnia, tydzienPartii, utworzPartie, zDoswiadczeniem, type NowaPartiaDane } from './partieGry.ts';
@@ -53,7 +59,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   }
   const s: StanGry = {
     unia: pustaUnia(),
-    samorzad: { naListy: [], doGlowy: null, koniec: '', data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {} },
+    samorzad: { naListy: [], doGlowy: null, dogrywki: [], koniec: '', data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {} },
     wersja: WERSJA_STANU, ziarno, data: t.kraj.start, tydzien: 0, dzien: 0, gracz: start.rodzaj === 'istniejaca' ? start.partia : ID_NOWEJ, tytulStartu: start.rodzaj, partie,
     nastroje: nastrojeStartowe(m, t.kraj.rzad, m.partie.map((p) => branza[p]!), t.kraj.listy), branza,
     spoleczenstwo: {
@@ -61,14 +67,16 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
       grupy: Object.fromEntries(t.grupy.map((g) => [g.id, g.start])), opinie: t.model.typy.map(() => t.model.osie.map(() => 0)), typy: t.model.typy.map(() => 0),
       antysystem: 50, polaryzacja: 60, makro: Object.fromEntries(Object.entries(t.swiat.makro).map(([k, v]) => [k, v.start])),
     },
-    ludnosc: ludnoscStartowa(w), rzad: { udzial: { ...t.kraj.rzad }, programy: [], premier: '', ministrowie: {}, priorytety: {}, postulaty: [], zadowolenie: {}, od: 0, ustepuje: false, proces: null, expose: null, wykonawcy: null },
+    ludnosc: ludnoscStartowa(w), rzad: { udzial: { ...t.kraj.rzad }, programy: [], premier: '', ministrowie: {}, priorytety: {}, postulaty: [], umowa: {}, zadowolenie: {}, od: 0, ustepuje: false, proces: null, expose: null, wykonawcy: null },
     parlament: { kadencja: t.kraj.kadencja, od: t.kraj.ustroj.poczatek, koniec: t.kraj.koniecKadencji, marszalkowie: [null, null], wicemarszalkowie: [[], []], komisje: {}, przewodniczacy: {}, grupy: {}, druki: [], numerDruku: 0, numer: 0, pelnySklad: [0, 0], sledcza: null, absolutorium: null, stanowiska: {}, dyscyplina: 1, glosowania: [], wnioski: {} },
     glowa: { ...losujPolityka(w, ziarno, 'glowa', nazwiskaZajete(partie)), partia: t.kraj.ustroj.glowaPanstwa.partia, do: t.kraj.ustroj.glowaPanstwa.koniec, kadencja: t.kraj.ustroj.glowaPanstwa.kadencja, kancelaria: {} },
+    trybunal: { sedziowie: [], prezes: null, sprawy: [], wyroki: [], odroczone: [], numer: 0, badane: [], prosby: {}, wybor: null }, sady: { numer: 0, sprawy: [], archiwum: [], bezSubwencji: {}, uchybienia: {} },
     osoby: [], sprawy: [], zmianyRegul: [], plan: { id: 'rowno', budzet: null, lider: true }, raporty: [], archiwum: [], sondaze: [], wewnetrzne: [], aktywne: [], kolejka: [], ostatnieWydarzenia: {}, opoznione: [], rozglos: {}, debaty: [],
-    media: { temat: t.problemy[0]!.id, naglowki: [] }, mowy: [], kronika: [], porozumienia: [], oferty: [],
+    media: { temat: t.problemy[0]!.id, naglowki: [] }, mowy: [], kronika: [], kampanie: {}, wyniki: [], wieczory: [], porozumienia: { parlament: [], samorzad: [], unia: [] }, oferty: [], rozmowy: [],
     wybory: { data: null, komitety: [], niezarejestrowane: [], bloki: [], pakt: true, wynik: null }, historia: [], wyjasnienie: [],
   };
   for (const p of s.partie) for (const q of s.partie) if (p !== q) p.relacje[q.id] = relacjaStartowa(w, s, p.id, q.id);
+  s.trybunal = skladStartowy(w, s);
   parlamentNaStart(w, s);
   samorzadNaStart(w, s);
   uniaNaStart(w, s);
@@ -130,7 +138,10 @@ function zapiszHistorie(w: Swiat, s: StanGry): void {
   s.historia.push({ tydzien: s.tydzien, data: s.data, sondaze: { ...srednia(w, s) }, problemy: Object.fromEntries(Object.entries(s.spoleczenstwo.problemy).map(([k, v]) => [k, Math.round(v.poziom * 10) / 10])), antysystem: s.spoleczenstwo.antysystem, ocenaRzadu: s.nastroje.ocenaRzadu });
 }
 
-export const turaDzienna = (w: Swiat, s: StanGry): boolean => dniDoWyborow(s) <= w.t.parametry.dniKampaniiCodziennie;
+/** Ostatni tydzień przed wyborami prezydenckimi, samorządowymi i europejskimi też toczy się dzień po dniu. */
+const FINISZ = 7;
+const finisz = (s: StanGry): boolean => { const d = dniDoInnych(s); return d <= FINISZ; };
+export const turaDzienna = (w: Swiat, s: StanGry): boolean => dniDoWyborow(s) <= w.t.parametry.dniKampaniiCodziennie || finisz(s);
 
 /** Kończy turę. Zwraca nowy stan, a stary zostawia bez zmian. `wyjasniaj` dolicza rozkład zmian na przyczyny. */
 export function tura(w: Swiat, stan: StanGry, o: { wyjasniaj?: boolean } = {}): StanGry {
@@ -144,6 +155,7 @@ export function tura(w: Swiat, stan: StanGry, o: { wyjasniaj?: boolean } = {}): 
 
 /** Zmienia podany stan. Dla symulacji, które nie potrzebują poprzedniego. */
 export function przebiegTury(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean } = {}): void {
+  s.wieczory = [];
   if (faza(s) === 'po') { nowaKadencja(w, s); tydzien(w, s, o, false); return; }
   const dziennie = turaDzienna(w, s);
   if (dziennie) {
@@ -151,21 +163,24 @@ export function przebiegTury(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean } = 
     s.dzien += 1;
     const ja = partia(s, s.gracz);
     ja.dni = Math.min(3, ja.dni + 1);
-    if (s.data >= s.wybory.data!) { dzienWyborow(w, s); return; }
+    if (s.wybory.data && s.data >= s.wybory.data) { dzienWyborow(w, s); return; }
     dzienDebat(w, s, (x) => dodajSprawe(s, x));
     if (s.dzien === 3 || s.dzien === 5) { probyDebaty(s); ruchSztabu(w, s, 0.3); }
     // Na finiszu pracownie badają bez przerwy, a dwa dni przed głosowaniem ukazują się ostatnie sondaże przed ciszą
     const zostalo = dniDoWyborow(s);
     if (zostalo === 2) publikujSondaze(w, s, poparcieTeraz(w, s), 1, 'final'); else if (s.dzien === 4) publikujSondaze(w, s, poparcieTeraz(w, s), 0.5, 'srodek');
-    if (s.dzien < 7) return;
+    // Dzień innych wyborów zawsze kończy tydzień, żeby wyniki przyszły jeszcze tego wieczoru
+    if (s.dzien < 7 && !dzisWybory(s)) return;
     s.dzien = 0;
   } else {
     // Nie wolno przeskoczyć początku kampanii codziennej ani dnia wyborów
-    const krok = s.wybory.data ? Math.min(7, Math.max(1, dniDoWyborow(s) - w.t.parametry.dniKampaniiCodziennie)) : 7;
+    const krok = Math.max(1, Math.min(7, s.wybory.data ? dniDoWyborow(s) - w.t.parametry.dniKampaniiCodziennie : 7, dniDoInnych(s) - FINISZ));
     s.data = dodajDni(s.data, krok);
   }
   tydzien(w, s, o, dziennie);
 }
+
+const dzisWybory = (s: StanGry): boolean => [s.samorzad.data, s.unia.dataWyborow, s.glowa.wybory?.druga?.data ?? s.glowa.wybory?.data, ...s.samorzad.terminy.flatMap((t) => (t.powszechne ? [t.data] : []))].includes(s.data);
 
 function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boolean): void {
   const przed = o.wyjasniaj ? { m: w.model(s), ...nastrojeWyborcze(w, s) } : null;
@@ -185,8 +200,11 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienBudzetu(w, s);
   tydzienMow(w, s);
   tydzienSledczej(s);
+  tydzienKampanii(w, s, (x) => dodajSprawe(s, x));
   tydzienGlowy(w, s);
   dzienDebat(w, s, (x) => dodajSprawe(s, x));
+  tydzienTrybunalu(w, s, (x) => dodajSprawe(s, x));
+  tydzienSadow(w, s, (x) => dodajSprawe(s, x));
   noweWydarzenia(w, s);
   // 3. Społeczeństwo, gospodarka, ludność, nowe ruchy
   const poziomy = Object.fromEntries(Object.entries(s.spoleczenstwo.problemy).map(([k, v]) => [k, v.poziom]));
@@ -211,7 +229,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
     // Zwykła praca kół w kampanii: podpisy zbierają się powoli także bez osobnej akcji
     if (faza(s) === 'kampania' && p.zarejestrowana && !s.wybory.komitety.length) dodajPodpisy(w, s, p, Math.round(podpisyZAkcji(w, p) * 0.3));
   }
-  s.oferty = s.oferty.filter((x) => x.termin > s.tydzien);
+  tydzienRozmow(w, s);
   kalendarzWyborow(w, s);
   rejestracjaList(w, s);
   // 5. Sondaże i media
@@ -236,15 +254,17 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
 /** Powody, dla których przewijanie czasu się zatrzymuje: coś wymaga uwagi gracza. */
 export function powodPauzy(w: Swiat, przed: StanGry, s: StanGry): string | null {
   if (faza(s) === 'po') return 'Głosowanie zakończone.';
+  if (s.wieczory.length) return 'Zamykają się lokale wyborcze. Zaczyna się wieczór wyborczy.';
   if (s.aktywne.some((a) => !przed.aktywne.some((b) => b.klucz === a.klucz))) return 'Nowe wydarzenie czeka na decyzję.';
   if (s.sprawy.some((a) => !przed.sprawy.some((b) => b.klucz === a.klucz))) return `Do decyzji: ${s.sprawy.find((a) => !przed.sprawy.some((b) => b.klucz === a.klucz))!.tytul}.`;
   if (s.parlament.kadencja !== przed.parlament.kadencja) return 'Zaczyna się nowa kadencja.';
   if (s.aktywne.some((a) => a.termin <= s.tydzien + 1)) return 'W tym tygodniu mija termin decyzji.';
   const wazny = porzadekObradTygodnia(w, s).find((p) => p.wazny);
   if (wazny) return `Przed końcem tygodnia głosowanie: ${wazny.tytul}.`;
-  if (s.oferty.some((o) => !przed.oferty.some((q) => q.od === o.od))) return 'Inna partia proponuje wspólną listę.';
+  if (s.oferty.some((o) => !przed.oferty.some((q) => q.od === o.od && q.arena === o.arena))) return 'Inna partia proponuje wspólną listę.';
   if (faza(s) !== faza(przed)) return 'Zarządzono wybory.';
-  if (turaDzienna(w, s) && !turaDzienna(w, przed)) return 'Ostatnia prosta: od teraz każda tura to jeden dzień.';
+  if (turaDzienna(w, s) && !turaDzienna(w, przed)) return 'Ostatnia prosta przed wyborami: od teraz każda tura to jeden dzień.';
+  for (const r of ['glowa', 'samorzad', 'unia'] as const) if (s.kampanie[r] && !przed.kampanie[r]) return `Zaczyna się kampania: ${NAZWY_WYBOROW[r].toLowerCase()}.`;
   if (partia(s, s.gracz).kasa < 0 && partia(przed, s.gracz).kasa >= 0) return 'Partia ma pustą kasę.';
   const nowe = s.kronika.filter((k) => k.tydzien > przed.tydzien || (k.tydzien === s.tydzien && k.data > przed.data)).find((k) => k.wazne && dotyczyGracza(s, k));
   return nowe ? nowe.tekst : null;

@@ -3,12 +3,12 @@
  * Ten sam kod działa w aplikacji (zapisy w SQLite) i w przeglądarce (zapisy w localStorage).
  */
 import {
-  glosujUE, kampaniaPE, lokomotywy, negocjujUE, podzialFunduszy, sciagnij, sprawozdanieUE, stanowiskoUE, ustepstwoUE, widokAktu, widokUnii, wspolnaListaPE, zabiegajOStanowisko, zalozGrupe, zaprosDelegacje, zmienGrupe, type SposobUE,
+  glosujUE, kampaniaPE, lokomotywy, negocjujUE, podzialFunduszy, sciagnij, sprawozdanieUE, stanowiskoUE, ustepstwoUE, widokAktu, widokUnii, zabiegajOStanowisko, zalozGrupe, zaprosDelegacje, zmienGrupe, type SposobUE,
   bledyNowejPartii, katalogProjektow, losujPolityka, mapaSondazowa, nazwaOsoby, nieufnoscMinistra, nowaGra, ocenaPakietu, odpowiedzNaOferte, odwolajMarszalka, partia, podajSieDoDymisji, porzadekObrad, powodPauzy, powolajSledcza, prognozaGracza,
   prosbaOZaufanie, przekonaj, przemow, przewin, rozstrzygnijSprawe, samorozwiazanie, slowniki, tura, uruchomProgram, ustawPakt, ustawPriorytet, wezKredyt, WERSJA_STANU, widok, widokLudzi, widokOsoby, widokParlamentu, widokRzadu, widokUstroju, wieczorWyborczy,
   kandydatNaSzefa, odwolajSzefa, powolajNamiestnika, ustawBezKoalicji, ustawKampanie, ustawKierunek, wezPodOpieke, widokJednostki, widokSamorzadu,
   szefRzadu, glosujTeraz, ocenaBudzetu, transmisja, widokBudzetu, widokMownicy, widokPosiedzenia, wyglosExpose, wystap, zlozBudzet, type Budzet, type Wystapienie,
-  glosyNaSali, inicjatywa, powolajDoZarzadu, przygotujDebate, wyznaczSzefaKlubu, wniesProjekt, wotumNieufnosci, wotumZaufania, wycofaj, wyjdzZKoalicji, wykonaj, wymienMinistra, zaproponujListe, zaprosDoRzadu, zdecyduj, zerwij, type Druk, type Glos, type NowyProjekt, type Odpowiedz, type Sposob, type Slowniki, type StanGry, type Start, type Swiat,
+  glosyNaSali, inicjatywa, powolajDoZarzadu, przygotujDebate, wyznaczSzefaKlubu, wniesProjekt, wotumNieufnosci, wotumZaufania, wycofaj, wyjdzZKoalicji, wykonaj, wymienMinistra, zlozSkarge, poprosOPytanie, audyt, widokSadow, otworzRozmowy, przyjmijZadania, negocjujZaproszenie, odpowiedzRzadowi, type Przydzial, przyjmijWarunki, rozpocznijRozmowy, zakonczRozmowy, zaproponujWarunki, ustawTemat, ustawRegiony, wyjazd, wystawKandydata, prawybory, zbiorkaPodpisow, poziomKampaniiGlowy, prosOPoparcie, widokWyborow, wieczorOgolny, type Arena, type WarunkiListy, type RodzajKampanii, zaprosDoRzadu, zdecyduj, zerwij, type Druk, type Glos, type NowyProjekt, type Odpowiedz, type Sposob, type Slowniki, type StanGry, type Start, type Swiat,
 } from '../../engine/src/index.ts';
 
 export interface OpisZapisu { id: string; nazwa: string; zapisano: string; data: string; partia: string; kolor: string; koniec: boolean; wersja: number }
@@ -92,9 +92,27 @@ export class Sesja {
   async akcja(d: { id: string; cel?: string }) { return this.po(this.zmien((s) => wykonaj(this.w, s, s.gracz, d.id, d.cel))); }
   async decyzja(d: { klucz: string; opcja: number }) { return this.po({ ok: true, opis: this.zmien((s) => zdecyduj(this.w, s, d.klucz, d.opcja)) }); }
   async kredyt(d: { zl: number }) { return this.po(this.zmien((s) => wezKredyt(this.w, s, s.gracz, d.zl))); }
-  async lista(d: { partner: string; forma: 'koalicja' | 'lista' }) { return this.po(this.zmien((s) => zaproponujListe(this.w, s, s.gracz, d.partner, d.forma))); }
-  async oferta(d: { od: string; przyjmij: boolean }) { return this.po(this.zmien((s) => odpowiedzNaOferte(this.w, s, d.od, d.przyjmij))); }
-  async zerwij() { return this.po(this.zmien((s) => zerwij(this.w, s, s.gracz))); }
+  async lista(d: { partner: string; forma: 'koalicja' | 'lista'; arena: Arena }) { return this.po(this.zmien((s) => rozpocznijRozmowy(this.w, s, d.partner, d.forma, d.arena))); }
+  async warunki(d: { partner: string; arena: Arena; warunki: WarunkiListy }) { return this.po(this.zmien((s) => zaproponujWarunki(this.w, s, d.arena, d.partner, d.warunki))); }
+  async przyjmijWarunki(d: { partner: string; arena: Arena; nazwa: string }) { return this.po(this.zmien((s) => przyjmijWarunki(this.w, s, d.arena, d.partner, d.nazwa))); }
+  async zakonczRozmowy(d: { partner: string; arena: Arena }) { return this.po(this.zmien((s) => zakonczRozmowy(s, d.arena, d.partner))); }
+  async oferta(d: { od: string; arena: Arena; co: 'tak' | 'nie' | 'negocjuj' }) { return this.po(this.zmien((s) => odpowiedzNaOferte(this.w, s, d.od, d.arena, d.co))); }
+  async zerwij(d: { arena: Arena }) { return this.po(this.zmien((s) => zerwij(this.w, s, s.gracz, d.arena))); }
+  async temat(d: { rodzaj: RodzajKampanii; temat: string }) { return this.po(this.zmien((s) => ustawTemat(this.w, s, d.rodzaj, d.temat))); }
+  async regionyKampanii(d: { rodzaj: RodzajKampanii; regiony: string[] }) { return this.po(this.zmien((s) => ustawRegiony(this.w, s, d.rodzaj, d.regiony))); }
+  async wyjazd(d: { rodzaj: RodzajKampanii; woj: string }) { return this.po(this.zmien((s) => wyjazd(this.w, s, d.rodzaj, d.woj))); }
+  async kandydatGlowy(d: { kto: string | null }) { return this.po(this.zmien((s) => wystawKandydata(this.w, s, d.kto))); }
+  async prawybory() { return this.po(this.zmien((s) => prawybory(this.w, s))); }
+  async podpisyGlowy() { return this.po(this.zmien((s) => zbiorkaPodpisow(this.w, s))); }
+  async kampaniaGlowy(d: { poziom: number }) { return this.po(this.zmien((s) => poziomKampaniiGlowy(s, d.poziom))); }
+  async poparcieGlowy(d: { partia: string; sposob: 'program' | 'obietnica' }) { return this.po(this.zmien((s) => prosOPoparcie(this.w, s, d.partia, d.sposob))); }
+  async wieczorObejrzany(d: { id: string }) { return this.po(this.zmien((s) => { s.wieczory = s.wieczory.filter((x) => x !== d.id); return { ok: true as const, opis: '' }; })); }
+  async sady() { return widokSadow(this.w, this.stan); }
+  async skargaTK(d: { program: string }) { return this.po(this.zmien((s) => zlozSkarge(this.w, s, s.gracz, d.program))); }
+  async prosbaTK(d: { druk: number }) { return this.po(this.zmien((s) => poprosOPytanie(s, d.druk))); }
+  async audyt() { return this.po(this.zmien((s) => audyt(s))); }
+  async wybory() { return widokWyborow(this.w, this.stan); }
+  async wieczorOgolny(d: { id: string }) { return wieczorOgolny(this.w, this.stan, d.id); }
   async pakt(d: { zgoda: boolean }) { return this.po(this.zmien((s) => ustawPakt(s, d.zgoda))); }
   async program(d: { id: string }) { return this.po(this.zmien((s) => uruchomProgram(this.w, s, s.gracz, d.id))); }
   async sprawa(d: { klucz: string; opcja: string }) { return this.po(this.zmien((s) => rozstrzygnijSprawe(this.w, s, d.klucz, d.opcja))); }
@@ -107,10 +125,14 @@ export class Sesja {
     return this.po(this.zmien((s) => { if (d.glos) s.parlament.stanowiska[d.druk] = d.glos; else delete s.parlament.stanowiska[d.druk]; return { ok: true as const, opis: d.glos ? 'Klub zna decyzję kierownictwa.' : 'Klub zagłosuje zgodnie z linią partii.' }; }));
   }
   async dyscyplina(d: { poziom: 0 | 1 | 2 }) { return this.po(this.zmien((s) => { s.parlament.dyscyplina = d.poziom; return { ok: true as const, opis: ['Klub głosuje swobodnie. Posłowie są zadowoleni, wyniki mniej pewne.', 'Zwykła dyscyplina.', 'Za wyłamanie się grożą kary. Mniej buntów, mniej lojalności.'][d.poziom]! }; })); }
-  async przekonaj(d: { druk: number; klub: string; sposob: Sposob }) { return this.po(this.zmien((s) => przekonaj(this.w, s, s.gracz, d.druk, d.klub, d.sposob))); }
+  async przekonaj(d: { druk: number; klub: string; sposob: Sposob; cel?: 'za' | 'przeciw' }) { return this.po(this.zmien((s) => przekonaj(this.w, s, s.gracz, d.druk, d.klub, d.sposob, d.cel))); }
   async tempo(d: { druk: number; szybciej: boolean }) { return this.po(this.zmien((s) => porzadekObrad(this.w, s, s.gracz, d.druk, d.szybciej))); }
   async wycofaj(d: { druk: number }) { return this.po(this.zmien((s) => wycofaj(s, s.gracz, d.druk))); }
-  async zapros(d: { partner: string; teki: string[]; postulaty: string[] }) { return this.po(this.zmien((s) => zaprosDoRzadu(this.w, s, d.partner, { teki: d.teki, postulaty: d.postulaty }))); }
+  async zapros(d: { partner: string; oferta: Przydzial }) { return this.po(this.zmien((s) => zaprosDoRzadu(this.w, s, d.partner, d.oferta))); }
+  async doStolu(d: { partner: string }) { return this.po(this.zmien((s) => otworzRozmowy(this.w, s, d.partner))); }
+  async przyjmijZadania(d: { partner: string }) { return this.po(this.zmien((s) => przyjmijZadania(this.w, s, d.partner))); }
+  async negocjujRzad(d: { chcemy: Przydzial }) { return this.po(this.zmien((s) => negocjujZaproszenie(this.w, s, d.chcemy))); }
+  async odpowiedzRzad(d: { tak: boolean }) { return this.po(this.zmien((s) => { const o = odpowiedzRzadowi(s, d.tak); if (o.ok) s.sprawy = s.sprawy.filter((x) => x.typ !== 'oferta-rzadu'); return o; })); }
   async wotum() { return this.po(this.zmien((s) => (s.rzad.proces?.kandydat === s.gracz ? wotumZaufania(this.w, s) : { ok: false as const, powod: 'Teraz nie Ty tworzysz rząd.' }))); }
   async nieufnosc(d: { kandydat: string }) { return this.po(this.zmien((s) => wotumNieufnosci(this.w, s, s.gracz, d.kandydat))); }
   async odwolajMinistra(d: { resort: string }) { return this.po(this.zmien((s) => nieufnoscMinistra(this.w, s, s.gracz, d.resort))); }
@@ -158,7 +180,6 @@ export class Sesja {
   async sciagnijUE(d: { id: string }) { return this.po(this.zmien((s) => sciagnij(this.w, s, d.id))); }
   async lokomotywa(d: { id: string; tak: boolean }) { return this.po(this.zmien((s) => lokomotywy(s, d.id, d.tak))); }
   async kampaniaUE(d: { poziom: number }) { return this.po(this.zmien((s) => kampaniaPE(s, d.poziom))); }
-  async listaUE(d: { partia: string | null }) { return this.po(this.zmien((s) => wspolnaListaPE(this.w, s, d.partia))); }
   async podzialUE(d: { podzial: string }) { return this.po(this.zmien((s) => podzialFunduszy(s, d.podzial))); }
   async unia() { return widokUnii(this.w, this.stan); }
   async uniaAkt(d: { nr: number }) { return widokAktu(this.w, this.stan, d.nr); }
@@ -191,9 +212,9 @@ export class Sesja {
 }
 
 export const METODY = [
-  'slowniki', 'losujLidera', 'sprawdzPartie', 'nowa', 'widok', 'tura', 'przewin', 'akcja', 'decyzja', 'kredyt', 'lista', 'oferta', 'zerwij', 'pakt', 'program',
-  'sprawa', 'plan', 'projekt', 'stanowisko', 'dyscyplina', 'przekonaj', 'tempo', 'wycofaj', 'zapros', 'wotum', 'nieufnosc', 'odwolajMinistra', 'minister', 'priorytet', 'rzadowe', 'marszalek', 'sledcza', 'przemow', 'zarzad', 'szefKlubu', 'probaDebaty', 'inicjatywa', 'glosy', 'opieka', 'kierunekSamorzadu', 'kandydatSamorzadu', 'odwolanieSamorzadu', 'kampaniaSamorzadowa', 'bezKoalicji', 'wojewoda', 'samorzad', 'samorzadJednostka',
-  'glosujUE', 'stanowiskoUE', 'negocjujUE', 'ustepstwoUE', 'sprawozdanieUE', 'stanowiskoPE', 'grupaPE', 'zaprosPE', 'zalozPE', 'sciagnijUE', 'lokomotywa', 'kampaniaUE', 'listaUE', 'podzialUE', 'unia', 'uniaAkt',
+  'slowniki', 'losujLidera', 'sprawdzPartie', 'nowa', 'widok', 'tura', 'przewin', 'akcja', 'decyzja', 'kredyt', 'lista', 'oferta', 'zerwij', 'pakt', 'program', 'warunki', 'przyjmijWarunki', 'zakonczRozmowy', 'temat', 'regionyKampanii', 'wyjazd', 'kandydatGlowy', 'prawybory', 'podpisyGlowy', 'kampaniaGlowy', 'poparcieGlowy', 'wieczorObejrzany', 'wybory', 'wieczorOgolny',
+  'sprawa', 'plan', 'projekt', 'stanowisko', 'dyscyplina', 'przekonaj', 'tempo', 'wycofaj', 'sady', 'skargaTK', 'prosbaTK', 'audyt', 'zapros', 'doStolu', 'przyjmijZadania', 'negocjujRzad', 'odpowiedzRzad', 'wotum', 'nieufnosc', 'odwolajMinistra', 'minister', 'priorytet', 'rzadowe', 'marszalek', 'sledcza', 'przemow', 'zarzad', 'szefKlubu', 'probaDebaty', 'inicjatywa', 'glosy', 'opieka', 'kierunekSamorzadu', 'kandydatSamorzadu', 'odwolanieSamorzadu', 'kampaniaSamorzadowa', 'bezKoalicji', 'wojewoda', 'samorzad', 'samorzadJednostka',
+  'glosujUE', 'stanowiskoUE', 'negocjujUE', 'ustepstwoUE', 'sprawozdanieUE', 'stanowiskoPE', 'grupaPE', 'zaprosPE', 'zalozPE', 'sciagnijUE', 'lokomotywa', 'kampaniaUE', 'podzialUE', 'unia', 'uniaAkt',
   'glosujTeraz', 'stanowiskoSali', 'wystap', 'expose', 'zlozBudzet', 'posiedzenie', 'transmisja', 'mownica', 'budzet', 'ocenaBudzetu',
   'parlament', 'katalog', 'pakiet', 'ustroj', 'rzad', 'ludzie', 'osoba', 'mapa', 'prognoza', 'wieczor', 'zapisy', 'zapisz', 'usunZapis', 'wczytaj',
 ] as const satisfies readonly (keyof Sesja)[];

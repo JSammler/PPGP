@@ -1,9 +1,6 @@
 /** Życie dłuższe niż jedna kampania: nowa kadencja, wybory głowy państwa, komisje śledcze, rozłamy i koniec partii. */
-import { obsadzKancelarie } from './kancelaria.ts';
-import { dniWolneWOknie, dodajDni, dodajMiesiace, niedziela, oknoZwykle } from '../kalendarz.ts';
+import { dodajDni, dodajMiesiace } from '../kalendarz.ts';
 import { normalna, strumien } from '../losowosc.ts';
-import { ordynacjaTypu } from '../reguly.ts';
-import { drugaTura, pierwszaTura, type Kandydat } from '../wybory.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { glosuj, wynikTekst, zapiszGlosowanie, type Stanowisko } from './glosowania.ts';
 import { mandaty, obsadzIzbe, osoba, parytet, przenies, zacznij, zakoncz } from './osoby.ts';
@@ -11,7 +8,6 @@ import { skrotNazwy, utworzPartie, zmianaLidera } from './partieGry.ts';
 import { najlepszaKoalicja, rozpocznijTworzenie, wyborMarszalka } from './rzad.ts';
 import { dodajWplyw, faza, udzialyPrawdziwe, zachowajPoparcie, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
-import { roznicaPogladow } from './spoleczenstwo.ts';
 import { dodajSprawe, opcjaSprawy } from './sprawy.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Partia, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
 import { dyskontynuacja, izbaPl, NEUTRALNE, szefRzadu } from './ustawy.ts';
@@ -144,7 +140,7 @@ export function nowaKadencja(w: Swiat, s: StanGry): void {
     // Noc wyborcza to prawdziwe badanie: pracownie poznają swój błąd
     for (const p of Object.keys(s.branza)) s.branza[p] = s.branza[p]! * 0.35;
     s.wybory = { data: null, komitety: [], niezarejestrowane: [], bloki: [], pakt: s.wybory.pakt, wynik: null };
-    s.porozumienia = []; s.oferty = [];
+    s.porozumienia.parlament = []; s.oferty = s.oferty.filter((o) => o.arena !== 'parlament'); s.rozmowy = s.rozmowy.filter((r) => r.arena !== 'parlament');
   }, (przed) => {
     const cel = Object.fromEntries(Object.entries(przed).map(([p, u]) => [p, Math.max(1e-6, bezKampanii[p]!) ** (1 - z) * Math.max(1e-6, u) ** z]));
     const suma = Object.values(cel).reduce((a, b) => a + b, 0);
@@ -153,7 +149,9 @@ export function nowaKadencja(w: Swiat, s: StanGry): void {
   for (const p of s.partie) {
     const y = x.partie[p.id];
     p.kasa += y?.zwrot ?? 0;
-    p.subwencja = y?.subwencja ?? 0;
+    const kara = s.sady.bezSubwencji[p.id];
+    if (kara) kara.ile = y?.subwencja ?? 0;
+    p.subwencja = kara ? 0 : y?.subwencja ?? 0;
     p.wydatkiKampanii = 0;
     p.podpisy = {};
     p.dni = w.t.parametry.dniLidera;
@@ -248,119 +246,6 @@ export function tydzienSledczej(s: StanGry): void {
   if (mocny) { zmienOcene(s, k.cel, 'wiarygodnosc', -3); zmienOcene(s, k.cel, 'lider', -2); zmienOcene(s, k.kto, 'lider', 2); } else { zmienOcene(s, k.kto, 'wiarygodnosc', -2); zmienOcene(s, k.cel, 'wiarygodnosc', 1.5); }
   zapisz(s, 'parlament', `Raport komisji śledczej: ${mocny ? `komisja opisuje poważne zaniedbania z czasów, gdy decydowała partia ${partia(s, k.cel).skrot}` : 'komisja nie ustaliła niczego nowego, a jej autorzy tłumaczą się z kosztów'}.`, k.kto, true);
   s.parlament.sledcza = null;
-}
-
-// ---------- Głowa państwa ----------
-
-/** Zapowiedź, kandydaci, głosowanie i objęcie urzędu. */
-export function tydzienGlowy(w: Swiat, s: StanGry): void {
-  const g = s.glowa;
-  const { umieralnosc } = w.t.swiat;
-  if (s.tydzien % 52 === 0) g.wiek++;
-  if (!g.wybory && strumien(s.ziarno, `glowa/${s.tydzien}`).ulamek() < umieralnosc[Math.min(umieralnosc.length - 1, Math.floor(g.wiek / 5))]! / 52) {
-    zapisz(s, 'wybory', `Umiera ${w.t.kraj.ustroj.glowa} ${nazwaOsoby(g)}. Obowiązki przejmuje ${izbaPl(w, 0).marszalek}, a wybory odbędą się w ciągu dwóch miesięcy.`, undefined, true);
-    zapowiedz(w, s, dodajDni(s.data, 63 - new Date(s.data).getUTCDay()));
-    g.do = dodajDni(s.data, 90);
-    return;
-  }
-  const o = ordynacjaTypu(w.reguly(s).wybory, w.t.kraj.ustroj.wyboryGlowy, s.data, 'dwie-tury');
-  if (!g.wybory) {
-    const okno = oknoZwykle(o, g.do);
-    if (s.data < dodajDni(okno.od, -140)) return;
-    const dni = dniWolneWOknie(okno, w.t.dniWolne).filter(niedziela);
-    zapowiedz(w, s, dni[strumien(s.ziarno, `termin-glowy/${g.do}`).calkowita(dni.length)]!);
-    return;
-  }
-  if (s.data >= g.wybory.data) wyboryGlowy(w, s);
-}
-function zapowiedz(w: Swiat, s: StanGry, data: string): void {
-  const { glowa, wyboryGlowy } = w.t.kraj.ustroj;
-  s.glowa.wybory = { data, kandydaci: {}, poparcia: {} };
-  zapisz(s, 'wybory', w.ustroj<string>(s, 'ustroj.wyborGlowy') === 'powszechny' ? `Wybory, których stawką jest urząd „${glowa}”, odbędą się ${data}.` : `Nową osobę na urząd „${glowa}” wybiorą połączone izby ${data}.`, undefined, true);
-  if (s.partie.every((p) => p.id !== s.gracz)) return;
-  const ja = partia(s, s.gracz);
-  const sr = srednia(w, s);
-  const maks = ordynacjaTypu(w.reguly(s).wybory, wyboryGlowy, s.data, 'dwie-tury').maksKadencji ?? 99;
-  const obecna = s.glowa.partia === ja.id && s.glowa.kadencja < maks;
-  if (obecna) { s.glowa.wybory.kandydaci[ja.id] = s.glowa.id; return; }
-  const inny = s.osoby.find((o) => o.id === s.samorzad.doGlowy && o.partia === ja.id && o.wiek >= 35) ?? s.osoby.filter((o) => o.partia === ja.id && o.wiek >= 35).sort((a, b) => b.cechy.charyzma + b.cechy.medialnosc - a.cechy.charyzma - a.cechy.medialnosc)[0];
-  const sojusznik = grajace(w, s).filter((p) => p !== ja && (sr[p.id] ?? 0) > (sr[ja.id] ?? 0)).sort((a, b) => roznicaPogladow(w, s, ja.id, a.id) - roznicaPogladow(w, s, ja.id, b.id))[0];
-  dodajSprawe(s, {
-    klucz: `glowa/${data}`, typ: 'glowa', tytul: `Kogo wystawiamy? Urząd: ${glowa}`, termin: s.tydzien + 6, domyslna: inny ? 'inny' : 'nikt', dane: { inny: inny?.id ?? '', sojusznik: sojusznik?.id ?? '' }, tekst: `Głosowanie ${data}. Kampania kandydata pokaże partię całemu krajowi, ale słaby wynik zostanie zapamiętany.`,
-    opcje: [
-      ...(ja.lider.wiek >= 35 ? [opcjaSprawy('lider', `Kandyduje ${nazwaOsoby(ja.lider)}`, 'Najbardziej znana twarz. Po wygranej partia będzie potrzebować nowego lidera.')] : []),
-      ...(inny ? [opcjaSprawy('inny', `Kandyduje ${nazwaOsoby(inny)}`, `Charyzma ${inny.cechy.charyzma}, medialność ${inny.cechy.medialnosc}.`)] : []),
-      ...(sojusznik ? [opcjaSprawy('poprzyj', `Poprzeć kandydata ${sojusznik.skrot}`, 'Lepsze relacje i mniej kosztów.')] : []), opcjaSprawy('nikt', 'Nie wystawiać nikogo', 'Partia znika z rozmów na kilka miesięcy.'),
-    ],
-  });
-}
-function wyboryGlowy(w: Swiat, s: StanGry): void {
-  const g = s.glowa;
-  const { glowa, wyboryGlowy: typ } = w.t.kraj.ustroj;
-  const o = ordynacjaTypu(w.reguly(s).wybory, typ, s.data, 'dwie-tury');
-  const prawda = udzialyPrawdziwe(w, s);
-  const plan = g.wybory!;
-  const maks = o.maksKadencji ?? 99;
-  const szukaj = (id: string) => (id === g.id ? { o: g, partia: g.partia } : osoba(s, id));
-  for (const p of grajace(w, s)) {
-    if (p.id === s.gracz || plan.poparcia[p.id] || !p.zarejestrowana || (srednia(w, s)[p.id] ?? 0) < 0.02) continue;
-    if (g.partia === p.id && g.kadencja < maks) { plan.kandydaci[p.id] = g.id; continue; }
-    const najlepszy = [p.lider, ...s.osoby.filter((x) => x.partia === p.id)].filter((x) => x.wiek >= 35).sort((a, b) => b.cechy.charyzma + b.cechy.medialnosc + (b === p.lider ? 12 : 0) - a.cechy.charyzma - a.cechy.medialnosc - (a === p.lider ? 12 : 0))[0];
-    if (najlepszy) plan.kandydaci[p.id] = najlepszy.id;
-  }
-  const lista = Object.entries(plan.kandydaci).flatMap(([p, id]) => { const x = szukaj(id); return x ? [{ p, id, o: x.o }] : []; });
-  const sila = (x: (typeof lista)[number]): number => (x.o.cechy.charyzma + x.o.cechy.medialnosc - 116) / 75 + (x.id === g.id ? 0.35 : 0) + 0.16 * normalna(strumien(s.ziarno, `kampania-glowy/${plan.data}/${x.p}`));
-  const los = { los: strumien(s.ziarno, `glowa-remis/${plan.data}`), protokol: [] };
-  const tury: Record<string, number>[] = [];
-  let kto: string | undefined;
-  if (w.ustroj<string>(s, 'ustroj.wyborGlowy') !== 'powszechny') {
-    // Wybór przez połączone izby: kluby popierają najbliższego kandydata, bez większości odpada najsłabszy
-    const [a, b] = [mandaty(s, 0), mandaty(s, 1)];
-    let zostali = [...lista];
-    while (!kto && zostali.length) {
-      const glosy: Record<string, number> = Object.fromEntries(zostali.map((x) => [x.p, 0]));
-      for (const p of s.partie) { const ile = (a[p.id] ?? 0) + (b[p.id] ?? 0); const wybor = zostali.map((x) => [x.p === p.id ? -9 : roznicaPogladow(w, s, p.id, x.p) - (p.relacje[x.p] ?? 0) / 60, x.p] as const).sort((q, r) => q[0] - r[0])[0]!; glosy[wybor[1]]! += ile; }
-      const razem = Object.values(glosy).reduce((q, r) => q + r, 0) || 1;
-      tury.push(Object.fromEntries(Object.entries(glosy).map(([p, n]) => [p, (100 * n) / razem])));
-      const naj = Object.entries(glosy).sort((q, r) => r[1] - q[1])[0]!;
-      if (naj[1] * 2 > razem || zostali.length === 1) kto = naj[0];
-      else { const odpada = Object.entries(glosy).sort((q, r) => q[1] - r[1])[0]![0]; zostali = zostali.filter((x) => x.p !== odpada); }
-    }
-  } else if (lista.length) {
-    // Wyborcy każdej partii głosują głównie na jej kandydata, a pozbawieni własnego wybierają najbliższego
-    const rozdziel = (kand: typeof lista): Kandydat[] => {
-      const g2: Record<string, number> = Object.fromEntries(kand.map((x) => [x.p, 0]));
-      for (const p of s.partie) {
-        const u = prawda[p.id] ?? 0;
-        const wagi = kand.map((x) => Math.exp(sila(x) * 1.3 + (x.p === p.id ? 3.4 : plan.poparcia[p.id] === x.p ? 1.4 : 0) - 1.5 * roznicaPogladow(w, s, p.id, x.p) + 1.1 * Math.sqrt(prawda[x.p] ?? 0) + (p.relacje[x.p] ?? 0) / 110));
-        const razem = wagi.reduce((q, r) => q + r, 0);
-        kand.forEach((x, i) => (g2[x.p]! += (u * wagi[i]!) / razem));
-      }
-      return kand.map((x) => ({ id: x.p, glosy: Math.round(g2[x.p]! * 2e7) }));
-    };
-    const procent = (k: readonly Kandydat[]): Record<string, number> => { const q = k.reduce((x, y) => x + y.glosy, 0) || 1; return Object.fromEntries(k.map((x) => [x.id, (100 * x.glosy) / q])); };
-    const pierwsza = rozdziel(lista);
-    tury.push(procent(pierwsza));
-    const r = pierwszaTura(o, pierwsza, los);
-    if (r.typ === 'wybrany') kto = r.kto;
-    else if (r.typ === 'druga-tura') { const druga = rozdziel(lista.filter((x) => r.finalisci.includes(x.p))); tury.push(procent(druga)); const d = drugaTura(druga, los); if (d.typ === 'wybrany') kto = d.kto; }
-  }
-  const zwyciezca = lista.find((x) => x.p === kto) ?? lista[0];
-  const opisTury = (t: Record<string, number>): string => Object.entries(t).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([p, x]) => `${partia(s, p).skrot} ${x.toFixed(1).replace('.', ',')}%`).join(', ');
-  const lat = o.kadencjaLat;
-  const od = g.do > s.data ? g.do : s.data;
-  if (!zwyciezca) { g.do = dodajMiesiace(g.do, 3); delete g.wybory; return; }
-  zapisz(s, 'wybory', `Wybory, urząd „${glowa}”: wygrywa ${nazwaOsoby(zwyciezca.o)} (${partia(s, zwyciezca.p).skrot}). ${tury.map((t, i) => `${tury.length > 1 ? `Tura ${i + 1}: ` : ''}${opisTury(t)}`).join('. ')}.`, zwyciezca.p, true);
-  for (const x of lista) { const u = tury[0]![x.p]! / 100; const r = u - (prawda[x.p] ?? 0); zmienOcene(s, x.p, 'lider', ogranicz(r * 25, -3, 3)); dodajWplyw(w, s, { przyczyna: 'wydarzenie', opis: 'Wybory głowy państwa', partia: x.p, sila: ogranicz(0.6 * r, -0.05, 0.08) + (x.p === kto ? 0.06 : 0) }); const q = partia(s, x.p); q.znajomosc = ogranicz(q.znajomosc + 25 * (1 - q.znajomosc / 100), 0, 100); }
-  const poprzednia = zwyciezca.id === g.id;
-  const nowa = JSON.parse(JSON.stringify(zwyciezca.o)) as StanGry['glowa'];
-  s.glowa = { ...nowa, izba: null, partia: zwyciezca.p, do: dodajMiesiace(od, 12 * lat), kadencja: poprzednia ? g.kadencja + 1 : 1, ostatnie: { data: plan.data, tury, kandydaci: Object.fromEntries(lista.map((x) => [x.p, nazwaOsoby(x.o)])) }, kancelaria: poprzednia ? g.kancelaria : {} };
-  delete s.glowa.wybory;
-  if (poprzednia) return;
-  zacznij(s.glowa, glowa, od);
-  obsadzKancelarie(w, s);
-  const p = partia(s, zwyciezca.p);
-  if (p.lider.id === zwyciezca.id) { zmianaLidera(w, s, p, `${nazwaOsoby(p.lider)} obejmuje najwyższy urząd i oddaje partię.`, false); if (s.rzad.premier === zwyciezca.id) s.rzad.premier = p.lider.id; } else s.osoby = s.osoby.filter((x) => x.id !== zwyciezca.id);
 }
 
 // ---------- Rozłamy ----------

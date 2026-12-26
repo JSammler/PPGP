@@ -4,7 +4,7 @@ import { naUrzedzieLokalnym, osoba } from './osoby.ts';
 import { grajace, nazwaOsoby, partia, znajdz, type AktUnii, type Glos, type StanGry, type Swiat } from './stan.ts';
 import { srednia } from './sondazeGry.ts';
 import {
-  bezGrupy, chetneDelegacje, chetniDoListy, czegoChce, czyPrzechodzi, doGlosowaniaUE, glosKraju, glosPoslow, grupaPartiiPE, grupyPE, izolowana, KAMPANIE_PE, KOSZT_SPRAWOZDANIA, KOSZT_STANOWISKA, KOSZT_ZAPROSZENIA, KROKI_NARUSZENIA,
+  bezGrupy, chetneDelegacje, czegoChce, czyPrzechodzi, doGlosowaniaUE, glosKraju, glosPoslow, grupaPartiiPE, grupyPE, izolowana, KAMPANIE_PE, KOSZT_SPRAWOZDANIA, KOSZT_STANOWISKA, KOSZT_ZAPROSZENIA, KROKI_NARUSZENIA,
   MAKS_LOKOMOTYW, odlegloscGrupy, opiniaPanstwa, opiniaPartiiUE, policzPE, pozycjaGrupy, policzRade, poslowiePartii, praworzadnosc, przeszkodaGrupy, ROZMOWY_W_TYGODNIU, skladPE, stanWlasnej, szansaRozmowy, wGrze, wzorAktu, type ProgRady,
 } from './unia.ts';
 import { szefRzadu, wToku } from './ustawy.ts';
@@ -48,7 +48,7 @@ export function widokUnii(w: Swiat, s: StanGry) {
     komisarz: { ...u.komisarz, skrot: partia(s, u.komisarz.partia).skrot, teka: znajdz(t.teki, u.komisarz.teka, 'teka').nazwa, nominacja: u.nominacja },
     szczyty: [...u.szczyty].reverse().map((x) => ({ ...x, temat: znajdz(t.szczyty, x.id, 'szczyt').temat, kto: partia(s, x.kto).skrot })), szczyt: u.szczyt && { temat: znajdz(t.szczyty, u.szczyt.id, 'szczyt').temat, runda: u.szczyt.runda, wynik: u.szczyt.wynik, przebieg: u.szczyt.przebieg },
     wybory: {
-      data: u.dataWyborow, nastepne: u.koniec, kampania: u.kampania, kampanie: KAMPANIE_PE.map(({ nazwa, zl }) => ({ nazwa, zl })), wspolna: u.wspolna, chetni: u.dataWyborow ? chetniDoListy(w, s).map((p) => ({ id: p, nazwa: partia(s, p).nazwa })) : [], maks: MAKS_LOKOMOTYW, listy: u.listy.flatMap((id) => { const o = osoba(s, id)?.o; return o ? [{ id, nazwa: nazwaOsoby(o) }] : []; }),
+      data: u.dataWyborow, nastepne: u.koniec, kampania: u.kampania, kampanie: KAMPANIE_PE.map(({ nazwa, zl }) => ({ nazwa, zl })), maks: MAKS_LOKOMOTYW, listy: u.listy.flatMap((id) => { const o = osoba(s, id)?.o; return o ? [{ id, nazwa: nazwaOsoby(o) }] : []; }),
       ludzie: u.dataWyborow ? s.osoby.filter((o) => o.partia === s.gracz && !naUrzedzieLokalnym(s, o.id) && !u.listy.includes(o.id)).sort((a, b) => b.cechy.medialnosc + b.cechy.charyzma - a.cechy.medialnosc - a.cechy.charyzma).slice(0, 40).map((o) => ({ id: o.id, nazwa: nazwaOsoby(o), znana: Math.round((o.cechy.medialnosc + o.cechy.charyzma) / 2), funkcja: s.rzad.premier === o.id ? 'premier' : Object.values(s.rzad.ministrowie).includes(o.id) ? 'w rządzie' : o.izba === null ? '' : w.t.kraj.ustroj.izby[o.izba].czlonek })) : [],
       wynik: u.wynik && { ...u.wynik, frekwencja: zaokr(u.wynik.frekwencja), partie: Object.entries(u.wynik.partie).map(([p, x]) => ({ id: p, skrot: partia(s, p).skrot, kolor: partia(s, p).kolor, ...x, procent: zaokr(x.procent), sondaz: zaokr(x.sondaz) })).filter((x) => x.procent >= 0.3).sort((a, b) => b.procent - a.procent) },
       sondaze: grajace(w, s).map((p) => ({ id: p.id, skrot: p.skrot, sondaz: zaokr(100 * (srednia(w, s)[p.id] ?? 0)) })).sort((a, b) => b.sondaz - a.sondaz).slice(0, 8),

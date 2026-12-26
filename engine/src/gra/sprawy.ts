@@ -1,10 +1,13 @@
 /** Sprawy parlamentu i rządu, w których decyduje lider. Każda ma termin i rozsądny wybór domyślny: brak odpowiedzi nie psuje gry. */
+import { rozstrzygnijSad } from './sady.ts';
+import { rozstrzygnijTrybunal } from './trybunal.ts';
+import { przyjmijZadania, zaprosDoRzadu } from './koalicja.ts';
 import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { NAZWA_GLOSU } from './glosowania.ts';
-import { mandaty, osoba, przenies, nowyDom, uzupelnijZaplecze } from './osoby.ts';
+import { mandaty, przenies, nowyDom, uzupelnijZaplecze } from './osoby.ts';
 import { zmianaLidera } from './partieGry.ts';
-import { checKoalicji, kosztProgramow, najlepszaKoalicja, odpowiedzRzadowi, partiaResortu, podzialTek, postulatyPartii, programyRzadu, uruchomProgram, zaprosDoRzadu, zebranySklad, powolajMinistra, wiekszoscIzby } from './rzad.ts';
+import { checKoalicji, kosztProgramow, najlepszaKoalicja, odpowiedzRzadowi, partiaResortu, podzialTek, postulatyPartii, programyRzadu, uruchomProgram, czerwoneLinie, zebranySklad, powolajMinistra, wiekszoscIzby } from './rzad.ts';
 import { faza, zmienOcene } from './skutki.ts';
 import { kandydatNaUrzad } from './osoby.ts';
 import { rozstrzygnijGwiazde } from './gwiazdy.ts';
@@ -18,6 +21,8 @@ import { zlozBudzet } from './posiedzenie.ts';
 import { rozstrzygnijInterakcje } from './interakcje.ts';
 import { rozstrzygnijKoalicjeLokalna, rozstrzygnijLokalna } from './samorzad.ts';
 import { rozstrzygnijZarzad } from './zarzad.ts';
+import { prawybory, rozstrzygnijDruga, wystawKandydata } from './glowa.ts';
+import { rozstrzygnijZdarzenieKampanii } from './kampanie.ts';
 
 type Opcja = Sprawa['opcje'][number];
 const dodaj = (s: StanGry, x: Omit<Sprawa, 'dane'> & { dane?: Sprawa['dane'] }): void => { if (!s.sprawy.some((y) => y.klucz === x.klucz)) s.sprawy.push({ dane: {}, ...x }); };
@@ -79,8 +84,8 @@ export function noweSprawy(w: Swiat, s: StanGry, chetni: readonly Osoba[]): void
       const sklad = [p.kandydat, ...Object.keys(p.oferty)];
       dodaj(s, {
         klucz: `rzad/${p.krok}/${p.kandydat}`, typ: 'oferta-rzadu', tytul: `${partia(s, p.kandydat).nazwa} zaprasza do rządu`, termin: p.termin, domyslna: checKoalicji(w, s, ja, sklad, f).wynik > 0 ? 'tak' : 'nie',
-        tekst: `Skład: ${sklad.map((x) => skr(s, x)).join(', ')}. Dla was: ${f.teki.map((t) => znajdz(w.t.resorty, t, 'resort').nazwa).join(', ') || 'bez ministerstw'}. Wasze postulaty w umowie: ${f.postulaty.map((t) => znajdz(w.t.programy, t, 'program').nazwa).join(', ') || 'żadnych'}.`,
-        opcje: [o('tak', 'Wchodzimy', 'Wpływ na rząd, ale też odpowiedzialność za jego oceny.'), o('wiecej', 'Chcemy więcej', 'Możecie zyskać jeszcze jedno ministerstwo albo stracić wszystko.'), o('nie', 'Zostajemy w opozycji', 'Bez wpływu na rząd, za to z wolnymi rękami.')],
+        tekst: `Skład: ${sklad.map((x) => skr(s, x)).join(', ')}. Dla was: ${f.teki.map((t) => znajdz(w.t.resorty, t, 'resort').nazwa).join(', ') || 'bez ministerstw'}. Wasze postulaty w umowie: ${f.postulaty.map((t) => znajdz(w.t.programy, t, 'program').nazwa).join(', ') || 'żadnych'}.${f.marszalek ? ' Do tego fotel marszałka.' : ''}${f.rezygnacje?.length ? ` Rząd nie ruszy tematu: ${f.rezygnacje.map((t) => znajdz(w.t.programy, t, 'program').nazwa).join(', ')}.` : ''}`,
+        opcje: [o('tak', 'Wchodzimy', 'Wpływ na rząd, ale też odpowiedzialność za jego oceny.'), o('rozmowy', 'Siadamy do negocjacji', 'Ministerstwa, postulaty, marszałek i czerwone linie. Rozmowy toczą się na ekranie „Rząd”.'), o('nie', 'Zostajemy w opozycji', 'Bez wpływu na rząd, za to z wolnymi rękami.')],
       });
     } else if (p.kandydat === ja) dodaj(s, {
       klucz: `misja/${p.krok}/${s.rzad.proces!.termin}`, typ: 'misja', tytul: 'Tworzysz rząd', termin: p.termin, domyslna: 'sztab',
@@ -148,6 +153,8 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
   const ja = partia(s, s.gracz);
   const tekst = (k: string): string => String(x.dane[k]);
   switch (x.typ) {
+    case 'sedzia': case 'wyrok': return rozstrzygnijTrybunal(w, s, x, opcja);
+    case 'sad': return rozstrzygnijSad(w, s, x, opcja);
     case 'unia': return rozstrzygnijUnie(w, s, x, opcja);
     case 'gwiazda': return rozstrzygnijGwiazde(w, s, x, opcja);
     case 'lokalna': return rozstrzygnijLokalna(w, s, x, opcja);
@@ -192,7 +199,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
       zapisz(s, 'partie', `${nazwaOsoby(os)} odchodzi z klubu ${ja.skrot}${dokad === w.t.kraj.zbiorcza ? '' : ` i przechodzi do ${skr(s, dokad)}`}.`, ja.id, true);
       return { ok: true, opis: `${nazwaOsoby(os)} odchodzi.` };
     }
-    case 'oferta-rzadu': return odpowiedzRzadowi(w, s, opcja === 'tak', opcja === 'wiecej');
+    case 'oferta-rzadu': return opcja === 'rozmowy' ? { ok: true, opis: 'Rozmowy prowadzisz na ekranie „Rząd”.' } : odpowiedzRzadowi(s, opcja === 'tak');
     case 'misja': {
       if (opcja === 'sam') return { ok: true, opis: 'Rozmowy prowadzisz na ekranie „Rząd”.' };
       const p = s.rzad.proces;
@@ -200,7 +207,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
       const k = najlepszaKoalicja(w, s, ja.id, p.krok === 3 ? { prog: Math.ceil(wiekszoscIzby(s) * 0.72) } : {});
       if (!k) return { ok: false, powod: 'Negocjatorzy nie widzą składu, który miałby większość.' };
       const teki = podzialTek(w, s, k.sklad);
-      for (const q of k.sklad.slice(1)) if (!p.odpowiedzi[q]) zaprosDoRzadu(w, s, q, { teki: teki[q]!, postulaty: postulatyPartii(w, s, q, 3) });
+      for (const q of k.sklad.slice(1)) if (!p.odpowiedzi[q] && !zaprosDoRzadu(w, s, q, { teki: teki[q]!, postulaty: postulatyPartii(w, s, q, 3), rezygnacje: czerwoneLinie(w, s, q, ja.id).slice(0, 1), ...(q === k.sklad[1] ? { marszalek: true } : {}) }).ok) przyjmijZadania(w, s, q);
       return { ok: true, opis: `Zebrany skład: ${zebranySklad(s).map((q) => skr(s, q)).join(', ')}.` };
     }
     case 'zaufanie': {
@@ -249,13 +256,13 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
       return { ok: true, opis: 'Zwolennicy są po waszej stronie, reszta widzi awanturę.' };
     }
     case 'glowa': {
-      const g = s.glowa.wybory;
-      if (!g) return { ok: true, opis: 'Termin minął.' };
-      if (opcja === 'lider') { g.kandydaci[ja.id] = ja.lider.id; return { ok: true, opis: `Kandydatem partii jest ${nazwaOsoby(ja.lider)}. W razie wygranej partię przejmie ktoś inny.` }; }
-      if (opcja === 'inny') { g.kandydaci[ja.id] = tekst('inny'); return { ok: true, opis: `Kandyduje ${nazwaOsoby(osoba(s, tekst('inny'))?.o ?? ja.lider)}.` }; }
-      if (opcja === 'poprzyj') { g.poparcia[ja.id] = tekst('sojusznik'); const q = partia(s, tekst('sojusznik')); q.relacje[ja.id] = ogranicz((q.relacje[ja.id] ?? 0) + 15, -100, 100); return { ok: true, opis: `Popieracie kandydata partii ${q.skrot}.` }; }
-      return { ok: true, opis: 'Partia nie wystawia kandydata.' };
+      if (!s.glowa.wybory || s.glowa.wybory.zamkniete) return { ok: true, opis: 'Termin minął.' };
+      if (opcja === 'prawybory') return prawybory(w, s);
+      return wystawKandydata(w, s, opcja === 'lider' ? ja.lider.id : opcja === 'inny' ? tekst('inny') : opcja === 'poprzyj' ? `partia/${tekst('sojusznik')}` : null);
     }
+    case 'glowa-druga': return rozstrzygnijDruga(w, s, opcja);
+    case 'kampania': return rozstrzygnijZdarzenieKampanii(w, s, x, opcja);
+    case 'druga-miasta': s.samorzad.wskazanie = opcja; return { ok: true, opis: opcja === 'nikt' ? 'W każdym mieście zdecydują wyborcy.' : 'Lokalni ludzie dostają jasny sygnał.' };
     case 'przywodztwo': {
       if (opcja === 'nowy') { zmianaLidera(w, s, ja, `${nazwaOsoby(ja.lider)} rezygnuje po porażce wyborczej.`); for (const y of s.osoby) if (y.partia === ja.id) y.lojalnosc = Math.min(100, y.lojalnosc + 6); return { ok: true, opis: `Partię prowadzi teraz ${nazwaOsoby(ja.lider)}.` }; }
       if (opcja === 'rozliczenie') { for (const y of s.osoby) if (y.partia === ja.id) y.lojalnosc = Math.max(0, y.lojalnosc - 3); zmienOcene(s, ja.id, 'wiarygodnosc', 1.5); return { ok: true, opis: 'Kongres był burzliwy, ale przywództwo się obroniło.' }; }

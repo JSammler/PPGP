@@ -5,7 +5,10 @@ import { dodajDni } from '../kalendarz.ts';
 import { ordynacja, regula } from '../reguly.ts';
 import { kosztObietnic, liczbaRegulyPartii, limitWydatkow, maksKredyt, progPodpisow, przeszkoda } from './akcje.ts';
 import { turaDzienna, mandatyRazem } from './gra.ts';
-import { bloki, komitety, ocenPropozycje, przeszkodaPorozumienia, terminKampanii, tydzienKoncaListy, zgloszenia } from './kampania.ts';
+import { bloki, komitety, terminKampanii, zgloszenia } from './kampania.ts';
+import { dniNaListy, NAZWY_AREN, progiAreny, ocenPropozycje, przeszkodaPorozumienia } from './listy.ts';
+import { dataKampanii, dniMiedzy } from './kampanie.ts';
+import { NAZWY_WYBOROW } from './wyniki.ts';
 import { bilansTygodnia, PUNKTY_CECH, ZAKRES_CECH } from './partieGry.ts';
 import { kosztProgramow, programyRzadu } from './rzad.ts';
 import { dniDoWyborow, faza, wagaGlosu } from './skutki.ts';
@@ -97,7 +100,7 @@ export function widok(w: Swiat, s: StanGry) {
     wybory: {
       data: s.wybory.data, dni: s.wybory.data ? dni : null, komitety: s.wybory.komitety, niezarejestrowane: s.wybory.niezarejestrowane, wynik: s.wybory.wynik,
       terminKomitetu: s.wybory.data ? dodajDni(s.wybory.data, -terminKampanii(w, s, 'kampania.komitetDni')) : null, terminList: s.wybory.data ? dodajDni(s.wybory.data, -terminKampanii(w, s, 'kampania.listyDni')) : null,
-      bloki: s.wybory.bloki.length ? s.wybory.bloki : bloki(w, s), pakt: s.wybory.pakt, planowane: komitety(w, s), otwarteNegocjacje: tydzienKoncaListy(w, s) > 0 && f !== 'po',
+      bloki: s.wybory.bloki.length ? s.wybory.bloki : bloki(w, s), pakt: s.wybory.pakt, planowane: komitety(w, s), otwarteNegocjacje: dniNaListy(w, s, 'parlament') > 0 && f !== 'po',
     },
     partie: s.partie.map((p) => ({
       id: p.id, nazwa: p.nazwa, skrot: p.skrot, kolor: p.kolor, logo: p.logo ?? null, linia: p.linia, liniaNazwa: w.linia(p.linia).nazwa, lider: nazwaOsoby(p.lider), wiekLidera: p.lider.wiek, zbiorcza: p.id === t.kraj.zbiorcza,
@@ -144,8 +147,10 @@ export function widok(w: Swiat, s: StanGry) {
     sprawy: s.sprawy.map((x) => ({ klucz: x.klucz, typ: x.typ, tytul: x.tytul, tekst: x.tekst, tygodni: x.termin - s.tydzien, opcje: x.opcje })), plan: s.plan, raporty: s.raporty.slice(-12), budzetSztabu: Math.round(budzetSztabu(s, ja)), zarzad: widokZarzadu(s), debaty: widokDebat(s), inicjatywy: Object.fromEntries(grajace(w, s).filter((p) => p.id !== s.gracz).map((p) => [p.id, t.interakcje.filter((d) => d.gracz).map((d) => ({ id: d.id, nazwa: d.gracz!, przeszkoda: przeszkodaInicjatywy(w, s, d, p.id) }))])),
     samorzad: { data: s.samorzad.data, koniec: s.samorzad.koniec, opieka: s.samorzad.opieka.length, rzadzimy: Object.values(s.samorzad.jednostki).some((j) => j.szef?.partia === s.gracz) },
     unia: { wybory: s.unia.dataWyborow, koniec: s.unia.koniec, zalegle: s.unia.wdrozenia.filter((x) => x.krok > 0).length, zamrozone: s.unia.fundusze.zamrozone > 0, glosowania: doGlosowaniaUE(s).map((a) => ({ nr: a.nr, nazwa: wzorAktu(w, a).nazwa, gdzie: a.etap as 'parlament' | 'rada' })), ostatnie: s.unia.glosowania.flatMap((g) => { const a = s.unia.akty.find((x) => x.nr === g.nr); return a ? [{ nr: g.nr, gdzie: g.gdzie, nazwa: wzorAktu(w, a).nazwa, przyjete: (g.gdzie === 'rada' ? a.rada : a.pe)!.przyjete }] : []; }) },
-    parlamentTydzien: wTygodniu(s), panstwo: widokPanstwa(w, s), posiedzenie: porzadekObradTygodnia(w, s).map((x) => ({ ...x, komisja: x.komisja ? znajdz(t.komisje, x.komisja, 'komisja').nazwa : null })), sondazeAWynik: s.archiwum.map((a) => ({ data: a.data, partie: Object.entries(a.partie).filter(([id]) => id !== t.kraj.zbiorcza && a.przed[id]).map(([id, x]) => ({ id, wynik: x.procent, sondaz: a.przed[id]!.sondaz, nastroje: a.przed[id]!.nastroje })).filter((x) => x.wynik >= 0.5 || x.sondaz >= 0.5).sort((x, y) => y.wynik - x.wynik) })), komitetySondaz: s.wybory.wynik ? [] : (s.wybory.komitety.length ? s.wybory.komitety : s.porozumienia).filter((k) => k.czlonkowie.length > 1).map((k) => ({ nazwa: k.nazwa, forma: 'rodzaj' in k ? (k.rodzaj === 'koalicja' ? 'koalicja' as const : 'lista' as const) : k.forma, czlonkowie: k.czlonkowie, sondaz: zaokr(100 * k.czlonkowie.reduce((a, id) => a + (sr[id] ?? 0), 0)) })), kadencja: s.parlament.kadencja, koniecKadencji: s.parlament.koniec, przemowienie: s.wybory.przemowienie ?? null, tworzeRzad: s.rzad.proces?.kandydat === s.gracz && !s.wybory.wynik, rzadUstepuje: s.rzad.ustepuje, mandatyKlubow: mandaty0(s), zakonczone: s.archiwum.length,
-    oferty: s.oferty.map((o) => ({ ...o, tygodni: o.termin - s.tydzien })), porozumienia: s.porozumienia,
+    parlamentTydzien: wTygodniu(s), panstwo: widokPanstwa(w, s), posiedzenie: porzadekObradTygodnia(w, s).map((x) => ({ ...x, komisja: x.komisja ? znajdz(t.komisje, x.komisja, 'komisja').nazwa : null })), sondazeAWynik: s.archiwum.map((a) => ({ data: a.data, partie: Object.entries(a.partie).filter(([id]) => id !== t.kraj.zbiorcza && a.przed[id]).map(([id, x]) => ({ id, wynik: x.procent, sondaz: a.przed[id]!.sondaz, nastroje: a.przed[id]!.nastroje })).filter((x) => x.wynik >= 0.5 || x.sondaz >= 0.5).sort((x, y) => y.wynik - x.wynik) })), komitetySondaz: s.wybory.wynik ? [] : (s.wybory.komitety.length ? s.wybory.komitety : s.porozumienia.parlament).filter((k) => k.czlonkowie.length > 1).map((k) => ({ nazwa: k.nazwa, forma: 'rodzaj' in k ? (k.rodzaj === 'koalicja' ? 'koalicja' as const : 'lista' as const) : k.forma, czlonkowie: k.czlonkowie, sondaz: zaokr(100 * k.czlonkowie.reduce((a, id) => a + (sr[id] ?? 0), 0)) })), kadencja: s.parlament.kadencja, koniecKadencji: s.parlament.koniec, przemowienie: s.wybory.przemowienie ?? null, tworzeRzad: s.rzad.proces?.kandydat === s.gracz && !s.wybory.wynik, rzadUstepuje: s.rzad.ustepuje, mandatyKlubow: mandaty0(s), zakonczone: s.archiwum.length,
+    oferty: s.oferty.map((o) => ({ ...o, tygodni: o.termin - s.tydzien, arenaNazwa: NAZWY_AREN[o.arena], prog: progiAreny(w, s, o.arena) })), porozumienia: s.porozumienia.parlament, wieczory: s.wieczory,
+    /** Wybory, które już są w kalendarzu, najbliższe pierwsze. */
+    najblizsze: [{ rodzaj: 'parlament' as const, data: s.wybory.wynik ? null : s.wybory.data }, ...(['glowa', 'samorzad', 'unia'] as const).map((rodzaj) => ({ rodzaj, data: dataKampanii(s, rodzaj) }))].flatMap((x) => (x.data && x.data > s.data ? [{ rodzaj: x.rodzaj, data: x.data, nazwa: NAZWY_WYBOROW[x.rodzaj], dni: dniMiedzy(s.data, x.data), druga: x.rodzaj === 'glowa' ? !!s.glowa.wybory?.druga : x.rodzaj === 'samorzad' && !s.samorzad.data }] : [])).sort((a, b) => a.dni - b.dni),
     media: s.media, kronika: s.kronika.slice(-450),
   };
 }
@@ -156,7 +161,7 @@ export function slowniki(w: Swiat) {
   const { t } = w;
   return {
     kraj: t.kraj.nazwa, wystapienia: { okazje: t.wystapienia.okazje, tony: t.wystapienia.tony }, limitBudzetu: LIMIT_BUDZETU, start: t.kraj.start, cechy: CECHY, osie: t.osie, typy: t.model.typy, linie: t.linie, programy: t.programy, wojewodztwa: t.swiat.wojewodztwa, przeszlosci: t.przeszlosci, punktyCech: PUNKTY_CECH, zakresCech: ZAKRES_CECH,
-    media: t.media, wiekiMediow: w.wieki, jednostki: t.model.jednostki.map((j) => ({ id: j.id, woj: j.woj, okreg: j.okreg, nazwa: t.swiat.nazwy[j.id] ?? 'Głosujący za granicą' })), okregi: t.kraj.okregi, koloryPartii: t.nazwy.kolory, resorty: t.resorty, ustroj: t.ustroj, plany: t.plany, tony: TONY.map((x) => ({ ...x })), izby: t.kraj.ustroj.izby, zbiorcza: t.kraj.zbiorcza,
+    historia: t.historia, media: t.media, wiekiMediow: w.wieki, jednostki: t.model.jednostki.map((j) => ({ id: j.id, woj: j.woj, okreg: j.okreg, nazwa: t.swiat.nazwy[j.id] ?? 'Głosujący za granicą' })), okregi: t.kraj.okregi, koloryPartii: t.nazwy.kolory, resorty: t.resorty, ustroj: t.ustroj, plany: t.plany, tony: TONY.map((x) => ({ ...x })), izby: t.kraj.ustroj.izby, zbiorcza: t.kraj.zbiorcza,
     partie: t.partie.filter((p) => p.id !== t.kraj.zbiorcza).map((p) => ({ ...p, sondaz: zaokr((t.model.start[p.id] ?? 0) * 100), rzadzi: t.kraj.rzad[p.id] ?? 0 })), problemy: t.problemy.map((p) => ({ id: p.id, nazwa: p.nazwa })), parametry: t.parametry, podpisyRejestracja: regula(t.regulyPartii, 'partia.podpisyRejestracja', t.kraj.start).wartosc as number,
   };
 }

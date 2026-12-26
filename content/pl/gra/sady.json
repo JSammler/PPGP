@@ -1,0 +1,258 @@
+{
+ "trybunal": {
+  "zrodlo": "ZMIERZONE: liczba sędziów, daty wyboru i większość, która ich wybrała (en.wikipedia.org, Constitutional Tribunal (Poland)). ZAŁOŻENIE: osoby, ich wiek i niezależność są zmyślone.",
+  "sedziowie": [
+   {
+    "od": "2018-01-30",
+    "kto": "pis",
+    "spor": "Wybór na miejsce zajęte wcześniej przez innego sędziego"
+   },
+   {
+    "od": "2019-04-08",
+    "kto": "pis"
+   },
+   {
+    "od": "2019-12-05",
+    "kto": "pis"
+   },
+   {
+    "od": "2019-12-05",
+    "kto": "pis"
+   },
+   {
+    "od": "2020-01-07",
+    "kto": "pis"
+   },
+   {
+    "od": "2020-04-09",
+    "kto": "pis"
+   },
+   {
+    "od": "2022-02-16",
+    "kto": "pis",
+    "prezes": "2030-12-09"
+   },
+   {
+    "od": "2026-04-01",
+    "kto": "ko"
+   },
+   {
+    "od": "2026-04-01",
+    "kto": "psl"
+   },
+   {
+    "od": "2026-04-09",
+    "kto": "ko",
+    "spor": "Prezydent odmówił przyjęcia ślubowania"
+   },
+   {
+    "od": "2026-04-09",
+    "kto": "lewica",
+    "spor": "Prezydent odmówił przyjęcia ślubowania"
+   },
+   {
+    "od": "2026-04-09",
+    "kto": "ko",
+    "spor": "Prezydent odmówił przyjęcia ślubowania"
+   },
+   {
+    "od": "2026-04-09",
+    "kto": "pl2050",
+    "spor": "Prezydent odmówił przyjęcia ślubowania"
+   },
+   {
+    "od": "2026-07-28",
+    "kto": "ko"
+   },
+   {
+    "od": "2026-10-14",
+    "kto": "lewica"
+   }
+  ],
+  "profile": [
+   {
+    "id": "swoj",
+    "nazwa": "Prawnik bliski partii",
+    "opis": "Zna wasz program i rozumie wasze racje. Opozycja będzie protestować.",
+    "niezaleznosc": [
+     0.2,
+     0.5
+    ]
+   },
+   {
+    "id": "autorytet",
+    "nazwa": "Uznany autorytet prawa",
+    "opis": "Orzeka po swojemu, także przeciwko wam. Buduje zaufanie do Trybunału.",
+    "niezaleznosc": [
+     0.72,
+     0.95
+    ]
+   },
+   {
+    "id": "kompromis",
+    "nazwa": "Kandydat uzgodniony z opozycją",
+    "opis": "Umiarkowany i mało znany. Ma największą szansę na szerokie poparcie.",
+    "niezaleznosc": [
+     0.5,
+     0.78
+    ]
+   }
+  ]
+ },
+ "sady": {
+  "okregowy": "sąd okręgowy",
+  "apelacyjny": "sąd apelacyjny",
+  "najwyzszy": "Sąd Najwyższy",
+  "administracyjny": "wojewódzki sąd administracyjny",
+  "nsa": "Naczelny Sąd Administracyjny",
+  "komisja": "Państwowa Komisja Wyborcza"
+ },
+ "zarzuty": [
+  {
+   "id": "uprawnienia",
+   "nazwa": "przekroczenie uprawnień",
+   "opis": "Chodzi o decyzje podjęte na poprzednim stanowisku w urzędzie."
+  },
+  {
+   "id": "niegospodarnosc",
+   "nazwa": "niegospodarność w spółce",
+   "opis": "Prokuratura bada umowy podpisane w spółce z udziałem skarbu państwa."
+  },
+  {
+   "id": "oswiadczenie",
+   "nazwa": "nieprawda w oświadczeniu majątkowym",
+   "opis": "W oświadczeniu zabrakło mieszkania i pożyczki od znajomych."
+  },
+  {
+   "id": "przetarg",
+   "nazwa": "ustawienie przetargu",
+   "opis": "Firma znajomych wygrała przetarg, którego warunki pasowały tylko do niej."
+  },
+  {
+   "id": "dotacja",
+   "nazwa": "wyłudzenie dotacji",
+   "opis": "Fundacja rozliczyła szkolenia, które według śledczych się nie odbyły."
+  },
+  {
+   "id": "wypadek",
+   "nazwa": "spowodowanie wypadku",
+   "opis": "Samochód potrącił pieszego na przejściu. Pieszy wyszedł ze szpitala po dwóch miesiącach."
+  },
+  {
+   "id": "tajemnica",
+   "nazwa": "ujawnienie tajemnicy służbowej",
+   "opis": "Dokument z klauzulą trafił do dziennikarzy. Ślad prowadzi do biura poselskiego."
+  },
+  {
+   "id": "kilometrowki",
+   "nazwa": "nierzetelne rozliczenie podróży",
+   "opis": "Suma rozliczonych przejazdów nie zgadza się z kalendarzem posiedzeń."
+  },
+  {
+   "id": "powolywanie",
+   "nazwa": "powoływanie się na wpływy",
+   "opis": "Przedsiębiorca twierdzi, że obiecano mu załatwienie sprawy w ministerstwie."
+  }
+ ],
+ "wyborcze": [
+  {
+   "id": "podatek",
+   "my": "Rywal mówi w spocie, że chcecie podnieść podatki emerytom. Nie ma tego w waszym programie.",
+   "oni": "Sztab podał w spocie liczbę, której nie ma w żadnym dokumencie. Rywal idzie do sądu."
+  },
+  {
+   "id": "glosowanie",
+   "my": "Na ulotkach rywala czytamy, że głosowaliście za ustawą, choć byliście przeciw.",
+   "oni": "Na waszej ulotce jest nieprawdziwa informacja o tym, jak głosował klub rywala."
+  },
+  {
+   "id": "zdjecie",
+   "my": "Rywal użył w spocie zdjęcia z innego wydarzenia i twierdzi, że to wasz wiec.",
+   "oni": "W waszym filmie jest nagranie z innego roku. Rywal żąda sprostowania."
+  },
+  {
+   "id": "dlug",
+   "my": "Rywal rozpowszechnia informację, że wasz samorząd jest bankrutem. Budżet jest zrównoważony.",
+   "oni": "Wasz plakat mówi o bankructwie miasta rządzonego przez rywala. Dane tego nie potwierdzają."
+  },
+  {
+   "id": "szpital",
+   "my": "W internecie krąży materiał rywala o szpitalu, który rzekomo zamknęliście. Szpital działa.",
+   "oni": "Wasz profil napisał o zamkniętym szpitalu. Szpital działa, a rywal ma na to dokumenty."
+  },
+  {
+   "id": "cytat",
+   "my": "Rywal przypisał waszej partii zdanie, którego nikt z was nie powiedział.",
+   "oni": "Wasz sztab przypisał rywalowi zdanie wyrwane z kontekstu i skrócone."
+  },
+  {
+   "id": "sondaz",
+   "my": "Rywal publikuje sondaż pracowni, która nie istnieje.",
+   "oni": "Wasz okręg opublikował sondaż bez podania, kto go zrobił."
+  },
+  {
+   "id": "unia",
+   "my": "Rywal twierdzi, że oddaliście w Brukseli pieniądze dla rolników. Dokumenty mówią co innego.",
+   "oni": "Wasz spot mówi, że rywal zablokował unijne pieniądze. Decyzja zapadła gdzie indziej."
+  }
+ ],
+ "dobra": [
+  {
+   "id": "wywiad",
+   "my": "W wywiadzie telewizyjnym polityk rywala nazwał waszych ludzi złodziejami.",
+   "oni": "Ktoś z waszego klubu nazwał w telewizji polityków rywala złodziejami."
+  },
+  {
+   "id": "wpis",
+   "my": "Rywal opublikował wpis, w którym zarzuca wam układy z firmą budowlaną.",
+   "oni": "Na oficjalnym profilu partii pojawił się wpis o układach rywala z firmą budowlaną."
+  },
+  {
+   "id": "ksiazka",
+   "my": "Doradca rywala wydał książkę z rozdziałem o waszej partii. Kilka stron to zmyślenia.",
+   "oni": "Wasz były doradca opisał w książce kulisy rozmów z rywalem. Rywal mówi o zmyśleniach."
+  },
+  {
+   "id": "wiec",
+   "my": "Na wiecu rywala padły słowa o zdradzie. Nagranie obejrzało milion osób.",
+   "oni": "Na waszym wiecu padły pod adresem rywala słowa o zdradzie."
+  },
+  {
+   "id": "billboard",
+   "my": "Fundacja bliska rywalowi wykupiła billboardy z oskarżeniami wobec waszej partii.",
+   "oni": "Fundacja kojarzona z wami wykupiła billboardy z oskarżeniami wobec rywala."
+  }
+ ],
+ "administracyjne": [
+  {
+   "id": "statut",
+   "tytul": "uchwała o statucie szpitala",
+   "opis": "Sejmik połączył dwa szpitale. Nadzór uważa, że zabrakło konsultacji."
+  },
+  {
+   "id": "kolej",
+   "tytul": "uchwała o połączeniach kolejowych",
+   "opis": "Sejmik zmienił umowę z przewoźnikiem. Nadzór kwestionuje tryb."
+  },
+  {
+   "id": "dotacje",
+   "tytul": "uchwała o dotacjach dla organizacji",
+   "opis": "Nadzór twierdzi, że zasady konkursu faworyzują wybrane organizacje."
+  },
+  {
+   "id": "smog",
+   "tytul": "uchwała antysmogowa",
+   "opis": "Nadzór widzi przekroczenie upoważnienia z ustawy."
+  },
+  {
+   "id": "dyrektor",
+   "tytul": "odwołanie szefa instytucji kultury",
+   "opis": "Zdaniem nadzoru kadencji nie można skrócić bez podania przyczyny."
+  },
+  {
+   "id": "pomnik",
+   "tytul": "uchwała o patronie roku",
+   "opis": "Spór o symbole trafił do nadzoru, a potem do gazet."
+  }
+ ]
+}

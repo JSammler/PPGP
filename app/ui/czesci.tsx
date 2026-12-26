@@ -5,8 +5,8 @@ import type { Metoda, Argument, Wynik } from '../wspolne/sesja.ts';
 import { wolaj } from './klient.ts';
 import { ZNAK } from './format.ts';
 
-export type Ekran = 'pulpit' | 'dzialania' | 'partia' | 'mapa' | 'sondaze' | 'spoleczenstwo' | 'partie' | 'parlament' | 'rzad' | 'samorzad' | 'unia' | 'ustroj' | 'ludzie' | 'media' | 'kronika' | 'pomoc';
-export type Rozkaz = Extract<Metoda, 'glosujUE' | 'stanowiskoUE' | 'negocjujUE' | 'ustepstwoUE' | 'sprawozdanieUE' | 'stanowiskoPE' | 'grupaPE' | 'zaprosPE' | 'zalozPE' | 'sciagnijUE' | 'lokomotywa' | 'kampaniaUE' | 'listaUE' | 'podzialUE' | 'glosujTeraz' | 'stanowiskoSali' | 'wystap' | 'expose' | 'zlozBudzet' | 'opieka' | 'kierunekSamorzadu' | 'kandydatSamorzadu' | 'odwolanieSamorzadu' | 'kampaniaSamorzadowa' | 'bezKoalicji' | 'wojewoda' | 'zarzad' | 'szefKlubu' | 'probaDebaty' | 'inicjatywa' | 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program' | 'sprawa' | 'plan' | 'projekt' | 'stanowisko' | 'dyscyplina' | 'przekonaj' | 'tempo' | 'wycofaj' | 'zapros' | 'wotum' | 'nieufnosc' | 'odwolajMinistra' | 'minister' | 'priorytet' | 'rzadowe' | 'marszalek' | 'sledcza' | 'przemow'>;
+export type Ekran = 'pulpit' | 'dzialania' | 'partia' | 'mapa' | 'sondaze' | 'spoleczenstwo' | 'partie' | 'wybory' | 'parlament' | 'rzad' | 'sady' | 'samorzad' | 'unia' | 'ustroj' | 'ludzie' | 'media' | 'kronika' | 'pomoc';
+export type Rozkaz = Extract<Metoda, 'glosujUE' | 'stanowiskoUE' | 'negocjujUE' | 'ustepstwoUE' | 'sprawozdanieUE' | 'stanowiskoPE' | 'grupaPE' | 'zaprosPE' | 'zalozPE' | 'sciagnijUE' | 'lokomotywa' | 'kampaniaUE' | 'warunki' | 'przyjmijWarunki' | 'zakonczRozmowy' | 'temat' | 'regionyKampanii' | 'wyjazd' | 'kandydatGlowy' | 'prawybory' | 'podpisyGlowy' | 'kampaniaGlowy' | 'poparcieGlowy' | 'wieczorObejrzany' | 'podzialUE' | 'glosujTeraz' | 'stanowiskoSali' | 'wystap' | 'expose' | 'zlozBudzet' | 'opieka' | 'kierunekSamorzadu' | 'kandydatSamorzadu' | 'odwolanieSamorzadu' | 'kampaniaSamorzadowa' | 'bezKoalicji' | 'wojewoda' | 'zarzad' | 'szefKlubu' | 'probaDebaty' | 'inicjatywa' | 'akcja' | 'decyzja' | 'kredyt' | 'lista' | 'oferta' | 'zerwij' | 'pakt' | 'program' | 'sprawa' | 'plan' | 'projekt' | 'stanowisko' | 'dyscyplina' | 'przekonaj' | 'tempo' | 'wycofaj' | 'skargaTK' | 'prosbaTK' | 'audyt' | 'zapros' | 'doStolu' | 'przyjmijZadania' | 'negocjujRzad' | 'odpowiedzRzad' | 'wotum' | 'nieufnosc' | 'odwolajMinistra' | 'minister' | 'priorytet' | 'rzadowe' | 'marszalek' | 'sledcza' | 'przemow'>;
 export interface Powod { tekst: string; za: boolean }
 export interface Odp { ok: boolean; tekst: string; powody?: Powod[]; /** Głosowania, które właśnie się odbyły. */ nowe?: { id: number; ludzie: boolean }[] }
 export interface Kontekst {
@@ -15,6 +15,8 @@ export interface Kontekst {
   rob: <M extends Rozkaz>(m: M, ...d: Argument<M> extends undefined ? [] : [Argument<M>]) => Promise<Odp>;
   /** Otwiera salę obrad: porządek dnia albo relację z podanych głosowań. */
   naSale: (relacje?: number[]) => void;
+  /** Odtwarza wieczór wyborczy z archiwum. */
+  obejrzyjWieczor: (id: string) => void;
   /** Otwiera życiorys. */
   osoba: (id: string) => void;
   /** Odpowiedzi na decyzje podjęte w tej turze. */

@@ -42,6 +42,12 @@ export function Droga({ d }: { d: Druk }) {
 }
 const SPOSOBY = [['rozmowa', 'Przekonaj'], ['przysluga', 'Przysługa za przysługę'], ['lagodniej', 'Złagodź projekt']] as const;
 
+/** Rozmowy z klubem o jednym głosowaniu: można prosić o poparcie albo o głos przeciw. */
+export function Kuluary({ druk, klub, glos, nasz, zlagodz }: { druk: number; klub: string; glos: string; nasz: boolean; zlagodz: boolean }) {
+  const { v, rob, zajete } = uzyjGry();
+  const cele = (['za', 'przeciw'] as const).filter((c) => glos !== c && !(nasz && c === 'przeciw'));
+  return <>{cele.map((cel) => <span key={cel} className="wiersz kuluary"><small>Namów, by głosowali <b>{cel}</b>:</small>{SPOSOBY.filter(([s]) => s !== 'lagodniej' || (zlagodz && cel === 'za')).map(([s, n]) => <button key={s} type="button" className="maly" disabled={zajete || v.moja.dni < 1} onClick={() => void rob('przekonaj', { druk, klub, sposob: s, cel })}>{n}</button>)}</span>)}</>;
+}
 function Projekt({ d }: { d: Druk }) {
   const { v, sl, rob, zajete } = uzyjGry();
   const partia = uzyjPartii();
@@ -57,7 +63,7 @@ function Projekt({ d }: { d: Druk }) {
     <details><summary>Jak głosują kluby i dlaczego</summary>
       <ul className="kluby">{d.stanowiska.map((x) => <li key={x.partia}><b><Kropka kolor={partia(x.partia)?.kolor ?? '#888'} />{partia(x.partia)?.skrot} <small>{x.ile}</small></b><span className={`glos ${x.glos}`}>{GLOS[x.glos]}{x.umowa ? ' (umowa)' : x.niepewny ? ' (waha się)' : ''}</span>
         <span className="drobne">{x.powody.map((p) => `${p.za ? '+' : '−'} ${p.tekst}`).join(' · ') || 'Brak wyraźnego zdania'}</span>
-        {x.partia !== v.gracz && x.glos !== 'za' && !d.rozmowy.includes(x.partia) && glosujemy && <span className="wiersz">{SPOSOBY.filter(([s]) => s !== 'lagodniej' || (d.moj && d.rodzaj === 'program' && d.skala === 1)).map(([s, n]) => <button key={s} type="button" className="maly" disabled={zajete || v.moja.dni < 1} onClick={() => void rob('przekonaj', { druk: d.id, klub: x.partia, sposob: s })}>{n}</button>)}</span>}</li>)}</ul>
+        {x.partia !== v.gracz && !d.rozmowy.includes(x.partia) && glosujemy && <Kuluary druk={d.id} klub={x.partia} glos={x.glos} nasz={d.moj} zlagodz={d.moj && d.rodzaj === 'program' && d.skala === 1} />}</li>)}</ul>
       <p className="drobne">Każda rozmowa zajmuje dzień lidera. Z jednym klubem można rozmawiać o projekcie tylko raz.</p></details>
     <Droga d={d} />
     {d.glosowania.length > 0 && <div>{d.glosowania.map((g) => <WynikGlosowania key={g.id} g={g} />)}</div>}

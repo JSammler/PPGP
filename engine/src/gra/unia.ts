@@ -12,6 +12,9 @@ import { ordynacjaTypu } from '../reguly.ts';
 import { podzielKrajowo } from '../wybory.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { srednia } from './sondazeGry.ts';
+import { silaKampanii } from './kampanie.ts';
+import { karaListy, mandatyWLiscie } from './listy.ts';
+import { listyAreny, NAZWY_WYBOROW, zapiszWynik } from './wyniki.ts';
 import { nastrojeZeStanu } from './spoleczenstwo.ts';
 import { PODZIALY, type PodzialFunduszy } from './fundusze.ts';
 import { losujPolityka, naUrzedzieLokalnym, osoba, zacznij, zakoncz, zlozMandat } from './osoby.ts';
@@ -485,63 +488,43 @@ export function kampaniaPE(s: StanGry, poziom: number): Odpowiedz {
   s.unia.kampania = poziom;
   return { ok: true, opis: `Kampania: ${k.nazwa.toLowerCase()}.` };
 }
-/** Wspólne listy: małe partie przed progiem dołączają do bliskiej większej. Dla gracza tylko na jego życzenie. */
-export function chetniDoListy(w: Swiat, s: StanGry): string[] {
-  const sr = srednia(w, s);
-  return grajace(w, s).filter((p) => p.id !== s.gracz && p.zarejestrowana && (p.relacje[s.gracz] ?? 0) > -10 && odlegloscPartii(s, p.id, s.gracz) < 1.7 && ((sr[p.id] ?? 0) < 0.07 || (sr[s.gracz] ?? 0) < 0.07)).map((p) => p.id);
-}
-const odlegloscPartii = (s: StanGry, a: string, b: string): number => { const [x, y] = [s.nastroje.pozycje[a]!, s.nastroje.pozycje[b]!]; return x.reduce((q, v, i) => q + Math.abs(v - y[i]!), 0) / x.length; };
-export function wspolnaListaPE(w: Swiat, s: StanGry, z: string | null): Odpowiedz {
-  if (!s.unia.dataWyborow) return nie('Wybory nie są jeszcze zarządzone.');
-  if (z === null) { s.unia.wspolna = null; return { ok: true, opis: 'Idziecie sami.' }; }
-  if (!chetniDoListy(w, s).includes(z)) return nie('Ta partia nie chce wspólnej listy.');
-  s.unia.wspolna = z;
-  return { ok: true, opis: `Wspólna lista z partią ${skrotPartii(s, z)}. Mandaty podzielicie według głosów, które każdy wniesie.` };
-}
-function blokiPE(w: Swiat, s: StanGry): string[][] {
-  const sr = srednia(w, s);
-  const chetni = grajace(w, s).filter((p) => p.zarejestrowana).sort((a, b) => (sr[b.id] ?? 0) - (sr[a.id] ?? 0) || (a.id < b.id ? -1 : 1));
-  const bloki: string[][] = [];
-  const zajete = new Set<string>();
-  if (s.unia.wspolna) { bloki.push([s.gracz, s.unia.wspolna]); zajete.add(s.gracz).add(s.unia.wspolna); }
-  for (const p of chetni) {
-    if (zajete.has(p.id)) continue;
-    // Partia pod progiem szuka większego partnera, z którym się dogada
-    const dom = p.id !== s.gracz && (sr[p.id] ?? 0) < 0.05 ? bloki.filter((b) => b.length < 3 && !b.includes(s.gracz) && (sr[b[0]!] ?? 0) > 0.06 && odlegloscPartii(s, p.id, b[0]!) < 1.25 && (p.relacje[b[0]!] ?? 0) > 0)[0] : undefined;
-    zajete.add(p.id);
-    if (dom) dom.push(p.id); else bloki.push([p.id]);
-  }
-  return bloki;
-}
 function wyboryPE(w: Swiat, s: StanGry): void {
   const t = w.t.unia;
   const data = s.unia.dataWyborow!;
   const m = w.model(s);
   const glosy = oddajGlosy(m, policzPoparcie(m, skutkiLacznie(m, nastrojeZeStanu(w, s)), t.ordynacja), w.pole, s.ziarno, `unia/${data}`);
-  const bloki = blokiPE(w, s);
+  const listy = listyAreny(s, 'unia', grajace(w, s).filter((p) => p.zarejestrowana).map((p) => p.id));
+  const bloki = listy.map((b) => b.czlonkowie);
   const sr = srednia(w, s);
   const sila = (p: string): number => {
     const x = partia(s, p);
     if (p === s.gracz) return KAMPANIE_PE[s.unia.kampania]!.sila + s.unia.listy.reduce((a, id) => { const c = osoba(s, id)?.o.cechy; return a + (c ? 0.00018 * (c.medialnosc + c.charyzma) : 0); }, 0);
     return KAMPANIE_PE[x.kasa > 25e6 ? 3 : x.kasa > 9e6 ? 2 : x.kasa > 2e6 ? 1 : 0]!.sila + 0.04;
   };
-  const mnoznik = m.partie.map((p) => (bloki.some((b) => b.includes(p)) ? Math.exp(sila(p)) : 0));
+  const wojewodztwa = [...new Set(m.dane.jednostki.map((j) => j.woj))];
+  const mnozniki = new Map(wojewodztwa.map((v) => [v, m.partie.map((p) => (bloki.some((b) => b.includes(p)) ? Math.exp(sila(p) + silaKampanii(w, s, 'unia', p, v) - karaListy(w, s, 'unia', p)) : 0))]));
   const okregi = new Map<string, number[]>();
-  m.dane.jednostki.forEach((j, d) => { const o = t.okregi[j.id]!; let x = okregi.get(o); if (!x) okregi.set(o, (x = new Array<number>(m.P).fill(0))); for (let i = 0; i < m.P; i++) x[i]! += glosy[d * m.P + i]! * mnoznik[i]!; });
+  m.dane.jednostki.forEach((j, d) => { const o = t.okregi[j.id]!; let x = okregi.get(o); if (!x) okregi.set(o, (x = new Array<number>(m.P).fill(0))); for (let i = 0; i < m.P; i++) x[i]! += glosy[d * m.P + i]! * mnozniki.get(j.woj)![i]!; });
   const o = ordynacjaTypu(w.reguly(s).wybory, t.ordynacja, data, 'listy-krajowe');
   const mandaty = o.sklad.typ === 'stala' ? o.sklad.liczba : 0;
-  const idBloku = (b: readonly string[]): string => b.join('+');
-  const wynik = podzielKrajowo(o, mandaty, bloki.map((b) => ({ id: idBloku(b), rodzaj: b.length > 1 ? 'koalicja' as const : 'komitet' as const })), [...okregi].sort((a, b) => Number(a[0]) - Number(b[0])).map(([id, x]) => ({ id, listy: bloki.map((b) => ({ id: idBloku(b), glosy: Math.round(b.reduce((a, p) => a + x[m.indeks.get(p)!]!, 0)) })) })), strumien(s.ziarno, `unia/remisy/${data}`));
+  const idBloku = (b: readonly string[]): string => listy.find((x) => x.czlonkowie === b)!.id;
+  const wynik = podzielKrajowo(o, mandaty, bloki.map((b) => ({ id: idBloku(b), rodzaj: listy.find((x) => x.czlonkowie === b)!.forma === 'koalicja' ? 'koalicja' as const : 'komitet' as const })), [...okregi].sort((a, b) => Number(a[0]) - Number(b[0])).map(([id, x]) => ({ id, listy: bloki.map((b) => ({ id: idBloku(b), glosy: Math.round(b.reduce((a, p) => a + x[m.indeks.get(p)!]!, 0)) })) })), strumien(s.ziarno, `unia/remisy/${data}`));
   const dawni = Object.fromEntries(Object.keys(s.unia.nasi).map((p) => [p, poslowiePartii(s, p)]));
   const glosyPartii = (p: string): number => [...okregi.values()].reduce((a, x) => a + x[m.indeks.get(p)!]!, 0);
   const partie: NonNullable<Unia['wynik']>['partie'] = {};
   const nowi: Record<string, number> = {};
   for (const b of bloki) {
     const k = wynik.komitety.find((x) => x.id === idBloku(b))!;
-    const podzial = hareNiemeyer(b.map((p) => ({ id: p, glosy: Math.max(1, Math.round(glosyPartii(p))) })), k.mandaty, { los: strumien(s.ziarno, `unia/umowa/${data}/${k.id}`), protokol: [] });
-    for (const p of b) { nowi[p] = podzial.get(p) ?? 0; partie[p] = { procent: (100 * glosyPartii(p)) / wynik.glosyWazne, mandaty: nowi[p]!, przed: dawni[p] ?? 0, lista: b.length > 1 ? b.map((q) => skrotPartii(s, q)).join(' i ') : null, sondaz: 100 * (sr[p] ?? 0) }; }
+    const podzial = mandatyWLiscie(w, listy.find((x) => x.czlonkowie === b)!.umowa, b, glosyPartii, k.mandaty, s.ziarno, `unia/umowa/${data}/${k.id}`);
+    for (const p of b) { nowi[p] = podzial.get(p) ?? 0; partie[p] = { procent: (100 * glosyPartii(p)) / wynik.glosyWazne, mandaty: nowi[p]!, przed: dawni[p] ?? 0, lista: b.length > 1 ? listy.find((x) => x.czlonkowie === b)!.nazwa : null, sondaz: 100 * (sr[p] ?? 0) }; }
   }
   s.unia.wynik = { data, frekwencja: (100 * wynik.glosyWazne) / m.dane.uprawnieni.reduce((a, b) => a + b, 0), partie, okregi: Object.fromEntries([...wynik.okregi].map(([id, x]) => [id, Object.fromEntries(x)])) };
+  zapiszWynik(w, s, {
+    rodzaj: 'unia', tura: null, tytul: NAZWY_WYBOROW.unia, data, frekwencja: s.unia.wynik.frekwencja, zwyciezca: null, opis: `Do obsadzenia: ${mandaty} mandatów.`, dodatkowe: [],
+    jednostki: m.dane.jednostki.map((j, d) => bloki.map((b) => b.reduce((a, p) => { const i = m.indeks.get(p)!; return a + glosy[d * m.P + i]! * mnozniki.get(j.woj)![i]!; }, 0))),
+    listy: listy.map((l) => { const k = wynik.komitety.find((x) => x.id === l.id)!; return { id: l.id, nazwa: l.nazwa, skrot: l.skrot, czlonkowie: l.czlonkowie, forma: l.forma, kolor: l.kolor, procent: k.procent, mandaty: k.mandaty, podzial: Object.fromEntries(l.czlonkowie.map((p) => [p, nowi[p] ?? 0])) }; }),
+  });
+  s.porozumienia.unia = [];
   // Nowe delegacje: partie zostają w swoich grupach, a debiutanci szukają najbliższej
   const nasi: Unia['nasi'] = {};
   for (const [p, n] of Object.entries(nowi)) {
@@ -552,7 +535,7 @@ function wyboryPE(w: Swiat, s: StanGry): void {
   }
   s.unia.nasi = nasi;
   for (const [k, x] of Object.entries(s.unia.panstwa)) if (k !== t.kraj) x.poslowie = noweDelegacje(w, s, k);
-  zapisz(s, 'wybory', `Wybory do Parlamentu Europejskiego. ${Object.entries(partie).sort((a, b) => b[1].procent - a[1].procent).slice(0, 5).map(([p, y]) => `${skrotPartii(s, p)} ${y.procent.toFixed(1).replace('.', ',')}% (${y.mandaty})`).join(', ')}.`, undefined, true);
+  zapisz(s, 'wybory', `Wybory do Parlamentu Europejskiego. ${[...wynik.komitety].sort((a, b) => b.procent - a.procent).slice(0, 5).map((y) => `${listy.find((l) => l.id === y.id)!.skrot} ${y.procent.toFixed(1).replace('.', ',')}% (${y.mandaty})`).join(', ')}.`, undefined, true);
   // Kto jedzie: u gracza lokomotywy list, u innych jedna lub dwie znane osoby
   for (const id of Object.keys(s.unia.osoby)) if (s.unia.osoby[id] === 'posel') { const y = osoba(s, id); if (y) zakoncz(y.o, FUNKCJE.posel, data); delete s.unia.osoby[id]; }
   for (const p of grajace(w, s)) {
@@ -562,7 +545,7 @@ function wyboryPE(w: Swiat, s: StanGry): void {
   }
   poWyborachPosrednich(w, s, 'Wybory do Parlamentu Europejskiego', Object.fromEntries(grajace(w, s).map((p) => [p.id, ((partie[p.id]?.procent ?? 0) - 100 * (sr[p.id] ?? 0)) / 100 + 0.004 * ((nowi[p.id] ?? 0) - (dawni[p.id] ?? 0))])));
   s.unia.koniec = dodajMiesiace(data, 12 * o.kadencjaLat!);
-  s.unia.dataWyborow = null; s.unia.listy = []; s.unia.kampania = 0; s.unia.wspolna = null; s.unia.zaproszone = [];
+  s.unia.dataWyborow = null; s.unia.listy = []; s.unia.kampania = 0; s.unia.zaproszone = [];
   for (const a of s.unia.akty) if (a.etap === 'parlament') { a.poslowie = null; a.termin = Math.max(a.termin, s.tydzien + 10); }
   sprawdzWlasna(w, s);
   s.unia.podzial = dodajDni(data, 38);
@@ -844,7 +827,7 @@ export function uniaNaStart(w: Swiat, s: StanGry): void {
 export const pustaUnia = (): Unia => ({
   numer: 0, akty: [], wdrozenia: [], panstwa: {}, nasi: {}, wplyw: {}, stanowiska: [], zmianyGrup: {}, wlasna: null, zaproszone: [], osoby: {}, obietnice: [], rozmowy: 0, glosowania: [],
   fundusze: { poziom: 1, nowy: null, uzgodnione: false, zamrozone: 0, podzial: 'rowno' }, karyRazem: 0, prawoBaza: 0, warunkowosc: null, deficyt: { trwa: false, ostatni: 0 },
-  koniec: '', podzial: null, dataWyborow: null, listy: [], kampania: 0, wspolna: null, wynik: null, szczyt: null, szczyty: [], komisarz: { nazwa: '', partia: '', teka: '', do: '' }, nominacja: false, odrzuceni: [],
+  koniec: '', podzial: null, dataWyborow: null, listy: [], kampania: 0, wynik: null, szczyt: null, szczyty: [], komisarz: { nazwa: '', partia: '', teka: '', do: '' }, nominacja: false, odrzuceni: [],
 });
 
 /** Wybory w innych państwach zmieniają ich rządy, a przez to układ sił w Radzie. */

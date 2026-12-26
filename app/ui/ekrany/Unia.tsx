@@ -258,14 +258,13 @@ function Panstwa({ w }: { w: WidokUnii }) {
 // ---------- Wybory ----------
 
 function WyboryUE({ w, rob }: { w: WidokUnii; rob: Rob }) {
-  const { v, zajete } = uzyjGry();
+  const { v, zajete, idz } = uzyjGry();
   const x = w.wybory;
   const [kto, ustawKto] = useState('');
   return <div className="dwie">
     {x.data ? <Karta tytul={`Wybory ${dataDluga(x.data)}`} dodatek={<Info>53 mandaty dzielą się w całym kraju metodą D’Hondta, a dopiero potem między 13 okręgów. Próg to 5%, także dla koalicji.</Info>}>
       <label className="pole">Pieniądze na kampanię<select value={x.kampania} disabled={zajete} onChange={(e) => void rob('kampaniaUE', { poziom: Number(e.target.value) })}>{x.kampanie.map((k, i) => <option key={i} value={i} disabled={i < x.kampania}>{k.nazwa}{k.zl ? ` (${zl(k.zl)})` : ''}</option>)}</select></label>
-      <label className="pole">Wspólna lista<select value={x.wspolna ?? ''} disabled={zajete} onChange={(e) => void rob('listaUE', { partia: e.target.value || null })}><option value="">idziemy sami</option>{x.chetni.map((p) => <option key={p.id} value={p.id}>{p.nazwa}</option>)}</select></label>
-      {!x.chetni.length && <p className="drobne">Nikt nie chce teraz wspólnej listy. Potrzebne są podobne poglądy, znośne stosunki i to, żeby któreś z Was bało się progu.</p>}
+      <p><button type="button" className="lacze" onClick={() => idz('wybory')}>Hasło, regiony, sondaże i wspólne listy są na ekranie „Wybory”</button></p>
       <h3>Znane twarze na czele list ({x.listy.length} z {x.maks})</h3>
       <ul className="bez-numerow">{x.listy.map((o) => <li key={o.id} className="wiersz">{o.nazwa}<button type="button" disabled={zajete} onClick={() => void rob('lokomotywa', { id: o.id, tak: false })}>Zostaje w kraju</button></li>)}</ul>
       {x.listy.length < x.maks && <div className="wiersz"><select value={kto} aria-label="Osoba na czoło listy" onChange={(e) => ustawKto(e.target.value)}><option value="">Wybierz osobę</option>{x.ludzie.map((o) => <option key={o.id} value={o.id}>{o.nazwa} ({o.znana}){o.funkcja ? `, ${o.funkcja}` : ''}</option>)}</select><button type="button" disabled={zajete || !kto} onClick={() => { void rob('lokomotywa', { id: kto, tak: true }); ustawKto(''); }}>Na listę</button></div>}

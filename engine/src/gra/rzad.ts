@@ -1,5 +1,6 @@
 /** Rząd: umowa koalicyjna, trzy kroki powołania, wota zaufania i nieufności, ministrowie i decyzje Rady Ministrów. */
 import { exposeDomyslne } from './wystapienia.ts';
+import { marszalekZUmowy, sprawdzUmowe } from './koalicja.ts';
 import { dodajMiesiace } from '../kalendarz.ts';
 import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
@@ -21,7 +22,7 @@ const klubyWIzbie = (w: Swiat, s: StanGry): string[] => { const m = mandaty(s, 0
 // ---------- Umowa koalicyjna ----------
 
 /** Ministerstwa, na których partii najbardziej zależy: ważne same w sobie i ważne dla jej wyborców. */
-function chcianaTeka(w: Swiat, id: string, resort: string): number {
+export function chcianaTeka(w: Swiat, id: string, resort: string): number {
   const r = znajdz(w.t.resorty, resort, 'resort');
   const n = w.sklonnosci(id);
   const wyborcy = r.problemy.reduce((a, p) => a + Object.entries(znajdz(w.t.problemy, p, 'problem').grupy).reduce((b, [g, x]) => b + Math.abs(x) * ((n[g] ?? 1) - 1), 0), 0) / r.problemy.length;
@@ -60,6 +61,11 @@ export interface Chec { wynik: number; powody: { tekst: string; za: boolean }[] 
 /** Mandaty i odległości policzone raz: przy szukaniu koalicji te same liczby wracają setki razy. */
 interface Rachunek { m: Record<string, number>; roznica: (a: string, b: string) => number }
 /** Czy partia wejdzie do rządu tworzonego przez `sklad[0]`. Bez oferty zakłada uczciwy podział. */
+/** Czego partia nie zniesie: plany szefa rządu najbardziej sprzeczne z jej linią. */
+export function czerwoneLinie(w: Swiat, s: StanGry, id: string, szef: string): string[] {
+  const plany = [...new Set([...partia(s, szef).obietnice.map((x) => x.program), ...postulatyPartii(w, s, szef, 8)])].filter((x) => !s.rzad.programy.some((y) => y.id === x));
+  return plany.map((x) => [ocenaDruku(w, s, { rodzaj: 'program', tresc: [x], skala: 1, kto: szef, tryb: 'obywatelski' }, id).wynik, x] as const).filter(([x]) => x < -0.9).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)).slice(0, 2).map(([, x]) => x);
+}
 export function checKoalicji(w: Swiat, s: StanGry, id: string, sklad: readonly string[], oferta?: Przydzial, gotowe?: Rachunek): Chec {
   const powody: Chec['powody'] = [];
   const dodaj = (x: number, tak: string, nie: string): number => { if (Math.abs(x) >= 0.1) powody.push({ tekst: x > 0 ? tak : nie, za: x > 0 }); return x; };
@@ -86,6 +92,11 @@ export function checKoalicji(w: Swiat, s: StanGry, id: string, sklad: readonly s
     const nalezne = wagi(w.t.resorty.map((r) => r.id)) * 0.9 * ((m[id] ?? 0) / Math.max(1, razem));
     x += dodaj(ogranicz(1.3 * (wagi(oferta.teki) / Math.max(1, nalezne) - 1), -1.2, 0.5 * gorna), 'Hojny podział stanowisk', 'Za mało ministerstw');
     x += dodaj(ogranicz(0.28 * oferta.postulaty.length - 0.3, -0.3, 0.7 * gorna), 'Nasze postulaty są w umowie', 'W umowie nie ma naszych postulatów');
+    const linie = czerwoneLinie(w, s, id, szef);
+    const uznane = linie.filter((l) => oferta.rezygnacje?.includes(l)).length;
+    if (linie.length) x += dodaj(0.15 * uznane - 0.25 * (linie.length - uznane), 'Rząd nie ruszy tego, na co się nie zgadzamy', 'Rząd chce robić rzeczy, których nie poprzemy');
+    if (oferta.marszalek) x += dodaj(0.35 * gorna, 'Fotel marszałka', '');
+    if (oferta.sumienie) x += dodaj(roznica > 0.9 ? 0.2 : 0.05, 'Wolne głosowania w sprawach światopoglądowych', '');
   }
   return { wynik: x, powody };
 }
@@ -148,6 +159,7 @@ export function powolajRzad(w: Swiat, s: StanGry, sklad: readonly string[], umow
   for (const p of sklad) if (umowa[p]) teki[p] = [...umowa[p].teki]; else teki[p] = teki[p]!.filter((r) => !wydane.has(r));
   const zajete = new Set(Object.values(teki).flat());
   for (const r of w.t.resorty) if (!zajete.has(r.id)) teki[szef]!.push(r.id);
+  s.rzad.umowa = Object.fromEntries(Object.entries(umowa).filter(([p]) => sklad.includes(p)));
   s.rzad.postulaty = sklad.flatMap((p) => (umowa[p]?.postulaty ?? []).map((program) => ({ partia: p, program, spelniony: false })));
   const zajeci = new Set<string>([s.rzad.premier, ...s.parlament.marszalkowie.filter((x) => x !== null)]);
   const los = strumien(s.ziarno, `teki/${s.tydzien}/${szef}`);
@@ -220,6 +232,7 @@ function wyznaczKandydata(w: Swiat, s: StanGry): void {
   p.kandydat = oceny[0]?.[1] ?? null;
   p.oferty = {};
   p.odpowiedzi = {};
+  delete p.rozmowy;
   p.termin = s.tydzien + terminPowolania(w, s);
   if (!p.kandydat) return;
   const l = nazwaOsoby(partia(s, p.kandydat).lider);
@@ -234,52 +247,25 @@ function zlozOferty(w: Swiat, s: StanGry): void {
   const teki = podzialTek(w, s, k.sklad);
   for (const id of k.sklad.slice(1)) {
     p.oferty[id] = { teki: teki[id]!, postulaty: postulatyPartii(w, s, id, 3).filter((x) => ocenaDruku(w, s, { rodzaj: 'program', tresc: [x], skala: 1, kto: id, tryb: 'poselski' }, p.kandydat!).wynik > -1.3) };
+    // Największy partner dostaje fotel marszałka, a najostrzejszy spór odkłada się na bok
+    if (id === k.sklad[1]) p.oferty[id].marszalek = true;
+    const linie = czerwoneLinie(w, s, id, p.kandydat!);
+    if (linie.length) p.oferty[id].rezygnacje = linie.slice(0, 1);
     if (id !== s.gracz) p.odpowiedzi[id] = true;
   }
 }
 /** Skład, który obecnie zgodził się wejść do rządu. */
 export const zebranySklad = (s: StanGry): string[] => { const p = s.rzad.proces; return p?.kandydat ? [p.kandydat, ...Object.keys(p.oferty).filter((id) => p.odpowiedzi[id])] : []; };
 
-/** Oferta gracza, który tworzy rząd. */
-export function zaprosDoRzadu(w: Swiat, s: StanGry, partner: string, oferta: Przydzial): Odpowiedz & { powody?: Chec['powody'] } {
-  const p = s.rzad.proces;
-  if (!p || p.kandydat !== s.gracz) return { ok: false, powod: 'Teraz nie Ty tworzysz rząd.' };
-  if (partner === s.gracz || !mandaty(s, 0)[partner] || partner === w.t.kraj.zbiorcza) return { ok: false, powod: 'Wybierz klub, z którym chcesz rozmawiać.' };
-  if (p.odpowiedzi[partner]) return { ok: false, powod: 'Ta partia już się zgodziła.' };
-  const inne = new Set(Object.entries(p.oferty).filter(([id]) => p.odpowiedzi[id]).flatMap(([, o]) => o.teki));
-  if (oferta.teki.some((t) => inne.has(t))) return { ok: false, powod: 'Jedno z tych ministerstw jest już obiecane komuś innemu.' };
-  oferta.teki.forEach((t) => znajdz(w.t.resorty, t, 'resort'));
-  oferta.postulaty.forEach((t) => znajdz(w.t.programy, t, 'program'));
-  const klucz = `koalicja/${p.krok}/${partner}`;
-  const ile = s.parlament.wnioski[klucz] ?? 0;
-  if (ile >= 3) return { ok: false, powod: 'Trzy razy odmówili. Zerwali rozmowy.' };
-  const sklad = [...zebranySklad(s), partner];
-  const c = checKoalicji(w, s, partner, sklad, oferta);
-  const sprzeciw = sklad.slice(1, -1).find((id) => checKoalicji(w, s, id, sklad, p.oferty[id]).wynik < -0.5);
-  if (sprzeciw) return { ok: false, powod: `${partia(s, sprzeciw).nazwa} nie wejdzie do rządu z ${partia(s, partner).skrot}. Trzeba wybrać.` };
-  if (c.wynik <= 0) { s.parlament.wnioski[klucz] = ile + 1; return { ok: false, powod: `${partia(s, partner).nazwa} odrzuca tę ofertę.`, powody: c.powody }; }
-  p.oferty[partner] = oferta;
-  p.odpowiedzi[partner] = true;
-  return { ok: true, opis: `${partia(s, partner).nazwa} wchodzi do koalicji.`, powody: c.powody };
-}
-export function odpowiedzRzadowi(w: Swiat, s: StanGry, zgoda: boolean, wiecej = false): Odpowiedz {
+export function odpowiedzRzadowi(s: StanGry, zgoda: boolean): Odpowiedz {
   const p = s.rzad.proces;
   const o = p?.oferty[s.gracz];
   if (!p?.kandydat || !o) return { ok: false, powod: 'Ta oferta jest już nieaktualna.' };
   const szef = partia(s, p.kandydat);
-  if (wiecej) {
-    const x = (partia(s, s.gracz).lider.cechy.negocjacje - 40) / 60 + strumien(s.ziarno, `targi/${s.tydzien}`).ulamek() - 0.45;
-    const teka = podzialTek(w, s, zebranySkladZ(s, s.gracz))[p.kandydat]!.filter((r) => !o.teki.includes(r)).sort((a, b) => chcianaTeka(w, s.gracz, b) - chcianaTeka(w, s.gracz, a))[1];
-    if (x > 0.2 && teka) { o.teki.push(teka); p.odpowiedzi[s.gracz] = true; return { ok: true, opis: `Targi się udały. Dostajecie jeszcze: ${znajdz(w.t.resorty, teka, 'resort').nazwa}.` }; }
-    if (x < -0.15) { delete p.oferty[s.gracz]; return { ok: true, opis: `${szef.nazwa} zrywa rozmowy.` }; }
-    p.odpowiedzi[s.gracz] = true;
-    return { ok: true, opis: `${szef.nazwa} nie dokłada nic więcej. Umowa podpisana na pierwotnych warunkach.` };
-  }
   p.odpowiedzi[s.gracz] = zgoda;
   if (!zgoda) { delete p.oferty[s.gracz]; szef.relacje[s.gracz] = ogranicz((szef.relacje[s.gracz] ?? 0) - 12, -100, 100); }
   return { ok: true, opis: zgoda ? 'Umowa koalicyjna podpisana. Czas na wotum zaufania.' : 'Zostajecie poza rządem.' };
 }
-const zebranySkladZ = (s: StanGry, id: string): string[] => [...new Set([...zebranySklad(s), id])];
 
 /** Kandydat staje przed izbą. Wywołuje gracz albo termin. */
 export function wotumZaufania(w: Swiat, s: StanGry): Odpowiedz {
@@ -466,6 +452,7 @@ export function wyjdzZKoalicji(w: Swiat, s: StanGry, id: string): Odpowiedz {
   zachowajPoparcie(w, s, () => { const { [id]: _, ...reszta } = s.rzad.udzial; s.rzad.udzial = reszta; s.nastroje = { ...s.nastroje, rzad: reszta }; });
   delete s.rzad.zadowolenie[id];
   s.rzad.postulaty = s.rzad.postulaty.filter((p) => p.partia !== id);
+  delete s.rzad.umowa[id];
   for (const r of w.t.resorty) if (partiaResortu(s, r.id) === id) { const o = osoba(s, s.rzad.ministrowie[r.id]!); if (o) zakoncz(o.o, funkcjaMinistra(w, r.id), s.data); nowyMinister(w, s, r.id, szef); }
   partia(s, szef).relacje[id] = ogranicz((partia(s, szef).relacje[id] ?? 0) - 30, -100, 100);
   s.nastroje = { ...s.nastroje, ocenaRzadu: ogranicz(s.nastroje.ocenaRzadu - 2, -50, 50) };
@@ -505,7 +492,7 @@ export function tydzienMarszalkow(w: Swiat, s: StanGry): void {
     if (osoba(s, s.parlament.marszalkowie[izba])?.o.izba === izba) continue;
     const m = mandaty(s, izba);
     const k = Object.keys(s.rzad.udzial).filter((p) => m[p]).sort((a, b) => m[b]! - m[a]!);
-    const faworyt = k[izba === 0 ? 1 : 0] ?? k[0] ?? Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza).sort((a, b) => m[b]! - m[a]!)[0];
+    const faworyt = (izba === 0 ? k.find((p) => p === marszalekZUmowy(s)) : undefined) ?? k[izba === 0 ? 1 : 0] ?? k[0] ?? Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza).sort((a, b) => m[b]! - m[a]!)[0];
     if (faworyt) wyborMarszalka(w, s, izba, k, faworyt);
   }
 }
@@ -523,12 +510,14 @@ export function wybierzMarszalka(w: Swiat, s: StanGry, izba: 0 | 1, partiaId: st
 /** Po zmianie rządu nowa większość zwykle zmienia też marszałka: dostaje go druga partia koalicji. */
 function wymianaMarszalka(w: Swiat, s: StanGry): void {
   const kto = osoba(s, s.parlament.marszalkowie[0])?.partia;
-  if (kto && s.rzad.udzial[kto]) return;
+  const zUmowy = marszalekZUmowy(s);
+  if (kto && s.rzad.udzial[kto] && (!zUmowy || zUmowy === kto)) return;
   const m = mandaty(s, 0);
   const k = Object.keys(s.rzad.udzial).filter((p) => m[p]).sort((a, b) => m[b]! - m[a]!);
   if (!k.length) return;
-  const g = glosowanieMarszalka(w, s, k[1] ?? k[0]!, 'wymiana');
-  if (g.przyjete) wybierzMarszalka(w, s, 0, k[1] ?? k[0]!, false, undefined, ` ${wynikTekst(g)}.`);
+  const nowy = zUmowy && m[zUmowy] ? zUmowy : (k[1] ?? k[0]!);
+  const g = glosowanieMarszalka(w, s, nowy, 'wymiana');
+  if (g.przyjete) wybierzMarszalka(w, s, 0, nowy, false, undefined, ` ${wynikTekst(g)}.`);
 }
 const wobecZmiany = (s: StanGry, kandydat: string) => {
   const dawny = osoba(s, s.parlament.marszalkowie[0])?.partia ?? '';
@@ -590,6 +579,7 @@ export function uruchomProgram(w: Swiat, s: StanGry, id: string, program: string
   const x = znajdz(programyRzadu(w, s, id), program, 'program');
   if (x.przeszkoda) return { ok: false, powod: x.przeszkoda };
   const d = znajdz(w.t.programy, program, 'program');
+  if (d.tryb !== 'ustawa') sprawdzUmowe(w, s, id, program);
   // Przegłosowany koalicjant to zapamięta
   for (const p of x.przeciw) {
     const q = partia(s, p);

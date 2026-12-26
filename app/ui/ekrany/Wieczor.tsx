@@ -37,7 +37,7 @@ export function Wieczor({ zamknij, dalej, menu }: { zamknij: () => void; dalej: 
   const koniec = k === n;
   const razem = Object.values(v.izby.listy).length ? v.izby.listy.mandaty : 0;
   const ranking = [...klatka.komitety].sort((a, b) => b.procent - a.procent);
-  const nazwa = (id: string): string => { const x = komitet.get(id)!; return x.czlonkowie.length > 1 && x.rodzaj === 'koalicja' ? x.nazwa : (partia(x.czlonkowie[0]!)?.skrot ?? x.nazwa); };
+  const nazwa = (id: string): string => komitet.get(id)!.skrot;
   const mojKomitet = v.wybory.komitety.find((x) => x.czlonkowie.includes(v.gracz));
   const moj = w.partie[v.gracz];
   const senat = new Map<string, number>();

@@ -5,6 +5,7 @@ import { Czlowiek, Info, Karta, Kropka, uzyjDanych, uzyjGry, uzyjPartii } from '
 import { dataDluga, GLOS } from '../format.ts';
 import { wolaj } from '../klient.ts';
 import { Lawy, tempo } from '../sala.tsx';
+import { Kuluary } from './Parlament.tsx';
 import { Glosy, WynikGlosowania } from './Parlament.tsx';
 
 type Punkt = WidokPosiedzenia[number];
@@ -36,7 +37,7 @@ function Relacja({ id, dalej, ostatnia }: { id: number; dalej: () => void; ostat
       <dl className="tablica" aria-label="Tablica wyników">{tablica.map(([n, x, k]) => <div key={n} className={k}><dt>{n}</dt><dd>{x}</dd></div>)}<div><dt>Potrzeba</dt><dd>{g.potrzeba}</dd></div></dl>
       <p className={`werdykt ${koniec ? (g.przyjete ? 'dobrze' : 'zle') : ''}`} role="status">{!koniec ? 'Trwa głosowanie…' : g.kandydaci ? (g.przyjete ? '✓ Wybór dokonany' : '✕ Nikt nie ma większości') : g.przyjete ? '✓ Przyjęte' : '✕ Odrzucone'}</p>
       <p className="przyciski">{koniec ? <button type="button" className="glowny" autoFocus onClick={dalej}>{ostatnia ? 'Dalej' : 'Następne głosowanie'}</button> : <button type="button" onClick={() => ustawCzesc(1)}>Pokaż wynik od razu</button>}</p>
-      <Lawy ludzie={t.sala} razem={t.razem} izba={g.komisja ? null : g.izba} glosy={t.glosy} kandydaci={g.kandydaci} nazwa={t.komisja ?? t.izba} ujawnione={koniec ? 1 : czesc} />
+      <Lawy ludzie={t.sala} izba={g.komisja ? null : g.izba} glosy={t.glosy} kandydaci={g.kandydaci} nazwa={t.komisja ?? t.izba} ujawnione={koniec ? 1 : czesc} />
       {koniec && <WynikGlosowania g={g} otwarte />}
     </Karta></>;
 }
@@ -74,7 +75,7 @@ function Debata({ p, glosuj }: { p: Punkt; glosuj: () => void }) {
       {p.tworze && !p.expose && <Expose zrob={(d) => void rob('expose', d)} />}
       <Glosy nazwa={`Prognoza, ${p.tytul}`} g={p.prognoza} />
       <p className="drobne">To rachunek sztabu przed głosowaniem. Ktoś może się wyłamać albo nie przyjść. Wymagana jest {p.wymog.toLowerCase()}.</p>
-      {izba && !p.komisja && <Lawy ludzie={izba.sala} razem={izba.razem} izba={p.izba} glosy={null} nazwa={izba.m} mowca={mowi ?? null} />}
+      {izba && !p.komisja && <Lawy ludzie={izba.sala} izba={p.izba} glosy={null} nazwa={izba.m} mowca={mowi ?? null} />}
       {mowi && <blockquote className="mowca" aria-live="off"><p>„{mowi.tekst}”</p><footer><Czlowiek id={mowi.osoba} nazwa={mowi.nazwa} partia={mowi.partia} /></footer></blockquote>}
     </Karta></div>
     <div>
@@ -86,7 +87,7 @@ function Debata({ p, glosuj }: { p: Punkt; glosuj: () => void }) {
       </Karta>
       <Karta tytul="Kluby"><ul className="kluby debata">{p.stanowiska.map((x) => <li key={x.partia}><b><Kropka kolor={partia(x.partia)?.kolor ?? '#888'} />{partia(x.partia)?.skrot} <small>{x.ile}</small></b><span className={`glos ${x.glos}`}>{GLOS[x.glos]}{x.umowa ? ' (umowa)' : x.niepewny ? ' (waha się)' : ''}</span>
         <span className="drobne">{p.debata.find((d) => d.partia === x.partia)?.tekst} <button type="button" className="lacze" onClick={() => osoba(p.debata.find((d) => d.partia === x.partia)!.osoba)}>{p.debata.find((d) => d.partia === x.partia)?.nazwa}</button></span>
-        {x.rozmowa && <span className="wiersz"><button type="button" className="maly" disabled={zajete || v.moja.dni < 1} onClick={() => void rob('przekonaj', { druk: p.druk!, klub: x.partia, sposob: 'rozmowa' })}>Przekonaj w kuluarach</button><button type="button" className="maly" disabled={zajete || v.moja.dni < 1} onClick={() => void rob('przekonaj', { druk: p.druk!, klub: x.partia, sposob: 'przysluga' })}>Zaproponuj przysługę</button></span>}</li>)}</ul></Karta>
+        {x.rozmowa && <Kuluary druk={p.druk!} klub={x.partia} glos={x.glos} nasz={p.nasz} zlagodz={false} />}</li>)}</ul></Karta>
     </div></div>;
 }
 

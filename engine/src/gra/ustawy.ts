@@ -1,15 +1,18 @@
 /** Droga projektu: od złożenia przez obie izby do podpisu. Kluby głosują według linii, interesu wyborców, umów i relacji. */
+import { sprawdzUmowe } from './koalicja.ts';
+import { pytanieGlowy, wagaProsby, watpliwosci, wyrokPrzedPodpisem } from './trybunal.ts';
 import { dodajDni } from '../kalendarz.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { glosuj, glosZWyniku, prognozaGlosowania, wynikTekst, type DoGlosowania, type Powod, type Stanowisko } from './glosowania.ts';
 import { mandaty, wIzbie, type Czlowiek } from './osoby.ts';
 import { hareNiemeyer } from '../podzial.ts';
-import { zmienOcene, zastosuj } from './skutki.ts';
+import { faza, zmienOcene, zastosuj } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Druk, type Glosowanie, type Izba, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
 import type { Program, Skutek, ZmianaUstroju } from './tresc.ts';
-import { budzetRoku, powodyBudzetu } from './budzet.ts';
+import { budzetRoku, powodyBudzetu, straconeProby } from './budzet.ts';
+import { skrocKadencje } from './rzad.ts';
 
 export const KONCOWE = new Set<Druk['etap']>(['obowiazuje', 'odrzucony', 'wycofany', 'zawetowany', 'niekonstytucyjny', 'wygasl']);
 export const wToku = (s: StanGry): Druk[] => s.parlament.druki.filter((d) => !KONCOWE.has(d.etap));
@@ -32,6 +35,9 @@ function interesGrup(w: Swiat, s: StanGry, id: string, skutki: readonly Skutek[]
   return skutki.reduce((a, x) => a + (x.co === 'grupa' ? x.delta * (n[x.id] ?? 1) ** 1.6 : 0), 0) / 16 * (s ? 1 : 0);
 }
 
+const OS_SUMIENIA = 'swiatopoglad';
+/** Klauzula sumienia z umowy koalicyjnej zwalnia klub z lojalności w sprawach światopoglądowych. */
+const sumienie = (w: Swiat, s: StanGry, d: Pick<Czesc, 'rodzaj' | 'tresc'>, id: string): boolean => !!s.rzad.umowa[id]?.sumienie && (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') && znajdz(w.t.programy, d.tresc[0]!, 'program').os === OS_SUMIENIA;
 /** Co klub myśli o projekcie i dlaczego. Ta sama funkcja dla wszystkich partii, także gracza. */
 export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowisko {
   const powody: Powod[] = [];
@@ -42,7 +48,7 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
   const rozna = (os: string, k: number): number => ogranicz(1.1 - 0.75 * Math.abs(k - poz[oIndeks(os)]!) * (linia.stanowcze.includes(os) ? 1.3 : 1), -2.2, 1.1);
   let x = 0;
   const wRzadzie = !!s.rzad.udzial[id];
-  if (d.budzet) for (const p of powodyBudzetu(w, s, d.budzet, id, srednia(w, s)[id] ?? 0)) { powody.push(p); x += p.sila; }
+  if (d.budzet) for (const p of [...powodyBudzetu(w, s, d.budzet, id, srednia(w, s)[id] ?? 0), ...ostatniaProba(w, s, d.budzet.rok, id)]) { powody.push(p); x += p.sila; }
   else if (d.rodzaj === 'program' || d.rodzaj === 'uchylenie') {
     const p = znajdz(w.t.programy, d.tresc[0]!, 'program');
     const znak = d.rodzaj === 'uchylenie' ? -1 : 1;
@@ -58,6 +64,7 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
     const termin = p.ue && znak > 0 ? s.unia.wdrozenia.find((q) => q.program === p.id) : undefined;
     if (termin) x += dodaj((wRzadzie ? 1 : 0.45) + 0.2 * termin.krok, 'Unijny termin: zwłoka kosztuje', '');
     if (wRzadzie && s.rzad.postulaty.some((q) => q.program === p.id) && znak > 0) x += dodaj(1.3, 'Zapisane w umowie koalicyjnej', '');
+    if (wRzadzie && znak > 0 && s.rzad.umowa[id]?.rezygnacje?.includes(p.id)) x += dodaj(-1.6, '', 'Umowa koalicyjna tego zabrania');
   } else {
     const z = d.tresc.map((t) => znajdz(w.t.ustroj, t, 'zmiana ustroju'));
     const sr = srednia(w, s)[id] ?? 0;
@@ -70,7 +77,7 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
   }
   if (d.kto === id) x += dodaj(3, 'Nasz projekt', '');
   else {
-    if (d.tryb === 'rzadowy' && d.rodzaj !== 'konstytucja') x += wRzadzie ? dodaj(1.25, 'Lojalność wobec koalicji', '') : dodaj(-(0.25 + s.spoleczenstwo.polaryzacja / 220), '', 'To projekt rządu, a my jesteśmy w opozycji');
+    if (d.tryb === 'rzadowy' && d.rodzaj !== 'konstytucja') x += wRzadzie ? (sumienie(w, s, d, id) ? dodaj(0, '', '') : dodaj(1.25, 'Lojalność wobec koalicji', '')) : dodaj(-(0.25 + s.spoleczenstwo.polaryzacja / 220), '', 'To projekt rządu, a my jesteśmy w opozycji');
     else if (wRzadzie && !s.rzad.udzial[d.kto] && d.tryb !== 'obywatelski') x += dodaj(-0.35, '', 'To projekt opozycji');
     const r = partia(s, id).relacje[d.kto] ?? 0;
     if (d.tryb !== 'obywatelski') x += dodaj(r / 75, `Dobre relacje: ${partia(s, d.kto).skrot}`, `Złe relacje: ${partia(s, d.kto).skrot}`);
@@ -204,6 +211,7 @@ export function wniesProjekt(w: Swiat, s: StanGry, id: string, n: NowyProjekt): 
     id: ++s.parlament.numerDruku, rodzaj: n.rodzaj, tresc: [...n.tresc], nazwa: nazwaProjektu(w, n), skala: n.skala ?? 1, kto: id, tryb: n.tryb, etap: 'komisja', od: s.tydzien, termin: s.tydzien, data: s.data,
     umowy: {}, rozmowy: [], glosowania: [], przebieg: [], ...(n.nowa ? { nowa: true } : {}),
   };
+  if (n.rodzaj === 'program') sprawdzUmowe(w, s, id, n.tresc[0]!);
   krokDruku(s, d, 'zlozony', `Złożony: ${opisTrybu(w, s, d)}`);
   s.parlament.druki.push(d);
   if (n.tryb === 'obywatelski') { d.etap = 'podpisy'; d.termin = s.tydzien + 13; } else d.termin = s.tydzien + czasPracy(w, s, d);
@@ -229,17 +237,19 @@ const wplyw = (w: Swiat, s: StanGry, d: Druk, id: string, tak: number, nie: numb
 export const partiaMarszalka = (s: StanGry, izba: Izba): string => { const id = s.parlament.marszalkowie[izba]; return s.osoby.find((o) => o.id === id)?.partia ?? s.partie.find((p) => p.lider.id === id)?.id ?? ''; };
 export const rozdzialyChronione = (w: Swiat, d: Pick<Druk, 'tresc' | 'nowa' | 'rodzaj'>): boolean => d.rodzaj === 'konstytucja' && (!!d.nowa || d.tresc.some((t) => ['I', 'II', 'XII'].includes(znajdz(w.t.ustroj, t, 'zmiana').rozdzial)));
 
-/** Rozmowa z innym klubem o konkretnym druku. */
+/** Rozmowa z innym klubem o konkretnym druku: o poparcie albo o głos przeciw. Dla obu kierunków liczą się te same argumenty. */
 export type Sposob = 'rozmowa' | 'przysluga' | 'lagodniej';
-export function przekonaj(w: Swiat, s: StanGry, id: string, druk: number, q: string, sposob: Sposob): Odpowiedz {
+export function przekonaj(w: Swiat, s: StanGry, id: string, druk: number, q: string, sposob: Sposob, cel: 'za' | 'przeciw' = 'za'): Odpowiedz {
   const d = drukId(s, druk);
   const p = partia(s, id);
   if (KONCOWE.has(d.etap)) return { ok: false, powod: 'Prace nad tym projektem są zakończone.' };
   if (p.dni < 1) return { ok: false, powod: 'Rozmowa wymaga jednego dnia lidera.' };
   if (q === id || !(mandaty(s, 0)[q] ?? 0) || q === w.t.kraj.zbiorcza) return { ok: false, powod: 'Wybierz inny klub.' };
   if (d.rozmowy.includes(q)) return { ok: false, powod: 'Z tym klubem już o tym rozmawialiście.' };
-  if (d.umowy[q] === 'za') return { ok: false, powod: 'Ten klub już się zgodził.' };
-  if (sposob === 'lagodniej' && (d.skala < 1 || d.rodzaj !== 'program' || d.kto !== id)) return { ok: false, powod: 'Złagodzić można tylko własny projekt programu, i to raz.' };
+  if (d.umowy[q] === cel) return { ok: false, powod: 'Ten klub już się zgodził.' };
+  if (cel === 'przeciw' && d.kto === id) return { ok: false, powod: 'To Wasz projekt. Można go wycofać, ale nie zwalczać.' };
+  if (cel === 'przeciw' && d.kto === q) return { ok: false, powod: 'Wnioskodawcy nie zagłosują przeciw własnemu projektowi.' };
+  if (sposob === 'lagodniej' && (cel === 'przeciw' || d.skala < 1 || d.rodzaj !== 'program' || d.kto !== id)) return { ok: false, powod: 'Złagodzić można tylko własny projekt programu, i to raz.' };
   p.dni -= 1;
   d.rozmowy.push(q);
   const Q = partia(s, q);
@@ -248,14 +258,14 @@ export function przekonaj(w: Swiat, s: StanGry, id: string, druk: number, q: str
   // Kto wcześniej dostał od nas głosy, ten teraz je oddaje
   const winni = s.parlament.wnioski[`dlug/${q}/${id}`] !== undefined;
   if (winni) delete s.parlament.wnioski[`dlug/${q}/${id}`];
-  const x = o.wynik + (winni ? 1.6 : 0) + (p.lider.cechy.negocjacje - 45) / 70 + 0.2 * normalna(strumien(s.ziarno, `rozmowa/${d.id}/${q}`)) + (sposob === 'przysluga' ? 0.9 : 0);
+  const x = (cel === 'za' ? 1 : -1) * o.wynik + (winni ? 1.6 : 0) + (p.lider.cechy.negocjacje - 45) / 70 + 0.2 * normalna(strumien(s.ziarno, `rozmowa/${d.id}/${q}`)) + (sposob === 'przysluga' ? 0.9 : 0);
   if (x > 0.12) {
-    d.umowy[q] = 'za';
-    if (sposob === 'przysluga') { Q.relacje[id] = ogranicz((Q.relacje[id] ?? 0) + 4, -100, 100); s.parlament.wnioski[`dlug/${id}/${q}`] = s.tydzien; return { ok: true, opis: `${Q.nazwa} zagłosuje za. Poproszą o wzajemność przy swoim projekcie.` }; }
-    return { ok: true, opis: `${Q.nazwa} zagłosuje za${sposob === 'lagodniej' ? ' złagodzoną wersją' : ''}.` };
+    d.umowy[q] = cel;
+    if (sposob === 'przysluga') { Q.relacje[id] = ogranicz((Q.relacje[id] ?? 0) + 4, -100, 100); s.parlament.wnioski[`dlug/${id}/${q}`] = s.tydzien; return { ok: true, opis: `${Q.nazwa} zagłosuje ${cel}. Poproszą o wzajemność przy swoim projekcie.` }; }
+    return { ok: true, opis: `${Q.nazwa} zagłosuje ${cel}${sposob === 'lagodniej' ? ' złagodzoną wersją' : ''}.` };
   }
-  if (x > -0.4) { d.umowy[q] = 'wstrzymuje'; return { ok: true, opis: `${Q.nazwa} nie poprze projektu, ale wstrzyma się od głosu.` }; }
-  return { ok: false, powod: `${Q.nazwa} odmawia. ${o.powody[0]?.tekst ?? 'Projekt jest im daleki'}.` };
+  if (x > -0.4) { d.umowy[q] = 'wstrzymuje'; return { ok: true, opis: cel === 'za' ? `${Q.nazwa} nie poprze projektu, ale wstrzyma się od głosu.` : `${Q.nazwa} nie zagłosuje przeciw, ale obiecuje wstrzymać się od głosu.` }; }
+  return { ok: false, powod: `${Q.nazwa} odmawia. ${o.powody.find((y) => (y.sila > 0) === (cel === 'przeciw'))?.tekst ?? (cel === 'za' ? 'Projekt jest im daleki' : 'Projekt im odpowiada')}.` };
 }
 /** Marszałek lub przewodniczący komisji z partii gracza przesuwa prace nad drukiem. */
 export function porzadekObrad(w: Swiat, s: StanGry, id: string, druk: number, szybciej: boolean): Odpowiedz {
@@ -339,7 +349,7 @@ function krok(w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void {
       const g = glosowanieDruku(w, s, d, 0, wymaganaWiekszosc(w, s, d), d.nazwa);
       skutkiGlosowania(w, s, d, g);
       zapisz(s, 'parlament', `${i0.m} ${g.przyjete ? 'uchwala' : 'odrzuca'}: ${d.nazwa} (${wynikTekst(g)}${konst ? `, potrzeba ${g.potrzeba}` : ''}).`, d.kto, wazne);
-      if (g.przyjete) doDrugiej(); else koniec(s, d, 'odrzucony');
+      if (g.przyjete) doDrugiej(); else { koniec(s, d, 'odrzucony'); if (budz) poOdrzuceniuBudzetu(w, s, d); }
       return;
     }
     case 'druga': {
@@ -378,11 +388,13 @@ function krok(w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void {
       return;
     }
     case 'trybunal': {
-      const skrajnosc = osobiste(w, d)!.reduce((a, x) => a + Math.abs(x.kierunek - 4), 0) / Math.max(1, osobiste(w, d)!.length);
-      const zgodna = strumien(s.ziarno, `trybunal/${d.id}`).ulamek() > 0.2 + 0.12 * skrajnosc;
-      krokDruku(s, d, 'wyrok', `${w.t.kraj.ustroj.trybunal}: ustawa ${zgodna ? 'zgodna' : 'niezgodna'} z Konstytucją`, zgodna);
-      zapisz(s, 'parlament', `${w.t.kraj.ustroj.trybunal}: ustawa „${d.nazwa}” jest ${zgodna ? 'zgodna' : 'niezgodna'} z Konstytucją.`, d.kto, true);
-      if (zgodna) wejdzWZycie(w, s, d); else koniec(s, d, 'niekonstytucyjny');
+      const x = wyrokPrzedPodpisem(w, s, d);
+      if (!x) { d.termin = s.tydzien + 4; return; }
+      krokDruku(s, d, 'wyrok', `${w.t.kraj.ustroj.trybunal}: ustawa ${x.wynik === 'zgodna' ? 'zgodna' : x.wynik === 'czesciowo' ? 'częściowo niezgodna' : 'niezgodna'} z Konstytucją`, x.wynik === 'zgodna');
+      if (x.wynik === 'niezgodna') { koniec(s, d, 'niekonstytucyjny'); if (budz) poOdrzuceniuBudzetu(w, s, d); return; }
+      // Bez zakwestionowanych przepisów ustawę można podpisać w okrojonej wersji
+      if (x.wynik === 'czesciowo') d.skala = 0.5;
+      wejdzWZycie(w, s, d);
       return;
     }
     case 'wniosek': {
@@ -418,6 +430,22 @@ export function referendum(w: Swiat, s: StanGry, d: Druk): { tak: number; frekwe
   return { tak: ogranicz(100 * (tak / (razem || 1) + 0.035 * normalna(los)), 1, 99), frekwencja: ogranicz(44 + 0.15 * s.spoleczenstwo.polaryzacja + 6 * normalna(los), 15, 85) };
 }
 
+/** Przed ostatnią próbą każdy liczy, czy opłacają mu się wcześniejsze wybory: rządzący ratują gabinet, silna w sondażach opozycja nie ma powodu. */
+function ostatniaProba(w: Swiat, s: StanGry, rok: number, id: string): Powod[] {
+  if (straconeProby(s, rok) < w.ustroj<number>(s, 'ustroj.budzetProby') - 1) return [];
+  const m = mandaty(s, 0);
+  const zysk = (srednia(w, s)[id] ?? 0) - (m[id] ?? 0) / Math.max(1, Object.values(m).reduce((a, b) => a + b, 0));
+  const sila = Math.round(100 * ((s.rzad.udzial[id] ? 0.9 : 0) + ogranicz(-6 * zysk, -0.5, 0.5))) / 100;
+  return Math.abs(sila) < 0.05 ? [] : [{ tekst: sila > 0 ? 'Upadek budżetu oznacza wybory, a na nich tracimy' : 'Upadek budżetu oznacza wybory, a na nich zyskujemy', sila }];
+}
+/** Budżet, którego izba nie chce: po kilku nieudanych próbach rząd upada i odbywają się wybory. */
+function poOdrzuceniuBudzetu(w: Swiat, s: StanGry, d: Druk): void {
+  const [ile, limit] = [straconeProby(s, d.budzet!.rok), w.ustroj<number>(s, 'ustroj.budzetProby')];
+  if (faza(s) !== 'przed' || s.rzad.ustepuje) return;
+  if (ile >= limit) skrocKadencje(w, s, `${izbaPl(w, 0).m} po raz ${ile}. odrzuca budżet na ${d.budzet!.rok} r. Rząd zostaje rozwiązany, a kadencja skrócona. Odbędą się wcześniejsze wybory.`);
+  else zapisz(s, 'rzad', `To ${ile}. z ${limit} prób uchwalenia budżetu. Rząd musi przynieść nowy projekt${limit - ile === 1 ? ', a kolejna porażka oznacza jego koniec i wybory' : ''}.`, d.kto, true);
+}
+
 function decyzjaGlowy(w: Swiat, s: StanGry, d: Druk): void {
   const { glowa, trybunal } = w.t.kraj.ustroj;
   // Zmiany konstytucji nie można zawetować
@@ -428,20 +456,22 @@ function decyzjaGlowy(w: Swiat, s: StanGry, d: Druk): void {
   // Ustawy budżetowej nie można zawetować: zostaje podpis albo pytanie do trybunału
   if (d.rodzaj === 'budzet') {
     if (x > -1.6 || los.ulamek() > 0.3) { decyzja('podpis'); krokDruku(s, d, 'podpis', `${duza(glowa)} podpisuje ustawę budżetową`, true); wejdzWZycie(w, s, d); return; }
-    d.etap = 'trybunal'; decyzja('trybunal'); d.termin = s.tydzien + Math.round(w.ustroj<number>(s, 'terminy.budzetTrybunal') * 4.3);
+    d.etap = 'trybunal'; decyzja('trybunal'); d.termin = pytanieGlowy(w, s, d);
     krokDruku(s, d, 'trybunal', `${duza(glowa)} pyta ${trybunal} o ustawę budżetową`, false);
     zapisz(s, 'parlament', `${duza(glowa)} kieruje budżet do kontroli: ${trybunal}. Do wyroku rząd działa na podstawie projektu.`, d.kto, true);
     return;
   }
-  if (x > -0.35) { decyzja('podpis'); krokDruku(s, d, 'podpis', `${duza(glowa)} podpisuje ustawę`, true); wejdzWZycie(w, s, d); return; }
-  const doTrybunalu = !w.ustroj<boolean>(s, 'ustroj.vetoObecne') || los.ulamek() < 0.28;
+  // Poważne wątpliwości albo prośba z parlamentu mogą skłonić do pytania nawet wtedy, gdy ustawa się podoba
+  const prosba = wagaProsby(s, d);
+  if (x > -0.35 && !(los.ulamek() < 0.55 * Math.max(0, watpliwosci(w, s, d) - 0.45) + (x < 0.6 ? 0.8 : 0.35) * prosba)) { decyzja('podpis'); krokDruku(s, d, 'podpis', `${duza(glowa)} podpisuje ustawę`, true); wejdzWZycie(w, s, d); return; }
+  const doTrybunalu = !w.ustroj<boolean>(s, 'ustroj.vetoObecne') || x > -0.35 || los.ulamek() < 0.28 + prosba;
   d.etap = doTrybunalu ? 'trybunal' : 'weto';
   decyzja(doTrybunalu ? 'trybunal' : 'weto');
   krokDruku(s, d, doTrybunalu ? 'trybunal' : 'weto', doTrybunalu ? `${duza(glowa)} kieruje ustawę do kontroli: ${trybunal}` : `${duza(glowa)} odmawia podpisu: weto`, false);
-  d.termin = s.tydzien + (doTrybunalu ? 14 + los.calkowita(16) : 3);
+  d.termin = doTrybunalu ? pytanieGlowy(w, s, d) : s.tydzien + 3;
   zapisz(s, 'parlament', doTrybunalu ? `${duza(glowa)} pyta ${trybunal} o ustawę: ${d.nazwa}.` : `Weto: ${glowa} nie podpisuje ustawy „${d.nazwa}”.`, d.kto, true);
 }
-const duza = (x: string): string => x[0]!.toUpperCase() + x.slice(1);
+export const duza = (x: string): string => x[0]!.toUpperCase() + x.slice(1);
 
 function skutkiGlosowania(w: Swiat, s: StanGry, d: Druk, g: Glosowanie): void {
   if (d.tryb === 'rzadowy' && !g.przyjete) { s.nastroje = { ...s.nastroje, ocenaRzadu: ogranicz(s.nastroje.ocenaRzadu - 1.5, -50, 50) }; zmienOcene(s, d.kto, 'lider', -0.8); }

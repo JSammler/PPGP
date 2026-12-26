@@ -3,7 +3,7 @@ import { mowcy, pokrycieExpose, przeszkodaMowy } from './wystapienia.ts';
 import { glosOsoby, opisWiekszosci, prognozaGlosowania, type Stanowisko } from './glosowania.ts';
 import { progKlubu, TONY } from './kadencja.ts';
 import { mandaty, osoba, wIzbie, wszyscy, zyciorys, type Czlowiek } from './osoby.ts';
-import { checKoalicji, funkcjaMinistra, kosztProgramow, partiaResortu, podzialTek, postulatyPartii, prognozaRzadu, przeszkodaNieufnosci, wiekszoscIzby, zapleczeRzadu, zebranySklad } from './rzad.ts';
+import { checKoalicji, czerwoneLinie, funkcjaMinistra, kosztProgramow, partiaResortu, podzialTek, postulatyPartii, prognozaRzadu, przeszkodaNieufnosci, wiekszoscIzby, zapleczeRzadu, zebranySklad } from './rzad.ts';
 import { nazwaOsoby, znajdz, type Druk, type Glosowanie, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
 import { budzetProgramow, izbaPl, komisjaDruku, KONCOWE, MIN_NOWA, obowiazuje, ocenaDruku, opisTrybu, partiaMarszalka, prognozaDruku, przeszkodaProjektu, stanowisko, szefRzadu, wymaganaWiekszosc, zdanieRzadu, type NowyProjekt } from './ustawy.ts';
 
@@ -168,7 +168,7 @@ export function widokRzadu(w: Swiat, s: StanGry) {
   return {
     rada: t.kraj.ustroj.rada, szef: { partia: szefRzadu(s), osoba: krotko(s, s.rzad.premier) }, ustepuje: s.rzad.ustepuje, tygodni: s.tydzien - s.rzad.od, zaplecze: zapleczeRzadu(s), wiekszosc: wiekszoscIzby(s), jestemSzefem: szefRzadu(s) === ja, wRzadzie,
     koszt: Math.round(10 * kosztProgramow(w, s)) / 10, budzet: budzetProgramow(w, s),
-    koalicjanci: Object.keys(s.rzad.udzial).map((id) => ({ partia: id, mandaty: m[id] ?? 0, zadowolenie: s.rzad.zadowolenie[id] === undefined ? null : Math.round(s.rzad.zadowolenie[id]), postulaty: s.rzad.postulaty.filter((q) => q.partia === id).map((q) => ({ nazwa: znajdz(t.programy, q.program, 'program').nazwa, spelniony: q.spelniony })) })),
+    koalicjanci: Object.keys(s.rzad.udzial).map((id) => ({ partia: id, mandaty: m[id] ?? 0, umowa: s.rzad.umowa[id] ?? null, zadowolenie: s.rzad.zadowolenie[id] === undefined ? null : Math.round(s.rzad.zadowolenie[id]), postulaty: s.rzad.postulaty.filter((q) => q.partia === id).map((q) => ({ nazwa: znajdz(t.programy, q.program, 'program').nazwa, spelniony: q.spelniony })) })),
     resorty: t.resorty.map((r) => {
       const o = osoba(s, s.rzad.ministrowie[r.id] ?? null);
       return {
@@ -180,12 +180,13 @@ export function widokRzadu(w: Swiat, s: StanGry) {
     kandydaci: wRzadzie ? s.osoby.filter((o) => o.partia === ja && !zajeci.has(o.id) && !s.parlament.marszalkowie.includes(o.id)).sort((a, b) => b.cechy.kompetencje - a.cechy.kompetencje).slice(0, 25).map((o) => ({ id: o.id, nazwa: nazwaOsoby(o), kompetencje: o.cechy.kompetencje, uczciwosc: o.cechy.uczciwosc })) : [],
     proces: p?.kandydat ? {
       krok: p.krok, kandydat: p.kandydat, tygodni: p.termin - s.tydzien, wymog: opisWiekszosci(krokWiekszosc!), tworze, sklad: zebrani, mandaty: zebrani.reduce((a, x) => a + (m[x] ?? 0), 0), prognoza: prognozaRzadu(w, s, zebrani, krokWiekszosc!),
-      oferty: Object.entries(p.oferty).map(([id, o]) => ({ partia: id, zgoda: p.odpowiedzi[id] ?? null, teki: o.teki, postulaty: o.postulaty })),
+      oferty: Object.entries(p.oferty).map(([id, o]) => ({ partia: id, zgoda: p.odpowiedzi[id] ?? null, ...o })),
+      zaproszenie: !tworze && p.oferty[ja] && p.odpowiedzi[ja] === undefined ? { oferta: p.oferty[ja], rozmowy: p.rozmowy?.[ja] ? { runda: p.rozmowy[ja].runda, cierpliwosc: p.rozmowy[ja].cierpliwosc, historia: p.rozmowy[ja].historia } : null, postulaty: postulatyPartii(w, s, ja, 8), linie: czerwoneLinie(w, s, ja, p.kandydat) } : null,
       partnerzy: tworze ? kluby(w, s, 0).filter((x) => x !== ja && !zebrani.includes(x)).map((x) => {
         const sklad = [...zebrani, x];
         const c = checKoalicji(w, s, x, sklad);
         const zajete = new Set(Object.entries(p.oferty).filter(([id]) => p.odpowiedzi[id]).flatMap(([, o]) => o.teki));
-        return { partia: x, mandaty: m[x]!, nastawienie: c.wynik > 0.6 ? 'chętna' : c.wynik > 0 ? 'do rozmowy' : c.wynik > -0.8 ? 'niechętna' : 'odmówi', powody: c.powody, prosi: { teki: podzialTek(w, s, sklad)[x]!.filter((r) => !zajete.has(r)), postulaty: postulatyPartii(w, s, x, 4) }, proby: s.parlament.wnioski[`koalicja/${p.krok}/${x}`] ?? 0 };
+        return { partia: x, mandaty: m[x]!, nastawienie: c.wynik > 0.6 ? 'chętna' : c.wynik > 0 ? 'do rozmowy' : c.wynik > -0.8 ? 'niechętna' : 'odmówi', powody: c.powody, rozmowy: p.rozmowy?.[x] ?? null, linie: czerwoneLinie(w, s, x, ja), prosi: { teki: podzialTek(w, s, sklad)[x]!.filter((r) => !zajete.has(r)), postulaty: postulatyPartii(w, s, x, 4) } };
       }) : [],
     } : null,
     nieufnosc: przeszkodaNieufnosci(w, s, ja),

@@ -71,6 +71,7 @@ export function zastosuj(w: Swiat, s: StanGry, skutki: readonly Skutek[], kto: s
       case 'znajomosc': ja.znajomosc = ogranicz(ja.znajomosc + x.delta * mnoznik * (1 - ja.znajomosc / 100), 0, 100); break;
       case 'struktury': for (const v of Object.keys(ja.struktury)) ja.struktury[v] = ogranicz(ja.struktury[v]! + x.delta * mnoznik, 0, 100); break;
       case 'kasa': ja.kasa += x.zl * mnoznik; break;
+      case 'uchybienia': s.sady.uchybienia[kto] = ogranicz((s.sady.uchybienia[kto] ?? 0) + x.delta * mnoznik, 0, 100); break;
       case 'czlonkowie': ja.czlonkowie = Math.max(0, Math.round(ja.czlonkowie * (1 + (x.procent * mnoznik) / 100))); break;
       case 'rzad': s.nastroje = { ...s.nastroje, ocenaRzadu: ogranicz(s.nastroje.ocenaRzadu + x.delta * mnoznik, -50, 50) }; break;
       case 'antysystem': case 'polaryzacja': sp[x.co] = ogranicz(sp[x.co] + x.delta * mnoznik, 0, 100); break;

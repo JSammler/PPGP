@@ -171,5 +171,25 @@
  "sondazeZbieznosc": {
   "wartosc": 0.45,
   "opis": "Jaka część wspólnego błędu pracowni znika przez ostatnie 8 tygodni kampanii"
+ },
+ "progNaturalny": {
+  "wartosc": 8,
+  "opis": "ZAŁOŻENIE: poparcie w procentach, od którego lista zwykle zdobywa mandat w małym okręgu do rady; używane tylko przy ocenie, czy wspólna lista się opłaca"
+ },
+ "umowaMiejsca": {
+  "wartosc": 0.5,
+  "opis": "ZAŁOŻENIE: jaka część mandatów wspólnej listy wynika z umowy o miejscach. Listy są otwarte, więc resztę rozstrzygają wyborcy"
+ },
+ "umowaJedynki": {
+  "wartosc": 0.15,
+  "opis": "ZAŁOŻENIE: jaka część mandatów wspólnej listy wynika z podziału pierwszych miejsc"
+ },
+ "frekwencjaGlowa1": {
+  "wartosc": 0.905,
+  "opis": "OSZACOWANE z danych PKW: frekwencja w pierwszej turze 18.05.2025 (67,31%) podzielona przez frekwencję z 15.10.2023 (74,38%)"
+ },
+ "frekwencjaGlowa2": {
+  "wartosc": 0.963,
+  "opis": "OSZACOWANE z danych PKW: frekwencja w drugiej turze 1.06.2025 (71,63%) podzielona przez frekwencję z 15.10.2023 (74,38%)"
  }
 }

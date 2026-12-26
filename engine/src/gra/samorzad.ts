@@ -13,9 +13,12 @@ import { losujPolityka, naUrzedzieLokalnym, osoba, zacznij, zakoncz, zlozMandat 
 import { zastosuj } from './skutki.ts';
 import { funduszeWDochodach, funduszeWOcenie } from './fundusze.ts';
 import { poWyborachPosrednich } from './unia.ts';
+import { planKampanii, silaKampanii } from './kampanie.ts';
+import { karaListy, mandatyWLiscie, porozumienie } from './listy.ts';
+import { listyAreny, zapiszWynik } from './wyniki.ts';
 import { srednia } from './sondazeGry.ts';
 import { nastrojeZeStanu, poziomRegionu, roznicaPogladow } from './spoleczenstwo.ts';
-import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type JednostkaGry, type Partia, type Samorzad, type Sprawa, type StanGry, type SzefJednostki, type Swiat, type TerminSamorzadu } from './stan.ts';
+import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type JednostkaGry, type ListaWyniku, type Partia, type Samorzad, type Sprawa, type StanGry, type SzefJednostki, type Swiat, type TerminSamorzadu, type WynikiSamorzadu } from './stan.ts';
 import type { Dylemat, JednostkaStartowa, KierunekWydatkow } from './tresc.ts';
 import { szefRzadu } from './ustawy.ts';
 
@@ -133,7 +136,7 @@ function powolany(w: Swiat, s: StanGry, id: string, kto: string): SzefJednostki 
 export function samorzadNaStart(w: Swiat, s: StanGry): Samorzad {
   const { samorzad: t } = w.t;
   const x: Samorzad = {
-    naListy: [], doGlowy: null, koniec: t.koniecKadencji, data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {},
+    naListy: [], doGlowy: null, dogrywki: [], koniec: t.koniecKadencji, data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {},
   };
   const m = w.model(s);
   const pop = { P: m.P, partie: m.partie, glosy: [...policzPoparcie(m, skutkiLacznie(m, s.nastroje), t.poparcie).glosy] };
@@ -615,10 +618,11 @@ function glosyWJednostce(w: Swiat, s: StanGry, id: string, pop: Poparcie): Map<s
   const tradycja = w.t.samorzad.tradycja[d.rodzaj];
   let bezdomne = 0;
   for (const [p, v] of model) {
-    if (!startuje(w, s, id, p)) { bezdomne += v / suma; continue; }
+    // Na wspólnej liście wystarczy, że ludzi w terenie ma jeden z partnerów
+    if (!startuje(w, s, id, p) && !porozumienie(s, 'samorzad', p)?.czlonkowie.some((q) => startuje(w, s, id, q))) { bezdomne += v / suma; continue; }
     const los = strumien(s.ziarno, `lokalne-glosy/${id}/${p}/${s.data}`);
     const rzadzi = j.szef?.partia === p ? 1 : j.zarzad.includes(p) ? 0.5 : 0;
-    const kampania = p === z ? 0 : KAMPANIE[p === s.gracz ? s.samorzad.kampania : kampaniaKomputera(partia(s, p))]!.sila;
+    const kampania = p === z ? 0 : KAMPANIE[p === s.gracz ? s.samorzad.kampania : kampaniaKomputera(partia(s, p))]!.sila + (s.kampanie.samorzad ? silaKampanii(w, s, 'samorzad', p, d.woj) : 0) - karaListy(w, s, 'samorzad', p);
     // Lokalni kandydaci trzymają się swoich miejsc; komitety lokalne nie mają odpowiednika w kraju, więc liczy się tylko ich dawny wynik
     const dawniej = tradycja ? Math.max(j.udzialy[p] ?? 0, 0.4 * (v / suma), 0.004) : 1;
     const teraz = p === z && tradycja ? dawniej : v / suma;
@@ -650,6 +654,7 @@ function wyborRady(w: Swiat, s: StanGry, id: string, pop: Poparcie): Map<string,
   const glosy = glosyWJednostce(w, s, id, pop);
   const suma = [...glosy.values()].reduce((a, b) => a + b, 0) || 1;
   const komitety = [...glosy.keys()];
+  const listy = listyAreny(s, 'samorzad', komitety);
   const okregi = d.okregi.map((okr, n) => {
     // W regionie okręg składa się z powiatów, w powiecie i mieście jest częścią jednostki
     const czesc = (p: string): number => {
@@ -658,14 +663,20 @@ function wyborRady(w: Swiat, s: StanGry, id: string, pop: Poparcie): Map<string,
       const calosc = w.jednostkiWoj.get(d.woj)!.reduce((a, x) => a + pop.glosy[x * pop.P + i]!, 0);
       return calosc ? (glosy.get(p)! * okr.d.reduce((a, [x, u]) => a + pop.glosy[x * pop.P + i]! * u, 0)) / calosc : 0;
     };
-    return { id: String(n + 1), mandaty: okr.m, listy: komitety.map((p) => {
+    return { id: String(n + 1), mandaty: okr.m, listy: listy.map((l) => ({ id: l.id, glosy: l.czlonkowie.map((p) => {
       const g = grupaPartii(w, p);
       const szum = 0.1 * normalna(strumien(s.ziarno, `okreg/${id}/${n}/${p}/${s.data}`));
-      return { id: p, glosy: Math.round(czesc(p) * Math.exp(((g && okr.odch?.[g]) || 0) + szum) * (p === z ? w.t.samorzad.rozdrobnienie[d.rodzaj] : 1)) };
-    }) };
+      return Math.round(czesc(p) * Math.exp(((g && okr.odch?.[g]) || 0) + szum) * (p === z ? w.t.samorzad.rozdrobnienie[d.rodzaj] : 1));
+    }).reduce((a, b) => a + b, 0) })) };
   });
-  const wynik = podzielWOkregach(o, komitety.map((p) => ({ id: p, rodzaj: 'komitet' as const })), okregi, strumien(s.ziarno, `rada/${id}/${s.data}`));
-  j.sklad = Object.fromEntries(wynik.komitety.filter((k) => k.mandaty > 0).map((k) => [k.id, k.mandaty]));
+  const wynik = podzielWOkregach(o, listy.map((l) => ({ id: l.id, rodzaj: l.forma === 'koalicja' ? 'koalicja' as const : 'komitet' as const })), okregi, strumien(s.ziarno, `rada/${id}/${s.data}`));
+  j.sklad = {};
+  for (const k of wynik.komitety) {
+    if (!k.mandaty) continue;
+    const l = listy.find((x) => x.id === k.id)!;
+    if (l.czlonkowie.length === 1) { j.sklad[l.czlonkowie[0]!] = k.mandaty; continue; }
+    for (const [p, n] of mandatyWLiscie(w, l.umowa, l.czlonkowie, (q) => glosy.get(q)!, k.mandaty, s.ziarno, `rada/umowa/${id}/${s.data}/${k.id}`)) if (n) j.sklad[p] = n;
+  }
   j.glosowalo = Math.round(suma);
   if (d.rodzaj !== 'region') j.udzialy = Object.fromEntries([...glosy].map(([p, v]) => [p, Math.round((1e4 * v) / suma) / 1e4]));
   j.izba = false;
@@ -675,9 +686,20 @@ function wyborRady(w: Swiat, s: StanGry, id: string, pop: Poparcie): Map<string,
 const ordynacjaSzefa = (w: Swiat, s: StanGry): OrdynacjaTypu<'dwie-tury'> => ordynacjaTypu(w.reguly(s).wybory, w.t.samorzad.ordynacjaSzefa, s.data, 'dwie-tury');
 const rozstrzyganie = (s: StanGry, k: string): Rozstrzyganie => ({ los: strumien(s.ziarno, k), protokol: [] });
 export function mozeStartowac(w: Swiat, s: StanGry, x: Pick<SzefJednostki, 'kadencje'>): boolean { const m = ordynacjaSzefa(w, s).maksKadencji; return m === null || x.kadencje < m; }
+/** Partie ze wspólnej listy wystawiają jedną osobę: urzędującą albo z najsilniejszej u siebie partii. Część wyborców partnera nie idzie za nią. */
+function wspolniKandydaci(s: StanGry, glosy: Map<string, number>, obecna: string | undefined, id: string): Map<string, number> {
+  const wynik = new Map(glosy);
+  for (const k of s.porozumienia.samorzad) {
+    const kto = k.czlonkowie.filter((p) => glosy.has(p));
+    if (kto.length < 2) continue;
+    const naj = kto.map((p) => [glosy.get(p)! * (p === obecna ? 2 : 1) * (p === s.gracz && s.samorzad.kandydaci[id] ? 1.5 : 1), p] as const).sort((a, b) => b[0] - a[0])[0]![1];
+    for (const p of kto) if (p !== naj) { wynik.set(naj, wynik.get(naj)! + 0.8 * glosy.get(p)!); wynik.delete(p); }
+  }
+  return wynik;
+}
 function pierwszaTuraSzefa(w: Swiat, s: StanGry, id: string, pop: Poparcie, powszechne: boolean, znane?: Map<string, number>): void {
   const j = s.samorzad.jednostki[id]!;
-  const glosy = znane ?? glosyWJednostce(w, s, id, pop);
+  const glosy = wspolniKandydaci(s, znane ?? glosyWJednostce(w, s, id, pop), j.szef?.partia, id);
   const suma = [...glosy.values()].reduce((a, b) => a + b, 0);
   const obecny = j.szef && mozeStartowac(w, s, j.szef) ? j.szef : null;
   const kandydaci = [...glosy].filter(([p, g]) => g / suma > 0.03 || obecny?.partia === p || (p === s.gracz && s.samorzad.kandydaci[id])).map(([p, g]) => {
@@ -693,7 +715,7 @@ function pierwszaTuraSzefa(w: Swiat, s: StanGry, id: string, pop: Poparcie, pows
   }).filter((k) => k.glosy > 0);
   const t = pierwszaTura(ordynacjaSzefa(w, s), kandydaci.map((k) => ({ id: k.partia, glosy: k.glosy })), rozstrzyganie(s, `tura1/${id}/${s.data}`), 0);
   if (t.typ === 'druga-tura') {
-    s.samorzad.terminy.push({ typ: 'druga-tura', id, data: dodajDni(s.samorzad.data && powszechne ? s.samorzad.data : s.data, t.zaDni), kandydaci });
+    s.samorzad.terminy.push({ typ: 'druga-tura', id, data: dodajDni(s.samorzad.data && powszechne ? s.samorzad.data : s.data, t.zaDni), kandydaci, ...(powszechne ? { powszechne: true } : {}) });
     notuj(s, id, `będzie druga tura: ${t.finalisci.map((p) => { const k = kandydaci.find((y) => y.partia === p)!; return `${nazwaOsoby(k.szef)} (${partia(s, p).skrot})`; }).join(' i ')}.`);
   } else obejmij(w, s, id, kandydaci.find((k) => t.typ === 'wybrany' && k.partia === t.kto) ?? kandydaci[0]!);
 }
@@ -704,13 +726,20 @@ function drugaTuraSzefa(w: Swiat, s: StanGry, t: TerminSamorzadu): void {
   for (const k of reszta) {
     const [x, y] = [dystans(w, s, k.partia, a!.partia), dystans(w, s, k.partia, b!.partia)];
     const doA = ogranicz(1 / (1 + Math.exp(1.6 * (x - y) + 0.3 * normalna(los))), 0.05, 0.95);
-    glosy.set(a!.partia, glosy.get(a!.partia)! + 0.7 * k.glosy * doA);
-    glosy.set(b!.partia, glosy.get(b!.partia)! + 0.7 * k.glosy * (1 - doA));
+    // Partia gracza może wskazać swoim wyborcom, kogo poprzeć; posłucha tylko część
+    const wskazany = k.partia === s.gracz && t.powszechne ? s.samorzad.wskazanie : undefined;
+    const slucha = wskazany === `za/${a!.partia}` || wskazany === `przeciw/${b!.partia}` ? 0.18 : wskazany === `za/${b!.partia}` || wskazany === `przeciw/${a!.partia}` ? -0.18 : 0;
+    const udzial = ogranicz(doA + slucha, 0.03, 0.97);
+    glosy.set(a!.partia, glosy.get(a!.partia)! + 0.7 * k.glosy * udzial);
+    glosy.set(b!.partia, glosy.get(b!.partia)! + 0.7 * k.glosy * (1 - udzial));
   }
-  const w2 = drugaTura([a!, b!].map((k) => ({ id: k.partia, glosy: Math.round(glosy.get(k.partia)! * Math.exp(0.05 * normalna(los))) })), rozstrzyganie(s, `tura2/${t.id}`));
+  const oddane = [a!, b!].map((k) => ({ id: k.partia, glosy: Math.round(glosy.get(k.partia)! * Math.exp(0.05 * normalna(los) + (t.powszechne ? planKampanii(s, 'samorzad', k.partia).impet : 0))) }));
+  const w2 = drugaTura(oddane, rozstrzyganie(s, `tura2/${t.id}`));
+  if (t.powszechne) s.samorzad.dogrywki.push({ id: t.id, glosy: Object.fromEntries(oddane.map((x) => [x.id, x.glosy])), kto: w2.typ === 'wybrany' && w2.kto === b!.partia ? b!.partia : a!.partia });
   obejmij(w, s, t.id, w2.typ === 'wybrany' && w2.kto === b!.partia ? b! : a!);
   if (s.samorzad.wyniki && !s.samorzad.terminy.some((y) => y.typ === 'druga-tura')) {
     policzSzefow(w, s);
+    if (t.powszechne) wieczorDrugiejTury(w, s, t.data);
     zapisz(s, 'wybory', `Druga tura wyborów prezydentów miast. ${Object.entries(s.samorzad.wyniki.partie).filter(([, x]) => x.szefowie).sort((x, y) => y[1].szefowie - x[1].szefowie).slice(0, 4).map(([p, x]) => `${partia(s, p).skrot}: ${x.szefowie}`).join(', ')}.`, undefined, true);
   }
 }
@@ -752,10 +781,11 @@ function wyboryPowszechne(w: Swiat, s: StanGry, dodaj: Dodaj): void {
   const pop = poparcieLokalne(w, s, x.data!);
   const krajowe = new Map<string, number>();
   const miasta: [string, Map<string, number>][] = [];
+  const regiony = new Map<string, Map<string, number>>();
   let glosujacy = 0;
   for (const d of w.t.samorzad.jednostki) {
     const g = wyborRady(w, s, d.id, pop);
-    if (d.rodzaj === 'region') { for (const [p, v] of g) { krajowe.set(p, (krajowe.get(p) ?? 0) + v); glosujacy += v; } }
+    if (d.rodzaj === 'region') { regiony.set(d.woj, g); for (const [p, v] of g) { krajowe.set(p, (krajowe.get(p) ?? 0) + v); glosujacy += v; } }
     if (d.rodzaj === 'miasto') miasta.push([d.id, g]);
   }
   for (const [id, g] of miasta) pierwszaTuraSzefa(w, s, id, pop, true, g);
@@ -765,8 +795,9 @@ function wyboryPowszechne(w: Swiat, s: StanGry, dodaj: Dodaj): void {
     data: dzien, frekwencja: (100 * glosujacy) / s.ludnosc.uprawnieni.reduce((a, b) => a + b, 0), przed,
     partie: Object.fromEntries([...new Set([...krajowe.keys(), ...Object.keys(po)])].map((p) => [p, { procent: (100 * (krajowe.get(p) ?? 0)) / glosujacy, ...(po[p] ?? { region: 0, powiat: 0, miasto: 0, szefowie: 0 }) }])),
   };
-  const kolej = Object.entries(x.wyniki.partie).sort((a, b) => b[1].procent - a[1].procent).filter(([p]) => p !== w.t.kraj.zbiorcza);
-  zapisz(s, 'wybory', `Wybory samorządowe. ${kolej.slice(0, 4).map(([p, y]) => `${partia(s, p).skrot} ${y.procent.toFixed(1).replace('.', ',')}%`).join(', ')}.${s.samorzad.terminy.length ? ` W ${s.samorzad.terminy.length} miastach będzie druga tura.` : ''}`, undefined, true);
+  const kolej = zapiszSamorzad(w, s, pop, regiony, x.wyniki).filter((l) => l.id !== w.t.kraj.zbiorcza);
+  s.porozumienia.samorzad = [];
+  zapisz(s, 'wybory', `Wybory samorządowe. ${kolej.slice(0, 4).map((y) => `${y.skrot} ${y.procent.toFixed(1).replace('.', ',')}%`).join(', ')}.${s.samorzad.terminy.length ? ` W ${s.samorzad.terminy.length} miastach będzie druga tura.` : ''}`, undefined, true);
   // Lepszy wynik niż pięć lat wcześniej podnosi nastroje w partii, gorszy je psuje
   const mandaty = (r: 'region' | 'powiat'): number => Object.values(po).reduce((a, y) => a + y[r], 0);
   const zmiany: Record<string, number> = {};
@@ -788,7 +819,49 @@ function wyboryPowszechne(w: Swiat, s: StanGry, dodaj: Dodaj): void {
     if (d.rodzaj === 'region') { const q = sprawaKoalicji(w, s, d.id); if (q) mojeDecyzje.push(q); }
   }
   x.opieka = x.opieka.filter((id) => maWplyw(s, id));
+  const [pierwszy, drugi] = ['', ''].map((_, i) => grajace(w, s).filter((p) => p.id !== s.gracz && x.terminy.some((t) => t.powszechne && t.kandydaci!.some((k) => k.partia === p.id))).sort((a, b) => (srednia(w, s)[b.id] ?? 0) - (srednia(w, s)[a.id] ?? 0))[i]);
+  if (pierwszy && drugi) dodaj({
+    klucz: `druga-miasta/${dzien}`, typ: 'druga-miasta', tytul: 'Druga tura w miastach: kogo wspieramy?', termin: s.tydzien + 2, domyslna: 'nikt', dane: {},
+    tekst: `W ${x.terminy.filter((t) => t.powszechne).length} miastach będzie dogrywka. Tam, gdzie Wasza osoba odpadła, wyborcy patrzą na Was.`,
+    opcje: [...[pierwszy, drugi].flatMap((p) => [{ id: `za/${p.id}`, tekst: `Wesprzeć ludzi ${p.skrot}`, opis: `Część Waszych wyborców pójdzie za tym wskazaniem.` }, { id: `przeciw/${p.id}`, tekst: `Każdy, byle nie ${p.skrot}`, opis: 'Głosy dostanie ich przeciwnik w dogrywce.' }]), { id: 'nikt', tekst: 'Bez wskazania', opis: 'W każdym mieście jest inaczej.' }],
+  });
   mojeDecyzje.sort((a, b) => Number(b.dane['mandaty']) - Number(a.dane['mandaty'])).slice(0, 4).forEach(dodaj);
+}
+/** Wynik krajowy liczony, jak robi to komisja wyborcza, z głosów na listy do rad regionów. Mandaty niższych szczebli są obok. */
+function zapiszSamorzad(w: Swiat, s: StanGry, pop: Poparcie, regiony: ReadonlyMap<string, Map<string, number>>, r: WynikiSamorzadu): ListaWyniku[] {
+  const z = w.t.kraj.zbiorcza;
+  const wszystkie = [...Object.keys(r.partie)].filter((p) => p !== z && (r.partie[p]!.procent > 0 || r.partie[p]!.region + r.partie[p]!.powiat + r.partie[p]!.miasto > 0)).sort();
+  const bloki = [...listyAreny(s, 'samorzad', wszystkie), { ...listyAreny(s, 'samorzad', [z])[0]!, nazwa: 'Komitety lokalne', skrot: 'lokalne' }];
+  const suma = (b: readonly string[], co: 'region' | 'powiat' | 'miasto' | 'szefowie'): number => b.reduce((a, p) => a + (r.partie[p]?.[co] ?? 0), 0);
+  const listy = bloki.map((b): ListaWyniku => ({ id: b.id, nazwa: b.nazwa, skrot: b.skrot, czlonkowie: b.czlonkowie, forma: b.forma, kolor: b.kolor, procent: b.czlonkowie.reduce((a, p) => a + (r.partie[p]?.procent ?? 0), 0), mandaty: suma(b.czlonkowie, 'region'), podzial: Object.fromEntries(b.czlonkowie.map((p) => [p, r.partie[p]?.region ?? 0])) }));
+  const calosc = new Map([...regiony.keys()].map((v) => [v, pop.partie.map((_, i) => w.jednostkiWoj.get(v)!.reduce((a, d) => a + pop.glosy[d * pop.P + i]!, 0))]));
+  const ile = (co: 'powiat' | 'miasto' | 'szefowie'): Record<string, number> => Object.fromEntries(bloki.map((b) => [b.id, suma(b.czlonkowie, co)]));
+  zapiszWynik(w, s, {
+    rodzaj: 'samorzad', tura: 1, tytul: 'Wybory samorządowe', data: r.data, frekwencja: r.frekwencja, zwyciezca: null, listy,
+    opis: s.samorzad.terminy.length ? `Druga tura wyborów prezydentów miast odbędzie się w ${s.samorzad.terminy.filter((t) => t.powszechne).length} miastach.` : 'Wszyscy prezydenci miast wybrani w pierwszej turze.',
+    jednostki: w.t.model.jednostki.map((j, d) => bloki.map((b) => b.czlonkowie.reduce((a, p) => { const i = pop.partie.indexOf(p); const c = calosc.get(j.woj)?.[i]; return a + (c ? ((regiony.get(j.woj)!.get(p) ?? 0) * pop.glosy[d * pop.P + i]!) / c : 0); }, 0))),
+    dodatkowe: [{ nazwa: 'Rady powiatów', ile: ile('powiat') }, { nazwa: 'Rady miast', ile: ile('miasto') }, { nazwa: 'Prezydenci miast', ile: ile('szefowie') }],
+  });
+  return [...listy].sort((a, b) => b.procent - a.procent);
+}
+/** Wieczór po drugiej turze: kto rządzi miastami, w których potrzebna była dogrywka. */
+function wieczorDrugiejTury(w: Swiat, s: StanGry, data: string): void {
+  const nr = new Map(w.t.model.jednostki.map((j, d) => [j.id, d]));
+  const dogrywki = s.samorzad.dogrywki;
+  if (!dogrywki.length) return;
+  const partie = [...new Set(dogrywki.flatMap((x) => Object.keys(x.glosy)))].sort();
+  const jednostki = w.t.model.jednostki.map(() => partie.map(() => 0));
+  for (const x of dogrywki) partie.forEach((p, i) => { jednostki[nr.get(x.id)!]![i] = x.glosy[p] ?? 0; });
+  const suma = partie.map((_, i) => jednostki.reduce((a, g) => a + g[i]!, 0));
+  const razemG = suma.reduce((a, b) => a + b, 0) || 1;
+  const wygrane = (p: string): number => dogrywki.filter((x) => x.kto === p).length;
+  zapiszWynik(w, s, {
+    rodzaj: 'samorzad', tura: 2, tytul: 'Druga tura w miastach', data, frekwencja: (100 * razemG) / dogrywki.reduce((a, x) => a + s.ludnosc.uprawnieni[nr.get(x.id)!]!, 0), zwyciezca: null,
+    opis: dogrywki.filter((x) => x.kto === s.gracz).length ? `Wygrywacie w: ${dogrywki.filter((x) => x.kto === s.gracz).map((x) => nazwaJednostki(w, x.id)).join(', ')}.` : 'Nikt od Was nie wygrał dziś dogrywki.', jednostki,
+    listy: partie.map((p, i) => ({ id: p, nazwa: p === w.t.kraj.zbiorcza ? 'Komitety lokalne' : partia(s, p).nazwa, skrot: p === w.t.kraj.zbiorcza ? 'lokalne' : partia(s, p).skrot, czlonkowie: [p], forma: 'komitet' as const, kolor: partia(s, p).kolor, procent: (100 * suma[i]!) / razemG, mandaty: wygrane(p), podzial: { [p]: wygrane(p) } })),
+    dodatkowe: [{ nazwa: 'Wszyscy prezydenci miast', ile: Object.fromEntries(partie.map((p) => [p, s.samorzad.wyniki!.partie[p]?.szefowie ?? 0])) }],
+  });
+  s.samorzad.dogrywki = []; delete s.samorzad.wskazanie;
 }
 /** Prawdziwy wybór istnieje tylko wtedy, gdy gracz może wejść do co najmniej jednej większości i są inne możliwości. */
 function sprawaKoalicji(w: Swiat, s: StanGry, id: string): Sprawa | null {

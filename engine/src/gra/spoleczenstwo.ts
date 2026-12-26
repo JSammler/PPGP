@@ -202,7 +202,7 @@ export function nastrojeZeStanu(w: Swiat, s: StanGry): Nastroje {
     if (p.nowa) dodatki.push({ przyczyna: 'rozpoznawalnosc', partia: p.id, sila: (par.rozpoznawalnoscMax - par.rozpoznawalnoscMin) * (p.znajomosc / 100) ** 0.7 });
   }
   for (const [p, t] of wplywSamorzadu(w, s)) dodatki.push({ przyczyna: 'samorzad', partia: p, teren: t });
-  for (const k of s.porozumienia) {
+  for (const k of s.porozumienia.parlament) {
     for (const id of k.czlonkowie) {
       const inni = k.czlonkowie.filter((x) => x !== id);
       const roznica = inni.reduce((a, x) => a + roznicaPogladow(w, s, id, x), 0) / inni.length;

@@ -5,6 +5,8 @@ import { znajdz, ogranicz, type Budzet, type Druk, type StanGry, type Swiat } fr
 const MARTWY = new Set<Druk['etap']>(['odrzucony', 'wycofany', 'wygasl', 'niekonstytucyjny', 'zawetowany']);
 export const rokGry = (s: Pick<StanGry, 'data'>): number => Number(s.data.slice(0, 4));
 export const drukBudzetu = (s: StanGry, rok: number): (Druk & { budzet: Budzet }) | undefined => s.parlament.druki.findLast((d): d is Druk & { budzet: Budzet } => d.budzet?.rok === rok && !MARTWY.has(d.etap));
+/** Ile projektów budżetu na dany rok odrzuciła już pierwsza izba tej kadencji. */
+export const straconeProby = (s: StanGry, rok: number): number => s.parlament.druki.filter((d) => d.budzet?.rok === rok && d.etap === 'odrzucony' && d.data >= s.parlament.od).length;
 /** Budżet, według którego państwo działa dzisiaj: uchwalony albo sam projekt, gdy ustawa jeszcze nie weszła w życie. */
 export function budzetRoku(s: StanGry): { b: Budzet; ustawa: boolean } | null {
   const rok = rokGry(s);
