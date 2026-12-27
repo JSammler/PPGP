@@ -5,7 +5,7 @@ import { dodajWplyw, zmienOcene } from './skutki.ts';
 import { wplywZarzadu } from './zarzad.ts';
 import { pchnij } from './rozped.ts';
 import { srednia } from './sondazeGry.ts';
-import { grajace, nazwaOsoby, ogranicz, partia, type Naglowek, type StanGry, type Swiat, type Wpis } from './stan.ts';
+import { grajace, nazwaOsoby, ogranicz, partia, znajdz, type LiniaRzecznika, type Naglowek, type Partia, type StanGry, type Swiat, type Wpis, type WpisRzecznika } from './stan.ts';
 
 export const stosunekRedakcji = (s: StanGry, medium: string, id: string): number => s.relacjeMediow[medium]?.[id] ?? 0;
 function zmienRedakcje(s: StanGry, medium: string, id: string, ile: number): void { const r = (s.relacjeMediow[medium] ??= {}); r[id] = ogranicz((r[id] ?? 0) + ile, -100, 100); }
@@ -42,54 +42,90 @@ function serwisy(w: Swiat, s: StanGry): void {
   s.wiadomosci = s.wiadomosci.filter((x) => x.ujecia.length);
 }
 
-export type RuchMedialny = 'briefing' | 'wylacznosc' | 'rozmowa' | 'sprostowanie';
-export const RUCHY_MEDIALNE: readonly { id: RuchMedialny; nazwa: string; opis: string; dni: number; sztab: number; odstep: number; medium: boolean }[] = [
-  { id: 'briefing', nazwa: 'Briefing dla wszystkich', opis: 'Kawa, kanapki i odpowiedzi na pytania. Stosunki z każdą redakcją trochę się poprawiają.', dni: 0, sztab: 1, odstep: 2, medium: false },
-  { id: 'wylacznosc', nazwa: 'Materiał na wyłączność', opis: 'Jedna redakcja dostaje dobry temat jako pierwsza. Pozostałe to zauważą.', dni: 0, sztab: 1, odstep: 3, medium: true },
-  { id: 'rozmowa', nazwa: 'Rozmowa z naczelnym', opis: 'Lider jedzie do redakcji bez kamer. Najpewniejszy sposób na lepsze stosunki.', dni: 1, sztab: 0, odstep: 2, medium: true },
-  { id: 'sprostowanie', nazwa: 'Żądanie sprostowania', opis: 'Tylko po krytycznym tekście o nas. Racja po naszej stronie pomaga, awantura szkodzi.', dni: 0, sztab: 1, odstep: 2, medium: true },
+/** Co robi z redakcjami rzecznik, a co tylko lider. Briefingi, wyłączności i sprostowania są w rękach biura prasowego: gracz wybiera osobę i linię, a resztę czyta w raporcie. */
+export const LINIE_RZECZNIKA: readonly { id: LiniaRzecznika; nazwa: string; opis: string }[] = [
+  { id: 'otwarta', nazwa: 'Otwarte drzwi', opis: 'Częste briefingi i odpowiedzi na każde pytanie. Stosunki z redakcjami powoli się poprawiają.' },
+  { id: 'bojowa', nazwa: 'Ostro i pierwsi', opis: 'Tematy na wyłączność i żądania sprostowań po każdym ataku. Więcej rozgłosu, więcej wrogów.' },
+  { id: 'ostrozna', nazwa: 'Mało i na temat', opis: 'Rzadsze wystąpienia, prawie żadnych wpadek. Dobre, gdy partia ma kłopoty.' },
 ];
-export function przeszkodaRuchu(s: StanGry, id: RuchMedialny, medium?: string): string | null {
-  const r = RUCHY_MEDIALNE.find((x) => x.id === id);
+const RYTM: Record<LiniaRzecznika, { briefing: number; wylacznosc: number; sprostowanie: number; ryzyko: number }> = {
+  otwarta: { briefing: 3, wylacznosc: 9, sprostowanie: 0.25, ryzyko: 1 }, bojowa: { briefing: 6, wylacznosc: 5, sprostowanie: 0.7, ryzyko: 1.5 }, ostrozna: { briefing: 7, wylacznosc: 12, sprostowanie: 0.12, ryzyko: 0.35 },
+};
+const ODSTEP_ROZMOWY = 2;
+export function przeszkodaRozmowy(s: StanGry): string | null {
   const ja = partia(s, s.gracz);
-  if (!r) return 'Nie ma takiej możliwości.';
-  if (ja.dni < r.dni) return 'Lider nie ma w tej turze czasu.';
-  if (ja.sztab < r.sztab) return 'Sztab nie ma już wolnych rąk w tej turze.';
-  const zostalo = r.odstep - (s.tydzien - (ja.ostatnio[`media/${id}`] ?? -99));
-  if (zostalo > 0) return `Można powtórzyć za ${zostalo} tyg.`;
-  if (id === 'sprostowanie' && medium && !s.media.naglowki.some((n) => n.medium === medium && n.partia === ja.id && n.ton < 0) && !s.wiadomosci.some((x) => x.partia === ja.id && x.ujecia.some((u) => u.medium === medium && u.ton < 0))) return 'Ta redakcja nie skrytykowała nas w tym tygodniu.';
-  return null;
+  if (ja.dni < 1) return 'Lider nie ma w tej turze czasu.';
+  const zostalo = ODSTEP_ROZMOWY - (s.tydzien - (ja.ostatnio['media/rozmowa'] ?? -99));
+  return zostalo > 0 ? `Można powtórzyć za ${zostalo} tyg.` : null;
 }
-export function ruchMedialny(w: Swiat, s: StanGry, id: RuchMedialny, medium?: string): Odpowiedz {
-  const r = RUCHY_MEDIALNE.find((x) => x.id === id);
+/** Rozmowa lidera z naczelnym: jedyny ruch, którego rzecznik nie załatwi sam. */
+export function rozmowaZNaczelnym(w: Swiat, s: StanGry, medium: string): Odpowiedz {
   const m = w.t.media.find((x) => x.id === medium);
-  if (r?.medium && !m) return { ok: false, powod: 'Wybierz redakcję.' };
-  const nie = przeszkodaRuchu(s, id, medium);
+  if (!m) return { ok: false, powod: 'Wybierz redakcję.' };
+  const nie = przeszkodaRozmowy(s);
   if (nie) return { ok: false, powod: nie };
   const ja = partia(s, s.gracz);
-  ja.dni -= r!.dni; ja.sztab -= r!.sztab; ja.ostatnio[`media/${id}`] = s.tydzien;
-  const los = strumien(s.ziarno, `ruch/${s.tydzien}/${s.dzien}/${id}/${medium ?? ''}`).ulamek();
-  const kto = (0.5 * ja.lider.cechy.medialnosc + 0.5 * ja.lider.cechy.charyzma) / 60 * wplywZarzadu(s, ja, 'rzecznik');
-  const poznaj = (x: number): void => { ja.znajomosc = ogranicz(ja.znajomosc + x * (1 - ja.znajomosc / 100), 0, 100); };
-  switch (id) {
-    case 'briefing': for (const x of w.t.media) zmienRedakcje(s, x.id, ja.id, 5 * kto); pchnij(s, ja.id, 2 * kto, 'Briefing prasowy'); return { ok: true, opis: 'Dziennikarze dostali odpowiedzi i drożdżówki. Jedno i drugie zapamiętają.' };
-    case 'wylacznosc':
-      for (const x of w.t.media) zmienRedakcje(s, x.id, ja.id, x === m ? 18 * kto : -2.5);
-      pchnij(s, ja.id, (4 + 14 * m!.zasieg) * kto * (stosunekRedakcji(s, m!.id, ja.id) > -25 ? 1 : 0.3), `Na wyłączność: ${m!.nazwa}`); poznaj(6 * m!.zasieg);
-      return { ok: true, opis: `${m!.nazwa} otwiera nim wydanie. Konkurencja dzwoni z pretensjami.` };
-    case 'rozmowa': zmienRedakcje(s, m!.id, ja.id, 22 * kto); return { ok: true, opis: `${m!.nazwa}: godzina rozmowy bez kamer. Teraz znają nas nie tylko z cytatów.` };
-    case 'sprostowanie': {
-      const racja = los < 0.4 + ja.lider.cechy.kompetencje / 250;
-      zmienRedakcje(s, m!.id, ja.id, racja ? -4 : -12); pchnij(s, ja.id, racja ? 5 : -3, racja ? 'Wygrane sprostowanie' : 'Awantura o sprostowanie'); zmienOcene(s, ja.id, 'wiarygodnosc', racja ? 1.2 : -0.8);
-      return { ok: true, opis: racja ? `${m!.nazwa} przyznaje się do błędu na antenie.` : `${m!.nazwa} podtrzymuje każde słowo i czyta je jeszcze raz.` };
+  ja.dni -= 1; ja.ostatnio['media/rozmowa'] = s.tydzien;
+  zmienRedakcje(s, m.id, ja.id, (22 * (0.5 * ja.lider.cechy.medialnosc + 0.5 * ja.lider.cechy.charyzma)) / 60);
+  return { ok: true, opis: `${m.nazwa}: godzina rozmowy bez kamer. Teraz znają nas nie tylko z cytatów.` };
+}
+export function liniaRzecznika(s: StanGry, linia: LiniaRzecznika): Odpowiedz {
+  const x = LINIE_RZECZNIKA.find((l) => l.id === linia);
+  if (!x) return { ok: false, powod: 'Nie ma takiej linii.' };
+  biuroPrasowe(s).linia = linia;
+  return { ok: true, opis: `Biuro prasowe pracuje od dziś według zasady: ${x.nazwa.toLowerCase()}.` };
+}
+const biuroPrasowe = (s: StanGry): NonNullable<StanGry['rzecznicy']> => (s.rzecznicy ??= { linia: 'otwarta', raport: [] });
+const liniaPartii = (s: StanGry, p: Partia): LiniaRzecznika => (p.id === s.gracz ? biuroPrasowe(s).linia : p.styl === 'ofensywny' || p.styl === 'radykalny' || p.styl === 'internetowy' ? 'bojowa' : (s.przeplywy.zuzycie[p.id] ?? 0) > 50 ? 'ostrozna' : 'otwarta');
+/** Ile miejsca redakcje dają partii: mała musi się bardziej postarać o ten sam rozgłos. */
+export const zainteresowanie = (poparcie: number): number => ogranicz(0.3 + 3.5 * poparcie, 0.3, 1);
+/** Tydzień biur prasowych wszystkich partii. Udany ruch zależy od osoby na stanowisku. */
+export function tydzienRzecznikow(w: Swiat, s: StanGry): void {
+  const sr = srednia(w, s);
+  for (const p of grajace(w, s)) {
+    const linia = liniaPartii(s, p);
+    const r = RYTM[linia];
+    const praca = wplywZarzadu(s, p, 'rzecznik');
+    const rozglos = zainteresowanie(sr[p.id] ?? 0);
+    const los = strumien(s.ziarno, `rzecznik/${s.tydzien}/${p.id}`);
+    const dawno = (co: string, odstep: number): boolean => s.tydzien - (p.ostatnio[`media/${co}`] ?? -Math.round(odstep * los.ulamek())) >= odstep;
+    const zapiszRuch = (co: WpisRzecznika['co'], udane: boolean, opis: string, medium?: string): void => {
+      p.ostatnio[`media/${co}`] = s.tydzien;
+      if (p.id === s.gracz) { const b = biuroPrasowe(s); b.raport = [...b.raport, { tydzien: s.tydzien, data: s.data, co, udane, opis, ...(medium ? { medium } : {}) }].slice(-24); }
+    };
+    const atak = s.media.naglowki.find((n) => n.partia === p.id && n.ton < 0);
+    if (atak && dawno('sprostowanie', 3) && los.ulamek() < r.sprostowanie) {
+      const m = znajdz(w.t.media, atak.medium, 'redakcja');
+      const racja = los.ulamek() < 0.5 * praca + 0.05;
+      zmienRedakcje(s, m.id, p.id, racja ? -3 : -9); pchnij(s, p.id, racja ? 4 : -2.5, racja ? 'Wygrane sprostowanie' : 'Awantura o sprostowanie'); zmienOcene(s, p.id, 'wiarygodnosc', racja ? 0.9 : -0.6);
+      zapiszRuch('sprostowanie', racja, racja ? `${m.nazwa} przyznaje się do błędu na antenie.` : `${m.nazwa} podtrzymuje każde słowo i czyta je jeszcze raz.`, m.id);
+    } else if (dawno('wylacznosc', r.wylacznosc)) {
+      // Temat dostaje redakcja, w której przyniesie najwięcej: duża i niewroga
+      const m = [...w.t.media].map((x) => [x.zasieg * (1.2 + stosunekRedakcji(s, x.id, p.id) / 100) * (0.5 + los.ulamek()), x] as const).sort((a, b) => b[0] - a[0])[0]![1];
+      const udane = los.ulamek() > 0.16 * r.ryzyko / praca;
+      for (const x of w.t.media) zmienRedakcje(s, x.id, p.id, x === m ? 12 * praca : -1.5);
+      pchnij(s, p.id, udane ? (2 + 8 * m.zasieg) * praca * rozglos : -2, udane ? `Na wyłączność: ${m.nazwa}` : 'Temat obrócił się przeciw nam');
+      if (udane) p.znajomosc = ogranicz(p.znajomosc + 3 * m.zasieg * (1 - p.znajomosc / 100), 0, 100);
+      zapiszRuch('wylacznosc', udane, udane ? `${m.nazwa} otwiera nim wydanie. Konkurencja dzwoni z pretensjami.` : `${m.nazwa} sprawdza temat i znajduje w nim co innego, niż chcieliśmy.`, m.id);
+    } else if (dawno('briefing', r.briefing)) {
+      const udane = los.ulamek() > 0.12 * r.ryzyko / praca;
+      for (const x of w.t.media) zmienRedakcje(s, x.id, p.id, udane ? 4 * praca : 1);
+      pchnij(s, p.id, udane ? 1.4 * praca * rozglos : -2, udane ? 'Briefing prasowy' : 'Wpadka rzecznika');
+      const byly = s.rzecznicy?.raport.slice(-5).map((x) => x.opis) ?? [];
+      const l = (udane ? BRIEFING : WPADKA).filter((x) => !byly.includes(x));
+      zapiszRuch('briefing', udane, l[los.calkowita(l.length)]!);
     }
   }
 }
-export const widokMediow = (w: Swiat, s: StanGry) => ({
-  relacje: Object.fromEntries(w.t.media.map((m) => [m.id, Math.round(stosunekRedakcji(s, m.id, s.gracz))])),
-  ruchy: RUCHY_MEDIALNE.map((r) => ({ ...r, przeszkoda: przeszkodaRuchu(s, r.id) })),
-  sprostowania: w.t.media.filter((m) => przeszkodaRuchu(s, 'sprostowanie', m.id) === null).map((m) => m.id),
-});
+const BRIEFING = ['Dziennikarze dostali odpowiedzi i drożdżówki. Jedno i drugie zapamiętają.', 'Czterdzieści minut pytań i ani jednej wpadki.', 'Najtrudniejsze pytanie dotyczyło pogody. Dobry dzień.', 'Wszystkie stacje cytują to samo zdanie. O to chodziło.', 'Sala pełna, prąd był, mikrofony działały.', 'Pytanie z pułapką wróciło do pytającego.', 'Trzy zdania, trzy fakty, koniec. Redakcje w szoku.', 'Sprostowano plotkę, zanim ktoś zdążył ją wydrukować.', 'Był wykres. Wszyscy go zrozumieli.'];
+const WPADKA = ['Pomylone liczby poszły na żywo. Sprostowanie przeczytało sto osób.', 'Na pytanie o program padła odpowiedź o pogodzie.', 'Mikrofon działał też po briefingu.', 'Rzecznik i lider powiedzieli dwie różne rzeczy w dwóch różnych stacjach.', 'Konferencja zaczęła się bez rzecznika. I tak się skończyła.', 'Zamiast oświadczenia odczytano listę zakupów.'];
+export const widokMediow = (w: Swiat, s: StanGry) => {
+  const ja = partia(s, s.gracz);
+  return {
+    relacje: Object.fromEntries(w.t.media.map((m) => [m.id, Math.round(stosunekRedakcji(s, m.id, s.gracz))])), rozmowa: przeszkodaRozmowy(s),
+    rzecznik: { linia: s.rzecznicy?.linia ?? 'otwarta', linie: LINIE_RZECZNIKA, osoba: ((o) => (o ? { id: o.id, nazwa: nazwaOsoby(o) } : null))(s.osoby.find((o) => o.id === ja.zarzad['rzecznik'])), praca: Math.round(100 * wplywZarzadu(s, ja, 'rzecznik')), raport: [...(s.rzecznicy?.raport ?? [])].reverse() },
+  };
+};
 
 export function tydzienMediow(w: Swiat, s: StanGry, poziomyPrzed: Readonly<Record<string, number>>): void {
   const sp = s.spoleczenstwo;

@@ -6,7 +6,7 @@ Lista autora kodu, nie obietnica. Kolejność w działach: od najlepszego stosun
 1. **Debata telewizyjna jako widowisko.** Studio, zegar, riposty wybierane w kilka sekund gry i noty na żywo, w tej samej oprawie co noc wyborcza.
 2. **Noc wyborcza: rozmowy w studiu.** Między porcjami głosów prowadzący pyta lidera o koalicję, a odpowiedź działa na późniejsze rozmowy.
 3. **Własny kanał partii.** Partia buduje widownię w sieci. Dociera nią taniej, ale głównie do przekonanych.
-4. **Rzecznik jako osoba.** Ma styl, zalicza wpadki i może odejść do telewizji.
+4. **Rzecznik jako osoba.** Od 1.5 pracuje sam. Dalej: własny charakter, sława większa niż lidera i odejście do telewizji.
 5. **Archiwum wypowiedzi.** Redakcje wracają do obietnic gracza sprzed lat i pokazują sprzeczności.
 6. **Dźwięk.** Dżingiel wiadomości, gwar sali sejmowej i sztabu, z wyłącznikiem.
 
@@ -39,3 +39,12 @@ Lista autora kodu, nie obietnica. Kolejność w działach: od najlepszego stosun
 24. **Mapa przepływów po każdych wyborach**: kto komu zabrał głosy w każdym województwie. Przepływy w skali kraju są już w grze.
 25. **Uderzenie w jeden elektorat**: nowa partia wybiera rywala i odbiera wyborców głównie jemu, jak w 2015 r.
 26. **Zmiana szyldu**: nowa nazwa i logo, które pomagają raz, a przy każdej kolejnej zmianie coraz mniej, jak w historii UW.
+
+## Po wersji 1.5
+- **Mapa, która żyje.** Budowy, wstrząsy i trasa lidera widoczne na mapie kraju, z animacją wędrówki poparcia między regionami.
+- **Sala narad.** Zarząd przy stole: widać, kto milczy, kto się kłóci i kto właśnie wychodzi.
+- **Prezydent miasta jako ścieżka kariery.** Udana budowa robi z gospodarza kandydata na lidera albo rywala.
+- **Szantaż i lojalność.** Wstrząs z ciągiem dalszym: zlekceważona sprawa wraca po roku w gorszej postaci.
+- **Komisarz.** Po wyborach europejskich walka o tekę, a potem własny człowiek w Komisji.
+- **Partnerstwo miast.** Miasta różnych partii robią coś razem i psują centralom wojnę.
+- **Rok w trzy minuty.** Filmowy skrót kadencji z wykresem, nagłówkami i postaciami.

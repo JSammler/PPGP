@@ -6,6 +6,8 @@ import { KartaOferty } from './Wybory.tsx';
 import { PasekKryzysu } from './Kryzys.tsx';
 import { KtoRzadzi, NaPosiedzeniu } from '../panstwo.tsx';
 import { DziennikDecyzji, Fale, Gabinet, Kafle, Zmiany } from './Biuro.tsx';
+import { OdOstatniejTury, WToku } from './Ruch.tsx';
+import { CelKwartalu } from './Grafik.tsx';
 import { Wklady } from '../wykresy.tsx';
 import { dataDluga, dataKrotka, DNI, GLOS, ile, liczba, PRZYCZYNA, PRZYCZYNA_OPIS, setne, TYGODNIE, zeZnakiem } from '../format.ts';
 
@@ -13,7 +15,7 @@ export function Wydarzenia() {
   const { v, rob, zajete, decyzje, idz } = uzyjGry();
   return <>
     {decyzje.map((d, i) => <Karta key={`d${i}`} tytul={d.tytul} klasa="rozstrzygniete"><p className="drobne">Twoja decyzja: {d.wybor}</p><p>{d.opis}</p><Zmiany lista={d.zmiany} puste="Na razie nic się nie zmieniło. Skutki przyjdą później albo zależą od innych." /></Karta>)}
-    {v.sprawy.map((w) => <Karta key={w.klucz} tytul={w.tytul} klasa="wydarzenie" dodatek={<span className="termin">{{ boom: 'fala poparcia', idea: 'moda na ideę', spolka: 'spółki państwowe', 'zadanie-org': 'organizacje', protest: 'protest', kryzys: 'kryzys', 'kryzys-opozycja': 'kryzys', sledcza: 'komisja śledcza', przywodztwo: 'kongres', kontrasygnata: 'podpis', gosc: 'dyplomacja', 'rozmowy-gosc': 'dyplomacja', glosowanie: 'Sejm', dlug: 'Sejm', posel: 'klub', zarzad: 'zarząd partii', frakcja: 'frakcje w partii', miedzy: 'inne partie', debata: 'debata', sad: 'sąd', sedzia: 'Trybunał', wyrok: 'Trybunał', 'oferta-rzadu': 'negocjacje koalicyjne', lokalna: 'samorząd', unia: 'Unia', gwiazda: 'partia', 'koalicja-lokalna': 'samorząd', kampania: 'kampania', glowa: 'wybory prezydenckie', 'glowa-druga': 'wybory prezydenckie', 'druga-miasta': 'druga tura w miastach' }[w.typ] ?? 'rząd i parlament'} · {w.tygodni <= 1 ? 'ostatni tydzień na decyzję' : `${ile(w.tygodni, TYGODNIE)} na decyzję`}</span>}>
+    {v.sprawy.map((w) => <Karta key={w.klucz} tytul={w.tytul} klasa="wydarzenie" dodatek={<span className="termin">{{ wstrzas: 'nagłe zdarzenie', budowa: 'budowa', cel: 'cel kwartału', boom: 'fala poparcia', idea: 'moda na ideę', spolka: 'spółki państwowe', 'zadanie-org': 'organizacje', protest: 'protest', kryzys: 'kryzys', 'kryzys-opozycja': 'kryzys', sledcza: 'komisja śledcza', przywodztwo: 'kongres', kontrasygnata: 'podpis', gosc: 'dyplomacja', 'rozmowy-gosc': 'dyplomacja', glosowanie: 'Sejm', dlug: 'Sejm', posel: 'klub', zarzad: 'zarząd partii', frakcja: 'frakcje w partii', miedzy: 'inne partie', debata: 'debata', sad: 'sąd', sedzia: 'Trybunał', wyrok: 'Trybunał', 'oferta-rzadu': 'negocjacje koalicyjne', lokalna: 'samorząd', unia: 'Unia', gwiazda: 'partia', 'koalicja-lokalna': 'samorząd', kampania: 'kampania', glowa: 'wybory prezydenckie', 'glowa-druga': 'wybory prezydenckie', 'druga-miasta': 'druga tura w miastach' }[w.typ] ?? 'rząd i parlament'} · {w.tygodni <= 1 ? 'ostatni tydzień na decyzję' : `${ile(w.tygodni, TYGODNIE)} na decyzję`}</span>}>
       <p>{w.tekst}</p>
       <div className="opcje">{w.opcje.map((o) => <button type="button" key={o.id} disabled={zajete} onClick={() => { void rob('sprawa', { klucz: w.klucz, opcja: o.id }).then((x) => { if (x.ok && (w.typ === 'misja' || w.typ === 'budzet') && o.id === 'sam') idz('rzad'); if (x.ok && w.typ === 'oferta-rzadu' && o.id === 'rozmowy') idz('rzad'); }); }}><b>{o.tekst}</b><span>{o.opis}</span></button>)}</div>
     </Karta>)}
@@ -61,7 +63,7 @@ const HAMULEC = {
   struktury: ['Brakuje ludzi w terenie', 'Buduj struktury i werbuj członków. Małą partię kosztuje to ułamek pełnej ceny.', 'dzialania'],
   lider: ['Lider nie porywa', 'Pomagają dobre wystąpienia, wywiady, debaty i trening lidera.', 'dzialania'],
   wiarygodnosc: ['Wyborcy nam nie ufają', 'Dotrzymuj obietnic, głosuj zgodnie z programem, unikaj zwrotów.', 'parlament'],
-  zaufanie: ['Ciągną się za nami wpadki', 'Kilka spokojnych tygodni albo rozliczenie winnych odbudowuje zaufanie.', 'media'],
+  zaufanie: ['Ciągną się za nami wpadki', 'Zaufanie wraca miesiącami. Przyspiesza je rozliczenie winnych, nowy lider i spokój.', 'sondaze'],
 } as const;
 const KIERUNEK = {
   szybko: ['▲ W górę', 'Zasługujemy na dużo więcej, niż mamy. Wzrost zajmie miesiące.'],
@@ -122,11 +124,12 @@ export function Pulpit() {
   const { v, idz } = uzyjGry();
   const partie = [...v.partie].filter((p) => !p.zbiorcza && p.wycofana === null).sort((a, b) => b.sondaz - a.sondaz);
   const spokojnie = !v.wydarzenia.length && !v.sprawy.length && !v.oferty.length;
-  return <><h1 className="ukryte">Biuro</h1><Gabinet /><Kafle /><Fale /><div className="pulpit">
+  return <><h1 className="ukryte">Biuro</h1><Gabinet /><Kafle /><WToku /><Fale /><div className="pulpit">
     <div className="kolumna" id="decyzje">
       <BanerWyborow />
       <NaPosiedzeniu />
       <PasekKryzysu />
+      <OdOstatniejTury />
       <Wydarzenia />
       {spokojnie && <Karta tytul={v.faza === 'po' ? 'Wyniki są znane' : 'Nic nie czeka na decyzję'}><p>{v.faza === 'po' ? 'Wyniki znajdziesz w wieczorze wyborczym. Przycisk „Nowa kadencja” przenosi do pierwszego posiedzenia Sejmu.' : 'Sztab pracuje według stałego planu. Możesz zająć się projektami w Sejmie, rozmowami albo przewinąć czas do następnej sprawy.'}</p>{v.faza !== 'po' && <p className="przyciski"><button type="button" onClick={() => idz('parlament')}>Sejm i Senat</button><button type="button" onClick={() => idz('dzialania')}>Działania</button></p>}</Karta>}
       <DziennikDecyzji />
@@ -137,6 +140,7 @@ export function Pulpit() {
     </div>
     <div className="kolumna boczna">
       <Zadania />
+      <CelKwartalu />
       <CoHamuje />
       <DlaczegoZmiana />
       <DebataNaPulpicie />

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "pieniadze",
+  "nazwa": "Pieniądze dla regionów",
+  "opis": "Posłowie siedzą w komisjach budżetowych i szukają dotacji. Co kilka miesięcy przywożą pieniądze na projekt w miejscu, którym rządzimy.",
+  "raport": [
+   "Poprawka o dotacjach przeszła jednym głosem. Tym naszym.",
+   "Trzy spotkania z urzędnikami od funduszy, jedno z sensem.",
+   "Wniosek poprawiony po raz czwarty. Podobno teraz jest dobry."
+  ]
+ },
+ {
+  "id": "wizerunek",
+  "nazwa": "Twarze partii",
+  "opis": "Posłowie nagrywają, występują i tłumaczą, co z tego ma zwykły człowiek. Rośnie rozpoznawalność.",
+  "raport": [
+   "Nagranie z windy w Brukseli ma milion odsłon. Winda utknęła.",
+   "Wywiad dla czterech stacji naraz, w tym jednej naszej.",
+   "Film o tym, ile kosztuje unijny długopis, bije rekordy."
+  ]
+ },
+ {
+  "id": "kontrola",
+  "nazwa": "Patrzenie rządowi na ręce",
+  "opis": "Pytania, listy i debaty o tym, co robi rząd. W opozycji go osłabia, a rządzącym pomaga odpierać ataki.",
+  "raport": [
+   "Pytanie do Komisji ma odpowiedź. Rząd wolałby, żeby jej nie miało.",
+   "Debata o naszym kraju przy pełnej sali. Pełnej, bo potem było głosowanie.",
+   "List podpisało siedemdziesięcioro posłów z jedenastu krajów."
+  ]
+ },
+ {
+  "id": "sojusze",
+  "nazwa": "Sojusze i stanowiska",
+  "opis": "Kolacje, przysługi i cierpliwość. Szybciej rośnie wpływ, za który dostaje się sprawozdania, stanowiska i dotacje.",
+  "raport": [
+   "Kolacja z delegacją z północy. Śledzie, ustalenia i znów śledzie.",
+   "Przysługa oddana. Ktoś jest nam teraz winien głos.",
+   "Nasz człowiek prowadzi zebranie grupy. Skończyło się przed czasem."
+  ]
+ }
+]

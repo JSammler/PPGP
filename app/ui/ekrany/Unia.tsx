@@ -1,6 +1,7 @@
 /** Unia Europejska: akty i głosowania na żywo, Rada, Parlament, pieniądze, szczyty i wybory. */
 import { useEffect, useState } from 'react';
 import type { Glos, WidokAktu, WidokUnii } from '../../../engine/src/index.ts';
+import { Delegacja } from './Delegacja.tsx';
 import { Czlowiek, Info, Karta, Kropka, Liczba, Okno, Pasek, Stan, Tabela, uzyjDanych, uzyjGry, Zakladki } from '../czesci.tsx';
 import { dataDluga, dziesiate, ile, liczba, procent, TYGODNIE, zeZnakiem, zl } from '../format.ts';
 import { wolaj } from '../klient.ts';
@@ -279,7 +280,7 @@ function WyboryUE({ w, rob }: { w: WidokUnii; rob: Rob }) {
 export function Unia() {
   const { v, sl, rob } = uzyjGry();
   const w = uzyjDanych('unia');
-  const [zakladka, ustaw] = useState(v.unia.glosowania.length || v.unia.ostatnie.length ? 'akty' : 'przeglad');
+  const [zakladka, ustaw] = useState(v.unia.glosowania.length || v.unia.ostatnie.length ? 'akty' : 'delegacja');
   const [pokaz, ustawPokaz] = useState<{ akt: WidokAktu; gdzie: 'rada' | 'parlament' } | null>(null);
   konce = Object.fromEntries(sl.osie.map((o) => [o.nazwa, [`w stronę: ${o.lewy}`, `w stronę: ${o.prawy}`] as const]));
   if (!w) return <Stan tytul="Unia Europejska" />;
@@ -287,8 +288,8 @@ export function Unia() {
     void (async () => { if (teraz && !(await rob('glosujUE', { nr })).ok) return; const akt = await wolaj('uniaAkt', { nr }); if (akt?.[gdzie === 'rada' ? 'rada' : 'pe']) ustawPokaz({ akt, gdzie }); })();
   };
   return <><h1>Unia Europejska</h1>
-    <Zakladki wybrana={zakladka} wybierz={ustaw} lista={[['przeglad', 'Przegląd i pieniądze'], ['akty', `Projekty i głosowania (${w.akty.length})`], ['parlament', 'Parlament'], ['panstwa', 'Państwa i szczyty'], ['wybory', w.wybory.data ? 'Wybory (trwają)' : 'Wybory']]} />
-    {zakladka === 'przeglad' ? <Przeglad w={w} /> : zakladka === 'akty' ? <Akty w={w} obejrzyj={obejrzyj} /> : zakladka === 'parlament' ? <ParlamentUE w={w} /> : zakladka === 'panstwa' ? <Panstwa w={w} /> : <WyboryUE w={w} rob={rob} />}
+    <Zakladki wybrana={zakladka} wybierz={ustaw} lista={[['delegacja', 'Nasza delegacja'], ['przeglad', 'Przegląd i pieniądze'], ['akty', `Projekty i głosowania (${w.akty.length})`], ['parlament', 'Parlament'], ['panstwa', 'Państwa i szczyty'], ['wybory', w.wybory.data ? 'Wybory (trwają)' : 'Wybory']]} />
+    {zakladka === 'delegacja' ? <Delegacja /> : zakladka === 'przeglad' ? <Przeglad w={w} /> : zakladka === 'akty' ? <Akty w={w} obejrzyj={obejrzyj} /> : zakladka === 'parlament' ? <ParlamentUE w={w} /> : zakladka === 'panstwa' ? <Panstwa w={w} /> : <WyboryUE w={w} rob={rob} />}
     {pokaz && <NaZywo key={`${pokaz.akt.nr}${pokaz.gdzie}`} akt={pokaz.akt} gdzie={pokaz.gdzie} w={w} zamknij={() => ustawPokaz(null)} />}
   </>;
 }

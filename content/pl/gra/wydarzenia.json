@@ -32383,5 +32383,2914 @@
    "opis": "Sprawę przejmuje notariusz.",
    "skutki": []
   }
+ },
+ {
+  "id": "lider_bez_glosu",
+  "kategoria": "prywatne życie lidera",
+  "tytul": "Lider bez głosu",
+  "tekst": "Po trzech wiecach został szept. Jutro największe spotkanie miesiąca.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Pisz na tablicy",
+    "ryzyko": "Albo hit, albo cisza.",
+    "wyniki": [
+     {
+      "szansa": 0.65,
+      "opis": "Tłum czyta na głos. Nikt nie pamięta lepszego przemówienia.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.35,
+      "opis": "Z dziesiątego rzędu nic nie widać.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Niech mówi młodzieżówka",
+    "ryzyko": "Ktoś może się spodobać za bardzo.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Dwudziestolatka porywa salę. Lider kiwa głową. Długo.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Odwołaj",
+    "ryzyko": "Zdrowie najważniejsze. Hala zapłacona.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Organizator zwrotu nie przewidział.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -40000
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Lider wychodzi i szepcze. Nagłośnienie robi, co może.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "forma_na_wyczerpaniu",
+  "kategoria": "prywatne życie lidera",
+  "tytul": "Kalendarz bez wolnego dnia",
+  "tekst": "Rodzina przysłała liderowi zaproszenie na obiad. Oficjalne, z prośbą o potwierdzenie przybycia.",
+  "zasieg": "partia",
+  "szansaRoczna": 1.2,
+  "warunki": [
+   {
+    "pole": "partia.forma",
+    "op": "<=",
+    "wartosc": 48
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Jedź na obiad",
+    "ryzyko": "Dwa spotkania przepadną.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rosół, spacer, żadnych telefonów. We wtorek pracuje się jakoś lepiej.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproś rodzinę na wiec",
+    "ryzyko": "Połączenie przyjemnego z obowiązkowym.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Dzieci kradną show. Dosłownie, mikrofon też.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Zdjęcie z ziewającą teściową ma milion wyświetleń.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1.0
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Obiad stygnie. Ktoś w domu przestaje wysyłać zaproszenia.",
+   "skutki": [
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": -1.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "haslo_z_reklamy",
+  "kategoria": "kampania",
+  "tytul": "To hasło już gdzieś było",
+  "tekst": "Nowe hasło partii od dziesięciu lat zdobi opakowanie płatków owsianych.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Zjedz płatki przed kamerą",
+    "ryzyko": "Dystans albo desperacja.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Producent dziękuje. Wyborcy też.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5.0
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Mleko było kwaśne. Mina też.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zmień hasło",
+    "ryzyko": "Druk od nowa.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Nowe hasło jest nudniejsze, ale nasze.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -90000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Twierdź, że to przypadek",
+    "ryzyko": "Internet pamięta.",
+    "wyniki": [
+     {
+      "szansa": 0.3,
+      "opis": "Uwierzyli.",
+      "skutki": []
+     },
+     {
+      "szansa": 0.7,
+      "opis": "Powstaje zestawienie wszystkich naszych „przypadków”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Płatki sprzedają się znakomicie.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -1.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "radio_wezlowe",
+  "kategoria": "wnętrze partii",
+  "tytul": "Radiowęzeł nadaje",
+  "tekst": "Praktykant włączył mikrofon i cała siedziba słuchała, co skarbnik myśli o zarządzie.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [
+   {
+    "pole": "partia.czlonkowie",
+    "op": ">=",
+    "wartosc": 1000
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Zorganizuj szczerą rozmowę",
+    "ryzyko": "Będzie głośno. Bez radiowęzła.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Skarbnik miał w trzech punktach rację. W czwartym też.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 4.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Szczerość trwała cztery godziny. Nikt nie wyszedł pogodzony.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zmień skarbnika",
+    "ryzyko": "Zarząd odetchnie, księgi nie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Nowy skarbnik szuka segregatora numer sześć.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -1.0
+       },
+       {
+        "co": "uchybienia",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Puść w radiowęźle muzykę",
+    "ryzyko": "Udajemy, że nic się nie stało.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Jazz łagodzi obyczaje do piątku.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Cytaty skarbnika wiszą w kuchni.",
+   "skutki": [
+    {
+     "co": "frakcje",
+     "kto": "gracz",
+     "delta": -2.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "kolo_na_ksiezycu",
+  "kategoria": "sprawy zabawne i absurdalne",
+  "tytul": "Koło partii w szczerym polu",
+  "tekst": "Według dokumentów nasze najaktywniejsze koło działa w miejscu, w którym jest rzepak.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Pojedź i sprawdź",
+    "ryzyko": "Kamera jedzie za nami.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "W rzepaku stoi stodoła, a w niej czterdzieści osób i ciasto. Najlepsze koło w kraju.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": 1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Tylko rzepak.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.0
+       },
+       {
+        "co": "uchybienia",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Skreśl koło",
+    "ryzyko": "Czysto w papierach.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Trzy dni później przychodzi czterdzieści odwołań na papierze w kwiatki.",
+      "skutki": [
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": -1.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Koło przysyła miód. Bez adresu zwrotnego.",
+   "skutki": []
+  }
+ },
+ {
+  "id": "stary_program",
+  "kategoria": "wnętrze partii",
+  "tytul": "Program sprzed lat",
+  "tekst": "Ktoś znalazł nasz pierwszy program. Połowę spełnili inni, drugiej połowy wolimy nie pamiętać.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Opublikuj cały z komentarzem",
+    "ryzyko": "Uczciwie i boleśnie.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Czytelnicy doceniają dopisek „tu nas poniosło”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 4.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Cytują tylko stronę siódmą.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Pochwal się tym, co się spełniło",
+    "ryzyko": "Połowa prawdy to też prawda.",
+    "wyniki": [
+     {
+      "szansa": 0.55,
+      "opis": "Lista wygląda imponująco.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.45,
+      "opis": "Dziennikarze publikują drugą połowę.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Program trafia na aukcję. Kupuje konkurencja.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "dron_nad_kongresem",
+  "kategoria": "zabawne",
+  "tytul": "Dron nad spotkaniem",
+  "tekst": "Nad głowami zawisł dron z transparentem. Napis jest w połowie rozwinięty i na razie brzmi: „KŁAM”.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Poczekaj na resztę napisu",
+    "ryzyko": "Może „kłamstwo”, a może „kłam się w pas”.",
+    "wyniki": [
+     {
+      "szansa": 0.4,
+      "opis": "Rozwinęło się: „KŁAMAĆ NIE WOLNO”. Trudno się nie zgodzić.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.6,
+      "opis": "Rozwinęło się zgodnie z obawami.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproś operatora na scenę",
+    "ryzyko": "Ryzykowna uprzejmość.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Student wychodzi, mówi trzy zdania i dostaje brawa. My też.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Student mówił czterdzieści minut.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Dron rozładował się nad stołem z ciastem.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "ankieta_dzieci",
+  "kategoria": "społeczeństwo",
+  "tytul": "Czwartoklasiści pytają",
+  "tekst": "Klasa 4b przysłała pytania. Pierwsze: „Czemu dorośli krzyczą w telewizji, a nam nie wolno?”.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Odpowiedz listem na wszystkie",
+    "ryzyko": "Dzień pracy, zero kamer.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Nauczycielka publikuje list. Czytają go głównie dorośli.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "grupa",
+        "id": "rodziny",
+        "delta": 1.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Odwiedź klasę",
+    "ryzyko": "Dzieci są szczere.",
+    "wyniki": [
+     {
+      "szansa": 0.65,
+      "opis": "Lider gubi się przy pytaniu o krzyczenie i to jest najlepsza scena roku.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.35,
+      "opis": "„Pan z telewizji” okazał się aktorem z serialu. Dzieci rozczarowane.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wyślij broszurę",
+    "ryzyko": "Szybko.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Klasa 4b zrobiła z broszur samoloty. Latają dobrze.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Pytania wiszą na szkolnej gazetce. Obok puste miejsce na odpowiedź.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "spor_o_kanapki",
+  "kategoria": "wnętrze partii",
+  "tytul": "Wojna kanapkowa",
+  "tekst": "Jedna frakcja zamówiła na zarząd kanapki wegańskie, druga z szynką. Porządek obrad nie istnieje.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Zarządź dwa stoły",
+    "ryzyko": "Symbolicznie to źle wygląda.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Dwa stoły, dwa obozy, jeden ketchup.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zamów pizzę",
+    "ryzyko": "Rozwiązanie siłowe.",
+    "wyniki": [
+     {
+      "szansa": 0.75,
+      "opis": "Pół na pół. Pierwszy kompromis od miesięcy.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 4.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.25,
+      "opis": "Ananas.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zakaż jedzenia na zarządach",
+    "ryzyko": "Posiedzenia będą krótsze.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Najkrótszy zarząd w historii. Wszyscy głodni, wszystko przegłosowane.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Kanapki zjadł sprzątający. Mówi, że wegańskie lepsze.",
+   "skutki": [
+    {
+     "co": "frakcje",
+     "kto": "gracz",
+     "delta": -1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "zagubiony_postulat",
+  "kategoria": "rządzenie",
+  "tytul": "Postulat, który zginął w ministerstwie",
+  "tekst": "Nasz pomysł leżał w ministerstwie dwa lata. Pod kawą. Mamy zdjęcie podstawki.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [
+   {
+    "pole": "partia.rzadzi",
+    "op": "=",
+    "wartosc": 1
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Żądaj terminu",
+    "ryzyko": "Koalicja nie lubi zdjęć podstawek.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Termin jest. Kawa nadal paruje.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "„Pracujemy nad tym” z nową datą.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Napisz ustawę sam",
+    "ryzyko": "Klub ma trochę pracy.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Projekt gotowy w tydzień. Ministerstwo jest zaskoczone, że tak można.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2.5
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Podstawka trafia do muzeum biurokracji.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "urodziny_ustawy",
+  "kategoria": "parlament",
+  "tytul": "Pierwsze urodziny ustawy",
+  "tekst": "Rok temu nasza ustawa weszła w życie. Ktoś policzył, ile osób o niej słyszało. Siedem.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [
+   {
+    "pole": "partia.mandaty",
+    "op": ">=",
+    "wartosc": 15
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Pokaż ludzi, którym pomogła",
+    "ryzyko": "Trzeba ich najpierw znaleźć.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Pani Halina mówi wprost, co się zmieniło. Lepiej niż jakikolwiek spot.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Pani Halina popiera kogoś innego i też mówi to wprost.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Tort w Sejmie",
+    "ryzyko": "Tanio i słodko.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Tort zjadła opozycja. Zdjęcia są zgodne.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Osoba numer osiem dowiaduje się z krzyżówki.",
+   "skutki": []
+  }
+ },
+ {
+  "id": "mandat_za_parkowanie",
+  "kategoria": "afery",
+  "tytul": "Koperta za wycieraczką",
+  "tekst": "Samochód partii od rana stoi na miejscu dla niepełnosprawnych. Zdjęcie ma datę, godzinę i komentarz.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Przeproś i wpłać dziesięciokrotność",
+    "ryzyko": "Szybko, zanim urośnie.",
+    "wyniki": [
+     {
+      "szansa": 0.8,
+      "opis": "Kwestia jednego dnia. Fundacja przysyła podziękowanie.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -12000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.2,
+      "opis": "Fundacja zwraca pieniądze.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wskaż kierowcę",
+    "ryzyko": "Kierowca też ma telefon.",
+    "wyniki": [
+     {
+      "szansa": 0.4,
+      "opis": "Kierowca przyznaje się i odchodzi.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.6,
+      "opis": "Kierowca pokazuje wiadomość: „Stań tam, tylko na chwilę”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -4.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -3.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Zdjęcie dostaje nagrodę publiczności.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -3.0
+    },
+    {
+     "co": "uchybienia",
+     "kto": "gracz",
+     "delta": 2.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "faktura_za_balony",
+  "kategoria": "afery",
+  "tytul": "Czterdzieści tysięcy za balony",
+  "tekst": "W sprawozdaniu jest faktura za balony. Dużo balonów. Ich zdjęć nie ma nikt.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [
+   {
+    "pole": "partia.kasa",
+    "op": ">=",
+    "wartosc": 2000000
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Zleć audyt",
+    "ryzyko": "Znajdą więcej niż balony.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Balony istniały. Gorzej z konferencją, na której wisiały.",
+      "skutki": [
+       {
+        "co": "uchybienia",
+        "kto": "gracz",
+        "delta": -8.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -35000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Pokaż jeden balon",
+    "ryzyko": "Dowód jest dowodem.",
+    "wyniki": [
+     {
+      "szansa": 0.35,
+      "opis": "Balon staje się maskotką.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.65,
+      "opis": "„To ten za czterdzieści tysięcy?”",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -3.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Skoryguj fakturę po cichu",
+    "ryzyko": "Może nikt nie porówna.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Nikt nie porównał.",
+      "skutki": []
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Ktoś porównał.",
+      "skutki": [
+       {
+        "co": "uchybienia",
+        "kto": "gracz",
+        "delta": 9.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -3.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Rewident ma pytania. I balonik na biurku.",
+   "skutki": [
+    {
+     "co": "uchybienia",
+     "kto": "gracz",
+     "delta": 6.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "nadwyzka_w_kasie",
+  "kategoria": "wnętrze partii",
+  "tytul": "Za dużo pieniędzy",
+  "tekst": "Skarbnik zgłasza problem, którego partia nie miała nigdy: na koncie jest za dużo. Każdy już wie, na co je wydać.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.8,
+  "warunki": [
+   {
+    "pole": "partia.kasa",
+    "op": ">=",
+    "wartosc": 25000000
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Nowa siedziba z widokiem",
+    "ryzyko": "Prestiż i nagłówki.",
+    "wyniki": [
+     {
+      "szansa": 0.4,
+      "opis": "Widok jest piękny. Wyborcy oglądają go na zdjęciach.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -9000000
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.6,
+      "opis": "„Marmury partii” na każdej okładce.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -9000000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -4.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -4.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Biura w stu powiatach",
+    "ryzyko": "Drogo i bez fajerwerków.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Sto razy przecięta wstęga, sto razy ten sam sernik.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -7000000
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Oddaj część na hospicja",
+    "ryzyko": "Skarbnik zblednie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Skarbnik zbladł. Hospicja mają nowe łóżka.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -4000000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Pieniądze leżą. Frakcje krążą wokół nich coraz bliżej.",
+   "skutki": [
+    {
+     "co": "frakcje",
+     "kto": "gracz",
+     "delta": -4.0
+    },
+    {
+     "co": "uchybienia",
+     "kto": "gracz",
+     "delta": 4.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "pycha_na_szczycie",
+  "kategoria": "wnętrze partii",
+  "tytul": "„Przecież i tak wygramy”",
+  "tekst": "Na zarządzie padło to zdanie i nikt nie zaprotestował. Ktoś zamówił już szampana na wybory.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.8,
+  "warunki": [
+   {
+    "pole": "partia.sondaz",
+    "op": ">=",
+    "wartosc": 30
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Wyślij zarząd w teren na tydzień",
+    "ryzyko": "Bez szoferów.",
+    "wyniki": [
+     {
+      "szansa": 0.75,
+      "opis": "Wracają cisi. Jeden po raz pierwszy zapłacił za bilet.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.25,
+      "opis": "Zarząd pojechał do spa. W terenie.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -4.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wyrzuć szampana",
+    "ryzyko": "Gest dla kamer.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Zlew siedziby pachnie do środy.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Szampan się chłodzi. Wyborcy też.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -3.0
+    },
+    {
+     "co": "mobilizacja",
+     "kto": "gracz",
+     "sila": -0.02
+    }
+   ]
+  }
+ },
+ {
+  "id": "odeszli_po_cichu",
+  "kategoria": "społeczeństwo",
+  "tytul": "List od byłych wyborców",
+  "tekst": "„Głosowaliśmy na Was trzy razy. Czwartego nie będzie”. Pod listem jest dwa tysiące nazwisk.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.9,
+  "warunki": [
+   {
+    "pole": "partia.zuzycie",
+    "op": ">=",
+    "wartosc": 45
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Zaproś autorów na rozmowę",
+    "ryzyko": "Usłyszysz wszystko.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Pięć godzin, ani jednego oklasku. Na koniec ktoś mówi: „Dobrze, że ktoś przyszedł”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Przyszli z kamerą i listą obietnic.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Odpisz przez rzecznika",
+    "ryzyko": "Uprzejmie i bezpiecznie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Odpowiedź ma cztery akapity i zero konkretów. Dopisało się tysiąc osób.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Uznaj ich za podstawionych",
+    "ryzyko": "Obrona przez atak.",
+    "wyniki": [
+     {
+      "szansa": 0.15,
+      "opis": "Dwie osoby rzeczywiście nie istnieją.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.85,
+      "opis": "Pozostałe tysiąc dziewięćset dziewięćdziesiąt osiem przychodzi pod siedzibę.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -5.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -5.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "List czytany jest w wieczornym serwisie. Powoli.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -3.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "nauczka_z_kryzysu",
+  "kategoria": "wnętrze partii",
+  "tytul": "Rachunek sumienia w sali gimnastycznej",
+  "tekst": "Sala wynajęta, krzesła za małe. Działacze chcą usłyszeć od kierownictwa jedno słowo i nie jest to „jednak”.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.9,
+  "warunki": [
+   {
+    "pole": "partia.zuzycie",
+    "op": ">=",
+    "wartosc": 50
+   },
+   {
+    "pole": "partia.czlonkowie",
+    "op": ">=",
+    "wartosc": 1000
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Powiedz „przepraszam”",
+    "ryzyko": "Słowo pójdzie w świat.",
+    "wyniki": [
+     {
+      "szansa": 0.8,
+      "opis": "Cisza, potem jedno klaśnięcie, potem reszta.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.2,
+      "opis": "Przeprosiny słychać. Powodu nikt nie zrozumiał.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Powiedz „jednak”",
+    "ryzyko": "Konsekwentnie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Krzesła zaczynają szurać.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -5.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Kierownictwo nie przyjechało. Działacze zagrali w kosza.",
+   "skutki": [
+    {
+     "co": "frakcje",
+     "kto": "gracz",
+     "delta": -6.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "gmina_bez_dentysty",
+  "kategoria": "samorząd",
+  "tytul": "Jeden dentysta na trzy gminy",
+  "tekst": "Dentysta przyjmuje we wtorki. Kto ma ból zęba w środę, ma pecha.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Ściągnij gabinet na kółkach",
+    "ryzyko": "Pieniądze partii, uśmiech gmin.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Kolejka stoi od szóstej. Z zamkniętymi ustami, ale głosy będą.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -120000
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zgłoś projekt do budżetu regionu",
+    "ryzyko": "Dla cierpliwych.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Uchwalone. Pierwszy dentysta w lutym.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 0.7
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Odłożone do następnego kwartału.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Dentysta idzie na emeryturę. We wtorek.",
+   "skutki": [
+    {
+     "co": "uwaga",
+     "id": "zdrowie",
+     "delta": 3.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "nasz_prezydent_gwiazda",
+  "kategoria": "samorząd",
+  "tytul": "Prezydent miasta ma więcej fanów niż partia",
+  "tekst": "Nasz człowiek w ratuszu jest lubiany bardziej niż my wszyscy razem. Pyta, czy musi mieć nasze logo na plakatach.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.6,
+  "warunki": [
+   {
+    "pole": "partia.miasta",
+    "op": ">=",
+    "wartosc": 1
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Niech rządzi po swojemu",
+    "ryzyko": "Logo zniknie. Wdzięczność zostanie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Na plakatach jest samo miasto. Miasto głosuje za.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wciągnij go do zarządu",
+    "ryzyko": "Światło pada w obie strony.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Zarząd młodnieje o dziesięć lat i jedno miasto.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Po miesiącu wraca do ratusza. „Tam coś się dzieje”.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Przypomnij, kto go wystawił",
+    "ryzyko": "Dyscyplina to dyscyplina.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Logo jest. Rozmiar czcionki: siedem.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Prezydent zakłada stowarzyszenie. Na wszelki wypadek.",
+   "skutki": [
+    {
+     "co": "struktury",
+     "kto": "gracz",
+     "delta": -1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "sesja_do_rana",
+  "kategoria": "samorząd",
+  "tytul": "Sesja do czwartej rano",
+  "tekst": "Radni kłócili się o nazwę ronda dziewięć godzin. Nagranie bije rekordy, bo ktoś dodał muzykę.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [
+   {
+    "pole": "partia.miasta",
+    "op": ">=",
+    "wartosc": 1
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Pochwal naszych radnych za wytrwałość",
+    "ryzyko": "Z przymrużeniem oka.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Rondo dostaje imię Cierpliwości.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Mieszkańcy pytają o dziury w drogach.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zaproponuj limit czasu wystąpień",
+    "ryzyko": "Rozsądek rzadko bywa hitem.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Uchwała o limicie zajęła sześć godzin.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Rondo dalej bez nazwy. Muzyka zostaje w głowie.",
+   "skutki": []
+  }
+ },
+ {
+  "id": "tlumacz_w_brukseli",
+  "kategoria": "UE",
+  "tytul": "Tłumacz ma dość",
+  "tekst": "Nasza osoba w Parlamencie Europejskim mówi tak szybko, że kabina tłumaczy złożyła skargę. W dwudziestu czterech językach.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.6,
+  "warunki": [
+   {
+    "pole": "partia.europoslowie",
+    "op": ">=",
+    "wartosc": 1
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Przeproś kwiatami",
+    "ryzyko": "Dwadzieścia cztery bukiety.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Kabina wybacza. W stenogramie pojawia się serduszko.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -6000
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zrób z tego atut",
+    "ryzyko": "„Mamy dużo do powiedzenia”.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Klip obiega Europę. Zrozumiały jest tylko refren.",
+      "skutki": [
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Bez tłumaczenia nikt nie wie, za czym głosowaliśmy.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Tłumacze mówią teraz: „Mówca mówi”.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "dieta_europosla",
+  "kategoria": "UE",
+  "tytul": "Pokwitowania z Brukseli",
+  "tekst": "Gazeta porównała dni pracy naszej delegacji z listą obecności. Ktoś podpisał się z plaży.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.5,
+  "warunki": [
+   {
+    "pole": "partia.europoslowie",
+    "op": ">=",
+    "wartosc": 2
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Każ oddać pieniądze",
+    "ryzyko": "Bolesne śniadanie w Brukseli.",
+    "wyniki": [
+     {
+      "szansa": 0.8,
+      "opis": "Zwrócone co do centa. Opalenizna została.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.2,
+      "opis": "Europoseł przechodzi do innej grupy. Z opalenizną.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Poproś o wyjaśnienia",
+    "ryzyko": "Będą długie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Wyjaśnienia zawierają słowo „strefa czasowa”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Plaża dostaje pinezkę na mapie z naszą nazwą.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -3.0
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -2.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "delegacja_zza_morza",
+  "kategoria": "międzynarodowe",
+  "tytul": "Goście z odległej wyspy",
+  "tekst": "Partia z drugiego końca świata uważa nas za wzór. Przyjechali w dwanaście osób. Śpiewają.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Oprowadź po kraju",
+    "ryzyko": "Dwa dni i autokar.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "W trzech gminach mówi się o nich do dziś. O nas też.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 0.6
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "Ktoś przeczytał program ich partii. Nie powinien.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -3.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Krótkie zdjęcie i do widzenia",
+    "ryzyko": "Bezpiecznie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Zdjęcie jest. Wszyscy na nim śpiewają oprócz nas.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Goście śpiewają pod zamkniętą siedzibą. Pięknie.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "sztuczny_lider",
+  "kategoria": "media",
+  "tytul": "Lider, którego nie było",
+  "tekst": "W sieci krąży przemówienie, którego lider nigdy nie wygłosił. Niestety jest niezłe.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Zdementuj z oryginałem obok",
+    "ryzyko": "Rzetelnie.",
+    "wyniki": [
+     {
+      "szansa": 0.75,
+      "opis": "Komputer pomylił liczbę palców. Sprawa zamknięta.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.25,
+      "opis": "Komentarze wolą podróbkę.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wygłoś je naprawdę",
+    "ryzyko": "Skoro niezłe.",
+    "wyniki": [
+     {
+      "szansa": 0.55,
+      "opis": "Oryginał kopii bije rekordy.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.45,
+      "opis": "„Wersja z komputera miała więcej emocji”.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Podróbka udziela wywiadu.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -2.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "teleturniej",
+  "kategoria": "media",
+  "tytul": "Zaproszenie do teleturnieju",
+  "tekst": "Producent dzwoni: lider, trzy koła ratunkowe, dwa miliony widzów. Kategoria: „Ile kosztuje życie”.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Przyjmij",
+    "ryzyko": "Bochenek, bilet, litr mleka. Na żywo.",
+    "wyniki": [
+     {
+      "szansa": 0.5,
+      "opis": "Komplet odpowiedzi. Mleko co do grosza.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 4.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5.0
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.5,
+      "opis": "Bochenek po dwa złote. Kraj milknie.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -4.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -4.0
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wyślij rzecznika",
+    "ryzyko": "Telefon do przyjaciela też jest.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Rzecznik wygrywa czajnik i przekazuje go na licytację.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "W fotelu siada ktoś z innej partii.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "cisza_w_eterze",
+  "kategoria": "media",
+  "tytul": "Tydzień bez jednej wzmianki",
+  "tekst": "Przez siedem dni nikt o nas nie napisał. Nawet źle.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.6,
+  "warunki": [
+   {
+    "pole": "partia.sondaz",
+    "op": "<=",
+    "wartosc": 4
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Zrób coś głośnego",
+    "ryzyko": "Cokolwiek to znaczy.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Konferencja na środku rzeki. Mówi się o nas i o rzece.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5.0
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Łódka odpłynęła bez mikrofonów.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zadzwoń do lokalnych redakcji",
+    "ryzyko": "Małe zasięgi, prawdziwi ludzie.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Czternaście wywiadów dla czternastu miasteczek.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 0.8
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Drugi tydzień też jest spokojny.",
+   "skutki": [
+    {
+     "co": "znajomosc",
+     "kto": "gracz",
+     "delta": -0.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "brakujacy_kworum",
+  "kategoria": "parlament",
+  "tytul": "Brakuje jednej osoby",
+  "tekst": "Do kworum brakuje jednego posła. Nasz utknął w windzie z posłem opozycji i, jak mówi, „dobrze im się gada”.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [
+   {
+    "pole": "partia.mandaty",
+    "op": ">=",
+    "wartosc": 15
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Wezwij straż",
+    "ryzyko": "Głosowanie ważniejsze.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Winda otwarta, kworum jest. Rozmowa urwana w ciekawym miejscu.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Niech rozmawiają",
+    "ryzyko": "Głosowanie poczeka.",
+    "wyniki": [
+     {
+      "szansa": 0.55,
+      "opis": "Z windy wychodzi wspólna poprawka.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.45,
+      "opis": "Z windy wychodzi wspólne selfie. Klub jest wściekły.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Marszałek zarządza przerwę. Trzy godziny.",
+   "skutki": []
+  }
+ },
+ {
+  "id": "ksiega_rekordow",
+  "kategoria": "parlament",
+  "tytul": "Najdłuższe pytanie w historii",
+  "tekst": "Nasza osoba w ławach zadała ministrowi pytanie o długości czterdziestu stron. Minister odpowiedział: „Tak”.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [
+   {
+    "pole": "partia.mandaty",
+    "op": ">=",
+    "wartosc": 3
+   },
+   {
+    "pole": "partia.rzadzi",
+    "op": "=",
+    "wartosc": 0
+   }
+  ],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Pytaj dalej",
+    "ryzyko": "Upór ma swoich fanów.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Po trzecim „tak” okazuje się, że minister przyznał coś ważnego.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "Sala wychodzi. Protokolantka też.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Skróć do jednego zdania",
+    "ryzyko": "Trudniejsze, niż się wydaje.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Jedno zdanie, jedna odpowiedź, jeden nagłówek.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Pytanie wychodzi drukiem. Miękka oprawa.",
+   "skutki": []
+  }
+ },
+ {
+  "id": "wczasy_z_rywalem",
+  "kategoria": "opozycja",
+  "tytul": "Ten sam pensjonat",
+  "tekst": "Lider i szef konkurencji zarezerwowali ten sam pensjonat w tym samym tygodniu. Jest jedna sauna.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Zostań",
+    "ryzyko": "Zdjęcia będą na pewno.",
+    "wyniki": [
+     {
+      "szansa": 0.55,
+      "opis": "Zdjęcie znad planszy szachowej podbija kraj. Kto wygrał, nie powiedzieli.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.45,
+      "opis": "Internet dopisuje do zdjęcia układ, koalicję i ślub.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3.0
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": -0.01
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Wyjedź pierwszy",
+    "ryzyko": "Zaliczka przepada.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Szef konkurencji też wyjechał. Pensjonat stoi pusty.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -3000
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Spotkanie na schodach. „Dzień dobry”. „No dzień dobry”.",
+   "skutki": []
+  }
+ },
+ {
+  "id": "wolontariusz_roku",
+  "kategoria": "wnętrze partii",
+  "tytul": "Pani Krystyna, lat 84",
+  "tekst": "Rozniosła w tym roku więcej ulotek niż całe trzy powiaty. Pyta tylko o nowe buty.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.32,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Buty i miejsce w pierwszym rzędzie",
+    "ryzyko": "Należy się.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Pani Krystyna wstaje i mówi, co poprawić. Zarząd notuje.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -800
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 3.0
+       },
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.012
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zrób z tego spot",
+    "ryzyko": "Uważaj, żeby nie przesadzić.",
+    "wyniki": [
+     {
+      "szansa": 0.6,
+      "opis": "Kraj wzrusza się przez trzydzieści sekund.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -60000
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5.0
+       },
+       {
+        "co": "grupa",
+        "id": "seniorzy",
+        "delta": 1.5
+       }
+      ]
+     },
+     {
+      "szansa": 0.4,
+      "opis": "„Partia każe chodzić osiemdziesięciolatkom”.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -60000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Pani Krystyna kupiła buty sama. Chodzi dalej.",
+   "skutki": [
+    {
+     "co": "frakcje",
+     "kto": "gracz",
+     "delta": -1.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "meteoryt",
+  "kategoria": "sprawy zabawne i absurdalne",
+  "tytul": "Kamień z nieba na biurze",
+  "tekst": "Meteoryt wielkości śliwki przebił dach naszego biura i zatrzymał się na statucie. Na paragrafie o odpowiedzialności.",
+  "zasieg": "partia",
+  "szansaRoczna": 0.2,
+  "warunki": [],
+  "skutkiNaStart": [],
+  "odstepTygodni": 156,
+  "terminTygodni": 2,
+  "opcje": [
+   {
+    "tekst": "Oddaj do muzeum",
+    "ryzyko": "Ładnie i bez zysku.",
+    "wyniki": [
+     {
+      "szansa": 1,
+      "opis": "Tabliczka: „Dar partii i kosmosu”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Zlicytuj",
+    "ryzyko": "Dziura w dachu kosztuje.",
+    "wyniki": [
+     {
+      "szansa": 0.7,
+      "opis": "Kolekcjoner płaci jak za nowy dach. Dwa razy.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": 260000
+       }
+      ]
+     },
+     {
+      "szansa": 0.3,
+      "opis": "To kawałek komina sąsiada.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1.0
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -8000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tekst": "Ogłoś znak",
+    "ryzyko": "Z niebem trudno polemizować.",
+    "wyniki": [
+     {
+      "szansa": 0.4,
+      "opis": "Część wyborców kiwa głową bardzo poważnie.",
+      "skutki": [
+       {
+        "co": "mobilizacja",
+        "kto": "gracz",
+        "sila": 0.015
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2.0
+       }
+      ]
+     },
+     {
+      "szansa": 0.6,
+      "opis": "Astronomowie proszą, żeby przestać.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.0
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakReakcji": {
+   "opis": "Kamień służy za przycisk do papieru.",
+   "skutki": []
+  }
  }
 ]

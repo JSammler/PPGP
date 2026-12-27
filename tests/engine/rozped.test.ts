@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { nowaGra, partia, pchnij, prawdziwePoparcie, przebiegTury, przeniesZapis, rozpedPartii, ruchMedialny, skutekRozpedu, stosunekRedakcji, Swiat, udzialy, widok, WERSJA_STANU, wykonaj, zmianyPoDecyzji, type StanGry } from '../../engine/src/index.ts';
+import { nowaGra, partia, pchnij, prawdziwePoparcie, przebiegTury, przeniesZapis, rozpedPartii, rozmowaZNaczelnym, liniaRzecznika, tydzienRzecznikow, skutekRozpedu, stosunekRedakcji, Swiat, udzialy, widok, WERSJA_STANU, wykonaj, zmianyPoDecyzji, type StanGry } from '../../engine/src/index.ts';
 import { startNowej, wczytajTresc } from '../../engine/node/gra.ts';
 
 const w = new Swiat(wczytajTresc());
@@ -50,15 +50,24 @@ describe('decyzje i media', () => {
     const z = zmianyPoDecyzji(w, a, b);
     expect(z.find((x) => x.jedn === 'zł')!.ile).toBe(partia(b, 'psl').kasa - partia(a, 'psl').kasa);
   });
-  test('ruchy medialne poprawiają stosunki, mają odstęp i cenę u konkurencji', () => {
+  test('rozmowa z naczelnym kosztuje dzień lidera i ma odstęp', () => {
     const s = gra();
-    const [m, inny] = [w.t.media[0]!.id, w.t.media[1]!.id];
-    expect(ruchMedialny(w, s, 'wylacznosc').ok).toBe(false);
-    expect(ruchMedialny(w, s, 'wylacznosc', m).ok).toBe(true);
+    const m = w.t.media[0]!.id;
+    const dni = partia(s, 'psl').dni;
+    expect(rozmowaZNaczelnym(w, s, 'nie-ma').ok).toBe(false);
+    expect(rozmowaZNaczelnym(w, s, m).ok).toBe(true);
+    expect(partia(s, 'psl').dni).toBe(dni - 1);
     expect(stosunekRedakcji(s, m, 'psl')).toBeGreaterThan(5);
-    expect(stosunekRedakcji(s, inny, 'psl')).toBeLessThan(0);
-    expect(ruchMedialny(w, s, 'wylacznosc', m).ok).toBe(false);
-    expect(ruchMedialny(w, gra(), 'sprostowanie', m).ok).toBe(false);
+    expect(rozmowaZNaczelnym(w, s, m).ok).toBe(false);
+  });
+  test('rzecznik sam prowadzi briefingi, wyłączności i sprostowania, a linia zmienia ich rytm', () => {
+    const ile = (linia: 'bojowa' | 'ostrozna'): number => { const s = gra(); liniaRzecznika(s, linia); for (let i = 0; i < 20; i++) { tydzienRzecznikow(w, s); s.tydzien++; } return s.rzecznicy!.raport.length; };
+    expect(ile('ostrozna')).toBeGreaterThan(1);
+    expect(ile('bojowa')).toBeGreaterThan(ile('ostrozna'));
+    // Rzecznicy innych partii pracują tak samo
+    const s = gra();
+    for (let i = 0; i < 12; i++) { tydzienRzecznikow(w, s); s.tydzien++; }
+    expect(partia(s, 'ko').ostatnio['media/briefing'] ?? partia(s, 'ko').ostatnio['media/wylacznosc']).toBeDefined();
   });
   test('serwisy pokazują prawdziwe zdarzenia z kroniki', () => {
     const s = gra();

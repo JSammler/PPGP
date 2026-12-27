@@ -31,11 +31,11 @@ import { Posiedzenie } from './ekrany/Posiedzenie.tsx';
 
 /** Menu w sześciu działach. Klawisz działa z każdego miejsca; słowa pomagają znaleźć ekran przez Ctrl+K. */
 const MENU: readonly { nazwa: string; kolor: string; ekrany: readonly [Ekran, string, string, string, string][] }[] = [
-  { nazwa: 'Partia', kolor: '#2f6fb3', ekrany: [['pulpit', 'Biuro', '1', '🏠', 'pulpit start telewizor decyzje dashboard'], ['dzialania', 'Działania', '2', '📋', 'plan sztab spot objazd kampania zbiórka'], ['partia', 'Moja partia', '3', '🚩', 'pieniądze kasa kredyt frakcje zarząd listy lider członkowie'], ['media', 'Media', '9', '📺', 'prasa redakcje debaty briefing sprostowanie telewizja']] },
+  { nazwa: 'Partia', kolor: '#2f6fb3', ekrany: [['pulpit', 'Biuro', '1', '🏠', 'pulpit start telewizor decyzje dashboard'], ['dzialania', 'Działania', '2', '📋', 'plan sztab grafik lider czas forma cel spot objazd kampania zbiórka'], ['partia', 'Moja partia', '3', '🚩', 'pieniądze kasa kredyt frakcje zarząd listy lider członkowie'], ['media', 'Media', '9', '📺', 'prasa redakcje debaty rzecznik briefing sprostowanie telewizja']] },
   { nazwa: 'Kraj', kolor: '#2e8b57', ekrany: [['sondaze', 'Sondaże', '5', '📈', 'poparcie wykres mandaty'], ['mapa', 'Mapa', '4', '🗺️', 'województwa powiaty'], ['spoleczenstwo', 'Społeczeństwo', '6', '👥', 'problemy grupy nastroje poglądy'], ['organizacje', 'Organizacje', 'O', '🤝', 'związki kościół protest pracodawcy']] },
-  { nazwa: 'Państwo', kolor: '#a8432f', ekrany: [['parlament', 'Sejm i Senat', 'S', '🏛️', 'ustawy głosowania kluby poprawki komisje'], ['rzad', 'Rząd', '8', '💼', 'ministrowie koalicja spółki kryzys ambasadorowie budżet'], ['samorzad', 'Samorząd', 'W', '🏘️', 'miasta powiaty sejmiki'], ['unia', 'Unia', 'E', '⭐', 'europa bruksela dyrektywy fundusze'], ['sady', 'Trybunał i sądy', 'J', '⚖️', 'sędziowie skarga proces'], ['ustroj', 'Ustrój', 'U', '📜', 'konstytucja ordynacja reguły']] },
+  { nazwa: 'Państwo', kolor: '#a8432f', ekrany: [['parlament', 'Sejm i Senat', 'S', '🏛️', 'ustawy głosowania kluby poprawki komisje'], ['rzad', 'Rząd', '8', '💼', 'ministrowie koalicja spółki kryzys ambasadorowie budżet'], ['samorzad', 'Samorząd', 'W', '🏘️', 'miasta powiaty sejmiki budowy inwestycje'], ['unia', 'Unia', 'E', '⭐', 'europa bruksela dyrektywy fundusze delegacja europosłowie dotacje'], ['sady', 'Trybunał i sądy', 'J', '⚖️', 'sędziowie skarga proces'], ['ustroj', 'Ustrój', 'U', '📜', 'konstytucja ordynacja reguły']] },
   { nazwa: 'Rywalizacja', kolor: '#8a5fb0', ekrany: [['wybory', 'Wybory', 'V', '🗳️', 'listy koalicja referendum prezydent'], ['partie', 'Partie i rozmowy', '7', '💬', 'rywale umowy transfer'], ['ludzie', 'Politycy', 'L', '👤', 'posłowie osoby życiorys']] },
-  { nazwa: 'Archiwum', kolor: '#8a7440', ekrany: [['kronika', 'Kronika', '0', '📰', 'historia bilans kadencji'], ['pomoc', 'Pomoc', 'H', '❔', 'jak grać klawisze']] },
+  { nazwa: 'Archiwum', kolor: '#8a7440', ekrany: [['kronika', 'Kronika', '0', '📰', 'historia bilans kadencji dawne partie'], ['pomoc', 'Pomoc', 'H', '❔', 'jak grać klawisze']] },
 ];
 /** Szybkie przejście: wpisz kilka liter i naciśnij Enter. */
 function Szukaj({ zamknij, idz }: { zamknij: () => void; idz: (e: Ekran) => void }) {
@@ -65,6 +65,7 @@ export function App() {
 function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; ustawV: (v: Widok | null) => void; ustawienia: ReturnType<typeof uzyjUstawien> }) {
   const [ekran, ustawEkran] = useState<Ekran>('pulpit');
   const [zajete, ustawZajete] = useState(false);
+  const [poprzedni, ustawPoprzedni] = useState<Widok | null>(null);
   const [menu, ustawMenu] = useState(false);
   const [szukam, ustawSzukam] = useState(false);
   const [dymek, ustawDymek] = useState<Odp | null>(null);
@@ -122,13 +123,14 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       const r = await wolaj(m);
       ustawDecyzje([]);
       ustawPominiete(false);
+      ustawPoprzedni(v);
       ustawV(r.widok);
       if (r.powod) ustawDymek({ ok: true, tekst: m === 'przewin' ? `${ile(r.tur, r.widok.dzienna ? DNI : TYGODNIE)} dalej. ${r.powod}` : r.powod });
       const pokaz = transmisje === 'nigdy' ? [] : r.nowe.filter((x) => x.ludzie || transmisje === 'wszystkie').map((x) => x.id);
       ustawSale(pokaz.length && r.widok.faza !== 'po' ? { relacje: pokaz, koniec: null } : null);
       if (r.widok.faza === 'po') { ustawDymek(null); ustawWieczor(true); } else idz('pulpit');
     });
-  }, [zablokuj, ustawV, idz, transmisje]);
+  }, [v, zablokuj, ustawV, idz, transmisje]);
   const naSale = useCallback((relacje: number[] = []) => ustawSale({ relacje, koniec: relacje.length ? null : 'tura' }), []);
   // Przed końcem tygodnia ważne głosowanie odbywa się na oczach gracza
   const doSali = !v.dzienna && transmisje !== 'nigdy' && v.posiedzenie.some((p) => p.wazny || transmisje === 'wszystkie');
@@ -154,9 +156,9 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
 
   const ja = v.partie.find((p) => p.id === v.gracz)!;
   const doDecyzji = v.wydarzenia.length + v.oferty.length + v.sprawy.length;
-  const znaczek: Partial<Record<Ekran, number>> = { pulpit: doDecyzji, parlament: v.posiedzenie.length, media: v.redakcje.sprostowania.length };
+  const znaczek: Partial<Record<Ekran, number>> = { pulpit: doDecyzji, parlament: v.posiedzenie.length };
   const nazwaTury = v.tura.dni ? (v.tura.ile === 1 ? 'Następny dzień' : `Dalej o ${ile(v.tura.ile, DNI)}`) : v.faza === 'kampania' ? 'Zakończ tydzień' : 'Do następnego posiedzenia';
-  const kontekst = useMemo<Kontekst>(() => ({ v, sl, idz, rob, zajete, decyzje, osoba: ustawCzlowieka, naSale, obejrzyjWieczor: ustawArchiwalny }), [v, sl, idz, rob, zajete, decyzje, naSale]);
+  const kontekst = useMemo<Kontekst>(() => ({ v, poprzedni, sl, idz, rob, zajete, decyzje, osoba: ustawCzlowieka, naSale, obejrzyjWieczor: ustawArchiwalny }), [v, poprzedni, sl, idz, rob, zajete, decyzje, naSale]);
   const Tresc = TRESC[ekran];
   const menuOkno = menu && <MenuGry v={v} zamknij={() => ustawMenu(false)} wczytaj={(x) => { ustawV(x); ustawMenu(false); }} wyjdz={() => ustawV(null)} ustawienia={ustawienia} />;
   if (v.faza === 'po' && wieczor) return <Gra.Provider value={kontekst}><Wieczor zamknij={() => ustawWieczor(false)} dalej={dalej} menu={() => ustawMenu(true)} />{menuOkno}</Gra.Provider>;
@@ -178,7 +180,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
         <div className="data"><b>{dataDluga(v.data)}</b><small>{v.dzienna ? dzienTygodnia(v.data) : `tydzień ${v.tydzien + 1}`}{v.najblizsze[0] && v.najblizsze[0].rodzaj !== 'parlament' ? ` · ${v.najblizsze[0].nazwa.toLowerCase()} za ${ile(v.najblizsze[0].dni, DNI)}` : v.wybory.dni !== null && v.faza !== 'po' ? ` · do wyborów ${ile(v.wybory.dni, DNI)}` : v.faza === 'po' ? ' · po wyborach' : ` · ${v.kadencja}. kadencja`}</small></div>
         <dl className="zasoby">
           <div className={v.moja.kasa < 0 ? 'zle' : ''}><dt>Kasa</dt><dd>{zl(v.moja.kasa)}</dd></div>
-          <div><dt>Czas lidera <Info>Dni, które lider może w tej turze przeznaczyć na działania: pięć na każdy tydzień. Resztę zagospodaruje sztab, jeśli mu na to pozwolisz.</Info></dt><dd>{ile(Math.max(0, v.moja.dni), DNI)}</dd></div>
+          <div className={v.grafik.ryzyko ? 'zle' : ''}><dt>Forma lidera <Info>Od 0 do 100. Zależy od tygodnia lidera w zakładce Działania: bez odpoczynku spada, a zmęczony lider popełnia gafy. Na polecenia ręczne w tej turze: {ile(Math.max(0, v.moja.dni), DNI)}.</Info></dt><dd>{v.grafik.forma}</dd></div>
           <div><dt>Sztab <Info>Ile zadań sztab wykona jeszcze w tej turze. Rośnie razem ze strukturami i liczbą członków.</Info></dt><dd>{Math.max(0, v.moja.sztab)} wolne</dd></div>
           <div><dt>Sondaże</dt><dd>{ja.sondaz.toLocaleString('pl-PL')}%</dd></div>
         </dl>

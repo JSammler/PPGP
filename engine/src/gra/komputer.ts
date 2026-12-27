@@ -4,11 +4,13 @@ import { strumien } from '../losowosc.ts';
 import { kosztAkcji, progPodpisow, przeszkoda, swiezosc, wykonaj } from './akcje.ts';
 import { szukajPartnerow } from './listy.ts';
 import { powolajSledcza } from './kadencja.ts';
+import { grafikPartii, mnoznikGrafiku } from './grafik.ts';
 import { mandaty } from './osoby.ts';
 import { dniDoWyborow, faza, najblizszyRywal } from './skutki.ts';
 import { CECHY, grajace, partia, wielkoscStruktur, zapisz, znajdz, type Partia, type StanGry, type Swiat, type WpisRaportu } from './stan.ts';
 import type { Akcja } from './tresc.ts';
 import { kosztProgramow, nieufnoscMinistra, postulatyPartii, programyRzadu, uruchomProgram } from './rzad.ts';
+import { omylnosc } from './wydarzenia.ts';
 import { budzetProgramow, obowiazuje, ocenaDruku, przeszkodaProjektu, SKALA_KOMPROMISU, szefRzadu, wniesProjekt } from './ustawy.ts';
 
 /** Skłonności stylu: mnożniki zainteresowania działaniem. */
@@ -109,7 +111,7 @@ export function ruchSztabu(w: Swiat, s: StanGry, czesc = 1): void {
   const plan = w.t.plany.find((x) => x.id === s.plan.id);
   const p = partia(s, s.gracz);
   if (!plan || !Object.keys(plan.chec).length || faza(s) === 'po') return;
-  const wpisy = ruchKomputera(w, s, p, { mnozniki: plan.chec, budzet: s.plan.budzet, lider: s.plan.lider, ...(czesc < 1 ? { czesc } : {}) });
+  const wpisy = ruchKomputera(w, s, p, { mnozniki: Object.fromEntries(w.t.akcje.map((a) => [a.id, (plan.chec[a.id] ?? 1) * mnoznikGrafiku(grafikPartii(s, p), a.id)])), budzet: s.plan.budzet, lider: s.plan.lider, ...(czesc < 1 ? { czesc } : {}) });
   const ostatni = s.raporty.at(-1);
   // Dni kampanii składają się na jeden raport tygodniowy
   if (ostatni && ostatni.tydzien === s.tydzien) ostatni.wpisy.push(...wpisy);
@@ -131,7 +133,7 @@ export function ruchParlamentu(w: Swiat, s: StanGry): void {
       const d = w.program(x.id);
       const pr = s.spoleczenstwo.problemy[d.problem]!;
       const o = ocenaDruku(w, s, { rodzaj: 'program', tresc: [x.id], skala: 1, kto, tryb: 'poselski' }, kto).wynik - 3;
-      return [(pr.uwaga * pr.poziom) / 1500 + 0.9 * o + (s.rzad.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.8 : 0) - (zakazaneUmowa(s, x.id, kto).length ? 3 : 0) - Math.max(0, d.kosztMld) / 14 - 0.5 * x.przeciw.length - (d.tryb === 'ustawa' && !s.rzad.udzial[s.glowa.partia] && zdanieGlowy(w, s, x.id, kto, 1) < -0.35 ? 1.2 : 0) + 1.4 * los.ulamek(), x.id] as const;
+      return [(pr.uwaga * pr.poziom) / 1500 + 0.9 * o + (s.rzad.postulaty.some((q) => q.program === x.id && !q.spelniony) ? 1.8 : 0) - (zakazaneUmowa(s, x.id, kto).length ? 3 : 0) - Math.max(0, d.kosztMld) / 14 - 0.5 * x.przeciw.length - (d.tryb === 'ustawa' && !s.rzad.udzial[s.glowa.partia] && zdanieGlowy(w, s, x.id, kto, 1) < -0.35 ? 1.2 : 0) + 0.7 * omylnosc(w, s, kto) * los.ulamek(), x.id] as const;
     }).sort((a, b) => b[0] - a[0])[0];
     if (!kompromis(w, s, szef) && wybor && wybor[0] > 0) uruchomProgram(w, s, kto, wybor[1]);
   }

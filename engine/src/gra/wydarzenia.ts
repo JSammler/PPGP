@@ -1,7 +1,8 @@
 /** Wydarzenia: dobór według warunków i szans, decyzje i ich skutki. Te same zasady dla gracza i komputera. */
 import { strumien } from '../losowosc.ts';
 import { spelniony, wagaGlosu, zastosuj, faza } from './skutki.ts';
-import { grajace, nazwaOsoby, partia, szansaTygodniowa, zapisz, znajdz, type StanGry, type Swiat, type WydarzenieAktywne } from './stan.ts';
+import { grajace, nazwaOsoby, ogranicz, partia, szansaTygodniowa, zapisz, znajdz, type StanGry, type Swiat, type WydarzenieAktywne } from './stan.ts';
+import { srednia } from './sondazeGry.ts';
 import type { Skutek, Wydarzenie } from './tresc.ts';
 
 export const wstawNazwy = (s: StanGry, tekst: string, id: string): string => {
@@ -110,14 +111,21 @@ function wartosc(w: Swiat, s: StanGry, id: string, skutki: readonly Skutek[]): n
     }
   }, 0);
 }
+/** Jak bardzo partia komputera myli się w ocenie własnych decyzji: słaby lider, długie rządy i wysokie sondaże usypiają czujność. */
+export function omylnosc(w: Swiat, s: StanGry, id: string): number {
+  const p = partia(s, id);
+  const pycha = Math.min(1.5, (s.przeplywy.wladza?.[id] ?? 0) / 260) + 3 * Math.max(0, (srednia(w, s)[id] ?? 0) - 0.3);
+  return w.t.parametry.omylnosc * ogranicz(1 + (60 - p.lider.cechy.kompetencje) / 60 + pycha + Math.max(0, 45 - (s.forma?.[id] ?? 60)) / 60, 0.5, 3);
+}
 function wybierzOpcje(w: Swiat, s: StanGry, d: Wydarzenie, id: string): number {
   const los = strumien(s.ziarno, `komputer/opcja/${s.tydzien}/${d.id}/${id}`);
   const p = partia(s, id);
   const rodzina = w.linia(p.linia).rodzina;
+  const blad = 2 * omylnosc(w, s, id);
   let [naj, ktora] = [-Infinity, 0];
   d.opcje.forEach((o, i) => {
     const styl = o.styl === p.styl || (o.styl === 'rynkowy' && ['liberalna', 'wolnosciowa'].includes(rodzina)) || (o.styl === 'zielony' && rodzina === 'lewicowa') ? 1.5 : 0;
-    const v = o.wyniki.reduce((a, q) => a + q.szansa * wartosc(w, s, id, q.skutki), 0) + styl + 2 * (los.ulamek() - 0.5);
+    const v = o.wyniki.reduce((a, q) => a + q.szansa * wartosc(w, s, id, q.skutki), 0) + styl + blad * (los.ulamek() - 0.5);
     if (v > naj) [naj, ktora] = [v, i];
   });
   return ktora;

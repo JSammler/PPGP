@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import type { WidokJednostki, WidokSamorzadu } from '../../../engine/src/index.ts';
 import { Info, Karta, Kropka, Liczba, Stan, Tabela, uzyjDanych, uzyjGry, uzyjPartii, uzyjStron, Zakladki } from '../czesci.tsx';
 import { dataDluga, dziesiate, ile, liczba, MANDATY, procent, TYGODNIE, zeZnakiem, zl } from '../format.ts';
+import { Budowy } from './Budowy.tsx';
 import { Mapa, odcien, Skala } from '../Mapa.tsx';
 import { Sala } from '../wykresy.tsx';
 
@@ -148,6 +149,6 @@ export function Samorzad() {
       <Liczba nazwa="Pieniądze samorządów" wartosc={`${zeZnakiem(w.indeks)}%`} zmiana="wobec stycznia 2027" zla={w.indeks < -3} info="Zależą od gospodarki i ustaw. Parlament może zwiększyć udział samorządów w podatkach albo zabrać im część dochodów." />
       <Liczba nazwa="Pod Twoją opieką" wartosc={`${w.opieka.length} z ${w.maksOpieka}`} zmiana={w.opieka.map((id) => w.jednostki.find((j) => j.id === id)!.nazwa).join(', ') || 'żadne'} />
     </dl>
-    <Zakladki lista={[['mapa', 'Mapa i rządzący'], ['wybory', 'Wybory i koalicje'], ['wojewodowie', 'Wojewodowie']]} wybrana={z} wybierz={ustawZ} />
-    {z === 'mapa' ? <MapaSamorzadu w={w} /> : z === 'wybory' ? <Wybory w={w} /> : <Wojewodowie w={w} />}</>;
+    <Zakladki lista={[['mapa', 'Mapa i rządzący'], ['budowy', 'Budowy'], ['wybory', 'Wybory i koalicje'], ['wojewodowie', 'Wojewodowie']]} wybrana={z} wybierz={ustawZ} />
+    {z === 'mapa' ? <MapaSamorzadu w={w} /> : z === 'budowy' ? <Budowy /> : z === 'wybory' ? <Wybory w={w} /> : <Wojewodowie w={w} />}</>;
 }

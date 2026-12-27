@@ -8,14 +8,16 @@ const roznica = (x: number): string => (x < 0.7 ? 'bardzo podobny' : x < 1.2 ? '
 export function Partie() {
   const { v, sl, rob, zajete, idz } = uzyjGry();
   const partia = uzyjPartii();
-  const inne = v.partie.filter((p) => !p.zbiorcza && p.id !== v.gracz).sort((a, b) => b.sondaz - a.sondaz);
-  const [id, ustaw] = useState(inne[0]!.id);
+  const inne = v.partie.filter((p) => !p.zbiorcza && p.id !== v.gracz && p.wycofana === null).sort((a, b) => b.sondaz - a.sondaz);
+  const [wybrana, ustaw] = useState(inne[0]!.id);
+  // Wybrana partia mogła zniknąć w ostatniej turze
+  const id = inne.some((x) => x.id === wybrana) ? wybrana : inne[0]!.id;
   const p = partia(id)!;
   const umowa = v.porozumienia.find((k) => k.czlonkowie.includes(v.gracz));
   const moje = v.wybory.bloki.find((b) => b.includes(v.gracz));
-  return <><h1>Partie i rozmowy</h1>
+  return <><h1>Partie i rozmowy</h1>{v.archiwumPartii.length > 0 && <p className="drobne">Partie, które już nie działają ({v.archiwumPartii.length}), są w Kronice: <button type="button" className="lacze" onClick={() => idz('kronika')}>otwórz archiwum</button></p>}
     <div className="z-boku odwrotnie">
-      <ul className="lista-partii">{inne.map((x) => <li key={x.id}><button type="button" aria-pressed={x.id === id} onClick={() => ustaw(x.id)}><Znak p={x} duzy /><span><b>{x.nazwa}</b><small>{x.liniaNazwa}{x.rzadzi ? ' · w rządzie' : ''}{x.nowa ? ' · nowa' : ''}{x.wycofana !== null ? ' · już nie działa' : ''}</small></span><em>{procent(x.sondaz)}</em></button></li>)}</ul>
+      <ul className="lista-partii">{inne.map((x) => <li key={x.id}><button type="button" aria-pressed={x.id === id} onClick={() => ustaw(x.id)}><Znak p={x} duzy /><span><b>{x.nazwa}</b><small>{x.liniaNazwa}{x.rzadzi ? ' · w rządzie' : ''}{x.nowa ? ' · nowa' : ''}</small></span><em>{procent(x.sondaz)}</em></button></li>)}</ul>
       <Karta tytul={p.nazwa} dodatek={<span className="drobne">{p.lider}, {p.wiekLidera} l.</span>}>
         <p>{sl.linie.find((l) => l.id === p.linia)?.opis}.</p>
         <table><tbody><tr><th scope="row">Sondaże</th><td>{procent(p.sondaz)} <span className="drobne">w cztery tygodnie {p.zmiana > 0 ? '+' : ''}{dziesiate(p.zmiana)}</span></td></tr>
@@ -24,8 +26,7 @@ export function Partie() {
           {p.obietnice.length > 0 && <tr><th scope="row">Obiecuje</th><td>{p.obietnice.map((o) => sl.programy.find((x) => x.id === o)?.nazwa).join(', ')}</td></tr>}</tbody></table>
         <OsiePartii pozycje={p.pozycje} srednia={partia(v.gracz)!.pozycje} kolor={p.kolor} /><p className="drobne">Pełny punkt: {p.skrot}. Pusty: Twoja partia.</p>
         {v.inicjatywy[p.id] && <div className="rozmowa"><h3>Wasza inicjatywa</h3><p className="drobne">Każdy gest zajmuje dzień lidera. Druga strona odpowie zgodnie z relacjami i swoim stylem.</p><ul className="inicjatywy">{v.inicjatywy[p.id]!.map((d) => <li key={d.id}><button type="button" disabled={zajete || d.przeszkoda !== null} onClick={() => void rob('inicjatywa', { id: d.id, partner: p.id })}>{d.nazwa}</button>{d.przeszkoda && <span className="powod">{d.przeszkoda}</span>}</li>)}</ul></div>}
-        {p.wycofana !== null && <p className="wyroznione">Ta partia już nie działa: {p.wycofana}.</p>}
-        {p.wycofana === null && p.rozmowa && (p.rozmowa.przeszkoda ? <p className="drobne">Wspólna lista do Sejmu: {p.rozmowa.przeszkoda}</p> : <p><button type="button" onClick={() => idz('wybory')}>Zaproponuj wspólną listę</button></p>)}
+        {p.rozmowa && (p.rozmowa.przeszkoda ? <p className="drobne">Wspólna lista do Sejmu: {p.rozmowa.przeszkoda}</p> : <p><button type="button" onClick={() => idz('wybory')}>Zaproponuj wspólną listę</button></p>)}
       </Karta>
     </div>
     <div className="dwie">

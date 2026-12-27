@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Info, Karta, Kropka, uzyjGry, uzyjPartii, Zakladki } from '../czesci.tsx';
 import { Fale, Wahadlo } from './Biuro.tsx';
-import { dataDluga, dziesiate, liczba, zeZnakiem } from '../format.ts';
+import { dataDluga, dataKrotka, dziesiate, liczba, zeZnakiem } from '../format.ts';
 
 const TON = { 1: ['▲', 'przychylnie'], 0: ['●', 'neutralnie'], [-1]: ['▼', 'krytycznie'] } as const;
 const TAKTYKA = { rzeczowa: 'fakty i liczby', ofensywna: 'atak', spokojna: 'spokój' };
@@ -20,15 +20,17 @@ function Debaty() {
 }
 const JAK = (x: number): string => (x >= 40 ? 'przyjazna' : x >= 12 ? 'życzliwa' : x > -12 ? 'obojętna' : x > -40 ? 'chłodna' : 'wroga');
 /** Praca z redakcjami: stosunek każdej z nich do partii i to, co można z nim zrobić. */
+const RUCH = { briefing: 'Briefing', wylacznosc: 'Na wyłączność', sprostowanie: 'Sprostowanie' } as const;
 function Redakcje() {
-  const { v, sl, rob, zajete } = uzyjGry();
-  const { ruchy, relacje, sprostowania } = v.redakcje;
-  const wspolny = ruchy.find((r) => !r.medium)!;
-  return <><Karta tytul="Praca z redakcjami" dodatek={<Info>Stosunek redakcji wpływa na ton tekstów o partii, na udane wywiady i na rozpęd. Zależy od poglądów redakcji, rzecznika i biura prasowego, a po każdym ruchu powoli do tego poziomu wraca. Nie musisz nic robić: rzecznik i tak pracuje.</Info>}>
-    <ul className="ruchy">{ruchy.map((r) => <li key={r.id}><b>{r.nazwa}</b><span>{r.opis}</span><small>{r.dni ? 'dzień lidera' : 'jedno zadanie sztabu'}, co {r.odstep} tyg.{r.przeszkoda ? ` ${r.przeszkoda}` : ''}</small></li>)}</ul>
-    <button type="button" className="glowny" disabled={zajete || wspolny.przeszkoda !== null} title={wspolny.przeszkoda ?? undefined} onClick={() => void rob('ruchMedialny', { id: wspolny.id })}>{wspolny.nazwa}</button></Karta>
-    <div className="przewijana odstep"><table><caption className="ukryte">Stosunek redakcji do partii</caption><thead><tr><th scope="col">Redakcja</th><th scope="col">Stosunek do nas</th><th scope="col" className="l">Zasięg</th><th scope="col">Ruch</th></tr></thead><tbody>
-      {[...sl.media].sort((a, b) => b.zasieg - a.zasieg).map((m) => { const x = relacje[m.id] ?? 0; return <tr key={m.id}><th scope="row">{m.nazwa}<small className="blok">{m.typ}</small></th><td><Wahadlo ile={x} opis={`Stosunek ${x} w skali od -100 do 100`} /> <span className="drobne">{zeZnakiem(x, liczba)}, {JAK(x)}</span></td><td className="l">{Math.round(100 * m.zasieg)}%</td><td><span className="wiersz">{ruchy.filter((r) => r.medium && (r.id !== 'sprostowanie' || sprostowania.includes(m.id))).map((r) => <button key={r.id} type="button" className="maly" disabled={zajete || r.przeszkoda !== null} title={r.przeszkoda ?? r.opis} onClick={() => void rob('ruchMedialny', { id: r.id, medium: m.id })}>{({ wylacznosc: 'Wyłączność', rozmowa: 'Rozmowa', sprostowanie: 'Sprostowanie' } as Record<string, string>)[r.id]}</button>)}</span></td></tr>; })}</tbody></table></div></>;
+  const { v, sl, rob, zajete, osoba, idz } = uzyjGry();
+  const { relacje, rozmowa, rzecznik: r } = v.redakcje;
+  const kto = r.osoba;
+  return <><div className="dwie"><Karta tytul="Biuro prasowe" dodatek={<Info>Briefingi, tematy na wyłączność i sprostowania to praca rzecznika. Im lepsza osoba na stanowisku i im większe biuro prasowe, tym mniej wpadek. Rzecznicy innych partii robią to samo.</Info>}>
+    <p>{kto ? <>Rzecznik: <button type="button" className="lacze" onClick={() => osoba(kto.id)}>{kto.nazwa}</button>.</> : <>Partia nie ma rzecznika. <button type="button" className="lacze" onClick={() => idz('partia')}>Powołaj kogoś w zarządzie</button>.</>} Skuteczność biura: <b>{r.praca}%</b> przeciętnej.</p>
+    <div className="opcje">{r.linie.map((l) => <button key={l.id} type="button" aria-pressed={l.id === r.linia} disabled={zajete} onClick={() => { if (l.id !== r.linia) void rob('liniaRzecznika', { linia: l.id }); }}><b>{l.nazwa}</b><span>{l.opis}</span></button>)}</div></Karta>
+    <Karta tytul="Co zrobił rzecznik">{r.raport.length ? <ul className="wiesci stale">{r.raport.slice(0, 9).map((x, i) => <li key={i}><time>{dataKrotka(x.data)}</time><span><b className={x.udane ? 'dobrze' : 'zle'}>{x.udane ? '✓' : '✕'} {RUCH[x.co]}</b> {x.opis}</span></li>)}</ul> : <p className="drobne">Pierwsze wpisy pojawią się po zakończeniu tury.</p>}</Karta></div>
+    <div className="przewijana odstep"><table><caption className="ukryte">Stosunek redakcji do partii</caption><thead><tr><th scope="col">Redakcja</th><th scope="col">Stosunek do nas</th><th scope="col" className="l">Zasięg</th><th scope="col">Lider <Info>Rozmowa z naczelnym bez kamer. Zajmuje dzień lidera, najwyżej raz na dwa tygodnie.</Info></th></tr></thead><tbody>
+      {[...sl.media].sort((a, b) => b.zasieg - a.zasieg).map((m) => { const x = relacje[m.id] ?? 0; return <tr key={m.id}><th scope="row">{m.nazwa}<small className="blok">{m.typ}</small></th><td><Wahadlo ile={x} opis={`Stosunek ${x} w skali od -100 do 100`} /> <span className="drobne">{zeZnakiem(x, liczba)}, {JAK(x)}</span></td><td className="l">{Math.round(100 * m.zasieg)}%</td><td><button type="button" className="maly" disabled={zajete || rozmowa !== null} title={rozmowa ?? undefined} onClick={() => void rob('rozmowaZNaczelnym', { medium: m.id })}>Rozmowa z naczelnym</button></td></tr>; })}</tbody></table></div></>;
 }
 /** Jedno zdarzenie, wiele ujęć: kto jak to pokazał. */
 function Serwisy() {

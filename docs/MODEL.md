@@ -278,3 +278,23 @@ Dotyczy tylko partii założonych w grze.
 - Powyżej potencjału wzór niczego nie zmienia: działają zwykłe przepływy.
 
 **ZAŁOŻENIE:** 4,5%, wykładnik i tempo dobrano w próbach, nie z danych. Granice są takie: partia bez żadnych działań ma zostać poniżej 1%, a prowadzona przeciętnie ma dojść do kilku procent.
+
+## 19. Kryzys zaufania, wstrząsy i praca w tle (wersja 1.5)
+Dotyczy wszystkich partii tak samo.
+
+**Zużyte zaufanie** (0-100) = trwały uraz + świeże zużycie.
+- Świeże zużycie maleje o 3,5% tygodniowo, a 35% tego, co się zagoiło, przechodzi w uraz.
+- Uraz w opozycji maleje o 0,55% tygodniowo (połowa w ok. 2,4 roku), u władzy o 0,15%.
+- Rządzenie: `udział w rządzie × 0,1 × (0,6 + tygodnie u władzy/260) × korekta za ocenę rządu (0,6-1,8)`, od razu do urazu.
+- Zła ocena rządu: `0,13 × x/(1 + x/12)`, gdzie `x` to liczba punktów poniżej -6.
+- Kryzys zaczyna się powyżej 50. Partia traci co tydzień do ok. 1% niezwiązanych na stałe wyborców. Kończy się poniżej 32 i nie wcześniej niż po 40 tygodniach. Rozliczenie i nowy lider zmniejszają obie warstwy.
+
+**Hamulce dominacji.** Ponad 33% poparcia działa siła rozchodzenia się 0,03 na jednostkę udziału tygodniowo. Zapas ponad 20 mln zł maleje o 2% tygodniowo. Omyłki komputera rosną z latami u władzy, poparciem i zmęczeniem lidera.
+
+**Wstrząsy.** Szansa 30% tygodniowo, najwyżej cztery naraz, każdy z innego obszaru; to samo zdarzenie nie wraca przez 150 tygodni. Częściej spotykają duże partie i te o zużytym zaufaniu.
+
+**Budowy.** Tempo zależy od kompetencji gospodarza, opieki i dotacji. Dług narasta razem z postępem. Skutek otwarcia działa w tym miejscu, nie w całym kraju.
+
+**Forma lidera** dąży do `26 + 36 × bloki odpoczynku - wiek + odporność`, z tempem 12% tygodniowo. Poniżej 40 grożą gafy.
+
+**ZAŁOŻENIE:** wielkości z tego rozdziału dobrano tak, by ruchy poparcia pasowały do danych (`docs/REALIZM.md`). Same częstości wstrząsów, tempo budów i formy nie pochodzą z danych.

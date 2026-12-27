@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Info, Karta, uzyjGry } from '../czesci.tsx';
 import { CECHA, dataKrotka, DNI, ile, koszt, liczba, zeZnakiem, zl } from '../format.ts';
+import { CelKwartalu, GrafikLidera } from './Grafik.tsx';
 import type { Widok } from '../../../engine/src/index.ts';
 
 const GRUPY: readonly [string, string, readonly string[]][] = [
@@ -50,7 +51,7 @@ function PlanSztabu() {
   const [budzet, ustaw] = useState(v.plan.budzet ?? v.budzetSztabu);
   const auto = v.plan.budzet === null;
   const zapisz = (id: string, b: number | null, lider = v.plan.lider): void => { if (id !== v.plan.id || b !== v.plan.budzet || lider !== v.plan.lider) void rob('plan', { id, budzet: b, lider }); };
-  return <Karta tytul="Plan partii" dodatek={<Info>Wybierz kierunek, a sztab i lider zrobią resztę: trasy, konwencje, spoty, zbiórki, szkolenia. To, co zlecisz ręcznie, ma pierwszeństwo. Dni i pieniądze, które zostaną, partia wykorzysta sama.</Info>}>
+  return <Karta tytul="Plan sztabu" dodatek={<Info>Wybierz kierunek, a sztab i lider zrobią resztę: trasy, konwencje, spoty, zbiórki, szkolenia. To, co zlecisz ręcznie, ma pierwszeństwo. Dni i pieniądze, które zostaną, partia wykorzysta sama.</Info>}>
     <div className="opcje">{sl.plany.map((p) => <button key={p.id} type="button" aria-pressed={v.plan.id === p.id} disabled={zajete} onClick={() => zapisz(p.id, v.plan.budzet)}><b>{p.nazwa}</b><span>{p.opis}</span></button>)}</div>
     {v.plan.id !== 'brak' && <div className="wiersz odstep">
       <label><input type="checkbox" checked={v.plan.lider} disabled={zajete} onChange={(e) => zapisz(v.plan.id, v.plan.budzet, e.target.checked)} /> Lider też działa samodzielnie</label>
@@ -84,9 +85,9 @@ export function Dzialania() {
   const { v } = uzyjGry();
   return <><h1>Działania</h1>
     {v.faza === 'kampania' && <p className="wstep">Wydatki kampanijne: <b>{zl(v.moja.wydatkiKampanii)}</b> z dozwolonych {zl(v.moja.limitWydatkow)}. <Info nazwa="Skąd limit">Limit wynika z Kodeksu wyborczego: stawka za każdego wyborcę w okręgach, w których komitet wystawia kandydatów.</Info></p>}
-    <PlanSztabu />
+    <div className="dwie"><GrafikLidera /><div className="kolumna"><PlanSztabu /><CelKwartalu /></div></div>
     <RaportSztabu tygodni={8} />
-    <h2>Zlecenia ręczne</h2><p className="drobne">Nie musisz tu nic robić. Zlecaj tylko to, na czym Ci szczególnie zależy.</p>
+    <h2>Zlecenia ręczne</h2><p className="drobne">Nie musisz tu nic robić. Zlecaj tylko to, na czym Ci szczególnie zależy. W tej turze: {ile(Math.max(0, v.moja.dni), DNI)} lidera i {Math.max(0, v.moja.sztab)} wolnych zadań sztabu.</p>
     {GRUPY.map(([n, opis, id]) => <section key={n} className="grupa-akcji"><h2>{n}</h2><p className="drobne">{opis}</p><div className="siatka-akcji">{v.akcje.filter((a) => id.includes(a.id) || a.grupa === n.split(' ')[0]!.toLowerCase()).map((a) => <KartaAkcji key={a.id} a={a} />)}</div></section>)}
   </>;
 }

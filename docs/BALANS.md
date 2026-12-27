@@ -51,6 +51,20 @@ Zapis z 1.3 (tydzień 138, poparcie poniżej 0,1%, kasa −14 tys. zł) po wczyt
 
 Ceny przy poparciu 0,6%: spot 1,4 mln → 325 tys. zł, konwencja 900 → 209 tys., internet 450 → 105 tys., plakaty 180 → 42 tys., struktury 120 → 28 tys., objazd 60 → 14 tys.
 
+### Wersja 1.5: koniec dominacji
+Cztery gry po 9 lat, gracz bierny (domyślne odpowiedzi):
+
+| | 1.4 | 1.5 |
+| --- | --- | --- |
+| Gry, w których jedna partia prowadzi przez całe 9 lat | 3 z 4 | 0 z 4 |
+| Największe zużycie zaufania partii prowadzącej | 1-6 | 59-82 |
+| Największa kasa partii prowadzącej | do 486 mln zł | 52-75 mln zł |
+| Najwyższe poparcie w pomiarze co pół roku | 55% | 47% |
+
+W 1.5 w dwóch grach na czele kończy Konfederacja, w jednej KO, w jednej PiS. W dwóch grach KO prowadziła nieprzerwanie przez 7 lat, zanim spadła, więc długie rządy nadal się zdarzają.
+
+Nowa partia centrowa grana przeciętnie, 4 lata: 8,0% (najwyżej 14,8%) i 15,7% (najwyżej 21,8%). Dwa zapisy z 1.3 z partią bliską zera po wczytaniu: 2,9% po 42 tygodniach i 4,6% po 63.
+
 ## Partie po 5 latach w wersji 1.3
 16 gier prowadzonych przez komputer. Tabela „Wyniki” niżej pochodzi z wersji 1.0.
 

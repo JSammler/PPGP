@@ -146,6 +146,10 @@ export function spelniony(w: Swiat, s: StanGry, x: Warunek, kto: string): boolea
         if (b === 'rozped') return s.rozped[kto]?.impet ?? 0;
         if (b === 'zuzycie') return s.przeplywy.zuzycie[kto] ?? 0;
         if (b === 'boom') return s.boomy.find((q) => q.partia === kto)?.znak ?? 0;
+        if (b === 'forma') return s.forma?.[kto] ?? 60;
+        if (b === 'kasa') return p.kasa;
+        if (b === 'europoslowie') return Object.values(s.unia.nasi[kto] ?? {}).reduce((q, v) => q + v, 0);
+        if (b === 'miasta') return Object.values(s.samorzad.jednostki).filter((j) => j.szef?.partia === kto).length;
         if (b === 'rzadzi') return s.rzad.udzial[kto] ? 1 : 0;
         if (b === 'premier') return s.rzad.udzial[kto] === 1 && !s.rzad.ustepuje ? 1 : 0;
         if (b === 'mandaty') return s.osoby.filter((o) => o.partia === kto && o.izba === 0).length + (p.lider.izba === 0 ? 1 : 0);
@@ -154,6 +158,7 @@ export function spelniony(w: Swiat, s: StanGry, x: Warunek, kto: string): boolea
         break;
       case 'rzad':
         if (b === 'ocena') return 50 + s.nastroje.ocenaRzadu;
+        if (b === 'partii') return Object.keys(s.rzad.udzial).length;
         if (b === 'klotnie') return Object.values(s.rzad.zadowolenie).some((x) => x < 40) ? 1 : 0;
         break;
       case 'kadencja': return s.parlament.kadencja - w.t.kraj.kadencja + 1;

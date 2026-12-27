@@ -48,6 +48,18 @@ Polska ma tylko jedną historię, z falą upadków z lat 2000-2005. W wyborach w
 - **Niezdecydowani:** w badaniach z lat 2023-2026 zwykle 5-9%, w latach 2005-2007 11-17%. W grze zwykle 9-12%.
 
 - **Wersja 1.4** (8 gier po 6 lat, mniejsza próba niż w 1.3): efektywna liczba partii 4,3, wybicia 1,29 rocznie, upadki 1,2 na 10 lat, do połowy w 33,5 miesiąca. Zmiany dla nowych partii nie rozchwiały sceny.
+- **Wersja 1.5** (24 gry po 6 lat; na 12 z nich dobierano siły, 12 to nowe ziarna):
+
+| Partie od 18%, zmiana w 4 lata | Europa Środkowa | Gra 1.5, 24 gry | w tym 12 nowych |
+|---|---|---|---|
+| Ponad połowę traci partia rządząca | 26% | 33% | 37% |
+| Ponad połowę traci partia opozycyjna | 13,5% | 4% | 3% |
+| Typowa partia rządząca zachowuje | 0,76 | 0,65 | 0,62 |
+| Rozkład (5, 25, 50, 75, 95% partii) | 0,23; 0,56; 0,81; 1,08; 1,45 | 0,32; 0,58; 0,85; 1,09; 1,41 | 0,31; 0,55; 0,87; 1,12; 1,46 |
+
+  Efektywna liczba partii 4,7 (Polska 4,0), wybicia 1,36 rocznie (0,93), upadki 2,1 na 10 lat (2,4), do połowy w 28 miesięcy (31).
+  Pomiar zrobiono tuż przed dodaniem budów trwających już na starcie gry. Działają one lokalnie i po ich dodaniu powtórzono tylko pomiar dominacji (`docs/BALANS.md`).
+  **Znane odchylenie:** rządzący tracą trochę za często, a opozycja za rzadko. W całości wychodzi 19% wobec 22%. To kierunek wybrany świadomie po skardze na partię nie do ruszenia.
 
 ## Co wykrył ten pomiar
 Pięciu błędów nie było widać w krótkiej grze:

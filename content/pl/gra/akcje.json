@@ -1373,5 +1373,245 @@
     ]
    }
   }
+ },
+ {
+  "id": "wizyta_u_prezydenta",
+  "nazwa": "Dzień w ratuszu",
+  "opis": "Lider spędza dzień u kogoś, kto naprawdę czymś rządzi.",
+  "koszt": 5000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 6,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.6,
+   "kampania": 0.4
+  },
+  "wyniki": {
+   "szansa": 0.78,
+   "udany": {
+    "opis": "Notatnik pełny, a budżet miasta pierwszy raz zrozumiały.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.0
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.7
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 1.5
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Połowa dnia zeszła na szukanie parkingu.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "powrot_wyborcow",
+  "nazwa": "Telefon do tych, którzy odeszli",
+  "opis": "Sztab dzwoni do dawnych wyborców. Najpierw słucha, potem słucha dalej.",
+  "koszt": 45000,
+  "dni": 0,
+  "sztab": 2,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "negocjacje",
+  "odstep": 8,
+  "grupa": "program",
+  "chec": {
+   "zwykla": 0.6,
+   "kampania": 0.6
+  },
+  "wyniki": {
+   "szansa": 0.68,
+   "udany": {
+    "opis": "Co piąty zostaje na linii dłużej niż minutę. Co dziesiąty się zastanowi.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2.0
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.012
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Większość pamięta za dobrze.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "warsztat_obywatelski",
+  "nazwa": "Warsztat ustaw",
+  "opis": "Czterdziestu obywateli i dwoje prawników przez weekend pisze jedną ustawę.",
+  "koszt": 30000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 8,
+  "grupa": "program",
+  "chec": {
+   "zwykla": 0.5,
+   "kampania": 0.3
+  },
+  "wyniki": {
+   "szansa": 0.74,
+   "udany": {
+    "opis": "Powstała ustawa na trzy strony. Prawnicy są wzruszeni.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2.0
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 1.0
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 2.0
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Do niedzieli uzgodniono tytuł.",
+    "skutki": [
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 0.5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "nocny_dyzur",
+  "nazwa": "Noc na izbie przyjęć",
+  "opis": "Od ósmej wieczorem do szóstej rano, bez kamer. Ktoś i tak zrobi zdjęcie.",
+  "koszt": 0,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 10,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.5,
+   "kampania": 0.8
+  },
+  "wyniki": {
+   "szansa": 0.7,
+   "udany": {
+    "opis": "Zdjęcie robi salowa. Podpis: „Siedzi z nami od ósmej”.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4.0
+     },
+     {
+      "co": "uwaga",
+      "id": "zdrowie",
+      "delta": 2.0
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Lekarz prosi, żeby nie zajmować krzesła.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1.0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "bal_darczyncow",
+  "nazwa": "Kolacja z aukcją",
+  "opis": "Krawat lidera, wazon posłanki i trzy godziny licytacji.",
+  "koszt": 60000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 12,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.5,
+   "kampania": 0.5
+  },
+  "wyniki": {
+   "szansa": 0.76,
+   "udany": {
+    "opis": "Krawat poszedł za cenę małego samochodu.",
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 340000
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 1.0
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Wazon kupił jego poprzedni właściciel.",
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 70000
+     }
+    ]
+   }
+  }
  }
 ]

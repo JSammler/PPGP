@@ -71,3 +71,7 @@ export * from './gra/odprawa.ts';
 export * from './gra/przeplywy.ts';
 export * from './gra/rozped.ts';
 export * from './gra/slady.ts';
+export * from './gra/wstrzasy.ts';
+export * from './gra/projekty.ts';
+export * from './gra/delegacja.ts';
+export * from './gra/grafik.ts';

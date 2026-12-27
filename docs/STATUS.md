@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 1.4.0, 26.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0-1.3 działają.
+**Wersja 1.5.0, 27.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0-1.4 działają.
+
+Nowe w 1.5: długie kryzysy zaufania, 50 nagłych zdarzeń, budowy w miastach i województwach, zadania delegacji w Brukseli, praca rzecznika, tydzień i forma lidera, cele kwartału, archiwum partii, 31 wydarzeń, 5 działań, animacje zmian w sondażach.
 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - **Balans i wyniki symulacji: `docs/BALANS.md`**

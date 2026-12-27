@@ -126,6 +126,8 @@ export function bilansTygodnia(w: Swiat, s: StanGry, p: Partia) {
     subwencja: Math.round(p.subwencja / 52),
     biura: -Math.round((oszczednie(p) ? 0.55 : 1) * (p.subwencja ? 1 : 0.6) * (par.pensjaSztabu * (0.35 + p.czlonkowie / 40000) + wielkoscStruktur(p) * (0.4 + wielkoscStruktur(p) / 167) * par.kosztStruktury)),
     zaplecze: -kosztZaplecza(w, p),
+    // Bogata partia obrasta w etaty, biura i zlecenia: pieniądze bez przydziału nie leżą na koncie latami
+    ...(p.kasa > 20_000_000 ? { aparat: -Math.round((p.kasa - 20_000_000) * par.aparatPartii) } : {}),
     odsetki: -Math.round((p.kredyt * 0.09) / 52),
   };
   // Bez subwencji i zapasów nikt nie wynajmuje biur na kredyt: zostaje tyle, na ile starcza z wpłat, a resztę robią wolontariusze

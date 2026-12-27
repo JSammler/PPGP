@@ -1,6 +1,6 @@
 /**
  * Trwałe przepływy wyborców: jak upadają duże partie i jak nowa wchodzi na szczyt. Te same zasady dla wszystkich.
- * 1. Afery, wpadki, zwroty i słabe rządy zużywają zaufanie. Zużyte ponad próg uruchamia odpływ do niezdecydowanych.
+ * 1. Lata u władzy, afery, wpadki i niespełnione obietnice zużywają zaufanie. Zużyte ponad próg uruchamia długi kryzys: odpływ do niezdecydowanych trwa, aż partia zaufanie odbuduje.
  * 2. Niezdecydowani wybierają na nowo: głównie w swoim obozie, a tam partię, która jest lepiej prowadzona i którą widać.
  * 3. Rywalizacja: lepiej prowadzona partia odbiera wyborców podobnym także wtedy, gdy nikt się nie sypie.
  * Rozpęd (rozped.ts) mija w miesiące, a to, co zmieni się tutaj, zostaje na lata.
@@ -8,6 +8,7 @@
 import { normalna, strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { skutekRozpedu } from './rozped.ts';
+import { zmianaLidera } from './partieGry.ts';
 import { faza, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, ogranicz, partia, wielkoscStruktur, zapisz, type Partia, type Przeplywy, type Sprawa, type StanGry, type Swiat } from './stan.ts';
@@ -60,21 +61,68 @@ function dopiszWiernych(w: Swiat, s: StanGry, u: ReadonlyMap<string, number>): v
   for (const [id, v] of u) r[id] = r[id] === undefined ? (udzial * (w.t.partie.find((p) => p.id === id)?.korzenie ?? 0)) / 100 : pamiec * r[id]! + (1 - pamiec) * udzial * v;
 }
 
+/** Poniżej tego poziomu kryzys zaufania może się skończyć, ale nie wcześniej niż po `KRYZYS_NAJKROCEJ` tygodniach. */
+export const KONIEC_KRYZYSU = 32;
+export const KRYZYS_NAJKROCEJ = 40;
+/** Co tyle tygodni partia w kryzysie musi znowu coś z nim zrobić. */
+const NOWA_PROBA = 39;
+export type PowodZuzycia = 'wladza' | 'rzad' | 'wpadki' | 'obietnice' | 'spory' | 'zapasc';
+const nasycone = (x: number, polowa: number): number => x / (1 + x / polowa);
+/** Obietnice, na które rządzący mieli już półtora roku i nic z nich nie wyszło. */
+const zalegleObietnice = (s: StanGry, p: Partia): number => (s.rzad.udzial[p.id] ? p.obietnice.filter((o) => s.tydzien - o.tydzien > 78 && !s.rzad.programy.some((x) => x.id === o.program)).length : 0);
+/** Ile tygodni partia rządzi bez dłuższej przerwy. Zapisy sprzed 1.5 zakładają, że kto rządził na starcie i rządzi dziś, nie miał przerwy. */
+function staz(w: Swiat, s: StanGry, id: string): number {
+  const x = (s.przeplywy.wladza ??= {});
+  if (x[id] === undefined) x[id] = s.rzad.udzial[id] ? (w.t.kraj.rzad[id] ? s.tydzien + Math.round((Date.parse(w.t.kraj.start) - Date.parse(w.t.kraj.ustroj.poczatek)) / 604_800_000) : s.tydzien - s.rzad.od) : 0;
+  return x[id]!;
+}
+/** Tygodniowe zużycie z samego rządzenia: rośnie z każdym rokiem u władzy. Dobra ocena rządu je spowalnia, ale nigdy nie zatrzymuje. */
+const cenaWladzy = (w: Swiat, s: StanGry, id: string): number => (s.rzad.udzial[id] ?? 0) * w.t.parametry.zuzycieWladzy * (0.6 + staz(w, s, id) / 260) * ogranicz(1 - s.nastroje.ocenaRzadu / 45, 0.6, 1.8);
+
+/**
+ * Zużyte zaufanie ma dwie warstwy. Świeża rysa goi się w kilka miesięcy, ale jej część zostaje jako trwały uraz, który mija latami, a u władzy prawie wcale.
+ * Lata rządzenia i niespełnione obietnice dokładają od razu do trwałej warstwy, więc długie rządy dochodzą do progu, choć żaden pojedynczy tydzień tego nie zapowiada.
+ */
 function zuzyjZaufanie(w: Swiat, s: StanGry, partie: readonly Partia[]): void {
   const [x, par] = [s.przeplywy, w.t.parametry];
+  const [uraz, powody] = [(x.uraz ??= {}), (x.powody ??= {})];
   for (const p of partie) {
-    const bylo = x.zuzycie[p.id] ?? 0;
+    const udzial = s.rzad.udzial[p.id] ?? 0;
+    const dlugo = staz(w, s, p.id);
+    if (uraz[p.id] === undefined) {
+      uraz[p.id] = Math.min(38, 0.7 * dlugo * udzial * par.zuzycieWladzy * (0.6 + dlugo / 520));
+      x.zuzycie[p.id] = Math.max(x.zuzycie[p.id] ?? 0, uraz[p.id]!);
+      if (uraz[p.id]) powody[p.id] = { wladza: uraz[p.id]! };
+    }
+    x.wladza![p.id] = udzial ? dlugo + 1 : Math.max(0, dlugo - 2);
+    const bylo = Math.max(x.zuzycie[p.id] ?? 0, uraz[p.id]!);
     // Pojedyncza wpadka to drobiazg; seria waży więcej niż suma jej części
-    const wpadki = Math.max(0, (x.wpadki[p.id] ?? 0) - PROG_WPADEK);
-    const rzad = (s.rzad.udzial[p.id] ?? 0) * Math.max(0, -s.nastroje.ocenaRzadu - 6) * par.zuzycieRzadu;
-    const zapasc = s.boomy.some((b) => b.partia === p.id && b.znak < 0 && s.tydzien < b.szczyt) ? 0.8 : 0;
-    const spory = p.frakcje.some((f) => f.zadowolenie < 25 && f.sila > 0.15) ? 0.35 : 0;
-    x.zuzycie[p.id] = ogranicz(bylo * par.zaufaniePamiec + par.zuzycieWpadki * wpadki * (1 + bylo / 60) + rzad + zapasc + spory, 0, 100);
+    const skad: Record<PowodZuzycia, number> = {
+      wladza: cenaWladzy(w, s, p.id),
+      obietnice: 0.02 * zalegleObietnice(s, p),
+      wpadki: par.zuzycieWpadki * Math.max(0, (x.wpadki[p.id] ?? 0) - PROG_WPADEK) * (1 + bylo / 60),
+      // Druga fatalna decyzja gniewa mniej niż pierwsza: bez tego każdy słaby rząd kończył na stu
+      rzad: udzial * par.zuzycieRzadu * nasycone(Math.max(0, -s.nastroje.ocenaRzadu - 6), 12),
+      zapasc: s.boomy.some((b) => b.partia === p.id && b.znak < 0 && s.tydzien < b.szczyt) ? 0.8 : 0,
+      spory: p.frakcje.some((f) => f.zadowolenie < 25 && f.sila > 0.15) ? 0.35 : 0,
+    };
+    const swieze = bylo - uraz[p.id]!;
+    const zagojone = swieze * (1 - par.zaufaniePamiec);
+    uraz[p.id] = ogranicz(uraz[p.id]! * (udzial ? 0.9985 : par.urazPamiec) + par.urazUdzial * zagojone + skad.wladza + skad.obietnice, 0, 100);
+    x.zuzycie[p.id] = ogranicz(uraz[p.id]! + swieze - zagojone + skad.wpadki + skad.rzad + skad.zapasc + skad.spory, 0, 100);
+    const pow = (powody[p.id] ??= {});
+    for (const k of Object.keys(skad) as PowodZuzycia[]) { const v = (pow[k] ?? 0) * 0.992 + skad[k]; if (v > 0.05) pow[k] = v; else delete pow[k]; }
     const lider = `${p.lider.imie} ${p.lider.nazwisko}`;
-    if (x.liderzy[p.id] !== undefined && x.liderzy[p.id] !== lider) x.zuzycie[p.id]! *= 0.6; // nowa twarz to nowy kredyt
+    if (x.liderzy[p.id] !== undefined && x.liderzy[p.id] !== lider) odbuduj(s, p.id, 0.78); // nowa twarz to nowy kredyt
     x.liderzy[p.id] = lider;
   }
   x.wpadki = {};
+}
+/** Partia odzyskuje część zaufania, także tej utraconej dawno. */
+export function odbuduj(s: StanGry, id: string, zostaje: number): void {
+  const x = s.przeplywy;
+  x.zuzycie[id] = (x.zuzycie[id] ?? 0) * zostaje;
+  if (x.uraz?.[id]) x.uraz[id] = Math.min(x.zuzycie[id]!, x.uraz[id]! * zostaje);
 }
 
 /**
@@ -106,13 +154,14 @@ export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => v
   // Odpływ po utracie zaufania
   for (const p of partie) {
     const z = x.zuzycie[p.id]!;
-    if (z > PROG_ODPLYWU) {
-      const ile = chwiejni(p.id) * par.odplywSila * Math.min(1.2, 0.25 + (z - PROG_ODPLYWU) / 30);
+    // Raz rozpoczęty kryzys trwa: wyborcy odchodzą, dopóki partia naprawdę nie odbuduje zaufania
+    if (z > PROG_ODPLYWU || x.odplywy[p.id]) {
+      const ile = chwiejni(p.id) * par.odplywSila * Math.min(1.2, 0.2 + Math.max(0, z - KONIEC_KRYZYSU) / 45);
       dodaj(p.id, -ile);
       x.wahajacy[p.id] = (x.wahajacy[p.id] ?? 0) + ile;
       przelej(x, p.id, NIEZDECYDOWANI, ile);
     }
-    ogloszOdplyw(s, p, z, 100 * u.get(p.id)!, sprawa);
+    ogloszOdplyw(w, s, p, z, 100 * u.get(p.id)!, sprawa);
   }
   // Rywalizacja w obozie: przewaga jakości przyciąga cudzych wyborców bez pośrednictwa
   for (const a of partie) {
@@ -162,8 +211,10 @@ export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => v
     const pusto = p.nowa ? Math.min(0.2, par.potencjalTempo * Math.max(0, Math.log(potencjal(w, s, p.id, q.get(p.id)).ile / u.get(p.id)!))) : 0;
     // Kto głosował na partię przez kilka dobrych miesięcy, ten częściowo przy niej zostaje; zła passa utrwala się w pełni dopiero wtedy, gdy partia sama zapracowała na nieufność
     const passa = skutekRozpedu(w, s, p.id, u.get(p.id)!);
+    // Im szerszy namiot, tym trudniej go utrzymać: ponad jedną trzecią wyborców trzyma razem coraz mniej
+    const namiot = -par.szerokiNamiot * Math.max(0, u.get(p.id)! - 0.33);
     const utrwalone = par.rozpedUtrwalanie * passa * (passa > 0 ? s.rozped[p.id]?.trwalosc ?? 1 : 0.25 + 0.75 * Math.min(1, x.zuzycie[p.id]! / PROG_ODPLYWU));
-    x.stale[p.id] = ogranicz(((x.stale[p.id] ?? 0) * par.przeplywyPamiec) + ogranicz(d, -0.025, 0.09) + powrot + pusto + utrwalone, -klamra, klamra);
+    x.stale[p.id] = ogranicz(((x.stale[p.id] ?? 0) * par.przeplywyPamiec) + ogranicz(d, -0.025, 0.09) + powrot + pusto + utrwalone + namiot, -klamra, klamra);
   }
   // Co jeden zyskał, inny stracił: bez tego wspólny poziom rósłby latami i każda nowa partia startowałaby z coraz większą stratą
   const poziom = partie.reduce((a, p) => a + u.get(p.id)! * x.stale[p.id]!, 0) / calosc;
@@ -191,7 +242,7 @@ export function pozyskajNiezdecydowanych(w: Swiat, s: StanGry, id: string, czesc
   przelej(x, NIEZDECYDOWANI, id, ile);
 }
 
-function ogloszOdplyw(s: StanGry, p: Partia, z: number, procent: number, sprawa: (x: Sprawa) => void): void {
+function ogloszOdplyw(w: Swiat, s: StanGry, p: Partia, z: number, procent: number, sprawa: (x: Sprawa) => void): void {
   const o = s.przeplywy.odplywy;
   const trwa = o[p.id];
   if (!trwa && z > PROG_ODPLYWU + 2) {
@@ -199,13 +250,24 @@ function ogloszOdplyw(s: StanGry, p: Partia, z: number, procent: number, sprawa:
     if (procent >= 4) zapisz(s, 'partie', `${p.nazwa} traci zaufanie własnych wyborców. Coraz więcej z nich mówi ankieterom: „nie wiem”.`, p.id, true);
     if (p.id === s.gracz) sprawa(kartaOdplywu(s, p));
     else zareaguj(s, p.id, (['rozliczenie', 'otwarcie', 'zaprzeczaj'] as const)[strumien(s.ziarno, `odplyw/${s.tydzien}/${p.id}`).calkowita(3)]!);
-  } else if (trwa && z < PROG_ODPLYWU - 15) {
+  } else if (trwa && z < KONIEC_KRYZYSU && s.tydzien - trwa.od >= KRYZYS_NAJKROCEJ) {
     delete o[p.id];
     if (trwa.zPoparcia >= 4) zapisz(s, 'partie', `${p.nazwa} zatrzymuje odpływ wyborców. Przed kryzysem ${proc(trwa.zPoparcia)}, dziś ${proc(procent)}.`, p.id, p.id === s.gracz);
   } else if (trwa && !trwa.polowa && procent < 0.5 * trwa.zPoparcia && trwa.zPoparcia >= 10) {
     trwa.polowa = true;
     zapisz(s, 'partie', `Upadek giganta: ${p.nazwa} straciła ponad połowę wyborców. Było ${proc(trwa.zPoparcia)}, jest ${proc(procent)}.`, p.id, true);
   }
+  if (!o[p.id]) return;
+  // Kryzys widać też w środku: ludzie odchodzą, koła pustoszeją, skrzydła obwiniają się nawzajem
+  for (const v of Object.keys(p.struktury)) p.struktury[v]! *= 0.9985;
+  p.czlonkowie = Math.max(100, Math.round(p.czlonkowie * 0.9975));
+  for (const f of p.frakcje) f.zadowolenie = ogranicz(f.zadowolenie - 0.15, 0, 100);
+  const trwaJuz = s.tydzien - o[p.id]!.od;
+  if (!trwaJuz || trwaJuz % NOWA_PROBA) return;
+  if (p.id === s.gracz) { sprawa(kartaOdplywu(s, p)); return; }
+  const los = strumien(s.ziarno, `kryzys-zaufania/${s.tydzien}/${p.id}`);
+  if (los.ulamek() < 0.45 && procent < 0.85 * o[p.id]!.zPoparcia) zmianaLidera(w, s, p, 'Po miesiącach spadków partia zmienia przywództwo.');
+  else zareaguj(s, p.id, (['rozliczenie', 'otwarcie', 'zaprzeczaj'] as const)[los.calkowita(3)]!);
 }
 const proc = (x: number): string => `${x.toLocaleString('pl-PL', { maximumFractionDigits: 1 })}%`;
 const kartaOdplywu = (s: StanGry, p: Partia): Sprawa => ({
@@ -219,15 +281,14 @@ const kartaOdplywu = (s: StanGry, p: Partia): Sprawa => ({
 });
 function zareaguj(s: StanGry, id: string, co: string): string {
   const p = partia(s, id);
-  const x = s.przeplywy.zuzycie;
   switch (co) {
     case 'rozliczenie':
       for (const v of Object.keys(p.struktury)) p.struktury[v]! *= 0.92;
-      x[id] = (x[id] ?? 0) * 0.68; zmienOcene(s, id, 'lider', -3); zmienOcene(s, id, 'wiarygodnosc', 3);
+      odbuduj(s, id, 0.72); zmienOcene(s, id, 'lider', -3); zmienOcene(s, id, 'wiarygodnosc', 3);
       return 'Kilka znanych nazwisk znika z list. Boli, ale wyborcy to zauważyli.';
     case 'otwarcie': {
       const zl = Math.min(1_500_000, Math.max(0, Math.round(p.kasa * 0.5)));
-      p.kasa -= zl; x[id] = (x[id] ?? 0) * (1 - 0.32 * Math.sqrt(zl / 1_500_000));
+      p.kasa -= zl; odbuduj(s, id, 1 - 0.24 * Math.sqrt(zl / 1_500_000));
       return zl > 600_000 ? 'Światła, nowe hasło i kilka świeżych twarzy. Partia dostaje drugą szansę.' : 'Nowe logo na starym banerze. Mało kto uwierzył.';
     }
     default: zmienOcene(s, id, 'lider', 1); dodajZuzycie(s, id, 5); return 'Twardy elektorat bije brawo. Pozostali słyszą, że nic się nie stało.';
@@ -284,7 +345,10 @@ export function widokPrzeplywow(w: Swiat, s: StanGry) {
     /** Suma z ostatnich mniej więcej dwóch kwartałów, w punktach. */
     strumienie: Object.entries(x.strumienie).map(([k, v]) => { const [skad, dokad] = k.split('>') as [string, string]; return { skad, dokad, ile: pkt(v) }; })
       .filter((y) => y.ile >= 0.2 && [y.skad, y.dokad].every((id) => id === NIEZDECYDOWANI || jest.has(id))).sort((a, b) => b.ile - a.ile).slice(0, 14),
-    zuzycie: Object.fromEntries([...jest].map((id) => [id, Math.round(x.zuzycie[id] ?? 0)])), prog: PROG_ODPLYWU,
+    zuzycie: Object.fromEntries([...jest].map((id) => [id, Math.round(x.zuzycie[id] ?? 0)])), prog: PROG_ODPLYWU, koniecKryzysu: KONIEC_KRYZYSU,
+    uraz: Object.fromEntries([...jest].map((id) => [id, Math.round(x.uraz?.[id] ?? 0)])),
+    /** Skąd wzięło się zużycie, jako część całości w procentach. */
+    powody: Object.fromEntries([...jest].map((id) => { const l = Object.entries(x.powody?.[id] ?? {}) as [PowodZuzycia, number][]; const r = l.reduce((a, [, v]) => a + v, 0); return [id, l.map(([co, v]) => ({ co: co === 'wpadki' ? 'afery' as const : co, ile: Math.round((100 * v) / r) })).filter((y) => y.ile >= 5).sort((a, b) => b.ile - a.ile)]; })),
     odplyw: Object.fromEntries(Object.entries(x.odplywy).filter(([id]) => jest.has(id)).map(([id, o]) => [id, { od: o.od, zPoparcia: Math.round(10 * o.zPoparcia) / 10 }])),
     pokolenia: w.t.model.osie.map((os, o) => ({ os, zmiana: Math.round((100 * (s.spoleczenstwo.trwale ?? []).reduce((a, t) => a + t[o]!, 0)) / w.t.model.typy.length) / 100 })),
   };

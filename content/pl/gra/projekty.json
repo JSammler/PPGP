@@ -1,0 +1,190 @@
+[
+ {
+  "id": "tramwaj",
+  "nazwa": "Nowa linia tramwajowa",
+  "opis": "Osiem kilometrów torów i dwa lata objazdów.",
+  "rodzaje": [
+   "miasto"
+  ],
+  "dlug": 7,
+  "tygodni": 96,
+  "ryzyko": 0.5,
+  "problem": "transport",
+  "efekt": -1.6,
+  "ocena": 9,
+  "gotowe": "Pierwszy tramwaj odjechał o czasie. Drugi też."
+ },
+ {
+  "id": "mieszkania",
+  "nazwa": "Miejskie mieszkania na wynajem",
+  "opis": "Czterysta mieszkań z czynszem, na który stać nauczyciela.",
+  "rodzaje": [
+   "miasto"
+  ],
+  "dlug": 6,
+  "tygodni": 80,
+  "ryzyko": 0.4,
+  "problem": "mieszkania",
+  "efekt": -1.6,
+  "ocena": 9,
+  "gotowe": "Czterysta rodzin odebrało klucze."
+ },
+ {
+  "id": "szpital",
+  "nazwa": "Nowy blok szpitala",
+  "opis": "Sale operacyjne, porodówka i parking, na którym da się zaparkować.",
+  "rodzaje": [
+   "region",
+   "miasto",
+   "powiat"
+  ],
+  "dlug": 8,
+  "tygodni": 104,
+  "ryzyko": 0.55,
+  "problem": "zdrowie",
+  "efekt": -1.8,
+  "ocena": 10,
+  "gotowe": "Pierwszy pacjent przyjęty. Parking już pełny."
+ },
+ {
+  "id": "obwodnica",
+  "nazwa": "Obwodnica",
+  "opis": "Tiry znikną spod okien. Najpierw jednak się pojawią.",
+  "rodzaje": [
+   "miasto",
+   "powiat"
+  ],
+  "dlug": 6,
+  "tygodni": 84,
+  "ryzyko": 0.5,
+  "problem": "transport",
+  "efekt": -1.3,
+  "ocena": 8,
+  "gotowe": "Tiry jadą bokiem. W centrum słychać ptaki."
+ },
+ {
+  "id": "przedszkola",
+  "nazwa": "Miejsce w przedszkolu dla każdego",
+  "opis": "Sześć nowych budynków i dopłaty dla opiekunek.",
+  "rodzaje": [
+   "miasto",
+   "powiat"
+  ],
+  "dlug": 4,
+  "tygodni": 52,
+  "ryzyko": 0.25,
+  "problem": "demografia",
+  "efekt": -0.9,
+  "ocena": 7,
+  "gotowe": "Lista rezerwowa jest pusta po raz pierwszy od dekad."
+ },
+ {
+  "id": "park",
+  "nazwa": "Park zamiast parkingu",
+  "opis": "Dwa hektary zieleni w środku miasta. Kierowcy zbierają podpisy.",
+  "rodzaje": [
+   "miasto"
+  ],
+  "dlug": 2.5,
+  "tygodni": 40,
+  "ryzyko": 0.35,
+  "problem": "srodowisko",
+  "efekt": -0.9,
+  "ocena": 6,
+  "gotowe": "Na trawie leżą także ci, którzy zbierali podpisy."
+ },
+ {
+  "id": "kolej",
+  "nazwa": "Kolej do miasteczek",
+  "opis": "Pociąg wraca tam, gdzie ostatni odjechał dwadzieścia lat temu.",
+  "rodzaje": [
+   "region"
+  ],
+  "dlug": 7,
+  "tygodni": 90,
+  "ryzyko": 0.5,
+  "problem": "transport",
+  "efekt": -1.9,
+  "ocena": 9,
+  "gotowe": "Na peronie orkiestra i pół miasteczka."
+ },
+ {
+  "id": "technologie",
+  "nazwa": "Centrum technologii",
+  "opis": "Uczelnia, firmy i jeden robot do parzenia kawy.",
+  "rodzaje": [
+   "region",
+   "miasto"
+  ],
+  "dlug": 5,
+  "tygodni": 72,
+  "ryzyko": 0.45,
+  "problem": "technologia",
+  "efekt": -1.6,
+  "ocena": 7,
+  "gotowe": "Pierwszych trzydzieści firm już się wprowadziło."
+ },
+ {
+  "id": "cieplo",
+  "nazwa": "Ciepło bez węgla",
+  "opis": "Nowa ciepłownia i czyste niebo zimą.",
+  "rodzaje": [
+   "miasto",
+   "powiat"
+  ],
+  "dlug": 5.5,
+  "tygodni": 70,
+  "ryzyko": 0.4,
+  "problem": "energia",
+  "efekt": -1.4,
+  "ocena": 7,
+  "gotowe": "Pierwsza zima bez smogu. Widać góry, o których wszyscy zapomnieli."
+ },
+ {
+  "id": "hala",
+  "nazwa": "Hala widowiskowa",
+  "opis": "Mecze, koncerty i spór o nazwę.",
+  "rodzaje": [
+   "miasto"
+  ],
+  "dlug": 5,
+  "tygodni": 64,
+  "ryzyko": 0.6,
+  "problem": "edukacja",
+  "efekt": -0.2,
+  "ocena": 8,
+  "gotowe": "Otwarcie z gwiazdą, której nikt poniżej czterdziestki nie zna."
+ },
+ {
+  "id": "waly",
+  "nazwa": "Wały i zbiornik",
+  "opis": "Nikt ich nie zauważy, dopóki nie spadnie deszcz.",
+  "rodzaje": [
+   "region",
+   "powiat"
+  ],
+  "dlug": 4,
+  "tygodni": 60,
+  "ryzyko": 0.35,
+  "problem": "srodowisko",
+  "efekt": -1.3,
+  "ocena": 5,
+  "gotowe": "Pierwsza ulewa przeszła bokiem. Zbiornik zrobił swoje."
+ },
+ {
+  "id": "szkola-zawodow",
+  "nazwa": "Szkoła zawodów",
+  "opis": "Warsztaty, spawarki i praca od razu po egzaminie.",
+  "rodzaje": [
+   "powiat",
+   "region"
+  ],
+  "dlug": 3,
+  "tygodni": 48,
+  "ryzyko": 0.25,
+  "problem": "praca",
+  "efekt": -1.0,
+  "ocena": 6,
+  "gotowe": "Pracodawcy przyszli na rozdanie świadectw z umowami."
+ }
+]

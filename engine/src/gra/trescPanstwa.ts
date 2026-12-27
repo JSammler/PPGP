@@ -30,6 +30,18 @@ export const TrescKryzysow = z.strictObject({
     etapy: z.array(z.strictObject({ nazwa: T, tygodni: N, opis: T, opcje: z.array(z.strictObject({ id: T, tekst: T, opis: T, opanowanie: N, skutki: Skutki })).length(3) })).min(2),
   })).min(1),
 });
+export const WarunekTresci = z.strictObject({ pole: T, op: z.enum(['=', '>=', '<=']), wartosc: z.union([N, T]) });
+/** Nieprzewidziane zdarzenia: trwają kilka tygodni i działają co tydzień. `opcje` ma ten, kogo dotyczą; `postawy` ma reszta. Skutki dotyczą zawsze tego, kto decyduje. */
+export const TrescWstrzasow = z.strictObject({
+  postawy: z.record(T, z.array(z.strictObject({ id: T, tekst: T, opis: T, udany: T, nieudany: T, szansa: N, skutki: Skutki, porazka: Skutki, /** Zmiana rozpędu tego, kogo dotyczy zdarzenie. */ cel: N, relacja: N })).length(3)),
+  lista: z.array(z.strictObject({
+    id: T, obszar: z.enum(['partia', 'rzad', 'izba', 'zagranica', 'samorzad', 'unia']), nazwa: T, tekst: T, waga: N, tygodnie: z.tuple([N, N]), warunki: z.array(WarunekTresci), start: Skutki, tydzien: Skutki, koniec: z.strictObject({ opis: T, skutki: Skutki }),
+    opcje: z.array(z.strictObject({ id: T, tekst: T, opis: T, wynik: T, /** O ile tygodni krócej to potrwa. */ skraca: N, skutki: Skutki })).length(3),
+  })).min(20),
+});
+/** Duża inwestycja miasta, powiatu albo regionu. `dlug`: koszt w procentach rocznych dochodów. */
+export const WzorProjektu = z.strictObject({ id: T, nazwa: T, opis: T, rodzaje: z.array(z.enum(['region', 'powiat', 'miasto'])).min(1), dlug: N, tygodni: N, ryzyko: N, problem: T, efekt: N, ocena: N, gotowe: T });
+export const ZadanieDelegacji = z.strictObject({ id: z.enum(['pieniadze', 'wizerunek', 'kontrola', 'sojusze']), nazwa: T, opis: T, raport: z.array(T).min(3) });
 export const TrescDyplomacji = z.strictObject({
   placowki: z.array(z.strictObject({ id: T, nazwa: T, d: T, w: T, z: T, stolica: T, ranga: N, /** `null`: stosunki z państwem Unii prowadzi moduł unijny. */ relacje: N.nullable(), organizacja: z.boolean() })).min(1),
   obsadzone: N, sasiedzi: z.array(T), zrodlo: T,

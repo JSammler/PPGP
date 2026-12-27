@@ -146,3 +146,13 @@
 | 142 | 2026-12-26 | Zwykłe wydarzenie nie wraca do tego samego adresata przez 4 lata, a potem wraca rzadziej niż nowe | W trzecim roku wydarzenia się powtarzały |
 | 143 | 2026-12-26 | Zapis w wersji 11. Zapisy 8-10 działają; w zapisach z 1.3 utrwalona strata nowej partii jest zdejmowana jednorazowo. Zapis można pobrać do pliku i wczytać z pliku | Gracz chce kontynuować grę z 1.3 |
 | 144 | 2026-12-26 | Wyjaśnienie zmiany poparcia liczy się raz na turę, nie co tydzień | To był najdroższy rachunek w turze (ponad jedna trzecia czasu) |
+| 145 | 2026-12-27 | Zużyte zaufanie ma dwie warstwy: świeżą, która goi się w miesiące, i trwałą, która mija latami. Kryzys zaczyna się od 50, trwa co najmniej 40 tygodni i kończy się poniżej 32 | W grze gracza partie nie przekraczały progu albo tylko na moment (pomiar: zużycie 1-6) |
+| 146 | 2026-12-27 | Lata u władzy, zaległe obietnice i słabe oceny rządu zużywają zaufanie. Wpływ złych ocen rządu się nasyca | Jedna partia utrzymywała 45-65% przez dwie kadencje. Bez nasycenia każdy rząd kończył na 100 |
+| 147 | 2026-12-27 | Partia ponad 33% powoli traci spójność, zapas ponad 20 mln zł częściowo przejada aparat, a komputer myli się częściej, gdy długo rządzi, ma duże poparcie albo zmęczonego lidera | Stabilność finansowa i bezbłędne decyzje robiły z lidera sondaży partię nie do ruszenia |
+| 148 | 2026-12-27 | Wstrząsy: 50 nieprzewidzianych zdarzeń w partiach, rządzie, izbie, samorządach, Unii i za granicą. Trwają tygodniami, najwyżej cztery naraz, siła skutków 0,65 | Gra była przewidywalna. Przy pełnej sile rządy upadały za często |
+| 149 | 2026-12-27 | Duże inwestycje samorządowe. Zasługę za otwarcie ma ten, kto wtedy rządzi. Partia bez władzy może budowę poprzeć albo krytykować | Samorząd był zbędny, zwłaszcza dla małej partii |
+| 150 | 2026-12-27 | Delegacja europosłów ma jedno stałe zadanie i zdaje raporty. Dotacje trafiają na budowy partii | Unia była zbędna. Powiązanie z samorządem daje jej skutek w kraju |
+| 151 | 2026-12-27 | Briefingi, wyłączności i sprostowania robi rzecznik, u wszystkich partii. Gracz wybiera linię; rozgłos zależy od wielkości partii | Prośba gracza. Przy równym rozgłosie scena rozpadała się na małe partie |
+| 152 | 2026-12-27 | Stały tydzień lidera z sześciu bloków, forma lidera i cel kwartału. Dni zostają na zlecenia ręczne | Przy turze „od posiedzenia do posiedzenia” rozdzielanie dni co turę było nużące |
+| 153 | 2026-12-27 | Partie, które zniknęły, są w Kronice, a nie na ekranie Partie | Prośba gracza |
+| 154 | 2026-12-27 | Wersja zapisu zostaje 11. Nowe pola są opcjonalne i zakładane w pierwszym tygodniu | Zapisy z 1.0-1.4 mają działać |

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Kropka, uzyjGry, uzyjPartii, Zakladki } from '../czesci.tsx';
+import { ArchiwumPartii } from './ArchiwumPartii.tsx';
 import { Bilans } from './Bilans.tsx';
 import { MinioneKryzysy } from './Kryzys.tsx';
 import { dataDluga } from '../format.ts';
@@ -12,7 +13,8 @@ export function Kronika() {
   const [z, ustawZ] = useState('wpisy');
   const l = v.kronika.filter((k) => !f || (f === 'wazne' ? k.wazne : k.rodzaj === f)).reverse();
   const dni = [...new Set(l.map((k) => k.data))];
-  const zakladki = <Zakladki lista={[['wpisy', 'Dzień po dniu'], ['bilans', 'Bilans kadencji']]} wybrana={z} wybierz={ustawZ} />;
+  const zakladki = <Zakladki lista={[['wpisy', 'Dzień po dniu'], ['bilans', 'Bilans kadencji'], ['partie', `Dawne partie (${v.archiwumPartii.length})`]]} wybrana={z} wybierz={ustawZ} />;
+  if (z === 'partie') return <><h1>Kronika</h1>{zakladki}<ArchiwumPartii /></>;
   if (z === 'bilans') return <><h1>Kronika</h1>{zakladki}<Bilans /><MinioneKryzysy /></>;
   return <><h1>Kronika</h1>{zakladki}<div className="filtry" role="group" aria-label="Filtr">{RODZAJE.map(([id, n]) => <button type="button" key={id} aria-pressed={f === id} onClick={() => ustaw(id)}>{n}</button>)}</div>
     {!l.length && <p className="drobne">Brak wpisów tego rodzaju.</p>}

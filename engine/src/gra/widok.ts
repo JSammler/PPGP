@@ -1,4 +1,6 @@
 /** To, co widzi gracz: sondaże, dane publiczne i sprawy własnej partii. Prawdziwego poparcia tu nie ma i nie wolno go dodać. */
+import { widokWstrzasow } from './wstrzasy.ts';
+import { widokGrafiku } from './grafik.ts';
 import { doGlosowaniaUE, wzorAktu } from './unia.ts';
 import { mapaZSondazy, prognozuj } from '../prognoza.ts';
 import { dodajDni } from '../kalendarz.ts';
@@ -157,9 +159,17 @@ export function widok(w: Swiat, s: StanGry) {
     oferty: s.oferty.map((o) => ({ ...o, doListy: naLiscieZ(s, o.arena), tygodni: o.termin - s.tydzien, arenaNazwa: NAZWY_AREN[o.arena], prog: progiAreny(w, s, o.arena) })), porozumienia: s.porozumienia.parlament, wieczory: s.wieczory,
     /** Wybory, które już są w kalendarzu, najbliższe pierwsze. */
     najblizsze: [{ rodzaj: 'parlament' as const, data: s.wybory.wynik ? null : s.wybory.data }, ...(['glowa', 'samorzad', 'unia'] as const).map((rodzaj) => ({ rodzaj, data: dataKampanii(s, rodzaj) }))].flatMap((x) => (x.data && x.data > s.data ? [{ rodzaj: x.rodzaj, data: x.data, nazwa: NAZWY_WYBOROW[x.rodzaj], dni: dniMiedzy(s.data, x.data), druga: x.rodzaj === 'glowa' ? !!s.glowa.wybory?.druga : x.rodzaj === 'samorzad' && !s.samorzad.data }] : [])).sort((a, b) => a.dni - b.dni),
-    rozped: widokRozpedu(w, s), przeplywy: widokPrzeplywow(w, s), wiadomosci: s.wiadomosci, redakcje: widokMediow(w, s), slady: s.slady.slice(-25).reverse(),
+    rozped: widokRozpedu(w, s), przeplywy: widokPrzeplywow(w, s), wiadomosci: s.wiadomosci, redakcje: widokMediow(w, s), wstrzasy: widokWstrzasow(w, s), grafik: widokGrafiku(w, s), archiwumPartii: widokArchiwum(s), slady: s.slady.slice(-25).reverse(),
     media: s.media, kronika: s.kronika.slice(-450),
   };
+}
+/** Partie, które zniknęły w trakcie gry: kiedy, dlaczego i jak wysoko zaszły. */
+function widokArchiwum(s: StanGry) {
+  return s.partie.filter((p) => p.wycofana !== undefined).map((p) => {
+    const l = s.historia.filter((h) => h.sondaze[p.id] !== undefined);
+    const szczyt = l.reduce((a, h) => (h.sondaze[p.id]! > a.ile ? { ile: h.sondaze[p.id]!, data: h.data } : a), { ile: 0, data: s.data });
+    return { id: p.id, powod: p.wycofana!, od: l[0]?.data ?? null, do: l.at(-1)?.data ?? null, szczyt: zaokr(100 * szczyt.ile), dataSzczytu: szczyt.data, wpisy: s.kronika.filter((k) => k.partia === p.id && k.wazne).slice(-6).reverse().map((k) => ({ data: k.data, tekst: k.tekst })) };
+  }).sort((a, b) => ((a.do ?? '') < (b.do ?? '') ? 1 : -1));
 }
 export type Widok = ReturnType<typeof widok>;
 

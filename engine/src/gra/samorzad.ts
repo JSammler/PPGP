@@ -538,10 +538,12 @@ function dylematy(w: Swiat, s: StanGry, dodaj: Dodaj): void {
   const x = s.samorzad;
   // Reszta kraju radzi sobie bez gracza; jej losy mieszczą się w miesięcznych zmianach ocen
   x.opieka = x.opieka.filter((id) => maWplyw(s, id));
-  if (!x.opieka.length || s.sprawy.length >= 4 || s.sprawy.some((y) => y.typ === 'lokalna') || s.tydzien - (s.ostatnieWydarzenia['samorzad/dylemat'] ?? -9) < 9 - 2 * x.opieka.length) return;
+  // Bez opieki sprawy też trafiają do gracza, tylko rzadziej: z miast, w których rządzi albo współrządzi jego partia
+  const skad = x.opieka.length ? x.opieka : Object.keys(x.jednostki).filter((id) => maWplyw(s, id) && opisJednostki(w, id).rodzaj !== 'powiat');
+  if (!skad.length || s.sprawy.length >= 4 || s.sprawy.some((y) => y.typ === 'lokalna') || s.tydzien - (s.ostatnieWydarzenia['samorzad/dylemat'] ?? -9) < (x.opieka.length ? 9 - 2 * x.opieka.length : 14)) return;
   const los = strumien(s.ziarno, `dylemat/${s.tydzien}`);
   if (los.ulamek() > 0.6) return;
-  const id = x.opieka[los.calkowita(x.opieka.length)]!;
+  const id = skad[los.calkowita(skad.length)]!;
   const lista = w.t.samorzad.dylematy.filter((d) => pasuje(w, s, d, id) && s.tydzien - (s.ostatnieWydarzenia[`dylemat/${d.id}`] ?? -999) > 70);
   const d = lista[los.calkowita(Math.max(1, lista.length))];
   if (!d) return;

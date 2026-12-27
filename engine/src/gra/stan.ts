@@ -291,6 +291,7 @@ export interface Przeplywy {
   /** 0-100, utracone zaufanie. */ zuzycie: Record<string, number>; /** Suma złych ocen z bieżącego tygodnia. */ wpadki: Record<string, number>; stale: Record<string, number>;
   /** Niezdecydowani według partii, z której odeszli. */ wahajacy: Record<string, number>; /** Niezdecydowani bez dawnej partii. */ tlo: number;
   /** „skąd>dokąd”, wygasająca suma. */ strumienie: Record<string, number>; liderzy: Record<string, string>;
+  /** Trwała część zużycia: mija latami. */ uraz?: Record<string, number>; /** Tygodnie u władzy bez dłuższej przerwy. */ wladza?: Record<string, number>; /** Z czego bierze się zużycie, wygasająca suma. */ powody?: Record<string, Partial<Record<string, number>>>;
   odplywy: Record<string, { od: number; zPoparcia: number; polowa?: boolean }>; /** Najwyższy próg, który nowa partia już przekroczyła. */ szczyty: Record<string, number>; /** Kto ostatnio prowadził w sondażach. */ pierwsza?: string;
 }
 /** Passa partii. `impet` od -100 do 100 szybko gaśnie; `baza` to elektorat, który został po dawnych passach (logarytm szans). */
@@ -302,7 +303,26 @@ export interface ZmianaSladu { co: string; ile: number; jedn: string; /** 0: ani
 export interface SladDecyzji { tydzien: number; data: string; co: string; opis: string; zmiany: ZmianaSladu[]; sondaz: number }
 /** Wiadomość z prawdziwego zdarzenia w grze i to, jak pokazały ją redakcje. */
 export interface Wiadomosc { tekst: string; rodzaj: RodzajWpisu; partia?: string; ujecia: { medium: string; ton: -1 | 0 | 1; pasek: string; komentarz: string }[] }
+/** Nieprzewidziane zdarzenie w toku. `partia: null`: dotyczy całego kraju. */
+export interface Wstrzas { klucz: string; id: string; partia: string | null; miejsce?: string; od: number; do: number; data: string; /** Co zrobił ten, kogo to dotyczy. */ reakcja?: string }
+/** Duża inwestycja samorządowa. `kto`: partia, która ją zaczęła. */
+export interface Projekt { nr: number; wzor: string; miejsce: string; kto: string; od: number; data: string; postep: number; /** Ile tygodni opóźnienia już doszło. */ opoznienie: number; unia: boolean; stan: 'trwa' | 'gotowy' | 'przerwany'; koniec?: string; ryzyko: number; /** Partie bez władzy w tym miejscu, które publicznie poparły budowę albo ją krytykują. */ glosy?: Record<string, 'za' | 'przeciw'> }
+export type ZadanieUE = 'pieniadze' | 'wizerunek' | 'kontrola' | 'sojusze';
+export interface DelegacjaGry { zadanie: ZadanieUE; /** Zebrane na dotację, 0-100. */ dotacja: number; raport: { data: string; tekst: string }[]; dotacje: number }
+export type LiniaRzecznika = 'otwarta' | 'bojowa' | 'ostrozna';
+export interface WpisRzecznika { tydzien: number; data: string; co: 'briefing' | 'wylacznosc' | 'sprostowanie'; medium?: string; udane: boolean; opis: string }
+export type BlokCzasu = 'teren' | 'media' | 'izba' | 'partia' | 'gminy' | 'europa' | 'zbiorki' | 'odpoczynek';
+export type Grafik = Record<BlokCzasu, number>;
+export interface CelKwartalu { id: 'sondaze' | 'czlonkowie' | 'struktury' | 'kasa' | 'znajomosc' | 'jednosc'; od: number; do: number; start: number; cel: number }
 export interface StanGry {
+  /** Od wersji 1.5. Starsze zapisy nie mają tych pól: moduły zakładają je przy pierwszym tygodniu. */
+  wstrzasy?: { aktywne: Wstrzas[]; minione: (Wstrzas & { koniec: string })[] };
+  projekty?: { numer: number; lista: Projekt[] };
+  delegacje?: Record<string, DelegacjaGry>;
+  rzecznicy?: { linia: LiniaRzecznika; raport: WpisRzecznika[] };
+  /** Grafik lidera gracza i forma liderów wszystkich partii. */
+  grafik?: Grafik; forma?: Record<string, number>;
+  cele?: Record<string, CelKwartalu>; celeMinione?: { id: CelKwartalu['id']; data: string; udany: boolean }[];
   przeplywy: Przeplywy;
   /** redakcja -> partia -> stosunek od -100 do 100. */ relacjeMediow: Record<string, Record<string, number>>; wiadomosci: Wiadomosc[];
   rozped: Record<string, RozpedPartii>; boomy: Boom[]; boomyMinione: Boom[]; slady: SladDecyzji[];

@@ -28,7 +28,11 @@ import { dniDoInnych, tydzienKampanii } from './kampanie.ts';
 import { tydzienGlowy } from './glowa.ts';
 import { NAZWY_WYBOROW } from './wyniki.ts';
 import { ludnoscStartowa, przesunLudnosc } from './ludnosc.ts';
-import { tydzienMediow } from './media.ts';
+import { tydzienMediow, tydzienRzecznikow } from './media.ts';
+import { tydzienWstrzasow } from './wstrzasy.ts';
+import { tydzienProjektow } from './projekty.ts';
+import { tydzienDelegacji } from './delegacja.ts';
+import { tydzienCelow, tydzienGrafiku } from './grafik.ts';
 import { bledyNowejPartii, nazwiskaZajete, noweRuchy, relacjaStartowa, sztabTygodnia, tydzienPartii, utworzPartie, zDoswiadczeniem, type NowaPartiaDane } from './partieGry.ts';
 import { losujPolityka, obsadzIzbe, osoba, tydzienLudzi, uzupelnijZaplecze, zacznij } from './osoby.ts';
 import { powolajRzad, tydzienMarszalkow, tydzienRzadu, wybierzMarszalka } from './rzad.ts';
@@ -250,6 +254,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienSpolek(w, s, nowa);
   tydzienDyplomacji(w, s, nowa);
   tydzienSeniorow(w, s);
+  tydzienWstrzasow(w, s, nowa);
   // 3. Społeczeństwo, gospodarka, ludność, nowe ruchy
   const poziomy = Object.fromEntries(Object.entries(s.spoleczenstwo.problemy).map(([k, v]) => [k, v.poziom]));
   tydzienSpoleczenstwa(w, s);
@@ -257,7 +262,9 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   noweRuchy(w, s);
   tydzienSamorzadu(w, s, nowa);
   tydzienGwiazd(w, s, nowa);
+  tydzienProjektow(w, s, nowa);
   tydzienUnii(w, s, nowa);
+  tydzienDelegacji(w, s);
   tydzienInterakcji(w, s, nowa);
   tydzienFrakcji(w, s, nowa);
   posiedzeniaZarzadow(w, s, nowa);
@@ -275,6 +282,8 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
     // Zwykła praca kół w kampanii: podpisy zbierają się powoli także bez osobnej akcji
     if (faza(s) === 'kampania' && p.zarejestrowana && !s.wybory.komitety.length) dodajPodpisy(w, s, p, Math.round(podpisyZAkcji(w, p) * 0.3));
   }
+  tydzienGrafiku(w, s);
+  tydzienCelow(w, s, nowa);
   tydzienRozmow(w, s);
   tydzienBilansu(s);
   kalendarzWyborow(w, s);
@@ -284,6 +293,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienRozpedu(w, s, nowa);
   tydzienPrzeplywow(w, s, nowa);
   zmianaPokolen(w, s);
+  tydzienRzecznikow(w, s);
   tydzienMediow(w, s, poziomy);
   zapiszHistorie(w, s);
   // Zapis nie może rosnąć bez końca: stare badania i drobne wpisy nie są już potrzebne
