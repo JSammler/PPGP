@@ -8,13 +8,13 @@ export interface Stanowisko { glos: Glos | 'wolne'; wynik: number; powody: Powod
 export const glosZWyniku = (x: number): Glos => (x > 0.12 ? 'za' : x < -0.12 ? 'przeciw' : 'wstrzymuje');
 export const NAZWA_GLOSU = { za: 'za', przeciw: 'przeciw', wstrzymuje: 'wstrzymuje się', wolne: 'swoboda głosowania' } as const;
 
-/** Ile głosów „za” potrzeba, gdy znamy pozostałe. */
+/** Od ilu głosów „za” wniosek przechodzi przy tylu samych głosujących: każdy przekonany ubywa drugiej stronie, więc zwykła większość to ponad połowa oddanych bez wstrzymujących się. */
 export function potrzeba(x: Wiekszosc, za: number, przeciw: number, wstrzymalo: number, sklad: number): number {
   const glosujacy = za + przeciw + wstrzymalo;
   const [a, b] = x.czesc ?? [1, 2];
   switch (x.typ) {
-    case 'zwykla': return przeciw + 1;
-    case 'bezwzgledna': return przeciw + wstrzymalo + 1;
+    case 'zwykla': return Math.floor((za + przeciw) / 2) + 1;
+    case 'bezwzgledna': return Math.floor(glosujacy / 2) + 1;
     case 'kwalifikowana': return Math.ceil((glosujacy * a) / b);
     // „Większość ustawowej liczby” to więcej niż połowa, a „co najmniej 2/3” może być równo 2/3
     case 'ustawowa': return a * 2 === b ? Math.floor(sklad / 2) + 1 : Math.ceil((sklad * a) / b);

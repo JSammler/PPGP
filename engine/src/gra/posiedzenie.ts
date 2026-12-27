@@ -17,7 +17,7 @@ import { glosyKlubow, przeszkodaMowy } from './wystapienia.ts';
 
 export interface Punkt { klucz: string; rodzaj: 'druk' | 'wotum' | 'absolutorium'; druk: number | null; izba: Izba; komisja: string | null; tytul: string; faza: string; wazny: boolean }
 const FAZA_DRUKU: Partial<Record<Druk['etap'], string>> = { komisja: 'komisja', czytanie: 'trzecie czytanie', druga: 'druga izba', ponownie: 'stanowisko drugiej izby', weto: 'ponowne uchwalenie po wecie' };
-const blisko = (p: { za: number; przeciw: number; potrzeba: number }): boolean => Math.abs(p.za - p.potrzeba) <= 15;
+const blisko = (p: { za: number; przeciw: number; potrzeba: number }): boolean => Math.abs(p.za - p.potrzeba) <= 8;
 
 /** Głosowania, które odbędą się przed końcem tego tygodnia. */
 export function porzadekObradTygodnia(w: Swiat, s: StanGry): Punkt[] {

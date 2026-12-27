@@ -156,3 +156,4 @@
 | 152 | 2026-12-27 | Stały tydzień lidera z sześciu bloków, forma lidera i cel kwartału. Dni zostają na zlecenia ręczne | Przy turze „od posiedzenia do posiedzenia” rozdzielanie dni co turę było nużące |
 | 153 | 2026-12-27 | Partie, które zniknęły, są w Kronice, a nie na ekranie Partie | Prośba gracza |
 | 154 | 2026-12-27 | Wersja zapisu zostaje 11. Nowe pola są opcjonalne i zakładane w pierwszym tygodniu | Zapisy z 1.0-1.4 mają działać |
+| 155 | 2026-12-27 | „Potrzeba” przy zwykłej i bezwzględnej większości to ponad połowa liczących się głosów, a nie „przeciw + 1” | Przy 152 za i 308 przeciw gra pisała „potrzeba 309”, a wystarczy przekonać 79 osób |

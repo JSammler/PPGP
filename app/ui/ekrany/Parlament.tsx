@@ -30,7 +30,7 @@ export function WynikGlosowania({ g, otwarte }: { g: Glosowanie; otwarte?: boole
 }
 const KROKI = [['podpisy', 'Złożenie'], ['komisja', 'Komisja'], ['czytanie', 'Sejm'], ['druga', 'Senat'], ['glowa', 'Prezydent'], ['obowiazuje', 'W mocy']] as const;
 const KROK: Record<string, number> = { podpisy: 0, komisja: 1, czytanie: 2, druga: 3, ponownie: 2, glowa: 4, trybunal: 4, weto: 2, wniosek: 0, referendum: 4, obowiazuje: 5 };
-const NAZWA_KROKU: Record<string, string> = { zlozony: 'Złożenie', komisja0: 'Komisja sejmowa', komisja1: 'Komisja senacka', izba0: 'Sejm', izba1: 'Senat', odeslany: 'Podkomisja', poprawki: 'Poprawki', podpis: 'Podpis', weto: 'Weto', trybunal: 'Trybunał', wyrok: 'Wyrok', referendum: 'Referendum', obowiazuje: 'W mocy' };
+const NAZWA_KROKU: Record<string, string> = { zlozony: 'Złożenie', komisja0: 'Komisja sejmowa', komisja1: 'Komisja senacka', izba0: 'Sejm', izba1: 'Senat', odeslany: 'Podkomisja', przeglad: 'Przegląd w komisji', poprawka: 'Zgłoszona poprawka', 'poprawka-glosowanie': 'Głosowanie nad poprawką', poprawki: 'Poprawki', podpis: 'Podpis', weto: 'Weto', trybunal: 'Trybunał', wyrok: 'Wyrok', referendum: 'Referendum', obowiazuje: 'W mocy' };
 const DECYZJA = { podpis: 'Podpis pod ustawą', weto: 'Weto', trybunal: 'Skarga do Trybunału' };
 /** Gdzie jest projekt i co się z nim działo: każdy krok z datą, a na końcu podpis albo weto. */
 export function Droga({ d }: { d: Druk }) {
