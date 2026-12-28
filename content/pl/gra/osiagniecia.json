@@ -1,0 +1,163 @@
+[
+ {
+  "id": "piatka",
+  "nazwa": "Nad kreską",
+  "opis": "Pięć procent w sondażach.",
+  "obraz": "sondaz",
+  "prog": 5
+ },
+ {
+  "id": "dziesiatka",
+  "nazwa": "Dwucyfrowi",
+  "opis": "Dziesięć procent w sondażach.",
+  "obraz": "sondaz",
+  "prog": 10
+ },
+ {
+  "id": "trzydziestka",
+  "nazwa": "Wielka fala",
+  "opis": "Trzydzieści procent w sondażach.",
+  "obraz": "sondaz",
+  "prog": 30
+ },
+ {
+  "id": "lider",
+  "nazwa": "Pierwsze miejsce",
+  "opis": "Najwyższe poparcie w kraju.",
+  "obraz": "puchar",
+  "prog": 1
+ },
+ {
+  "id": "mandat",
+  "nazwa": "Pierwsza legitymacja",
+  "opis": "Pierwszy mandat nowej partii.",
+  "obraz": "mandat",
+  "prog": 1
+ },
+ {
+  "id": "klub",
+  "nazwa": "Własny klub",
+  "opis": "Piętnaście mandatów nowej partii.",
+  "obraz": "mandat",
+  "prog": 15
+ },
+ {
+  "id": "premier",
+  "nazwa": "Klucze do kancelarii",
+  "opis": "Na czele rządu stoi ktoś od Was.",
+  "obraz": "klucz",
+  "prog": 1
+ },
+ {
+  "id": "glowa",
+  "nazwa": "Pałac",
+  "opis": "Najwyższy urząd w państwie należy do osoby z Waszej partii.",
+  "obraz": "palac",
+  "prog": 1
+ },
+ {
+  "id": "ustawy",
+  "nazwa": "Ustawodawcy",
+  "opis": "Dziesięć Waszych ustaw weszło w życie.",
+  "obraz": "ustawa",
+  "prog": 10
+ },
+ {
+  "id": "reforma",
+  "nazwa": "To działa",
+  "opis": "Po dwóch latach eksperci mówią, że Wasza reforma się udała.",
+  "obraz": "wykres",
+  "prog": 1
+ },
+ {
+  "id": "slowo",
+  "nazwa": "Słowo się rzekło",
+  "opis": "Pięć spełnionych obietnic.",
+  "obraz": "uscisk",
+  "prog": 5
+ },
+ {
+  "id": "miasta",
+  "nazwa": "Dziesięć ratuszy",
+  "opis": "Waszą partię wybrało dziesięć miast.",
+  "obraz": "miasto",
+  "prog": 10
+ },
+ {
+  "id": "powiaty",
+  "nazwa": "W każdym powiecie",
+  "opis": "Struktury na poziomie 60 w całym kraju.",
+  "obraz": "mapa",
+  "prog": 60
+ },
+ {
+  "id": "kasa",
+  "nazwa": "Rezerwa na złą godzinę",
+  "opis": "Dwadzieścia milionów w kasie partii.",
+  "obraz": "monety",
+  "prog": 20
+ },
+ {
+  "id": "tlum",
+  "nazwa": "Dwadzieścia tysięcy",
+  "opis": "Tyle osób nosi Waszą legitymację.",
+  "obraz": "tlum",
+  "prog": 20000
+ },
+ {
+  "id": "opowiesci",
+  "nazwa": "Dobre zakończenia",
+  "opis": "Pięć wątków skończyło się dobrze.",
+  "obraz": "ksiazka",
+  "prog": 5
+ },
+ {
+  "id": "feniks",
+  "nazwa": "Z popiołów",
+  "opis": "Partia straciła połowę wyborców i odzyskała ich z powrotem.",
+  "obraz": "ogien",
+  "prog": 1
+ },
+ {
+  "id": "epoka",
+  "nazwa": "Świadkowie historii",
+  "opis": "Przeżyliście wielki kryzys do samego końca.",
+  "obraz": "zegar",
+  "prog": 1
+ },
+ {
+  "id": "kadencje",
+  "nazwa": "Trzy kadencje",
+  "opis": "Trzecie wybory za Wami.",
+  "obraz": "kalendarz",
+  "prog": 3
+ },
+ {
+  "id": "wzrost",
+  "nazwa": "Skok",
+  "opis": "Dziesięć punktów więcej niż w poprzednich wyborach.",
+  "obraz": "strzalka",
+  "prog": 10
+ },
+ {
+  "id": "kanal",
+  "nazwa": "Własna widownia",
+  "opis": "Trzysta tysięcy widzów kanału partii.",
+  "obraz": "kamera",
+  "prog": 300
+ },
+ {
+  "id": "nastepca",
+  "nazwa": "Pałeczka",
+  "opis": "Następca jest gotowy, żeby przejąć partię.",
+  "obraz": "pochodnia",
+  "prog": 1
+ },
+ {
+  "id": "przyjaciele",
+  "nazwa": "Ludzie, na których można liczyć",
+  "opis": "Lider ma ośmioro prawdziwych przyjaciół w polityce.",
+  "obraz": "serce",
+  "prog": 8
+ }
+]

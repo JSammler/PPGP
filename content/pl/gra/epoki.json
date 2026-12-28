@@ -1,0 +1,3376 @@
+[
+ {
+  "id": "pandemia",
+  "nazwa": "Pandemia",
+  "opis": "Nowy wirus zamyka szkoły, granice i usta polityków. Na dwa, trzy lata wszystko inne schodzi na dalszy plan.",
+  "obraz": "szpital",
+  "waga": 1.0,
+  "etapy": [
+   {
+    "tytul": "Pierwsza fala",
+    "tekst": "Pierwszy przypadek, potem setny, potem nikt już nie liczy sztuk. Zamykają się szkoły, a ulice pustoszeją w jeden weekend. Ludzie stają przy rządzie, bo ktoś musi wiedzieć, co robić.",
+    "tygodnie": [
+     8,
+     12
+    ],
+    "start": [
+     {
+      "co": "uwaga",
+      "id": "zdrowie",
+      "delta": 35
+     },
+     {
+      "co": "problem",
+      "id": "zdrowie",
+      "delta": 6
+     },
+     {
+      "co": "polaryzacja",
+      "delta": -4
+     },
+     {
+      "co": "antysystem",
+      "delta": -2
+     },
+     {
+      "co": "grupa",
+      "id": "seniorzy",
+      "delta": -4
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": -4
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "zdrowie",
+      "delta": 0.35
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": -0.2
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": -0.1
+     }
+    ],
+    "rzad": 5.0,
+    "karta": {
+     "tekst": "Premier pyta, kto stanie obok na wspólnej konferencji. Szpitale pytają o maseczki.",
+     "rzad": [
+      {
+       "id": "twardo",
+       "tekst": "Zamknąć kraj na trzy tygodnie",
+       "opis": "Najbezpieczniej. Najdrożej.",
+       "wynik": "Ulice są puste, a wykres powoli się wygina.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "zdrowie",
+         "delta": -4
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": -4
+        },
+        {
+         "co": "grupa",
+         "id": "seniorzy",
+         "delta": 3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "lagodnie",
+       "tekst": "Zalecenia zamiast zakazów",
+       "opis": "Gospodarka oddycha. Szpitale mniej.",
+       "wynik": "Połowa kraju słucha zaleceń, a druga połowa robi grilla.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "zdrowie",
+         "delta": 3
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": 3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "eksperci",
+       "tekst": "Oddać mikrofon lekarzom",
+       "opis": "Mniej polityki na ekranie, więcej zaufania.",
+       "wynik": "Profesor w za dużej marynarce staje się najbardziej lubianą osobą w kraju.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "zdrowie",
+         "delta": -3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -2
+        }
+       ],
+       "dobra": 2
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "razem",
+       "tekst": "Stanąć obok rządu",
+       "opis": "Kraj to doceni. Na sondaże nie licz.",
+       "wynik": "Wspólne zdjęcie, dwa metry odstępu.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2.5
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -2
+        },
+        {
+         "co": "polaryzacja",
+         "delta": -1
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "wolontariat",
+       "tekst": "Zamienić biura partii w punkty pomocy",
+       "opis": "Praca zamiast słów.",
+       "wynik": "Wasi ludzie wożą zakupy seniorom i nikogo nie pytają, na kogo głosują.",
+       "skutki": [
+        {
+         "co": "struktury",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "grupa",
+         "id": "seniorzy",
+         "delta": 2
+        },
+        {
+         "co": "kasa",
+         "kto": "gracz",
+         "zl": -120000
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "atak",
+       "tekst": "Wytykać błędy",
+       "opis": "Jest co wytykać. Pora jest fatalna.",
+       "wynik": "Macie rację w połowie spraw. Ludzie nie chcą teraz o nich słuchać.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -6
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1.5
+        },
+        {
+         "co": "polaryzacja",
+         "delta": 1.5
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Zmęczenie",
+    "tekst": "Druga fala jest wyższa, a cierpliwość niższa. Restauratorzy wychodzą na ulicę, nauczyciele uczą do pustych ikon. Kredyt zaufania się skończył.",
+    "tygodnie": [
+     14,
+     22
+    ],
+    "start": [
+     {
+      "co": "antysystem",
+      "delta": 3
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 3
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": -5
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": -5
+     },
+     {
+      "co": "uwaga",
+      "id": "edukacja",
+      "delta": 8
+     },
+     {
+      "co": "uwaga",
+      "id": "finanse",
+      "delta": 10
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "finanse",
+      "delta": 0.2
+     },
+     {
+      "co": "problem",
+      "id": "edukacja",
+      "delta": 0.15
+     },
+     {
+      "co": "antysystem",
+      "delta": 0.06
+     }
+    ],
+    "rzad": -3.0,
+    "karta": {
+     "tekst": "Na biurku leży plan pomocy: kto dostanie pieniądze najpierw?",
+     "rzad": [
+      {
+       "id": "firmy",
+       "tekst": "Tarcza dla firm",
+       "opis": "Miejsca pracy zostają. Rachunek przyjdzie później.",
+       "wynik": "Przelewy idą w trzy dni. Do kogo dokładnie, sprawdzi się za dwa lata.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": 5
+        },
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": 2
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 4
+        },
+        {
+         "co": "uchybienia",
+         "kto": "gracz",
+         "delta": 3
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "szpitale",
+       "tekst": "Wszystko dla szpitali",
+       "opis": "Najpierw życie.",
+       "wynik": "Pielęgniarki dostają dodatek, o który prosiły od dekady.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "zdrowie",
+         "delta": -5
+        },
+        {
+         "co": "grupa",
+         "id": "budzetowka",
+         "delta": 5
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": -3
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 3
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "szybko",
+       "tekst": "Otworzyć wszystko i trzymać kciuki",
+       "opis": "Oklaski dziś. Oddziały jutro.",
+       "wynik": "Przez dwa tygodnie w ogródkach nie ma wolnych stolików. Potem nie ma wolnych łóżek.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "mlodzi",
+         "delta": 4
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": 4
+        },
+        {
+         "co": "problem",
+         "id": "zdrowie",
+         "delta": 6
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -2.5
+        }
+       ],
+       "dobra": 0
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "plan",
+       "tekst": "Pokazać własny plan wyjścia",
+       "opis": "Czterdzieści stron. Ktoś je przeczyta.",
+       "wynik": "Dwa punkty Waszego planu rząd przepisuje bez podania autora.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        },
+        {
+         "co": "niezdecydowani",
+         "kto": "gracz",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "ulica",
+       "tekst": "Stanąć z restauratorami",
+       "opis": "Emocje i kamery.",
+       "wynik": "„Dajcie nam pracować” ma teraz Wasz znak na dole.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 6
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": 4
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1
+        },
+        {
+         "co": "polaryzacja",
+         "delta": 1
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "kontrola",
+       "tekst": "Pytać, gdzie poszły pieniądze",
+       "opis": "Niewdzięczna robota, ważna na lata.",
+       "wynik": "Faktura na respiratory, których nikt nie widzi, trafia do wszystkich gazet.",
+       "skutki": [
+        {
+         "co": "rzad",
+         "delta": -3
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 4
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 1
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Szczepionka i rachunek",
+    "tekst": "Jest szczepionka i jest spór o nią. Przed punktem w hali sportowej stoi kolejka, a pod halą protest. Zaczyna się liczenie strat.",
+    "tygodnie": [
+     16,
+     26
+    ],
+    "start": [
+     {
+      "co": "uwaga",
+      "id": "zdrowie",
+      "delta": -10
+     },
+     {
+      "co": "problem",
+      "id": "zdrowie",
+      "delta": -3
+     },
+     {
+      "co": "antysystem",
+      "delta": 3
+     },
+     {
+      "co": "grupa",
+      "id": "seniorzy",
+      "delta": 3
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "zdrowie",
+      "delta": -0.3
+     },
+     {
+      "co": "problem",
+      "id": "ceny",
+      "delta": 0.18
+     },
+     {
+      "co": "uwaga",
+      "id": "zdrowie",
+      "delta": -0.4
+     }
+    ],
+    "rzad": -1.0,
+    "karta": {
+     "tekst": "Szczepić obowiązkowo, zachęcać czy zostawić w spokoju? Każda odpowiedź kogoś obraża.",
+     "rzad": [
+      {
+       "id": "zachety",
+       "tekst": "Loteria, autobusy i proboszcz z ulotką",
+       "opis": "Dziwne, ale działa.",
+       "wynik": "W jednej gminie główną wygraną jest traktor. Szczepi się dziewięćdziesiąt procent.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "zdrowie",
+         "delta": -5
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "przymus",
+       "tekst": "Obowiązek dla medyków i nauczycieli",
+       "opis": "Skutecznie i z hukiem.",
+       "wynik": "Kolejki rosną, marsze też.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "zdrowie",
+         "delta": -6
+        },
+        {
+         "co": "polaryzacja",
+         "delta": 3
+        },
+        {
+         "co": "antysystem",
+         "delta": 2
+        },
+        {
+         "co": "grupa",
+         "id": "kosciol",
+         "delta": -2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "spokoj",
+       "tekst": "Każdy sam decyduje",
+       "opis": "Bez awantur. Bez wyników.",
+       "wynik": "Wykres zatrzymuje się na połowie i stoi.",
+       "skutki": [
+        {
+         "co": "antysystem",
+         "delta": -1
+        },
+        {
+         "co": "problem",
+         "id": "zdrowie",
+         "delta": 2
+        }
+       ],
+       "dobra": 0
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "przyklad",
+       "tekst": "Zaszczepić się przed kamerą",
+       "opis": "Banalne i potrzebne.",
+       "wynik": "Zdjęcie z odkrytym ramieniem ma więcej udostępnień niż cały Wasz program.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "grupa",
+         "id": "seniorzy",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "wolnosc",
+       "tekst": "Bronić wolnego wyboru",
+       "opis": "Nowi zwolennicy, starzy znajomi przestają dzwonić.",
+       "wynik": "Na wiecu ktoś trzyma transparent z błędem. I tak wszyscy robią zdjęcie.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 5
+        },
+        {
+         "co": "antysystem",
+         "delta": 2
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -2
+        },
+        {
+         "co": "niezdecydowani",
+         "kto": "gracz",
+         "delta": 2
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "komisja",
+       "tekst": "Zapowiedzieć raport o pandemii",
+       "opis": "Na chłodno, dla historii.",
+       "wynik": "Raport ma mieć trzy tomy. Pierwszy powstaje już teraz.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        },
+        {
+         "co": "rzad",
+         "delta": -1.5
+        }
+       ],
+       "dobra": 1
+      }
+     ]
+    }
+   }
+  ],
+  "koniec": {
+   "tekst": "Ktoś zdejmuje maseczkę i nie wie, gdzie ją położyć. Kraj policzył zmarłych, długi i to, kto jak się zachował.",
+   "dobrze": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": 3
+    },
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": 2
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 6
+    }
+   ],
+   "zle": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -3
+    },
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": -2
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -6
+    }
+   ]
+  }
+ },
+ {
+  "id": "wojna",
+  "nazwa": "Wojna za granicą",
+  "opis": "Za wschodnią granicą słychać artylerię. Kraj zmienia się w jedną noc i już nie wraca do poprzedniego kształtu.",
+  "obraz": "granica",
+  "waga": 1.1,
+  "etapy": [
+   {
+    "tytul": "Pierwsza noc",
+    "tekst": "O piątej rano telefony dzwonią wszystkim naraz. Na granicy stoją kolejki matek z plecakami, a na stacjach kolejki kierowców z kanistrami.",
+    "tygodnie": [
+     6,
+     10
+    ],
+    "start": [
+     {
+      "co": "uwaga",
+      "id": "obronnosc",
+      "delta": 40
+     },
+     {
+      "co": "problem",
+      "id": "obronnosc",
+      "delta": 10
+     },
+     {
+      "co": "polaryzacja",
+      "delta": -7
+     },
+     {
+      "co": "antysystem",
+      "delta": -4
+     },
+     {
+      "co": "uwaga",
+      "id": "migracja",
+      "delta": 15
+     },
+     {
+      "co": "grupa",
+      "id": "mundurowi",
+      "delta": 6
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "obronnosc",
+      "delta": 0.2
+     },
+     {
+      "co": "problem",
+      "id": "ceny",
+      "delta": 0.3
+     },
+     {
+      "co": "problem",
+      "id": "migracja",
+      "delta": 0.25
+     }
+    ],
+    "rzad": 7.0,
+    "karta": {
+     "tekst": "Na dworcach śpią ludzie. Ktoś musi to poukładać w dwa dni.",
+     "rzad": [
+      {
+       "id": "otwarcie",
+       "tekst": "Otworzyć granicę i domy",
+       "opis": "Wielki gest, wielka logistyka.",
+       "wynik": "Obcy ludzie oddają obcym ludziom klucze. Świat to filmuje.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2.5
+        },
+        {
+         "co": "problem",
+         "id": "migracja",
+         "delta": 3
+        },
+        {
+         "co": "polaryzacja",
+         "delta": -2
+        },
+        {
+         "co": "lider",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "wojsko",
+       "tekst": "Najpierw wojsko i zapasy",
+       "opis": "Spokojnie, twardo, bez łez.",
+       "wynik": "Kolumna ciężarówek jedzie na wschód. Ludzie biją jej brawo z wiaduktów.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "obronnosc",
+         "delta": -3
+        },
+        {
+         "co": "grupa",
+         "id": "mundurowi",
+         "delta": 4
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "europa",
+       "tekst": "Wymusić wspólną decyzję w Unii",
+       "opis": "Wolniej, ale nie sami.",
+       "wynik": "Po dziewięciu godzinach kłótni jest jedno zdanie, za to podpisane przez wszystkich.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": -1
+        },
+        {
+         "co": "opinia",
+         "os": "europa",
+         "delta": -0.03
+        }
+       ],
+       "dobra": 1
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "jednosc",
+       "tekst": "Poprzeć rząd bez warunków",
+       "opis": "W takich dniach nie ma opozycji.",
+       "wynik": "Głosowanie: czterystu za, nikt nie jest przeciw.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "polaryzacja",
+         "delta": -2
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -1
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "dworzec",
+       "tekst": "Pojechać na dworzec i pracować",
+       "opis": "Kanapki, tłumaczenia, noclegi.",
+       "wynik": "{partia} organizuje jedenaście tysięcy kanapek i ani jednego plakatu.",
+       "skutki": [
+        {
+         "co": "struktury",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "grupa",
+         "id": "rodziny",
+         "delta": 1
+        },
+        {
+         "co": "kasa",
+         "kto": "gracz",
+         "zl": -90000
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "watpliwosci",
+       "tekst": "Zapytać, ile to będzie kosztować",
+       "opis": "Ktoś to pytanie w końcu zada.",
+       "wynik": "W pierwszym tygodniu brzmi okropnie. W dwudziestym powtórzą je wszyscy.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -5
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1
+        },
+        {
+         "co": "antysystem",
+         "delta": 1
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Długi front",
+    "tekst": "Wojna nie kończy się przed świętami. Prąd drożeje, zboże leży w silosach, a na granicy blokują drogę traktory.",
+    "tygodnie": [
+     20,
+     30
+    ],
+    "start": [
+     {
+      "co": "uwaga",
+      "id": "energia",
+      "delta": 15
+     },
+     {
+      "co": "uwaga",
+      "id": "ceny",
+      "delta": 12
+     },
+     {
+      "co": "problem",
+      "id": "energia",
+      "delta": 6
+     },
+     {
+      "co": "grupa",
+      "id": "rolnicy",
+      "delta": -6
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 3
+     },
+     {
+      "co": "uwaga",
+      "id": "rolnictwo",
+      "delta": 10
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "ceny",
+      "delta": 0.22
+     },
+     {
+      "co": "problem",
+      "id": "energia",
+      "delta": 0.18
+     },
+     {
+      "co": "grupa",
+      "id": "rolnicy",
+      "delta": -0.12
+     },
+     {
+      "co": "uwaga",
+      "id": "obronnosc",
+      "delta": -0.4
+     }
+    ],
+    "rzad": 0.0,
+    "karta": {
+     "tekst": "Rolnicy, armia i rachunki za prąd. Pieniędzy starczy na dwie z tych trzech spraw.",
+     "rzad": [
+      {
+       "id": "armia",
+       "tekst": "Armia przede wszystkim",
+       "opis": "Zakupy na dekadę.",
+       "wynik": "Podpisujecie umowę z dwunastoma zerami. Czołgi przyjadą za trzy lata, rachunek wcześniej.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "obronnosc",
+         "delta": -6
+        },
+        {
+         "co": "grupa",
+         "id": "mundurowi",
+         "delta": 4
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 5
+        },
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": -2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "rachunki",
+       "tekst": "Zamrozić rachunki",
+       "opis": "Każdy to zobaczy w skrzynce na listy.",
+       "wynik": "Na fakturze są trzy różne ceny i jedna do zapłaty.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "energia",
+         "delta": -5
+        },
+        {
+         "co": "problem",
+         "id": "ceny",
+         "delta": -3
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 5
+        },
+        {
+         "co": "grupa",
+         "id": "seniorzy",
+         "delta": 3
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "rolnicy",
+       "tekst": "Dogadać się z rolnikami",
+       "opis": "Traktory odjeżdżają. Sąsiad ma pretensje.",
+       "wynik": "O czwartej nad ranem ktoś kroi kiełbasę na masce ciągnika. Porozumienie jest gotowe.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": 7
+        },
+        {
+         "co": "problem",
+         "id": "rolnictwo",
+         "delta": -3
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 3
+        }
+       ],
+       "dobra": 1
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "traktor",
+       "tekst": "Wsiąść na traktor",
+       "opis": "Dobre zdjęcie. Sojusznicy za granicą mniej zachwyceni.",
+       "wynik": "Traktor gaśnie dwa razy. I tak dowozi Was na pierwsze strony.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": 6
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 4
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "schrony",
+       "tekst": "Pytać o schrony i zapasy",
+       "opis": "Mało kto myślał o tym przed Wami.",
+       "wynik": "Okazuje się, że schronów wystarczy dla czterech osób na sto. Zapada bardzo nieprzyjemna cisza.",
+       "skutki": [
+        {
+         "co": "uwaga",
+         "id": "obronnosc",
+         "delta": 6
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "rzad",
+         "delta": -1.5
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "pokoj",
+       "tekst": "Mówić o pokoju",
+       "opis": "Dla jednych odwaga, dla drugich naiwność.",
+       "wynik": "Połowa sali klaszcze, druga połowa wychodzi.",
+       "skutki": [
+        {
+         "co": "polaryzacja",
+         "delta": 2
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1
+        },
+        {
+         "co": "niezdecydowani",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "antysystem",
+         "delta": 1
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Zmęczenie pomocą",
+    "tekst": "Na dworcu nie ma już kanapek. Są za to szkoły z nowymi uczniami i politycy, którzy liczą zasiłki.",
+    "tygodnie": [
+     18,
+     28
+    ],
+    "start": [
+     {
+      "co": "problem",
+      "id": "migracja",
+      "delta": 4
+     },
+     {
+      "co": "antysystem",
+      "delta": 3
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 2
+     },
+     {
+      "co": "uwaga",
+      "id": "migracja",
+      "delta": 10
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "uwaga",
+      "id": "obronnosc",
+      "delta": -0.5
+     },
+     {
+      "co": "problem",
+      "id": "migracja",
+      "delta": 0.1
+     },
+     {
+      "co": "problem",
+      "id": "obronnosc",
+      "delta": -0.15
+     }
+    ],
+    "rzad": -1.0,
+    "karta": {
+     "tekst": "Czas zdecydować, co dalej z ludźmi, którzy przyjechali na dwa tygodnie i są tu od dwóch lat.",
+     "rzad": [
+      {
+       "id": "praca",
+       "tekst": "Zasady: praca, język, szkoła",
+       "opis": "Uczciwa umowa obu stron.",
+       "wynik": "Kursy językowe zapełniają się szybciej niż kursy tańca.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "migracja",
+         "delta": -5
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": 3
+        },
+        {
+         "co": "problem",
+         "id": "praca",
+         "delta": -1
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "ciecie",
+       "tekst": "Skrócić zasiłki",
+       "opis": "Oklaski i oszczędność. Coś jednak pęka.",
+       "wynik": "Oszczędzacie sto milionów. Kilka fabryk szuka ludzi na trzecią zmianę.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "migracja",
+         "delta": -1
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": -2
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "cisza",
+       "tekst": "Nic nie ogłaszać",
+       "opis": "Może samo się ułoży.",
+       "wynik": "Nie układa się samo.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "migracja",
+         "delta": 3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1
+        }
+       ],
+       "dobra": 0
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "rozsadek",
+       "tekst": "Zaproponować wspólną politykę migracyjną",
+       "opis": "Dokument, pod którym podpisze się więcej niż jedna partia.",
+       "wynik": "Trzy kluby mówią „ciekawe”. W tym budynku to prawie małżeństwo.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "polaryzacja",
+         "delta": -1
+        },
+        {
+         "co": "niezdecydowani",
+         "kto": "gracz",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "granica",
+       "tekst": "Domagać się zamknięcia granicy",
+       "opis": "Głośno i prosto.",
+       "wynik": "Hasło mieści się na czapce. Czapki rozchodzą się w dwa dni.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 6
+        },
+        {
+         "co": "opinia",
+         "os": "migracja",
+         "delta": 0.04
+        },
+        {
+         "co": "polaryzacja",
+         "delta": 2
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": -1
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "szkoly",
+       "tekst": "Zająć się szkołami",
+       "opis": "Mało kamer, dużo wdzięczności.",
+       "wynik": "W jednej klasie jest teraz osiem języków i jedna bardzo cierpliwa nauczycielka.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "edukacja",
+         "delta": -1.5
+        },
+        {
+         "co": "grupa",
+         "id": "rodziny",
+         "delta": 2
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 1
+      }
+     ]
+    }
+   }
+  ],
+  "koniec": {
+   "tekst": "Rozejm nie jest pokojem, ale telefony dzwonią znowu tylko w zwykłych sprawach. Kraj jest inny: ma większą armię, większy dług i nowych sąsiadów na klatce schodowej.",
+   "dobrze": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": 3
+    },
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": 2
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 5
+    },
+    {
+     "co": "grupa",
+     "id": "mundurowi",
+     "delta": 3
+    }
+   ],
+   "zle": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -3
+    },
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": -2
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -5
+    },
+    {
+     "co": "antysystem",
+     "delta": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "krach",
+  "nazwa": "Wielki krach",
+  "opis": "Najpierw padają banki, o których nikt nie słyszał. Potem zwalnia zakład, o którym słyszeli wszyscy.",
+  "obraz": "gielda",
+  "waga": 1.1,
+  "etapy": [
+   {
+    "tytul": "Czarny poniedziałek",
+    "tekst": "Giełdy spadają o jedną piątą, zanim ktokolwiek wypije kawę. Kurs walut miga na czerwono, a przed bankomatami stoją ludzie, którzy „tylko sprawdzają”.",
+    "tygodnie": [
+     6,
+     10
+    ],
+    "start": [
+     {
+      "co": "uwaga",
+      "id": "praca",
+      "delta": 25
+     },
+     {
+      "co": "uwaga",
+      "id": "finanse",
+      "delta": 25
+     },
+     {
+      "co": "problem",
+      "id": "finanse",
+      "delta": 8
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": -8
+     },
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": -4
+     },
+     {
+      "co": "grupa",
+      "id": "najemcy",
+      "delta": -2
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": 0.4
+     },
+     {
+      "co": "problem",
+      "id": "finanse",
+      "delta": 0.3
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": -0.2
+     }
+    ],
+    "rzad": 2.0,
+    "karta": {
+     "tekst": "Minister finansów chce mówić o „spowolnieniu”. Kolejka przed bankiem ma na to inne słowo.",
+     "rzad": [
+      {
+       "id": "prawda",
+       "tekst": "Powiedzieć, jak jest",
+       "opis": "Przez tydzień będzie gorzej. Potem ludzie zaczną wierzyć.",
+       "wynik": "„To potrwa dwa lata”. Rzecznik zamyka oczy. Kolejki po trzech dniach znikają.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 3
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -4
+        },
+        {
+         "co": "lider",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "gwarancje",
+       "tekst": "Gwarancje na wszystkie oszczędności",
+       "opis": "Panika się kończy. Ryzyko przechodzi na państwo.",
+       "wynik": "Jedno zdanie warte dwieście miliardów. Na szczęście nikt nie mówi „sprawdzam”.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 4
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        },
+        {
+         "co": "grupa",
+         "id": "seniorzy",
+         "delta": 3
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "spokoj",
+       "tekst": "„To tylko spowolnienie”",
+       "opis": "Ładne słowo.",
+       "wynik": "Słowo trafia na koszulki. Niedobre koszulki.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -3
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -2
+        }
+       ],
+       "dobra": 0
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "wspolnie",
+       "tekst": "Zaproponować wspólny plan antykryzysowy",
+       "opis": "Dojrzale.",
+       "wynik": "Dwóch ekonomistów z różnych partii siada przy jednej tabelce. Cud.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "polaryzacja",
+         "delta": -1
+        },
+        {
+         "co": "niezdecydowani",
+         "kto": "gracz",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "winni",
+       "tekst": "Wskazać winnych",
+       "opis": "Ktoś musi być winny.",
+       "wynik": "Lista winnych ma trzy nazwiska i jeden bank.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 5
+        },
+        {
+         "co": "polaryzacja",
+         "delta": 1.5
+        },
+        {
+         "co": "antysystem",
+         "delta": 1
+        },
+        {
+         "co": "rzad",
+         "delta": -2
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "ludzie",
+       "tekst": "Otworzyć telefon dla zwalnianych",
+       "opis": "Prawnicy i doradcy na dyżurze.",
+       "wynik": "Pierwszego dnia dzwoni sześćset osób. Połowa chce po prostu z kimś porozmawiać.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": 3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "kasa",
+         "kto": "gracz",
+         "zl": -120000
+        }
+       ],
+       "dobra": 1
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Zaciskanie pasa",
+    "tekst": "Co ósma osoba w mieście, które żyło z jednej fabryki, nie ma pracy. Rząd tnie, bo musi, a opozycja mówi, że nie musi.",
+    "tygodnie": [
+     20,
+     30
+    ],
+    "start": [
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": 8
+     },
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": -6
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": -6
+     },
+     {
+      "co": "antysystem",
+      "delta": 4
+     },
+     {
+      "co": "grupa",
+      "id": "budzetowka",
+      "delta": -4
+     },
+     {
+      "co": "uwaga",
+      "id": "mieszkania",
+      "delta": 5
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": 0.25
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": -0.12
+     },
+     {
+      "co": "antysystem",
+      "delta": 0.08
+     },
+     {
+      "co": "problem",
+      "id": "ceny",
+      "delta": -0.12
+     }
+    ],
+    "rzad": -4.0,
+    "karta": {
+     "tekst": "Wpływy z podatków spadają o jedną dziesiątą. Coś trzeba zrobić z pozostałymi dziewięcioma.",
+     "rzad": [
+      {
+       "id": "inwestycje",
+       "tekst": "Pożyczyć i budować",
+       "opis": "Drogi, tory i praca od zaraz.",
+       "wynik": "Kraj jest rozkopany i zatrudniony.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "praca",
+         "delta": -7
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 6
+        },
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": 4
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "ciecia",
+       "tekst": "Ciąć równo wszystkim",
+       "opis": "Uczciwie w tabelce.",
+       "wynik": "Równo oznacza, że bolą wszystkie miejsca naraz.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": -6
+        },
+        {
+         "co": "grupa",
+         "id": "budzetowka",
+         "delta": -5
+        },
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": -3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 0.5
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -3
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "bogaci",
+       "tekst": "Podatek kryzysowy od największych",
+       "opis": "Popularnie. Pytanie, ile zostanie w kraju.",
+       "wynik": "Wpływa połowa tego, co w planie, i cała popularność.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": -3
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": -5
+        },
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": 3
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        }
+       ],
+       "dobra": 1
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "ulica",
+       "tekst": "Stanąć ze związkami",
+       "opis": "Wielki marsz, wielkie bębny.",
+       "wynik": "Bębny słychać w kancelarii do wieczora.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 6
+        },
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": 4
+        },
+        {
+         "co": "grupa",
+         "id": "budzetowka",
+         "delta": 3
+        },
+        {
+         "co": "polaryzacja",
+         "delta": 1
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "alternatywa",
+       "tekst": "Pokazać kontrbudżet",
+       "opis": "Ryzyko, że ktoś policzy.",
+       "wynik": "Policzyli. Zgadza się z dokładnością do czterech miliardów.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2.5
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        },
+        {
+         "co": "niezdecydowani",
+         "kto": "gracz",
+         "delta": 3
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "czekac",
+       "tekst": "Pozwolić im się wykrwawić",
+       "opis": "Najłatwiej.",
+       "wynik": "Oni tracą, Wy nie zyskujecie. Zyskuje ktoś trzeci.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -0.5
+        },
+        {
+         "co": "antysystem",
+         "delta": 1.5
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Powolne odbicie",
+    "tekst": "W biurach pośrednictwa wieszają pierwsze nowe oferty. Kto przetrwał, zaczyna kupować, a kto stracił, pamięta, komu wtedy pomagano.",
+    "tygodnie": [
+     16,
+     26
+    ],
+    "start": [
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": -4
+     },
+     {
+      "co": "problem",
+      "id": "finanse",
+      "delta": -2
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": 4
+     },
+     {
+      "co": "antysystem",
+      "delta": -1
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": -0.35
+     },
+     {
+      "co": "problem",
+      "id": "finanse",
+      "delta": -0.15
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": 0.15
+     },
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": 0.1
+     }
+    ],
+    "rzad": 1.0,
+    "karta": {
+     "tekst": "Pierwsze wolne pieniądze od dwóch lat. Wszyscy wiedzą, na co je wydać, i każdy na co innego.",
+     "rzad": [
+      {
+       "id": "splata",
+       "tekst": "Najpierw spłacić długi",
+       "opis": "Rynki klaszczą, reszta czeka.",
+       "wynik": "Oprocentowanie długu spada. Tego nie widać z okna.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": -6
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": -1
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "zwrot",
+       "tekst": "Oddać ludziom",
+       "opis": "Przelew pamięta się długo.",
+       "wynik": "Do portfeli wraca po osiemset złotych.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": 4
+        },
+        {
+         "co": "grupa",
+         "id": "rodziny",
+         "delta": 3
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 4
+        },
+        {
+         "co": "problem",
+         "id": "ceny",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "nowe",
+       "tekst": "Zainwestować w nowe branże",
+       "opis": "Efekt zobaczy następny rząd.",
+       "wynik": "W dawnej hali powstają baterie. Na razie dwie dziennie.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "praca",
+         "delta": -3
+        },
+        {
+         "co": "grupa",
+         "id": "mlodzi",
+         "delta": 3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 2
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "rozliczenie",
+       "tekst": "Domagać się rozliczenia pomocy",
+       "opis": "Kto dostał, ile i dlaczego.",
+       "wynik": "Tabela ma osiemset wierszy. Trzy z nich są bardzo ciekawe.",
+       "skutki": [
+        {
+         "co": "rzad",
+         "delta": -3
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 4
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "mlodzi",
+       "tekst": "Upomnieć się o stracone pokolenie",
+       "opis": "Ci, którzy wchodzą na rynek pracy w złym momencie.",
+       "wynik": "„Zaczynałam karierę od zwolnienia” mówi dziewczyna w Waszym spocie. Prawdziwa.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "mlodzi",
+         "delta": 4
+        },
+        {
+         "co": "niezdecydowani",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "optymizm",
+       "tekst": "Mówić, że za Was byłoby szybciej",
+       "opis": "Tego nie da się sprawdzić.",
+       "wynik": "Tego nie da się sprawdzić i wszyscy to wiedzą.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   }
+  ],
+  "koniec": {
+   "tekst": "Ostatni kwartał jest na plusie i nikt nie otwiera szampana. Wykres w podręczniku będzie wyglądał jak litera U. Ludzie zapamiętają dolną część.",
+   "dobrze": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": 3
+    },
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": 2
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 5
+    },
+    {
+     "co": "grupa",
+     "id": "przedsiebiorcy",
+     "delta": 2
+    }
+   ],
+   "zle": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -3
+    },
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": -1
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -6
+    },
+    {
+     "co": "antysystem",
+     "delta": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "maszyny",
+  "nazwa": "Rok maszyn",
+  "opis": "Sztuczna inteligencja uczy się robić to, za co ludziom płacono. Najpierw w biurach, potem wszędzie.",
+  "obraz": "serwery",
+  "waga": 1.0,
+  "etapy": [
+   {
+    "tytul": "Zachwyt",
+    "tekst": "Program pisze pisma, tłumaczy umowy i rozlicza podatki. W telewizji śmieją się prezenterzy, w biurach już nie.",
+    "tygodnie": [
+     12,
+     18
+    ],
+    "start": [
+     {
+      "co": "uwaga",
+      "id": "technologia",
+      "delta": 35
+     },
+     {
+      "co": "problem",
+      "id": "technologia",
+      "delta": 6
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": 4
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 2
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "technologia",
+      "delta": 0.25
+     },
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": 0.1
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": 0.1
+     }
+    ],
+    "rzad": 0.0,
+    "karta": {
+     "tekst": "Firmy proszą o wolną rękę, związki o hamulec. Uniwersytety proszą, żeby ktoś w ogóle zapytał.",
+     "rzad": [
+      {
+       "id": "wolna",
+       "tekst": "Wolna ręka i ulgi dla firm",
+       "opis": "Kto pierwszy, ten bogatszy.",
+       "wynik": "Trzy zagraniczne firmy otwierają u nas centra. Nad wejściem wisi hasło, którego nikt nie rozumie.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": 5
+        },
+        {
+         "co": "problem",
+         "id": "technologia",
+         "delta": 2
+        },
+        {
+         "co": "problem",
+         "id": "praca",
+         "delta": 1
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "zasady",
+       "tekst": "Najpierw zasady",
+       "opis": "Jasne reguły, wolniejszy start.",
+       "wynik": "Ustawa ma dwanaście stron. Zagraniczni prawnicy proszą o tłumaczenie.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "technologia",
+         "delta": -5
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": -1
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "szkola",
+       "tekst": "Uczyć wszystkich, od podstawówki po seniorów",
+       "opis": "Efekt za kilka lat, za to dla każdego.",
+       "wynik": "Babcia wnuczki kłóci się z programem o przepis na sernik i wygrywa.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "edukacja",
+         "delta": -2
+        },
+        {
+         "co": "grupa",
+         "id": "mlodzi",
+         "delta": 2
+        },
+        {
+         "co": "grupa",
+         "id": "seniorzy",
+         "delta": 2
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 2
+        }
+       ],
+       "dobra": 2
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "ekspert",
+       "tekst": "Zostać partią, która to rozumie",
+       "opis": "Trzeba się nauczyć.",
+       "wynik": "Na Wasze szkolenie zapisują się posłowie trzech innych klubów. Pod nazwiskami asystentów.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "mlodzi",
+         "delta": 3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "obrona",
+       "tekst": "Bronić miejsc pracy",
+       "opis": "Prosty przekaz, dużo uścisków dłoni.",
+       "wynik": "„Maszyna nie płaci składek”. Hasło żyje własnym życiem.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": 4
+        },
+        {
+         "co": "grupa",
+         "id": "budzetowka",
+         "delta": 3
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "memy",
+       "tekst": "Zrobić spot sztuczną inteligencją",
+       "opis": "Tanio i głośno.",
+       "wynik": "W spocie wyborca ma sześć palców. Oglądają go cztery miliony ludzi, z innego powodu, niż chcieliście.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 4
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1
+        },
+        {
+         "co": "znajomosc",
+         "kto": "gracz",
+         "delta": 2
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Puste biurka",
+    "tekst": "Bank zwalnia trzy tysiące osób jednym komunikatem. Komunikat napisał program. Księgowi, tłumacze i graficy pytają, kto będzie następny.",
+    "tygodnie": [
+     20,
+     30
+    ],
+    "start": [
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": 7
+     },
+     {
+      "co": "grupa",
+      "id": "budzetowka",
+      "delta": -4
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": -4
+     },
+     {
+      "co": "antysystem",
+      "delta": 3
+     },
+     {
+      "co": "uwaga",
+      "id": "praca",
+      "delta": 12
+     },
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": -3
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": 0.2
+     },
+     {
+      "co": "grupa",
+      "id": "budzetowka",
+      "delta": -0.1
+     },
+     {
+      "co": "antysystem",
+      "delta": 0.05
+     },
+     {
+      "co": "problem",
+      "id": "technologia",
+      "delta": 0.12
+     }
+    ],
+    "rzad": -2.0,
+    "karta": {
+     "tekst": "Trzy pomysły leżą na stole i żadnego nikt jeszcze nie sprawdził.",
+     "rzad": [
+      {
+       "id": "podatek",
+       "tekst": "Podatek od automatyzacji",
+       "opis": "Pionierzy albo osioł doświadczalny.",
+       "wynik": "Pierwsze wpływy są małe. Pierwsze delegacje zagraniczne za to bardzo liczne.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": -3
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": -4
+        },
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": 4
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "przekwalifikowanie",
+       "tekst": "Rok płatnej nauki dla zwolnionych",
+       "opis": "Kosztownie i po ludzku.",
+       "wynik": "Księgowa zostaje operatorką dźwigu i twierdzi, że zawsze o tym marzyła.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "praca",
+         "delta": -5
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 4
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "rynek",
+       "tekst": "Rynek to poukłada",
+       "opis": "Może. Kiedyś.",
+       "wynik": "Rynek układa. Głównie w kieszeniach właścicieli.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": 3
+        },
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": -4
+        },
+        {
+         "co": "antysystem",
+         "delta": 2
+        }
+       ],
+       "dobra": 0
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "czterodni",
+       "tekst": "Czterodniowy tydzień pracy",
+       "opis": "Skoro maszyny pracują, niech ludzie odpoczną.",
+       "wynik": "W piątek nikt nie odbiera telefonu. O to właśnie chodzi.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "pracownicy",
+         "delta": 4
+        },
+        {
+         "co": "grupa",
+         "id": "mlodzi",
+         "delta": 3
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": -3
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 4
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "audyt",
+       "tekst": "Sprawdzić, kogo zwalnia algorytm",
+       "opis": "Mrówcza robota.",
+       "wynik": "Wychodzi na to, że program częściej zwalnia matki. Prezes banku przerywa urlop.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "grupa",
+         "id": "rodziny",
+         "delta": 3
+        },
+        {
+         "co": "rzad",
+         "delta": -1.5
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "strach",
+       "tekst": "Straszyć, bo strach działa",
+       "opis": "Działa. Na wszystkich, nie tylko na Was.",
+       "wynik": "Spot jest tak straszny, że stacja puszcza go po dwudziestej drugiej.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 4
+        },
+        {
+         "co": "antysystem",
+         "delta": 2.5
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -1.5
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Nowe zawody",
+    "tekst": "Powstają zawody, których nazw nie zna słownik. Kto się przekwalifikował, zarabia więcej. Kto nie, ogląda reklamy kursów.",
+    "tygodnie": [
+     16,
+     24
+    ],
+    "start": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 3
+     },
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": -2
+     },
+     {
+      "co": "uwaga",
+      "id": "technologia",
+      "delta": -8
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "praca",
+      "delta": -0.25
+     },
+     {
+      "co": "problem",
+      "id": "technologia",
+      "delta": -0.15
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": 0.12
+     }
+    ],
+    "rzad": 1.0,
+    "karta": {
+     "tekst": "Zostało jedno pytanie: komu państwo da dostęp do danych obywateli?",
+     "rzad": [
+      {
+       "id": "nikomu",
+       "tekst": "Nikomu, dane zostają w kraju",
+       "opis": "Bezpiecznie i drogo.",
+       "wynik": "Serwerownia powstaje w dawnej kopalni. Górnicy oprowadzają wycieczki.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "problem",
+         "id": "technologia",
+         "delta": -3
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 2
+        },
+        {
+         "co": "grupa",
+         "id": "przemysl",
+         "delta": 2
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "firmom",
+       "tekst": "Firmom, za pieniądze",
+       "opis": "Miliardy do budżetu.",
+       "wynik": "Reklamy zaczynają znać daty wizyt u lekarza.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": -5
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -3
+        },
+        {
+         "co": "problem",
+         "id": "zaufanie_panstwa",
+         "delta": 3
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "nauce",
+       "tekst": "Naukowcom, bez nazwisk",
+       "opis": "Mało widowiskowo.",
+       "wynik": "Po roku program wykrywa chorobę dwa lata wcześniej niż lekarz. Lekarz dziękuje.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "zdrowie",
+         "delta": -3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        }
+       ],
+       "dobra": 2
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "prawa",
+       "tekst": "Karta praw cyfrowych",
+       "opis": "Dokument na lata.",
+       "wynik": "Podpisuje ją dwieście tysięcy osób. Własnoręcznie, dla zasady.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "grupa",
+         "id": "mlodzi",
+         "delta": 3
+        },
+        {
+         "co": "niezdecydowani",
+         "kto": "gracz",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "wyciek",
+       "tekst": "Ujawnić wyciek danych",
+       "opis": "Trzeba mieć rację.",
+       "wynik": "Macie rację. Minister dowiaduje się o wycieku z Waszej konferencji.",
+       "skutki": [
+        {
+         "co": "rzad",
+         "delta": -4
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 5
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "suwerennosc",
+       "tekst": "„Nasze dane, nasza sprawa”",
+       "opis": "Krótko i narodowo.",
+       "wynik": "Serwer z flagą na obudowie trafia do memów i do przemówień.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 4
+        },
+        {
+         "co": "polaryzacja",
+         "delta": 1
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   }
+  ],
+  "koniec": {
+   "tekst": "Nikt nie mówi już „sztuczna inteligencja”, tak jak nikt nie mówi „elektryczne światło”. Zostaje pytanie, kto na tym zyskał, i lista tych, którzy pamiętają odpowiedź.",
+   "dobrze": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": 2
+    },
+    {
+     "co": "grupa",
+     "id": "mlodzi",
+     "delta": 3
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 5
+    }
+   ],
+   "zle": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -2
+    },
+    {
+     "co": "antysystem",
+     "delta": 3
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -5
+    }
+   ]
+  }
+ },
+ {
+  "id": "susza",
+  "nazwa": "Trzy suche lata",
+  "opis": "Rzeki są niskie jak nigdy. Najpierw drożeje chleb, potem gasną elektrownie, na końcu zakręcają krany.",
+  "obraz": "wies",
+  "waga": 0.9,
+  "etapy": [
+   {
+    "tytul": "Pęknięta ziemia",
+    "tekst": "Zdjęcie dna Wisły z kamieniem, na którym ktoś wieki temu wyrył datę suszy, robi się najpopularniejszym zdjęciem roku.",
+    "tygodnie": [
+     10,
+     14
+    ],
+    "start": [
+     {
+      "co": "uwaga",
+      "id": "srodowisko",
+      "delta": 25
+     },
+     {
+      "co": "uwaga",
+      "id": "rolnictwo",
+      "delta": 20
+     },
+     {
+      "co": "problem",
+      "id": "rolnictwo",
+      "delta": 8
+     },
+     {
+      "co": "problem",
+      "id": "srodowisko",
+      "delta": 6
+     },
+     {
+      "co": "grupa",
+      "id": "rolnicy",
+      "delta": -7
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "rolnictwo",
+      "delta": 0.3
+     },
+     {
+      "co": "problem",
+      "id": "ceny",
+      "delta": 0.2
+     },
+     {
+      "co": "grupa",
+      "id": "rolnicy",
+      "delta": -0.2
+     },
+     {
+      "co": "problem",
+      "id": "srodowisko",
+      "delta": 0.15
+     }
+    ],
+    "rzad": 0.0,
+    "karta": {
+     "tekst": "Rolnicy chcą odszkodowań teraz, hydrolodzy zbiorników na jutro, a miasta wody dzisiaj.",
+     "rzad": [
+      {
+       "id": "odszkodowania",
+       "tekst": "Wypłacić odszkodowania",
+       "opis": "Szybko i konkretnie.",
+       "wynik": "Komisje szacują straty do późnej nocy, z latarkami.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": 7
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 3
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "zbiorniki",
+       "tekst": "Dziesięć tysięcy małych zbiorników",
+       "opis": "Mało spektakularne. Skuteczne.",
+       "wynik": "Pierwszy zbiornik kopie strażak-ochotnik i jego trzej bracia.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "srodowisko",
+         "delta": -5
+        },
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": 2
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 2
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "modlitwa",
+       "tekst": "Poczekać na deszcz",
+       "opis": "Kiedyś spadnie.",
+       "wynik": "Nie spada.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": -4
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -2.5
+        }
+       ],
+       "dobra": 0
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "wies",
+       "tekst": "Objechać suche powiaty",
+       "opis": "Kurz, kapelusz i dużo słuchania.",
+       "wynik": "Ktoś pokazuje Wam studnię po dziadku. Pierwszy raz jest pusta.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": 4
+        },
+        {
+         "co": "grupa",
+         "id": "male_miasta",
+         "delta": 2
+        },
+        {
+         "co": "dni",
+         "delta": -1
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "klimat",
+       "tekst": "Powiedzieć: to klimat i będzie gorzej",
+       "opis": "Prawda, która dzieli wieś i miasto.",
+       "wynik": "Miasto klaszcze, wieś milczy. Potem przychodzi list od sołtyski: „no wreszcie”.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "grupa",
+         "id": "mlodzi",
+         "delta": 3
+        },
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": -1
+        },
+        {
+         "co": "opinia",
+         "os": "klimat",
+         "delta": -0.03
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "wina",
+       "tekst": "To wina rządu, że nie pada",
+       "opis": "Absurd. Chwytliwy.",
+       "wynik": "Minister odpowiada, że od pogody jest inny resort. Teraz śmieją się z obu stron.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -2
+        },
+        {
+         "co": "polaryzacja",
+         "delta": 1
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Ciemne popołudnie",
+    "tekst": "Elektrownie nie mają czym chłodzić bloków. O siedemnastej w całym województwie gaśnie światło, a w sklepach kończą się świece.",
+    "tygodnie": [
+     18,
+     26
+    ],
+    "start": [
+     {
+      "co": "uwaga",
+      "id": "energia",
+      "delta": 30
+     },
+     {
+      "co": "problem",
+      "id": "energia",
+      "delta": 8
+     },
+     {
+      "co": "antysystem",
+      "delta": 3
+     },
+     {
+      "co": "grupa",
+      "id": "przemysl",
+      "delta": -6
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": -3
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "energia",
+      "delta": 0.25
+     },
+     {
+      "co": "problem",
+      "id": "ceny",
+      "delta": 0.2
+     },
+     {
+      "co": "grupa",
+      "id": "przemysl",
+      "delta": -0.12
+     }
+    ],
+    "rzad": -3.0,
+    "karta": {
+     "tekst": "Trzeba zdecydować, komu wyłączyć prąd najpierw.",
+     "rzad": [
+      {
+       "id": "fabryki",
+       "tekst": "Fabrykom",
+       "opis": "Domy świecą, zmiany stoją.",
+       "wynik": "W hutach cicho pierwszy raz od wojny.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "przemysl",
+         "delta": -5
+        },
+        {
+         "co": "grupa",
+         "id": "rodziny",
+         "delta": 3
+        },
+        {
+         "co": "problem",
+         "id": "praca",
+         "delta": 3
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "rowno",
+       "tekst": "Wszystkim po dwie godziny",
+       "opis": "Sprawiedliwie. Trudno to wytłumaczyć w windzie.",
+       "wynik": "Grafik wyłączeń wisi w każdej klatce. Sąsiedzi zaczynają się znać z imienia.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "polaryzacja",
+         "delta": -1
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "import",
+       "tekst": "Kupić prąd za każdą cenę",
+       "opis": "Świeci się wszędzie. Rachunek też świeci.",
+       "wynik": "Sąsiedzi sprzedają chętnie i drogo.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "energia",
+         "delta": -5
+        },
+        {
+         "co": "problem",
+         "id": "finanse",
+         "delta": 6
+        },
+        {
+         "co": "problem",
+         "id": "ceny",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "atom",
+       "tekst": "Zażądać elektrowni jądrowej w dziesięć lat",
+       "opis": "Wielka rzecz, wielkie liczby.",
+       "wynik": "Makieta elektrowni stoi na konferencji. Ktoś pyta, czy świeci.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 4
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        },
+        {
+         "co": "uwaga",
+         "id": "energia",
+         "delta": 4
+        },
+        {
+         "co": "grupa",
+         "id": "przemysl",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "swiece",
+       "tekst": "Rozdawać latarki i termosy",
+       "opis": "Mały gest w dobrą godzinę.",
+       "wynik": "Na latarkach nie ma logo. Wszyscy i tak wiedzą, od kogo.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "seniorzy",
+         "delta": 3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        },
+        {
+         "co": "kasa",
+         "kto": "gracz",
+         "zl": -60000
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "dymisja",
+       "tekst": "Zażądać dymisji ministra",
+       "opis": "Klasyka gatunku.",
+       "wynik": "Minister odpowiada przy świecy. Wygląda lepiej, niż chcieliście.",
+       "skutki": [
+        {
+         "co": "rzad",
+         "delta": -2
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        },
+        {
+         "co": "polaryzacja",
+         "delta": 1
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   },
+   {
+    "tytul": "Pierwszy deszcz",
+    "tekst": "Pada trzy dni. Ludzie stoją w deszczu bez parasoli, a potem ktoś przypomina, że wszystko to może się powtórzyć.",
+    "tygodnie": [
+     12,
+     20
+    ],
+    "start": [
+     {
+      "co": "grupa",
+      "id": "rolnicy",
+      "delta": 4
+     },
+     {
+      "co": "uwaga",
+      "id": "srodowisko",
+      "delta": -10
+     },
+     {
+      "co": "problem",
+      "id": "rolnictwo",
+      "delta": -3
+     }
+    ],
+    "tydzien": [
+     {
+      "co": "problem",
+      "id": "rolnictwo",
+      "delta": -0.3
+     },
+     {
+      "co": "problem",
+      "id": "energia",
+      "delta": -0.2
+     },
+     {
+      "co": "problem",
+      "id": "ceny",
+      "delta": -0.15
+     },
+     {
+      "co": "uwaga",
+      "id": "srodowisko",
+      "delta": -0.4
+     }
+    ],
+    "rzad": 1.0,
+    "karta": {
+     "tekst": "Zanim kałuże wyschną, trzeba zdecydować, czy wyciągnąć wnioski.",
+     "rzad": [
+      {
+       "id": "plan",
+       "tekst": "Plan wodny na dwadzieścia lat",
+       "opis": "Bez wstążek do przecinania.",
+       "wynik": "Projekt przechodzi, kiedy jeszcze pada. Tydzień później miałby kłopoty.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "srodowisko",
+         "delta": -6
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 2
+        },
+        {
+         "co": "problem",
+         "id": "energia",
+         "delta": -2
+        }
+       ],
+       "dobra": 2
+      },
+      {
+       "id": "dozynki",
+       "tekst": "Wielkie dożynki dziękczynne",
+       "opis": "Pięknie, głośno, na chwilę.",
+       "wynik": "Wieniec ma cztery metry. Zbiorników przybyło siedem.",
+       "skutki": [
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": 3
+        },
+        {
+         "co": "grupa",
+         "id": "kosciol",
+         "delta": 2
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 3
+        }
+       ],
+       "dobra": 0
+      },
+      {
+       "id": "taryfy",
+       "tekst": "Wyższe opłaty za wodę dla największych",
+       "opis": "Ci, którzy zużywają najwięcej, protestują najgłośniej.",
+       "wynik": "Browar grozi wyjazdem. Zostaje.",
+       "skutki": [
+        {
+         "co": "problem",
+         "id": "srodowisko",
+         "delta": -4
+        },
+        {
+         "co": "grupa",
+         "id": "przedsiebiorcy",
+         "delta": -3
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1
+        }
+       ],
+       "dobra": 1
+      }
+     ],
+     "opozycja": [
+      {
+       "id": "pilnowac",
+       "tekst": "Pilnować obietnic",
+       "opis": "Co miesiąc jedna konferencja przy tym samym wyschniętym stawie.",
+       "wynik": "W szóstym miesiącu w stawie jest woda. Konferencja trwa krócej.",
+       "skutki": [
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": 1.5
+        },
+        {
+         "co": "rzad",
+         "delta": -1
+        },
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 2
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "spoldzielnie",
+       "tekst": "Pomagać zakładać spółki wodne",
+       "opis": "Robota od podstaw.",
+       "wynik": "Dwanaście wsi kopie wspólny rów i nazywa go imieniem Waszej partii. Po namyśle zmieniają.",
+       "skutki": [
+        {
+         "co": "struktury",
+         "kto": "gracz",
+         "delta": 3
+        },
+        {
+         "co": "grupa",
+         "id": "rolnicy",
+         "delta": 3
+        },
+        {
+         "co": "kasa",
+         "kto": "gracz",
+         "zl": -90000
+        }
+       ],
+       "dobra": 1
+      },
+      {
+       "id": "zapomniec",
+       "tekst": "Wrócić do innych tematów",
+       "opis": "Pada, więc problemu nie ma.",
+       "wynik": "Nikt już nie pyta o wodę. Do następnego lata.",
+       "skutki": [
+        {
+         "co": "rozped",
+         "kto": "gracz",
+         "delta": 1
+        },
+        {
+         "co": "wiarygodnosc",
+         "kto": "gracz",
+         "delta": -0.5
+        }
+       ],
+       "dobra": 0
+      }
+     ]
+    }
+   }
+  ],
+  "koniec": {
+   "tekst": "Rzeki wracają do brzegów. W podręcznikach zostanie mapa z czerwonymi plamami, a w kilku tysiącach wsi małe stawy, w których dzieci uczą się pływać.",
+   "dobrze": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": 2.5
+    },
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": 3
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 5
+    }
+   ],
+   "zle": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -2
+    },
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": -3
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -5
+    },
+    {
+     "co": "antysystem",
+     "delta": 1
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,642 @@
+{
+ "usposobienia": [
+  {
+   "cecha": "charyzma",
+   "nazwa": "Trybun",
+   "opis": "Ożywa przed tłumem, więdnie nad tabelką."
+  },
+  {
+   "cecha": "charyzma",
+   "nazwa": "Czaruś",
+   "opis": "Po pięciu minutach rozmowy ma nowego przyjaciela. Po miesiącu zapomina jego imię."
+  },
+  {
+   "cecha": "charyzma",
+   "nazwa": "Kapitan",
+   "opis": "Mówi „my” i wszyscy wiedzą, kto prowadzi."
+  },
+  {
+   "cecha": "kompetencje",
+   "nazwa": "Analityk",
+   "opis": "Czyta załączniki. Wszystkie."
+  },
+  {
+   "cecha": "kompetencje",
+   "nazwa": "Rzemieślnik",
+   "opis": "Nie błyszczy, ale dowozi."
+  },
+  {
+   "cecha": "kompetencje",
+   "nazwa": "Prymus",
+   "opis": "Zna odpowiedź, zanim padnie pytanie, i daje to odczuć."
+  },
+  {
+   "cecha": "medialnosc",
+   "nazwa": "Zwierzę telewizyjne",
+   "opis": "Mieści myśl w ośmiu sekundach."
+  },
+  {
+   "cecha": "medialnosc",
+   "nazwa": "Gwiazda sieci",
+   "opis": "Liczy zasięgi przed śniadaniem."
+  },
+  {
+   "cecha": "medialnosc",
+   "nazwa": "Komentator",
+   "opis": "Ma zdanie o wszystkim, zwłaszcza o cudzych błędach."
+  },
+  {
+   "cecha": "uczciwosc",
+   "nazwa": "Sumienie klubu",
+   "opis": "Mówi głośno to, co inni szepczą w kuluarach."
+  },
+  {
+   "cecha": "uczciwosc",
+   "nazwa": "Państwowiec",
+   "opis": "Najpierw urząd, potem partia."
+  },
+  {
+   "cecha": "uczciwosc",
+   "nazwa": "Księgowy",
+   "opis": "Zbiera paragony. Także cudze."
+  },
+  {
+   "cecha": "negocjacje",
+   "nazwa": "Sprawny gracz",
+   "opis": "Każdemu coś obieca i większości dotrzyma."
+  },
+  {
+   "cecha": "negocjacje",
+   "nazwa": "Mediator",
+   "opis": "Potrafi posadzić przy stole ludzi, którzy ze sobą nie rozmawiają."
+  },
+  {
+   "cecha": "negocjacje",
+   "nazwa": "Handlarz",
+   "opis": "Wie, ile kosztuje każdy głos."
+  },
+  {
+   "cecha": "odpornosc",
+   "nazwa": "Czołg",
+   "opis": "Ataki wyłącznie dodają rozpędu."
+  },
+  {
+   "cecha": "odpornosc",
+   "nazwa": "Weteran",
+   "opis": "Przeżyje trzech liderów i dwa rozłamy."
+  },
+  {
+   "cecha": "odpornosc",
+   "nazwa": "Zimna krew",
+   "opis": "Kiedy inni krzyczą, sprawdza kalendarz."
+  }
+ ],
+ "cele": [
+  {
+   "id": "szczyt",
+   "nazwa": "Przywództwo w partii",
+   "opis": "Uważa, że zrobi to lepiej niż obecne kierownictwo.",
+   "ambicja": [
+    65,
+    100
+   ]
+  },
+  {
+   "id": "rzad",
+   "nazwa": "Własne ministerstwo",
+   "opis": "Od lat układa w głowie skład gabinetu. Ze sobą w środku.",
+   "ambicja": [
+    50,
+    100
+   ]
+  },
+  {
+   "id": "palac",
+   "nazwa": "Najwyższy urząd w państwie",
+   "opis": "Nie mówi o tym głośno. Wystarczy popatrzeć, gdzie robi zdjęcia.",
+   "ambicja": [
+    75,
+    100
+   ]
+  },
+  {
+   "id": "bruksela",
+   "nazwa": "Mandat europejski",
+   "opis": "Uczy się języków i lubi pociągi.",
+   "ambicja": [
+    30,
+    75
+   ]
+  },
+  {
+   "id": "miasto",
+   "nazwa": "Ratusz w rodzinnym mieście",
+   "opis": "W stolicy bywa. W domu mieszka.",
+   "ambicja": [
+    25,
+    70
+   ]
+  },
+  {
+   "id": "ustawa",
+   "nazwa": "Jedna porządna ustawa",
+   "opis": "Chce zostawić po sobie przepis, który przetrwa trzy rządy.",
+   "ambicja": [
+    0,
+    60
+   ]
+  },
+  {
+   "id": "spokoj",
+   "nazwa": "Spokojna kadencja",
+   "opis": "Mandat, dyżur w piątek i żadnych kamer.",
+   "ambicja": [
+    0,
+    45
+   ]
+  },
+  {
+   "id": "rewanz",
+   "nazwa": "Rewanż za dawną porażkę",
+   "opis": "Pamięta datę, godzinę i kto się śmiał.",
+   "ambicja": [
+    45,
+    100
+   ]
+  },
+  {
+   "id": "nastepca",
+   "nazwa": "Wychować następców",
+   "opis": "Zna z imienia całą młodzieżówkę.",
+   "ambicja": [
+    0,
+    55
+   ]
+  },
+  {
+   "id": "pieniadze",
+   "nazwa": "Zabezpieczyć przyszłość",
+   "opis": "Zawsze pyta, kto zasiada w radzie nadzorczej.",
+   "ambicja": [
+    40,
+    90
+   ]
+  }
+ ],
+ "slabosci": [
+  {
+   "nazwa": "Próżność",
+   "opis": "Dobrze przygotowana pochwała otwiera wszystkie drzwi."
+  },
+  {
+   "nazwa": "Gadulstwo",
+   "opis": "Tajemnica przeżywa u tej osoby najwyżej do kolacji."
+  },
+  {
+   "nazwa": "Upór",
+   "opis": "Raz zajęte stanowisko trudno zmienić, nawet gdy się pali."
+  },
+  {
+   "nazwa": "Łatwowierność",
+   "opis": "Zbyt długo ufa ludziom, którzy się uśmiechają."
+  },
+  {
+   "nazwa": "Pamiętliwość",
+   "opis": "Urazy trzyma w porządku alfabetycznym."
+  },
+  {
+   "nazwa": "Lęk przed kamerą",
+   "opis": "Na żywo gubi wątek."
+  },
+  {
+   "nazwa": "Kosztowne przyjaźnie",
+   "opis": "Znajomi z biznesu bywają kłopotliwi."
+  },
+  {
+   "nazwa": "Chaos w papierach",
+   "opis": "Oświadczenie majątkowe zawsze w ostatniej chwili."
+  },
+  {
+   "nazwa": "Porywczość",
+   "opis": "Najpierw wysyła wiadomość, potem ją czyta."
+  },
+  {
+   "nazwa": "Przepracowanie",
+   "opis": "Nie umie oddać sprawy komuś innemu."
+  },
+  {
+   "nazwa": "Stare wpisy w sieci",
+   "opis": "Internet pamięta to, o czym ta osoba woli zapomnieć."
+  },
+  {
+   "nazwa": "Rodzina w polityce",
+   "opis": "Krewni na posadach to gotowy nagłówek."
+  }
+ ],
+ "poczatki": {
+  "dobre": [
+   "wspólna młodość w organizacji studenckiej",
+   "kilka lat za sąsiednim biurkiem w samorządzie",
+   "dawna kampania, w której razem rozklejali plakaty",
+   "wspólny region i wspólne pociągi",
+   "wspólny nauczyciel polityki",
+   "dzieci w tej samej szkole"
+  ],
+  "zle": [
+   "stara sprawa o miejsce na liście",
+   "przegrana rywalizacja o ten sam okręg",
+   "słowa z debaty, których nikt nie odwołał",
+   "dawny rozłam, w którym stanęli po dwóch stronach",
+   "spór o stanowisko sprzed lat",
+   "artykuł, o którym każde wie, kto był źródłem"
+  ]
+ },
+ "zdarzenia": [
+  {
+   "ton": 1,
+   "ile": 8,
+   "gdzie": "wszedzie",
+   "powod": "wspólna noc nad projektem ustawy"
+  },
+  {
+   "ton": 1,
+   "ile": 7,
+   "gdzie": "wszedzie",
+   "powod": "długa rozmowa w pociągu"
+  },
+  {
+   "ton": 1,
+   "ile": 16,
+   "gdzie": "wszedzie",
+   "powod": "publiczna obrona przed atakiem mediów"
+  },
+  {
+   "ton": 1,
+   "ile": 10,
+   "gdzie": "wszedzie",
+   "powod": "dotrzymane słowo w głosowaniu"
+  },
+  {
+   "ton": 1,
+   "ile": 9,
+   "gdzie": "wszedzie",
+   "powod": "wspólny wyjazd delegacji"
+  },
+  {
+   "ton": 1,
+   "ile": 12,
+   "gdzie": "wszedzie",
+   "powod": "pomoc w rodzinnym kłopocie"
+  },
+  {
+   "ton": 1,
+   "ile": 9,
+   "gdzie": "partia",
+   "powod": "wspólna trasa po województwie"
+  },
+  {
+   "ton": 1,
+   "ile": 15,
+   "gdzie": "partia",
+   "powod": "oddane miejsce na liście"
+  },
+  {
+   "ton": 1,
+   "ile": 8,
+   "gdzie": "partia",
+   "powod": "zgodny front na zarządzie"
+  },
+  {
+   "ton": 1,
+   "ile": 11,
+   "gdzie": "inne",
+   "powod": "kulisy porozumienia ponad podziałami"
+  },
+  {
+   "ton": 1,
+   "ile": 6,
+   "gdzie": "inne",
+   "powod": "żart, który rozładował sesję"
+  },
+  {
+   "ton": -1,
+   "ile": -8,
+   "gdzie": "wszedzie",
+   "powod": "kłótnia na antenie"
+  },
+  {
+   "ton": -1,
+   "ile": -15,
+   "gdzie": "wszedzie",
+   "powod": "przeciek do gazety"
+  },
+  {
+   "ton": -1,
+   "ile": -7,
+   "gdzie": "wszedzie",
+   "powod": "złośliwość w kuluarach"
+  },
+  {
+   "ton": -1,
+   "ile": -10,
+   "gdzie": "wszedzie",
+   "powod": "niedotrzymane ustalenie"
+  },
+  {
+   "ton": -1,
+   "ile": -12,
+   "gdzie": "partia",
+   "powod": "spór o miejsce na liście"
+  },
+  {
+   "ton": -1,
+   "ile": -9,
+   "gdzie": "partia",
+   "powod": "podział zasług za wspólną pracę"
+  },
+  {
+   "ton": -1,
+   "ile": -16,
+   "gdzie": "partia",
+   "powod": "głos przeciw na zarządzie w ważnej sprawie"
+  },
+  {
+   "ton": -1,
+   "ile": -8,
+   "gdzie": "partia",
+   "powod": "pominięcie przy podziale zadań"
+  },
+  {
+   "ton": -1,
+   "ile": -14,
+   "gdzie": "inne",
+   "powod": "oskarżenie z mównicy"
+  },
+  {
+   "ton": -1,
+   "ile": -9,
+   "gdzie": "inne",
+   "powod": "wniosek do komisji etyki"
+  },
+  {
+   "ton": -1,
+   "ile": -7,
+   "gdzie": "inne",
+   "powod": "wyłączony mikrofon"
+  }
+ ],
+ "plany": [
+  {
+   "id": "srodek",
+   "nazwa": "Marsz do środka",
+   "opis": "Partia łagodzi ton i bierze się za niezdecydowanych.",
+   "slad": "Ostre wypowiedzi znikają z ich profili jedna po drugiej.",
+   "tygodni": 26,
+   "celem": false,
+   "style": [
+    "wyrachowany"
+   ],
+   "udany": "Ludzie, którzy nigdy na nich nie głosowali, zaczynają się wahać.",
+   "nieudany": "Dawni wyborcy pytają, gdzie się podziała ich partia.",
+   "skutki": [
+    {
+     "co": "niezdecydowani",
+     "kto": "gracz",
+     "delta": 7
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 8
+    }
+   ],
+   "kara": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -2
+    },
+    {
+     "co": "frakcje",
+     "kto": "gracz",
+     "delta": -5
+    }
+   ]
+  },
+  {
+   "id": "wojna",
+   "nazwa": "Wojna na wyniszczenie",
+   "opis": "Każdy tydzień zaczynają od ataku na jednego przeciwnika.",
+   "slad": "Ich ludzie zbierają stare nagrania i oświadczenia majątkowe.",
+   "tygodni": 20,
+   "celem": true,
+   "style": [
+    "ofensywny",
+    "radykalny"
+   ],
+   "udany": "Seria uderzeń trafia. Przeciwnik się tłumaczy, a oni prowadzą narrację.",
+   "nieudany": "Wyborcy mają dość awantury i winią tego, kto ją zaczął.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 10
+    },
+    {
+     "co": "polaryzacja",
+     "delta": 2
+    }
+   ],
+   "kara": [
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": -3
+    },
+    {
+     "co": "antysystem",
+     "delta": 1
+    }
+   ]
+  },
+  {
+   "id": "teren",
+   "nazwa": "Powrót do powiatów",
+   "opis": "Pieniądze i ludzie idą w teren, z dala od kamer.",
+   "slad": "W małych miastach wynajmują lokale po bankach.",
+   "tygodni": 30,
+   "celem": false,
+   "style": [
+    "terenowy",
+    "wyrachowany"
+   ],
+   "udany": "W stu powiatach świeci się u nich światło do późna.",
+   "nieudany": "Biura stoją, ale nikt do nich nie zagląda.",
+   "skutki": [
+    {
+     "co": "struktury",
+     "kto": "gracz",
+     "delta": 7
+    },
+    {
+     "co": "mobilizacja",
+     "kto": "gracz",
+     "sila": 0.03
+    }
+   ],
+   "kara": [
+    {
+     "co": "kasa",
+     "kto": "gracz",
+     "zl": -900000
+    }
+   ]
+  },
+  {
+   "id": "podkup",
+   "nazwa": "Polowanie na cudzych ludzi",
+   "opis": "Szukają niezadowolonych w innych klubach i obiecują im miejsca na listach.",
+   "slad": "Ich skarbnik jada kolacje z cudzymi posłami.",
+   "tygodni": 18,
+   "celem": true,
+   "style": [
+    "ofensywny",
+    "wyrachowany"
+   ],
+   "udany": "Transfer ogłoszony na wspólnej konferencji.",
+   "nieudany": "Nikt nie przyszedł, za to wszyscy dowiedzieli się o rozmowach.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 9
+    }
+   ],
+   "kara": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -2
+    }
+   ]
+  },
+  {
+   "id": "twarz",
+   "nazwa": "Nowa twarz",
+   "opis": "Lider dostaje trenera, nową fryzurę i trzy programy w miesiącu.",
+   "slad": "Lider coraz częściej gotuje, biega i czyta dzieciom.",
+   "tygodni": 22,
+   "celem": false,
+   "style": [
+    "internetowy",
+    "ofensywny",
+    "wyrachowany"
+   ],
+   "udany": "Ludzie mówią o liderze: „właściwie to da się lubić”.",
+   "nieudany": "Internet robi z sesji zdjęciowej żart tygodnia.",
+   "skutki": [
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": 5
+    }
+   ],
+   "kara": [
+    {
+     "co": "lider",
+     "kto": "gracz",
+     "delta": -3
+    }
+   ]
+  },
+  {
+   "id": "sojusz",
+   "nazwa": "Ciche zaloty",
+   "opis": "Szykują grunt pod wspólne listy albo koalicję.",
+   "slad": "Dwoje liderów coraz częściej pije kawę przy tym samym stoliku.",
+   "tygodni": 24,
+   "celem": true,
+   "style": [
+    "terenowy",
+    "wyrachowany"
+   ],
+   "udany": "Obie strony mówią już o sobie wyłącznie dobrze.",
+   "nieudany": "Zdjęcie ze spotkania wycieka i wszyscy zaprzeczają.",
+   "skutki": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": 1
+    }
+   ],
+   "kara": [
+    {
+     "co": "frakcje",
+     "kto": "gracz",
+     "delta": -4
+    }
+   ]
+  },
+  {
+   "id": "rozlam",
+   "nazwa": "Klin w cudzej partii",
+   "opis": "Dokarmiają skrzydło niezadowolonych u konkurenta.",
+   "slad": "Bardzo głośno chwalą „rozsądnych ludzi” w cudzej partii.",
+   "tygodni": 24,
+   "celem": true,
+   "style": [
+    "ofensywny",
+    "radykalny"
+   ],
+   "udany": "U przeciwnika skrzydła przestają się do siebie odzywać.",
+   "nieudany": "Przeciwnik zwiera szeregi i dziękuje za reklamę.",
+   "skutki": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 5
+    }
+   ],
+   "kara": [
+    {
+     "co": "rozped",
+     "kto": "najblizszy_rywal",
+     "delta": 6
+    }
+   ]
+  },
+  {
+   "id": "rozliczenie",
+   "nazwa": "Wielkie rozliczenie",
+   "opis": "Zbierają dokumenty przeciw rządzącym i czekają na dobry moment.",
+   "slad": "Posłowie składają po dziesięć interpelacji dziennie.",
+   "tygodni": 28,
+   "celem": false,
+   "style": [
+    "ofensywny",
+    "radykalny",
+    "wyrachowany"
+   ],
+   "udany": "Raport trafia na wszystkie anteny naraz.",
+   "nieudany": "W raporcie jest błąd na trzeciej stronie i nikt nie czyta czwartej.",
+   "skutki": [
+    {
+     "co": "rzad",
+     "delta": -3
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 8
+    }
+   ],
+   "kara": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -3
+    }
+   ]
+  }
+ ]
+}

@@ -156,6 +156,7 @@ export function spelniony(w: Swiat, s: StanGry, x: Warunek, kto: string): boolea
         if (b === 'sondaz') return 100 * (srednia(w, s)[kto] ?? 0);
         if (b === 'dniRzadu') return s.rzad.udzial[kto] ? 7 * (s.tydzien - s.rzad.od) : 0;
         break;
+      case 'glowa': return s.rzad.udzial[s.glowa.partia] ? 0 : 1; // głowa państwa spoza rządzącej koalicji
       case 'rzad':
         if (b === 'ocena') return 50 + s.nastroje.ocenaRzadu;
         if (b === 'partii') return Object.keys(s.rzad.udzial).length;

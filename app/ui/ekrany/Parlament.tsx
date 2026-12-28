@@ -1,3 +1,4 @@
+import { Komisja } from './Komisja.tsx';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Glos, WidokParlamentu } from '../../../engine/src/index.ts';
 import { Czlowiek, Info, Karta, Kropka, Stan, uzyjDanych, uzyjGry, uzyjPartii, Zakladki } from '../czesci.tsx';
@@ -74,12 +75,12 @@ function Projekt({ d }: { d: Druk }) {
         <span className="drobne">{x.powody.map((p) => `${p.za ? '+' : '−'} ${p.tekst}`).join(' · ') || 'Brak wyraźnego zdania'}</span>
         {x.partia !== v.gracz && !d.rozmowy.includes(x.partia) && glosujemy && <Kuluary druk={d.id} klub={x.partia} glos={x.glos} nasz={d.moj} zlagodz={d.moj && d.rodzaj === 'program' && d.skala === 1} />}</li>)}</ul>
       <p className="drobne">Każda rozmowa zajmuje dzień lidera. Z jednym klubem można rozmawiać o projekcie tylko raz.</p></details>
+    {d.wKomisji && <details open={d.moj}><summary>Rozgrywka w komisji{d.sprawozdawca ? '' : d.moj ? ' (brak sprawozdawcy)' : ''}</summary><Leniwe>{() => <Komisja druk={d.id} />}</Leniwe></details>}
     {d.rodzaj === 'program' && (d.etap === 'komisja' || d.wnioski.length > 0) && <details><summary>Poprawki{d.wnioski.length ? ` (${d.wnioski.length})` : ''}</summary><Leniwe>{() => <Poprawki druk={d.id} />}</Leniwe></details>}
     <Droga d={d} />
     {d.glosowania.length > 0 && <div>{d.glosowania.map((g) => <WynikGlosowania key={g.id} g={g} />)}</div>}
     <div className="wiersz odstep">
       {moj && glosujemy && !d.moj && <label>Nasz klub <select value={d.moje ?? ''} disabled={zajete} onChange={(e) => void rob('stanowisko', { druk: d.id, glos: (e.target.value || null) as Glos | 'wolne' | null })}><option value="">jak radzi szef klubu{d.moje ? '' : ` (${GLOS[moj.glos]})`}</option>{(['za', 'przeciw', 'wstrzymuje', 'wolne'] as const).map((g) => <option key={g} value={g}>{GLOS[g]}</option>)}</select></label>}
-      {d.tempo && <><button type="button" disabled={zajete} onClick={() => void rob('tempo', { druk: d.id, szybciej: true })}>Przyspiesz prace</button><button type="button" disabled={zajete} onClick={() => void rob('tempo', { druk: d.id, szybciej: false })}>Do zamrażarki</button></>}
       {d.moj && ['podpisy', 'komisja'].includes(d.etap) && <button type="button" className="zly" disabled={zajete} onClick={() => void rob('wycofaj', { druk: d.id })}>Wycofaj projekt</button>}
     </div>
   </Karta>;

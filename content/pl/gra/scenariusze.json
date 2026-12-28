@@ -1,0 +1,82 @@
+[
+ {
+  "id": "rozlam",
+  "nazwa": "Wielki rozłam",
+  "opis": "Największa partia pęka na pół w dniu, w którym zaczynasz. Jej wyborcy rozglądają się za nowym domem.",
+  "obraz": "kongres",
+  "trudnosc": "latwy",
+  "dla": "obie",
+  "zmiana": "rozlam",
+  "skutki": [],
+  "wstep": "Zaczyna się od trzaśnięcia drzwiami: największa partia w kraju właśnie się podzieliła."
+ },
+ {
+  "id": "przyspieszone",
+  "nazwa": "Przyspieszone wybory",
+  "opis": "Rząd traci większość pierwszego dnia. Kampania zaczyna się natychmiast, a Ty masz to, co masz.",
+  "obraz": "urna",
+  "trudnosc": "trudny",
+  "dla": "istniejaca",
+  "zmiana": "przyspieszone",
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": 3
+   }
+  ],
+  "wstep": "Rząd traci większość jednym głosem. Tym jednym głosem zaczyna się Twoja historia."
+ },
+ {
+  "id": "skandal",
+  "nazwa": "Po skandalu",
+  "opis": "Przejmujesz partię dzień po największej aferze w jej historii. Wszyscy pytają, czy było warto.",
+  "obraz": "redakcja",
+  "trudnosc": "trudny",
+  "dla": "istniejaca",
+  "zmiana": "skandal",
+  "skutki": [],
+  "wstep": "Poprzednie kierownictwo wychodzi tylnymi drzwiami. Przednimi wchodzisz Ty, a za Tobą czterdzieści kamer."
+ },
+ {
+  "id": "pustka",
+  "nazwa": "Pusta kasa",
+  "opis": "Komornik, stare faktury i wspaniali ludzie, którzy pracują za darmo.",
+  "obraz": "gabinet",
+  "trudnosc": "sredni",
+  "dla": "obie",
+  "zmiana": "pustka",
+  "skutki": [
+   {
+    "co": "struktury",
+    "kto": "gracz",
+    "delta": 6
+   },
+   {
+    "co": "frakcje",
+    "kto": "gracz",
+    "delta": 8
+   }
+  ],
+  "wstep": "W sejfie partii leży zszywacz i lista dłużników. Partia jest na niej pierwsza."
+ },
+ {
+  "id": "odwilz",
+  "nazwa": "Zmęczony kraj",
+  "opis": "Ludzie mają dość wszystkich. Rekordowo wielu nie wie, na kogo głosować.",
+  "obraz": "ulica",
+  "trudnosc": "latwy",
+  "dla": "obie",
+  "zmiana": "odwilz",
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": 6
+   },
+   {
+    "co": "polaryzacja",
+    "delta": -8
+   }
+  ],
+  "wstep": "W badaniach wygrywa odpowiedź „nikt z nich”. To dobry moment, żeby być kimś innym."
+ }
+]

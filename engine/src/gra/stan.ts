@@ -1,4 +1,5 @@
 /** Pełny stan gry: zwykłe dane, które można zapisać do pliku i odtworzyć co do bitu. */
+import type { EpokiGry, FabulyGry, KanalGry, LudzieGry, OcenaReformy, OsiagniecieGry, Rocznik, RolaWatku, Slowo, StrategiaGry, WspolneKolo } from './stanOpowiesci.ts';
 import type { Automat, BilansKadencji, Dyplomacja, Kryzys, KryzysMiniony, Obietnica, OrganizacjaGry, PoprawkaDruku, Referendum, Sledcza, SpolkiGry, ReferendumMinione, Wyscig } from './stanPanstwa.ts';
 import { polePrzestrzenne } from '../prognoza.ts';
 import { zbudujModel, type Model } from '../elektorat.ts';
@@ -12,10 +13,10 @@ import { ordynacjaTypu, regula, zmienRegule, type OrdynacjaTypu, type ZbiorRegul
 import { hareNiemeyer } from '../podzial.ts';
 import { strumien } from '../losowosc.ts';
 
-export const WERSJA_STANU = 11;
+export const WERSJA_STANU = 12;
 /** Zapis z poprzedniej wersji dostaje pola, których wtedy nie było. Nieznanych wersji nie rusza. */
 export function przeniesZapis(s: StanGry): void {
-  if (![8, 9, 10].includes(s.wersja)) return;
+  if (![8, 9, 10, 11].includes(s.wersja)) return;
   s.rozped ??= {}; s.boomy ??= []; s.boomyMinione ??= []; s.slady ??= []; s.relacjeMediow ??= {}; s.wiadomosci ??= [];
   s.przeplywy ??= { zuzycie: {}, wpadki: {}, stale: {}, wahajacy: {}, tlo: 0.11, strumienie: {}, liderzy: {}, odplywy: {}, szczyty: {} };
   // Wersja 1.3 karała małe nowe partie za sam rozmiar i ta strata rosła bez końca. Zdejmujemy ją, żeby gracz nie musiał jej odrabiać
@@ -108,7 +109,7 @@ export interface Glosowanie {
 }
 type EtapDruku = 'podpisy' | 'komisja' | 'czytanie' | 'druga' | 'ponownie' | 'glowa' | 'trybunal' | 'weto' | 'wniosek' | 'referendum' | 'obowiazuje' | 'odrzucony' | 'wycofany' | 'zawetowany' | 'niekonstytucyjny' | 'wygasl';
 /** Dziedziny to problemy społeczne: na te pierwsze idzie więcej, na drugie mniej. */
-export interface Budzet { rok: number; deficyt: -1 | 0 | 1; wiecej: string[]; mniej: string[]; /** Data złożenia w pierwszej izbie: od niej biegną cztery miesiące. */ przedlozony: string; /** Głowa państwa już rozważyła skrócenie kadencji. */ poTerminie?: boolean }
+export interface Budzet { rok: number; deficyt: -1 | 0 | 1; wiecej: string[]; mniej: string[]; /** Dziedzina -> od −2 (duże cięcie) do 2 (duże pieniądze). Gdy są, z nich wynikają obie listy. */ suwaki?: Record<string, number>; /** Data złożenia w pierwszej izbie: od niej biegną cztery miesiące. */ przedlozony: string; /** Głowa państwa już rozważyła skrócenie kadencji. */ poTerminie?: boolean }
 export interface Druk {
   id: number; rodzaj: 'program' | 'uchylenie' | 'ustroj' | 'konstytucja' | 'budzet'; /** Treść ustawy budżetowej. */ budzet?: Budzet;
   /** Program albo zmiany ustroju, których dotyczy projekt. */
@@ -120,11 +121,13 @@ export interface Druk {
   glosowania: Glosowanie[]; poprawki?: boolean; /** Poprawki klubów zgłoszone w komisji. */ wnioski: PoprawkaDruku[]; referendum?: { tak: number; frekwencja: number };
   /** Kolejne kroki projektu z datami. */
   przebieg: { data: string; krok: string; tekst: string; dobrze?: boolean }[];
+  /** Poseł, który prowadzi projekt i odpowiada za niego nazwiskiem. */ sprawozdawca?: string; /** Nastawienie izby po ruchach w komisji: dodatnie pomaga projektowi. */ grunt?: number;
   /** Co zrobiła głowa państwa i kto nią wtedy był. */
   decyzja?: { data: string; co: 'podpis' | 'weto' | 'trybunal'; kto: string; nazwa: string };
 }
 export interface Porazka { etap: EtapDruku; tydzien: number; glowa: string; kadencja: number; ile: number }
 export * from './stanPanstwa.ts';
+export * from './stanOpowiesci.ts';
 export interface Parlament {
   kadencja: number; od: string; koniec: string;
   /** Marszałkowie: id osoby. */
@@ -137,6 +140,7 @@ export interface Parlament {
   glosowania: Glosowanie[];
   /** Ostatni wniosek danego rodzaju: tydzień. */
   wnioski: Record<string, number>;
+  /** Punkty wpływu w komisjach: ile ruchów w pracach nad projektami może jeszcze zrobić partia gracza. */ wplywy?: number; ruchy?: { druk: number; ruch: string; data: string; tekst: string }[];
   /** Projekty, które przepadły: pamięć na lata, żeby rząd i kluby nie wracały w kółko z tym samym. */
   porazki?: Record<string, Porazka>;
   /** Głosowanie nad absolutorium dla rządu, który wykonywał budżet. */
@@ -171,7 +175,7 @@ export interface SprawaSadowa {
   /** 0: czeka na zgodę izby. */ instancja: 0 | 1 | 2; sad: string; od: string; termin: number; /** Szansa, że wygra wnoszący. */ szansa: number; stan: 'toczy' | 'wygrana' | 'przegrana' | 'umorzona'; historia: { data: string; tekst: string }[]; dane: Record<string, string | number>;
 }
 interface SadyGry { numer: number; sprawy: SprawaSadowa[]; archiwum: SprawaSadowa[]; /** partia -> do kiedy bez subwencji i ile jej było. */ bezSubwencji: Record<string, { do: string; ile: number }>; /** partia -> 0-100, nieporządek w finansach. */ uchybienia: Record<string, number> }
-export interface Sprawa { klucz: string; typ: string; tytul: string; tekst: string; termin: number; opcje: { id: string; tekst: string; opis: string }[]; domyslna: string; dane: Record<string, string | number | string[]> }
+export interface Sprawa { klucz: string; typ: string; tytul: string; tekst: string; termin: number; opcje: { id: string; tekst: string; opis: string }[]; domyslna: string; dane: Record<string, string | number | string[]>; /** Ilustracja do karty i ludzie, których widać. */ obraz?: string; postacie?: RolaWatku[]; watek?: string }
 interface ZmianaReguly { zbior: 'wybory' | 'ustroj'; regula: string; od: string; wartosc: unknown; podstawa: string }
 export interface WydarzenieAktywne { klucz: string; id: string; partia: string; tydzien: number; termin: number }
 export interface Naglowek { medium: string; tekst: string; ton: -1 | 0 | 1; partia?: string; problem?: string }
@@ -315,6 +319,9 @@ export type BlokCzasu = 'teren' | 'media' | 'izba' | 'partia' | 'gminy' | 'europ
 export type Grafik = Record<BlokCzasu, number>;
 export interface CelKwartalu { id: 'sondaze' | 'czlonkowie' | 'struktury' | 'kasa' | 'znajomosc' | 'jednosc'; od: number; do: number; start: number; cel: number }
 export interface StanGry {
+  /** Od wersji 2.0, tak samo opcjonalne. */
+  ludzie?: LudzieGry; fabuly?: FabulyGry; epoki?: EpokiGry; slowa?: Slowo[]; reformy?: OcenaReformy[]; kanal?: KanalGry; strategia?: StrategiaGry; wspolneKolo?: WspolneKolo | null;
+  roczniki?: Rocznik[]; osiagniecia?: OsiagniecieGry[]; scenariusz?: string; /** Krok samouczka albo null, gdy gracz go zamknął. */ samouczek?: number | null; /** Tura trwa miesiąc, a drobne sprawy załatwia sztab. */ szybko?: boolean;
   /** Od wersji 1.5. Starsze zapisy nie mają tych pól: moduły zakładają je przy pierwszym tygodniu. */
   wstrzasy?: { aktywne: Wstrzas[]; minione: (Wstrzas & { koniec: string })[] };
   projekty?: { numer: number; lista: Projekt[] };

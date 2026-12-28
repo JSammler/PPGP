@@ -1,4 +1,5 @@
 /** Parlament, rząd, ustrój i ludzie: to, co gracz widzi na ekranach. Liczone na żądanie, bo obejmuje setki ocen. */
+import { charakter, stosunek, widokWiezi } from './wiezi.ts';
 import { srednia } from './sondazeGry.ts';
 import { wzorPoprawki } from './poprawki.ts';
 import { renoma } from './seniorzy.ts';
@@ -7,8 +8,8 @@ import { glosOsoby, opisWiekszosci, prognozaGlosowania, type Stanowisko } from '
 import { progKlubu } from './kadencja.ts';
 import { mandaty, osoba, wIzbie, wszyscy, zyciorys, type Czlowiek } from './osoby.ts';
 import { checKoalicji, czerwoneLinie, funkcjaMinistra, kosztProgramow, partiaResortu, podzialTek, postulatyPartii, prognozaRzadu, przeszkodaNieufnosci, wiekszoscIzby, zapleczeRzadu, zebranySklad } from './rzad.ts';
-import { nazwaOsoby, znajdz, type Druk, type Glosowanie, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
-import { budzetProgramow, izbaPl, komisjaDruku, KONCOWE, MIN_NOWA, obowiazuje, ocenaDruku, opisTrybu, partiaMarszalka, prognozaDruku, przeszkodaProjektu, stanowisko, szefRzadu, wymaganaWiekszosc, zdanieRzadu, type NowyProjekt } from './ustawy.ts';
+import { partia, type Glos, nazwaOsoby, znajdz, type Druk, type Glosowanie, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
+import { budzetProgramow, izbaPl, komisjaDruku, KONCOWE, MIN_NOWA, obowiazuje, ocenaDruku, opisTrybu, prognozaDruku, przeszkodaProjektu, stanowisko, szefRzadu, wymaganaWiekszosc, zdanieRzadu, type NowyProjekt } from './ustawy.ts';
 
 const kluby = (w: Swiat, s: StanGry, izba: 0 | 1): string[] => { const m = mandaty(s, izba); return Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza && m[p]).sort((a, b) => m[b]! - m[a]! || (a < b ? -1 : 1)); };
 const krotko = (s: StanGry, id: string | null) => { const x = osoba(s, id); return x ? { id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia } : null; };
@@ -59,7 +60,7 @@ export function widokParlamentu(w: Swiat, s: StanGry) {
       id: d.id, rodzaj: d.rodzaj, nazwa: d.nazwa, nowa: !!d.nowa, tresc: d.tresc, skala: d.skala, kto: d.kto, tryb: opisTrybu(w, s, d), etap: d.etap, data: d.data, tygodni: d.termin - s.tydzien, izba, trwa, moj: d.kto === ja, rozmowy: d.rozmowy,
       komisja: { nazwa: znajdz(t.komisje, komisja, 'komisja').nazwa, partia: s.parlament.komisje[komisja] ?? null }, referendum: d.referendum ?? null,
       glosowania: d.glosowania.map(pokazGlosowanie),
-      moje: s.parlament.stanowiska[d.id] ?? null, tempo: trwa && d.etap === 'komisja' && d.rodzaj !== 'konstytucja' && s.parlament.wnioski[`tempo/${d.id}/${ja}`] === undefined && (partiaMarszalka(s, 0) === ja || s.parlament.komisje[komisja] === ja),
+      moje: s.parlament.stanowiska[d.id] ?? null, sprawozdawca: d.sprawozdawca ?? null, grunt: Math.round(100 * (d.grunt ?? 0)), wKomisji: trwa && d.etap === 'komisja' && d.rodzaj !== 'konstytucja',
       ...(trwa ? {
         wymog: opisWiekszosci(wymaganaWiekszosc(w, s, d, izba)), prognoza: prognozaDruku(w, s, d, izba),
         stanowiska: (izba ? k1 : k0).map((p) => { const o = stanowisko(w, s, d, p); return { partia: p, ile: (izba ? m1 : m0)[p]!, glos: o.glos, umowa: d.umowy[p] === 'za', niepewny: Math.abs(o.wynik) < 0.5, powody: powody(o) }; }),
@@ -213,13 +214,22 @@ export function widokLudzi(w: Swiat, s: StanGry, id?: string) {
   return l.map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, wiek: x.o.wiek, region: x.o.region, izba: x.o.izba, funkcja: funkcja(w, x), waga: wazny(x), lojalnosc: x.partia === s.gracz && !x.lider ? Math.round(x.o.lojalnosc) : null })).sort((a, b) => b.waga - a.waga);
 }
 const dawny = (s: StanGry, id: string): Czlowiek | undefined => { const o = s.seniorzy.find((y) => y.id === id); return o && { o, partia: o.partia, lider: false, zaRzadem: false }; };
+const GLOS_Z_KODU: Readonly<Record<string, Glos>> = { z: 'za', p: 'przeciw', w: 'wstrzymuje' };
 export function widokOsoby(w: Swiat, s: StanGry, id: string) {
   const g = s.glowa;
   const urzednik = Object.values(g.kancelaria).find((o) => o.id === id);
   const x: Czlowiek | undefined = g.id === id || urzednik ? { o: urzednik ?? g, partia: g.partia, lider: false, zaRzadem: false } : osoba(s, id) ?? dawny(s, id);
   if (!x) return null;
   const { o } = x;
+  const ch = charakter(w, o);
+  const mandat = o.izba === 0 || o.izba === 1 || x.lider;
+  // Ostatnie głosowania tej osoby: jak głosuje i czy słucha klubu
+  const glosy = mandat ? wszystkieGlosowania(s).map(({ g: v }) => v).sort((a, b) => b.id - a.id).slice(0, 60).flatMap((v) => { if (v.kandydaci || v.komisja) return []; const kod = glosOsoby(v, x, mandatOd(w, x, v.izba, s.parlament.od)); if (kod === null) return []; const k = GLOS_Z_KODU[kod[0]!] ?? 'nieobecny'; const st = v.kluby[x.partia]?.stanowisko; return [{ id: v.id, sprawa: v.sprawa, data: v.data, glos: k, zKlubem: !st || st === 'wolne' || k === 'nieobecny' || k === st }]; }) : [];
+  const prowadzi = s.parlament.druki.filter((d) => d.sprawozdawca === o.id).slice(-5).reverse().map((d) => ({ nazwa: d.nazwa, etap: d.etap }));
   return {
+    charakter: { usposobienie: ch.usposobienie, cel: ch.cel, slabosc: ch.slabosc }, wiezi: widokWiezi(s, o.id), pamiec: [...(s.ludzie?.pamiec[o.id] ?? [])].reverse(), slawa: Math.round(s.ludzie?.slawa[o.id] ?? 0), slawaLidera: Math.round(s.ludzie?.slawa[partia(s, s.gracz).lider.id] ?? 0),
+    poziomAmbicji: x.partia === s.gracz ? Math.round(o.ambicja) : null, naSali: { glosow: glosy.length, zKlubem: glosy.length ? Math.round((100 * glosy.filter((y) => y.zKlubem).length) / glosy.length) : null, obecnosc: glosy.length ? Math.round((100 * glosy.filter((y) => y.glos !== 'nieobecny').length) / glosy.length) : null }, glosy: glosy.slice(0, 10), prowadzi,
+    doLidera: x.partia === s.gracz && !x.lider ? Math.round(stosunek(s, o.id, partia(s, s.gracz).lider.id)) : null, nastepca: s.ludzie?.nastepca?.id === o.id,
     renoma: renoma(w, s, o, x.partia, srednia(w, s)),
     id, nazwa: nazwaOsoby(o), partia: x.partia, wiek: o.wiek, plec: o.plec, region: znajdz(w.t.swiat.wojewodztwa, o.region, 'region').nazwa, funkcja: funkcja(w, x), lider: x.lider, cechy: o.cechy, przeszlosc: w.t.przeszlosci.find((p) => p.id === o.przeszlosc)?.nazwa ?? '',
     ...zyciorys(w, s, x), swoj: x.partia === s.gracz, poziomLojalnosci: x.partia === s.gracz && !x.lider ? Math.round(o.lojalnosc) : null,

@@ -2,7 +2,7 @@
 import { dodajDni, dodajMiesiace } from '../kalendarz.ts';
 import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
-import { bladBudzetu, drukBudzetu, straconeProby, NAZWA_DEFICYTU, propozycjaBudzetu, rokGry } from './budzet.ts';
+import { BILANS_BUDZETU, bladBudzetu, reakcjaBudzetu, skutekZlozenia, drukBudzetu, straconeProby, NAZWA_DEFICYTU, propozycjaBudzetu, rokGry } from './budzet.ts';
 import { glosuj, opisWiekszosci, prognozaGlosowania, wynikTekst, zapiszGlosowanie, type Stanowisko } from './glosowania.ts';
 import { mandaty } from './osoby.ts';
 import { prognozaRzadu, skrocKadencje, wobecRzadu, wotumZaufania, zebranySklad } from './rzad.ts';
@@ -133,11 +133,12 @@ export function zlozBudzet(w: Swiat, s: StanGry, b: Omit<Budzet, 'przedlozony' |
   // Projekt złożony po terminie parlament rozpatruje szybciej
   const praca = straconeProby(s, rok) ? 1 : s.data.slice(5) < '10-10' && s.data.slice(5) > '08-31' ? 9 : 4;
   const d: Druk = {
-    id: ++s.parlament.numerDruku, rodzaj: 'budzet', budzet: { rok, deficyt: b.deficyt, wiecej: [...b.wiecej], mniej: [...b.mniej], przedlozony: s.data }, tresc: [], nazwa: `Ustawa budżetowa na ${rok} r.`, skala: 1, kto: szef, tryb: 'rzadowy',
+    id: ++s.parlament.numerDruku, rodzaj: 'budzet', budzet: { rok, deficyt: b.deficyt, wiecej: [...b.wiecej], mniej: [...b.mniej], ...(b.suwaki ? { suwaki: { ...b.suwaki } } : {}), przedlozony: s.data }, tresc: [], nazwa: `Ustawa budżetowa na ${rok} r.`, skala: 1, kto: szef, tryb: 'rzadowy',
     etap: 'komisja', od: s.tydzien, termin: s.tydzien + praca + los.calkowita(2), data: s.data, umowy: {}, rozmowy: [], glosowania: [], wnioski: [], przebieg: [],
   };
   krokDruku(s, d, 'zlozony', `Rząd składa projekt: budżet ${opisBudzetu(b.deficyt)}`);
   s.parlament.druki.push(d);
+  skutekZlozenia(w, s, d.budzet!);
   const nazwy = (l: readonly string[]): string => l.map((p) => znajdz(w.t.problemy, p, 'problem').nazwa.toLowerCase()).join(', ');
   zapisz(s, 'rzad', `Rząd składa projekt budżetu na ${rok} r. Budżet ${opisBudzetu(b.deficyt)}.${b.wiecej.length ? ` Więcej pieniędzy: ${nazwy(b.wiecej)}.` : ''}${b.mniej.length ? ` Mniej: ${nazwy(b.mniej)}.` : ''}`, szef, true);
   return { ok: true, opis: `Projekt ma numer ${d.id}. Najpierw zajmie się nim komisja finansów.` };
@@ -210,7 +211,7 @@ export const ocenaBudzetu = (w: Swiat, s: StanGry, b: Omit<Budzet, 'przedlozony'
   const blad = bladBudzetu(w, b);
   const klub = (id: string): Stanowisko => ocenaDruku(w, s, { rodzaj: 'budzet', budzet: { ...b, przedlozony: s.data }, tresc: [], skala: 1, kto: s.gracz, tryb: 'rzadowy' }, id);
   const szef = szefRzadu(s);
-  return { blad, prognoza: blad ? null : prognozaGlosowania(w, s, { izba: 0, wiekszosc: { typ: 'zwykla' }, klub, rzad: szef ? klub(szef) : NEUTRALNE }), kluby: blad ? [] : Object.keys(mandaty(s, 0)).filter((x) => x !== w.t.kraj.zbiorcza).map((id) => { const o = klub(id); return { partia: id, glos: o.glos, powody: powody(o) }; }) };
+  return { blad, bilans: { suma: Object.values(b.suwaki ?? {}).reduce((a, x) => a + x, 0), limit: BILANS_BUDZETU[b.deficyt] ?? 0 }, reakcja: reakcjaBudzetu(w, s, b), prognoza: blad ? null : prognozaGlosowania(w, s, { izba: 0, wiekszosc: { typ: 'zwykla' }, klub, rzad: szef ? klub(szef) : NEUTRALNE }), kluby: blad ? [] : Object.keys(mandaty(s, 0)).filter((x) => x !== w.t.kraj.zbiorcza).map((id) => { const o = klub(id); return { partia: id, glos: o.glos, powody: powody(o) }; }) };
 };
 /** Budżet z dnia startu: projekt poprzednich miesięcy, nad którym parlament właśnie pracuje. */
 export function budzetNaStart(w: Swiat, s: StanGry): void {

@@ -1,4 +1,5 @@
 /** Droga projektu: od złożenia przez obie izby do podpisu. Kluby głosują według linii, interesu wyborców, umów i relacji. */
+import { wJednymKole } from './celowanie.ts';
 import { pchnij } from './rozped.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
 import { sprawdzUmowe } from './koalicja.ts';
@@ -7,7 +8,7 @@ import { dodajDni } from '../kalendarz.ts';
 import { normalna, strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { glosuj, glosZWyniku, prognozaGlosowania, wynikTekst, type DoGlosowania, type Powod, type Stanowisko } from './glosowania.ts';
-import { mandaty, wIzbie, type Czlowiek } from './osoby.ts';
+import { mandaty, osoba, wIzbie, type Czlowiek } from './osoby.ts';
 import { hareNiemeyer } from '../podzial.ts';
 import { faza, zmienOcene, zastosuj } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
@@ -28,7 +29,7 @@ const programDruku = (w: Swiat, d: Druk): Program => w.program(d.tresc[0]!);
 /** Kierunek po złagodzeniu przesuwa się w stronę środka skali. */
 const kierunekSkali = (k: number, skala: number): number => (skala < 1 ? 4 + (k - 4) * 0.6 : k);
 
-type Czesc = Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'> & Partial<Pick<Druk, 'umowy' | 'nowa' | 'id' | 'budzet' | 'wnioski'>>;
+type Czesc = Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'> & Partial<Pick<Druk, 'umowy' | 'nowa' | 'id' | 'budzet' | 'wnioski' | 'sprawozdawca' | 'grunt'>>;
 const budzet = (w: Swiat, s: StanGry): number => budzetProgramow(w, s) - s.rzad.programy.reduce((a, p) => a + w.program(p.id).kosztMld * (p.skala ?? 1), 0);
 /** Ile rocznie można wydać na nowe programy: zależy od limitu długu i od tego, jak dług rośnie. */
 export const budzetProgramow = (w: Swiat, s: StanGry): number => Math.round(Math.max(5, w.t.parametry.budzetNaProgramy + 1.5 * (w.ustroj<number>(s, 'ustroj.limitDlugu') - 60) - 1.5 * Math.max(0, s.spoleczenstwo.makro['dlug']! - w.t.swiat.makro['dlug']!.start) + 6 * Math.max(0, (s.tydzien / 52) - 1) + 8 * (budzetRoku(s)?.b.deficyt ?? 0)));
@@ -85,6 +86,9 @@ export function ocenaDruku(w: Swiat, s: StanGry, d: Czesc, id: string): Stanowis
     if (d.tryb === 'rzadowy' && d.rodzaj !== 'konstytucja') x += wRzadzie ? (sumienie(w, s, d, id) ? dodaj(0, '', '') : dodaj(1.25, 'Lojalność wobec koalicji', '')) : dodaj(-(0.25 + s.spoleczenstwo.polaryzacja / 220), '', 'To projekt rządu, a my jesteśmy w opozycji');
     else if (wRzadzie && !s.rzad.udzial[d.kto] && d.tryb !== 'obywatelski') x += dodaj(-0.35, '', 'To projekt opozycji');
     const r = partia(s, id).relacje[d.kto] ?? 0;
+    if (d.sprawozdawca) x += dodaj(silaSprawozdawcy(s, d.sprawozdawca), 'Dobry sprawozdawca', 'Słaby sprawozdawca');
+    if (d.grunt) x += dodaj(d.grunt, 'Przygotowany grunt w komisji', 'Wątpliwości z komisji');
+    if (wJednymKole(s, id, d.kto)) x += dodaj(0.9, 'Wspólne koło', '');
     if (d.tryb !== 'obywatelski') x += dodaj(r / 75, `Dobre relacje: ${partia(s, d.kto).skrot}`, `Złe relacje: ${partia(s, d.kto).skrot}`);
   }
   const poprawki = przyjetePoprawki(d);
@@ -311,19 +315,8 @@ export function przekonaj(w: Swiat, s: StanGry, id: string, druk: number, q: str
   return { ok: false, powod: `${Q.nazwa} odmawia. ${o.powody.find((y) => (y.sila > 0) === (cel === 'przeciw'))?.tekst ?? (cel === 'za' ? 'Projekt jest im daleki' : 'Projekt im odpowiada')}.` };
 }
 /** Marszałek lub przewodniczący komisji z partii gracza przesuwa prace nad drukiem. */
-export function porzadekObrad(w: Swiat, s: StanGry, id: string, druk: number, szybciej: boolean): Odpowiedz {
-  const d = drukId(s, druk);
-  if (d.etap !== 'komisja') return { ok: false, powod: 'Ten projekt nie jest już w komisji.' };
-  if (d.rodzaj === 'konstytucja') return { ok: false, powod: 'Terminy przy zmianie konstytucji wyznacza sama konstytucja.' };
-  if (partiaMarszalka(s, 0) !== id && s.parlament.komisje[komisjaDruku(w, d)] !== id) return { ok: false, powod: 'O tempie decyduje marszałek albo przewodniczący właściwej komisji, a to nie są Wasi ludzie.' };
-  const klucz = `tempo/${d.id}/${id}`;
-  if (s.parlament.wnioski[klucz] !== undefined) return { ok: false, powod: 'Tempo tych prac już raz zmieniliście.' };
-  s.parlament.wnioski[klucz] = s.tydzien;
-  d.termin = szybciej ? Math.max(s.tydzien + 1, d.termin - 5) : d.termin + 9;
-  if (d.kto !== id) { const q = partia(s, d.kto); q.relacje[id] = ogranicz((q.relacje[id] ?? 0) + (szybciej ? 5 : -10), -100, 100); }
-  if (!szybciej) zmienOcene(s, id, 'wiarygodnosc', -0.4);
-  return { ok: true, opis: szybciej ? 'Prace przyspieszają.' : 'Projekt trafia na koniec kolejki. Wnioskodawcy mówią o „zamrażarce”.' };
-}
+/** Ile wnosi osoba, która broni projektu: fachowość i spokój ważą więcej niż uroda. Od −0,3 do 0,5. */
+export function silaSprawozdawcy(s: StanGry, id: string): number { const o = osoba(s, id)?.o; return o ? ogranicz((0.5 * o.cechy.kompetencje + 0.3 * o.cechy.charyzma + 0.2 * o.cechy.uczciwosc - 52) / 75, -0.3, 0.5) : 0; }
 export function wycofaj(s: StanGry, id: string, druk: number): Odpowiedz {
   const d = drukId(s, druk);
   if (d.kto !== id) return { ok: false, powod: 'Wycofać projekt może tylko wnioskodawca.' };

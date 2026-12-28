@@ -1,4 +1,7 @@
 /** Sprawy parlamentu i rządu, w których decyduje lider. Każda ma termin i rozsądny wybór domyślny: brak odpowiedzi nie psuje gry. */
+import { rozstrzygnijFabule } from './fabuly.ts';
+import { rozstrzygnijEpoke } from './epoki.ts';
+import { rozstrzygnijSlowa } from './slowa.ts';
 import { rozstrzygnijWstrzas } from './wstrzasy.ts';
 import { rozstrzygnijBudowe } from './projekty.ts';
 import { rozstrzygnijCel } from './grafik.ts';
@@ -172,6 +175,9 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
     }
     case 'sad': return rozstrzygnijSad(w, s, x, opcja);
     case 'wstrzas': return rozstrzygnijWstrzas(w, s, x, opcja);
+    case 'fabula': return rozstrzygnijFabule(w, s, x, opcja);
+    case 'epoka': return rozstrzygnijEpoke(w, s, x, opcja);
+    case 'slowa': return rozstrzygnijSlowa(s, x, opcja);
     case 'budowa': return rozstrzygnijBudowe(w, s, x, opcja);
     case 'cel': return rozstrzygnijCel(w, s, opcja);
     case 'unia': return rozstrzygnijUnie(w, s, x, opcja);

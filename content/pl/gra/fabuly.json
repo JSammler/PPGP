@@ -1,0 +1,8263 @@
+[
+ {
+  "id": "transfer",
+  "nazwa": "Transfer",
+  "opis": "Cudzy poseł szuka nowego miejsca. Zanim powie „tak”, przejdzie długa zima.",
+  "obraz": "kawiarnia",
+  "waga": 1.3,
+  "warunki": [],
+  "obsada": {
+   "gosc": {
+    "kto": "obcy"
+   },
+   "swoj": {
+    "kto": "posel"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Kawa z cudzym posłem",
+    "tekst": "{gosc} ({gosc.partia}) prosi o spotkanie w kawiarni, w której nikt nie szuka polityków. We własnym klubie od miesięcy dostaje ostatni rząd i żadnych zadań. Pada pytanie, czy {partia} ma wolne krzesło.",
+    "opcje": [
+     {
+      "tekst": "Zapraszamy, z otwartymi ramionami",
+      "opis": "Szybko i z konferencją. Dawny klub nie zapomni.",
+      "wynik": "{gosc} prosi o dwa tygodnie na uporządkowanie spraw. Kawę płaci, jak się okazuje, {lider}.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": 14,
+        "lojalnosc": -10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "konferencja",
+        "za": [
+         2,
+         4
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "szybko"
+     },
+     {
+      "tekst": "Najpierw porozmawiajmy o poglądach",
+      "opis": "Wolniej, ale bez niespodzianek.",
+      "wynik": "Trzy godziny i dwie strony ustaleń. W kilku sprawach zgody nie ma i oboje to zapisują.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": 10,
+        "lojalnosc": -5
+       }
+      ],
+      "dalej": [
+       {
+        "do": "plotka",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "uczciwie"
+     },
+     {
+      "tekst": "Niech lepiej zostanie i mówi nam, co słychać",
+      "opis": "Cenne informacje. Gdy się wyda, zaboli.",
+      "wynik": "{gosc} długo milczy, a potem kiwa głową. Od poniedziałku wiecie o tamtym klubie więcej niż jego rzecznik.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": 4,
+        "lojalnosc": -6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "plotka",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "wtyczka"
+     },
+     {
+      "tekst": "Dziękujemy, nie",
+      "opis": "Czyste sumienie i jedno krzesło puste.",
+      "wynik": "{gosc} dopija kawę. „Rozumiem”, mówi, i widać, że nie rozumie.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.6
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": -10,
+        "lojalnosc": 4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "odmowa",
+        "za": [
+         1,
+         2
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "plotka": {
+    "tytul": "Ktoś zrobił zdjęcie",
+    "tekst": "Portal publikuje zdjęcie z kawiarni. {gosc.partia} żąda wyjaśnień, a Wasz {swoj} pyta wprost, czyje miejsce na liście ma zająć gość.",
+    "opcje": [
+     {
+      "tekst": "Potwierdzamy: rozmawialiśmy",
+      "opis": "Koniec spekulacji. {gosc} musi się zdecydować.",
+      "wynik": "{gosc} ogłasza decyzję następnego dnia rano. W sumie nawet z ulgą.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.8
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": 8
+       },
+       {
+        "rola": "swoj",
+        "lojalnosc": -3
+       }
+      ],
+      "dalej": [
+       {
+        "do": "konferencja",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 2.0
+       },
+       {
+        "do": "zostaje",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zaprzeczamy",
+      "opis": "Wszyscy i tak wiedzą.",
+      "wynik": "Zaprzeczenie żyje pół dnia. Kelner udziela wywiadu.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.4
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": -6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "zostaje",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "konferencja",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0,
+        "cecha": "negocjacje"
+       }
+      ]
+     },
+     {
+      "tekst": "Uspokajamy najpierw swoich",
+      "opis": "{swoj} dostaje gwarancję miejsca na liście.",
+      "wynik": "Zarząd oddycha. {gosc} czyta o tym w gazecie.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "swoj",
+        "relacja": 10,
+        "lojalnosc": 8
+       },
+       {
+        "rola": "gosc",
+        "relacja": -8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "konferencja",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0,
+        "cecha": "negocjacje"
+       },
+       {
+        "do": "zostaje",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "gwarancja"
+     }
+    ]
+   },
+   "konferencja": {
+    "tytul": "Dzień przejścia",
+    "tekst": "Dwie flagi, jeden mikrofon. {gosc} mówi, że nie zmienia poglądów, tylko adres. Dawny klub nazywa to handlem, a {swoj} stoi z tyłu i nie klaszcze.",
+    "opcje": [
+     {
+      "tekst": "Dać mocną pozycję w klubie",
+      "opis": "Gość dostaje komisję i pierwszy rząd. Starzy działacze liczą, ile lat czekali.",
+      "wynik": "{gosc} zaczyna od poniedziałku. W kuluarach słychać ciszę.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 6
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -4
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": 15,
+        "lojalnosc": 10,
+        "slawa": 8,
+        "los": "dolacza"
+       },
+       {
+        "rola": "swoj",
+        "relacja": -12,
+        "lojalnosc": -10
+       },
+       {
+        "rola": "swoj",
+        "do": "gosc",
+        "miedzy": -30
+       }
+      ],
+      "dalej": [
+       {
+        "do": "zazdrosc",
+        "za": [
+         14,
+         26
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zwykły poseł, zwykłe miejsce",
+      "opis": "Bez przywilejów. Uczciwie wobec swoich.",
+      "wynik": "{gosc} siada w czwartym rzędzie i bierze się do pracy. Na razie bez uśmiechu.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": 3,
+        "los": "dolacza"
+       },
+       {
+        "rola": "swoj",
+        "relacja": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "praca",
+        "za": [
+         16,
+         30
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "zazdrosc": {
+    "tytul": "Dwoje na jedno miejsce",
+    "tekst": "W okręgu jest jedno pierwsze miejsce i dwoje chętnych. {swoj} przypomina o latach pracy, {gosc} o tym, co obiecano. Rozmowa trwa godzinę i kończy się trzaśnięciem drzwi.",
+    "opcje": [
+     {
+      "tekst": "Pierwsze miejsce dla: {swoj}",
+      "opis": "Partia nagradza wierność.",
+      "wynik": "{gosc} mówi, że słowo w tej partii ma krótki termin ważności.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 4
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "swoj",
+        "relacja": 18,
+        "lojalnosc": 14
+       },
+       {
+        "rola": "gosc",
+        "relacja": -25,
+        "lojalnosc": -24
+       }
+      ],
+      "dalej": [
+       {
+        "do": "gorzko",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "praca",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0,
+        "cecha": "negocjacje"
+       }
+      ]
+     },
+     {
+      "tekst": "Pierwsze miejsce dla: {gosc}",
+      "opis": "Umowa to umowa.",
+      "wynik": "{swoj} przestaje odbierać telefony od sztabu.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -5
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": 12,
+        "lojalnosc": 10
+       },
+       {
+        "rola": "swoj",
+        "relacja": -30,
+        "lojalnosc": -28
+       }
+      ],
+      "dalej": [
+       {
+        "do": "obraza",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Prawybory w okręgu",
+      "opis": "Niech zdecydują członkowie.",
+      "wynik": "Osiemset osób w sali gimnastycznej. Kto by się spodziewał, że to będzie najlepszy wiec tego roku.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -60000
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": 4
+       },
+       {
+        "rola": "swoj",
+        "relacja": 4
+       },
+       {
+        "rola": "swoj",
+        "do": "gosc",
+        "miedzy": 20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "praca",
+        "za": [
+         6,
+         14
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "praca": {
+    "tytul": "Dobry nabytek",
+    "tekst": "{gosc} wygrywa dla partii dwie poprawki i jedną audycję. O kawiarni nikt już nie pamięta poza kelnerem.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 7
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gosc",
+      "relacja": 12,
+      "lojalnosc": 14,
+      "slawa": 10,
+      "los": "awans",
+      "wspomnienie": "Zmiana klubu, która się opłaciła obu stronom."
+     }
+    ]
+   },
+   "obraza": {
+    "tytul": "Wierność miała granice",
+    "tekst": "{swoj} odchodzi. Na pożegnanie mówi do kamery jedno zdanie: „Trzeba było przyjść z innej partii, żeby mnie tu zauważono”.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -6
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -3
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "swoj",
+      "relacja": -30,
+      "los": "odchodzi",
+      "wspomnienie": "Odejście po przegranej z transferem."
+     }
+    ]
+   },
+   "gorzko": {
+    "tytul": "Gość wychodzi drugimi drzwiami",
+    "tekst": "{gosc} nie doczekuje kampanii. Nowa partia, trzecia w tej kadencji, wita kwiatami.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -4
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gosc",
+      "relacja": -25,
+      "los": "odchodzi"
+     }
+    ]
+   },
+   "zostaje": {
+    "tytul": "Jednak zostaje",
+    "tekst": "{gosc} dostaje w swoim klubie to, o co prosi od roku, i dziękuje Wam za pomoc w negocjacjach. Ktoś w sztabie śmieje się pierwszy raz od tygodnia.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gosc",
+      "relacja": 4,
+      "lojalnosc": 15
+     }
+    ]
+   },
+   "odmowa": {
+    "tytul": "Puste krzesło",
+    "tekst": "Miesiąc później {gosc} udziela wywiadu o „partiach, które boją się ludzi z charakterem”. Bez nazwisk. Wszyscy wiedzą, o kogo chodzi.",
+    "ton": 0,
+    "skutki": [],
+    "ludzie": [
+     {
+      "rola": "gosc",
+      "relacja": -10
+     }
+    ],
+    "powrot": {
+     "watek": "msciciel",
+     "za": [
+      40,
+      80
+     ],
+     "szansa": 0.55
+    }
+   }
+  }
+ },
+ {
+  "id": "msciciel",
+  "nazwa": "Stare krzesło",
+  "opis": "Ktoś, komu kiedyś odmówiono, ma teraz własny mikrofon.",
+  "obraz": "studio",
+  "waga": 0,
+  "warunki": [],
+  "obsada": {
+   "gosc": {
+    "kto": "obcy"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Ktoś pamięta tamtą kawę",
+    "tekst": "{gosc} prowadzi komisję, przed którą staje Wasz sztandarowy projekt. Na pierwszym posiedzeniu pada żart o partiach, które nie mają wolnych krzeseł.",
+    "opcje": [
+     {
+      "tekst": "Przeprosić, w cztery oczy",
+      "opis": "Trochę wstydu, trochę spokoju.",
+      "wynik": "Rozmowa trwa kwadrans. Projekt wraca do porządku obrad tego samego dnia.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": 25
+       }
+      ],
+      "dalej": [
+       {
+        "do": "zgoda",
+        "za": [
+         2,
+         4
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Publicznie wytknąć prywatną zemstę",
+      "opis": "Głośno. Może nie pomóc projektowi.",
+      "wynik": "Klip ma milion wyświetleń. Projekt ma nowy termin: „wkrótce”.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 0.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gosc",
+        "relacja": -20,
+        "slawa": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "wojna",
+        "za": [
+         4,
+         9
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Przeczekać",
+      "opis": "Komisje też mają kadencje.",
+      "wynik": "Leżakowanie projektu trwa. Autorzy uczą się cierpliwości.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "wojna",
+        "za": [
+         5,
+         10
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "zgoda",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "zgoda": {
+    "tytul": "Rachunki wyrównane",
+    "tekst": "{gosc} głosuje za Waszą poprawką i mówi w kuluarach: „Teraz jesteśmy kwita”.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gosc",
+      "relacja": 12
+     }
+    ]
+   },
+   "wojna": {
+    "tytul": "Uraz z terminem przydatności",
+    "tekst": "Komisja odkłada projekt po raz trzeci. W polityce drobne „nie” potrafi rosnąć latami.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -3
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gosc",
+      "relacja": -8
+     }
+    ]
+   }
+  },
+  "tylkoPowrot": true
+ },
+ {
+  "id": "karierowicze",
+  "nazwa": "Rok próby",
+  "opis": "Partia urosła szybciej niż jej kręgosłup. Nowi ludzie przychodzą z wizytówkami, starzy z pretensjami.",
+  "obraz": "narada",
+  "waga": 1.4,
+  "warunki": [
+   {
+    "pole": "partia.sondaz",
+    "op": ">=",
+    "wartosc": 6.0
+   },
+   {
+    "pole": "partia.zuzycie",
+    "op": "<=",
+    "wartosc": 40.0
+   }
+  ],
+  "obsada": {
+   "nowy": {
+    "kto": "ambitny"
+   },
+   "stary": {
+    "kto": "doswiadczony"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Kolejka do sekretariatu",
+    "tekst": "Od kiedy sondaże poszły w górę, telefon nie milknie. Zgłaszają się ludzie, którzy rok temu nie wiedzieli, jak się nazywacie. {nowy} przyprowadza całą grupę. {stary} pyta, kto to sprawdził.",
+    "opcje": [
+     {
+      "tekst": "Bierzemy wszystkich, rośniemy",
+      "opis": "Tłum robi wrażenie. Nie każdy w tłumie ma czyste ręce.",
+      "wynik": "W tydzień przybywa ludzi na trzy powiaty. Deklaracje podpisują na maskach samochodów.",
+      "skutki": [
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": 18
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "nowy",
+        "relacja": 14,
+        "lojalnosc": 6,
+        "ambicja": 6
+       },
+       {
+        "rola": "stary",
+        "relacja": -8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "wpadka",
+        "za": [
+         10,
+         18
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "brama"
+     },
+     {
+      "tekst": "Staż i dwie osoby polecające",
+      "opis": "Wolniej, za to z nazwiskiem pod każdym poleceniem.",
+      "wynik": "Połowa chętnych rezygnuje na wieść o stażu. {stary} uznaje to za wynik badania.",
+      "skutki": [
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": 5
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.6
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "stary",
+        "relacja": 12,
+        "lojalnosc": 6
+       },
+       {
+        "rola": "nowy",
+        "relacja": -8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "spor",
+        "za": [
+         10,
+         18
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "sito"
+     },
+     {
+      "tekst": "Najpierw szkoła dla nowych",
+      "opis": "Kosztuje, ale z tłumu robi drużynę.",
+      "wynik": "Trzy weekendy, dwieście osób, jeden rzutnik. Pod koniec znają program lepiej niż część zarządu.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -220000
+       },
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": 9
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "stary",
+        "relacja": 4
+       },
+       {
+        "rola": "nowy",
+        "relacja": 4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "spor",
+        "za": [
+         12,
+         20
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "szkola"
+     }
+    ]
+   },
+   "wpadka": {
+    "tytul": "Radny z przeszłością",
+    "tekst": "Lokalna gazeta pisze, że trzech nowych szefów kół było wcześniej w trzech innych partiach, a jeden ma sprawę o długi. {nowy} mówi, że to nagonka. {stary} kładzie gazetę na stole i nic nie mówi.",
+    "opcje": [
+     {
+      "tekst": "Wyrzucić całą trójkę dziś",
+      "opis": "Boli, ale krótko.",
+      "wynik": "Trzy legitymacje mniej. Wieczorne serwisy mówią o „szybkiej reakcji”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.6
+       },
+       {
+        "co": "czlonkowie",
+        "kto": "gracz",
+        "procent": -4
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "nowy",
+        "relacja": -12,
+        "lojalnosc": -10
+       },
+       {
+        "rola": "stary",
+        "relacja": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "spor",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Bronić, dopóki nie ma wyroku",
+      "opis": "{nowy} doceni. Wyborcy niekoniecznie.",
+      "wynik": "Bronicie. Gazeta publikuje drugą część.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -2.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "nowy",
+        "relacja": 12
+       },
+       {
+        "rola": "stary",
+        "relacja": -14,
+        "lojalnosc": -10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "lokaut",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "obrona"
+     },
+     {
+      "tekst": "Komisja, która sprawdzi wszystkich",
+      "opis": "Trochę potrwa. Będzie o tym cicho.",
+      "wynik": "Komisja znajduje jeszcze pięć podobnych życiorysów. Tym razem przed gazetą.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.4
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -80000
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "stary",
+        "relacja": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "spor",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "lokaut": {
+    "tytul": "Druga część artykułu",
+    "tekst": "Wśród nowych jest ktoś, kto zbierał pieniądze „na partię” do własnej kieszeni. Prokuratura pyta o dokumenty. {stary} mówi, że to ostatni moment na sprzątanie.",
+    "opcje": [
+     {
+      "tekst": "Oddać wszystko śledczym i przeprosić",
+      "opis": "Najtrudniejsza konferencja w roku.",
+      "wynik": "Przez dwa tygodnie jest źle. W trzecim ktoś pisze komentarz pod tytułem „A jednak można”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "stary",
+        "relacja": 14
+       },
+       {
+        "rola": "nowy",
+        "relacja": -20,
+        "lojalnosc": -15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "czysto",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "To wina jednego człowieka",
+      "opis": "Szybko. Mało kto uwierzy.",
+      "wynik": "„Jeden człowiek” okazuje się mieć siostrę w zarządzie powiatu.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "stary",
+        "relacja": -16,
+        "lojalnosc": -14
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pekniecie",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "spor": {
+    "tytul": "Kto zbudował tę partię",
+    "tekst": "Na zarządzie {stary} przypomina zimę, w której plakaty kleiło się w rękawiczkach. {nowy} odpowiada, że od rękawiczek nie rośnie w sondażach. Wszyscy patrzą na lidera.",
+    "opcje": [
+     {
+      "tekst": "Stanąć po stronie weteranów",
+      "opis": "Spokój w terenie, mniej świeżej krwi.",
+      "wynik": "Oklaski z jednej strony stołu.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 4
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "stary",
+        "relacja": 16,
+        "lojalnosc": 12
+       },
+       {
+        "rola": "nowy",
+        "relacja": -18,
+        "lojalnosc": -16
+       },
+       {
+        "rola": "stary",
+        "do": "nowy",
+        "miedzy": -25
+       }
+      ],
+      "dalej": [
+       {
+        "do": "czysto",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "pekniecie",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0,
+        "gdy": "brama"
+       }
+      ]
+     },
+     {
+      "tekst": "Stanąć po stronie nowych",
+      "opis": "Energia i ambicja. I jeszcze więcej ambicji.",
+      "wynik": "{stary} zbiera notatki i wychodzi przed końcem.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "nowy",
+        "relacja": 16,
+        "ambicja": 8
+       },
+       {
+        "rola": "stary",
+        "relacja": -20,
+        "lojalnosc": -18
+       },
+       {
+        "rola": "stary",
+        "do": "nowy",
+        "miedzy": -25
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pekniecie",
+        "za": [
+         6,
+         14
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "czysto",
+        "za": [
+         6,
+         14
+        ],
+        "waga": 1.0,
+        "gdy": "szkola"
+       }
+      ]
+     },
+     {
+      "tekst": "Podzielić role: teren dla jednych, media dla drugich",
+      "opis": "Wymaga, żeby ktoś tego pilnował co tydzień.",
+      "wynik": "Podział mieści się na jednej kartce. Obie strony proszą o kopię.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       },
+       {
+        "co": "dni",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "stary",
+        "relacja": 6
+       },
+       {
+        "rola": "nowy",
+        "relacja": 6
+       },
+       {
+        "rola": "stary",
+        "do": "nowy",
+        "miedzy": 12
+       }
+      ],
+      "dalej": [
+       {
+        "do": "czysto",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 2.0,
+        "cecha": "negocjacje"
+       },
+       {
+        "do": "pekniecie",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0,
+        "gdy": "obrona"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "czysto": {
+    "tytul": "Partia, a nie poczekalnia",
+    "tekst": "Rok po skoku sondaży partia ma struktury, procedury i kilku ludzi, którzy nauczyli się czekać. Politolodzy zapisują Was w rubryce „zostaną na dłużej”.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 5
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 5
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "stary",
+      "relacja": 8
+     },
+     {
+      "rola": "nowy",
+      "lojalnosc": 8,
+      "wspomnienie": "Rok próby zakończony spokojem."
+     }
+    ]
+   },
+   "pekniecie": {
+    "tytul": "Pierwszy raz trzasnęły drzwi",
+    "tekst": "Część tych, którzy przyszli z sondażami, wychodzi razem z nimi. {nowy} zabiera ze sobą listę kontaktów.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": -9
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": -2
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -8
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "nowy",
+      "relacja": -25,
+      "los": "odchodzi",
+      "wspomnienie": "Odejście po roku próby."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "gwiazda",
+  "nazwa": "Twarz sławniejsza niż szef",
+  "opis": "Rzecznik partii staje się sławą. Pytanie, czyją.",
+  "obraz": "studio",
+  "waga": 1.2,
+  "warunki": [
+   {
+    "pole": "partia.sondaz",
+    "op": ">=",
+    "wartosc": 2.0
+   }
+  ],
+  "obsada": {
+   "twarz": {
+    "kto": "rzecznik"
+   },
+   "redaktor": {
+    "kto": "postac"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Klip za klipem",
+    "tekst": "{twarz} rozbraja prowadzącego jednym zdaniem i to zdanie ląduje na koszulkach. W badaniu rozpoznawalności rzecznik wyprzedza połowę zarządu, a na targu ludzie proszą o zdjęcie właśnie z tą osobą.",
+    "opcje": [
+     {
+      "tekst": "Więcej anteny, płyniemy z falą",
+      "opis": "Partia rośnie razem z nazwiskiem. Cudzym.",
+      "wynik": "Trzy programy w tygodniu. W czwartym pytają już tylko o fryzurę.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 7
+       },
+       {
+        "co": "znajomosc",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "twarz",
+        "relacja": 8,
+        "slawa": 22,
+        "ambicja": 10,
+        "los": "awans"
+       }
+      ],
+      "dalej": [
+       {
+        "do": "oferta",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "fala"
+     },
+     {
+      "tekst": "Dzielimy się: ważne tematy zostają przy liderze",
+      "opis": "Trochę mniej zasięgów, więcej porządku.",
+      "wynik": "Ustalacie listę tematów. {twarz} czyta ją dwa razy.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "twarz",
+        "relacja": -5,
+        "slawa": 8,
+        "ambicja": 4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "oferta",
+        "za": [
+         12,
+         20
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Studzimy: rzecznik mówi za partię, nie za siebie",
+      "opis": "Bezpiecznie i trochę smutno.",
+      "wynik": "Następny klip jest o stawkach podatku. Ogląda go czterysta osób.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "twarz",
+        "relacja": -16,
+        "lojalnosc": -12
+       }
+      ],
+      "dalej": [
+       {
+        "do": "oferta",
+        "za": [
+         5,
+         10
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "chlod"
+     }
+    ]
+   },
+   "oferta": {
+    "tytul": "Telefon ze stacji",
+    "tekst": "{redaktor} proponuje, by {twarz} poprowadziła własny program. Pieniądze, widownia i żadnych przekazów dnia. {twarz} mówi Wam o tym wprost, zanim dowie się prasa.",
+    "opcje": [
+     {
+      "tekst": "Dać wysokie miejsce na liście i prawdziwą władzę",
+      "opis": "Zostanie. Inni zapytają, za co.",
+      "wynik": "{twarz} zostaje i od razu prosi o pokój z oknem.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "twarz",
+        "relacja": 14,
+        "lojalnosc": 16,
+        "ambicja": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "szczyt",
+        "za": [
+         14,
+         26
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "wladza"
+     },
+     {
+      "tekst": "Puścić z klasą",
+      "opis": "Pożegnanie z kwiatami. Przyjaciel w telewizji to też kapitał.",
+      "wynik": "Ostatni briefing kończą brawa. Dziennikarze biją je pierwsi.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "twarz",
+        "relacja": 18
+       }
+      ],
+      "dalej": [
+       {
+        "do": "przyjaciel",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zagrać na uczuciach: nie teraz, nie przed wyborami",
+      "opis": "Kupuje czas, nie lojalność.",
+      "wynik": "{twarz} zostaje „na razie”. To „na razie” słychać potem w każdym zdaniu.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "twarz",
+        "relacja": -8,
+        "lojalnosc": -8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "wyjscie",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 2.0
+       },
+       {
+        "do": "szczyt",
+        "za": [
+         14,
+         24
+        ],
+        "waga": 1.0,
+        "cecha": "charyzma"
+       }
+      ]
+     }
+    ]
+   },
+   "szczyt": {
+    "tytul": "Kto tu właściwie rządzi",
+    "tekst": "Tygodnik daje {twarz} na okładkę z tytułem „Prawdziwy lider?”. {lider} ma to na biurku, zanim wypije kawę.",
+    "opcje": [
+     {
+      "tekst": "Pogratulować publicznie",
+      "opis": "Trzeba mieć nerwy. Wyborcy to widzą.",
+      "wynik": "„Mam świetnych ludzi i wcale tego nie ukrywam”. Komentatorzy odkładają nekrologi.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 2.5
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "twarz",
+        "relacja": 20,
+        "lojalnosc": 12
+       }
+      ],
+      "dalej": [
+       {
+        "do": "druzyna",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zabrać funkcję rzecznika, dać inną",
+      "opis": "Awans, który wszyscy rozumieją.",
+      "wynik": "Nowa funkcja nazywa się bardzo długo i nic nie znaczy.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "twarz",
+        "relacja": -25,
+        "lojalnosc": -20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "wyjscie",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zrobić z tej osoby następcę",
+      "opis": "Otwarta karta. Reszta ambitnych też ją widzi.",
+      "wynik": "Zapada cisza, a potem ktoś zaczyna klaskać. Trochę za wcześnie.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "twarz",
+        "relacja": 25,
+        "lojalnosc": 20,
+        "ambicja": 8,
+        "slawa": 10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "druzyna",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "druzyna": {
+    "tytul": "Dwa nazwiska, jedna partia",
+    "tekst": "Badania pokazują, że wyborcy lubią Was bardziej właśnie dlatego, że jest Was więcej niż jedno. Sztab drukuje wspólny plakat.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 6
+     },
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "twarz",
+      "relacja": 10,
+      "lojalnosc": 10,
+      "slawa": 10
+     }
+    ]
+   },
+   "wyjscie": {
+    "tytul": "Dzień dobry, tu studio",
+    "tekst": "{twarz} przechodzi do telewizji bez pożegnania. Pierwszy odcinek ma tytuł „Jak to się robi naprawdę”.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -6
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -1.5
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "twarz",
+      "relacja": -20,
+      "los": "znika"
+     }
+    ],
+    "powrot": {
+     "watek": "kulisy",
+     "za": [
+      20,
+      50
+     ],
+     "szansa": 0.6
+    }
+   },
+   "przyjaciel": {
+    "tytul": "Znajoma twarz po drugiej stronie",
+    "tekst": "{twarz} prowadzi program i nie oszczędza nikogo. Was też nie, ale zawsze daje dokończyć zdanie.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "twarz",
+      "relacja": 5,
+      "los": "znika"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "kulisy",
+  "nazwa": "Jak to się robi naprawdę",
+  "opis": "Dawny współpracownik pisze książkę o Was.",
+  "obraz": "redakcja",
+  "waga": 0,
+  "warunki": [],
+  "obsada": {
+   "autor": {
+    "kto": "postac"
+   },
+   "swoj": {
+    "kto": "sztab"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Fragmenty w sobotnim wydaniu",
+    "tekst": "Były człowiek partii wydaje książkę, a {autor} publikuje w weekend najlepsze fragmenty. Jest w nich narada, na której ktoś mówi o wyborcach „masa”. {swoj} sprawdza, kto był wtedy na sali.",
+    "opcje": [
+     {
+      "tekst": "Przeczytać na głos i przeprosić za to jedno słowo",
+      "opis": "Uczciwie i ryzykownie.",
+      "wynik": "Trwa to cztery minuty. Potem pytania są już o coś innego.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.8
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "ucichlo",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Pozew o ochronę dóbr",
+      "opis": "Książka dostaje najlepszą reklamę świata.",
+      "wynik": "Drugi nakład wychodzi szybciej niż pozew.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -5
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -90000
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "bestseller",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zbyć żartem",
+      "opis": "Zależy, jak wypadnie żart.",
+      "wynik": "„Kupiłem trzy egzemplarze pod nogę od stołu”. Połowa sali się śmieje.",
+      "skutki": [],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "ucichlo",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0,
+        "cecha": "charyzma"
+       },
+       {
+        "do": "bestseller",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "ucichlo": {
+    "tytul": "Książka na wyprzedaży",
+    "tekst": "Po miesiącu leży w koszu przy kasie, obok kalendarza. Kilka rad z niej warto było jednak przeczytać.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ],
+    "ludzie": []
+   },
+   "bestseller": {
+    "tytul": "Trzeci nakład",
+    "tekst": "Fragmenty czytają nawet Wasi działacze, z ołówkiem w ręku.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -2
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -3
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -4
+     }
+    ],
+    "ludzie": []
+   }
+  },
+  "tylkoPowrot": true
+ },
+ {
+  "id": "kolo",
+  "nazwa": "Koalicja małych",
+  "opis": "Dwie partie za małe, żeby je słyszano. Razem mogą mieć jeden mikrofon.",
+  "obraz": "kawiarnia",
+  "waga": 1.6,
+  "warunki": [
+   {
+    "pole": "partia.sondaz",
+    "op": "<=",
+    "wartosc": 8.0
+   },
+   {
+    "pole": "partia.rzadzi",
+    "op": "=",
+    "wartosc": 0.0
+   }
+  ],
+  "obsada": {
+   "partner": {
+    "kto": "maly"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Dwa stoliki obok siebie",
+    "tekst": "{partner} ({partner.partia}) przysiada się w sejmowym barze. „Mnie wyłączają mikrofon po minucie i wam też. Zróbmy jedno koło, przewodnictwo na zmianę co pół roku”.",
+    "opcje": [
+     {
+      "tekst": "Zgoda, zacznijmy od wspólnych konferencji",
+      "opis": "Tanio i na próbę.",
+      "wynik": "Pierwsza wspólna konferencja: czworo dziennikarzy. To o trzech więcej niż zwykle.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "partner",
+        "relacja": 15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "flaga",
+        "za": [
+         6,
+         10
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "proba"
+     },
+     {
+      "tekst": "Zgoda, ale przewodnictwo zaczynamy my",
+      "opis": "Kto pierwszy, ten widoczny.",
+      "wynik": "{partner} zgadza się za szybko. Druga połowa roku należy do kogoś innego.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "partner",
+        "relacja": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "flaga",
+        "za": [
+         6,
+         10
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "pierwsi"
+     },
+     {
+      "tekst": "Każde swoją drogą",
+      "opis": "Własna marka przede wszystkim.",
+      "wynik": "„To do zobaczenia pod progiem”, mówi {partner} i zabiera kawę.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "partner",
+        "relacja": -8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "osobno",
+        "za": [
+         2,
+         4
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "flaga": {
+    "tytul": "Której flagi użyć",
+    "tekst": "Pierwszy wspólny wiec i pierwszy wspólny kłopot. {partner} chce stać na środku, a na telebimie mieści się jeden znak. Wasi działacze pytają, czy to już fuzja.",
+    "opcje": [
+     {
+      "tekst": "Dwa znaki, równe co do centymetra",
+      "opis": "Śmiesznie, ale uczciwie.",
+      "wynik": "Ktoś naprawdę przychodzi z miarką. Zdjęcie z miarką obiega sieć.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "partner",
+        "relacja": 12
+       }
+      ],
+      "dalej": [
+       {
+        "do": "kryzysik",
+        "za": [
+         10,
+         18
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Wymyślić wspólną nazwę",
+      "opis": "Nowy szyld przyciąga, ale stary znika z oczu.",
+      "wynik": "„Razem dla Miasteczek” wygrywa głosowanie o drugiej w nocy.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 7
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "partner",
+        "relacja": 10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "kryzysik",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "nazwa"
+     },
+     {
+      "tekst": "Wasz znak większy, bo macie większy sondaż",
+      "opis": "Prawda, która kosztuje.",
+      "wynik": "{partner} przemawia bez mikrofonu. Słychać aż za dobrze.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "partner",
+        "relacja": -20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "kryzysik",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "pycha"
+     }
+    ]
+   },
+   "kryzysik": {
+    "tytul": "Głosowanie, w którym się różnicie",
+    "tekst": "Wchodzi ustawa, w której macie odwrotne zdania. {partner} pyta, czy wspólne koło to wspólne głosy. Prasa czeka na pierwszy zgrzyt.",
+    "opcje": [
+     {
+      "tekst": "Umówić się na prawo do różnicy",
+      "opis": "Nudne zdanie, które ratuje małżeństwa.",
+      "wynik": "„W tej sprawie się nie zgadzamy i dalej się lubimy”. Dziennikarze są rozczarowani.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "partner",
+        "relacja": 15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "razem",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 3.0
+       },
+       {
+        "do": "osobno",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0,
+        "gdy": "pycha"
+       }
+      ]
+     },
+     {
+      "tekst": "Ustąpić",
+      "opis": "Wasi ludzie zapytają, po co ta partia.",
+      "wynik": "Głosujecie jak {partner.partia}. W Waszym biurze jest cicho.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -5
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -0.8
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "partner",
+        "relacja": 20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "razem",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Wymusić swoje",
+      "opis": "Większy dyktuje. Mniejszy pamięta.",
+      "wynik": "{partner} głosuje tak jak Wy i robi to z miną, którą cytują wszystkie portale.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "partner",
+        "relacja": -22
+       }
+      ],
+      "dalej": [
+       {
+        "do": "osobno",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 2.0
+       },
+       {
+        "do": "razem",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0,
+        "cecha": "negocjacje"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "razem": {
+    "tytul": "Koło, które się nie rozpadło",
+    "tekst": "Wspólne koło ma swój pokój, swoją sekretarkę i swój czas na mównicy. O próg martwicie się teraz we dwoje.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 7
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "partner",
+      "relacja": 15
+     }
+    ],
+    "czyn": "wspolne-kolo"
+   },
+   "osobno": {
+    "tytul": "Dwa stoliki, dwa rachunki",
+    "tekst": "Każde idzie do wyborów po swojemu. Zostaje kilka wspólnych zdjęć i jedna miarka.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -2
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "konstytucja",
+  "nazwa": "Dwa pałace",
+  "opis": "Rząd i prezydent wydają sprzeczne decyzje. Sądy nie wiedzą, której słuchać, a ulica zaczyna wiedzieć lepiej.",
+  "obraz": "sad",
+  "waga": 1.5,
+  "warunki": [
+   {
+    "pole": "glowa.obca",
+    "op": "=",
+    "wartosc": 1.0
+   },
+   {
+    "pole": "polaryzacja",
+    "op": ">=",
+    "wartosc": 55.0
+   }
+  ],
+  "obsada": {
+   "premier": {
+    "kto": "premier"
+   },
+   "glowa": {
+    "kto": "glowa"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Dekret przeciw rozporządzeniu",
+    "tekst": "{premier} publikuje decyzję, którą {glowa} uznaje za nieważną. Urzędy dostają dwa pisma z dwiema pieczęciami i każde ma datę dzisiejszą. {partia} musi powiedzieć, którego pisma trzeba słuchać.",
+    "opcje": [
+     {
+      "tekst": "Rację ma rząd",
+      "opis": "Jasna strona. Druga strona to zapamięta.",
+      "wynik": "W kuluarach ktoś poprawia listę: „oni są z tamtymi”.",
+      "skutki": [
+       {
+        "co": "polaryzacja",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "rzad",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "premier",
+        "relacja": 15
+       },
+       {
+        "rola": "glowa",
+        "relacja": -20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "ulica",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "rzad"
+     },
+     {
+      "tekst": "Rację ma prezydent",
+      "opis": "Jasna strona. Druga strona to zapamięta.",
+      "wynik": "{glowa} dziękuje w orędziu. Nie z nazwiska, ale wiadomo komu.",
+      "skutki": [
+       {
+        "co": "polaryzacja",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "rzad",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "glowa",
+        "relacja": 15
+       },
+       {
+        "rola": "premier",
+        "relacja": -20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "ulica",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "glowa"
+     },
+     {
+      "tekst": "Rację mają sądy i na nie czekamy",
+      "opis": "Nudno i odpowiedzialnie. W telewizji przegrywa.",
+      "wynik": "„Poczekajmy na wyrok” nie mieści się na transparencie. Trudno.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "ulica",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "sady"
+     }
+    ]
+   },
+   "ulica": {
+    "tytul": "Dwa marsze na jednym placu",
+    "tekst": "W sobotę idą dwa pochody: jeden broni rządu, drugi prezydenta. Policja rozstawia barierki w poprzek placu. Organizatorzy obu dzwonią do Was z zaproszeniem.",
+    "opcje": [
+     {
+      "tekst": "Iść z naszymi",
+      "opis": "Pełny plac i ostre słowa.",
+      "wynik": "Sto tysięcy ludzi po każdej stronie, a pośrodku wóz z grochówką. Też podzielony.",
+      "skutki": [
+       {
+        "co": "polaryzacja",
+        "delta": 2
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 6
+       },
+       {
+        "co": "antysystem",
+        "delta": 0.5
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "wyrok",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "marsz"
+     },
+     {
+      "tekst": "Stanąć przy barierkach i rozmawiać z obiema stronami",
+      "opis": "Dziwne zdjęcie. Długo się je pamięta.",
+      "wynik": "Przez godzinę krzyczą obie strony. Potem ktoś częstuje herbatą.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "polaryzacja",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "premier",
+        "relacja": 4
+       },
+       {
+        "rola": "glowa",
+        "relacja": 4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "wyrok",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "most"
+     },
+     {
+      "tekst": "Zostać w domu",
+      "opis": "Nikt Was nie obrazi. Nikt Was nie zauważy.",
+      "wynik": "W relacjach pada jedno zdanie: „{partia} nie przyszła”.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -4
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "wyrok",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "wyrok": {
+    "tytul": "Wyrok, którego nikt nie chce słuchać",
+    "tekst": "Sąd Najwyższy przyznaje rację każdej ze stron po trochu. {premier} mówi o zwycięstwie, {glowa} też. Ktoś musi zaproponować wyjście, bo za tydzień nie będzie komu podpisać budżetu szpitali.",
+    "opcje": [
+     {
+      "tekst": "Zaproponować okrągły stół u Was",
+      "opis": "Ryzyko śmieszności. Szansa na wielkość.",
+      "wynik": "Zaproszenia idą kurierem. Dwie godziny później oba pałace proszą o listę gości.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "stol",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0,
+        "cecha": "negocjacje"
+       },
+       {
+        "do": "impas",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "stol"
+     },
+     {
+      "tekst": "Zażądać wcześniejszych wyborów",
+      "opis": "Niech rozstrzygną obywatele.",
+      "wynik": "Hasło chwyta. Rządzący udają, że nie słyszą.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5
+       },
+       {
+        "co": "rzad",
+        "delta": -2
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "impas",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Poprzeć wykonanie wyroku w całości",
+      "opis": "Zgodnie z przepisami. Bez oklasków.",
+      "wynik": "Prawnicy klaszczą. Jest ich na szczęście kilkuset.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "stol",
+        "za": [
+         3,
+         7
+        ],
+        "waga": 1.0,
+        "cecha": "kompetencje"
+       },
+       {
+        "do": "impas",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "stol": {
+    "tytul": "Podpisane na serwetce",
+    "tekst": "{premier} i {glowa} wychodzą po sześciu godzinach. Zdanie, które wszystko odblokowuje, powstaje podobno na serwetce. Serwetka wisi teraz w Waszym biurze.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 6
+     },
+     {
+      "co": "polaryzacja",
+      "delta": -3
+     },
+     {
+      "co": "antysystem",
+      "delta": -2
+     },
+     {
+      "co": "grupa",
+      "id": "budzetowka",
+      "delta": 2
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "premier",
+      "relacja": 10
+     },
+     {
+      "rola": "glowa",
+      "relacja": 10
+     },
+     {
+      "rola": "premier",
+      "do": "glowa",
+      "miedzy": 15
+     }
+    ]
+   },
+   "impas": {
+    "tytul": "Dwa państwa w jednym",
+    "tekst": "Spór przygasa, bo wszyscy są zmęczeni, a nie dlatego, że ktoś go rozwiązał. Ludzie zapamiętają kolejki i dwie pieczęcie.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "antysystem",
+      "delta": 2.5
+     },
+     {
+      "co": "rzad",
+      "delta": -2
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 1
+     },
+     {
+      "co": "uwaga",
+      "id": "zaufanie_panstwa",
+      "delta": 8
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "sztabowcy",
+  "nazwa": "Wojna w sztabie",
+  "opis": "Dwoje najlepszych ludzi w biurze nie zamienia ze sobą słowa. Oboje mają rację, tylko każde inną.",
+  "obraz": "noc",
+  "waga": 1.3,
+  "warunki": [],
+  "obsada": {
+   "szef": {
+    "kto": "sztab"
+   },
+   "glos": {
+    "kto": "rzecznik"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Dwie strategie na jednym biurku",
+    "tekst": "Rano na biurku leżą dwa plany kampanii. {szef} chce liczb, telefonów i powiatów. {glos} chce emocji, telewizji i jednego wroga. Oba plany kończą się zdaniem: „albo ja, albo tamten pomysł”.",
+    "opcje": [
+     {
+      "tekst": "Plan, który ma: {szef}",
+      "opis": "Teren i dane. Wolno, ale skutecznie.",
+      "wynik": "{glos} wychodzi na papierosa, choć nie pali.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "szef",
+        "relacja": 12,
+        "lojalnosc": 6
+       },
+       {
+        "rola": "glos",
+        "relacja": -14,
+        "lojalnosc": -10
+       },
+       {
+        "rola": "szef",
+        "do": "glos",
+        "miedzy": -20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "przeciek",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "liczby"
+     },
+     {
+      "tekst": "Plan, który ma: {glos}",
+      "opis": "Rozgłos od zaraz.",
+      "wynik": "{szef} składa swój plan na pół i chowa do teczki. Teczkę zostawia otwartą.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 0.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "glos",
+        "relacja": 12,
+        "lojalnosc": 6
+       },
+       {
+        "rola": "szef",
+        "relacja": -14,
+        "lojalnosc": -10
+       },
+       {
+        "rola": "szef",
+        "do": "glos",
+        "miedzy": -20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "przeciek",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "emocje"
+     },
+     {
+      "tekst": "Zamknąć oboje w pokoju, aż wyjdą z jednym planem",
+      "opis": "Trzy godziny albo trzy dni.",
+      "wynik": "Po dwóch pizzach i jednej kłótni słyszanej na parterze plan ma jedną okładkę.",
+      "skutki": [
+       {
+        "co": "dni",
+        "delta": -1
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "szef",
+        "relacja": 5
+       },
+       {
+        "rola": "glos",
+        "relacja": 5
+       },
+       {
+        "rola": "szef",
+        "do": "glos",
+        "miedzy": 15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "proba",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "pokoj"
+     }
+    ]
+   },
+   "przeciek": {
+    "tytul": "Cały plan w gazecie",
+    "tekst": "Poranna gazeta drukuje Waszą strategię, z poprawkami na marginesie. Charakter pisma znają trzy osoby. {szef} patrzy na: {glos}. {glos} patrzy na: {szef}.",
+    "opcje": [
+     {
+      "tekst": "Śledztwo wewnętrzne",
+      "opis": "Prawda wyjdzie. Atmosfera też.",
+      "wynik": "Wychodzi na to, że plan zostawiono na drukarce w kawiarni. Oboje nie przepraszają się nawzajem.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "szef",
+        "relacja": -4,
+        "lojalnosc": -4
+       },
+       {
+        "rola": "glos",
+        "relacja": -4,
+        "lojalnosc": -4
+       },
+       {
+        "rola": "szef",
+        "do": "glos",
+        "miedzy": -15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "proba",
+        "za": [
+         5,
+         10
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "zwolnienie",
+        "za": [
+         5,
+         10
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Obrócić w żart i wydrukować plan samemu",
+      "opis": "Jeśli wszyscy go znają, niech znają od nas.",
+      "wynik": "„Strategia dla każdego, 0 zł”. Pobiera ją dwadzieścia tysięcy osób, w tym cała konkurencja.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 5
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "proba",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Rozstać się z obojgiem",
+      "opis": "Czysty stół. Bardzo pusty.",
+      "wynik": "Biuro oddycha, a potem zauważa, że nikt nie zna hasła do bazy wyborców.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": -2
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "szef",
+        "relacja": -25,
+        "lojalnosc": -25
+       },
+       {
+        "rola": "glos",
+        "relacja": -25,
+        "lojalnosc": -25
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pusto",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "zwolnienie": {
+    "tytul": "Jedno z nich musi odejść",
+    "tekst": "Do drzwi gabinetu pukają osobno, z tym samym zdaniem. Zespół chodzi na palcach.",
+    "opcje": [
+     {
+      "tekst": "Zostaje: {szef}",
+      "opis": "Porządek i tabele.",
+      "wynik": "{glos} żegna się krótko i bez mikrofonu.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "szef",
+        "relacja": 15,
+        "lojalnosc": 12
+       },
+       {
+        "rola": "glos",
+        "relacja": -30,
+        "lojalnosc": -25
+       }
+      ],
+      "dalej": [
+       {
+        "do": "proba",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zostaje: {glos}",
+      "opis": "Głos i twarz.",
+      "wynik": "{szef} zostawia na biurku pendrive i życzenia powodzenia.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "glos",
+        "relacja": 15,
+        "lojalnosc": 12
+       },
+       {
+        "rola": "szef",
+        "relacja": -30,
+        "lojalnosc": -25
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pusto",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "proba",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Oboje zostają, ale raport idzie bezpośrednio do lidera",
+      "opis": "Dwa razy więcej zebrań.",
+      "wynik": "Zebrań jest trzy razy więcej. Za to krótszych.",
+      "skutki": [
+       {
+        "co": "dni",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "szef",
+        "relacja": 4
+       },
+       {
+        "rola": "glos",
+        "relacja": 4
+       },
+       {
+        "rola": "szef",
+        "do": "glos",
+        "miedzy": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "proba",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "proba": {
+    "tytul": "Pierwsza wspólna operacja",
+    "tekst": "Konwencja w hali. {szef} odpowiada za to, żeby ludzie przyjechali, {glos} za to, żeby mieli po co. Do hali wchodzi się o jedenastej, a o dziesiątej nie działa ekran.",
+    "opcje": [
+     {
+      "tekst": "Zaufać im i nie wchodzić za kulisy",
+      "opis": "Trudniejsze, niż się wydaje.",
+      "wynik": "O jedenastej ekran działa. Nikt nie powie Wam, jak do tego doszło.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "szef",
+        "relacja": 8
+       },
+       {
+        "rola": "glos",
+        "relacja": 8
+       },
+       {
+        "rola": "szef",
+        "do": "glos",
+        "miedzy": 18
+       }
+      ],
+      "dalej": [
+       {
+        "do": "duet",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 2.0
+       },
+       {
+        "do": "proza",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Przejąć dowodzenie",
+      "opis": "Skończy się dobrze. Raz.",
+      "wynik": "Przemówienie zaczyna się punktualnie, a {lider} ma smar na mankiecie.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "szef",
+        "relacja": -5
+       },
+       {
+        "rola": "glos",
+        "relacja": -5
+       }
+      ],
+      "dalej": [
+       {
+        "do": "proza",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "duet": {
+    "tytul": "Duet, o którym piszą w podręcznikach",
+    "tekst": "{szef} i {glos} dalej się kłócą, ale teraz przy jednym biurku. Konkurencja próbuje ich kupić w pakiecie i dostaje odmowę w dwóch egzemplarzach.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 8
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "szef",
+      "relacja": 10,
+      "lojalnosc": 12
+     },
+     {
+      "rola": "glos",
+      "relacja": 10,
+      "lojalnosc": 12
+     },
+     {
+      "rola": "szef",
+      "do": "glos",
+      "miedzy": 25,
+      "wspomnienie": "Najlepszy duet sztabowy w branży."
+     }
+    ]
+   },
+   "proza": {
+    "tytul": "Działa, więc nie ruszać",
+    "tekst": "Sztab pracuje. Bez miłości, za to z grafikiem na lodówce.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 2
+     }
+    ],
+    "ludzie": []
+   },
+   "pusto": {
+    "tytul": "Kto zna hasło",
+    "tekst": "Przez miesiąc sztab uczy się rzeczy, które ktoś już umiał. Konkurencja wysyła życzliwe kwiaty.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -6
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": -2
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "ratusz",
+  "nazwa": "Ratusz zamiast Sejmu",
+  "opis": "Szef miasta z Waszej partii ma lepsze notowania niż Wy. Kiedyś trzeba będzie coś z tym zrobić.",
+  "obraz": "miasto",
+  "waga": 1.4,
+  "warunki": [
+   {
+    "pole": "partia.miasta",
+    "op": ">=",
+    "wartosc": 1.0
+   }
+  ],
+  "obsada": {
+   "gospodarz": {
+    "kto": "burmistrz"
+   },
+   "mlody": {
+    "kto": "mlody"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Rower, tramwaj i sto dni",
+    "tekst": "{gospodarz} dojeżdża do ratusza rowerem i zna z imienia motorniczych. W ogólnopolskim rankingu szefów miast to pierwsza dziesiątka. Pada pytanie, które kiedyś musi paść: co dalej?",
+    "opcje": [
+     {
+      "tekst": "Pokażmy to miasto całemu krajowi",
+      "opis": "„U nas działa” to najlepszy program wyborczy.",
+      "wynik": "Trzy autokary dziennikarzy oglądają zajezdnię. Zajezdnia nigdy nie była tak czysta.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 6
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -120000
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 12,
+        "slawa": 18,
+        "ambicja": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "strajk",
+        "za": [
+         10,
+         18
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "wizytowka"
+     },
+     {
+      "tekst": "Niech dalej robi swoje, bez kamer",
+      "opis": "Miasto jest ważniejsze niż klip.",
+      "wynik": "{gospodarz} przyjmuje to z wyraźną ulgą i wraca do budżetu.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 8,
+        "lojalnosc": 6,
+        "slawa": 4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "strajk",
+        "za": [
+         14,
+         24
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zapytać wprost o plany krajowe",
+      "opis": "Lepiej wiedzieć niż zgadywać.",
+      "wynik": "„Na razie mam dziurę na głównej ulicy”. „Na razie” zapisujecie na marginesie.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 4,
+        "ambicja": 10,
+        "slawa": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "strajk",
+        "za": [
+         10,
+         18
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "plany"
+     }
+    ]
+   },
+   "strajk": {
+    "tytul": "Tramwaje stoją",
+    "tekst": "Motorniczowie, ci sami, których {gospodarz} zna z imienia, zjeżdżają do zajezdni. Miasto idzie pieszo. Do ratusza dzwoni premier, do Was dzwonią wszyscy.",
+    "opcje": [
+     {
+      "tekst": "Przyjechać i stanąć obok",
+      "opis": "Jeśli się uda, sukces jest wspólny. Jeśli nie, też.",
+      "wynik": "Negocjacje w stołówce kończą się o piątej rano. Kompot jest podobno wybitny.",
+      "skutki": [
+       {
+        "co": "dni",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 20,
+        "lojalnosc": 10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "kariera",
+        "za": [
+         12,
+         24
+        ],
+        "waga": 2.0
+       },
+       {
+        "do": "kleska",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "obok"
+     },
+     {
+      "tekst": "Wysłać pieniądze i ekspertów",
+      "opis": "Skutecznie, bez zdjęć.",
+      "wynik": "Ekspertka od siatek płac ratuje więcej niż trzy konferencje.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -350000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "kariera",
+        "za": [
+         12,
+         24
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "To sprawa miasta",
+      "opis": "{gospodarz} usłyszy to zdanie w radiu.",
+      "wynik": "W radiu brzmi gorzej niż w notatce.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": -22,
+        "lojalnosc": -16
+       }
+      ],
+      "dalej": [
+       {
+        "do": "kleska",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "samotnik",
+        "za": [
+         12,
+         24
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "sam"
+     }
+    ]
+   },
+   "kariera": {
+    "tytul": "Najpopularniejszy samorządowiec w kraju",
+    "tekst": "Sondaż pyta o „polityka, któremu można zaufać”. Wygrywa {gospodarz}. Pod drzwiami ratusza stoją wozy transmisyjne, a {mlody} pyta w sztabie, czy to jest już kandydat na prezydenta.",
+    "opcje": [
+     {
+      "tekst": "Przygotować start w wyborach prezydenckich",
+      "opis": "Wielka gra. Miasto dostanie nowego szefa.",
+      "wynik": "{gospodarz} prosi o miesiąc i o korepetycje z angielskiego.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 9
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 18,
+        "slawa": 20,
+        "ambicja": 12,
+        "lojalnosc": 8,
+        "los": "awans"
+       }
+      ],
+      "dalej": [
+       {
+        "do": "kandydat",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zaprosić do kierownictwa partii",
+      "opis": "Doświadczenie z prawdziwego życia.",
+      "wynik": "Pierwsze posiedzenie zarządu trwa godzinę krócej. {gospodarz} przynosi klepsydrę.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 14,
+        "lojalnosc": 12,
+        "slawa": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "filar",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Nic nie zmieniać",
+      "opis": "Miasto dalej działa. Ambicja też.",
+      "wynik": "{gospodarz} kiwa głową. Asystent wychodzi zadzwonić.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": -6,
+        "ambicja": 8,
+        "lojalnosc": -6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "filar",
+        "za": [
+         10,
+         20
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "samotnik",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "kandydat": {
+    "tytul": "Z ratusza na plakaty",
+    "tekst": "{gospodarz} ma nazwisko, program i miasto, które można pokazać palcem. Pozostali kandydaci muszą pokazywać wykresy.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 8
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gospodarz",
+      "relacja": 10,
+      "slawa": 15,
+      "wspomnienie": "Zapowiedź startu na najwyższy urząd."
+     }
+    ]
+   },
+   "filar": {
+    "tytul": "Partia, która umie naprawić chodnik",
+    "tekst": "W badaniach pojawia się nowe skojarzenie z Waszą nazwą: „umieją rządzić”. Wcześniej takiego nie było.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": 2
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gospodarz",
+      "relacja": 10,
+      "lojalnosc": 10
+     }
+    ]
+   },
+   "samotnik": {
+    "tytul": "Własny komitet, własny kolor",
+    "tekst": "{gospodarz} zakłada komitet miejski bez Waszego znaku. „Dziękuję za lata współpracy” mieści się w jednym wpisie.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -6
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": -2
+     },
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": -1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gospodarz",
+      "relacja": -25,
+      "los": "odchodzi",
+      "wspomnienie": "Rozstanie z partią po latach w ratuszu."
+     }
+    ]
+   },
+   "kleska": {
+    "tytul": "Miasto poszło pieszo",
+    "tekst": "Strajk trwa dwa tygodnie i kosztuje cały kapitał sympatii. Motorniczowie wygrywają podwyżkę, a ranking otwiera ktoś inny.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -5
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1.2
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gospodarz",
+      "relacja": -6,
+      "slawa": -10
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "koperta",
+  "nazwa": "Szara koperta",
+  "opis": "Ktoś przysyła dowody. Pytanie nie brzmi, czy są prawdziwe, tylko co z nimi zrobicie.",
+  "obraz": "koperta",
+  "waga": 1.4,
+  "warunki": [],
+  "obsada": {
+   "bohater": {
+    "kto": "posel"
+   },
+   "nadawca": {
+    "kto": "postac"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Przesyłka bez nadawcy",
+    "tekst": "W kopercie jest pendrive i kartka: „Trzydzieści tysięcy albo jutro ma to redakcja”. Na nagraniu {bohater} rozmawia z kimś o „załatwieniu” przetargu. Słychać śmiech. Nie słychać, czy to żart.",
+    "opcje": [
+     {
+      "tekst": "Od razu na policję",
+      "opis": "Sprawa stanie się głośna. Ale to Wy ją ogłosicie.",
+      "wynik": "Policjantka pyta, czy dotykaliście koperty. Dotykali jej wszyscy.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "bohater",
+        "relacja": -8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "prawda",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "policja"
+     },
+     {
+      "tekst": "Porozmawiać z tą osobą i sprawdzić samemu",
+      "opis": "Dzień spokoju. Może tydzień.",
+      "wynik": "{bohater} blednie, a potem tłumaczy przez godzinę. Połowa brzmi prawdopodobnie.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "bohater",
+        "relacja": 5
+       }
+      ],
+      "dalej": [
+       {
+        "do": "prasa",
+        "za": [
+         3,
+         7
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "prawda",
+        "za": [
+         5,
+         9
+        ],
+        "waga": 1.0,
+        "gdy": "policja"
+       }
+      ],
+      "flaga": "cisza"
+     },
+     {
+      "tekst": "Zapłacić i zapomnieć",
+      "opis": "Kłopot znika. Z polityki nic nie znika na dobre.",
+      "wynik": "Pieniądze lądują w koszu pod mostem, zupełnie jak w filmie. W filmach nigdy nie kończy się to dobrze.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -300000
+       },
+       {
+        "co": "uchybienia",
+        "kto": "gracz",
+        "delta": 12
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "cisza",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "zaplata"
+     },
+     {
+      "tekst": "Wyrzucić do kosza i nic nie robić",
+      "opis": "Może to blef.",
+      "wynik": "Mija dzień, tydzień, miesiąc. Telefon milczy. Pendrive nie leży już w koszu.",
+      "skutki": [],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "cisza",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "zlekcewazone"
+     }
+    ]
+   },
+   "prasa": {
+    "tytul": "Dzwoni redakcja",
+    "tekst": "Nadawca znudził się czekaniem. Redakcja ma nagranie i pyta, od kiedy o nim wiecie. {bohater} prosi: „Powiedzcie, że od dzisiaj”.",
+    "opcje": [
+     {
+      "tekst": "Powiedzieć prawdę: od tygodnia, sprawdzaliśmy",
+      "opis": "Będzie bolało krótko.",
+      "wynik": "„Dlaczego tydzień?” to drugie pytanie. Pierwszego już nikt nie pamięta.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -4
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "bohater",
+        "relacja": -10,
+        "lojalnosc": -6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "prawda",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Skłamać: od dzisiaj",
+      "opis": "Działa do chwili, gdy nadawca zadzwoni drugi raz.",
+      "wynik": "Redakcja drukuje Waszą odpowiedź. Obok drukuje datę stempla na kopercie.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -8
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "bohater",
+        "relacja": 4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "kleska",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zawiesić posła i dopiero odpowiadać",
+      "opis": "Zimno i szybko.",
+      "wynik": "{bohater} dowiaduje się z paska w telewizji.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "bohater",
+        "relacja": -30,
+        "lojalnosc": -30
+       }
+      ],
+      "dalej": [
+       {
+        "do": "prawda",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "prawda": {
+    "tytul": "Co naprawdę było na nagraniu",
+    "tekst": "Biegli mówią, że głos jest prawdziwy, a rozmowa sklejona z trzech różnych. {bohater} ma na sumieniu głupi żart, nie przestępstwo. Tyle że połowa kraju zna już tylko żart.",
+    "opcje": [
+     {
+      "tekst": "Bronić publicznie, z biegłym u boku",
+      "opis": "{bohater} nie zapomni Wam tego do końca życia.",
+      "wynik": "Biegły mówi monotonnie i bardzo przekonująco. {bohater} pierwszy raz od miesiąca przesypia noc.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "bohater",
+        "relacja": 35,
+        "lojalnosc": 25,
+        "wspomnienie": "Partia staje w obronie, gdy inni odwracają wzrok."
+       }
+      ],
+      "dalej": [
+       {
+        "do": "oczyszczenie",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Wydać oświadczenie i zamknąć temat",
+      "opis": "Poprawnie.",
+      "wynik": "Cztery zdania. {bohater} czyta je pięć razy.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "bohater",
+        "relacja": -8,
+        "lojalnosc": -6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "oczyszczenie",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "cisza": {
+    "tytul": "Nic się nie stało",
+    "tekst": "Tygodnie mijają, a koperty nikt nie wspomina. Prawie nikt.",
+    "ton": 0,
+    "skutki": [],
+    "ludzie": [],
+    "powrot": {
+     "watek": "kopertadruga",
+     "za": [
+      44,
+      70
+     ],
+     "szansa": 0.8
+    }
+   },
+   "oczyszczenie": {
+    "tytul": "Żart, który drogo kosztował",
+    "tekst": "Szantażysta staje przed sądem. Okazuje się, że {nadawca} wysyłał podobne koperty trzem innym partiom. Tylko Wy poszliście z tym do końca.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "bohater",
+      "relacja": 8,
+      "lojalnosc": 8
+     }
+    ]
+   },
+   "kleska": {
+    "tytul": "Stempel nie kłamie",
+    "tekst": "Afera nie dotyczy już nagrania, tylko tego, co o nim mówiliście. Tak jest prawie zawsze.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -3
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -6
+     },
+     {
+      "co": "antysystem",
+      "delta": 1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "bohater",
+      "relacja": -15,
+      "lojalnosc": -15
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "kopertadruga",
+  "nazwa": "Druga koperta",
+  "opis": "Zlekceważona sprawa wraca po roku. Tym razem nadawca zna cenę.",
+  "obraz": "koperta",
+  "waga": 0,
+  "warunki": [],
+  "obsada": {
+   "bohater": {
+    "kto": "posel"
+   },
+   "nadawca": {
+    "kto": "postac"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Ten sam charakter pisma",
+    "tekst": "„Pamiętacie mnie?”. W kopercie jest to samo nagranie, a obok kopia tego, co z nim wtedy zrobiliście. Cena jest dziesięć razy wyższa i nadawca pisze, że następnym razem nie będzie koperty, tylko konferencja.",
+    "opcje": [
+     {
+      "tekst": "Zwołać konferencję przed nadawcą i opowiedzieć wszystko",
+      "opis": "Najgorszy dzień roku na własnych warunkach.",
+      "wynik": "{lider} mówi osiem minut bez kartki. Na końcu jest cisza, a potem pytania, na które da się odpowiedzieć.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -6
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "odkupienie",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zapłacić jeszcze raz",
+      "opis": "Kto płaci dwa razy, zapłaci trzeci.",
+      "wynik": "Przelew ma tytuł „usługi doradcze”. Księgowa patrzy na niego bardzo długo.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -900000
+       },
+       {
+        "co": "uchybienia",
+        "kto": "gracz",
+        "delta": 25
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "wpadka",
+        "za": [
+         6,
+         14
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Iść na policję i czekać",
+      "opis": "Prawidłowo, o rok za późno.",
+      "wynik": "„Czemu tak późno?” pyta ta sama policjantka.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -4
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "odkupienie",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "wpadka",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "odkupienie": {
+    "tytul": "Późno, ale jednak",
+    "tekst": "Szantażysta idzie siedzieć, a sprawa kosztuje Was kilka tygodni i trochę dumy. W ankietach ktoś dopisuje: „przynajmniej się przyznali”.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "bohater",
+      "relacja": -5
+     }
+    ]
+   },
+   "wpadka": {
+    "tytul": "Usługi doradcze",
+    "tekst": "Przelewy wychodzą na jaw przy kontroli finansów. Tytuł przelewu staje się memem miesiąca, a potem dowodem w sprawie.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -6
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -3
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -12
+     },
+     {
+      "co": "uchybienia",
+      "kto": "gracz",
+      "delta": 15
+     },
+     {
+      "co": "antysystem",
+      "delta": 1.5
+     }
+    ],
+    "ludzie": []
+   }
+  },
+  "tylkoPowrot": true
+ },
+ {
+  "id": "komisarz",
+  "nazwa": "Nasz człowiek w Brukseli",
+  "opis": "Rząd wskazuje komisarza. Trzeba wybrać człowieka, tekę i to, co się za nią odda.",
+  "obraz": "flagi",
+  "waga": 1.2,
+  "warunki": [
+   {
+    "pole": "partia.premier",
+    "op": "=",
+    "wartosc": 1.0
+   }
+  ],
+  "obsada": {
+   "kandydat": {
+    "kto": "doswiadczony"
+   },
+   "rywalka": {
+    "kto": "ambitny"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Dwa nazwiska i jedno krzesło",
+    "tekst": "Kraj ma wskazać swojego komisarza. {kandydat} zna korytarze i trzy języki. {rywalka} zna wszystkich, którzy znają korytarze, i od miesiąca nosi granatowy garnitur.",
+    "opcje": [
+     {
+      "tekst": "Kandyduje: {kandydat}",
+      "opis": "Fachowo.",
+      "wynik": "{rywalka} gratuluje. Garnitur wraca do szafy.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "kandydat",
+        "relacja": 18,
+        "slawa": 12
+       },
+       {
+        "rola": "rywalka",
+        "relacja": -14,
+        "lojalnosc": -10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "teka",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "fachowiec"
+     },
+     {
+      "tekst": "Kandyduje: {rywalka}",
+      "opis": "Ambicja wyjeżdża z kraju. To też korzyść.",
+      "wynik": "W partii robi się nagle luźniej i spokojniej.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "rywalka",
+        "relacja": 20,
+        "lojalnosc": 10,
+        "slawa": 12
+       },
+       {
+        "rola": "kandydat",
+        "relacja": -10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "teka",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "ambitny"
+     },
+     {
+      "tekst": "Konkurs i przesłuchania w Sejmie",
+      "opis": "Pięknie. Długo. Wszyscy zobaczą kuchnię.",
+      "wynik": "Komisja pyta o rybołówstwo przez dwie godziny. Oboje znają się na dorszach lepiej, niż wypada.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "kandydat",
+        "relacja": 4
+       },
+       {
+        "rola": "rywalka",
+        "relacja": 2
+       }
+      ],
+      "dalej": [
+       {
+        "do": "teka",
+        "za": [
+         6,
+         10
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "konkurs"
+     }
+    ]
+   },
+   "teka": {
+    "tytul": "O co prosimy",
+    "tekst": "Przewodniczący Komisji ma do rozdania rolnictwo, energię i cyfryzację. Każda duża teka kosztuje poparcie w innej sprawie. Lista tych innych spraw leży na stole.",
+    "opcje": [
+     {
+      "tekst": "Rolnictwo",
+      "opis": "Wieś to zobaczy. Reszta zapyta, co oddaliśmy.",
+      "wynik": "W zamian popieracie zasady, których nie lubi minister transportu.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "rolnicy",
+        "delta": 4
+       },
+       {
+        "co": "uwaga",
+        "id": "rolnictwo",
+        "delta": 5
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "przesluchanie",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Energia",
+      "opis": "Pieniądze na sieci i elektrownie.",
+      "wynik": "Umowa mieści się na jednej stronie. Przypisy na czterdziestu.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "przemysl",
+        "delta": 3
+       },
+       {
+        "co": "grupa",
+        "id": "przedsiebiorcy",
+        "delta": 1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "przesluchanie",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Mała teka, ale nic nie oddajemy",
+      "opis": "Honor i skromny gabinet.",
+      "wynik": "Komisarz do spraw wielojęzyczności. Tłumacze są wzruszeni.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "przesluchanie",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "przesluchanie": {
+    "tytul": "Trzy godziny ognia",
+    "tekst": "Parlament Europejski przesłuchuje kandydatów. Ktoś wyciąga wypowiedź sprzed dziewięciu lat. Sala czeka.",
+    "opcje": [
+     {
+      "tekst": "Przyznać: to była głupota",
+      "opis": "Krótko i po ludzku.",
+      "wynik": "„Byłem wtedy młodszy i głośniejszy” cytują gazety w sześciu językach, każda w innym rodzaju gramatycznym.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "bruksela",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 3.0
+       },
+       {
+        "do": "powrot",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Bronić każdego słowa",
+      "opis": "Dobrze wygląda w kraju. W Brukseli gorzej.",
+      "wynik": "W kraju brawa. Na sali liczenie szabel.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "bruksela",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 1.0,
+        "cecha": "charyzma"
+       },
+       {
+        "do": "powrot",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "bruksela": {
+    "tytul": "Polska teczka, europejski korytarz",
+    "tekst": "Komisarz obejmuje urząd, a w ministerstwach ktoś wreszcie odbiera telefon z Brukseli po pierwszym sygnale.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 5
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "rzad",
+      "delta": 2
+     },
+     {
+      "co": "grupa",
+      "id": "przedsiebiorcy",
+      "delta": 1
+     }
+    ],
+    "ludzie": []
+   },
+   "powrot": {
+    "tytul": "Wracamy z niczym",
+    "tekst": "Parlament odrzuca kandydaturę. Przez tydzień wszyscy w kraju są ekspertami od traktatów.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rzad",
+      "delta": -3
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -5
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "partnerstwo",
+  "nazwa": "Miasto z innego kraju",
+  "opis": "Umowa partnerska, z której wychodzi więcej, niż ktokolwiek planował.",
+  "obraz": "miasto",
+  "waga": 1,
+  "warunki": [
+   {
+    "pole": "partia.miasta",
+    "op": ">=",
+    "wartosc": 1.0
+   }
+  ],
+  "obsada": {
+   "gospodarz": {
+    "kto": "burmistrz"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Delegacja z chlebem i solą",
+    "tekst": "Do miasta, którym rządzi {gospodarz}, przyjeżdża delegacja z portowego miasta na południu. Oficjalnie na festyn. Nieoficjalnie szukają miejsca na fabrykę i na szkołę zawodową.",
+    "opcje": [
+     {
+      "tekst": "Zrobić z tego sprawę partii",
+      "opis": "Zdjęcia, flagi i zapowiedzi.",
+      "wynik": "Zapowiedź inwestycji wyprzedza inwestycję o dwa lata.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 4,
+        "slawa": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "umowa",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "glosno"
+     },
+     {
+      "tekst": "Pomóc po cichu z papierami",
+      "opis": "Najpierw robota, potem wstęga.",
+      "wynik": "Dwóch prawników i jedna tłumaczka przez miesiąc mieszkają w ratuszu.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -90000
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 14,
+        "lojalnosc": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "umowa",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "cicho"
+     },
+     {
+      "tekst": "Poprzestać na festynie",
+      "opis": "Kapela jest naprawdę dobra.",
+      "wynik": "Kapela gra do drugiej. Fabryka powstanie gdzie indziej.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "festyn",
+        "za": [
+         2,
+         4
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "umowa": {
+    "tytul": "Kto zapłaci za drogę",
+    "tekst": "Inwestor podpisze, jeśli do działki będzie droga. Miasto ma pół pieniędzy, a mieszkańcy ulicy Lipowej mają lipy.",
+    "opcje": [
+     {
+      "tekst": "Ominąć lipy, zapłacić więcej",
+      "opis": "Drożej i ładniej.",
+      "wynik": "Lipy dostają tabliczkę. Mieszkańcy pilnują jej w nocy.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -160000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "fabryka",
+        "za": [
+         14,
+         26
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Wyciąć i posadzić trzy razy tyle",
+      "opis": "Rozsądnie na papierze.",
+      "wynik": "Zdjęcie ostatniej lipy ma więcej udostępnień niż zdjęcie fabryki.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "uwaga",
+        "id": "srodowisko",
+        "delta": 3
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "fabryka",
+        "za": [
+         10,
+         20
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "protest",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Niech zdecydują mieszkańcy",
+      "opis": "Lokalne referendum trwa, ale kończy spory.",
+      "wynik": "Frekwencja bije wybory do rady. Wygrywa rondo.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "gospodarz",
+        "relacja": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "fabryka",
+        "za": [
+         16,
+         28
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "fabryka": {
+    "tytul": "Pierwsza zmiana",
+    "tekst": "O szóstej rano przez bramę przechodzi czterysta osób. Na tablicy przy wejściu są dwa herby, a kapela przyjeżdża znowu, tym razem służbowo.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 5
+     },
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": 2
+     },
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": 2
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gospodarz",
+      "relacja": 12,
+      "lojalnosc": 8,
+      "slawa": 10
+     }
+    ]
+   },
+   "protest": {
+    "tytul": "Ostatnia lipa",
+    "tekst": "Budowa staje, inwestor traci cierpliwość. Na festynie następnego roku gra ktoś inny.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -4
+     },
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": -1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "gospodarz",
+      "relacja": -6
+     }
+    ]
+   },
+   "festyn": {
+    "tytul": "Zostaje kapela",
+    "tekst": "Miasta lubią się dalej i wymieniają kartki na święta.",
+    "ton": 0,
+    "skutki": [],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "sprawozdawca",
+  "nazwa": "Nazwisko pod ustawą",
+  "opis": "Młoda osoba z klubu dostaje pierwszą dużą ustawę. Sejm sprawdza ludzi szybciej niż projekty.",
+  "obraz": "izba",
+  "waga": 1.4,
+  "warunki": [
+   {
+    "pole": "partia.mandaty",
+    "op": ">=",
+    "wartosc": 3.0
+   }
+  ],
+  "obsada": {
+   "autor": {
+    "kto": "mlody"
+   },
+   "stary": {
+    "kto": "doswiadczony"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Kto to poprowadzi",
+    "tekst": "Projekt jest dobry i trudny. {stary} ma doświadczenie i trzydzieści lat takich spraw. {autor} zna każdy przecinek i nigdy nie stoi na mównicy dłużej niż dwie minuty.",
+    "opcje": [
+     {
+      "tekst": "Prowadzi: {autor}",
+      "opis": "Ryzyko. Ale tak rodzą się nazwiska.",
+      "wynik": "{autor} dziękuje i od razu pyta, gdzie jest najbliższa toaleta.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "autor",
+        "relacja": 18,
+        "lojalnosc": 10,
+        "slawa": 6
+       },
+       {
+        "rola": "stary",
+        "relacja": -6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "mownica",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "mlody"
+     },
+     {
+      "tekst": "Prowadzi: {stary}",
+      "opis": "Pewna ręka.",
+      "wynik": "{stary} przeprowadza projekt przez komisję, prawie nie wstając z krzesła.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.8
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "stary",
+        "relacja": 10
+       },
+       {
+        "rola": "autor",
+        "relacja": -8,
+        "lojalnosc": -6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "przeszlo",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Prowadzą razem",
+      "opis": "{stary} siedzi obok i podsuwa kartki.",
+      "wynik": "Kartki są trzy. Na ostatniej jest napisane: „oddychaj”.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "autor",
+        "relacja": 12,
+        "slawa": 4
+       },
+       {
+        "rola": "stary",
+        "relacja": 8
+       },
+       {
+        "rola": "stary",
+        "do": "autor",
+        "miedzy": 25
+       }
+      ],
+      "dalej": [
+       {
+        "do": "mownica",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "razem"
+     }
+    ]
+   },
+   "mownica": {
+    "tytul": "Czternaście minut",
+    "tekst": "Sala jest prawie pusta, dopóki {autor} nie zaczyna mówić. W piątej minucie ktoś z ław przeciwników woła coś o wieku i doświadczeniu. Kamera najeżdża na twarz.",
+    "opcje": [
+     {
+      "tekst": "Dać znak: odpowiedz",
+      "opis": "Zaufanie widać z daleka.",
+      "wynik": "{autor} odkłada kartkę i odpowiada jednym zdaniem. Śmieje się nawet ten, kto wołał.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "autor",
+        "relacja": 12
+       }
+      ],
+      "dalej": [
+       {
+        "do": "gwiazda",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 2.0
+       },
+       {
+        "do": "trema",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Wejść z mównicy w obronie",
+      "opis": "Lojalnie. I zabiera całą uwagę.",
+      "wynik": "Obrona jest świetna. O projekcie nie mówi już nikt.",
+      "skutki": [
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "autor",
+        "relacja": 4,
+        "slawa": -4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "przeszlo",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Nie reagować, niech uczy się na żywo",
+      "opis": "Szkoła życia.",
+      "wynik": "Trzy sekundy ciszy trwają bardzo długo.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "autor",
+        "relacja": -6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "gwiazda",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "trema",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "gwiazda": {
+    "tytul": "Ustawa ma nazwisko",
+    "tekst": "Dziennikarze mówią o ustawie nazwiskiem, które brzmi: {autor}. Takich ustaw jest w tej kadencji pięć.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 7
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 2
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "autor",
+      "relacja": 14,
+      "lojalnosc": 12,
+      "slawa": 22,
+      "los": "awans",
+      "wspomnienie": "Głośny debiut na mównicy z własną ustawą."
+     }
+    ]
+   },
+   "trema": {
+    "tytul": "Debiut do zapomnienia",
+    "tekst": "{autor} gubi kartkę i wątek. Projekt i tak przechodzi dalej, bo jest dobry. Następnym razem kartki będą numerowane.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "autor",
+      "relacja": 4,
+      "ambicja": -4
+     }
+    ]
+   },
+   "przeszlo": {
+    "tytul": "Porządna robota",
+    "tekst": "Ustawa idzie dalej bez fajerwerków. {stary} mówi, że takie są najlepsze, bo nikt ich potem nie nowelizuje.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "ksiegowa",
+  "nazwa": "Hojny przyjaciel",
+  "opis": "Ktoś bardzo chce pomóc partii. Zawsze warto spytać, dlaczego.",
+  "obraz": "gabinet",
+  "waga": 1.2,
+  "warunki": [],
+  "obsada": {
+   "darczynca": {
+    "kto": "postac"
+   },
+   "skarbnik": {
+    "kto": "skarbnik"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Obiad, którego nie ma w kalendarzu",
+    "tekst": "{darczynca} buduje magazyny i ma pogląd na przepisy o magazynach. Przy deserze pada propozycja: dwadzieścia legalnych wpłat od dwudziestu pracowników. {skarbnik} przestaje jeść.",
+    "opcje": [
+     {
+      "tekst": "Przyjąć, wszystko zgodnie z prawem",
+      "opis": "Pieniądze od ręki. Przysługa na później.",
+      "wynik": "Wpłaty przychodzą w jeden wtorek, co do złotówki równe.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": 700000
+       },
+       {
+        "co": "uchybienia",
+        "kto": "gracz",
+        "delta": 10
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "przysluga",
+        "za": [
+         10,
+         20
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "dlug"
+     },
+     {
+      "tekst": "Przyjąć tylko tyle, ile wpłaci sam",
+      "opis": "Mniej i czysto.",
+      "wynik": "{darczynca} śmieje się, wpłaca limit i prosi o potwierdzenie w ramce.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": 90000
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "skarbnik",
+        "relacja": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "czysto",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zapłacić za swój obiad i wyjść",
+      "opis": "Dobra anegdota na przyszłość.",
+      "wynik": "Rachunek za dwie zupy wisi w biurze skarbnika.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.8
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "skarbnik",
+        "relacja": 14,
+        "lojalnosc": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "czysto",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "przysluga": {
+    "tytul": "Drobna prośba",
+    "tekst": "{darczynca} dzwoni. W projekcie jest jeden przepis o jednym rodzaju magazynów. „To tylko dwa słowa”, mówi, „i nikt nie zauważy”.",
+    "opcje": [
+     {
+      "tekst": "Dopisać dwa słowa",
+      "opis": "Nikt nie zauważy. Prawie nikt.",
+      "wynik": "Dwa słowa brzmią: „oraz magazynów”. Zauważa je stażystka z redakcji.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "skarbnik",
+        "relacja": -16,
+        "lojalnosc": -14
+       }
+      ],
+      "dalej": [
+       {
+        "do": "stazystka",
+        "za": [
+         4,
+         9
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Odmówić i oddać pieniądze",
+      "opis": "Drogo i raz na zawsze.",
+      "wynik": "{darczynca} mówi, że tak się nie robi interesów. {skarbnik} mówi, że właśnie o to chodzi.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -700000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "skarbnik",
+        "relacja": 20,
+        "lojalnosc": 12
+       }
+      ],
+      "dalej": [
+       {
+        "do": "czysto",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Odmówić i nic nie oddawać",
+      "opis": "Prawo jest po Waszej stronie.",
+      "wynik": "{darczynca} rozumie bardzo dobrze i dzwoni do kogoś innego.",
+      "skutki": [],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "stazystka",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "czysto",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "stazystka": {
+    "tytul": "Dwa słowa na pierwszej stronie",
+    "tekst": "Tytuł brzmi „oraz magazynów”. Obok jest lista dwudziestu pracowników i dwudziestu równych wpłat.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -8
+     },
+     {
+      "co": "uchybienia",
+      "kto": "gracz",
+      "delta": 18
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -1.5
+     },
+     {
+      "co": "antysystem",
+      "delta": 1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "skarbnik",
+      "relacja": -10
+     }
+    ]
+   },
+   "czysto": {
+    "tytul": "Kasa, którą można pokazać",
+    "tekst": "Partia publikuje wszystkie wpłaty w sieci, co tydzień. Nudna lektura. Konkurencja czyta ją z rosnącym niepokojem.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "uchybienia",
+      "kto": "gracz",
+      "delta": -10
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "skarbnik",
+      "relacja": 6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "mlodziezowka",
+  "nazwa": "Bunt o dwudziestej drugiej",
+  "opis": "Młodzi z partii mają listę żądań i dobry internet.",
+  "obraz": "noc",
+  "waga": 1.2,
+  "warunki": [],
+  "obsada": {
+   "mlody": {
+    "kto": "mlody"
+   },
+   "stary": {
+    "kto": "doswiadczony"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "List otwarty",
+    "tekst": "Trzysta osób przed trzydziestką podpisuje list: mieszkania, klimat, psychiatra w każdej szkole i dwa pewne miejsca na każdej liście. {mlody} czyta go na głos w transmisji. {stary} pyta, kto tym dzieciom dał hasło do konta partii.",
+    "opcje": [
+     {
+      "tekst": "Zaprosić na zarząd, z głosem",
+      "opis": "Prawdziwa zmiana i prawdziwe kłótnie.",
+      "wynik": "Pierwszy wniosek: skrócić posiedzenia do godziny. Przechodzi jednogłośnie.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "mlodzi",
+        "delta": 3
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "mlody",
+        "relacja": 20,
+        "lojalnosc": 12,
+        "slawa": 10
+       },
+       {
+        "rola": "stary",
+        "relacja": -10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "lista",
+        "za": [
+         10,
+         20
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "glos"
+     },
+     {
+      "tekst": "Wziąć jeden punkt i zrobić go porządnie",
+      "opis": "Mniej słów, więcej wyniku.",
+      "wynik": "Wybieracie psychiatrę w szkole. Projekt powstaje w trzy tygodnie i ma tylko cztery strony.",
+      "skutki": [
+       {
+        "co": "uwaga",
+        "id": "edukacja",
+        "delta": 3
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "grupa",
+        "id": "mlodzi",
+        "delta": 1.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "mlody",
+        "relacja": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "lista",
+        "za": [
+         10,
+         20
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "punkt"
+     },
+     {
+      "tekst": "Upomnieć za list",
+      "opis": "Dyscyplina.",
+      "wynik": "Upomnienie trafia do sieci po jedenastu minutach, z podkładem muzycznym.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "mlodzi",
+        "delta": -2.5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "mlody",
+        "relacja": -24,
+        "lojalnosc": -20,
+        "slawa": 12
+       },
+       {
+        "rola": "stary",
+        "relacja": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "wyjscie",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "lista",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "lista": {
+    "tytul": "Dwudziesty szósty rocznik",
+    "tekst": "Układacie nazwiska na wybory. {mlody} przypomina o obietnicy, a {stary} o tym, że miejsca na liście nie rosną na drzewach. Obie strony mają przygotowane slajdy.",
+    "opcje": [
+     {
+      "tekst": "Dwa miejsca dla młodych w każdym okręgu",
+      "opis": "Obietnica to obietnica.",
+      "wynik": "{stary} poprawia okulary i skreśla własnego zięcia.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "mlodzi",
+        "delta": 4
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -4
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "mlody",
+        "relacja": 18,
+        "lojalnosc": 14
+       },
+       {
+        "rola": "stary",
+        "relacja": -14,
+        "lojalnosc": -8
+       },
+       {
+        "rola": "stary",
+        "do": "mlody",
+        "miedzy": -15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pokolenie",
+        "za": [
+         6,
+         14
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Miejsca za wynik: kto przyprowadzi najwięcej ludzi",
+      "opis": "Sprawiedliwie i męcząco.",
+      "wynik": "W dwa miesiące przybywa kół w miasteczkach, w których nie było nawet plakatu.",
+      "skutki": [
+       {
+        "co": "struktury",
+        "kto": "gracz",
+        "delta": 4
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "mlody",
+        "relacja": 6
+       },
+       {
+        "rola": "stary",
+        "relacja": 4
+       },
+       {
+        "rola": "stary",
+        "do": "mlody",
+        "miedzy": 10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pokolenie",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "W tych wyborach jeszcze nie",
+      "opis": "„Jeszcze” to najgorsze słowo w polityce.",
+      "wynik": "{mlody} zapisuje datę.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "grupa",
+        "id": "mlodzi",
+        "delta": -3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "mlody",
+        "relacja": -20,
+        "lojalnosc": -22
+       }
+      ],
+      "dalej": [
+       {
+        "do": "wyjscie",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "pokolenie": {
+    "tytul": "Średnia wieku spada o jedenaście lat",
+    "tekst": "Na konwencji stoją obok siebie ludzie, którzy pamiętają powielacz, i ludzie, którzy nie wiedzą, co to jest. Zdjęcie wygrywa konkurs prasowy.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 3
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 6
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 2
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "mlody",
+      "relacja": 10,
+      "lojalnosc": 10,
+      "slawa": 12,
+      "los": "awans"
+     }
+    ]
+   },
+   "wyjscie": {
+    "tytul": "Konto bez hasła",
+    "tekst": "{mlody} i dwieście osób zakłada stowarzyszenie. Zabierają hasło i poczucie humoru.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": -3
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": -5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -5
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "mlody",
+      "relacja": -20,
+      "los": "odchodzi"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "szpital",
+  "nazwa": "Oddział, który znika",
+  "opis": "W powiatowym mieście zamykają porodówkę. Jedna sprawa może tam zdecydować o wszystkim.",
+  "obraz": "szpital",
+  "waga": 1.4,
+  "warunki": [
+   {
+    "pole": "problem.zdrowie",
+    "op": ">=",
+    "wartosc": 45.0
+   }
+  ],
+  "obsada": {
+   "lekarka": {
+    "kto": "postac"
+   },
+   "posel": {
+    "kto": "posel"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Kartka na drzwiach",
+    "tekst": "{lekarka} wiesza na drzwiach oddziału kartkę: „Do odwołania”. Do najbliższej porodówki jest pięćdziesiąt siedem kilometrów. {posel} stamtąd pochodzi i dzwoni o szóstej rano.",
+    "opcje": [
+     {
+      "tekst": "Jedziemy tam dzisiaj",
+      "opis": "Dzień lidera i mokre buty.",
+      "wynik": "Na korytarzu czekają trzy osoby. Po godzinie jest ich dwieście.",
+      "skutki": [
+       {
+        "co": "dni",
+        "delta": -1
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "posel",
+        "relacja": 15,
+        "lojalnosc": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pieniadze",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "obecni"
+     },
+     {
+      "tekst": "{posel} poprowadzi to w naszym imieniu",
+      "opis": "Nazwisko i odpowiedzialność.",
+      "wynik": "{posel} przenosi biuro poselskie do szpitalnego bufetu.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "posel",
+        "relacja": 10,
+        "slawa": 10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pieniadze",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "posel"
+     },
+     {
+      "tekst": "Napisać interpelację",
+      "opis": "Tak się robi. Tak się też niczego nie zmienia.",
+      "wynik": "Odpowiedź przychodzi po dwudziestu ośmiu dniach. Ma datę, pieczęć i zero treści.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -0.3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "posel",
+        "relacja": -10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "cisza",
+        "za": [
+         6,
+         10
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "pieniadze": {
+    "tytul": "Brakuje czterech lekarzy i dwóch milionów",
+    "tekst": "Dyrektor mówi o pieniądzach, {lekarka} o dyżurach, a mieszkańcy o tym, że zimą ta droga nie jest odśnieżana. {posel} ma pomysł, ale ktoś musi za nim stanąć.",
+    "opcje": [
+     {
+      "tekst": "Zbiórka i umowa z sąsiednim szpitalem",
+      "opis": "Małe kroki, szybki skutek.",
+      "wynik": "W puszce na stacji benzynowej ktoś zostawia obrączkę. Następnego dnia zgłasza się po nią i zamiast niej wrzuca sto złotych.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -120000
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "posel",
+        "relacja": 6,
+        "slawa": 4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "otwarte",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 2.0,
+        "cecha": "negocjacje"
+       },
+       {
+        "do": "polowicznie",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zablokować drogę krajową na godzinę",
+      "opis": "Cały kraj usłyszy nazwę tego miasteczka.",
+      "wynik": "Kierowcy trąbią, a potem ktoś pyta, o co chodzi, i dołącza.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 6
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 0.5
+       },
+       {
+        "co": "uwaga",
+        "id": "zdrowie",
+        "delta": 6
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "posel",
+        "relacja": 4,
+        "slawa": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "otwarte",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "polowicznie",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Obiecać, że po wyborach to się zmieni",
+      "opis": "Tanie dziś, drogie jutro.",
+      "wynik": "Ktoś zapisuje tę obietnicę na kartce i wiesza obok tej pierwszej.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "cisza",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "otwarte": {
+    "tytul": "Pierwsze dziecko po przerwie",
+    "tekst": "Ma trzy kilogramy dwieście. {lekarka} zdejmuje kartkę z drzwi i oddaje ją Wam. W powiecie będą o tym pamiętać dłużej niż jedną kadencję.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 6
+     },
+     {
+      "co": "grupa",
+      "id": "rodziny",
+      "delta": 3
+     },
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": 2
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 1.5
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "posel",
+      "relacja": 10,
+      "lojalnosc": 10,
+      "slawa": 12,
+      "los": "awans",
+      "wspomnienie": "Uratowany oddział w rodzinnym mieście."
+     }
+    ]
+   },
+   "polowicznie": {
+    "tytul": "Karetka zamiast oddziału",
+    "tekst": "Oddział nie wraca, ale na miejscu stoi całodobowa karetka. To mniej, niż prosili ludzie, i więcej, niż mieli.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": 0.5
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "posel",
+      "relacja": 4
+     }
+    ]
+   },
+   "cisza": {
+    "tytul": "Kartka pożółkła",
+    "tekst": "Kartka wisi dalej. Na listę wyborczą w tym powiecie trudno teraz znaleźć chętnych.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": -2
+     },
+     {
+      "co": "grupa",
+      "id": "rodziny",
+      "delta": -1
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "przyjazn",
+  "nazwa": "Ława numer siedem",
+  "opis": "Przyjaźń z kimś z przeciwnego klubu. W dzisiejszym Sejmie to prawie przestępstwo.",
+  "obraz": "izba",
+  "waga": 1.1,
+  "warunki": [
+   {
+    "pole": "partia.mandaty",
+    "op": ">=",
+    "wartosc": 1.0
+   }
+  ],
+  "obsada": {
+   "swoj": {
+    "kto": "posel"
+   },
+   "drugi": {
+    "kto": "obcy"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Dwie osoby, jeden termos",
+    "tekst": "{swoj} i {drugi} ({drugi.partia}) od lat siedzą w tej samej podkomisji i piją kawę z jednego termosu. Portal robi z tego zdjęcie z podpisem „Tak wygląda zdrada?”.",
+    "opcje": [
+     {
+      "tekst": "Wziąć w obronę: tak wygląda parlament",
+      "opis": "Część wyborców odetchnie. Część się wścieknie.",
+      "wynik": "„Chciałbym, żeby takich termosów było więcej”. Producent termosów przesyła trzy sztuki.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "polaryzacja",
+        "delta": -1
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "swoj",
+        "relacja": 18,
+        "lojalnosc": 10
+       },
+       {
+        "rola": "drugi",
+        "relacja": 8
+       },
+       {
+        "rola": "swoj",
+        "do": "drugi",
+        "miedzy": 15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "projekt",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "termos"
+     },
+     {
+      "tekst": "Poprosić o dyskrecję",
+      "opis": "Rozsądnie i trochę wstyd.",
+      "wynik": "Od jutra kawa jest w dwóch kubkach.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "swoj",
+        "relacja": -10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "projekt",
+        "za": [
+         10,
+         18
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Kazać przeprosić klub",
+      "opis": "Szeregi się zwierają.",
+      "wynik": "Przeprosiny są tak chłodne, że nikt nie jest pewien, czy to one.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 0.5
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "swoj",
+        "relacja": -25,
+        "lojalnosc": -20
+       },
+       {
+        "rola": "swoj",
+        "do": "drugi",
+        "miedzy": 10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pekniecie",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "projekt": {
+    "tytul": "Ustawa z dwoma podpisami",
+    "tekst": "{swoj} i {drugi} przynoszą projekt o opiekunach osób niepełnosprawnych. Pod spodem są dwa podpisy, jeden z każdej strony barykady. Oba kluby muszą się zgodzić.",
+    "opcje": [
+     {
+      "tekst": "Zgoda, a na konferencji niech stoją oboje",
+      "opis": "Rzadkie zdjęcie.",
+      "wynik": "Pierwsze głosowanie w tej kadencji, po którym klaszcze cała sala.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "polaryzacja",
+        "delta": -1.5
+       },
+       {
+        "co": "grupa",
+        "id": "rodziny",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "swoj",
+        "relacja": 15,
+        "lojalnosc": 10,
+        "slawa": 10
+       },
+       {
+        "rola": "drugi",
+        "relacja": 15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "wspolne",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zgoda, ale podpis ma być tylko nasz",
+      "opis": "Zasługa nie lubi towarzystwa.",
+      "wynik": "{drugi} dowiaduje się z porządku obrad.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "swoj",
+        "relacja": -15
+       },
+       {
+        "rola": "drugi",
+        "relacja": -20
+       },
+       {
+        "rola": "swoj",
+        "do": "drugi",
+        "miedzy": -40
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pekniecie",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Nie teraz, nie z nimi",
+      "opis": "Projekt poczeka. Opiekunowie też.",
+      "wynik": "Matka jednego z podopiecznych pisze do Was list. Jest krótki.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "grupa",
+        "id": "rodziny",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "swoj",
+        "relacja": -10,
+        "lojalnosc": -6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "pekniecie",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "wspolne",
+        "za": [
+         10,
+         20
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "wspolne": {
+    "tytul": "Sto procent głosów za",
+    "tekst": "Czterysta kilkadziesiąt zielonych lampek. Ktoś robi zdjęcie tablicy, bo drugiej takiej okazji może nie być.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "antysystem",
+      "delta": -1.5
+     },
+     {
+      "co": "polaryzacja",
+      "delta": -1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "swoj",
+      "relacja": 6,
+      "slawa": 6
+     },
+     {
+      "rola": "drugi",
+      "relacja": 10
+     },
+     {
+      "rola": "swoj",
+      "do": "drugi",
+      "miedzy": 15
+     }
+    ]
+   },
+   "pekniecie": {
+    "tytul": "Puste miejsce obok",
+    "tekst": "Termos stoi w szafce. {swoj} głosuje zgodnie z dyscypliną i nie mówi nic ponad to.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "swoj",
+      "relacja": -8,
+      "lojalnosc": -6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "kret",
+  "nazwa": "Kret",
+  "opis": "Ktoś z najbliższego kręgu rozmawia z prasą. Lista podejrzanych ma cztery nazwiska.",
+  "obraz": "noc",
+  "waga": 1.2,
+  "warunki": [],
+  "obsada": {
+   "jeden": {
+    "kto": "zastepca"
+   },
+   "drugi": {
+    "kto": "ambitny"
+   },
+   "redaktor": {
+    "kto": "postac"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Zdanie, które padło przy zamkniętych drzwiach",
+    "tekst": "{redaktor} cytuje dosłownie to, co pada na zarządzie. Trzeci raz w miesiącu. Przy stole siedziało sześć osób. {jeden} proponuje zabrać wszystkim telefony. {drugi} nie proponuje nic.",
+    "opcje": [
+     {
+      "tekst": "Podsunąć każdemu inną wersję tej samej wiadomości",
+      "opis": "Stary, brzydki, skuteczny sposób.",
+      "wynik": "Czekacie. W czwartek gazeta pisze o „czternastu punktach”. Czternaście było tylko w jednej wersji.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "nazwisko",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 3.0
+       },
+       {
+        "do": "pomylka",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "pulapka"
+     },
+     {
+      "tekst": "Telefony do koszyka i podpisy pod tajemnicą",
+      "opis": "Wszyscy poczują się podejrzani.",
+      "wynik": "W koszyku leży siedem telefonów. Siedzi Was sześcioro.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -3
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "jeden",
+        "relacja": 5
+       },
+       {
+        "rola": "drugi",
+        "relacja": -8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "nazwisko",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "pomylka",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zignorować. Kto nie ma tajemnic, ten śpi",
+      "opis": "Przecieki zostaną. Nerwy miną.",
+      "wynik": "Przecieki stają się tak regularne, że sztab zaczyna z nich korzystać jako z notatek.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "spokoj",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "nazwisko": {
+    "tytul": "To {drugi}",
+    "tekst": "Wszystko pasuje: dni, zdania, nawet literówka. {drugi} siedzi naprzeciwko i pyta, czy to rozmowa służbowa.",
+    "opcje": [
+     {
+      "tekst": "Wyrzucić z zarządu i powiedzieć dlaczego",
+      "opis": "Czysto i boleśnie.",
+      "wynik": "„Dziękuję za szczerość”, mówi {drugi} i wychodzi bez proszenia. Pierwszy raz bez dziennikarza za drzwiami.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       },
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "drugi",
+        "relacja": -40,
+        "lojalnosc": -40,
+        "slawa": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "rozstanie",
+        "za": [
+         2,
+         6
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zatrzymać i mówić tylko to, co ma się ukazać",
+      "opis": "Zimna gra. Trzeba mieć na nią nerwy.",
+      "wynik": "Od poniedziałku {redaktor} dostaje dokładnie to, co chcecie.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "drugi",
+        "relacja": -5
+       }
+      ],
+      "dalej": [
+       {
+        "do": "podwojna",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "gra"
+     },
+     {
+      "tekst": "Zapytać, czego brakuje",
+      "opis": "Czasem przeciek to krzyk.",
+      "wynik": "{drugi} długo milczy. Potem mówi o pięciu latach, w których nikt nie zapytał o zdanie.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "drugi",
+        "relacja": 20,
+        "lojalnosc": 18
+       }
+      ],
+      "dalej": [
+       {
+        "do": "spokoj",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "pomylka": {
+    "tytul": "Pomyłka",
+    "tekst": "Oskarżenie pada na niewłaściwą osobę. {jeden} czyta o swojej „nielojalności” w tej samej gazecie, która drukuje przecieki.",
+    "opcje": [
+     {
+      "tekst": "Przeprosić przy wszystkich",
+      "opis": "Trudne pięć minut.",
+      "wynik": "{jeden} podaje rękę. Uścisk jest o sekundę za krótki.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "jeden",
+        "relacja": -5
+       },
+       {
+        "rola": "drugi",
+        "relacja": -4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "spokoj",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Udać, że nic takiego nie było",
+      "opis": "Wygodnie.",
+      "wynik": "{jeden} od tej pory zapisuje każde zebranie. Na wszelki wypadek.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "jeden",
+        "relacja": -30,
+        "lojalnosc": -24
+       }
+      ],
+      "dalej": [
+       {
+        "do": "rozstanie",
+        "za": [
+         6,
+         14
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "spokoj": {
+    "tytul": "Przecieki wysychają",
+    "tekst": "Nikt nie wie na pewno, kiedy ustały. Na stole w sali zarządu dalej stoi pusty koszyk.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "ludzie": []
+   },
+   "podwojna": {
+    "tytul": "Najlepiej poinformowana gazeta w kraju",
+    "tekst": "Konkurencja przygotowuje się na ruch, którego nigdy nie planowaliście. {redaktor} zaczyna coś podejrzewać dopiero po wyborach.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 7
+     },
+     {
+      "co": "rozped",
+      "kto": "najblizszy_rywal",
+      "delta": -6
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "drugi",
+      "relacja": 5
+     }
+    ]
+   },
+   "rozstanie": {
+    "tytul": "Krzesło pod ścianą",
+    "tekst": "W zarządzie zostaje wolne miejsce, a w mieście ktoś, kto zna wszystkie Wasze słabe punkty.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -4
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -2
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "hejt",
+  "nazwa": "Trzysta wiadomości na godzinę",
+  "opis": "Groźby wobec Waszej osoby. Ktoś przestaje wychodzić z domu.",
+  "obraz": "redakcja",
+  "waga": 1.2,
+  "warunki": [],
+  "obsada": {
+   "ofiara": {
+    "kto": "posel"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Adres w sieci",
+    "tekst": "Po jednym wystąpieniu {ofiara} dostaje trzysta wiadomości na godzinę. O dwudziestej pierwszej ktoś publikuje adres domowy i zdjęcie furtki. {ofiara} pyta, czy ma jeszcze sens przychodzić jutro do pracy.",
+    "opcje": [
+     {
+      "tekst": "Pojechać tam dziś wieczorem",
+      "opis": "Bez kamer.",
+      "wynik": "Pijecie herbatę w kuchni przy zasłoniętych oknach. O polityce nie pada ani jedno słowo.",
+      "skutki": [
+       {
+        "co": "dni",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "ofiara",
+        "relacja": 35,
+        "lojalnosc": 22,
+        "wspomnienie": "Ktoś przyjechał, kiedy było najgorzej."
+       }
+      ],
+      "dalej": [
+       {
+        "do": "sprawca",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "herbata"
+     },
+     {
+      "tekst": "Nagłośnić i zgłosić każdy wpis",
+      "opis": "Prawnicy, zrzuty ekranu, konferencja.",
+      "wynik": "Prawnicy drukują wpisy. Segregator ma jedenaście centymetrów.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -90000
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 3
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "ofiara",
+        "relacja": 14,
+        "lojalnosc": 8,
+        "slawa": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "sprawca",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Poradzić przerwę od internetu",
+      "opis": "Dobra rada. Brzmi jak: radź sobie.",
+      "wynik": "{ofiara} wyłącza telefon. Wy dowiadujecie się o reszcie z gazet.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "ofiara",
+        "relacja": -20,
+        "lojalnosc": -15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "odejscie",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       },
+       {
+        "do": "sprawca",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "sprawca": {
+    "tytul": "Ma siedemnaście lat",
+    "tekst": "Policja znajduje autora najgorszych gróźb. To licealista z sąsiedniego miasta. {ofiara} ma zdecydować, czy chce procesu, i pyta Was o zdanie.",
+    "opcje": [
+     {
+      "tekst": "Proces, dla przykładu",
+      "opis": "Prawo jest prawem.",
+      "wynik": "Wyrok jest w zawieszeniu. Komentarze pod artykułem nie są.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 0.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "ofiara",
+        "relacja": 4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "koniec",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zaprosić chłopaka i jego klasę do biura",
+      "opis": "Dziwny pomysł. Czasem takie działają.",
+      "wynik": "Cała klasa siedzi w kółku. Chłopak mówi „przepraszam” tak cicho, że trzeba prosić, by powtórzył.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "grupa",
+        "id": "mlodzi",
+        "delta": 1.5
+       },
+       {
+        "co": "polaryzacja",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "ofiara",
+        "relacja": 12,
+        "slawa": 10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "koniec",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Decyzja należy do: {ofiara}",
+      "opis": "Szacunek.",
+      "wynik": "{ofiara} bierze tydzień na namysł i wycofuje zawiadomienie.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "ofiara",
+        "relacja": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "koniec",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "koniec": {
+    "tytul": "Furtka jest pomalowana",
+    "tekst": "Sąsiedzi malują furtkę na nowo, na żółto. {ofiara} wraca na mównicę i zaczyna od słów: „Dzień dobry, jestem”.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "ofiara",
+      "relacja": 8,
+      "lojalnosc": 8,
+      "slawa": 10,
+      "los": "awans"
+     }
+    ]
+   },
+   "odejscie": {
+    "tytul": "Mandat na biurku",
+    "tekst": "{ofiara} oddaje mandat i wraca do zawodu. W liście pożegnalnym jest jedno zdanie o partii i jest ono bardzo uprzejme.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -3
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1.5
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "ofiara",
+      "relacja": -15,
+      "los": "znika"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "podrobka",
+  "nazwa": "Głos lidera, którego nie było",
+  "opis": "Sieć obiega nagranie. Głos jest Wasz, słowa nie.",
+  "obraz": "serwery",
+  "waga": 1.3,
+  "warunki": [],
+  "obsada": {
+   "ekspert": {
+    "kto": "postac"
+   },
+   "szef": {
+    "kto": "sztab"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Czterdzieści sekund",
+    "tekst": "Na nagraniu słychać, jak {lider} nazywa wyborców z małych miast „ciężarem”. Głos jest idealny. Takie zdanie nigdy nie padło. Licznik wyświetleń pokazuje milion, zanim {szef} dojeżdża do biura.",
+    "opcje": [
+     {
+      "tekst": "Na żywo, od razu, z twarzą",
+      "opis": "Szybkość ważniejsza niż garnitur.",
+      "wynik": "Transmisja z samochodu ma gorszy dźwięk niż podróbka. Może właśnie dlatego ludzie wierzą.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "lider",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "dowod",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 2.0,
+        "cecha": "medialnosc"
+       },
+       {
+        "do": "blizna",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Poczekać na ekspertyzę",
+      "opis": "Pewność za dwa dni. Dwa dni w sieci to rok.",
+      "wynik": "{ekspert} pracuje całą noc. Nagranie też.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -7
+       },
+       {
+        "co": "grupa",
+        "id": "male_miasta",
+        "delta": -1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "dowod",
+        "za": [
+         1,
+         3
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Pozwać wszystkich, którzy udostępnili",
+      "opis": "Osiemdziesiąt tysięcy pozwów.",
+      "wynik": "Prawnik pyta, czy to żart. W sieci już wiedzą, że tak.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": -5
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -0.5
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "blizna",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "dowod": {
+    "tytul": "Skąd to przyszło",
+    "tekst": "{ekspert} pokazuje wykres i mówi: nagranie powstaje na serwerze wynajętym przez firmę, która pracuje dla innej partii. Dowód jest dobry na osiemdziesiąt procent.",
+    "opcje": [
+     {
+      "tekst": "Oskarżyć z nazwy",
+      "opis": "Osiemdziesiąt procent to jednak nie sto.",
+      "wynik": "Druga strona zaprzecza i zapowiada proces. Media pokazują obie konferencje obok siebie.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 6
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 1.5
+       },
+       {
+        "co": "rozped",
+        "kto": "najblizszy_rywal",
+        "delta": -5
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "prawda",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 2.0
+       },
+       {
+        "do": "blizna",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zaproponować wspólny pakt przeciw podróbkom",
+      "opis": "Ktoś musi zacząć.",
+      "wynik": "Podpisuje osiem partii. Jedna prosi o więcej czasu i wszyscy wiedzą, która.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "polaryzacja",
+        "delta": -0.5
+       },
+       {
+        "co": "uwaga",
+        "id": "technologia",
+        "delta": 6
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "prawda",
+        "za": [
+         3,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Dać dowody prokuraturze i zamilknąć",
+      "opis": "Długo i porządnie.",
+      "wynik": "Akta mają cztery tomy. Pierwszy to wydruk z internetu.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "prawda",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "prawda": {
+    "tytul": "Lekcja dla całego kraju",
+    "tekst": "Szkoły pokazują to nagranie na lekcjach informatyki. Pytanie brzmi: „Po czym poznać, że to nieprawda?”. Najlepsza odpowiedź: „Bo ta osoba tak nie mówi”.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "uwaga",
+      "id": "technologia",
+      "delta": 4
+     }
+    ],
+    "ludzie": []
+   },
+   "blizna": {
+    "tytul": "Coś zawsze zostaje",
+    "tekst": "Prawie wszyscy wiedzą, że to podróbka. Co dziesiąta osoba i tak pamięta to jedno zdanie.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": -1.5
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -1.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -3
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "nestor",
+  "nazwa": "Ostatni wykład",
+  "opis": "Najstarsza osoba w partii odchodzi z polityki i ma jedną prośbę.",
+  "obraz": "pociag",
+  "waga": 1,
+  "warunki": [],
+  "obsada": {
+   "nestor": {
+    "kto": "doswiadczony"
+   },
+   "mlody": {
+    "kto": "mlody"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Bilet w jedną stronę",
+    "tekst": "{nestor} wsiada z Wami do pociągu i mówi, że to ostatnia kadencja. Nie chce pożegnania z tortem. Chce, żeby ktoś przejął sprawę, nad którą pracuje od dwudziestu lat: małe stacje kolejowe, na których nic już nie staje.",
+    "opcje": [
+     {
+      "tekst": "Przejąć to osobiście",
+      "opis": "Dni lidera i dużo map.",
+      "wynik": "{nestor} wyjmuje z teczki mapę. Teczka ma tyle lat co {mlody}.",
+      "skutki": [
+       {
+        "co": "dni",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "nestor",
+        "relacja": 25,
+        "lojalnosc": 15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "stacja",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "osobiscie"
+     },
+     {
+      "tekst": "Przekazać sprawę: {mlody}",
+      "opis": "Dwoje ludzi, pół wieku różnicy.",
+      "wynik": "Spotykają się w czwartki o siódmej. {mlody} pierwszy raz w życiu przychodzi punktualnie.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "nestor",
+        "relacja": 15
+       },
+       {
+        "rola": "mlody",
+        "relacja": 10,
+        "slawa": 6
+       },
+       {
+        "rola": "mlody",
+        "do": "nestor",
+        "miedzy": 40
+       }
+      ],
+      "dalej": [
+       {
+        "do": "stacja",
+        "za": [
+         10,
+         20
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "uczen"
+     },
+     {
+      "tekst": "Podziękować i obiecać, że wrócimy do tematu",
+      "opis": "Grzecznie.",
+      "wynik": "{nestor} kiwa głową tak, jak kiwa się głową komuś, kto nie wróci do tematu.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "nestor",
+        "relacja": -15
+       }
+      ],
+      "dalej": [
+       {
+        "do": "peron",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "stacja": {
+    "tytul": "Peron pełen ludzi",
+    "tekst": "Pierwszy pociąg od jedenastu lat ma się zatrzymać na jednej małej stacji. Przewoźnik zgadza się na próbę, jeśli ktoś dołoży do rozkładu. {nestor} dostaje zaproszenie i pyta, czy wypada przyjść z kwiatami dla maszynisty.",
+    "opcje": [
+     {
+      "tekst": "Dołożyć i ogłosić, że to początek",
+      "opis": "Jedna stacja jest symbolem. Dwadzieścia to już program.",
+      "wynik": "Maszynista dostaje trzy bukiety i nie wie, co z nimi zrobić.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -180000
+       },
+       {
+        "co": "uwaga",
+        "id": "transport",
+        "delta": 5
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "kolej",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Niech przemówi {nestor}, nie my",
+      "opis": "Czasem najlepiej stanąć z tyłu.",
+      "wynik": "Przemówienie ma cztery zdania. Ostatnie brzmi: „No, to wsiadać”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 2
+       },
+       {
+        "co": "niezdecydowani",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "nestor",
+        "relacja": 20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "kolej",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Odwołać: za duże ryzyko pustego pociągu",
+      "opis": "Ostrożność nigdy nie robi wrażenia.",
+      "wynik": "Pociąg przejeżdża bez zatrzymania. Ludzie na peronie i tak machają.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "grupa",
+        "id": "male_miasta",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "nestor",
+        "relacja": -20
+       },
+       {
+        "rola": "mlody",
+        "relacja": -8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "peron",
+        "za": [
+         2,
+         5
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "kolej": {
+    "tytul": "Na żądanie",
+    "tekst": "W rozkładzie jazdy przy nazwie stacji jest mała litera „x”: zatrzymuje się na żądanie. {nestor} oprawia tę stronę w ramkę.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": 3
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "grupa",
+      "id": "seniorzy",
+      "delta": 1.5
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "mlody",
+      "relacja": 8,
+      "lojalnosc": 8,
+      "slawa": 8
+     },
+     {
+      "rola": "nestor",
+      "relacja": 10,
+      "wspomnienie": "Dwadzieścia lat pracy i jeden pociąg."
+     }
+    ]
+   },
+   "peron": {
+    "tytul": "Teczka",
+    "tekst": "{nestor} zostawia teczkę w sekretariacie, z karteczką „może kiedyś”. Stoi tam do dziś.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "seniorzy",
+      "delta": -0.5
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "fabryka",
+  "nazwa": "Ostatnia zmiana",
+  "opis": "Zakład zwalnia dziewięćset osób. Miasto patrzy, kto przyjedzie.",
+  "obraz": "ulica",
+  "waga": 1.3,
+  "warunki": [
+   {
+    "pole": "problem.praca",
+    "op": ">=",
+    "wartosc": 30.0
+   }
+  ],
+  "obsada": {
+   "zwiazek": {
+    "kto": "postac"
+   },
+   "posel": {
+    "kto": "posel"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Brama numer dwa",
+    "tekst": "Zarząd fabryki ogłasza zamknięcie mailem, o szesnastej w piątek. Pod bramą stoi dziewięćset osób i beczka z ogniem. {zwiazek} mówi do megafonu: „Politycy są mile widziani. Obietnice nie”.",
+    "opcje": [
+     {
+      "tekst": "Pojechać i nic nie obiecywać",
+      "opis": "Trudniejsze, niż się wydaje.",
+      "wynik": "Stoicie przy beczce dwie godziny. Ktoś podaje kubek. Kubek ma logo zakładu.",
+      "skutki": [
+       {
+        "co": "dni",
+        "delta": -1
+       },
+       {
+        "co": "grupa",
+        "id": "pracownicy",
+        "delta": 2
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "posel",
+        "relacja": 5
+       }
+      ],
+      "dalej": [
+       {
+        "do": "rozmowy",
+        "za": [
+         3,
+         6
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "beczka"
+     },
+     {
+      "tekst": "Zażądać, żeby państwo przejęło zakład",
+      "opis": "Głośno. Ekonomiści łapią się za głowy.",
+      "wynik": "Ekonomiści mówią jedno, brama drugie. Brama jest głośniejsza.",
+      "skutki": [
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 6
+       },
+       {
+        "co": "grupa",
+        "id": "pracownicy",
+        "delta": 3
+       },
+       {
+        "co": "grupa",
+        "id": "przedsiebiorcy",
+        "delta": -2.5
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "rozmowy",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "panstwo"
+     },
+     {
+      "tekst": "Mówić o przekwalifikowaniu i nowych miejscach pracy",
+      "opis": "Prawda, której nikt nie chce słyszeć w piątek.",
+      "wynik": "„Ile pan ma lat?” pyta ktoś z tłumu. Pytanie jest do wszystkich.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "pracownicy",
+        "delta": -1
+       },
+       {
+        "co": "grupa",
+        "id": "przedsiebiorcy",
+        "delta": 1.5
+       },
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 0.5
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "rozmowy",
+        "za": [
+         4,
+         8
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "rozmowy": {
+    "tytul": "Inwestor z warunkami",
+    "tekst": "Zgłasza się firma, która przejmie halę i czterysta osób. Drugie czterysta nie. {zwiazek} pyta Was przy wszystkich, czy to dobra oferta.",
+    "opcje": [
+     {
+      "tekst": "Dobra. Bierzmy czterysta i walczmy o resztę",
+      "opis": "Ktoś musi to powiedzieć.",
+      "wynik": "Jest cicho. Potem ktoś mówi: „Przynajmniej szczerze”.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       },
+       {
+        "co": "grupa",
+        "id": "pracownicy",
+        "delta": 0.5
+       },
+       {
+        "co": "grupa",
+        "id": "przedsiebiorcy",
+        "delta": 1
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "hala",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 2.0,
+        "cecha": "negocjacje"
+       },
+       {
+        "do": "brama",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zła. Wszyscy albo nikt",
+      "opis": "Brawa pod bramą. Inwestor pakuje teczkę.",
+      "wynik": "Brawa trwają długo. Inwestor dzwoni z lotniska, żeby się upewnić.",
+      "skutki": [
+       {
+        "co": "grupa",
+        "id": "pracownicy",
+        "delta": 2
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 4
+       }
+      ],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "brama",
+        "za": [
+         6,
+         12
+        ],
+        "waga": 2.0
+       },
+       {
+        "do": "hala",
+        "za": [
+         8,
+         16
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zorganizować rozmowy z drugim inwestorem",
+      "opis": "Czas i pieniądze, wynik niepewny.",
+      "wynik": "{posel} dzwoni do ludzi, do których nie dzwoni się w weekend.",
+      "skutki": [
+       {
+        "co": "kasa",
+        "kto": "gracz",
+        "zl": -140000
+       },
+       {
+        "co": "dni",
+        "delta": -1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "posel",
+        "relacja": 8,
+        "slawa": 6
+       }
+      ],
+      "dalej": [
+       {
+        "do": "hala",
+        "za": [
+         10,
+         18
+        ],
+        "waga": 1.0,
+        "cecha": "negocjacje"
+       },
+       {
+        "do": "brama",
+        "za": [
+         8,
+         14
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "hala": {
+    "tytul": "Światło w hali",
+    "tekst": "Pracuje sześćset osób. {zwiazek} wysyła Wam zdjęcie: brama numer dwa, otwarta. Na odwrocie nikt niczego nie obiecuje.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": 3
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 6
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "grupa",
+      "id": "przemysl",
+      "delta": 2
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "posel",
+      "relacja": 8,
+      "lojalnosc": 6,
+      "slawa": 8
+     }
+    ]
+   },
+   "brama": {
+    "tytul": "Kłódka",
+    "tekst": "Bramę zamykają na kłódkę w deszczowy wtorek. Beczka zostaje. Kto był, ten jest zapamiętany, a kto obiecywał, ten tym bardziej.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": -2
+     },
+     {
+      "co": "antysystem",
+      "delta": 1.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -3
+     }
+    ],
+    "ludzie": []
+   }
+  }
+ },
+ {
+  "id": "swiadek",
+  "nazwa": "Komisja o trzeciej w nocy",
+  "opis": "Wasz poseł ma w ręku jedyny głos, który coś zmieni.",
+  "obraz": "izba",
+  "waga": 1,
+  "warunki": [
+   {
+    "pole": "partia.mandaty",
+    "op": ">=",
+    "wartosc": 5.0
+   }
+  ],
+  "obsada": {
+   "posel": {
+    "kto": "lojalny"
+   },
+   "kusiciel": {
+    "kto": "rywal"
+   }
+  },
+  "start": "start",
+  "sceny": {
+   "start": {
+    "tytul": "Jeden głos różnicy",
+    "tekst": "W komisji jest remis. {posel} ma głos rozstrzygający w sprawie, która dzieli Was samych. {kusiciel} ({kusiciel.partia}) dzwoni i proponuje: głos za głos, dziś za to, jutro za Waszą ustawę.",
+    "opcje": [
+     {
+      "tekst": "Handel wymienny, taka jest polityka",
+      "opis": "Skutecznie. Nie wszystkim się spodoba.",
+      "wynik": "Umowa trwa jedną rozmowę. Spisuje się ją w głowie.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": -2
+       },
+       {
+        "co": "rozped",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "kusiciel",
+        "relacja": 14
+       },
+       {
+        "rola": "posel",
+        "relacja": -4
+       }
+      ],
+      "dalej": [
+       {
+        "do": "rachunek",
+        "za": [
+         4,
+         10
+        ],
+        "waga": 1.0
+       }
+      ],
+      "flaga": "umowa"
+     },
+     {
+      "tekst": "Niech {posel} głosuje według sumienia",
+      "opis": "Pięknie i nieprzewidywalnie.",
+      "wynik": "{posel} chodzi po korytarzu do trzeciej. Ochroniarz podaje krzesło.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": 1.5
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "posel",
+        "relacja": 18,
+        "lojalnosc": 12,
+        "slawa": 8
+       }
+      ],
+      "dalej": [
+       {
+        "do": "glos",
+        "za": [
+         1,
+         2
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Dyscyplina: głosujemy przeciw",
+      "opis": "Klub ma jeden głos.",
+      "wynik": "{posel} podnosi rękę i patrzy w stół.",
+      "skutki": [
+       {
+        "co": "frakcje",
+        "kto": "gracz",
+        "delta": 2
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "posel",
+        "relacja": -10,
+        "lojalnosc": -6
+       },
+       {
+        "rola": "kusiciel",
+        "relacja": -10
+       }
+      ],
+      "dalej": [
+       {
+        "do": "glos",
+        "za": [
+         1,
+         2
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "rachunek": {
+    "tytul": "Druga połowa umowy",
+    "tekst": "Wasza ustawa staje w porządku obrad. {kusiciel} mówi do kamer, że „żadnej umowy nie było”.",
+    "opcje": [
+     {
+      "tekst": "Ujawnić umowę",
+      "opis": "Zaboli obie strony.",
+      "wynik": "Billingi są nudne i bezlitosne. Tracicie wszyscy, tyle że oni więcej.",
+      "skutki": [
+       {
+        "co": "wiarygodnosc",
+        "kto": "gracz",
+        "delta": -1
+       },
+       {
+        "co": "rozped",
+        "kto": "najblizszy_rywal",
+        "delta": -8
+       },
+       {
+        "co": "polaryzacja",
+        "delta": 1
+       }
+      ],
+      "ludzie": [
+       {
+        "rola": "kusiciel",
+        "relacja": -30
+       }
+      ],
+      "dalej": [
+       {
+        "do": "nauczka",
+        "za": [
+         2,
+         4
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Przypomnieć prywatnie, z całym szacunkiem",
+      "opis": "Ostatnia szansa.",
+      "wynik": "Rozmowa trwa minutę. Na końcu słychać westchnienie.",
+      "skutki": [],
+      "ludzie": [],
+      "dalej": [
+       {
+        "do": "dotrzymane",
+        "za": [
+         1,
+         4
+        ],
+        "waga": 1.0,
+        "cecha": "negocjacje"
+       },
+       {
+        "do": "nauczka",
+        "za": [
+         1,
+         4
+        ],
+        "waga": 1.0
+       }
+      ]
+     },
+     {
+      "tekst": "Zapamiętać i odpłacić później",
+      "opis": "Zemsta lubi kalendarz.",
+      "wynik": "W notesie przybywa jedna linijka.",
+      "skutki": [],
+      "ludzie": [
+       {
+        "rola": "kusiciel",
+        "relacja": -20
+       }
+      ],
+      "dalej": [
+       {
+        "do": "nauczka",
+        "za": [
+         2,
+         4
+        ],
+        "waga": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zakonczenia": {
+   "dotrzymane": {
+    "tytul": "Słowo między przeciwnikami",
+    "tekst": "Ustawa przechodzi głosami, których nikt się nie spodziewał. Na korytarzu mijacie się bez słowa, ale z ukłonem.",
+    "ton": 1,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 5
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "kusiciel",
+      "relacja": 18
+     }
+    ]
+   },
+   "nauczka": {
+    "tytul": "Ustna umowa warta papieru, na którym ją spisano",
+    "tekst": "Lekcja kosztuje jedną ustawę. Tanio, jak na lekcje w tym budynku.",
+    "ton": -1,
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -3
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "kusiciel",
+      "relacja": -10
+     }
+    ]
+   },
+   "glos": {
+    "tytul": "Trzecia siedemnaście",
+    "tekst": "Komisja kończy pracę o trzeciej siedemnaście. Wynik poznają wszyscy, a o tym, jak zapadł, wie tylko ochroniarz.",
+    "ton": 0,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ],
+    "ludzie": [
+     {
+      "rola": "posel",
+      "relacja": 5,
+      "slawa": 4
+     }
+    ]
+   }
+  }
+ }
+]

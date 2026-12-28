@@ -239,8 +239,9 @@ test('jedna ustawa w kraju: Komisja i Rada mrożą fundusze, samorządy tracą d
   // Samorządy: mniejsze dochody i gorsze oceny gospodarzy miast i powiatów
   for (const r of roznice) { expect(r.dochody).toBeLessThan(-0.005); expect(r.oceny).toBeLessThan(-0.3); }
   expect(roznice.filter((r) => r.rzad < -0.3).length).toBeGreaterThanOrEqual(roznice.length - 1);
-  // Ocenę rządu w pojedynczym świecie zakłócają losowe wydarzenia, więc siłę skutku sprawdza średnia
-  expect(roznice.reduce((a, r) => a + r.rzad, 0) / roznice.length).toBeLessThan(-1.5);
+  // Ocenę rządu w pojedynczym świecie zakłócają losowe wydarzenia, więc siłę skutku sprawdza średnia.
+  // Zmierzone na 28 światach: −2,0 ± 0,2. Średnia z ośmiu ma błąd ok. 0,4, stąd granica trzy błędy od wartości prawdziwej.
+  expect(roznice.reduce((a, r) => a + r.rzad, 0) / roznice.length).toBeLessThan(-0.8);
   // I z powrotem do kraju: gorsza ocena rządu odbiera partii premiera wyborców. Dwa światy różnią się po 41 tygodniach także
   // losowymi wydarzeniami, a te znaczą więcej niż ta strata. Dlatego porównujemy ten sam świat z oceną rządu z drugiego świata.
   for (const r of roznice) expect(Math.sign(r.partia)).toBe(Math.sign(r.rzad));

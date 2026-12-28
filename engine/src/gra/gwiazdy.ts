@@ -13,7 +13,7 @@ const PROG_OCENY = 64;
 const nazwaMiasta = (w: Swiat, id: string): string => w.samorzady.get(id)!.nazwa;
 
 /** Szef miasta staje się znaną osobą w partii: można go od tej pory powoływać i wystawiać. */
-function znanaOsoba(w: Swiat, s: StanGry, id: string): Osoba {
+export function znanaOsoba(w: Swiat, s: StanGry, id: string): Osoba {
   const j = s.samorzad.jednostki[id]!;
   const x = j.szef!;
   const jest = x.osoba ? osoba(s, x.osoba) : undefined;

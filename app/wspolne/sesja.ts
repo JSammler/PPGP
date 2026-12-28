@@ -4,11 +4,15 @@
  */
 import {
   glosujUE, kampaniaPE, lokomotywy, negocjujUE, podzialFunduszy, sciagnij, sprawozdanieUE, stanowiskoUE, ustepstwoUE, widokAktu, widokUnii, zabiegajOStanowisko, zalozGrupe, zaprosDelegacje, zmienGrupe, type SposobUE,
-  bledyNowejPartii, katalogProjektow, losujPolityka, mapaSondazowa, nazwaOsoby, nieufnoscMinistra, nowaGra, ocenaPakietu, odpowiedzNaOferte, odwolajMarszalka, partia, podajSieDoDymisji, porzadekObrad, powodPauzy, powolajSledcza, prognozaGracza,
+  bledyNowejPartii, katalogProjektow, losujPolityka, mapaSondazowa, nazwaOsoby, nieufnoscMinistra, nowaGra, ocenaPakietu, odpowiedzNaOferte, odwolajMarszalka, partia, podajSieDoDymisji, powodPauzy, powolajSledcza, prognozaGracza,
   potrzeba, prosbaOZaufanie, przekonaj, przemow, przewin, rozstrzygnijSprawe, samorozwiazanie, slowniki, turaGracza, uruchomProgram, ustawPakt, ustawPriorytet, wezKredyt, WERSJA_STANU, widok, widokLudzi, widokOsoby, widokParlamentu, widokRzadu, widokUstroju, wieczorWyborczy, przeniesZapis, zapiszSlad, zmianyPoDecyzji, type ZmianaSladu, rozmowaZNaczelnym, liniaRzecznika, ustawGrafik, widokProjektow, zacznijInwestycje, dotujProjekt, glosWSprawieBudowy, widokDelegacji, zadanieDelegacji, type LiniaRzecznika, type Grafik,
   kandydatNaSzefa, odwolajSzefa, powolajNamiestnika, ustawBezKoalicji, ustawKampanie, ustawKierunek, wezPodOpieke, widokJednostki, widokSamorzadu,
   szefRzadu, glosujTeraz, ocenaBudzetu, transmisja, widokBudzetu, widokMownicy, widokPosiedzenia, wyglosExpose, wystap, zlozBudzet, type Budzet, type Wystapienie,
   glosyNaSali, inicjatywa, powolajDoZarzadu, przygotujDebate, wyznaczSzefaKlubu, wniesProjekt, wotumNieufnosci, wycofaj, wyjdzZKoalicji, wykonaj, wymienMinistra, zlozSkarge, poprosOPytanie, audyt, przyjmijPostulat, rozmowaZFrakcja, zmienZaplecze, type RodzajZaplecza, widokSadow, otworzRozmowy, przyjmijZadania, negocjujZaproszenie, odpowiedzRzadowi, type Przydzial, przyjmijWarunki, rozpocznijRozmowy, zakonczRozmowy, zaproponujWarunki, ustawTemat, ustawRegiony, wyjazd, wystawKandydata, prawybory, zbiorkaPodpisow, poziomKampaniiGlowy, prosOPoparcie, widokWyborow, wieczorOgolny, type Arena, type WarunkiListy, type RodzajKampanii, zaprosDoRzadu, zdecyduj, zerwij, type Druk, type Glos, type NowyProjekt, type Odpowiedz, type Sposob, type Slowniki, type StanGry, type Start, type Swiat,
+} from '../../engine/src/index.ts';
+import {
+  filmKadencji, historiaPartii, listaRaportow, oddajWladze, odpowiedzWStudiu, przeplywyRegionow, raport, rozpracujRywala, rozwiazKolo, ruchWKomisji, skontrujRywala, ustawBastion, ustawCelownik, ustawKanal,
+  widokKomisji, widokReform, widokSlow, wybierzNastepce, wybierzSprawozdawce, zadanieNastepcy, zalozKolo, zmienSzyld, type RodzajRaportu,
 } from '../../engine/src/index.ts';
 
 import { dokonczPrzesluchanie, kampaniaReferendum, kontrolaSpolki, mianujAmbasadora, naborDyplomatow, najwazniejsi, obsadzSpolke, odprawa, politykaKadrowa, prosbaOPodpis, dodajSprawe, przeszkodaKandydata, ruchWyscigu, spotkanieZOrganizacja, stanowiskoReferendum, targujPoprawke, ustalObrone, widokBilansu, widokDyplomacji, widokKryzysu, widokOrganizacji, widokPoprawek, widokReferendow, widokSledczej, widokSpolek, widokWyscigu, wniesReferendum, wyslijAkt, zadajPytanie, zaplanujWizyte, zglosPoprawke, zglosSedziego, zwolajKongres, type Automat, type Dyplomacja, type Referendum, type RodzajZarzadu, type Wizyta, type ZdanieReferendum } from '../../engine/src/index.ts';
@@ -137,7 +141,28 @@ export class Sesja {
   }
   async dyscyplina(d: { poziom: 0 | 1 | 2 }) { return this.po(this.zmien((s) => { s.parlament.dyscyplina = d.poziom; return { ok: true as const, opis: ['Klub głosuje swobodnie. Posłowie są zadowoleni, wyniki mniej pewne.', 'Zwykła dyscyplina.', 'Za wyłamanie się grożą kary. Mniej buntów, mniej lojalności.'][d.poziom]! }; })); }
   async przekonaj(d: { druk: number; klub: string; sposob: Sposob; cel?: 'za' | 'przeciw' }) { return this.po(this.zmien((s) => przekonaj(this.w, s, s.gracz, d.druk, d.klub, d.sposob, d.cel))); }
-  async tempo(d: { druk: number; szybciej: boolean }) { return this.po(this.zmien((s) => porzadekObrad(this.w, s, s.gracz, d.druk, d.szybciej))); }
+  async ruchKomisji(d: { druk: number; ruch: string }) { return this.po(this.zmien((s) => ruchWKomisji(this.w, s, d), 'Ruch w komisji')); }
+  async sprawozdawca(d: { druk: number; osoba: string }) { return this.po(this.zmien((s) => wybierzSprawozdawce(s, d))); }
+  async komisja(d: { druk: number }) { return widokKomisji(this.w, this.stan, d.druk); }
+  // ---------- Strategia i ludzie ----------
+  async bastion(d: { woj: string | null }) { return this.po(this.zmien((s) => ustawBastion(this.w, s, d.woj), 'Bastion')); }
+  async celownik(d: { partia: string | null }) { return this.po(this.zmien((s) => ustawCelownik(this.w, s, d.partia), 'Elektorat na celowniku')); }
+  async szyld(d: { nazwa: string; skrot: string; kolor: string }) { return this.po(this.zmien((s) => zmienSzyld(this.w, s, d), 'Zmiana nazwy')); }
+  async kolo(d: { partia: string | null }) { return this.po(this.zmien((s) => (d.partia ? zalozKolo(this.w, s, d.partia) : rozwiazKolo(s)), 'Wspólne koło')); }
+  async kanal(d: { poziom?: number; ton?: string }) { return this.po(this.zmien((s) => ustawKanal(s, d), 'Kanał partii')); }
+  async nastepca(d: { co: 'wybierz' | 'zadanie' | 'oddaj'; id?: string | null }) { return this.po(this.zmien((s) => (d.co === 'wybierz' ? wybierzNastepce(s, d.id ?? null) : d.co === 'zadanie' ? zadanieNastepcy(s, d.id ?? '') : oddajWladze(this.w, s)), 'Następca')); }
+  async rywal(d: { partia: string; co: 'rozpracuj' | 'skontruj' }) { return this.po(this.zmien((s) => (d.co === 'rozpracuj' ? rozpracujRywala : skontrujRywala)(this.w, s, d.partia), 'Rywale')); }
+  async studio(d: { pytanie: string; odpowiedz: string; ostatnie: boolean }) { return this.po(this.zmien((s) => odpowiedzWStudiu(this.w, s, d), 'Studio wyborcze')); }
+  async tempoGry(d: { szybko: boolean }) { return this.po(this.zmien((s) => { s.szybko = !!d.szybko; return { ok: true as const, opis: d.szybko ? 'Szybka kadencja: tura trwa około miesiąca, a drobne sprawy załatwia sztab.' : 'Zwykłe tempo: od posiedzenia do posiedzenia.' }; })); }
+  async samouczek(d: { krok: number | null }) { return this.po(this.zmien((s) => { s.samouczek = d.krok; return { ok: true as const, opis: '' }; })); }
+  // ---------- Raporty i archiwum ----------
+  async raporty() { return listaRaportow(this.w, this.stan); }
+  async raport(d: { rodzaj: RodzajRaportu; numer: number }) { return raport(this.w, this.stan, d); }
+  async film(d: { rodzaj: 'rok' | 'kadencja'; numer: number }) { return filmKadencji(this.w, this.stan, d); }
+  async historiaPartii() { return historiaPartii(this.w, this.stan); }
+  async slowa() { return widokSlow(this.stan); }
+  async reformy() { return widokReform(this.w, this.stan); }
+  async wedrowka(d: { id?: string }) { return przeplywyRegionow(this.w, this.stan, d.id); }
   async wycofaj(d: { druk: number }) { return this.po(this.zmien((s) => wycofaj(s, s.gracz, d.druk))); }
   async zapros(d: { partner: string; oferta: Przydzial }) { return this.po(this.zmien((s) => zaprosDoRzadu(this.w, s, d.partner, d.oferta))); }
   async doStolu(d: { partner: string }) { return this.po(this.zmien((s) => otworzRozmowy(this.w, s, d.partner))); }
@@ -181,7 +206,7 @@ export class Sesja {
   async zadanieDelegacji(d: { zadanie: string }) { return this.po(this.zmien((s) => zadanieDelegacji(this.w, s, d.zadanie))); }
   async wystap(d: Wystapienie) { return this.po(this.zmien((s) => wystap(this.w, s, s.gracz, d), 'Wystąpienie w Sejmie')); }
   async expose(d: { priorytety: string[]; ton: string }) { return this.po(this.zmien((s) => (s.rzad.proces?.kandydat === s.gracz ? wyglosExpose(this.w, s, d.priorytety, d.ton) : { ok: false as const, powod: 'Teraz nie Ty tworzysz rząd.' }))); }
-  async zlozBudzet(d: Pick<Budzet, 'deficyt' | 'wiecej' | 'mniej'>) { return this.po(this.zmien((s) => (szefRzadu(s) === s.gracz ? zlozBudzet(this.w, s, d) : { ok: false as const, powod: 'Projekt budżetu składa szef rządu.' }))); }
+  async zlozBudzet(d: Pick<Budzet, 'deficyt' | 'wiecej' | 'mniej' | 'suwaki'>) { return this.po(this.zmien((s) => (szefRzadu(s) === s.gracz ? zlozBudzet(this.w, s, d) : { ok: false as const, powod: 'Projekt budżetu składa szef rządu.' }))); }
   async posiedzenie() { return widokPosiedzenia(this.w, this.stan); }
   async transmisja(d: { id: number }) { return transmisja(this.w, this.stan, d.id); }
   async mownica() { return widokMownicy(this.w, this.stan); }
@@ -286,7 +311,7 @@ export class Sesja {
 
 export const METODY = [
   'slowniki', 'losujLidera', 'sprawdzPartie', 'nowa', 'widok', 'tura', 'przewin', 'akcja', 'decyzja', 'kredyt', 'lista', 'oferta', 'zerwij', 'pakt', 'program', 'warunki', 'przyjmijWarunki', 'zakonczRozmowy', 'temat', 'regionyKampanii', 'wyjazd', 'kandydatGlowy', 'prawybory', 'podpisyGlowy', 'kampaniaGlowy', 'poparcieGlowy', 'wieczorObejrzany', 'wybory', 'wieczorOgolny',
-  'rozmowaZNaczelnym', 'liniaRzecznika', 'grafik', 'projekty', 'inwestycja', 'dotacja', 'glosBudowa', 'delegacja', 'zadanieDelegacji', 'sprawa', 'plan', 'projekt', 'stanowisko', 'dyscyplina', 'przekonaj', 'tempo', 'wycofaj', 'sady', 'skargaTK', 'prosbaTK', 'audyt', 'frakcja', 'zaplecze', 'zapros', 'doStolu', 'przyjmijZadania', 'negocjujRzad', 'odpowiedzRzad', 'nieufnosc', 'odwolajMinistra', 'minister', 'priorytet', 'rzadowe', 'marszalek', 'sledcza', 'przemow', 'zarzad', 'szefKlubu', 'probaDebaty', 'inicjatywa', 'glosy', 'opieka', 'kierunekSamorzadu', 'kandydatSamorzadu', 'odwolanieSamorzadu', 'kampaniaSamorzadowa', 'bezKoalicji', 'wojewoda', 'samorzad', 'samorzadJednostka',
+  'rozmowaZNaczelnym', 'liniaRzecznika', 'grafik', 'projekty', 'inwestycja', 'dotacja', 'glosBudowa', 'delegacja', 'zadanieDelegacji', 'sprawa', 'plan', 'projekt', 'stanowisko', 'dyscyplina', 'przekonaj', 'ruchKomisji', 'sprawozdawca', 'komisja', 'bastion', 'celownik', 'szyld', 'kolo', 'kanal', 'nastepca', 'rywal', 'studio', 'tempoGry', 'samouczek', 'raporty', 'raport', 'film', 'historiaPartii', 'slowa', 'reformy', 'wedrowka', 'wycofaj', 'sady', 'skargaTK', 'prosbaTK', 'audyt', 'frakcja', 'zaplecze', 'zapros', 'doStolu', 'przyjmijZadania', 'negocjujRzad', 'odpowiedzRzad', 'nieufnosc', 'odwolajMinistra', 'minister', 'priorytet', 'rzadowe', 'marszalek', 'sledcza', 'przemow', 'zarzad', 'szefKlubu', 'probaDebaty', 'inicjatywa', 'glosy', 'opieka', 'kierunekSamorzadu', 'kandydatSamorzadu', 'odwolanieSamorzadu', 'kampaniaSamorzadowa', 'bezKoalicji', 'wojewoda', 'samorzad', 'samorzadJednostka',
   'glosujUE', 'stanowiskoUE', 'negocjujUE', 'ustepstwoUE', 'sprawozdanieUE', 'stanowiskoPE', 'grupaPE', 'zaprosPE', 'zalozPE', 'sciagnijUE', 'lokomotywa', 'kampaniaUE', 'podzialUE', 'unia', 'uniaAkt',
   'glosujTeraz', 'stanowiskoSali', 'wystap', 'expose', 'zlozBudzet', 'posiedzenie', 'transmisja', 'mownica', 'budzet', 'ocenaBudzetu',
   'odprawa', 'przyjmijRady', 'automat', 'poprawki', 'zglosPoprawke', 'targujPoprawke', 'referenda', 'wniesReferendum', 'stanowiskoReferendum', 'kampaniaReferendum', 'wyscig', 'kongres', 'ruchWyscigu', 'komisjaSledcza', 'zadajPytanie', 'obrona', 'dokonczPrzesluchanie', 'spolki', 'obsadzSpolke', 'politykaSpolek', 'kontrolaSpolki', 'organizacje', 'spotkanieOrg', 'kryzys', 'dyplomacja', 'ambasador', 'naborDyplomatow', 'wizyta', 'akt', 'prosbaOPodpis', 'kandydatTK', 'zglosTK', 'najwazniejsi', 'bilans',

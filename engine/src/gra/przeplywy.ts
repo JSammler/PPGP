@@ -9,6 +9,7 @@ import { normalna, strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { skutekRozpedu } from './rozped.ts';
 import { zmianaLidera } from './partieGry.ts';
+import { celowanie } from './celowanie.ts';
 import { faza, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, ogranicz, partia, wielkoscStruktur, zapisz, type Partia, type Przeplywy, type Sprawa, type StanGry, type Swiat } from './stan.ts';
@@ -119,7 +120,7 @@ function zuzyjZaufanie(w: Swiat, s: StanGry, partie: readonly Partia[]): void {
   x.wpadki = {};
 }
 /** Partia odzyskuje część zaufania, także tej utraconej dawno. */
-function odbuduj(s: StanGry, id: string, zostaje: number): void {
+export function odbuduj(s: StanGry, id: string, zostaje: number): void {
   const x = s.przeplywy;
   x.zuzycie[id] = (x.zuzycie[id] ?? 0) * zostaje;
   if (x.uraz?.[id]) x.uraz[id] = Math.min(x.zuzycie[id]!, x.uraz[id]! * zostaje);
@@ -165,13 +166,13 @@ export function tydzienPrzeplywow(w: Swiat, s: StanGry, sprawa: (x: Sprawa) => v
   }
   // Rywalizacja w obozie: przewaga jakości przyciąga cudzych wyborców bez pośrednictwa
   for (const a of partie) {
-    const cele = partie.filter((b) => b !== a).map((b) => [b.id, podobienstwo(w, s, a.id, b.id) ** 1.5 * widocznosc(b, u.get(b.id)!) * Math.max(0, q.get(b.id)! - q.get(a.id)! - 0.15) ** 1.6] as const);
+    const cele = partie.filter((b) => b !== a).map((b) => [b.id, celowanie(s, a.id, b.id) * podobienstwo(w, s, a.id, b.id) ** 1.5 * widocznosc(b, u.get(b.id)!) * Math.max(0, q.get(b.id)! - q.get(a.id)! - 0.15) ** 1.6] as const);
     const razem = cele.reduce((t, [, v]) => t + v, 0);
     if (razem <= 0) continue;
     // Wyborca, który ufa swojej partii, rzadko słucha konkurencji; po serii wpadek słucha chętnie
     const otwartosc = 0.45 + Math.min(1.1, x.zuzycie[a.id]! / PROG_ODPLYWU);
     const ile = chwiejni(a.id) * Math.min(0.006, par.rywalizacja * razem) * otwartosc;
-    for (const [b, v] of cele) { const c = (ile * v) / razem; dodaj(a.id, -c); dodaj(b, c); przelej(x, a.id, b, c); }
+    for (const [b, v] of cele) { const c = (ile * v) / razem; dodaj(a.id, -c); dodaj(b, c); przelej(x, a.id, b, c); if (b === s.gracz && s.strategia?.celownik?.partia === a.id) s.strategia.celownik.zabrane += c; }
   }
   // Głos zmarnowany: wyborcy małych partii z czasem wybierają większą, w której coś znaczą. Bez tego scena rozpadałaby się na coraz drobniejsze kawałki
   for (const a of partie) {
@@ -351,5 +352,24 @@ export function widokPrzeplywow(w: Swiat, s: StanGry) {
     powody: Object.fromEntries([...jest].map((id) => { const l = Object.entries(x.powody?.[id] ?? {}) as [PowodZuzycia, number][]; const r = l.reduce((a, [, v]) => a + v, 0); return [id, l.map(([co, v]) => ({ co: co === 'wpadki' ? 'afery' as const : co, ile: Math.round((100 * v) / r) })).filter((y) => y.ile >= 5).sort((a, b) => b.ile - a.ile)]; })),
     odplyw: Object.fromEntries(Object.entries(x.odplywy).filter(([id]) => jest.has(id)).map(([id, o]) => [id, { od: o.od, zPoparcia: Math.round(10 * o.zPoparcia) / 10 }])),
     pokolenia: w.t.model.osie.map((os, o) => ({ os, zmiana: Math.round((100 * (s.spoleczenstwo.trwale ?? []).reduce((a, t) => a + t[o]!, 0)) / w.t.model.typy.length) / 100 })),
+  };
+}
+/** Wędrówka głosów między dwoma ostatnimi wyborami tego samego rodzaju, osobno dla każdego regionu: kto urósł, kto stracił i kto komu najpewniej oddał wyborców. */
+export function przeplywyRegionow(w: Swiat, s: StanGry, id?: string) {
+  const x = id ? s.wyniki.find((y) => y.id === id) : s.wyniki.findLast((y) => y.rodzaj === 'parlament');
+  const przed = x && s.wyniki.slice(0, s.wyniki.indexOf(x)).findLast((y) => y.rodzaj === x.rodzaj);
+  if (!x || !przed) return null;
+  // Listy bywają różne, więc porównujemy partie prowadzące: głosy bloku idą na konto jego największej partii
+  const kto = (l: { id: string; czlonkowie: string[] }): string => l.czlonkowie[0] ?? l.id;
+  const suma = (y: typeof x, woj: string): Map<string, number> => { const m = new Map<string, number>(); (y.regiony[woj] ?? []).forEach((v, i) => { const l = y.listy[i]; if (l) m.set(kto(l), (m.get(kto(l)) ?? 0) + v); }); return m; };
+  return {
+    tytul: x.tytul, data: x.data, dataPrzed: przed.data,
+    regiony: w.t.swiat.wojewodztwa.map((v) => {
+      const [a, b] = [suma(przed, v.id), suma(x, v.id)];
+      const zmiany = [...new Set([...a.keys(), ...b.keys()])].map((p) => ({ partia: p, zmiana: Math.round(10 * ((b.get(p) ?? 0) - (a.get(p) ?? 0))) / 10, teraz: Math.round(10 * (b.get(p) ?? 0)) / 10 })).sort((p, q) => q.zmiana - p.zmiana);
+      const [zysk, strata] = [zmiany.filter((z) => z.zmiana > 0), zmiany.filter((z) => z.zmiana < 0)];
+      const razem = zysk.reduce((q, z) => q + z.zmiana, 0) || 1;
+      return { id: v.id, nazwa: v.nazwa, zmiany, strzalki: strata.flatMap((p) => zysk.map((q) => ({ skad: p.partia, dokad: q.partia, ile: Math.round((10 * -p.zmiana * q.zmiana) / razem) / 10 }))).filter((q) => q.ile >= 0.4).sort((p, q) => q.ile - p.ile).slice(0, 6) };
+    }),
   };
 }

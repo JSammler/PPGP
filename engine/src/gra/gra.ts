@@ -30,6 +30,20 @@ import { NAZWY_WYBOROW } from './wyniki.ts';
 import { ludnoscStartowa, przesunLudnosc } from './ludnosc.ts';
 import { tydzienMediow, tydzienRzecznikow } from './media.ts';
 import { tydzienWstrzasow } from './wstrzasy.ts';
+import { tydzienFabul } from './fabuly.ts';
+import { tydzienEpok } from './epoki.ts';
+import { tydzienSlow } from './slowa.ts';
+import { tydzienWiezi } from './wiezi.ts';
+import { tydzienRywali } from './rywale.ts';
+import { tydzienNastepcy } from './nastepca.ts';
+import { tydzienStrategii } from './strategia.ts';
+import { tydzienKomisji } from './komisje.ts';
+import { rozstrzygnijSprawe } from './sprawy.ts';
+import { zdecyduj } from './wydarzenia.ts';
+import { tydzienReform } from './reformy.ts';
+import { tydzienRocznika } from './roczniki.ts';
+import { tydzienOsiagniec } from './osiagniecia.ts';
+import { zastosujScenariusz } from './scenariusze.ts';
 import { tydzienProjektow } from './projekty.ts';
 import { tydzienDelegacji } from './delegacja.ts';
 import { tydzienCelow, tydzienGrafiku } from './grafik.ts';
@@ -41,7 +55,7 @@ import { CO_ILE_POSIEDZENIE, szefRzadu, tydzienDrukow } from './ustawy.ts';
 import { dniDoWyborow, faza } from './skutki.ts';
 import { bladPracowni, publikujSondaze, srednia } from './sondazeGry.ts';
 import { faleNaStart, tydzienSpoleczenstwa } from './spoleczenstwo.ts';
-import { grajace, nazwaOsoby, ogranicz, partia, WERSJA_STANU, zapisz, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
+import { grajace, nazwaOsoby, ogranicz, partia, WERSJA_STANU, zapisz, znajdz, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
 import { dzienDebat, probyDebaty } from './debaty.ts';
 import { tydzienInterakcji } from './interakcje.ts';
 import { samorzadNaStart, tydzienSamorzadu } from './samorzad.ts';
@@ -55,7 +69,7 @@ import { pustePrzeplywy, tydzienPrzeplywow, zmianaPokolen } from './przeplywy.ts
 import { tydzienMow } from './wystapienia.ts';
 import { obsadzKancelarie } from './kancelaria.ts';
 
-export type Start = { rodzaj: 'istniejaca'; partia: string; lider?: Pick<Polityk, 'imie' | 'nazwisko' | 'plec'> } | { rodzaj: 'nowa'; partia: Omit<NowaPartiaDane, 'id'> };
+export type Start = { /** Inny pierwszy dzień, np. po rozłamie albo skandalu. */ scenariusz?: string } & ({ rodzaj: 'istniejaca'; partia: string; lider?: Pick<Polityk, 'imie' | 'nazwisko' | 'plec'> } | { rodzaj: 'nowa'; partia: Omit<NowaPartiaDane, 'id'> });
 const ID_NOWEJ = 'moja-partia';
 
 export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
@@ -124,6 +138,8 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   for (const p of grajace(w, s)) p.zaplecze = zapleczeStartowe(p.nowa ? 0 : srednia(w, s)[p.id] ?? 0);
   tydzienMediow(w, s, {});
   zapiszHistorie(w, s);
+  zastosujScenariusz(w, s, start.scenariusz);
+  tydzienRocznika(w, s);
   { const p = partia(s, s.gracz), n = dlugoscTury(w, s).ile; p.dni *= n; p.sztab *= n; }
   zapisz(s, 'rzad', `Urząd ${w.t.kraj.ustroj.glowaD} sprawuje ${nazwaOsoby(s.glowa)} (${partia(s, s.glowa.partia).skrot}), a rządem kieruje ${nazwaOsoby(osoba(s, s.rzad.premier)!.o)} (${partia(s, szefRzadu(s)).skrot}).`, undefined, true);
   return s;
@@ -255,6 +271,9 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienDyplomacji(w, s, nowa);
   tydzienSeniorow(w, s);
   tydzienWstrzasow(w, s, nowa);
+  tydzienFabul(w, s, nowa);
+  tydzienEpok(w, s, nowa);
+  tydzienSlow(w, s, nowa);
   // 3. Społeczeństwo, gospodarka, ludność, nowe ruchy
   const poziomy = Object.fromEntries(Object.entries(s.spoleczenstwo.problemy).map(([k, v]) => [k, v.poziom]));
   tydzienSpoleczenstwa(w, s);
@@ -268,6 +287,9 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienInterakcji(w, s, nowa);
   tydzienFrakcji(w, s, nowa);
   posiedzeniaZarzadow(w, s, nowa);
+  tydzienWiezi(w, s);
+  tydzienRywali(w, s);
+  tydzienNastepcy(s);
   const chetni = tydzienLudzi(w, s);
   rozlamy(w, s);
   tydzienUpadkow(w, s);
@@ -285,6 +307,9 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienGrafiku(w, s);
   tydzienCelow(w, s, nowa);
   tydzienRozmow(w, s);
+  tydzienStrategii(w, s);
+  tydzienKomisji(w, s);
+  tydzienReform(w, s);
   tydzienBilansu(s);
   kalendarzWyborow(w, s);
   rejestracjaList(w, s);
@@ -296,6 +321,8 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienRzecznikow(w, s);
   tydzienMediow(w, s, poziomy);
   zapiszHistorie(w, s);
+  tydzienRocznika(w, s);
+  tydzienOsiagniec(w, s);
   // Zapis nie może rosnąć bez końca: stare badania i drobne wpisy nie są już potrzebne
   if (s.sondaze.length > 240) s.sondaze = s.sondaze.slice(-160);
   if (s.kronika.length > 900) s.kronika = s.kronika.filter((k, i) => k.wazne || i > s.kronika.length - 500);
@@ -309,6 +336,7 @@ export function dlugoscTury(w: Swiat, s: StanGry): { ile: number; dni: boolean }
     const zostalo = Math.min(dniDoWyborow(s), dniDoInnych(s));
     return { ile: zostalo > OSTATNIE_DNI ? Math.min(3, zostalo - OSTATNIE_DNI) : 1, dni: true };
   }
+  if (s.szybko && faza(s) === 'przed') return { ile: 2 * CO_ILE_POSIEDZENIE - ((s.tydzien + 1) % CO_ILE_POSIEDZENIE), dni: false };
   // Głosowania zapadają na początku tygodnia podzielnego przez trzy, więc tura kończy się tuż przed nimi: gracz siada do gotowego porządku obrad
   return { ile: faza(s) === 'kampania' ? 1 : CO_ILE_POSIEDZENIE - ((s.tydzien + 1) % CO_ILE_POSIEDZENIE), dni: false };
 }
@@ -316,6 +344,20 @@ const OSTATNIE_DNI = 3;
 /** Sprawy związane z kalendarzem izb, wyborów albo cudzą decyzją. Na te gracz musi odpowiedzieć przed terminem, więc tura się na nich zatrzymuje. Pozostałe poczekają. */
 const NIE_POCZEKA = /^(druk|rzad|misja|zaufanie|debata|glowa|glowa-druga|druga-miasta|unia\/(szczyt|rada|komisarz)|przywodztwo|kryzys|sedzia|sledcza|sad\/(wyborczy|finanse))\b/;
 
+/** W szybkiej kadencji sztab sam załatwia drobne sprawy zwykłą odpowiedzią, a do lidera trafia to, co zmienia los partii. */
+const DLA_LIDERA = /^(fabula|epoka|slowa|budzet|przywodztwo|kryzys|misja|zaufanie|oferta-rzadu|debata|glowa|sledcza|umowa|rzad|kryzys-opozycja|odplyw)$/;
+function sztabDecyduje(w: Swiat, s: StanGry): void {
+  let ile = 0;
+  for (const x of [...s.sprawy]) if (!DLA_LIDERA.test(x.typ) && !NIE_POCZEKA.test(x.klucz) && rozstrzygnijSprawe(w, s, x.klucz, x.domyslna).ok) ile++;
+  for (const a of [...s.aktywne]) {
+    const z = znajdz(w.t.wydarzenia, a.id, 'wydarzenie');
+    // Sztab wybiera to, co najmniej szkodzi partii
+    const waga = (o: (typeof z.opcje)[number]): number => o.wyniki.reduce((q, x) => q + x.szansa * x.skutki.reduce((a, y) => a + ('kto' in y && y.kto === 'gracz' && 'delta' in y ? Number(y.delta) : 0), 0), 0);
+    zdecyduj(w, s, a.klucz, z.opcje.map((o, i) => [waga(o), i] as const).sort((p, q) => q[0] - p[0])[0]![1]);
+    ile++;
+  }
+  if (ile) zapisz(s, 'decyzja', `Sztab załatwia drobne sprawy: ${ile}.`, s.gracz);
+}
 /** Tura gracza: kilka tygodni albo dni naraz. Kończy się wcześniej, gdy coś naprawdę wymaga decyzji. */
 export function turaGracza(w: Swiat, stan: StanGry): { stan: StanGry; krokow: number } {
   const { ile, dni } = dlugoscTury(w, stan);
@@ -337,11 +379,12 @@ export function turaGracza(w: Swiat, stan: StanGry): { stan: StanGry; krokow: nu
     }
     przebiegTury(w, s);
     i++;
+    if (s.szybko && !dni) sztabDecyduje(w, s);
     if (!dni) zapas.dni -= Math.max(0, w.t.parametry.dniLidera - ja().dni);
     if (s.wieczory.length || faza(s) !== f || s.parlament.kadencja !== kadencja || turaDzienna(w, s) !== codziennie || Object.keys(s.kampanie).length > kampanii) break;
     const nowe = s.sprawy.filter((x) => !byly.has(x.klucz));
     if (dni ? nowe.length || s.aktywne.some((x) => !byly.has(x.klucz)) : nowe.some((x) => NIE_POCZEKA.test(x.klucz) && x.termin <= s.tydzien + ile - i)) break;
-    if (!dni && i < ile && porzadekObradTygodnia(w, s).some((p) => p.wazny)) break;
+    if (!dni && !s.szybko && i < ile && porzadekObradTygodnia(w, s).some((p) => p.wazny)) break;
   }
   if (!turaDzienna(w, s) && faza(s) !== 'po') {
     const n = dlugoscTury(w, s).ile;

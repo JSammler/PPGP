@@ -1,0 +1,488 @@
+[
+ {
+  "id": "wynik-dobry",
+  "kiedy": "sukces",
+  "pytanie": "Gratulacje. Spodziewaliście się takiego wyniku?",
+  "odpowiedzi": [
+   {
+    "id": "skromnie",
+    "tekst": "Dziękuję wyborcom. Jutro o siódmej zaczynamy pracę.",
+    "komentarz": "Prowadząca kiwa głową. W sztabie ktoś nastawia budzik.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.2
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "id": "radosc",
+    "tekst": "To jest nasz wieczór i będziemy świętować!",
+    "komentarz": "Sala za plecami wybucha. Mikrofon ledwo to znosi.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 6
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "id": "triumf",
+    "tekst": "Dziś przegrała stara polityka.",
+    "komentarz": "Goście w studiu patrzą po sobie. Ktoś notuje cytat na później.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 5
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 1
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wynik-przyszlosc",
+  "kiedy": "sukces",
+  "pytanie": "Wyborcy dali Wam duży kredyt. Od czego zaczniecie go spłacać?",
+  "odpowiedzi": [
+   {
+    "id": "konkret",
+    "tekst": "Od jednej ustawy. Jest gotowa, ma cztery strony.",
+    "komentarz": "Prowadzący pierwszy raz tego wieczoru odkłada kartkę.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "id": "wszystko",
+    "tekst": "Zmienimy wszystko, od pierwszego dnia.",
+    "komentarz": "Wielkie słowo. Komentatorzy zapisują datę.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 6
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "id": "zespol",
+    "tekst": "Najpierw podziękuję ludziom, którzy kleili plakaty.",
+    "komentarz": "W terenie ktoś płacze przed telewizorem i nie przyzna się do tego nikomu.",
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 5
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "porazka-wina",
+  "kiedy": "porazka",
+  "pytanie": "To słabszy wynik niż ostatnio. Czyja to wina?",
+  "odpowiedzi": [
+   {
+    "id": "moja",
+    "tekst": "Moja. Nikogo innego.",
+    "komentarz": "W studiu robi się cicho. Takiego zdania nie słychać tu często.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2.5
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.5
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 4
+     }
+    ]
+   },
+   {
+    "id": "media",
+    "tekst": "Zmierzyliśmy się z wyjątkową nagonką.",
+    "komentarz": "Prowadzący unosi brew. Własny elektorat bije brawo.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1.5
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "id": "analiza",
+    "tekst": "Za wcześnie na oceny. Poczekajmy na dane.",
+    "komentarz": "Odpowiedź tak ostrożna, że nikt jej nie cytuje.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "porazka-dymisja",
+  "kiedy": "porazka",
+  "pytanie": "Czy po takim wyniku ta osoba powinna dalej kierować partią?",
+  "odpowiedzi": [
+   {
+    "id": "glosowanie",
+    "tekst": "Zapytam o to partię. W tym miesiącu.",
+    "komentarz": "Kilka osób na sali sprawdza telefony.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.5
+     }
+    ]
+   },
+   {
+    "id": "zostaje",
+    "tekst": "Z okrętu nie schodzi się podczas sztormu.",
+    "komentarz": "Metafora trzyma się dzielnie. Okręt trochę mniej.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -3
+     }
+    ]
+   },
+   {
+    "id": "riposta",
+    "tekst": "Pana stację też ogląda mniej ludzi niż cztery lata temu.",
+    "komentarz": "Realizator śmieje się do słuchawki. Klip obiega sieć.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 5
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prog-co-dalej",
+  "kiedy": "pod-progiem",
+  "pytanie": "Jesteście pod progiem. Czy ta partia ma jeszcze przyszłość?",
+  "odpowiedzi": [
+   {
+    "id": "praca",
+    "tekst": "Mamy tylu wyborców, ilu mieszkańców ma spore miasto. Jesteśmy im coś winni.",
+    "komentarz": "Zdanie wraca następnego dnia w dwóch gazetach.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "id": "system",
+    "tekst": "Próg jest po to, żeby nikt nowy tu nie wszedł.",
+    "komentarz": "Część ludzi przed telewizorami mówi: no właśnie.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "antysystem",
+      "delta": 0.6
+     }
+    ]
+   },
+   {
+    "id": "zart",
+    "tekst": "Nasz elektorat jest jak dobra kawa. Mały, ale mocny.",
+    "komentarz": "Studio się śmieje. Pierwszy raz śmieje się z Wami.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prog-polaczenie",
+  "kiedy": "pod-progiem",
+  "pytanie": "Dlaczego nie poszliście z kimś większym?",
+  "odpowiedzi": [
+   {
+    "id": "tozsamosc",
+    "tekst": "Bo mamy własne nazwisko.",
+    "komentarz": "Krótko i na temat.",
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "id": "blad",
+    "tekst": "Bo za późno zaczęliśmy rozmawiać. To był błąd.",
+    "komentarz": "Dwie inne małe partie słuchają tego bardzo uważnie.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "id": "jutro",
+    "tekst": "Proszę zapytać jutro. Telefon już dzwoni.",
+    "komentarz": "Telefon naprawdę dzwoni. To mama.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "koalicja-rywal",
+  "kiedy": "zawsze",
+  "pytanie": "Proszę o jedno słowo. Koalicja z partią {rywal}: tak czy nie?",
+  "odpowiedzi": [
+   {
+    "id": "tak",
+    "tekst": "Z partią {rywal} usiądziemy do stołu. Wyborcy tego oczekują.",
+    "komentarz": "W sztabie partii {rywal} ktoś ścisza muzykę i nagłaśnia telewizor.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.5
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -2
+     }
+    ],
+    "koalicja": "otwarci"
+   },
+   {
+    "id": "nie",
+    "tekst": "Z partią {rywal} nigdy.",
+    "komentarz": "Mocne słowo. Archiwista stacji podpisuje plik i odkłada na półkę.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 0.5
+     }
+    ],
+    "koalicja": "nigdy"
+   },
+   {
+    "id": "unik",
+    "tekst": "Najpierw policzmy głosy.",
+    "komentarz": "Prowadząca pyta jeszcze trzy razy. Trzy razy słyszy to samo.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -0.5
+     }
+    ],
+    "koalicja": "milczy"
+   }
+  ]
+ },
+ {
+  "id": "koalicja-warunek",
+  "kiedy": "zawsze",
+  "pytanie": "Jaki jest Wasz warunek, żeby rządzić razem z partią {rywal}?",
+  "odpowiedzi": [
+   {
+    "id": "program",
+    "tekst": "Partia {rywal} dostanie od nas jedną kartkę. Na niej są trzy ustawy.",
+    "komentarz": "Na kartce naprawdę są trzy ustawy. Kamera robi zbliżenie.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.2
+     }
+    ],
+    "koalicja": "otwarci"
+   },
+   {
+    "id": "zaden",
+    "tekst": "Nie ma takiego warunku. Z partią {rywal} nie będziemy rządzić.",
+    "komentarz": "Drzwi zatrzaskują się na żywo.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "polaryzacja",
+      "delta": 0.5
+     }
+    ],
+    "koalicja": "nigdy"
+   },
+   {
+    "id": "cisza",
+    "tekst": "O warunkach nie rozmawia się przez telewizor.",
+    "komentarz": "Rozsądnie. Widzowie zmieniają kanał.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.3
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ],
+    "koalicja": "milczy"
+   }
+  ]
+ }
+]

@@ -152,7 +152,9 @@ export function nowyDom(w: Swiat, s: StanGry, o: Osoba): string {
   const los = strumien(s.ziarno, `dom/${s.tydzien}/${o.id}`);
   const wybor = grajace(w, s).filter((p) => p.id !== o.partia && p.zarejestrowana).map((p) => {
     const d = s.nastroje.pozycje[p.id]!.reduce((a, x, i) => a + Math.abs(x - poz[i]!), 0) / poz.length;
-    return [8 * (sr[p.id] ?? 0) - d + 0.8 * los.ulamek(), p.id] as const;
+    // Kto ma tam przyjaciela na szczycie, chętniej tam idzie; kto uraz, omija szerokim łukiem
+    const wiez = s.ludzie?.wiezi.find((v) => (v.a === o.id && v.b === p.lider.id) || (v.b === o.id && v.a === p.lider.id))?.ile ?? 0;
+    return [8 * (sr[p.id] ?? 0) - d + wiez / 60 + 0.8 * los.ulamek(), p.id] as const;
   }).sort((a, b) => b[0] - a[0])[0];
   return wybor && wybor[0] > 0.1 ? wybor[1] : w.t.kraj.zbiorcza;
 }

@@ -208,6 +208,7 @@
   "zaufaniePamiec": {"wartosc": 0.965, "opis": "ZAŁOŻENIE: Jaka część świeżo utraconego zaufania zostaje po tygodniu"},
   "zelaznyUdzial": {"wartosc": 0.35, "opis": "Żelazny elektorat jako część średniego poparcia z ostatnich lat; ZMIERZONE na upadkach partii w 31 krajach (upadki_partii.json)"},
   "zelaznyPamiec": {"wartosc": 0.99834, "opis": "Tygodniowa pamięć żelaznego elektoratu: dawne poparcie traci połowę wagi po 8 latach"},
+  "epokiCzestosc": {"wartosc": 0.012, "opis": "ZAŁOŻENIE: Tygodniowa szansa, że zacznie się epoka (pandemia, wojna, krach). Po roku gry i nie częściej niż co cztery lata daje średnio jedną na około sześć lat"},
   "wstrzasyCzestosc": {"wartosc": 0.3, "opis": "ZAŁOŻENIE: Tygodniowa szansa na nieprzewidziane zdarzenie w partii, rządzie, izbie, samorządzie, Unii albo za granicą"},
   "formaTempo": {"wartosc": 0.12, "opis": "ZAŁOŻENIE: Jak szybko forma lidera dochodzi do poziomu, który wynika z jego grafiku"},
   "projektyMaks": {"wartosc": 26, "opis": "ZAŁOŻENIE: Ile dużych inwestycji samorządowych trwa naraz w całym kraju"},

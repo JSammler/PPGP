@@ -5,6 +5,7 @@ import { ZbiorRegul } from '../reguly.ts';
 import { DaneModelu, Parametry } from '../elektorat.ts';
 import { Pracownia } from '../sondaze.ts';
 import { CECHY } from './cechy.ts';
+import { Epoka, Fabula, Osiagniecie, PytanieStudia, Scenariusz, TrescCharakterow } from './trescOpowiesci.ts';
 import { Skutek } from './skutek.ts';
 import { PytanieReferendum, TrescDyplomacji, TrescKryzysow, TrescOrganizacji, TrescSledczej, TrescSpolek, TrescUrzedow, TrescWstrzasow, WzorProjektu, ZadanieDelegacji, WzorPoprawki } from './trescPanstwa.ts';
 
@@ -183,7 +184,7 @@ const NAZWY_PARAMETROW = [
   'dniLidera', 'sztabBaza', 'pensjaSztabu', 'kosztStruktury', 'skladka', 'darowiznyTydzien', 'darowiznyAkcja', 'znuzenie', 'sprzezenia', 'pracaMinistra', 'dryfWygasanie', 'uwagaWygasanie', 'grupaPowrot', 'termostat', 'cenaRzadzenia',
   'grupaSila', 'antysystemSila', 'rozpoznawalnoscMin', 'rozpoznawalnoscMax', 'ruchProg', 'karaKoalicji', 'karaRoznicy', 'podpisyAkcja', 'podpisyStruktury', 'rejestracjaTygodnie', 'startNowejKasa',
   'skalaWydarzen', 'czestoscWydarzen', 'waznoscTematu', 'polaryzacjaSila', 'budzetNaProgramy', 'mediaSila', 'dniKampaniiCodziennie', 'kandydaciBaza', 'kandydaciStruktury', 'podpisyWazne', 'glosyPaktu', 'frekwencjaBaza', 'frekwencjaPolaryzacja', 'frekwencjaLos',
-  'zakorzenienie', 'zelaznyUdzial', 'zelaznyPamiec', 'zuzycieRzadu', 'wstrzasyCzestosc', 'formaTempo', 'projektyMaks', 'zuzycieWladzy', 'urazPamiec', 'urazUdzial', 'szerokiNamiot', 'aparatPartii', 'omylnosc', 'rozpedUtrwalanie', 'glosZmarnowany', 'potencjalNowej', 'potencjalTempo', 'oczekiwaniaTempo', 'korektaProgramu', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu', 'progNaturalny', 'umowaMiejsca', 'umowaJedynki', 'frekwencjaGlowa1', 'frekwencjaGlowa2',
+  'zakorzenienie', 'zelaznyUdzial', 'zelaznyPamiec', 'zuzycieRzadu', 'wstrzasyCzestosc', 'epokiCzestosc', 'formaTempo', 'projektyMaks', 'zuzycieWladzy', 'urazPamiec', 'urazUdzial', 'szerokiNamiot', 'aparatPartii', 'omylnosc', 'rozpedUtrwalanie', 'glosZmarnowany', 'potencjalNowej', 'potencjalTempo', 'oczekiwaniaTempo', 'korektaProgramu', 'bladSondazyZnanych', 'bladSondazyGranica', 'sondazeZbieznosc', 'rozlam', 'lojalnoscKlubu', 'progNaturalny', 'umowaMiejsca', 'umowaJedynki', 'frekwencjaGlowa1', 'frekwencjaGlowa2',
   'rozpedSila', 'rozpedPamiec', 'rozpedSzum', 'wybiciaCzestosc', 'zapasciCzestosc', 'ideeCzestosc', 'wplatySympatykow', 'zuzycieWpadki', 'zaufaniePamiec', 'odplywSila', 'rywalizacja', 'decyzjeNiezdecydowanych', 'przeplywyPamiec', 'pokoleniaTempo',
 ] as const;
 type Nazwa = (typeof NAZWY_PARAMETROW)[number];
@@ -230,6 +231,7 @@ export const Tresc = z.strictObject({
   linie: z.array(Linia), partie: z.array(PartiaStartowa), problemy: z.array(Problem), grupy: z.array(Grupa), fale: z.array(Fala), programy: z.array(Program), akcje: z.array(Akcja),
   poprawki: z.array(WzorPoprawki).min(5), referenda: z.array(PytanieReferendum).min(5), sledcza: TrescSledczej, spolki: TrescSpolek, organizacje: TrescOrganizacji, kryzysy: TrescKryzysow, dyplomacja: TrescDyplomacji, urzedy: TrescUrzedow, wstrzasy: TrescWstrzasow, projekty: z.array(WzorProjektu).min(6), delegacja: z.array(ZadanieDelegacji).length(4),
   media: z.array(Medium), wydarzenia: z.array(Wydarzenie), naglowki: Naglowki, nazwy: Nazwy, przeszlosci: z.array(Przeszlosc).min(1),
+  charaktery: TrescCharakterow, fabuly: z.array(Fabula).min(10), epoki: z.array(Epoka).min(3), studio: z.array(PytanieStudia).min(4), scenariusze: z.array(Scenariusz), osiagniecia: z.array(Osiagniecie),
   resorty: z.array(Resort), komisje: z.array(Komisja), ustroj: z.array(ZmianaUstroju), zyciorysy: Zyciorysy, plany: z.array(PlanSztabu), zarzad: z.array(PunktZarzadu), kampanie: z.array(ZdarzenieKampanii), sady: Sady, frakcje: z.array(FrakcjaPartii).min(4), zaplecze: z.array(Zaplecze).length(3), historia: z.array(WynikHistoryczny), interakcje: z.array(Interakcja), debaty: Debaty, wystapienia: Wystapienia, samorzad: TrescSamorzadu, unia: TrescUnii, parametry: ParametryGry,
 }).superRefine((t, ctx) => {
   // Każde odwołanie w treści musi do czegoś prowadzić
@@ -262,6 +264,11 @@ export const Tresc = z.strictObject({
   for (const x of t.dyplomacja.prosby) for (const c of x.opcje) skutki(c.skutki, `${x.id}/${c.id}`);
   for (const x of t.wstrzasy.lista) skutki([...x.start, ...x.tydzien, ...x.koniec.skutki, ...x.opcje.flatMap((o) => o.skutki)], x.id);
   for (const [k, l] of Object.entries(t.wstrzasy.postawy)) skutki(l.flatMap((o) => [...o.skutki, ...o.porazka]), k);
+  for (const x of t.fabuly) { skutki([...Object.values(x.sceny).flatMap((q) => q.opcje.flatMap((o) => o.skutki)), ...Object.values(x.zakonczenia).flatMap((q) => q.skutki)], x.id); for (const q of Object.values(x.sceny)) for (const d of q.opcje.flatMap((o) => o.dalej)) wymagaj(d.do in x.sceny || d.do in x.zakonczenia, `${x.id}: nie ma sceny ${d.do}`); wymagaj(x.start in x.sceny, `${x.id}: zły początek`); for (const q of Object.values(x.zakonczenia)) wymagaj(!q.powrot || idki(t.fabuly).has(q.powrot.watek), `${x.id}: nieznany powrót`); }
+  for (const x of t.epoki) skutki([...x.koniec.dobrze, ...x.koniec.zle, ...x.etapy.flatMap((e) => [...e.start, ...e.tydzien, ...e.karta.rzad.flatMap((o) => o.skutki), ...e.karta.opozycja.flatMap((o) => o.skutki)])], x.id);
+  for (const x of t.charaktery.plany) skutki([...x.skutki, ...x.kara], x.id);
+  for (const x of t.scenariusze) skutki(x.skutki, x.id);
+  for (const x of t.studio) skutki(x.odpowiedzi.flatMap((o) => o.skutki), x.id);
   for (const x of t.projekty) wymagaj(zbiory.problem.has(x.problem), `${x.id}: nieznany problem`);
   for (const x of t.dyplomacja.akty) { skutki(x.podpis, x.id); skutki(x.odmowa, x.id); }
   for (const x of t.dyplomacja.placowki) wymagaj(x.relacje !== null || idki(t.unia.panstwa).has(x.id), `${x.id}: nie wiadomo, jakie są stosunki`);
