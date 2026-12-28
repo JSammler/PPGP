@@ -1,3 +1,4 @@
+import { zagraj } from '../dzwiek.ts';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Wieczor as DaneWieczoru } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
@@ -11,6 +12,7 @@ import { dataDluga, dziesiate, ile, liczba, MANDATY, procent, setne, zl } from '
 const zegar = (k: number, n: number): string => { const min = 21 * 60 + Math.round((k / n) * 660); return `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`; };
 
 export function Wieczor({ zamknij, dalej, menu }: { zamknij: () => void; dalej: () => void; menu: () => void }) {
+  useEffect(() => zagraj('dzingiel'), []);
   const { v, sl, rob, zajete } = uzyjGry();
   const partia = uzyjPartii();
   const [d, ustawD] = useState<DaneWieczoru | null>(null);

@@ -1,4 +1,5 @@
 /** Posiedzenie na żywo: porządek obrad, debata, a potem głosowanie, w którym głosy zapalają się jeden po drugim. */
+import { zagraj } from '../dzwiek.ts';
 import { useEffect, useMemo, useState } from 'react';
 import type { Glos, Transmisja, WidokPosiedzenia } from '../../../engine/src/index.ts';
 import { Czlowiek, Info, Karta, Kropka, uzyjDanych, uzyjGry, uzyjPartii } from '../czesci.tsx';
@@ -95,6 +96,7 @@ function Debata({ p, glosuj }: { p: Punkt; glosuj: () => void }) {
 /** Tydzień, w którym odprawa już się odbyła. */
 let odprawiony = '';
 export function Posiedzenie({ relacje, zamknij, koniec }: { relacje: number[]; zamknij: () => void; /** Gdy sala otworzyła się przy końcu tygodnia. */ koniec: (() => void) | null }) {
+  useEffect(() => zagraj('laska'), []);
   const { v, rob, zajete } = uzyjGry();
   const [kolejka, ustawKolejke] = useState(relacje);
   const [wybrany, ustawWybrany] = useState<string | null>(null);

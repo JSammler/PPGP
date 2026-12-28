@@ -1,5 +1,7 @@
 # Wersja 2.0: propozycja
 
+**Zrobione 28.12.2026:** punkty 1, 2 i 7 w całości oraz pomysły z `docs/POMYSLY.md` poza 1 i 21. Punkty 3 i 4 czekają jako osobne tryby.
+
 Stan na 28.12.2026, po wersji 1.5.1.
 
 ## Decyzja gracza

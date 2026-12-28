@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 1.5.1, 27.12.2026.** Wszystkie etapy planu są zamknięte. Zapisy z wersji 1.0-1.4 działają.
+**Wersja 2.0.0, 28.12.2026.** Zapisy z wersji 1.0-1.5 działają.
+
+Nowe w 2.0: siedem działów zamiast 19 pozycji menu, dolny pasek na telefonie, skrzynka decyzji, ilustracje, raporty z roku, Sejmu, partii i kadencji z eksportem do PDF, film z roku, nowe profile polityków, fabuły, więzi i urazy, epoki, strategia (bastion, celownik, kanał, wspólne koło, szyld), plany rywali, sala narad, następca, komisja śledcza na punkty, budżet na suwakach, scenariusze, osiągnięcia, samouczek, dźwięki, mapa żywa i wędrówka głosów. Silnik: pamięć afer, koszt przegranych wyborów, realna liczba członków i struktur, krótszy skutek kampanii.
 
 1.5.1: poprawione słupki głosowań i próg większości.
 

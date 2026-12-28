@@ -54,7 +54,7 @@ function szansaWybicia(w: Swiat, s: StanGry, p: Partia, u: number): number {
   return w.t.parametry.wybiciaCzestosc * wielkosc * Math.exp(rozpedPartii(s, p.id).impet / 26 + (p.lider.cechy.charyzma - 58) / 45 + l.lider / 45) * (1 + (w.linia(p.linia).antysystem * (s.spoleczenstwo.antysystem - 45)) / 55) * (p.nowa ? 1.25 : 1);
 }
 const szansaZapasci = (w: Swiat, s: StanGry, p: Partia): number =>
-  w.t.parametry.zapasciCzestosc * Math.exp(-rozpedPartii(s, p.id).impet / 30 - (s.nastroje.oceny[p.id]!.lider + s.nastroje.oceny[p.id]!.wiarygodnosc) / 60) * (rozpedPartii(s, p.id).baza > 0.25 ? 1.8 : 1) * (0.3 + (s.przeplywy.zuzycie[p.id] ?? 0) / 16);
+  w.t.parametry.zapasciCzestosc * Math.exp(-rozpedPartii(s, p.id).impet / 30 - (s.nastroje.oceny[p.id]!.lider + s.nastroje.oceny[p.id]!.wiarygodnosc) / 60) * (rozpedPartii(s, p.id).baza > 0.25 ? 1.8 : 1) * (0.1 + (s.przeplywy.zuzycie[p.id] ?? 0) / 14);
 
 export function tydzienRozpedu(w: Swiat, s: StanGry, sprawa: (x: Omit<Sprawa, 'dane'> & { dane?: Sprawa['dane'] }) => void): void {
   const { parametry: par } = w.t;

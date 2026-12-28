@@ -159,3 +159,9 @@
 | 155 | 2026-12-27 | „Potrzeba” przy zwykłej i bezwzględnej większości to ponad połowa liczących się głosów, a nie „przeciw + 1” | Przy 152 za i 308 przeciw gra pisała „potrzeba 309”, a wystarczy przekonać 79 osób |
 | 156 | 2026-12-28 | Nazwy używane tylko w jednym pliku nie są eksportowane. Reguły prawne bez użycia w grze (wybory uzupełniające, wycofanie finalisty, rozwiązanie rady, rejestracja kandydata) zostają | Kompilator sam wykrywa wtedy martwy kod. Reguły są sprawdzone testami i przydadzą się w 2.0 |
 | 157 | 2026-12-28 | W 2.0: fabuły, ludzie z pamięcią i epoki w całości; kariera i kraj na żywo na próbę albo jako osobny tryb; bez kampanii jako osobnej gry i bez rozwidleń historii | Decyzja gracza |
+| 158 | 2026-12-28 | Menu ma siedem działów, a ekrany są zakładkami. Na telefonie działy są na dolnym pasku | 19 pozycji przypominało urząd, a na telefonie menu zajmowało ponad jedną trzecią ekranu |
+| 159 | 2026-12-28 | Raporty to dokumenty składane z danych gry i drukowane do PDF przez przeglądarkę albo Electron, bez nowej biblioteki | Ten sam wygląd na ekranie i w pliku, bez dodatkowej wagi |
+| 160 | 2026-12-28 | Dawna afera wraca dopiero po pół roku i słabnie, a przeprosiny zamykają ją na stałe | Pamięć ma karać za chowanie spraw, a nie bez końca |
+| 161 | 2026-12-28 | Zapaść zależy głównie od zużytego zaufania, a nie od losu | Życzenie gracza: upadek tylko po serii win |
+| 162 | 2026-12-28 | Tempo wzrostu nowej partii zostaje bez zmian | Pomiar „biernej” partii był błędny: skrypt odpowiadał na wydarzenia. Partia naprawdę bierna ma po trzech latach ok. 1% |
+| 163 | 2026-12-28 | Dyscyplina klubów zostaje na poziomie 99,2-99,8% | Tyle mają duże kluby w danych (KO 99,7-99,8%) |

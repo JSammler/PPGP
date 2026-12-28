@@ -285,8 +285,8 @@ Dotyczy wszystkich partii tak samo.
 **Zużyte zaufanie** (0-100) = trwały uraz + świeże zużycie.
 - Świeże zużycie maleje o 3,5% tygodniowo, a 35% tego, co się zagoiło, przechodzi w uraz.
 - Uraz w opozycji maleje o 0,55% tygodniowo (połowa w ok. 2,4 roku), u władzy o 0,15%.
-- Rządzenie: `udział w rządzie × 0,1 × (0,6 + tygodnie u władzy/260) × korekta za ocenę rządu (0,6-1,8)`, od razu do urazu.
-- Zła ocena rządu: `0,13 × x/(1 + x/12)`, gdzie `x` to liczba punktów poniżej -6.
+- Rządzenie: `udział w rządzie × 0,048 (do wersji 1.5: 0,1) × (0,6 + tygodnie u władzy/260) × korekta za ocenę rządu (0,6-1,8)`, od razu do urazu.
+- Zła ocena rządu: `0,063 (do wersji 1.5: 0,13) × x/(1 + x/12)`, gdzie `x` to liczba punktów poniżej -6.
 - Kryzys zaczyna się powyżej 50. Partia traci co tydzień do ok. 1% niezwiązanych na stałe wyborców. Kończy się poniżej 32 i nie wcześniej niż po 40 tygodniach. Rozliczenie i nowy lider zmniejszają obie warstwy.
 
 **Hamulce dominacji.** Ponad 33% poparcia działa siła rozchodzenia się 0,03 na jednostkę udziału tygodniowo. Zapas ponad 20 mln zł maleje o 2% tygodniowo. Omyłki komputera rosną z latami u władzy, poparciem i zmęczeniem lidera.
@@ -298,3 +298,21 @@ Dotyczy wszystkich partii tak samo.
 **Forma lidera** dąży do `26 + 36 × bloki odpoczynku - wiek + odporność`, z tempem 12% tygodniowo. Poniżej 40 grożą gafy.
 
 **ZAŁOŻENIE:** wielkości z tego rozdziału dobrano tak, by ruchy poparcia pasowały do danych (`docs/REALIZM.md`). Same częstości wstrząsów, tempo budów i formy nie pochodzą z danych.
+
+## 20. Pamięć afer, przegrane i wielkość partii (wersja 2.0)
+Dotyczy wszystkich partii tak samo. Wartości: `content/pl/gra/parametry.json`.
+
+**Pamięć afer.** Tydzień, w którym oceny partii spadają łącznie o co najmniej 4 punkty, trafia do archiwum.
+- Po pół roku ciszy sprawa może wrócić: `0,0005 × suma sił dawnych afer` tygodniowo, w kampanii 3 razy częściej, przy nowej wpadce 2 razy.
+- Siła maleje o połowę co trzy lata, a każda odsłona zostawia 55% poprzedniej. Po ośmiu latach sprawa wygasa.
+- Gracz dostaje kartę. Przeprosiny kosztują najwięcej, ale usuwają sprawę z archiwum.
+
+**Przegrana w opozycji.** Partia, która miała co najmniej 12% i nie rządzi, traci zaufanie, jeśli nie zajmie pierwszego miejsca: `36 × (0,5 do 2)`, zależnie od spadku. Zwycięzca z opozycji odzyskuje piątą część zaufania.
+
+**Zapaść** zależy głównie od zużytego zaufania: `0,0033 × (0,1 + zużycie/14)`. Partia bez win prawie nigdy nie zapada się przypadkiem.
+
+**Członkowie.** Pojemność partii to `15 tys. + 90 tys. × poparcie`, a dla partii ze startu nie mniej niż jej liczba członków z 2027 r. Nadmiar odchodzi, do 4% tygodniowo.
+
+**Struktury** utrzymują członkowie: `21 × ln(członkowie/1500)`, nie mniej niż 38. Z nadwyżki znika 3% tygodniowo. Wzór dopasowano do partii ze startu gry. Wcześniej po trzech latach każda duża partia miała 99 punktów i 180 tys. ludzi, teraz 76-92 punkty i 45-80 tys.
+
+**Kampania** słabnie o połowę w 2,5 tygodnia, a nie w 4. Eksperymenty z reklamą polityczną pokazują zanik w tydzień lub dwa.

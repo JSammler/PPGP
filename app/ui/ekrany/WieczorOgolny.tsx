@@ -1,3 +1,4 @@
+import { zagraj } from '../dzwiek.ts';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { WieczorOgolny as Dane } from '../../../engine/src/index.ts';
 import { wolaj } from '../klient.ts';
@@ -13,6 +14,7 @@ const URZAD = { glowa: 'Wyścig o urząd prezydenta', samorzad: 'Sejmiki i rady'
 
 /** Wieczór wyborczy każdych wyborów poza sejmowymi, także odtwarzany z archiwum. */
 export function WieczorOgolny({ id, zamknij }: { id: string; zamknij: () => void }) {
+  useEffect(() => zagraj('dzingiel'), []);
   const { v, sl } = uzyjGry();
   const partia = uzyjPartii();
   const [d, ustawD] = useState<Dane | null>(null);

@@ -61,6 +61,24 @@ Polska ma tylko jedną historię, z falą upadków z lat 2000-2005. W wyborach w
   Pomiar zrobiono tuż przed dodaniem budów trwających już na starcie gry. Działają one lokalnie i po ich dodaniu powtórzono tylko pomiar dominacji (`docs/BALANS.md`).
   **Znane odchylenie:** rządzący tracą trochę za często, a opozycja za rzadko. W całości wychodzi 19% wobec 22%. To kierunek wybrany świadomie po skardze na partię nie do ruszenia.
 
+- **Wersja 2.0** (40 gier po 6 lat na nowych ziarnach; na żadnym z nich nie dobierano sił):
+
+| Miara | Dane | Gra 1.5 | Gra 2.0 |
+|---|---|---|---|
+| Ponad połowę traci partia rządząca (4 lata) | 26% | 33% | 28% |
+| Ponad połowę traci partia opozycyjna (4 lata) | 13,5% | 4% | 7% |
+| Typowa partia rządząca zachowuje | 0,76 | 0,65 | 0,67 |
+| Typowa partia opozycyjna zachowuje | 0,92 | - | 1,05 |
+| Efektywna liczba partii | 4,0 | 4,7 | 4,3 |
+| Wybicia rocznie | 0,93 | 1,36 | 1,17 |
+| Upadki na 10 lat | 2,4 | 2,1 | 1,8 |
+| Rok, partie 10-20% | 0,42 | 0,39 (1.3) | 0,45 |
+| Rok, partie powyżej 20% | 0,30 | 0,21 (1.3) | 0,24 |
+
+  Dane o upadkach dotyczą Europy Środkowej, reszta Polski. Wyniki dla partii rządzących w kolejnych próbach po 20 gier wahały się od 25 do 30%.
+  **Znane odchylenia:** opozycja nadal traci za rzadko, partie 5-10% są zbyt ruchliwe w skali roku (0,66 wobec 0,48), a największe trochę za spokojne.
+- **Nowa partia po trzech latach, 8 gier na sposób gry:** bez żadnych odpowiedzi 0,4-4,4%, przy losowych odpowiedziach 0,9-6,7%, przy starannych 7-45%.
+
 ## Co wykrył ten pomiar
 Pięciu błędów nie było widać w krótkiej grze:
 1. Scena polityczna rozpadała się z roku na rok na coraz mniejsze partie. Brakowało lęku przed zmarnowanym głosem.

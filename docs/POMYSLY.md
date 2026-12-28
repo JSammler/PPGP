@@ -2,7 +2,9 @@
 
 Lista autora kodu, nie obietnica. Kolejność w działach: od najlepszego stosunku efektu do pracy. Większe zmiany i kolejność prac: `docs/WERSJA_2.md`.
 
-Przegląd z 28.12.2026: żaden pomysł nie jest zrobiony w całości. Częściowo są w grze 4, 15, 16 i 24.
+**Stan po wersji 2.0:** zrobione są wszystkie pomysły poza 1 (debata telewizyjna) i 21 („co by było”), które na życzenie gracza zostają na później. Lista zostaje jako zapis tego, skąd wzięły się funkcje.
+
+Pomysły po wersji 2.0 są na końcu.
 
 ## Media i oprawa
 1. **Debata telewizyjna jako widowisko.** Studio, zegar, riposty wybierane w kilka sekund gry i noty na żywo, w tej samej oprawie co noc wyborcza.
@@ -50,3 +52,10 @@ Przegląd z 28.12.2026: żaden pomysł nie jest zrobiony w całości. Częściow
 - **Komisarz.** Po wyborach europejskich walka o tekę, a potem własny człowiek w Komisji.
 - **Partnerstwo miast.** Miasta różnych partii robią coś razem i psują centralom wojnę.
 - **Rok w trzy minuty.** Filmowy skrót kadencji z wykresem, nagłówkami i postaciami.
+
+## Po wersji 2.0
+- **Wyborca z imieniem.** Kilkanaście stałych postaci z różnych grup, które co miesiąc mówią, na kogo zagłosują i dlaczego.
+- **Raport opozycji.** Rywale wydają własne podsumowanie roku i tłumaczą te same liczby po swojemu.
+- **Kampania objazdowa na mapie.** Trasa autobusu lidera planowana palcem, z postojami i pogodą.
+- **Archiwum gier.** Porównanie kilku zakończonych rozgrywek na jednej planszy.
+- **Jubileusz partii.** Po dziesięciu latach goście, przemówienia i rozliczenie dawnych przyjaciół.
