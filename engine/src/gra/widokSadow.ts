@@ -10,7 +10,7 @@ export function widokSadow(w: Swiat, s: StanGry) {
   const sedziowie = [...t.sedziowie].sort((a, b) => (a.od < b.od ? -1 : a.od > b.od ? 1 : a.id < b.id ? -1 : 1));
   return {
     nazwa: w.t.kraj.ustroj.trybunal, liczba: w.ustroj<number>(s, 'trybunal.liczba'), pelny: w.ustroj<number>(s, 'trybunal.pelny'), orzeka: orzekajacy(s).length, wakaty: wakaty(w, s), wiekszosc: w.ustroj<{ typ: string }>(s, 'glosowania.sedzia').typ,
-    sedziowie: sedziowie.map((x) => ({ id: x.id, nazwa: nazwaSedziego(x), kto: x.kto, od: x.od, do: x.do, prezes: t.prezes?.id === x.id, prezesDo: t.prezes?.id === x.id ? t.prezes.do : null, opinia: x.niezaleznosc > 0.7 ? 'orzeka niezależnie' : x.niezaleznosc > 0.42 ? 'bywa nieprzewidywalny' : 'blisko swojej partii', spor: x.spor ?? null, czeka: (x.slubowanie ?? 0) > s.tydzien, rzadowy: !!s.rzad.udzial[x.kto] })),
+    sedziowie: sedziowie.map((x) => ({ id: x.id, nazwa: nazwaSedziego(x), kto: x.kto, od: x.od, do: x.do, prezes: t.prezes?.id === x.id, opinia: x.niezaleznosc > 0.7 ? 'orzeka niezależnie' : x.niezaleznosc > 0.42 ? 'bywa nieprzewidywalny' : 'blisko swojej partii', spor: x.spor ?? null, czeka: (x.slubowanie ?? 0) > s.tydzien, rzadowy: !!s.rzad.udzial[x.kto] })),
     sprawy: t.sprawy.map((x) => ({ id: x.id, tryb: x.tryb, nazwa: x.nazwa, kto: x.kto, data: x.data, tygodni: Math.max(0, x.termin - s.tydzien), czeka: !!x.czeka })).sort((a, b) => a.tygodni - b.tygodni),
     wyroki: [...t.wyroki].reverse().map((x) => ({ id: x.id, tryb: x.tryb, nazwa: x.nazwa, kto: x.kto, data: x.dataWyroku, wynik: x.wynik, ogloszony: x.ogloszony, glosy: x.glosy })),
     odroczone: t.odroczone.map((x) => ({ program: x.program, nazwa: w.program(x.program).nazwa, tygodni: x.tydzien - s.tydzien, wynik: x.wynik })),

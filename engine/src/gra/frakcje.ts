@@ -7,7 +7,7 @@ import { grajace, mld, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Frakcj
 import { obsadzZarzad } from './zarzad.ts';
 import { losujPolityka, wszyscy } from './osoby.ts';
 
-export const RODZAJE_ZAPLECZA = ['mlodziez', 'prasa', 'eksperci'] as const;
+const RODZAJE_ZAPLECZA = ['mlodziez', 'prasa', 'eksperci'] as const;
 export type RodzajZaplecza = (typeof RODZAJE_ZAPLECZA)[number];
 const MIN_LUDZI = 4;
 
@@ -63,7 +63,7 @@ export function obsadzFrakcje(w: Swiat, s: StanGry, p: Partia): void {
 }
 
 /** Do jakiego poziomu dąży zadowolenie i dlaczego. */
-export function powodyFrakcji(w: Swiat, s: StanGry, p: Partia, f: Frakcja): { tekst: string; ile: number }[] {
+function powodyFrakcji(w: Swiat, s: StanGry, p: Partia, f: Frakcja): { tekst: string; ile: number }[] {
   const x: { tekst: string; ile: number }[] = [];
   const dodaj = (tak: string, nie: string, ile: number): void => { if (Math.abs(ile) >= 1) x.push({ tekst: ile > 0 ? tak : nie, ile: Math.round(ile) }); };
   const zarzad = Object.values(p.zarzad);

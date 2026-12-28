@@ -12,7 +12,7 @@ const KSZTALTY = new Map(feature(topo, topo.objects.powiaty).features.map((f) =>
 const granice = (rozne: (a: string, b: string) => boolean): string => mesh(topo, topo.objects.powiaty, (a, b) => a === b || rozne((a as unknown as { properties: { t: string } }).properties.t, (b as unknown as { properties: { t: string } }).properties.t)).coordinates.map((l) => `M${l.map(pkt).join('L')}`).join('');
 const WOJEWODZTWA = granice((a, b) => a.slice(0, 2) !== b.slice(0, 2));
 
-export interface MapaProps {
+interface MapaProps {
   jednostki: readonly { id: string; nazwa: string }[];
   kolor: (i: number) => string; opis: (i: number) => { tytul: string; wiersze: readonly (readonly [string, string])[] };
   wybrana?: string | null; wybierz?: (id: string) => void; nazwa: string; mala?: boolean;

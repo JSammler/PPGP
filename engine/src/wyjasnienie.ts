@@ -2,7 +2,7 @@
 import { dodajSkutki, policzPoparcie, pusteSkutki, udzialy, type Model } from './elektorat.ts';
 import { skutkiWedlugPrzyczyn, type Nastroje, type PrzyczynaPelna, type Taktyka } from './nastroje.ts';
 
-export interface Wyjasnienie {
+interface Wyjasnienie {
   przed: number[];
   po: number[];
   /** Wkład każdej przyczyny w zmianę udziału każdej partii. Suma wkładów to dokładnie `po - przed`. */

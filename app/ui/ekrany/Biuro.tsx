@@ -51,7 +51,7 @@ function Telewizor({ stary }: { stary: boolean }) {
   </section>;
 }
 /** Iskra: ostatnie pół roku sondaży. Dokładny odczyt daje dymek i ekran Sondaże. */
-export function Iskra({ punkty, opis, kolor = 'var(--moj)' }: { punkty: readonly number[]; opis: string; kolor?: string }) {
+function Iskra({ punkty, opis, kolor = 'var(--moj)' }: { punkty: readonly number[]; opis: string; kolor?: string }) {
   if (punkty.length < 2) return null;
   const [a, b] = [Math.min(...punkty), Math.max(...punkty)];
   const y = (p: number): number => 30 - (26 * (p - a)) / Math.max(0.5, b - a);

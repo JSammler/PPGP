@@ -30,7 +30,7 @@ export const TrescKryzysow = z.strictObject({
     etapy: z.array(z.strictObject({ nazwa: T, tygodni: N, opis: T, opcje: z.array(z.strictObject({ id: T, tekst: T, opis: T, opanowanie: N, skutki: Skutki })).length(3) })).min(2),
   })).min(1),
 });
-export const WarunekTresci = z.strictObject({ pole: T, op: z.enum(['=', '>=', '<=']), wartosc: z.union([N, T]) });
+const WarunekTresci = z.strictObject({ pole: T, op: z.enum(['=', '>=', '<=']), wartosc: z.union([N, T]) });
 /** Nieprzewidziane zdarzenia: trwają kilka tygodni i działają co tydzień. `opcje` ma ten, kogo dotyczą; `postawy` ma reszta. Skutki dotyczą zawsze tego, kto decyduje. */
 export const TrescWstrzasow = z.strictObject({
   postawy: z.record(T, z.array(z.strictObject({ id: T, tekst: T, opis: T, udany: T, nieudany: T, szansa: N, skutki: Skutki, porazka: Skutki, /** Zmiana rozpędu tego, kogo dotyczy zdarzenie. */ cel: N, relacja: N })).length(3)),

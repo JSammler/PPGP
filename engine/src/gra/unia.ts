@@ -28,7 +28,7 @@ type Dodaj = (x: Omit<Sprawa, 'dane'> & { dane?: Sprawa['dane'] }) => void;
 const nie = (powod: string): Odpowiedz => ({ ok: false, powod });
 const osNr = (w: Swiat, os: string): number => w.t.model.osie.indexOf(os);
 export const wzorAktu = (w: Swiat, a: Pick<AktUnii, 'wzor'>): AktUnijny => znajdz(w.t.unia.akty, a.wzor, 'akt');
-export const aktNr = (s: StanGry, nr: number): AktUnii | undefined => s.unia.akty.find((a) => a.nr === nr);
+const aktNr = (s: StanGry, nr: number): AktUnii | undefined => s.unia.akty.find((a) => a.nr === nr);
 export const wGrze = (a: AktUnii): boolean => a.etap === 'parlament' || a.etap === 'rada';
 const malaLitera = (x: string): string => (/^(Unia|Unii|Unię|Europ)/.test(x) ? x : x[0]!.toLowerCase() + x.slice(1));
 const panstw = (n: number): string => (n === 1 ? 'jedno państwo' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} państwa` : `${n} państw`);
@@ -38,11 +38,11 @@ const skrotPartii = (s: StanGry, p: string): string => partia(s, p).skrot;
 // ---------- Poglądy ----------
 
 /** Miejsce projektu na osi poglądów po poprawkach. Ustępstwa ciągną go do środka. */
-export const kierunekAktu = (w: Swiat, a: AktUnii): number => 3.6 + (ogranicz(wzorAktu(w, a).kierunek + a.przesuniecie, 1, 7) - 3.6) * a.skala;
+const kierunekAktu = (w: Swiat, a: AktUnii): number => 3.6 + (ogranicz(wzorAktu(w, a).kierunek + a.przesuniecie, 1, 7) - 3.6) * a.skala;
 const zgodnosc = (k: number, poz: number): number => ogranicz(1.15 - 0.58 * Math.abs(k - poz), -1.7, 1.15);
 const naGlos = (x: number): Glos => (x > 0.05 ? 'za' : x < -0.3 ? 'przeciw' : 'wstrzymuje');
 
-export interface OpiniaUE { glos: Glos; wynik: number; powody: string[] }
+interface OpiniaUE { glos: Glos; wynik: number; powody: string[] }
 export function opiniaPanstwa(w: Swiat, s: StanGry, a: AktUnii, kraj: string): OpiniaUE {
   const t = wzorAktu(w, a);
   const os = znajdz(w.t.osie, t.os, 'oś').nazwa.toLowerCase();
@@ -56,7 +56,7 @@ export function opiniaPanstwa(w: Swiat, s: StanGry, a: AktUnii, kraj: string): O
   return { glos: u ?? naGlos(x), wynik: x, powody: u ? ['Uzgodnione z naszym rządem', ...powody] : powody };
 }
 /** Pogląd rządu to średnia partii koalicji, z podwójną wagą partii premiera. */
-export function pozycjaRzadu(w: Swiat, s: StanGry): number[] {
+function pozycjaRzadu(w: Swiat, s: StanGry): number[] {
   const p = Object.entries(s.rzad.udzial).filter(([id]) => s.nastroje.pozycje[id]);
   const suma = p.reduce((a, [, u]) => a + u * u, 0);
   return w.t.model.osie.map((_, i) => (suma ? p.reduce((a, [id, u]) => a + u * u * s.nastroje.pozycje[id]![i]!, 0) / suma : 4));
@@ -68,7 +68,7 @@ export const opiniaPartiiUE = (w: Swiat, s: StanGry, a: AktUnii, id: string): nu
 // ---------- Parlament ----------
 
 export const pozycjaGrupy = (w: Swiat, s: StanGry, g: string): readonly number[] => (s.unia.wlasna && g === WLASNA ? s.nastroje.pozycje[s.unia.wlasna.partia] ?? w.t.unia.pozycjeGrup['NI']! : w.t.unia.pozycjeGrup[g]!);
-export const WLASNA = 'wlasna';
+const WLASNA = 'wlasna';
 export const grupyPE = (w: Swiat, s: StanGry) => [...w.t.unia.grupy.map((g) => ({ ...g })), ...(s.unia.wlasna ? [{ id: WLASNA, nazwa: s.unia.wlasna.nazwa, skrot: s.unia.wlasna.nazwa, kolor: partia(s, s.unia.wlasna.partia).kolor, opis: `Grupa założona przez ${partia(s, s.unia.wlasna.partia).skrot}.` }] : [])];
 export const bezGrupy = (w: Swiat): string => w.t.unia.grupy.find((g) => g.bezGrupy)!.id;
 export const poslowiePartii = (s: StanGry, p: string): number => Object.values(s.unia.nasi[p] ?? {}).reduce((a, b) => a + b, 0);
@@ -89,7 +89,7 @@ export function izolowana(w: Swiat, s: StanGry, g: string): boolean {
   const suma = Object.values(m).reduce((a, b) => a + b, 0);
   return pozycjaGrupy(w, s, g)[i]! - Object.entries(m).reduce((a, [x, n]) => a + n * pozycjaGrupy(w, s, x)[i]!, 0) / suma > 2.4;
 }
-export function opiniaGrupy(w: Swiat, s: StanGry, a: AktUnii, g: string): number {
+function opiniaGrupy(w: Swiat, s: StanGry, a: AktUnii, g: string): number {
   // Grupy z większości parlamentarnej chętniej przyjmują kompromisy, które same wynegocjowały
   return zgodnosc(kierunekAktu(w, a), pozycjaGrupy(w, s, g)[osNr(w, wzorAktu(w, a).os)]!) + (izolowana(w, s, g) ? -0.45 : -0.1) + 0.4 * normalna(strumien(s.ziarno, `pe/${a.nr}/${g}`));
 }
@@ -433,7 +433,7 @@ function sprawdzWlasna(w: Swiat, s: StanGry): void {
 // ---------- Ludzie w Brukseli ----------
 
 /** Znana osoba wyjeżdża: oddaje mandat i funkcje w kraju, a partia traci jej twarz. */
-export function wyslij(w: Swiat, s: StanGry, id: string, funkcja: 'posel' | 'komisarz'): void {
+function wyslij(w: Swiat, s: StanGry, id: string, funkcja: 'posel' | 'komisarz'): void {
   const x = osoba(s, id);
   if (!x || x.lider) return;
   zlozMandat(w, s, x);
@@ -693,7 +693,7 @@ function kandydaciNaKomisarza(s: StanGry, p: string): string[] {
   return s.osoby.filter((o) => o.partia === p && !naUrzedzieLokalnym(s, o.id) && s.rzad.premier !== o.id).sort((a, b) => b.cechy.kompetencje + 0.4 * b.cechy.negocjacje - a.cechy.kompetencje - 0.4 * a.cechy.negocjacje).slice(0, 3).map((o) => o.id);
 }
 /** Przesłuchanie: Parlament patrzy na kompetencje i na to, z jakiej grupy jest kandydat. */
-export function szansaPrzesluchania(w: Swiat, s: StanGry, id: string): number {
+function szansaPrzesluchania(w: Swiat, s: StanGry, id: string): number {
   const x = osoba(s, id);
   if (!x) return 0;
   const g = grupaPartiiPE(s, x.partia) ?? bezGrupy(w);

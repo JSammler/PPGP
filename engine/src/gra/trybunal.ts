@@ -65,7 +65,7 @@ function obejmij(w: Swiat, s: StanGry, x: Sedzia, kto: string, profil: string, w
   return { ok: true, opis: `Wybrano: ${nazwaSedziego(x)}. ${wynik}.${x.slubowanie ? ` ${x.spor}.` : ''}` };
 }
 /** Kluby, które podpiszą się pod kandydatem opozycji, gdy jeden klub ma za mało ludzi. */
-export function podpisySedziego(w: Swiat, s: StanGry, kto: string): number {
+function podpisySedziego(w: Swiat, s: StanGry, kto: string): number {
   const m = mandaty(s, 0);
   return Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza && (p === kto || (!s.rzad.udzial[p] && (partia(s, p).relacje[kto] ?? 0) > 5))).reduce((a, p) => a + m[p]!, 0);
 }
@@ -89,7 +89,7 @@ export function zglosSedziego(w: Swiat, s: StanGry, kto: string, profil: string)
   return { ok: true, opis: 'Kandydat zgłoszony. Głosowanie po opinii komisji.' };
 }
 /** Głosowanie nad wszystkimi zgłoszonymi. */
-export function rozstrzygnijWybor(w: Swiat, s: StanGry): void {
+function rozstrzygnijWybor(w: Swiat, s: StanGry): void {
   const l = s.trybunal.wybor!.kandydaci;
   if (l.length < 2) { const k = l[0]; if (k) wybierzSedziego(w, s, k.kto, k.profil); else { s.trybunal.wybor = null; s.parlament.wnioski['sedzia'] = s.tydzien; } return; }
   s.trybunal.wybor = null;
@@ -179,7 +179,7 @@ export function wyrokPrzedPodpisem(w: Swiat, s: StanGry, d: Druk): WyrokTrybunal
 // ---------- Skargi na obowiązujące ustawy ----------
 
 const jakDruk = (id: string, kto: string, skala = 1) => ({ rodzaj: 'program' as const, tresc: [id], skala, kto, tryb: 'poselski' as const });
-export interface MozliwaSkarga { program: string; pierwsza: number; druga: number; przeszkoda: string | null }
+interface MozliwaSkarga { program: string; pierwsza: number; druga: number; przeszkoda: string | null }
 /** Kto podpisałby wniosek: kluby, którym ustawa się nie podoba. */
 export function mozliweSkargi(w: Swiat, s: StanGry, kto: string): MozliwaSkarga[] {
   const [m0, m1] = [mandaty(s, 0), mandaty(s, 1)];

@@ -42,8 +42,8 @@ export function skutekRozpedu(w: Swiat, s: StanGry, id: string, u: number): numb
   return wrazliwosc(zwykle) * (1 - wiernosc) * doStracenia * sila;
 }
 
-export type FazaBoomu = 'zaplon' | 'szczyt' | 'opad';
-export const fazaBoomu = (b: Boom, tydzien: number): FazaBoomu => (tydzien >= b.szczyt ? 'opad' : tydzien < b.od + 0.4 * (b.szczyt - b.od) ? 'zaplon' : 'szczyt');
+type FazaBoomu = 'zaplon' | 'szczyt' | 'opad';
+const fazaBoomu = (b: Boom, tydzien: number): FazaBoomu => (tydzien >= b.szczyt ? 'opad' : tydzien < b.od + 0.4 * (b.szczyt - b.od) ? 'zaplon' : 'szczyt');
 const bliskosc = (s: StanGry, os: number, kierunek: number, id: string): number => ogranicz((((s.nastroje.pozycje[id]?.[os] ?? 4) - 4) * kierunek) / 2.2, -1, 1);
 
 const nazwaIdei = (w: Swiat, os: string, kierunek: 1 | -1): string => znajdz(w.t.osie, os, 'oś').fale[kierunek > 0 ? 1 : 0];

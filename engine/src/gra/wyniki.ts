@@ -5,7 +5,7 @@ import { ordynacjaTypu } from '../reguly.ts';
 import { nazwaListy, porozumienie, skrotListy } from './listy.ts';
 import { partia, type Arena, type ListaWyniku, type Porozumienie, type RodzajWyborow, type StanGry, type Swiat, type WynikArchiwalny } from './stan.ts';
 
-export interface Blok { id: string; nazwa: string; skrot: string; czlonkowie: string[]; forma: ListaWyniku['forma']; kolor: string; umowa?: Porozumienie }
+interface Blok { id: string; nazwa: string; skrot: string; czlonkowie: string[]; forma: ListaWyniku['forma']; kolor: string; umowa?: Porozumienie }
 /** Listy na danej arenie: wspólne z umów, reszta osobno. Kolejność zależy tylko od podanych partii. */
 export function listyAreny(s: StanGry, arena: Arena, partie: readonly string[]): Blok[] {
   const wynik: Blok[] = [];
@@ -38,7 +38,7 @@ export function zapiszWynik(w: Swiat, s: StanGry, x: Omit<WynikArchiwalny, 'id' 
   if (wieczor) s.wieczory.push(id);
 }
 
-export interface KlatkaOgolna { policzono: number; jednostek: number; procent: number[]; mandaty: number[] | null }
+interface KlatkaOgolna { policzono: number; jednostek: number; procent: number[]; mandaty: number[] | null }
 export interface WieczorOgolny { wynik: WynikArchiwalny; klatki: KlatkaOgolna[]; /** Lista prowadząca w jednostce, według kolejności jednostek modelu; null w starych wyborach. */ zwyciezcy: number[] | null }
 export function wieczorOgolny(w: Swiat, s: StanGry, id: string, ile = 24): WieczorOgolny {
   const x = s.wyniki.find((y) => y.id === id);

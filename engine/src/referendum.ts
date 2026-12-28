@@ -1,6 +1,6 @@
 import type { OrdynacjaTypu } from './reguly.ts';
 
-export interface GlosyReferendum {
+interface GlosyReferendum {
   uprawnieni: number;
   glosujacy: number;
   tak: number;
@@ -8,7 +8,7 @@ export interface GlosyReferendum {
   /** Ilu głosowało w wyborach organu, o którego odwołanie chodzi. */
   glosujacyWWyborach?: number;
 }
-export interface WynikReferendum {
+interface WynikReferendum {
   /** Udział wystarczył, by wynik obowiązywał. */
   wazne: boolean;
   wymaganyUdzial: number;

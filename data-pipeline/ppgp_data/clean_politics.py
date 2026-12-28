@@ -9,7 +9,6 @@ import pandas as pd
 from common import OUT, RAW, ROOT, zapisz
 
 J = lambda n: json.loads((RAW / "api" / f"{n}.json").read_text())
-MIES = dict(I=1, II=2, III=3, IV=4, V=5, VI=6, VII=7, VIII=8, IX=9, X=10, XI=11, XII=12)
 CBOS = {"Koalicja Obywatelska": "ko", "Prawo i Sprawiedliwość": "pis", "Konfederacja Wolność i Niepodległość": "konfederacja",
         "Konfederacja Korony Polskiej": "kkp", "Razem": "razem", "Nowa Lewica": "lewica", "Rozwój Plus": "rozwoj_plus",
         "Polskie Stronnictwo Ludowe": "psl", "Polska 2050 Rzeczypospolitej Polskiej": "pl2050", "Unia Centrum": "centrum",

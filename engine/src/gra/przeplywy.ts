@@ -43,7 +43,7 @@ export function podobienstwo(w: Swiat, s: StanGry, a: string, b: string): number
 const widocznosc = (p: Partia, u: number): number => (p.znajomosc / 100) * (0.3 + 0.7 * Math.min(1, u / 0.06));
 
 const przelej = (x: Przeplywy, skad: string, dokad: string, ile: number): void => { const k = `${skad}>${dokad}`; x.strumienie[k] = (x.strumienie[k] ?? 0) + ile; };
-export const NIEZDECYDOWANI = '?';
+const NIEZDECYDOWANI = '?';
 
 /** Udział osób bez wybranej partii wśród wszystkich pytanych. */
 export const niezdecydowani = (s: StanGry): number => ogranicz(s.przeplywy.tlo + 0.9 * Object.values(s.przeplywy.wahajacy).reduce((a, b) => a + b, 0), 0.03, 0.45);
@@ -62,11 +62,11 @@ function dopiszWiernych(w: Swiat, s: StanGry, u: ReadonlyMap<string, number>): v
 }
 
 /** Poniżej tego poziomu kryzys zaufania może się skończyć, ale nie wcześniej niż po `KRYZYS_NAJKROCEJ` tygodniach. */
-export const KONIEC_KRYZYSU = 32;
+const KONIEC_KRYZYSU = 32;
 export const KRYZYS_NAJKROCEJ = 40;
 /** Co tyle tygodni partia w kryzysie musi znowu coś z nim zrobić. */
 const NOWA_PROBA = 39;
-export type PowodZuzycia = 'wladza' | 'rzad' | 'wpadki' | 'obietnice' | 'spory' | 'zapasc';
+type PowodZuzycia = 'wladza' | 'rzad' | 'wpadki' | 'obietnice' | 'spory' | 'zapasc';
 const nasycone = (x: number, polowa: number): number => x / (1 + x / polowa);
 /** Obietnice, na które rządzący mieli już półtora roku i nic z nich nie wyszło. */
 const zalegleObietnice = (s: StanGry, p: Partia): number => (s.rzad.udzial[p.id] ? p.obietnice.filter((o) => s.tydzien - o.tydzien > 78 && !s.rzad.programy.some((x) => x.id === o.program)).length : 0);
@@ -119,7 +119,7 @@ function zuzyjZaufanie(w: Swiat, s: StanGry, partie: readonly Partia[]): void {
   x.wpadki = {};
 }
 /** Partia odzyskuje część zaufania, także tej utraconej dawno. */
-export function odbuduj(s: StanGry, id: string, zostaje: number): void {
+function odbuduj(s: StanGry, id: string, zostaje: number): void {
   const x = s.przeplywy;
   x.zuzycie[id] = (x.zuzycie[id] ?? 0) * zostaje;
   if (x.uraz?.[id]) x.uraz[id] = Math.min(x.zuzycie[id]!, x.uraz[id]! * zostaje);

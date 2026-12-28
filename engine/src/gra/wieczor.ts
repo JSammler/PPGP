@@ -4,7 +4,7 @@ import { podzielWOkregach, type Komitet } from '../wybory.ts';
 import { mapaSondazowa } from './widok.ts';
 import type { StanGry, Swiat } from './stan.ts';
 
-export interface Klatka {
+interface Klatka {
   /** Część jednostek, które już policzyły głosy, 0-1. */
   policzono: number;
   /** Ile jednostek z listy `kolejnosc` jest policzonych. */

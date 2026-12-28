@@ -113,7 +113,7 @@ export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
 export const sztabTygodnia = (w: Swiat, p: Partia): number => w.t.parametry.sztabBaza + Math.floor(wielkoscStruktur(p) / 20) + (p.czlonkowie > 10000 ? 1 : 0);
 
 /** Przy pustej kasie biura pracują na pół gwizdka: zostają wolontariusze i najtańsze lokale. */
-export const oszczednie = (p: Partia): boolean => p.kasa < 300_000;
+const oszczednie = (p: Partia): boolean => p.kasa < 300_000;
 /** Ludzie wpłacają na zwycięzców: passa zwiększa darowizny, zła passa je zmniejsza. */
 const hojnosc = (s: StanGry, p: Partia): number => { const i = s.rozped[p.id]?.impet ?? 0; return i > 0 ? 1 + i / 45 : 1 + i / 180; };
 export function bilansTygodnia(w: Swiat, s: StanGry, p: Partia) {

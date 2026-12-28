@@ -6,13 +6,13 @@ import { mandaty } from './osoby.ts';
 import { partia, zapisz, znajdz, ogranicz, type Druk, type Izba, type PoprawkaDruku, type StanGry, type Swiat } from './stan.ts';
 import { drukId, izbaPl, interesGrup, komisjaDruku, krokDruku, ocenaDruku, prognozaDruku, skladKomisji, zdanieRzadu } from './ustawy.ts';
 
-export const MAKS_POPRAWEK = 6;
+const MAKS_POPRAWEK = 6;
 export const wzorPoprawki = (w: Swiat, x: Pick<PoprawkaDruku, 'wzor'>) => znajdz(w.t.poprawki, x.wzor, 'poprawka');
 export const przyjetePoprawki = (d: { wnioski?: readonly PoprawkaDruku[] }): PoprawkaDruku[] => (d.wnioski ?? []).filter((x) => x.stan === 'przyjeta');
 const kluby = (w: Swiat, s: StanGry): string[] => Object.keys(mandaty(s, 0)).filter((p) => p !== w.t.kraj.zbiorcza).sort();
 
 /** Jak klub oceni poprawkę: przeciwnicy ustawy chcą ją osłabić, zwolennicy obronić, a autorzy ustępują, gdy brakuje im głosów. */
-export function wobecPoprawki(w: Swiat, s: StanGry, d: Druk, x: PoprawkaDruku, p: string): Stanowisko {
+function wobecPoprawki(w: Swiat, s: StanGry, d: Druk, x: PoprawkaDruku, p: string): Stanowisko {
   if (p === x.kto) return { glos: 'za', wynik: 2, powody: [{ tekst: 'Nasza poprawka', sila: 2 }] };
   if (x.zgody.includes(p)) return { glos: 'za', wynik: 1, powody: [{ tekst: 'Obietnica z rozmów', sila: 1 }] };
   const z = wzorPoprawki(w, x);
@@ -34,9 +34,9 @@ const doKomisji = (w: Swiat, s: StanGry, d: Druk, x: PoprawkaDruku, izba: Izba =
   const klub = (p: string): Stanowisko => wobecPoprawki(w, s, d, x, p);
   return { izba, wiekszosc: { typ: 'zwykla' as const }, klub, rzad: zdanieRzadu(s, klub) };
 };
-export const prognozaPoprawki = (w: Swiat, s: StanGry, d: Druk, x: PoprawkaDruku) => prognozaGlosowania(w, s, doKomisji(w, s, d, x), skladKomisji(s, komisjaDruku(w, d), 0));
+const prognozaPoprawki = (w: Swiat, s: StanGry, d: Druk, x: PoprawkaDruku) => prognozaGlosowania(w, s, doKomisji(w, s, d, x), skladKomisji(s, komisjaDruku(w, d), 0));
 
-export function przeszkodaPoprawki(w: Swiat, s: StanGry, id: string, d: Druk, wzor: string): string | null {
+function przeszkodaPoprawki(w: Swiat, s: StanGry, id: string, d: Druk, wzor: string): string | null {
   if (d.rodzaj !== 'program') return 'Poprawki w komisji zgłasza się do zwykłych ustaw.';
   if (d.etap !== 'komisja') return 'Na poprawki jest czas tylko wtedy, gdy projekt leży w komisji.';
   if (!mandaty(s, 0)[id]) return `Poprawki zgłaszają ${izbaPl(w, 0).czlonkowie}, a wy ich nie macie.`;

@@ -10,7 +10,7 @@ const CIERPLIWOSC = 3;
 const nazwyTek = (w: Swiat, t: readonly string[]): string => t.map((x) => znajdz(w.t.resorty, x, 'resort').nazwa.replace(/^Ministerstwo /, '')).join(', ');
 const nazwyProgramow = (w: Swiat, t: readonly string[]): string => t.map((x) => w.program(x).nazwa).join(', ');
 /** Umowa jednym zdaniem: do historii rozmów i kroniki. */
-export const opisUmowy = (w: Swiat, o: Przydzial): string => [
+const opisUmowy = (w: Swiat, o: Przydzial): string => [
   o.teki.length ? `ministerstwa: ${nazwyTek(w, o.teki)}` : 'bez ministerstw', o.postulaty.length ? `postulaty: ${nazwyProgramow(w, o.postulaty)}` : 'bez postulatów',
   ...(o.marszalek ? ['fotel marszałka'] : []), ...(o.sumienie ? ['wolne głosowania w sprawach światopoglądowych'] : []), ...(o.rezygnacje?.length ? [`rząd nie ruszy: ${nazwyProgramow(w, o.rezygnacje)}`] : []),
 ].join('; ');
@@ -20,7 +20,7 @@ const zajetyMarszalek = (p: Proces, bez: string): boolean => Object.entries(p.of
 const wagaTek = (w: Swiat, t: readonly string[]): number => t.reduce((a, r) => a + znajdz(w.t.resorty, r, 'resort').waga, 0);
 
 /** Od czego partner zaczyna: trochę więcej, niż wynika z liczby mandatów. */
-export function zadaniaPoczatkowe(w: Swiat, s: StanGry, partner: string): Przydzial {
+function zadaniaPoczatkowe(w: Swiat, s: StanGry, partner: string): Przydzial {
   const p = s.rzad.proces!;
   const sklad = [...zebranySklad(s).filter((x) => x !== partner), partner];
   const zajete = zajeteTeki(p, partner);

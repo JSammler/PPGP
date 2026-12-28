@@ -78,7 +78,7 @@ export function wOkregach(m: Model, glosy: readonly number[], okregi: ReadonlyMa
   return [...poOkregu].map(([id, g]) => ({ id, mandaty: okregi.get(id)!, listy: sklady ? [...sklady].map(([k, partie]) => ({ id: k, glosy: partie.reduce((s, p) => s + g[m.indeks.get(p)!]!, 0) })) : m.partie.flatMap((p, i) => (startuja.has(p) ? [{ id: p, glosy: g[i]! }] : [])) }));
 }
 
-export interface PrognozaPartii {
+interface PrognozaPartii {
   id: string;
   /** Mediana i granice przedziału 90%. */
   glosy: [number, number, number];

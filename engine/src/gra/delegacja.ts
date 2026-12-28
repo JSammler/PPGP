@@ -22,7 +22,7 @@ export function zadanieDelegacji(w: Swiat, s: StanGry, id: string): Odpowiedz {
   return { ok: true, opis: `Delegacja ma nowe zadanie: ${z.nazwa.toLowerCase()}.` };
 }
 /** Siła delegacji: pierwszych kilkoro posłów znaczy najwięcej, reszta pomaga. */
-export const silaDelegacji = (s: StanGry, p: string): number => Math.sqrt(poslowiePartii(s, p)) * (0.7 + (s.unia.wplyw[p] ?? 0) / 100);
+const silaDelegacji = (s: StanGry, p: string): number => Math.sqrt(poslowiePartii(s, p)) * (0.7 + (s.unia.wplyw[p] ?? 0) / 100);
 
 export function tydzienDelegacji(w: Swiat, s: StanGry): void {
   for (const id of Object.keys(s.unia.nasi)) {

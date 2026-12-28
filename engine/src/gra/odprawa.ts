@@ -56,7 +56,7 @@ export function odprawa(w: Swiat, s: StanGry) {
       const pewna = Math.abs(r.wynik) > 0.9 ? 'zdecydowanie' : Math.abs(r.wynik) > 0.4 ? 'raczej' : 'z wahaniem';
       return [{
         klucz: p.klucz, tytul: p.tytul, faza: p.faza, izba: p.izba, komisjaNazwa: p.komisjaNazwa, wazny: p.wazny, stanowiskoKlucz: p.stanowiskoKlucz, moje: p.moje, nasz: p.nasz, kto: p.kto, opis: pr?.opis ?? null,
-        rada: r.glos, pewnosc: pewna, powody: r.powody, prognoza: p.prognoza, wazymy,
+        rada: r.glos, powody: r.powody, prognoza: p.prognoza, wazymy,
         rachunek: p.komisja ? 'Komisja tylko opiniuje. Prawdziwe głosowanie przyjdzie później.' : wazymy ? `Bez nas brakuje ${prog - bez.za} głosów. To my decydujemy.` : bez.za >= prog ? 'Większość jest i bez nas.' : `Nawet z nami zabraknie głosów (${bez.za + moi} z ${prog}).`,
         zyskuja: grupy.filter((g) => g.ile > 0).slice(0, 3).map((g) => g.nazwa), traca: grupy.filter((g) => g.ile < 0).slice(0, 3).map((g) => g.nazwa), koszt: pr ? pr.kosztMld * znak : null, ostrzezenia, frakcje,
         zdanie: `${{ zdecydowanie: 'Zdecydowanie radzę', raczej: 'Radzę', 'z wahaniem': 'Skłaniam się ku temu, żeby głosować' }[pewna]} ${pewna === 'z wahaniem' ? NAZWA_GLOSU[r.glos] === 'wstrzymuje się' ? 'na wstrzymanie się' : NA_CO[r.glos] : r.glos === 'wstrzymuje' ? 'wstrzymać się od głosu' : `głosować ${NA_CO[r.glos]}`}.${r.powody[0] ? ` ${r.powody.find((y) => y.za === (r.glos === 'za'))?.tekst ?? r.powody[0].tekst}.` : ''}`,

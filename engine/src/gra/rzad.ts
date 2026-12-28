@@ -100,7 +100,7 @@ export function checKoalicji(w: Swiat, s: StanGry, id: string, sklad: readonly s
   }
   return { wynik: x, powody };
 }
-export interface PomyslNaRzad { sklad: string[]; mandaty: number; wynik: number }
+interface PomyslNaRzad { sklad: string[]; mandaty: number; wynik: number }
 /** Najlepszy skład rządu pod przywództwem partii: sprawdza wszystkie zestawy klubów. `bez` wyklucza partie. */
 export function najlepszaKoalicja(w: Swiat, s: StanGry, szef: string, o: { bez?: readonly string[]; prog?: number } = {}): PomyslNaRzad | null {
   const m = mandaty(s, 0);
@@ -383,7 +383,7 @@ export function nieufnoscMinistra(w: Swiat, s: StanGry, id: string, resort: stri
   nowyMinister(w, s, resort, o.partia);
   return { ok: true, opis: `Minister odwołany: ${g.za} głosów.` };
 }
-export function nowyMinister(w: Swiat, s: StanGry, resort: string, p: string): void {
+function nowyMinister(w: Swiat, s: StanGry, resort: string, p: string): void {
   const zajeci = new Set([s.rzad.premier, ...Object.values(s.rzad.ministrowie)]);
   const id = kandydatNaUrzad(s, s.rzad.udzial[p] ? p : szefRzadu(s), zajeci, strumien(s.ziarno, `minister/${s.tydzien}/${resort}`));
   if (id) powolajMinistra(w, s, resort, id); else delete s.rzad.ministrowie[resort];
@@ -557,7 +557,7 @@ export function odwolajMarszalka(w: Swiat, s: StanGry, id: string, kandydat: str
 // ---------- Rada Ministrów ----------
 
 const ODSTEP = 2;
-export interface MozliwyProgram { id: string; przeszkoda: string | null; przeciw: string[]; /** Ustawa już w tej kadencji przepadła i nic się od tamtej pory nie zmieniło. */ uwaga: string | null }
+interface MozliwyProgram { id: string; przeszkoda: string | null; przeciw: string[]; /** Ustawa już w tej kadencji przepadła i nic się od tamtej pory nie zmieniło. */ uwaga: string | null }
 /** Co Rada Ministrów może teraz przyjąć: rozporządzenie od razu, a ustawę jako projekt rządowy. */
 export function programyRzadu(w: Swiat, s: StanGry, wnioskodawca: string): MozliwyProgram[] {
   const ostatni = s.parlament.wnioski['rm'] ?? -99;

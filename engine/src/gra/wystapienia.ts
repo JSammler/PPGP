@@ -10,7 +10,7 @@ import { izbaPl, KONCOWE, ocenaDruku, szefRzadu } from './ustawy.ts';
 
 type Okazja = Mowa['okazja'];
 const okazjaId = (w: Swiat, id: string) => znajdz(w.t.wystapienia.okazje, id, 'wystąpienie');
-export const tonId = (w: Swiat, id: string) => znajdz(w.t.wystapienia.tony, id, 'ton');
+const tonId = (w: Swiat, id: string) => znajdz(w.t.wystapienia.tony, id, 'ton');
 const los1 = <T>(l: readonly T[], u: number): T => l[Math.min(l.length - 1, Math.floor(u * l.length))]!;
 
 /** null = można teraz wystąpić; tekst = dlaczego nie. */
@@ -104,7 +104,7 @@ function zapiszMowe(s: StanGry, m: Mowa, tytul: string, kronika: boolean): Mowa 
 
 // ---------- Exposé ----------
 
-export const EXPOSE_TEMATY = 3;
+const EXPOSE_TEMATY = 3;
 /** Program działania rządu przed głosowaniem nad zaufaniem. */
 export function wyglosExpose(w: Swiat, s: StanGry, priorytety: readonly string[], ton: string): Odpowiedz {
   const p = s.rzad.proces;

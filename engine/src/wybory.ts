@@ -13,7 +13,7 @@ export interface WynikOkregu {
   mandaty: number;
   listy: readonly GlosyListy[];
 }
-export interface WynikKomitetu {
+interface WynikKomitetu {
   id: string;
   glosy: number;
   /** Udział w głosach ważnych, 0-100. */
@@ -119,7 +119,7 @@ export function obsadzMandaty(kandydaci: readonly Kandydat[], mandaty: number, r
   return { wybrani: [...pewni, ...reszta].map((k) => k.id), nieobsadzone: 0 };
 }
 
-export interface ListaPoWyborach {
+interface ListaPoWyborach {
   id: string;
   kandydaci: readonly Kandydat[];
 }
@@ -148,7 +148,7 @@ export function radaRozwiazana(o: Pick<OrdynacjaTypu<'listy-w-okregach'>, 'rozwi
   return u !== undefined && (sklad - obsadzone) * u[1] > sklad * u[0];
 }
 
-export type WynikJednomandatowy = { wybrany: string } | { wybrany: null; powod: 'brak-kandydatow' | 'jedyny-kandydat-bez-wiekszosci' };
+type WynikJednomandatowy = { wybrany: string } | { wybrany: null; powod: 'brak-kandydatow' | 'jedyny-kandydat-bez-wiekszosci' };
 
 /** Zwykła większość. Jedyny kandydat musi dostać ponad połowę głosów ważnych, więc podaj też głosy na „nie”. */
 export function wiekszosciowo(kandydaci: readonly Kandydat[], r: Rozstrzyganie, glosyNaNie = 0, czego = 'okręg jednomandatowy'): WynikJednomandatowy {
@@ -160,7 +160,7 @@ export function wiekszosciowo(kandydaci: readonly Kandydat[], r: Rozstrzyganie, 
   return { wybrany: obsadzMandaty(kandydaci, 1, r, czego).wybrani[0]! };
 }
 
-export type WynikTury =
+type WynikTury =
   | { typ: 'wybrany'; kto: string }
   | { typ: 'druga-tura'; finalisci: [string, string]; zaDni: number }
   | { typ: 'nowe-wybory' }

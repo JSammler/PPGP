@@ -18,7 +18,7 @@ export const WYBORY = {
 } as const;
 export type Wybory = keyof typeof WYBORY;
 
-export interface WynikCiala {
+interface WynikCiala {
   dane: WyboryDoCiala;
   wynik: WynikList;
 }

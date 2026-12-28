@@ -1,6 +1,6 @@
 import type { Los } from './losowosc.ts';
 
-export type Kryterium = 'glosy' | 'okregi' | 'obwody' | 'losowanie';
+type Kryterium = 'glosy' | 'okregi' | 'obwody' | 'losowanie';
 
 /** Wpis do protokołu: kto remisował i co rozstrzygnęło. */
 export interface Remis {

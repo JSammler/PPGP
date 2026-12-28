@@ -1,5 +1,5 @@
 /** Losowość z ziarna. Każdy podsystem ma własny strumień, więc nowe losowanie w jednym nie przesuwa pozostałych. */
-export type StanLosu = readonly [number, number, number, number];
+type StanLosu = readonly [number, number, number, number];
 
 export interface Los {
   /** Liczba z przedziału [0, 1). */

@@ -13,7 +13,7 @@ export function WspolneListy() {
   return <div className="wspolne"><h3>Wspólne listy razem</h3><ul>{v.komitetySondaz.map((k) => <li key={k.nazwa}><span>{k.czlonkowie.map((id) => <Kropka key={id} kolor={v.partie.find((p) => p.id === id)?.kolor ?? '#888'} />)}{k.nazwa}</span><b>{dziesiate(k.sondaz)}%</b></li>)}</ul><p className="drobne">W dniu wyborów ich wynik podamy łącznie. Próg: {v.prog.komitet}% dla listy jednej partii, {v.prog.koalicja}% dla koalicji.</p></div>;
 }
 /** Po wyborach: o ile pomyliły się pracownie, a co zmieniło się w samym dniu głosowania. */
-export function SondazeAWynik() {
+function SondazeAWynik() {
   const { v } = uzyjGry();
   const [ktore, ustaw] = useState(0);
   const lista = [...v.sondazeAWynik].reverse();

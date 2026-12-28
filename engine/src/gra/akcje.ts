@@ -23,7 +23,7 @@ export function limitWydatkow(w: Swiat, s: StanGry): number {
 }
 
 /** Mała partia robi mniejszą kampanię: mniej spotów, mniejsza sala, kilka powiatów zamiast całego kraju. Pełną cenę płaci partia od 15% wzwyż. */
-export const skalaKosztow = (w: Swiat, s: StanGry, p: Partia): number => 0.2 + 0.8 * Math.min(1, (srednia(w, s)[p.id] ?? 0) / 0.15);
+const skalaKosztow = (w: Swiat, s: StanGry, p: Partia): number => 0.2 + 0.8 * Math.min(1, (srednia(w, s)[p.id] ?? 0) / 0.15);
 export const kosztAkcji = (w: Swiat, s: StanGry, p: Partia, a: Akcja): number => Math.ceil((a.koszt * skalaKosztow(w, s, p)) / 1000) * 1000;
 
 /** null = można; tekst = dlaczego nie. */

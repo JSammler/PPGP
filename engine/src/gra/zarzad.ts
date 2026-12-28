@@ -60,7 +60,7 @@ export function powolajDoZarzadu(s: StanGry, id: string, funkcja: string, kto: s
 
 const CO_ILE = 7;
 /** Jak głosują członkowie zarządu nad punktem obrad: każdy patrzy przez swoją funkcję i ambicję. */
-export function glosyZarzadu(s: StanGry, p: Partia, punkt: PunktZarzadu): { id: string; nazwa: string; opcja: number }[] {
+function glosyZarzadu(s: StanGry, p: Partia, punkt: PunktZarzadu): { id: string; nazwa: string; opcja: number }[] {
   return FUNKCJE_ZARZADU.flatMap((f) => {
     const x = s.osoby.find((o) => o.id === p.zarzad[f.id]);
     if (!x) return [];

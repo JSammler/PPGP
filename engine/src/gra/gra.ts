@@ -56,7 +56,7 @@ import { tydzienMow } from './wystapienia.ts';
 import { obsadzKancelarie } from './kancelaria.ts';
 
 export type Start = { rodzaj: 'istniejaca'; partia: string; lider?: Pick<Polityk, 'imie' | 'nazwisko' | 'plec'> } | { rodzaj: 'nowa'; partia: Omit<NowaPartiaDane, 'id'> };
-export const ID_NOWEJ = 'moja-partia';
+const ID_NOWEJ = 'moja-partia';
 
 export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   const { t } = w;
@@ -77,7 +77,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   const s: StanGry = {
     przeplywy: pustePrzeplywy(), rozped: {}, boomy: [], boomyMinione: [], slady: [], relacjeMediow: {}, wiadomosci: [], unia: pustaUnia(),
     samorzad: { naListy: [], doGlowy: null, dogrywki: [], koniec: '', data: null, jednostki: {}, namiestnicy: {}, szefRzadu: '', opieka: [], kandydaci: {}, bezKoalicji: [], kampania: 1, terminy: [], wyniki: null, indeks: 1, historia: {} },
-    wersja: WERSJA_STANU, ziarno, data: t.kraj.start, tydzien: 0, dzien: 0, gracz: start.rodzaj === 'istniejaca' ? start.partia : ID_NOWEJ, tytulStartu: start.rodzaj, partie,
+    wersja: WERSJA_STANU, ziarno, data: t.kraj.start, tydzien: 0, dzien: 0, gracz: start.rodzaj === 'istniejaca' ? start.partia : ID_NOWEJ, partie,
     nastroje: nastrojeStartowe(m, t.kraj.rzad, m.partie.map((p) => branza[p]!), t.kraj.listy), branza,
     spoleczenstwo: {
       problemy: Object.fromEntries(t.problemy.map((p) => [p.id, { poziom: p.start, uwaga: 0.35 * p.start, regiony: t.swiat.wojewodztwa.map(() => 0) }])), fale: [], minione: {},

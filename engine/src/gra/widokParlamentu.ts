@@ -21,7 +21,7 @@ function miejscaNaSali(w: Swiat, s: StanGry, ludzie: readonly Czlowiek[], znaki:
   return ludzie.map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, znaki: znaki(x.o.id) }))
     .sort((a, b) => strona[a.partia]! - strona[b.partia]! || (a.partia < b.partia ? -1 : a.partia > b.partia ? 1 : 0) || b.znaki.length - a.znaki.length || (a.id < b.id ? -1 : 1));
 }
-export type RodzajZnaku = 'lider' | 'premier' | 'minister' | 'marszalek' | 'wicemarszalek' | 'szef';
+type RodzajZnaku = 'lider' | 'premier' | 'minister' | 'marszalek' | 'wicemarszalek' | 'szef';
 /** Funkcje, które widać na sali. Najważniejsza na początku. */
 function znakiOsoby(s: StanGry): (id: string) => RodzajZnaku[] {
   const ministrowie = new Set(Object.values(s.rzad.ministrowie));

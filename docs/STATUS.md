@@ -9,7 +9,7 @@ Nowe w 1.5: długie kryzysy zaufania, 50 nagłych zdarzeń, budowy w miastach i 
 - **Model, źródła liczb i raport błędu: `docs/MODEL.md`**
 - **Balans i wyniki symulacji: `docs/BALANS.md`**
 - **Audyt realizmu: `docs/REALIZM.md`**
-- Pomysły na dalsze wersje: `docs/POMYSLY.md`
+- Pomysły na dalsze wersje: `docs/POMYSLY.md`, propozycja wersji 2.0: `docs/WERSJA_2.md`
 - Plan i ryzyka: `docs/PLAN.md`
 - Źródła: `docs/DATA_SOURCES.md`; jakość i pochodzenie danych: `docs/DATA_QUALITY.md`
 - Prawo, ustawy w toku: `docs/LAW.md`

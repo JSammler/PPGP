@@ -7,7 +7,7 @@ function uzyjSzerokosci(): [RefObject<HTMLDivElement | null>, number] {
   useEffect(() => { const o = new ResizeObserver(([e]) => ustaw(Math.max(280, e!.contentRect.width))); o.observe(ref.current!); return () => o.disconnect(); }, []);
   return [ref, w];
 }
-export interface Seria { id: string; nazwa: string; kolor: string; punkty: (number | null)[]; gruba?: boolean }
+interface Seria { id: string; nazwa: string; kolor: string; punkty: (number | null)[]; gruba?: boolean }
 
 /** Linie w czasie: podpisy na końcach, celownik z odczytem wszystkich serii, tabela pod wykresem. */
 export function Linie({ serie, x, wysokosc = 300, opis, prog, f = dziesiate, jednostka = '%', podpisX }: { serie: readonly Seria[]; x: readonly string[]; wysokosc?: number; opis: string; prog?: { y: number; tekst: string }; f?: (x: number) => string; jednostka?: string; podpisX: (x: string) => string }) {
@@ -46,7 +46,7 @@ export function Linie({ serie, x, wysokosc = 300, opis, prog, f = dziesiate, jed
   </div>;
 }
 
-export interface Slupek { id: string; nazwa: string; kolor: string; ile: number; tekst: string; od?: number; do?: number; dymek?: string; mocny?: boolean }
+interface Slupek { id: string; nazwa: string; kolor: string; ile: number; tekst: string; od?: number; do?: number; dymek?: string; mocny?: boolean }
 /** Poziome słupki z podpisem i wartością przy każdym; opcjonalnie przedział i linia odniesienia. */
 export function Slupki({ dane, max, linia, opis }: { dane: readonly Slupek[]; max?: number; linia?: { ile: number; tekst: string }; opis: string }) {
   const m = max ?? Math.max(1, ...dane.map((x) => Math.max(x.ile, x.do ?? 0)));

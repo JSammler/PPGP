@@ -58,7 +58,7 @@ function nowySzef(w: Swiat, s: Pick<StanGry, 'ziarno'>, klucz: string, partiaId:
 // ---------- Koalicje ----------
 
 /** Jak trudno dwóm partiom rządzić razem w terenie: poglądy i relacje kierownictw. Lokalni dogadują się z każdym. */
-export function dystans(w: Swiat, s: StanGry, a: string, b: string): number {
+function dystans(w: Swiat, s: StanGry, a: string, b: string): number {
   const z = w.t.kraj.zbiorcza;
   if (a === z || b === z) return 0.7;
   const roznica = roznicaPogladow(w, s, a, b);
@@ -70,9 +70,9 @@ export function dystans(w: Swiat, s: StanGry, a: string, b: string): number {
   const zakaz = (a === s.gracz && s.samorzad?.bezKoalicji.includes(b)) || (b === s.gracz && s.samorzad?.bezKoalicji.includes(a));
   return Math.max(0, roznica - rel / 70 + rzad + rywale) + (zakaz ? 9 : 0);
 }
-export interface Uklad { zarzad: string[]; koszt: number; glosy: number }
+interface Uklad { zarzad: string[]; koszt: number; glosy: number }
 /** Możliwe większości, od najłatwiejszej. Szef pochodzi z pierwszej partii na liście. */
-export function ukladyRady(w: Swiat, s: StanGry, sklad: Readonly<Record<string, number>>, start?: string, warianty = false): Uklad[] {
+function ukladyRady(w: Swiat, s: StanGry, sklad: Readonly<Record<string, number>>, start?: string, warianty = false): Uklad[] {
   const calosc = razem(sklad);
   const obecne = Object.keys(sklad).filter((p) => sklad[p]! > 0).sort((a, b) => sklad[b]! - sklad[a]! || (a < b ? -1 : 1));
   const odl = new Map<string, number>();
@@ -157,7 +157,7 @@ export function samorzadNaStart(w: Swiat, s: StanGry): Samorzad {
 }
 
 /** Rząd ma w każdym regionie swojego człowieka. Partie koalicji dzielą te stanowiska według siły. */
-export function obsadzNamiestnikow(w: Swiat, s: StanGry): void {
+function obsadzNamiestnikow(w: Swiat, s: StanGry): void {
   const x = s.samorzad;
   const szef = szefRzadu(s);
   if (!szef) return;
@@ -299,7 +299,7 @@ export function wplywSamorzadu(w: Swiat, s: StanGry): Map<string, Float64Array> 
   return wynik;
 }
 /** Część regionu rządzona przez partię, 0-1: region i powiaty po połowie. */
-export function wladzaWRegionie(w: Swiat, s: StanGry, p: string, woj: string): number {
+function wladzaWRegionie(w: Swiat, s: StanGry, p: string, woj: string): number {
   let [ma, wszyscy] = [0, 0];
   for (const d of w.t.samorzad.jednostki) if (d.woj === woj && d.rodzaj !== 'region') { wszyscy += d.ludnosc; if (s.samorzad.jednostki[d.id]!.szef?.partia === p) ma += d.ludnosc; }
   return 0.5 * (ma / wszyscy) + (s.samorzad.jednostki[woj]!.szef?.partia === p ? 0.5 : 0);

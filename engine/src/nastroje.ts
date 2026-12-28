@@ -3,7 +3,7 @@ import { odleglosc, policzPoparcie, pusteSkutki, dodajSkutki, udzialy, type Mode
 import { normalna, strumien } from './losowosc.ts';
 
 /** Kogo dotyczy skutek; puste pole znaczy „wszystkich”. */
-export interface Zasieg {
+interface Zasieg {
   jednostki?: readonly string[];
   komorki?: readonly string[];
   typy?: readonly string[];
@@ -17,7 +17,7 @@ export interface Wplyw {
   sila: number;
   tydzien: number;
 }
-export interface OcenyPartii {
+interface OcenyPartii {
   /** 0-100, zmiana od początku gry. */
   lider: number;
   wiarygodnosc: number;
@@ -98,7 +98,7 @@ const kluczZasiegu = (z: Zasieg): string => {
  * Skutki tej samej przyczyny, partii i zasięgu słabną w tym samym tempie, więc ich sumę można zapisać jako jeden wpis bez zmiany wyniku.
  * Bez tego zapis gry puchł o setki kilobajtów.
  */
-export function polaczWplywy(m: Model, wplywy: readonly Wplyw[], tydzien: number): Wplyw[] {
+function polaczWplywy(m: Model, wplywy: readonly Wplyw[], tydzien: number): Wplyw[] {
   const x = new Map<string, Wplyw>();
   for (const w of wplywy) {
     const klucz = `${w.przyczyna}|${w.partia}|${kluczZasiegu(w.zasieg)}`;

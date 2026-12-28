@@ -5,7 +5,7 @@ const Data = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const Dni = z.number().int();
 const Udzial = z.tuple([z.number().int().positive(), z.number().int().positive()]);
 
-export const WersjaReguly = z.strictObject({
+const WersjaReguly = z.strictObject({
   od: Data,
   /** Ostatni dzień obowiązywania; null = bezterminowo. */
   do: Data.nullable(),
@@ -66,12 +66,12 @@ const Listy = {
 };
 const PodpisyKandydata = z.strictObject({ liczba: z.number().int(), elektroniczne: z.boolean() });
 
-export const LiczbaRadnych = z.discriminatedUnion('typ', [
+const LiczbaRadnych = z.discriminatedUnion('typ', [
   z.strictObject({ typ: z.literal('stala'), liczba: z.number().int() }),
   /** Baza do progu ludności, potem przyrost na każdy rozpoczęty krok. */
   z.strictObject({ typ: z.literal('przyrost'), progi: z.array(z.tuple([z.number(), z.number().int()])).min(1), krok: z.number(), przyrost: z.number().int(), maksimum: z.number().int().optional() }),
 ]);
-export type LiczbaRadnych = z.infer<typeof LiczbaRadnych>;
+type LiczbaRadnych = z.infer<typeof LiczbaRadnych>;
 
 export const Ordynacja = z.discriminatedUnion('system', [
   z.strictObject({ system: z.literal('listy-w-okregach'), ...Wspolne, ...Listy, sklad: LiczbaRadnych, wyjatkiSkladu: z.record(z.string(), z.number().int()).default({}), okreg: z.strictObject({ minimum: z.number().int(), maksimum: z.number().int().optional() }) }),

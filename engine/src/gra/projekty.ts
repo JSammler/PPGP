@@ -10,9 +10,9 @@ import { dodajWplyw, faza, zastosuj, zmienOcene } from './skutki.ts';
 import { nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Projekt, type Sprawa, type StanGry, type Swiat } from './stan.ts';
 
 /** Wpływ w Unii, za który delegacja załatwia dotację na wskazany projekt. */
-export const KOSZT_DOTACJI = 20;
-export const MAKS_MOICH = 4;
-export const MAKS_GLOSOW = 4;
+const KOSZT_DOTACJI = 20;
+const MAKS_MOICH = 4;
+const MAKS_GLOSOW = 4;
 const PROG_DLUGU = 48;
 const wzor = (w: Swiat, p: Pick<Projekt, 'wzor'>) => znajdz(w.t.projekty, p.wzor, 'projekt');
 const stan = (s: StanGry): NonNullable<StanGry['projekty']> => (s.projekty ??= { numer: 0, lista: [] });

@@ -13,12 +13,12 @@ import { duza, szefRzadu } from './ustawy.ts';
 type Dodaj = (x: Sprawa) => void;
 type Placowka = Swiat['t']['dyplomacja']['placowki'][number];
 const RESORT = 'zagraniczne';
-export const AMBASADORZY = 'ambasadorowie';
+const AMBASADORZY = 'ambasadorowie';
 export const placowka = (w: Swiat, id: string): Placowka => znajdz(w.t.dyplomacja.placowki, id, 'placówka');
-export const resortDyplomacji = (s: StanGry): string => partiaResortu(s, RESORT);
+const resortDyplomacji = (s: StanGry): string => partiaResortu(s, RESORT);
 export const stosunki = (s: StanGry, id: string): number => s.unia.panstwa[id]?.relacje ?? s.dyplomacja.relacje[id] ?? 0;
 const opisStosunkow = (x: number): string => (x > 45 ? 'bardzo dobre' : x > 15 ? 'dobre' : x > -15 ? 'chłodne' : x > -45 ? 'złe' : 'wrogie');
-export function zmienStosunki(s: StanGry, id: string, d: number): void {
+function zmienStosunki(s: StanGry, id: string, d: number): void {
   if (s.unia.panstwa[id]) { zmienRelacje(s, id, d); return; }
   s.dyplomacja.relacje[id] = ogranicz((s.dyplomacja.relacje[id] ?? 0) + d, -100, 100);
 }
@@ -44,7 +44,7 @@ export function dyplomacjaNaStart(w: Swiat, s: StanGry): void {
   }
 }
 /** Trzy osoby do wyboru: dwie z zawodu i jedna z partii. */
-export function kandydaciNaPlacowke(w: Swiat, s: StanGry, id: string): Ambasador[] {
+function kandydaciNaPlacowke(w: Swiat, s: StanGry, id: string): Ambasador[] {
   const p = resortDyplomacji(s) || szefRzadu(s);
   return [kandydat(w, s, id, 'zawodowy', p, `${Math.floor(s.tydzien / 13)}/a`), kandydat(w, s, id, 'zawodowy', p, `${Math.floor(s.tydzien / 13)}/b`), kandydat(w, s, id, 'polityczny', p, `${Math.floor(s.tydzien / 13)}/c`)];
 }

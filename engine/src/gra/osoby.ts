@@ -48,8 +48,8 @@ export function mandaty(s: StanGry, izba: Izba): Record<string, number> {
 
 export function zacznij(o: Polityk, funkcja: string, od: string): void { if (!o.kariera.some((e) => e.funkcja === funkcja && !e.do)) o.kariera.push({ od, do: null, funkcja }); }
 export function zakoncz(o: Polityk, funkcja: string, kiedy: string): void { for (const e of o.kariera) if (e.funkcja === funkcja && !e.do) e.do = kiedy; }
-export const funkcjaMandatu = (w: Swiat, o: Polityk, izba: Izba): string => { const i = w.t.kraj.ustroj.izby[izba]; return o.plec === 'k' ? i.czlonkini : i.czlonek; };
-export function dajMandat(w: Swiat, o: Polityk, izba: Izba | null, od: string): void {
+const funkcjaMandatu = (w: Swiat, o: Polityk, izba: Izba): string => { const i = w.t.kraj.ustroj.izby[izba]; return o.plec === 'k' ? i.czlonkini : i.czlonek; };
+function dajMandat(w: Swiat, o: Polityk, izba: Izba | null, od: string): void {
   if (o.izba === izba) return;
   if (o.izba !== null) zakoncz(o, funkcjaMandatu(w, o, o.izba), od);
   o.izba = izba;
@@ -199,7 +199,7 @@ export function parytet(s: StanGry, izba: Izba, ile: number, bez: string): Map<s
   return hareNiemeyer(Object.entries(mandaty(s, izba)).filter(([p]) => p !== bez).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, glosy]) => ({ id, glosy })), ile, { los: strumien(s.ziarno, `parytet/${s.tydzien}/${izba}`), protokol: [] });
 }
 
-export interface Zyciorys { wyksztalcenie: string; etapy: { lata: string; funkcja: string; wGrze?: boolean }[]; mocne: string[]; slabe: string[]; pasja: string; ambicja: string; lojalnosc: string }
+interface Zyciorys { wyksztalcenie: string; etapy: { lata: string; funkcja: string; wGrze?: boolean }[]; mocne: string[]; slabe: string[]; pasja: string; ambicja: string; lojalnosc: string }
 /** Droga życiowa: przeszłość sprzed gry wynika z ziarna, a funkcje z gry są zapisane w stanie. */
 export function zyciorys(w: Swiat, s: StanGry, x: Czlowiek): Zyciorys {
   const z = w.t.zyciorysy;

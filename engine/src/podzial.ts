@@ -60,7 +60,7 @@ export function hareNiemeyer(listy: readonly GlosyListy[], mandaty: number, r: R
   return wynik;
 }
 
-export interface OkregLudnosci {
+interface OkregLudnosci {
   id: string;
   mieszkancy: number;
 }

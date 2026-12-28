@@ -6,7 +6,7 @@ import { ogranicz, partia, zapisz, znajdz, type Kryzys, type Sprawa, type StanGr
 import { szefRzadu } from './ustawy.ts';
 
 type Dodaj = (x: Sprawa) => void;
-export const wzorKryzysu = (w: Swiat, id: string) => znajdz(w.t.kryzysy.lista, id, 'kryzys');
+const wzorKryzysu = (w: Swiat, id: string) => znajdz(w.t.kryzysy.lista, id, 'kryzys');
 /** Średnio jeden kryzys na tyle tygodni. */
 const CO_ILE = 42;
 /** Jak premier dobiera decyzje: im bardziej kompetentny, tym częściej wybiera skuteczne zamiast wygodnych. */

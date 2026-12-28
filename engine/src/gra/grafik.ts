@@ -12,7 +12,7 @@ import { srednia } from './sondazeGry.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, wielkoscStruktur, zapisz, type BlokCzasu, type CelKwartalu, type Grafik, type Partia, type Sprawa, type StanGry, type Swiat } from './stan.ts';
 
 export const BLOKOW = 6;
-export const BLOKI: readonly { id: BlokCzasu; nazwa: string; opis: string }[] = [
+const BLOKI: readonly { id: BlokCzasu; nazwa: string; opis: string }[] = [
   { id: 'teren', nazwa: 'Trasa po kraju', opis: 'Objazdy i spotkania. Rosną struktury i rozpoznawalność.' },
   { id: 'media', nazwa: 'Studia i wywiady', opis: 'Lider częściej na antenie. Rośnie rozpęd, zwłaszcza u kogoś medialnego.' },
   { id: 'izba', nazwa: 'Izba i klub', opis: 'Posłowie widzą szefa częściej niż raz w roku. Rośnie ich lojalność.' },

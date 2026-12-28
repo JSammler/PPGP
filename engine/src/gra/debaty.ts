@@ -16,11 +16,11 @@ const RUNDY = 4;
 const MAKS_PRZYGOTOWANIE = 3;
 export const najblizszaDebata = (s: StanGry): Debata | undefined => s.debaty.filter((d) => !d.rundy && d.uczestnicy[s.gracz] && !d.uczestnicy[s.gracz]!.nieobecny).sort((a, b) => (a.data < b.data ? -1 : 1))[0];
 /** TaktykaDebaty, do której pasują cechy mówcy. */
-export function naturalnaTaktyka(o: Polityk): TaktykaDebaty {
+function naturalnaTaktyka(o: Polityk): TaktykaDebaty {
   const { kompetencje: k, charyzma: c, odpornosc: q, medialnosc: m } = o.cechy;
   return k >= Math.max(c, m) ? 'rzeczowa' : (c + q) / 2 > m + 2 ? 'ofensywna' : 'spokojna';
 }
-export function mowcaZastepczy(s: StanGry, id: string): Polityk | undefined {
+function mowcaZastepczy(s: StanGry, id: string): Polityk | undefined {
   return s.osoby.filter((o) => o.partia === id).sort((a, b) => b.cechy.charyzma + b.cechy.medialnosc + b.cechy.kompetencje - a.cechy.charyzma - a.cechy.medialnosc - a.cechy.kompetencje)[0];
 }
 

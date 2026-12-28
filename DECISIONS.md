@@ -157,3 +157,4 @@
 | 153 | 2026-12-27 | Partie, które zniknęły, są w Kronice, a nie na ekranie Partie | Prośba gracza |
 | 154 | 2026-12-27 | Wersja zapisu zostaje 11. Nowe pola są opcjonalne i zakładane w pierwszym tygodniu | Zapisy z 1.0-1.4 mają działać |
 | 155 | 2026-12-27 | „Potrzeba” przy zwykłej i bezwzględnej większości to ponad połowa liczących się głosów, a nie „przeciw + 1” | Przy 152 za i 308 przeciw gra pisała „potrzeba 309”, a wystarczy przekonać 79 osób |
+| 156 | 2026-12-28 | Nazwy używane tylko w jednym pliku nie są eksportowane. Reguły prawne bez użycia w grze (wybory uzupełniające, wycofanie finalisty, rozwiązanie rady, rejestracja kandydata) zostają | Kompilator sam wykrywa wtedy martwy kod. Reguły są sprawdzone testami i przydadzą się w 2.0 |

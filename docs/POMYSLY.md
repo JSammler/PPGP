@@ -1,6 +1,8 @@
 # Moje pomysły na dalsze wersje
 
-Lista autora kodu, nie obietnica. Kolejność w działach: od najlepszego stosunku efektu do pracy.
+Lista autora kodu, nie obietnica. Kolejność w działach: od najlepszego stosunku efektu do pracy. Większe zmiany i kolejność prac: `docs/WERSJA_2.md`.
+
+Przegląd z 28.12.2026: żaden pomysł nie jest zrobiony w całości. Częściowo są w grze 4, 15, 16 i 24.
 
 ## Media i oprawa
 1. **Debata telewizyjna jako widowisko.** Studio, zegar, riposty wybierane w kilka sekund gry i noty na żywo, w tej samej oprawie co noc wyborcza.
@@ -21,10 +23,10 @@ Lista autora kodu, nie obietnica. Kolejność w działach: od najlepszego stosun
 12. **Ustawa z autorem.** Wybór posła sprawozdawcy zmienia szanse i buduje jego nazwisko.
 13. **Skutki ustaw po latach.** Raport „co wyszło z reformy” z porównaniem do obietnic.
 14. **Kryzys konstytucyjny** o konkretny spór między prezydentem a rządem, z rolą sądów i ulicy.
-15. **Budżet jako suwaki** z natychmiastową reakcją grup i rynków.
+15. **Budżet jako suwaki** z natychmiastową reakcją grup i rynków. Dziś przy każdej dziedzinie wybiera się więcej, mniej albo bez zmian i widać prognozę głosowania.
 
 ## Ludzie i partia
-16. **Następca.** Lider wychowuje zastępcę, a po oddaniu władzy gra toczy się nowym człowiekiem.
+16. **Następca.** Lider wychowuje zastępcę, a po oddaniu władzy gra toczy się nowym człowiekiem. Przejście na nowego lidera po kongresie już działa, brakuje wychowywania następcy.
 17. **Przyjaźnie i urazy między politykami**, które przechodzą przez zmiany partii.
 18. **Sztab wyborczy z osobowościami**, które się kłócą i doradzają sprzecznie.
 

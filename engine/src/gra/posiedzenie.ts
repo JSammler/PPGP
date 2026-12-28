@@ -143,7 +143,7 @@ export function zlozBudzet(w: Swiat, s: StanGry, b: Omit<Budzet, 'przedlozony' |
   return { ok: true, opis: `Projekt ma numer ${d.id}. Najpierw zajmie się nim komisja finansów.` };
 }
 /** Rok, na który rząd powinien teraz złożyć projekt, albo null. */
-export function rokBudzetuDoZlozenia(w: Swiat, s: StanGry): number | null {
+function rokBudzetuDoZlozenia(w: Swiat, s: StanGry): number | null {
   if (faza(s) === 'po' || s.rzad.ustepuje || !szefRzadu(s)) return null;
   const rok = rokGry(s);
   if (!drukBudzetu(s, rok) && Number(s.data.slice(5, 7)) < 9) return rok;

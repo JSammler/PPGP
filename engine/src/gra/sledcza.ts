@@ -8,7 +8,7 @@ import { zmienOcene } from './skutki.ts';
 import { nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Osoba, type Polityk, type Przesluchanie, type RodzajOdpowiedzi, type Sledcza, type Sprawa, type StanGry, type Swiat } from './stan.ts';
 
 /** Ile pytań pada, zanim przewodniczący zakończy posiedzenie. */
-export const PYTAN = 5;
+const PYTAN = 5;
 const CO_ILE = 3;
 type RodzajPytania = Swiat['t']['sledcza']['pytania'][number];
 
@@ -61,7 +61,7 @@ function zapytaj(w: Swiat, s: StanGry, k: Sledcza, x: Przesluchanie, pytajacy: {
   if (odp === 'atak' && !swoj) { zmienOcene(s, pytajacy.partia, 'lider', -0.12 * z.ryzyko); s.spoleczenstwo.polaryzacja = ogranicz(s.spoleczenstwo.polaryzacja + 0.15, 0, 100); }
 }
 const czlonkowie = (s: StanGry, k: Sledcza): { o: Osoba; partia: string }[] => k.sklad.flatMap((id) => { const o = s.osoby.find((x) => x.id === id && x.izba === 0); return o ? [{ o, partia: o.partia }] : []; });
-export const moiSledczy = (s: StanGry): Osoba[] => (s.parlament.sledcza ? czlonkowie(s, s.parlament.sledcza).filter((x) => x.partia === s.gracz).map((x) => x.o) : []);
+const moiSledczy = (s: StanGry): Osoba[] => (s.parlament.sledcza ? czlonkowie(s, s.parlament.sledcza).filter((x) => x.partia === s.gracz).map((x) => x.o) : []);
 const pytajacy = (o: Osoba) => ({ nazwa: nazwaOsoby(o), partia: o.partia, cechy: o.cechy });
 /** Pytania zadaje reszta komisji. `limit`: ile wymian ma być razem. */
 function samo(w: Swiat, s: StanGry, k: Sledcza, x: Przesluchanie, limit: number, bezGracza: boolean): void {
@@ -153,7 +153,7 @@ export function widokSledczej(w: Swiat, s: StanGry) {
   const moi = moiSledczy(s);
   const { wina: _wina, ...jawne } = k;
   return {
-    ...jawne, dowody: Math.round(k.dowody), nazwaProblemu: znajdz(w.t.problemy, k.problem, 'problem').nazwa, zostalo: k.do - s.tydzien, tydzienPracy: s.tydzien - k.od, przewodniczyNazwa: osoba(s, k.przewodniczy) ? nazwaOsoby(osoba(s, k.przewodniczy)!.o) : '',
+    ...jawne, dowody: Math.round(k.dowody), nazwaProblemu: znajdz(w.t.problemy, k.problem, 'problem').nazwa, zostalo: k.do - s.tydzien,
     sklad: czlonkowie(s, k).map((y) => ({ id: y.o.id, nazwa: nazwaOsoby(y.o), partia: y.partia, szef: y.o.id === k.przewodniczy })),
     trwa: x ? { nr: x.nr, mozeszPytac: moi.length > 0 && x.rozmowa.length < PYTAN && x.rozmowa.filter((r) => r.partia === s.gracz).length < 3, mozeszBronic: x.partia === s.gracz && !x.rozmowa.length } : null,
     moi: moi.map((o) => ({ id: o.id, nazwa: nazwaOsoby(o), cechy: Object.fromEntries(t.pytania.map((p) => [p.id, Math.round(o.cechy[p.cecha])])) })),

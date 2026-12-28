@@ -123,7 +123,7 @@ export function zachowajPoparcie(w: Swiat, s: StanGry, zmien: () => void, cel?: 
     s.nastroje = { ...s.nastroje, ukryte: { ...s.nastroje.ukryte, ...Object.fromEntries(roznice.map(([p, r]) => [p, (s.nastroje.ukryte[p] ?? 0) + r])) } };
   }
 }
-export type Faza = 'przed' | 'kampania' | 'po';
+type Faza = 'przed' | 'kampania' | 'po';
 export const faza = (s: StanGry): Faza => (s.wybory.wynik ? 'po' : s.wybory.data ? 'kampania' : 'przed');
 
 export function spelniony(w: Swiat, s: StanGry, x: Warunek, kto: string): boolean {

@@ -35,7 +35,7 @@ export interface Kryzys { id: string; od: number; data: string; etap: number; te
 export interface KryzysMiniony { id: string; data: string; koniec: string; opanowanie: number; szef: string; historia: Kryzys['historia'] }
 
 export interface Ambasador { nazwa: string; plec: 'k' | 'm'; rodzaj: 'zawodowy' | 'polityczny'; partia: string | null; od: string; klasa: number; osoba?: string }
-export interface WniosekAmbasadorski { nr: number; placowka: string; kandydat: Ambasador; etap: 'premier' | 'glowa'; termin: number }
+interface WniosekAmbasadorski { nr: number; placowka: string; kandydat: Ambasador; etap: 'premier' | 'glowa'; termin: number }
 export interface Wizyta { nr: number; panstwo: string; kierunek: 'tam' | 'tu'; kto: 'szef' | 'glowa' | 'minister' | 'lider'; temat: string; termin: number; stan: 'plan' | 'odbyta' | 'odwolana'; wynik?: string; data?: string; ocena?: number }
 export interface AktPanstwa { nr: number; wzor: string; od: 'rzad' | 'glowa'; data: string; termin: number; stan: 'czeka' | 'zgoda' | 'odmowa'; odpowiedz?: string; ambasadorowie?: number[] }
 export interface Dyplomacja {

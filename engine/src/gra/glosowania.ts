@@ -105,7 +105,7 @@ export function glosOsoby(g: Glosowanie, x: Czlowiek, mandatOd: string): KodGlos
 }
 export function zapiszGlosowanie(s: StanGry, g: Glosowanie): Glosowanie { s.parlament.glosowania = [...s.parlament.glosowania, g].slice(-40); return g; }
 
-export interface KandydatIzby { id: string; nazwa: string; partia: string }
+interface KandydatIzby { id: string; nazwa: string; partia: string }
 /** Wybór osoby spośród kilku kandydatów: bez wymaganej większości odpada najsłabszy i głosuje się od nowa. Zwraca wszystkie tury. */
 export function wybierzOsobe(w: Swiat, s: StanGry, o: { izba: Izba; sprawa: string; wiekszosc: Wiekszosc; kandydaci: readonly KandydatIzby[]; /** Ocena kandydata przez klub; poniżej zera klub woli się wstrzymać. */ ocena: (klub: string, k: KandydatIzby) => number; rzad: (k: KandydatIzby) => number }): Glosowanie[] {
   const tury: Glosowanie[] = [];

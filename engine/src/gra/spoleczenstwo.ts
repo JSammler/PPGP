@@ -166,7 +166,7 @@ function zmianaOpinii(w: Swiat, s: StanGry, o: number, delta: number): void {
 }
 
 /** Zmiana wagi osi poglądów: gdy media żyją jakimś problemem, partie są oceniane głównie za to, co o nim mówią. */
-export function waznoscOsi(w: Swiat, s: StanGry): number[] {
+function waznoscOsi(w: Swiat, s: StanGry): number[] {
   const zmiana = w.t.problemy.map((p) => s.spoleczenstwo.problemy[p.id]!.uwaga - naturalnaUwaga(p.start));
   // Uwaga jest ograniczona: gdy jeden temat zyskuje, inne tracą
   const srednio = zmiana.reduce((a, b) => a + b, 0) / zmiana.length;
@@ -227,7 +227,7 @@ export function nastrojeZeStanu(w: Swiat, s: StanGry): Nastroje {
  * Wspólny nastrój do głosowania. Frekwencja bazowa pochodzi z prawdziwych wyborów, więc zwykła mobilizacja partii już w niej jest;
  * bez odjęcia jej każda kampania biłaby rekord. Reszta to polaryzacja i los całej elekcji.
  */
-export function checGlosowania(w: Swiat, s: StanGry): number {
+function checGlosowania(w: Swiat, s: StanGry): number {
   const p = w.t.parametry;
   // Kto do końca nie wie, na kogo głosować, częściej zostaje w domu
   return -p.frekwencjaBaza - 0.8 * (Object.values(s.przeplywy.wahajacy).reduce((a, b) => a + b, 0)) + p.frekwencjaPolaryzacja * (s.spoleczenstwo.polaryzacja - 60) + p.frekwencjaLos * normalna(strumien(s.ziarno, `frekwencja/${s.parlament.kadencja}`));

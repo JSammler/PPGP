@@ -24,9 +24,9 @@ export const szefRzadu = (s: StanGry): string => Object.entries(s.rzad.udzial).s
 export const izbaPl = (w: Swiat, i: Izba) => w.t.kraj.ustroj.izby[i];
 const tygodnie = (dni: number): number => Math.max(1, Math.round(dni / 7));
 const ustroj = (w: Swiat, d: Druk): ZmianaUstroju[] => d.tresc.map((t) => znajdz(w.t.ustroj, t, 'zmiana ustroju'));
-export const programDruku = (w: Swiat, d: Druk): Program => w.program(d.tresc[0]!);
+const programDruku = (w: Swiat, d: Druk): Program => w.program(d.tresc[0]!);
 /** Kierunek po złagodzeniu przesuwa się w stronę środka skali. */
-export const kierunekSkali = (k: number, skala: number): number => (skala < 1 ? 4 + (k - 4) * 0.6 : k);
+const kierunekSkali = (k: number, skala: number): number => (skala < 1 ? 4 + (k - 4) * 0.6 : k);
 
 type Czesc = Pick<Druk, 'rodzaj' | 'tresc' | 'skala' | 'kto' | 'tryb'> & Partial<Pick<Druk, 'umowy' | 'nowa' | 'id' | 'budzet' | 'wnioski'>>;
 const budzet = (w: Swiat, s: StanGry): number => budzetProgramow(w, s) - s.rzad.programy.reduce((a, p) => a + w.program(p.id).kosztMld * (p.skala ?? 1), 0);
@@ -234,7 +234,7 @@ export const obowiazuje = (w: Swiat, s: StanGry, z: ZmianaUstroju): boolean => (
   ? z.zmiany.every((x) => { const r = w.reguly(s)[x.zbior][x.regula]!; return JSON.stringify(r.at(-1)!.wartosc) === JSON.stringify(x.wartosc); })
   : s.parlament.druki.some((d) => d.etap === 'obowiazuje' && d.tresc.includes(z.id) && !s.parlament.druki.some((e) => e.etap === 'obowiazuje' && e.termin > d.termin && z.grupa !== null && e.rodzaj === 'konstytucja' && e.tresc.some((t) => t !== z.id && znajdz(w.t.ustroj, t, 'zmiana').grupa === z.grupa))));
 /** Podpisy pod projektem: własny klub i ci z pozostałych, którym się podoba. */
-export const sygnatariusze = (w: Swiat, s: StanGry, id: string, n: NowyProjekt): number => Object.entries(mandaty(s, 0)).reduce((a, [p, ile]) => {
+const sygnatariusze = (w: Swiat, s: StanGry, id: string, n: NowyProjekt): number => Object.entries(mandaty(s, 0)).reduce((a, [p, ile]) => {
   if (p === id) return a + ile;
   if (p === w.t.kraj.zbiorcza || !s.nastroje.pozycje[p]) return a;
   return a + (ocenaDruku(w, s, { rodzaj: n.rodzaj, tresc: n.tresc, skala: n.skala ?? 1, kto: id, tryb: n.tryb, ...(n.nowa ? { nowa: true } : {}) }, p).wynik > 0.9 ? ile : 0);
@@ -278,7 +278,7 @@ function czasPracy(w: Swiat, s: StanGry, d: Druk): number {
 }
 const wplyw = (w: Swiat, s: StanGry, d: Druk, id: string, tak: number, nie: number): number => { if (!s.nastroje.pozycje[id] || id === w.t.kraj.zbiorcza) return 1; const x = ocenaDruku(w, s, d, id).wynik; return x > 0.5 ? tak : x < -0.5 ? nie : 1; };
 export const partiaMarszalka = (s: StanGry, izba: Izba): string => { const id = s.parlament.marszalkowie[izba]; return s.osoby.find((o) => o.id === id)?.partia ?? s.partie.find((p) => p.lider.id === id)?.id ?? ''; };
-export const rozdzialyChronione = (w: Swiat, d: Pick<Druk, 'tresc' | 'nowa' | 'rodzaj'>): boolean => d.rodzaj === 'konstytucja' && (!!d.nowa || d.tresc.some((t) => ['I', 'II', 'XII'].includes(znajdz(w.t.ustroj, t, 'zmiana').rozdzial)));
+const rozdzialyChronione = (w: Swiat, d: Pick<Druk, 'tresc' | 'nowa' | 'rodzaj'>): boolean => d.rodzaj === 'konstytucja' && (!!d.nowa || d.tresc.some((t) => ['I', 'II', 'XII'].includes(znajdz(w.t.ustroj, t, 'zmiana').rozdzial)));
 
 /** Rozmowa z innym klubem o konkretnym druku: o poparcie albo o głos przeciw. Dla obu kierunków liczą się te same argumenty. */
 export type Sposob = 'rozmowa' | 'przysluga' | 'lagodniej';
@@ -348,7 +348,7 @@ function wyrownajTerminy(s: StanGry): void {
   }
 }
 /** Wywołania zwrotne: karta decyzji powstaje, gdy druk dochodzi do głosowania. */
-export interface Skrzynka { druk: (d: Druk) => void }
+interface Skrzynka { druk: (d: Druk) => void }
 /** Tydzień prac parlamentu: każdy druk, któremu minął termin, idzie krok dalej. */
 export function tydzienDrukow(w: Swiat, s: StanGry, o: Skrzynka): void {
   for (const d of wToku(s)) { poprawkiKlubow(w, s, d); if (d.termin <= s.tydzien) krok(w, s, d, o); }
@@ -359,7 +359,7 @@ export function tydzienDrukow(w: Swiat, s: StanGry, o: Skrzynka): void {
   s.parlament.druki = s.parlament.druki.filter((d) => !stare.includes(d) || (d.etap === 'obowiazuje' && s.tydzien - d.termin < 400) || d.rodzaj === 'konstytucja');
 }
 /** Najbliższe głosowanie nad drukiem, zanim skończy się bieżący tydzień. */
-export const GLOSOWANE = new Set<Druk['etap']>(['komisja', 'czytanie', 'druga', 'ponownie', 'weto']);
+const GLOSOWANE = new Set<Druk['etap']>(['komisja', 'czytanie', 'druga', 'ponownie', 'weto']);
 export const przedGlosowaniem = (s: StanGry): Druk[] => wToku(s).filter((d) => GLOSOWANE.has(d.etap) && d.termin <= s.tydzien + 1);
 /** Głosowanie w komisji: kto w niej zasiada i jak zapowiadają się głosy. */
 export function prognozaKomisji(w: Swiat, s: StanGry, d: Druk, izba: Izba) {
@@ -587,7 +587,7 @@ export function spelnij(w: Swiat, s: StanGry, program: string): void {
   for (const q of s.rzad.postulaty) if (q.program === program && !q.spelniony) { q.spelniony = true; s.rzad.zadowolenie[q.partia] = ogranicz((s.rzad.zadowolenie[q.partia] ?? 60) + 14, 0, 100); }
 }
 /** Uchwalona zmiana ustroju dopisuje nową wersję reguły, z której od tej chwili korzysta cały silnik. */
-export function wprowadzZmiany(w: Swiat, s: StanGry, d: Druk): void {
+function wprowadzZmiany(w: Swiat, s: StanGry, d: Druk): void {
   for (const z of ustroj(w, d)) {
     let od = s.data;
     // Istotna zmiana ordynacji tuż przed wyborami działa dopiero w następnej kadencji

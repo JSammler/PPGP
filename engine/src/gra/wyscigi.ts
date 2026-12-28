@@ -9,9 +9,9 @@ import { dodajWplyw, faza, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, zapisz, znajdz, type Partia, type Polityk, type Sprawa, type StanGry, type Swiat, type Wyscig } from './stan.ts';
 
-export const TYGODNIE_WYSCIGU = 6;
+const TYGODNIE_WYSCIGU = 6;
 /** Co tyle tygodni partia zwołuje zwykły kongres: przyjęta czteroletnia kadencja władz. */
-export const KADENCJA_WLADZ = 208;
+const KADENCJA_WLADZ = 208;
 type Dodaj = (x: Sprawa) => void;
 const ludzie = (s: StanGry, p: Partia): Polityk[] => [p.lider, ...s.osoby.filter((o) => o.partia === p.id)];
 /** Przewodniczący ma w rękach struktury i delegatów, dopóki partia jest zadowolona. */

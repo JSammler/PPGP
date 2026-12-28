@@ -43,7 +43,7 @@ function serwisy(w: Swiat, s: StanGry): void {
 }
 
 /** Co robi z redakcjami rzecznik, a co tylko lider. Briefingi, wyłączności i sprostowania są w rękach biura prasowego: gracz wybiera osobę i linię, a resztę czyta w raporcie. */
-export const LINIE_RZECZNIKA: readonly { id: LiniaRzecznika; nazwa: string; opis: string }[] = [
+const LINIE_RZECZNIKA: readonly { id: LiniaRzecznika; nazwa: string; opis: string }[] = [
   { id: 'otwarta', nazwa: 'Otwarte drzwi', opis: 'Częste briefingi i odpowiedzi na każde pytanie. Stosunki z redakcjami powoli się poprawiają.' },
   { id: 'bojowa', nazwa: 'Ostro i pierwsi', opis: 'Tematy na wyłączność i żądania sprostowań po każdym ataku. Więcej rozgłosu, więcej wrogów.' },
   { id: 'ostrozna', nazwa: 'Mało i na temat', opis: 'Rzadsze wystąpienia, prawie żadnych wpadek. Dobre, gdy partia ma kłopoty.' },
@@ -52,7 +52,7 @@ const RYTM: Record<LiniaRzecznika, { briefing: number; wylacznosc: number; spros
   otwarta: { briefing: 3, wylacznosc: 9, sprostowanie: 0.25, ryzyko: 1 }, bojowa: { briefing: 6, wylacznosc: 5, sprostowanie: 0.7, ryzyko: 1.5 }, ostrozna: { briefing: 7, wylacznosc: 12, sprostowanie: 0.12, ryzyko: 0.35 },
 };
 const ODSTEP_ROZMOWY = 2;
-export function przeszkodaRozmowy(s: StanGry): string | null {
+function przeszkodaRozmowy(s: StanGry): string | null {
   const ja = partia(s, s.gracz);
   if (ja.dni < 1) return 'Lider nie ma w tej turze czasu.';
   const zostalo = ODSTEP_ROZMOWY - (s.tydzien - (ja.ostatnio['media/rozmowa'] ?? -99));

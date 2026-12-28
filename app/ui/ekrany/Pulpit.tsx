@@ -81,7 +81,7 @@ function CoHamuje() {
     {x.hamulce.length ? <ul className="hamulce">{x.hamulce.slice(0, 3).map((h) => { const [n, rada, ekran] = HAMULEC[h.co]; return <li key={h.co}><b>{n}</b><button type="button" className="lacze" onClick={() => idz(ekran)}>{rada}</button><small> Hamuje nas {h.zysk >= 60 ? 'mocno' : h.zysk >= 25 ? 'wyraźnie' : 'trochę'}.</small></li>; })}</ul> : <p className="drobne">Nic Was nie hamuje. Teraz liczą się pomysły i szczęście.</p>}
   </Karta>;
 }
-export function DlaczegoZmiana() {
+function DlaczegoZmiana() {
   const { v } = uzyjGry();
   const x = v.moja.wyjasnienie.filter((y) => y.przyczyna !== 'ukryte' && Math.abs(y.punkty) >= 0.01).slice(0, 7);
   return <Karta tytul="Co ruszyło Twoim poparciem" dodatek={<Info>Szacunek analityków dla ostatniej tury, w punktach procentowych. Pokazuje, skąd wzięła się zmiana, a nie ile dokładnie masz wyborców: tego nie wie nikt.</Info>}>

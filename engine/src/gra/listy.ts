@@ -12,7 +12,7 @@ import { grajace, ogranicz, partia, zapisz, type Arena, type Porozumienie, type 
 import { terminKampanii } from './kampania.ts';
 
 export const ARENY: readonly Arena[] = ['parlament', 'samorzad', 'unia'];
-export const MAKS_CZLONKOW = 4;
+const MAKS_CZLONKOW = 4;
 export const dataAreny = (s: StanGry, a: Arena): string | null => (a === 'parlament' ? s.wybory.data : a === 'samorzad' ? s.samorzad.data : s.unia.dataWyborow);
 const doWyborow = (s: StanGry, a: Arena): number => { const d = dataAreny(s, a); return d ? Math.round((Date.parse(d) - Date.parse(s.data)) / 86_400_000) : 999; };
 /** Ile dni zostało na zgłoszenie wspólnej listy; 999, gdy wyborów jeszcze nie zarządzono. */

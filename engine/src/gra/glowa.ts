@@ -37,7 +37,7 @@ export function zgloszeni(_w: Swiat, s: StanGry): Kandydatura[] {
 }
 
 /** Jak dobrze sam kandydat pociąga wyborców, niezależnie od partii. */
-export const silaKandydata = (s: StanGry, x: Kandydatura): number => (x.o.cechy.charyzma + x.o.cechy.medialnosc - 116) / 75 + (x.id === s.glowa.id ? 0.35 : 0);
+const silaKandydata = (s: StanGry, x: Kandydatura): number => (x.o.cechy.charyzma + x.o.cechy.medialnosc - 116) / 75 + (x.id === s.glowa.id ? 0.35 : 0);
 function silaPieniedzy(s: StanGry, p: string): number {
   if (p === s.gracz) return POZIOMY_GLOWY[s.glowa.wybory!.poziom]!.sila;
   const kasa = partia(s, p).kasa;

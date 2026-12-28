@@ -31,7 +31,7 @@ function noweZadanie(w: Swiat, s: StanGry, d: Dane): string | null {
   }).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1))[0];
   return x && x[0] > 1.2 ? x[1] : null;
 }
-export const zmienStosunek = (o: OrganizacjaGry, p: string, d: number): void => { o.wobec[p] = ogranicz((o.wobec[p] ?? 0) + d, -100, 100); };
+const zmienStosunek = (o: OrganizacjaGry, p: string, d: number): void => { o.wobec[p] = ogranicz((o.wobec[p] ?? 0) + d, -100, 100); };
 
 export function tydzienOrganizacji(w: Swiat, s: StanGry, dodaj: Dodaj): void {
   const szef = szefRzadu(s);

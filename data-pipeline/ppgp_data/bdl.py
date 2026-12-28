@@ -45,13 +45,3 @@ def pobierz(sciezka, **q):
     KAT.mkdir(parents=True, exist_ok=True)
     plik.write_text(json.dumps(d, ensure_ascii=False))
     return d
-
-
-def wszystkie(sciezka, **q):
-    out, strona = [], 0
-    while True:
-        d = pobierz(sciezka, page=strona, **q)
-        out += d["results"]
-        strona += 1
-        if strona * 100 >= d["totalRecords"]:
-            return out

@@ -27,7 +27,7 @@ export function bladPracowni(w: Swiat, s: Pick<StanGry, 'ziarno'>, id: string): 
   return Math.max(-g, Math.min(g, normalna(strumien(s.ziarno, `sondaze/branza/start/${id}`)))) * naLogarytm(start === undefined ? w.t.model.bledy.kraj : bladSondazyZnanych, start ?? 0.03);
 }
 /** Im bliżej głosowania, tym więcej osób wie, na kogo zagłosuje, więc wspólny błąd pracowni maleje. */
-export const zbieznosc = (w: Swiat, s: StanGry): number => {
+const zbieznosc = (w: Swiat, s: StanGry): number => {
   if (!s.wybory.data || s.wybory.wynik) return 1;
   const tygodni = (Date.parse(s.wybory.data) - Date.parse(s.data)) / 604_800_000;
   return 1 - w.t.parametry.sondazeZbieznosc * Math.max(0, 1 - tygodni / 8);

@@ -47,7 +47,7 @@ interface Postac { id: string; nazwa: string; partia: string; rola: string; lite
 /** Stała kolejność zapalania się głosów: każdy naciska przycisk w swoim tempie. */
 export const tempo = (id: string): number => { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return ((h >>> 0) % 997) / 997; };
 
-export interface DaneSali { ludzie: readonly Miejsce[]; nazwa: string; /** Prezydium, rząd i galeria; komisja obraduje bez nich. */ izba: 0 | 1 | null; glosy: Record<string, string> | null; kandydaci?: readonly { nazwa: string; partia: string }[] | undefined; /** Jaka część głosów już się zapaliła, 0-1. */ ujawnione?: number; mowca?: { nazwa: string; partia: string } | null }
+interface DaneSali { ludzie: readonly Miejsce[]; nazwa: string; /** Prezydium, rząd i galeria; komisja obraduje bez nich. */ izba: 0 | 1 | null; glosy: Record<string, string> | null; kandydaci?: readonly { nazwa: string; partia: string }[] | undefined; /** Jaka część głosów już się zapaliła, 0-1. */ ujawnione?: number; mowca?: { nazwa: string; partia: string } | null }
 /**
  * Sala od strony ław poselskich: u góry galeria z głową państwa, pod nią prezydium z marszałkiem, niżej mównica,
  * a po jej lewej stronie ławy rządowe (tylko w pierwszej izbie). Kto siedzi w prezydium albo w rządzie, nie zajmuje już fotela w ławach.

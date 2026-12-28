@@ -23,7 +23,7 @@ const STYLE: Record<string, Record<string, number>> = {
 };
 
 /** Plan zmienia skłonności: mnożnik 0 wyłącza działanie, brak wpisu zostawia zwykłą chęć. */
-export interface Zlecenie { mnozniki: Readonly<Record<string, number>>; budzet: number | null; lider: boolean; /** Która część tygodnia: w kampanii codziennej sztab pracuje partiami. */ czesc?: number }
+interface Zlecenie { mnozniki: Readonly<Record<string, number>>; budzet: number | null; lider: boolean; /** Która część tygodnia: w kampanii codziennej sztab pracuje partiami. */ czesc?: number }
 export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: Zlecenie): WpisRaportu[] {
   const wpisy: WpisRaportu[] = [];
   const los = strumien(s.ziarno, `komputer/${s.tydzien}/${p.id}${zlecenie?.czesc ? `/${s.dzien}` : ''}`);

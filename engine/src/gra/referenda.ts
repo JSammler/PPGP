@@ -10,11 +10,11 @@ import { dodajWplyw, zastosuj, zmienOcene, zmienOpinie, faza } from './skutki.ts
 import { grajace, ogranicz, partia, wielkoscStruktur, zapisz, znajdz, type Referendum, type StanGry, type Swiat, type Wiekszosc, type ZdanieReferendum } from './stan.ts';
 import { izbaPl, NEUTRALNE, przeszkodaProjektu, szefRzadu, wniesProjekt, zdanieRzadu } from './ustawy.ts';
 
-export const KAMPANIA_REFERENDUM = [{ nazwa: 'Bez kampanii', zl: 0, sila: 0 }, { nazwa: 'Skromna', zl: 60_000, sila: 0.35 }, { nazwa: 'Zwykła', zl: 180_000, sila: 0.7 }, { nazwa: 'Duża', zl: 450_000, sila: 1.15 }] as const;
+const KAMPANIA_REFERENDUM = [{ nazwa: 'Bez kampanii', zl: 0, sila: 0 }, { nazwa: 'Skromna', zl: 60_000, sila: 0.35 }, { nazwa: 'Zwykła', zl: 180_000, sila: 0.7 }, { nazwa: 'Duża', zl: 450_000, sila: 1.15 }] as const;
 const PRZERWA = 40;
 const pytanie = (w: Swiat, id: string) => znajdz(w.t.referenda, id, 'pytanie');
 /** Czy partii bliżej do odpowiedzi „tak”: dodatnie tak, ujemne nie. */
-export function wobecPytania(w: Swiat, s: StanGry, id: string, q: string): number {
+function wobecPytania(w: Swiat, s: StanGry, id: string, q: string): number {
   const p = pytanie(w, q);
   const poz = pozycjaPartii(w, s, id, p.os);
   return ogranicz(1.15 - 0.62 * Math.abs(poz - p.kierunek), -1.6, 1.2) + (p.program && partia(s, id).obietnice.some((x) => x.program === p.program) ? 0.8 : 0);
@@ -29,7 +29,7 @@ const klubWobec = (w: Swiat, s: StanGry, q: string, kto: string) => (p: string):
   return { glos: glosZWyniku(x), wynik: x, powody: [{ tekst: x > 0 ? 'Wynik byłby po naszej myśli' : 'To pytanie służy innym', sila: x }] };
 };
 const wniosek = (w: Swiat, s: StanGry, q: string, kto: string, izba: 0 | 1) => { const klub = klubWobec(w, s, q, kto); return { izba, wiekszosc: w.ustroj<Wiekszosc>(s, 'glosowania.referendumKraju'), klub, rzad: szefRzadu(s) ? zdanieRzadu(s, klub) : NEUTRALNE, wazne: true }; };
-export const prognozaWniosku = (w: Swiat, s: StanGry, q: string, kto: string, izba: 0 | 1) => prognozaGlosowania(w, s, wniosek(w, s, q, kto, izba));
+const prognozaWniosku = (w: Swiat, s: StanGry, q: string, kto: string, izba: 0 | 1) => prognozaGlosowania(w, s, wniosek(w, s, q, kto, izba));
 
 export function przeszkodaReferendum(w: Swiat, s: StanGry, kto: string, q: string, droga: Referendum['droga']): string | null {
   const r = s.referenda;
