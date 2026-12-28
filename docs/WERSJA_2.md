@@ -1,6 +1,15 @@
 # Wersja 2.0: propozycja
 
-Stan na 28.12.2026, po wersji 1.5.1. To propozycja do decyzji, a nie zatwierdzony plan.
+Stan na 28.12.2026, po wersji 1.5.1.
+
+## Decyzja gracza
+| Zmiana | Decyzja |
+|---|---|
+| 1. Fabuły, 2. Ludzie, którzy pamiętają, 7. Epoki | wchodzą w całości |
+| 3. Kariera, 4. Kraj na żywo | na próbę albo jako osobny tryb; zwykła gra i obecne menu zostają |
+| 5. Kampania jako osobna gra, 6. Rozwidlenia historii | nie wchodzą |
+
+Opisy niżej to pierwotna propozycja.
 
 ## Diagnoza
 Gra ma już szerokość. Brakuje jej **pamięci i bohaterów**.
@@ -63,10 +72,10 @@ Silnik traktuje partie prawie tak samo, więc rywalem mógłby być drugi człow
 | Wersja | Zawartość | Co gracz zauważy |
 |---|---|---|
 | 1.6 | Silnik fabuł, 6 pierwszych wątków, jedna skrzynka | Decyzje wracają |
-| 1.7 | Relacje, tajemnice, rywale z planem, sala narad | Ludzie zamiast liczb |
-| 1.8 | Żywa mapa, siedem miejsc zamiast 19 pozycji menu, dźwięk | Gra wygląda inaczej |
-| 1.9 | Kampania dzień po dniu i debata na żywo | Wielki finał kadencji |
-| 2.0 | Kariera, epoki, scenariusze, rozwidlenia, 20 wątków | Każda gra to inna biografia |
+| 1.7 | Relacje, tajemnice, rywale z planem | Ludzie zamiast liczb |
+| 1.8 | Epoki i wielkie wstrząsy | Zasady potrafią się zmienić |
+| 1.9 | Na próbę: kariera i kraj na żywo, włączane osobno | Nowe tryby do oceny |
+| 2.0 | 20 wątków, poprawki po próbach | Każda gra to inna historia |
 
 Każda wersja jest grywalna i daje się ocenić przed następną.
 
