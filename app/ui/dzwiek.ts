@@ -1,6 +1,6 @@
 /** Dźwięki syntezowane w przeglądarce: bez plików i z wyłącznikiem w ustawieniach. */
 let ctx: AudioContext | null = null;
-export type Dzwiek = 'dzingiel' | 'laska' | 'gwar' | 'oklaski' | 'papier' | 'sukces' | 'alarm';
+type Dzwiek = 'dzingiel' | 'laska' | 'gwar' | 'oklaski' | 'papier' | 'sukces' | 'alarm';
 const wlaczony = (): boolean => document.documentElement.dataset['dzwiek'] === 'true';
 function ton(a: AudioContext, f: number, od: number, ile: number, sila = 0.12, typ: OscillatorType = 'triangle'): void {
   const [o, g] = [a.createOscillator(), a.createGain()];

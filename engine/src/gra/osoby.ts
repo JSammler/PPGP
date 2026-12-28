@@ -4,7 +4,7 @@ import { hareNiemeyer } from '../podzial.ts';
 import { normalna, strumien, type Los } from '../losowosc.ts';
 import { srednia } from './sondazeGry.ts';
 import { wplywZarzadu } from './zarzad.ts';
-import { CECHY, grajace, nazwaOsoby, ogranicz, partia, zapisz, type Cecha, type Etap, type Izba, type Osoba, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
+import { CECHY, grajace, nazwaOsoby, ogranicz, partia, zapisz, type Cecha, type Etap, type Izba, type Osoba, type Polityk, type StanGry, type Swiat } from './stan.ts';
 
 const wybierz = <T>(l: readonly T[], los: Los): T => l[los.calkowita(l.length)]!;
 const pelne = (p: Pick<Polityk, 'imie' | 'nazwisko'>): string => `${p.imie} ${p.nazwisko}`;
@@ -244,4 +244,3 @@ export function zyciorys(w: Swiat, s: StanGry, x: Czlowiek): Zyciorys {
     ambicja: poziom(o.ambicja, z.ambicja), lojalnosc: poziom(o.lojalnosc, z.lojalnosc),
   };
 }
-export type { Partia };

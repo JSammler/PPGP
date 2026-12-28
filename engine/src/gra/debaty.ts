@@ -7,7 +7,7 @@ import { dniDoWyborow, dodajWplyw, faza, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
 import { grajace, nazwaOsoby, ogranicz, partia, zapisz, type Debata, type Polityk, type Sprawa, type StanGry, type Swiat, type TaktykaDebaty } from './stan.ts';
 
-export const TAKTYKI: readonly { id: TaktykaDebaty; nazwa: string; opis: string }[] = [
+const TAKTYKI: readonly { id: TaktykaDebaty; nazwa: string; opis: string }[] = [
   { id: 'rzeczowa', nazwa: 'Fakty i liczby', opis: 'Wygrywa się kompetencjami. Bez nich brzmi jak wykład.' },
   { id: 'ofensywna', nazwa: 'Atakować rywali', opis: 'Duże zwycięstwo albo duża wpadka. Liczą się charyzma i odporność.' },
   { id: 'spokojna', nazwa: 'Spokój i uśmiech', opis: 'Małe ryzyko, mały zysk. Dobre dla faworyta.' },

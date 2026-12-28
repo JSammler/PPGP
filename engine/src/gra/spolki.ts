@@ -13,7 +13,7 @@ export const nadzorSpolek = (s: StanGry): string => partiaResortu(s, RESORT) || 
 const typ = (w: Swiat, id: RodzajZarzadu) => znajdz(w.t.spolki.typy, id, 'sposób');
 /** Partie komputera wybierają różnie: im lepiej zorganizowany lider, tym rzadziej rozdaje posady. */
 const politykaKomputera = (s: StanGry, p: string): RodzajZarzadu => { const u = strumien(s.ziarno, `spolki/${p}/${s.rzad.od}`).ulamek() + (partia(s, p).lider.cechy.kompetencje - 55) / 90; return u < 0.45 ? 'swoi' : u < 0.8 ? 'konkurs' : 'fachowcy'; };
-export const politykaSpolek = (s: StanGry): RodzajZarzadu => { const p = nadzorSpolek(s); return p === s.gracz ? s.spolki.polityka : p ? politykaKomputera(s, p) : 'fachowcy'; };
+const politykaSpolek = (s: StanGry): RodzajZarzadu => { const p = nadzorSpolek(s); return p === s.gracz ? s.spolki.polityka : p ? politykaKomputera(s, p) : 'fachowcy'; };
 
 function nowyZarzad(w: Swiat, s: StanGry, id: string, rodzaj: RodzajZarzadu, p: string, start = false): SpolkaGry {
   const t = typ(w, rodzaj);

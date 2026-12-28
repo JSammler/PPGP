@@ -17,7 +17,7 @@ export const TrescCharakterow = z.strictObject({
   plany: z.array(z.strictObject({ id: T, nazwa: T, opis: T, slad: T, tygodni: N, celem: z.boolean(), style: z.array(T), udany: T, nieudany: T, skutki: Skutki, kara: Skutki })).min(4),
 });
 /** Kogo wątek szuka w grze. `postac` to człowiek spoza polityki, wymyślony na potrzeby wątku. */
-export const KtoWWatku = z.enum(['zastepca', 'sztab', 'rzecznik', 'skarbnik', 'posel', 'lojalny', 'ambitny', 'mlody', 'doswiadczony', 'burmistrz', 'rywal', 'maly', 'obcy', 'premier', 'glowa', 'postac']);
+const KtoWWatku = z.enum(['zastepca', 'sztab', 'rzecznik', 'skarbnik', 'posel', 'lojalny', 'ambitny', 'mlody', 'doswiadczony', 'burmistrz', 'rywal', 'maly', 'obcy', 'premier', 'glowa', 'postac']);
 /** Co staje się z człowiekiem po decyzji. */
 const Ludzie = z.array(z.strictObject({ rola: T, relacja: N.optional(), lojalnosc: N.optional(), ambicja: N.optional(), slawa: N.optional(), los: z.enum(['odchodzi', 'znika', 'dolacza', 'awans']).optional(), wspomnienie: T.optional(), /** Zmiana stosunku do innej osoby z wątku. */ do: T.optional(), miedzy: N.optional() }));
 const OpcjaWatku = z.strictObject({

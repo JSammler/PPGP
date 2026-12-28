@@ -9,7 +9,7 @@ import { srednia } from './sondazeGry.ts';
 import { grajace, ogranicz, partia, zapisz, type StanGry, type Swiat } from './stan.ts';
 import type { KanalGry, StrategiaGry } from './stanOpowiesci.ts';
 
-export const strategiaGry = (s: StanGry): StrategiaGry => (s.strategia ??= { bastion: null, celownik: null, szyldy: [] });
+const strategiaGry = (s: StanGry): StrategiaGry => (s.strategia ??= { bastion: null, celownik: null, szyldy: [] });
 const skalaKosztu = (w: Swiat, s: StanGry): number => ogranicz(0.12 + 3.4 * (srednia(w, s)[s.gracz] ?? 0), 0.12, 1.3);
 const tys = (x: number): number => Math.round(x / 1000) * 1000;
 
@@ -97,7 +97,7 @@ export function rozwiazKolo(s: StanGry, powod = 'Wspólne koło się rozpada.'):
   return { ok: true, opis: `Od dziś osobno. ${q.skrot} nie kryje żalu.` };
 }
 // ---------- Własny kanał ----------
-export const TONY_KANALU: readonly { id: string; nazwa: string; opis: string; zasieg: number; ryzyko: number }[] = [
+const TONY_KANALU: readonly { id: string; nazwa: string; opis: string; zasieg: number; ryzyko: number }[] = [
   { id: 'kulisy', nazwa: 'Kulisy', opis: 'Kamera w biurze, w pociągu, na kawie. Ludzie poznają ludzi.', zasieg: 1, ryzyko: 0.5 },
   { id: 'riposty', nazwa: 'Riposty', opis: 'Szybko, ostro, na każdy temat. Największe zasięgi i najwięcej wpadek.', zasieg: 1.5, ryzyko: 1.8 },
   { id: 'poradnik', nazwa: 'Poradnik', opis: 'Jak złożyć wniosek, gdzie jest lekarz, co się zmienia w prawie. Nudne i lubiane.', zasieg: 0.75, ryzyko: 0.15 },

@@ -12,7 +12,7 @@ import { drukId, komisjaDruku, KONCOWE, krokDruku, naPosiedzenie, partiaMarszalk
 import { dodajSlawe, zapamietajOsobie } from './wiezi.ts';
 
 const MAKS_WPLYWOW = 8;
-export const RUCHY_KOMISJI: readonly { id: string; nazwa: string; opis: string; koszt: number; szef: boolean }[] = [
+const RUCHY_KOMISJI: readonly { id: string; nazwa: string; opis: string; koszt: number; szef: boolean }[] = [
   { id: 'pierwszy', nazwa: 'Pierwszy punkt obrad', opis: 'Projekt wchodzi na najbliższe posiedzenie komisji. O pięć tygodni szybciej.', koszt: 2, szef: true },
   { id: 'przerwa', nazwa: 'Przerwa bez terminu', opis: 'Projekt czeka dziewięć tygodni dłużej. Wnioskodawcy powiedzą o zamrażarce.', koszt: 3, szef: true },
   { id: 'ekspertyza', nazwa: 'Zamówić ekspertyzę', opis: 'Trzy tygodnie dłużej. Dobry projekt zyska, zły straci.', koszt: 1, szef: false },
@@ -27,7 +27,7 @@ const wplywyTygodnia = (w: Swiat, s: StanGry): number => {
   return 0.35 + 0.9 * (m / wszystkie) + 0.05 * Math.min(8, komisji) + (partiaMarszalka(s, 0) === s.gracz ? 0.25 : 0);
 };
 const ukladaPorzadek = (w: Swiat, s: StanGry, d: Druk): boolean => partiaMarszalka(s, 0) === s.gracz || s.parlament.komisje[komisjaDruku(w, d)] === s.gracz;
-export function przeszkodaRuchu(w: Swiat, s: StanGry, d: Druk, id: string): string | null {
+function przeszkodaRuchu(w: Swiat, s: StanGry, d: Druk, id: string): string | null {
   const r = znajdz(RUCHY_KOMISJI, id, 'ruch');
   if (d.etap !== 'komisja') return 'Projekt nie jest już w komisji.';
   if (d.rodzaj === 'konstytucja') return 'Terminy przy zmianie konstytucji wyznacza sama konstytucja.';

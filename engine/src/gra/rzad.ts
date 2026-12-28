@@ -1,7 +1,6 @@
 /** Rząd: umowa koalicyjna, trzy kroki powołania, wota zaufania i nieufności, ministrowie i decyzje Rady Ministrów. */
 import { exposeDomyslne } from './wystapienia.ts';
 import { marszalekZUmowy, sprawdzUmowe } from './koalicja.ts';
-import { dodajMiesiace } from '../kalendarz.ts';
 import { strumien } from '../losowosc.ts';
 import type { Odpowiedz } from './akcje.ts';
 import { glosuj, prognozaGlosowania, wybierzOsobe, wynikTekst, zapiszGlosowanie, type DoGlosowania, type Stanowisko } from './glosowania.ts';
@@ -301,7 +300,7 @@ export function skrocKadencje(_w: Swiat, s: StanGry, powod: string): void {
   s.wybory.przedterminowe = true;
   zapisz(s, 'wybory', powod, undefined, true);
 }
-export function dymisja(w: Swiat, s: StanGry, powod: string): void {
+function dymisja(w: Swiat, s: StanGry, powod: string): void {
   const szef = szefRzadu(s);
   if (s.wybory.data || s.rzad.proces) { s.rzad.ustepuje = true; return; }
   zmienOcene(s, szef, 'lider', -3);
@@ -635,5 +634,3 @@ export function tydzienRzadu(w: Swiat, s: StanGry): void {
     else if (szef !== s.gracz && los.ulamek() < 0.2) dymisja(w, s, 'Rząd bez większości podaje się do dymisji.');
   }
 }
-/** Data końca kadencji liczona od pierwszego posiedzenia. */
-export const koniecKadencji = (od: string, lat: number): string => dodajMiesiace(od, 12 * lat);

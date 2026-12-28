@@ -5,7 +5,7 @@ import { bladPracowni, srednia } from './sondazeGry.ts';
 import { liczbaRegulyPartii } from './akcje.ts';
 import { dniDoWyborow, faza, zastosuj } from './skutki.ts';
 import { strumien, type Los } from '../losowosc.ts';
-import { CECHY, grajace, nazwaOsoby, ogranicz, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type DaneLidera, type Polityk, type StanGry, type Swiat } from './stan.ts';
+import { CECHY, nazwaOsoby, ogranicz, wielkoscStruktur, zapisz, znajdz, type Cecha, type Partia, type DaneLidera, type Polityk, type StanGry, type Swiat } from './stan.ts';
 import { roznicaPogladow } from './spoleczenstwo.ts';
 import { FUNKCJE_ZARZADU, obsadzZarzad, wplywZarzadu } from './zarzad.ts';
 
@@ -232,4 +232,3 @@ export function skrotNazwy(nazwa: string, partie: readonly Partia[]): string {
   while (partie.some((p) => p.skrot === x)) x += '2';
   return x;
 }
-export const przeciwnicy = (w: Swiat, s: StanGry, id: string): Partia[] => grajace(w, s).filter((p) => p.id !== id);

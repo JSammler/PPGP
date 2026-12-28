@@ -7,7 +7,7 @@ import { faza, zmienOcene } from './skutki.ts';
 import { nazwaOsoby, ogranicz, partia, type StanGry, type Swiat } from './stan.ts';
 import { dodajSlawe, ludzieGry, stosunek, zapamietajOsobie, zmienWiez } from './wiezi.ts';
 
-export const ZADANIA_NASTEPCY: readonly { id: string; nazwa: string; opis: string; cecha: Cecha }[] = [
+const ZADANIA_NASTEPCY: readonly { id: string; nazwa: string; opis: string; cecha: Cecha }[] = [
   { id: 'teren', nazwa: 'Objazd kół', opis: 'Poznaje ludzi i uczy się mówić bez kartki.', cecha: 'charyzma' },
   { id: 'media', nazwa: 'Programy na żywo', opis: 'Nazwisko staje się znane, a kamera przestaje straszyć.', cecha: 'medialnosc' },
   { id: 'program', nazwa: 'Praca nad programem', opis: 'Budżet, ustawy, rozmowy z ekspertami.', cecha: 'kompetencje' },

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Karta, Kropka, uzyjGry, uzyjPartii } from '../czesci.tsx';
 import { dataKrotka, dziesiate, ile, TYGODNIE, zeZnakiem } from '../format.ts';
 
-export const bezRuchu = (): boolean => document.documentElement.dataset['ruch'] === 'false' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bezRuchu = (): boolean => document.documentElement.dataset['ruch'] === 'false' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Liczba przechodzi płynnie od poprzedniej wartości do nowej. Czytnik ekranu dostaje od razu wynik. */
 export function Licznik({ ile: cel, pisz }: { ile: number; pisz: (x: number) => string }) {
   const [x, ustaw] = useState(cel);

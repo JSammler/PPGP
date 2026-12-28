@@ -5,7 +5,7 @@ import { wolaj } from '../klient.ts';
 import { Kropka, Okno } from '../czesci.tsx';
 import { dataDluga } from '../format.ts';
 
-export interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean; /** Które głosowania otwierają salę obrad. */ transmisje: 'wszystkie' | 'wazne' | 'nigdy'; /** Jak ogłaszany jest exit poll. */ noc: 'sztaby' | 'slupki' | 'bez'; dzwiek: boolean }
+interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean; /** Które głosowania otwierają salę obrad. */ transmisje: 'wszystkie' | 'wazne' | 'nigdy'; /** Jak ogłaszany jest exit poll. */ noc: 'sztaby' | 'slupki' | 'bez'; dzwiek: boolean }
 const DOMYSLNE: Ustawienia = { motyw: 'auto', kontrast: false, tekst: 100, ruch: true, transmisje: 'wazne', noc: 'sztaby', dzwiek: true };
 export const KontekstUstawien = createContext<ReturnType<typeof uzyjUstawien>>([DOMYSLNE, () => {}]);
 export const uzyjWspolnych = (): ReturnType<typeof uzyjUstawien> => useContext(KontekstUstawien);

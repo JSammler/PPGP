@@ -11,7 +11,7 @@ const wstaw = (w: Swiat, s: StanGry, t: string, a: string, b: string): string =>
   const problem = [...w.t.problemy].sort((x, y) => s.spoleczenstwo.problemy[y.id]!.uwaga - s.spoleczenstwo.problemy[x.id]!.uwaga)[strumien(s.ziarno, `temat/${s.tydzien}/${a}/${b}`).calkowita(4)]!;
   return t.replaceAll('{a}', partia(s, a).nazwa).replaceAll('{b}', partia(s, b).nazwa).replaceAll('{liderA}', nazwaOsoby(partia(s, a).lider)).replaceAll('{liderB}', nazwaOsoby(partia(s, b).lider)).replaceAll('{problem}', problem.nazwa.toLocaleLowerCase('pl'));
 };
-export function pasuje(w: Swiat, s: StanGry, d: Interakcja, a: string, b: string): boolean {
+function pasuje(w: Swiat, s: StanGry, d: Interakcja, a: string, b: string): boolean {
   const r = partia(s, a).relacje[b] ?? 0;
   const q = roznicaPogladow(w, s, a, b);
   const razem = !!s.rzad.udzial[a] && !!s.rzad.udzial[b];

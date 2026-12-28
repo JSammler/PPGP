@@ -21,7 +21,7 @@ import { zapiszWynik } from './wyniki.ts';
 import { wolaPrawybory } from './wyscigi.ts';
 import { doSeniorow } from './seniorzy.ts';
 
-export interface Kandydatura { p: string; id: string; o: Polityk }
+interface Kandydatura { p: string; id: string; o: Polityk }
 export const DNI_ZGLOSZEN = 44;
 const DNI_DO_DRUGIEJ = 14;
 const ordynacjaGlowy = (w: Swiat, s: StanGry) => ordynacjaTypu(w.reguly(s).wybory, w.t.kraj.ustroj.wyboryGlowy, s.data, 'dwie-tury');

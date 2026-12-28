@@ -14,9 +14,9 @@ type Dodaj = (x: Sprawa) => void;
 type Placowka = Swiat['t']['dyplomacja']['placowki'][number];
 const RESORT = 'zagraniczne';
 const AMBASADORZY = 'ambasadorowie';
-export const placowka = (w: Swiat, id: string): Placowka => znajdz(w.t.dyplomacja.placowki, id, 'placówka');
+const placowka = (w: Swiat, id: string): Placowka => znajdz(w.t.dyplomacja.placowki, id, 'placówka');
 const resortDyplomacji = (s: StanGry): string => partiaResortu(s, RESORT);
-export const stosunki = (s: StanGry, id: string): number => s.unia.panstwa[id]?.relacje ?? s.dyplomacja.relacje[id] ?? 0;
+const stosunki = (s: StanGry, id: string): number => s.unia.panstwa[id]?.relacje ?? s.dyplomacja.relacje[id] ?? 0;
 const opisStosunkow = (x: number): string => (x > 45 ? 'bardzo dobre' : x > 15 ? 'dobre' : x > -15 ? 'chłodne' : x > -45 ? 'złe' : 'wrogie');
 function zmienStosunki(s: StanGry, id: string, d: number): void {
   if (s.unia.panstwa[id]) { zmienRelacje(s, id, d); return; }

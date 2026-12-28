@@ -12,7 +12,7 @@ import type { Slowo } from './stanOpowiesci.ts';
 type Dodaj = (x: Sprawa) => void;
 const MAKS = 60;
 const slowa = (s: StanGry): Slowo[] => (s.slowa ??= []);
-export function powiedz(s: StanGry, x: Pick<Slowo, 'gdzie' | 'tekst' | 'rodzaj' | 'czego' | 'znak'>): void {
+function powiedz(s: StanGry, x: Pick<Slowo, 'gdzie' | 'tekst' | 'rodzaj' | 'czego' | 'znak'>): void {
   const l = slowa(s);
   if (l.some((y) => y.rodzaj === x.rodzaj && y.czego === x.czego && y.znak === x.znak && !y.wypomniane)) return;
   s.slowa = [...l, { ...x, nr: (l.at(-1)?.nr ?? 0) + 1, tydzien: s.tydzien, data: s.data }].slice(-MAKS);

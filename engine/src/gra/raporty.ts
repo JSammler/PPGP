@@ -11,8 +11,8 @@ import { widokBilansu } from './bilans.ts';
 import type { MigawkaRoku, Rocznik, UstawaRoku } from './stanOpowiesci.ts';
 
 export type RodzajRaportu = 'rok' | 'izba' | 'partia' | 'kadencja';
-export interface LiczbaRaportu { nazwa: string; wartosc: string; zmiana?: string; dobrze?: 1 | -1 | 0 }
-export type BlokRaportu =
+interface LiczbaRaportu { nazwa: string; wartosc: string; zmiana?: string; dobrze?: 1 | -1 | 0 }
+type BlokRaportu =
   | { typ: 'tekst'; tekst: string[] }
   | { typ: 'liczby'; pozycje: LiczbaRaportu[] }
   | { typ: 'linie'; tytul: string; opis: string; jednostka: string; daty: string[]; serie: { nazwa: string; partia?: string; wartosci: number[] }[] }
@@ -21,7 +21,7 @@ export type BlokRaportu =
   | { typ: 'os'; tytul: string; zdarzenia: { data: string; tekst: string }[] }
   | { typ: 'izba'; tytul: string; opis: string; kluby: { partia: string; mandaty: number }[] }
   | { typ: 'wniosek'; tekst: string };
-export interface Raport20 {
+interface Raport20 {
   id: string; rodzaj: RodzajRaportu; tytul: string; nadtytul: string; okres: string; sygnatura: string; wydawca: string; data: string; trwa: boolean;
   haslo: string; glowne: LiczbaRaportu[]; skrot: string[]; sekcje: { id: string; tytul: string; bloki: BlokRaportu[] }[]; partie: Record<string, { nazwa: string; skrot: string; kolor: string }>;
 }
@@ -29,7 +29,7 @@ const L = (x: number, n = 0): string => x.toLocaleString('pl-PL', { minimumFract
 const zn = (x: number, n = 1, j = ''): string => `${x > 0 ? '+' : x < 0 ? '−' : '±'}${L(Math.abs(x), n)}${j}`;
 const dzien = dataSlownie;
 const krotko = (d: string): string => `${d.slice(8, 10)}.${d.slice(5, 7)}`;
-export function odmien(n: number, jeden: string, kilka: string, wiele: string): string { const [d, j] = [Math.abs(n) % 100, Math.abs(n) % 10]; return `${L(n)} ${n === 1 ? jeden : j > 1 && j < 5 && (d < 12 || d > 14) ? kilka : wiele}`; }
+function odmien(n: number, jeden: string, kilka: string, wiele: string): string { const [d, j] = [Math.abs(n) % 100, Math.abs(n) % 10]; return `${L(n)} ${n === 1 ? jeden : j > 1 && j < 5 && (d < 12 || d > 14) ? kilka : wiele}`; }
 const zl = (x: number): string => (Math.abs(x) >= 1e6 ? `${L(x / 1e6, 1)} mln zł` : `${L(Math.round(x / 1000))} tys. zł`);
 const liczba = (nazwa: string, a: number, b: number, dobrze: 1 | -1 | 0, n = 1, j = ''): LiczbaRaportu => { const d = Math.round((b - a) * 10 ** n) / 10 ** n; return { nazwa, wartosc: `${L(b, n)}${j}`, zmiana: d ? zn(d, n, j === '%' ? ' pkt' : j) : 'bez zmian', dobrze: d ? (Math.sign(d) * dobrze as 1 | -1 | 0) : 0 }; };
 const MAKRO: Readonly<Record<string, { nazwa: string; dobrze: 1 | -1 }>> = { inflacja: { nazwa: 'Inflacja', dobrze: -1 }, bezrobocie: { nazwa: 'Bezrobocie', dobrze: -1 }, wzrost: { nazwa: 'Wzrost gospodarczy', dobrze: 1 }, dlug: { nazwa: 'Dług publiczny (% PKB)', dobrze: -1 }, deficyt: { nazwa: 'Deficyt (% PKB)', dobrze: -1 } };

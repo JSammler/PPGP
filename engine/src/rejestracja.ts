@@ -7,7 +7,7 @@ export interface Zgloszenie {
   kobiety: number;
   mezczyzni: number;
 }
-export type Odmowa = 'za-malo-podpisow' | 'za-malo-kandydatow' | 'za-duzo-kandydatow' | 'za-malo-kobiet' | 'za-malo-mezczyzn';
+type Odmowa = 'za-malo-podpisow' | 'za-malo-kandydatow' | 'za-duzo-kandydatow' | 'za-malo-kobiet' | 'za-malo-mezczyzn';
 
 type ZListami = Pick<OrdynacjaTypu<'listy-w-okregach'>, 'lista' | 'podpisy'>;
 

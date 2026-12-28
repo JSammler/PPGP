@@ -35,14 +35,14 @@ export function zmienWiez(s: StanGry, x: string, y: string, ile: number, powod: 
 export function dodajSlawe(s: StanGry, id: string, ile: number): void { const l = ludzieGry(s); l.slawa[id] = ogranicz((l.slawa[id] ?? 0) + ile * (ile > 0 ? 1 - (l.slawa[id] ?? 0) / 110 : 1), 0, 100); }
 
 /** Ludzie, o których w tej chwili się mówi: liderzy, zarządy, ministrowie, szefowie klubów i izb, liderzy skrzydeł. */
-export function znaczni(w: Swiat, s: StanGry): Czlowiek[] {
+function znaczni(w: Swiat, s: StanGry): Czlowiek[] {
   const id = new Set<string>([s.rzad.premier, ...Object.values(s.rzad.ministrowie), ...Object.values(s.parlament.przewodniczacy)]);
   for (const m of s.parlament.marszalkowie) if (m) id.add(m);
   for (const p of grajace(w, s)) { if (p.lider.id) id.add(p.lider.id); for (const o of Object.values(p.zarzad)) id.add(o); for (const f of p.frakcje) id.add(f.lider); }
   for (const x of Object.keys(s.ludzie?.pamiec ?? {})) id.add(x);
   return wszyscy(s).filter((x) => id.has(x.o.id));
 }
-export interface Charakter { usposobienie: { nazwa: string; opis: string }; cel: { id: string; nazwa: string; opis: string }; slabosc: { nazwa: string; opis: string } }
+interface Charakter { usposobienie: { nazwa: string; opis: string }; cel: { id: string; nazwa: string; opis: string }; slabosc: { nazwa: string; opis: string } }
 export function charakter(w: Swiat, o: Pick<Polityk, 'id' | 'cechy' | 'ambicja'>): Charakter {
   const t = w.t.charaktery;
   const los = strumien(o.id, 'charakter');

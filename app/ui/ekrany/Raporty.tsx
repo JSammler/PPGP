@@ -42,7 +42,7 @@ function Czytelnia({ k, wroc, film }: { k: Ktory; wroc: () => void; film: () => 
     {w.drukuje && createPortal(<div id="wydruk"><style>{`@page { @bottom-left { content: "${r.wydawca} · ${r.sygnatura}"; } }`}</style><Dokument r={r} gracz={ja} /></div>, document.body)}</>;
 }
 /** Skrót: najważniejsze chwile jako kadry, z linią poparcia, która rośnie razem z opowieścią. */
-export function Film({ rodzaj, numer, zamknij }: { rodzaj: 'rok' | 'kadencja'; numer: number; zamknij: () => void }) {
+function Film({ rodzaj, numer, zamknij }: { rodzaj: 'rok' | 'kadencja'; numer: number; zamknij: () => void }) {
   const { v } = uzyjGry();
   const ja = v.partie.find((p) => p.id === v.gracz)!;
   const f = uzyjDanych('film', { rodzaj, numer });

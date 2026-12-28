@@ -48,7 +48,7 @@ export function dzienWolny(data: string, w: DniWolne): boolean {
     || w.poWielkanocy.some((n) => dodajDni(wielkanoc(rok), n) === data);
 }
 
-export interface Okno {
+interface Okno {
   /** Pierwszy i ostatni dopuszczalny dzień głosowania. */
   od: string;
   do: string;

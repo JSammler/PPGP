@@ -85,7 +85,7 @@ interface PrognozaPartii {
   mandaty: [number, number, number];
   szansaNaProg: number;
 }
-export interface Prognoza {
+interface Prognoza {
   partie: PrognozaPartii[];
   losowania: number;
   /** Szansa, że podane partie mają razem co najmniej `ile` mandatów. */

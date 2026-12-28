@@ -468,7 +468,7 @@ function krok(w: Swiat, s: StanGry, d: Druk, o: Skrzynka): void {
   }
 }
 /** Głosują zwolennicy partii, ale nie wszyscy słuchają jej wskazania, a własne poglądy też mają znaczenie. */
-export function referendum(w: Swiat, s: StanGry, d: Druk): { tak: number; frekwencja: number } {
+function referendum(w: Swiat, s: StanGry, d: Druk): { tak: number; frekwencja: number } {
   const sr = srednia(w, s);
   const los = strumien(s.ziarno, `referendum/${d.id}`);
   let [tak, razem] = [0, 0];

@@ -21,11 +21,11 @@ type Dodaj = (x: Sprawa) => void;
 const NARAZ = 3;
 /** Ten sam wątek może wrócić najwcześniej po czterech latach, z inną obsadą. */
 const ODSTEP = 208;
-export const fabulyGry = (s: StanGry): FabulyGry => (s.fabuly ??= { numer: 0, aktywne: [], minione: [], powroty: [] });
+const fabulyGry = (s: StanGry): FabulyGry => (s.fabuly ??= { numer: 0, aktywne: [], minione: [], powroty: [] });
 const wzorWatku = (w: Swiat, id: string): Wzor => znajdz(w.t.fabuly, id, 'wątek');
 
 /** Pieniądze w wątkach rosną razem z partią: co dla dużej jest drobiazgiem, małą by zabiło. */
-export const skalaKasy = (w: Swiat, s: StanGry, id: string): number => ogranicz(0.12 + 3.4 * (srednia(w, s)[id] ?? 0), 0.12, 1.3);
+const skalaKasy = (w: Swiat, s: StanGry, id: string): number => ogranicz(0.12 + 3.4 * (srednia(w, s)[id] ?? 0), 0.12, 1.3);
 const zKasa = (w: Swiat, s: StanGry, x: readonly Skutek[]): Skutek[] => { const k = skalaKasy(w, s, s.gracz); return x.map((q) => (q.co === 'kasa' ? { ...q, zl: Math.round((q.zl * k) / 1000) * 1000 } : q)); };
 
 const jako = (o: { id: string; imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number }, p?: string): RolaWatku => ({ id: o.id, nazwa: nazwaOsoby(o), plec: o.plec, wiek: o.wiek, ...(p ? { partia: p } : {}) });
@@ -80,7 +80,7 @@ function obsadz(w: Swiat, s: StanGry, wz: Wzor, los: Los, gotowa: Record<string,
   return wynik;
 }
 const skrot = (s: StanGry, id: string | undefined): string => (id && s.partie.some((p) => p.id === id) ? partia(s, id).skrot : '');
-export function wypelnij(s: StanGry, tekst: string, obsada: Record<string, RolaWatku>): string {
+function wypelnij(s: StanGry, tekst: string, obsada: Record<string, RolaWatku>): string {
   return tekst.replace(/\{(\w+)(\.partia)?\}/g, (calosc, rola: string, p?: string) => {
     if (rola === 'partia') return partia(s, s.gracz).nazwa;
     if (rola === 'lider') return nazwaOsoby(partia(s, s.gracz).lider);
@@ -117,7 +117,7 @@ export function tydzienFabul(w: Swiat, s: StanGry, dodaj: Dodaj): void {
     wolne.splice(wolne.indexOf(z), 1);
   }
 }
-export function zacznijWatek(w: Swiat, s: StanGry, id: string, dodaj: Dodaj, gotowa?: Record<string, RolaWatku>): Watek | null {
+function zacznijWatek(w: Swiat, s: StanGry, id: string, dodaj: Dodaj, gotowa?: Record<string, RolaWatku>): Watek | null {
   const z = wzorWatku(w, id);
   const obsada = obsadz(w, s, z, strumien(s.ziarno, `obsada/${id}/${s.tydzien}`), gotowa);
   if (!obsada) return null;

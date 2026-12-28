@@ -43,7 +43,7 @@ export function tydzienEpok(w: Swiat, s: StanGry, dodaj: Dodaj): void {
   if (a.etap + 1 < z.etapy.length) { a.etap += 1; zacznijEtap(w, s, z, dodaj); return; }
   zakoncz(w, s, z);
 }
-export function zacznijEpoke(w: Swiat, s: StanGry, id: string, dodaj: Dodaj): void {
+function zacznijEpoke(w: Swiat, s: StanGry, id: string, dodaj: Dodaj): void {
   const z = wzorEpoki(w, id);
   epokiGry(s).trwa = { id, od: s.tydzien, data: s.data, etap: 0, doEtapu: 0, wybory: [] };
   zapisz(s, 'wydarzenie', `${z.nazwa}. ${z.opis}`, undefined, true);

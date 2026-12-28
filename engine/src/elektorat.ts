@@ -201,8 +201,3 @@ export function udzialy(m: Pick<Model, 'P' | 'D'>, glosy: ArrayLike<number>, jed
   return s.map((x) => (razem ? x / razem : 0));
 }
 
-export const suma = (x: ArrayLike<number>): number => {
-  let s = 0;
-  for (let i = 0; i < x.length; i++) s += x[i]!;
-  return s;
-};

@@ -30,7 +30,7 @@ export function tydzienOsiagniec(w: Swiat, s: StanGry): void {
     zapisz(s, 'partie', `Osiągnięcie: ${o.nazwa}. ${o.opis}`, s.gracz, true);
   }
 }
-export const widokOsiagniec = (w: Swiat, s: StanGry) => w.t.osiagniecia.map((o) => { const x = s.osiagniecia?.find((y) => y.id === o.id); return { ...o, data: x?.data || null, odStartu: !!x && !x.data, teraz: Math.round(10 * Math.max(0, MIARY[o.id]?.(w, s) ?? 0)) / 10 }; });
+const widokOsiagniec = (w: Swiat, s: StanGry) => w.t.osiagniecia.map((o) => { const x = s.osiagniecia?.find((y) => y.id === o.id); return { ...o, data: x?.data || null, odStartu: !!x && !x.data, teraz: Math.round(10 * Math.max(0, MIARY[o.id]?.(w, s) ?? 0)) / 10 }; });
 /** Plansza z historią partii: najważniejsze daty od założenia. */
 export function historiaPartii(w: Swiat, s: StanGry) {
   const h = s.historia.map((x) => ({ data: x.data, v: Math.round(1000 * (x.sondaze[s.gracz] ?? 0)) / 10 }));

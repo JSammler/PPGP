@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { Okno, uzyjGry, type Ekran } from './czesci.tsx';
 import { Scena, type WScenie } from './Sceny.tsx';
 
-export interface Pozycja { id: Ekran; nazwa: string; klawisz: string; slowa: string; scena: string }
+interface Pozycja { id: Ekran; nazwa: string; klawisz: string; slowa: string; scena: string }
 const e = (id: Ekran, nazwa: string, klawisz: string, scena: string, slowa: string): Pozycja => ({ id, nazwa, klawisz, scena, slowa });
-export const DZIALY: readonly { nazwa: string; opis: string; kolor: string; ikona: string; ekrany: readonly Pozycja[] }[] = [
+const DZIALY: readonly { nazwa: string; opis: string; kolor: string; ikona: string; ekrany: readonly Pozycja[] }[] = [
   { nazwa: 'Biuro', opis: 'decyzje i wiadomości', kolor: '#2f6fb3', ikona: 'M12 2 1 12h3v10h6v-7h4v7h6V12h3z', ekrany: [e('pulpit', 'Biuro', '1', 'narada', 'pulpit start telewizor decyzje dashboard')] },
   { nazwa: 'Partia', opis: 'ludzie, pieniądze, plany', kolor: '#b0651d', ikona: 'M4 2h2v20H4zM7 3h13l-3 5 3 5H7z', ekrany: [e('dzialania', 'Działania', '2', 'wiec', 'plan sztab grafik lider czas forma cel spot objazd kampania zbiórka'), e('partia', 'Moja partia', '3', 'kongres', 'pieniądze kasa kredyt frakcje listy lider członkowie'), e('narada', 'Sala narad', 'N', 'narada', 'zarząd następca przyjaźnie urazy funkcje'), e('strategia', 'Strategia', 'G', 'noc', 'bastion okręg elektorat celownik nazwa szyld kanał internet koło'), e('media', 'Media', '9', 'redakcja', 'prasa redakcje debaty rzecznik briefing sprostowanie telewizja')] },
   { nazwa: 'Rywale', opis: 'inne partie i politycy', kolor: '#8a5fb0', ikona: 'M8 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM17 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM1 21c0-6 3-9 7-9s7 3 7 9zM16 21c0-3-.600-5.500-2-7.500 5-2 9 1 9 7.500z', ekrany: [e('rywale', 'Plany rywali', 'K', 'kawiarnia', 'liderzy spisek rozpracuj kontra'), e('partie', 'Partie i rozmowy', '7', 'gabinet', 'umowy transfer relacje'), e('ludzie', 'Politycy', 'L', 'izba', 'posłowie osoby życiorys')] },

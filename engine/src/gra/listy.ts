@@ -33,7 +33,7 @@ export function nazwaListy(s: StanGry, k: Pick<Porozumienie, 'forma' | 'czlonkow
 }
 export const skrotListy = (s: StanGry, k: Pick<Porozumienie, 'forma' | 'czlonkowie' | 'gospodarz' | 'wlasna'>): string => (k.forma === 'koalicja' && k.wlasna && k.wlasna.length <= 16 ? k.wlasna : k.czlonkowie.map((x) => partia(s, x).skrot).join('/'));
 
-export interface Ocena { zgoda: boolean; wynik: number; powody: { tekst: string; za: boolean }[] }
+interface Ocena { zgoda: boolean; wynik: number; powody: { tekst: string; za: boolean }[] }
 /** Ocena wspólnej listy oczami partii `oczami`. Zna tylko sondaże, dlatego może się pomylić. */
 export function ocenPropozycje(w: Swiat, s: StanGry, a: string, b: string, forma: 'koalicja' | 'lista', oczami: string, arena: Arena = 'parlament'): Ocena {
   const sr = srednia(w, s);

@@ -34,7 +34,7 @@ export function tydzienSeniorow(w: Swiat, s: StanGry): void {
   s.seniorzy = s.seniorzy.filter((o) => { o.wiek++; return strumien(s.ziarno, `senior/${s.tydzien}/${o.id}`).ulamek() >= umieralnosc[Math.min(umieralnosc.length - 1, Math.floor(o.wiek / 5))]!; });
 }
 const wzory = new WeakMap<object, { r: RegExp; waga: number }[]>();
-export function waga(w: Swiat, funkcja: string): number {
+function waga(w: Swiat, funkcja: string): number {
   let l = wzory.get(w);
   if (!l) wzory.set(w, (l = w.t.urzedy.wagi.map((x) => ({ r: new RegExp(x.wzor, 'u'), waga: x.waga }))));
     return l.find((x) => x.r.test(funkcja))?.waga ?? 0;

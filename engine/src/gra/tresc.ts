@@ -25,14 +25,14 @@ const PartiaStartowa = z.strictObject({
   /** Średni wynik w dawnych wyborach w procentach, świeże ważą więcej: z niego wynika żelazny elektorat. */
   korzenie: N.default(0),
 });
-export const Problem = z.strictObject({
+const Problem = z.strictObject({
   id: T, nazwa: T, opis: T, start: N, naturalny: N, wahanie: N, winaRzadu: N, osie: z.record(T, N), regiony: z.record(T, N), grupy: z.record(T, N), sprzezenia: z.record(T, N),
   /** O ile rośnie równowaga problemu, gdy wskaźnik gospodarki rośnie o 1 wobec startu. */
   makro: z.record(T, N).default({}),
   /** Jak mocno problem budzi bunt przeciw całej klasie politycznej. */
   bunt: N.default(0),
 });
-export const Grupa = z.strictObject({ id: T, nazwa: T, wiek: z.array(N), wyksztalcenie: z.array(N), start: N, cecha: T.optional(), wojewodztwa: z.record(T, N).optional() });
+const Grupa = z.strictObject({ id: T, nazwa: T, wiek: z.array(N), wyksztalcenie: z.array(N), start: N, cecha: T.optional(), wojewodztwa: z.record(T, N).optional() });
 export const Fala = z.strictObject({
   id: T, nazwa: T, opis: T, szansaRoczna: N, tygodnie: z.tuple([N, N]), warunki: z.array(Warunek), skutki: z.array(Skutek), ruch: T.optional(), wyklucza: z.array(T),
 });
@@ -57,7 +57,7 @@ export const Akcja = z.strictObject({
 export type Akcja = z.infer<typeof Akcja>;
 const Medium = z.strictObject({ id: T, nazwa: T, typ: T, zasieg: N, pozycje: z.array(N).nullable(), wiek: Wiek, styl: T, ostrosc: N });
 const Wynik = z.strictObject({ szansa: N, opis: z.string(), skutki: z.array(Skutek) });
-export const Opcja = z.strictObject({ tekst: T, ryzyko: T, wyniki: z.array(Wynik).min(1), styl: T.optional() })
+const Opcja = z.strictObject({ tekst: T, ryzyko: T, wyniki: z.array(Wynik).min(1), styl: T.optional() })
   .refine((o) => Math.abs(o.wyniki.reduce((s, w) => s + w.szansa, 0) - 1) < 1e-9, 'Szanse wyników muszą dawać razem 1');
 export const Wydarzenie = z.strictObject({
   id: T, kategoria: T, tytul: T, tekst: T, zasieg: z.enum(['partia', 'kraj']), szansaRoczna: N, szansaTygodniowa: N.optional(), pewne: z.boolean().optional(), tylkoZLancucha: z.boolean().optional(),
@@ -71,8 +71,8 @@ export type Wydarzenie = z.infer<typeof Wydarzenie>;
 const Naglowki = z.strictObject({ problemGorzej: z.array(T), problemLepiej: z.array(T), problemStoi: z.array(T), partiaDobrze: z.array(T), partiaZle: z.array(T), partiaNeutralnie: z.array(T), ujeciePrzychylne: z.array(T).min(1), ujecieNeutralne: z.array(T).min(1), ujecieKrytyczne: z.array(T).min(1), /** Słowa na pasku informacyjnym. */ pasek: z.array(T).min(1) });
 /** Kim był lider przed polityką: co daje na start. */
 const Przeszlosc = z.strictObject({ id: T, nazwa: T, opis: T, cechy: z.record(T, N), skutki: z.array(Skutek), strukturyWRegionie: N });
-export const Resort = z.strictObject({ id: T, nazwa: T, minister: T, problemy: z.array(T).min(1), waga: N });
-export const Komisja = z.strictObject({ id: T, izba: z.union([z.literal(0), z.literal(1)]), nazwa: T, problemy: z.array(T) });
+const Resort = z.strictObject({ id: T, nazwa: T, minister: T, problemy: z.array(T).min(1), waga: N });
+const Komisja = z.strictObject({ id: T, izba: z.union([z.literal(0), z.literal(1)]), nazwa: T, problemy: z.array(T) });
 /** Zmiana reguł gry: ustawowa (np. ordynacja) albo wymagająca zmiany konstytucji. */
 export const ZmianaUstroju = z.strictObject({
   id: T, droga: z.enum(['ustawa', 'konstytucja']), rozdzial: z.string(), kategoria: T, nazwa: T, opis: T, os: T, kierunek: N, interes: z.enum(['male', 'duze', 'rzad', 'opozycja']).nullable(),
@@ -82,7 +82,7 @@ export const ZmianaUstroju = z.strictObject({
 });
 export type ZmianaUstroju = z.infer<typeof ZmianaUstroju>;
 const Izba = z.strictObject({ m: T, d: T, ms: T, czlonek: T, czlonkini: T, czlonkowie: T, dCzlonkow: T, marszalek: T });
-export const Ustroj = z.strictObject({
+const Ustroj = z.strictObject({
   izby: z.tuple([Izba, Izba]), trybunal: T, glowa: T, glowaD: T, wyboryGlowy: T, rada: T, poczatek: T, marszalkowie: z.tuple([T, T]), komisje: z.record(T, T), drugaIzba: z.record(T, N), niezrzeszeniZaRzadem: z.tuple([N, N]),
   glowaPanstwa: z.strictObject({ partia: T, koniec: T, kadencja: N }), kancelaria: z.array(z.strictObject({ id: T, nazwa: T })), zrodla: T,
   /** Budżet, nad którym parlament pracuje w dniu startu. */
@@ -94,7 +94,7 @@ const Zyciorysy = z.strictObject({
   pasje: z.array(T), cechyMocne: z.record(T, T), cechySlabe: z.record(T, T), ambicja: z.tuple([T, T, T]), lojalnosc: z.tuple([T, T, T]),
 });
 /** Gotowe ustawienia pracy sztabu między decyzjami lidera. */
-export const PlanSztabu = z.strictObject({ id: T, nazwa: T, opis: T, chec: z.record(T, N) });
+const PlanSztabu = z.strictObject({ id: T, nazwa: T, opis: T, chec: z.record(T, N) });
 /** Punkt obrad zarządu partii. `kto`: funkcje, które z natury popierają tę opcję; `odwazna`: ciągnie ku niej ambitnych. */
 export const PunktZarzadu = z.strictObject({
   id: T, tytul: T, tekst: T, warunki: z.array(Warunek),
@@ -128,7 +128,7 @@ const Wystapienia = z.strictObject({
   okazje: z.array(z.strictObject({ id: z.enum(['debata', 'informacja', 'pytania', 'oswiadczenie', 'premier', 'oredzie']), nazwa: T, opis: T, kto: z.enum(['klub', 'posel', 'premier', 'glowa']), dni: N, odstep: N, sila: N, uwaga: N, temat: z.boolean(), minuty: N, podstawa: T })),
   tony: z.array(Ton), klub: z.strictObject({ za: Teksty, przeciw: Teksty, wstrzymuje: Teksty, wolne: Teksty, bezPowodu: T }), zdania: z.record(T, Teksty), oceny: z.strictObject({ dobre: Teksty, srednie: Teksty, slabe: Teksty }),
 }).refine((x) => x.tony.every((t) => x.zdania[t.id]), 'Każdy ton potrzebuje zdań');
-export const Debaty = z.strictObject({
+const Debaty = z.strictObject({
   lista: z.array(z.strictObject({ id: T, nazwa: T, opis: T, uczestnicy: z.enum(['listy', 'czolowka', 'dwoje']), ile: N, dniPrzed: z.tuple([N, N]), podstawa: T })),
   komentarze: z.strictObject({ przewaga: z.array(T).min(1), remis: z.array(T).min(1), pytania: z.array(T).min(1) }),
 });
@@ -178,7 +178,7 @@ const TrescUnii = z.strictObject({
   fundusze: z.strictObject({ /** Część dochodów samorządów. */ udzialDochodow: N, /** Mld zł rocznie dla kraju. */ mld: N }), terminySzczytow: z.array(T).min(1), szczytBudzetu: T, poczatekBudzetu: T,
   panstwa: z.array(PanstwoStartowe), pozycjeGrup: z.record(T, z.array(N)), delegacja: z.record(T, z.record(T, N)), okregi: z.record(T, T),
 });
-export const Nazwy = z.strictObject({ zenskie: z.array(z.tuple([T, T])), imiona: z.strictObject({ k: z.array(T), m: z.array(T) }), nazwiska: z.array(T), partie: z.record(T, z.array(T)), kolory: z.array(T) });
+const Nazwy = z.strictObject({ zenskie: z.array(z.tuple([T, T])), imiona: z.strictObject({ k: z.array(T), m: z.array(T) }), nazwiska: z.array(T), partie: z.record(T, z.array(T)), kolory: z.array(T) });
 
 const NAZWY_PARAMETROW = [
   'dniLidera', 'sztabBaza', 'pensjaSztabu', 'kosztStruktury', 'skladka', 'darowiznyTydzien', 'darowiznyAkcja', 'znuzenie', 'sprzezenia', 'pracaMinistra', 'dryfWygasanie', 'uwagaWygasanie', 'grupaPowrot', 'termostat', 'cenaRzadzenia',
@@ -208,10 +208,10 @@ const DaneSwiata = z.strictObject({
 });
 
 const FrakcjaPartii = z.strictObject({ id: T, nazwa: T, opis: T, os: T.nullable(), kierunek: N.nullable(), waga: N });
-export const Zaplecze = z.strictObject({ id: z.enum(['mlodziez', 'prasa', 'eksperci']), nazwa: T, opis: T, skutek: T, poziomy: z.array(T).length(4), wejscie: z.array(N).length(3), tydzien: z.array(N).length(3) });
+const Zaplecze = z.strictObject({ id: z.enum(['mlodziez', 'prasa', 'eksperci']), nazwa: T, opis: T, skutek: T, poziomy: z.array(T).length(4), wejscie: z.array(N).length(3), tydzien: z.array(N).length(3) });
 const TekstSporu = z.strictObject({ id: T, my: T, oni: T });
 /** Trybunał i sądy: skład startowy, nazwy sądów, zarzuty i powody sporów. */
-export const Sady = z.strictObject({
+const Sady = z.strictObject({
   trybunal: z.strictObject({
     zrodlo: T, sedziowie: z.array(z.strictObject({ od: T, kto: T, prezes: T.optional(), spor: T.optional() })), profile: z.array(z.strictObject({ id: T, nazwa: T, opis: T, niezaleznosc: z.tuple([N, N]) })).min(1),
   }),

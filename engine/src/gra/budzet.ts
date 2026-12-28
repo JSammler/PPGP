@@ -48,7 +48,6 @@ export function propozycjaBudzetu(w: Swiat, s: StanGry, rok: number, sklad: read
 const silaDziedziny = (b: Pick<Budzet, 'suwaki'>, p: string): number => Math.abs(b.suwaki?.[p] ?? 1);
 /** Suma suwaków, na którą stać państwo przy danym deficycie. */
 export const BILANS_BUDZETU: Readonly<Record<string, number>> = { '-1': -1, 0: 1, 1: 3 };
-export const zSuwakow = (suwaki: Readonly<Record<string, number>>): Pick<Budzet, 'wiecej' | 'mniej' | 'suwaki'> => { const l = Object.entries(suwaki).filter(([, v]) => v); return { wiecej: l.filter(([, v]) => v > 0).map(([p]) => p), mniej: l.filter(([, v]) => v < 0).map(([p]) => p), suwaki: Object.fromEntries(l) }; };
 export const LIMIT_BUDZETU: Readonly<Record<string, readonly [number, number]>> = { '-1': [1, 2], 0: [2, 1], 1: [3, 0] };
 /** Ile najwięcej dziedzin można dofinansować i ile trzeba przyciąć przy danym deficycie. null = budżet się spina. */
 export function bladBudzetu(w: Swiat, b: Pick<Budzet, 'deficyt' | 'wiecej' | 'mniej' | 'suwaki'>): string | null {
