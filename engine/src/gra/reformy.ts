@@ -21,8 +21,9 @@ export function tydzienReform(w: Swiat, s: StanGry): void {
     const zapowiedz = p.efekt * (x.skala ?? 1);
     // Problem mógł zmaleć sam z siebie, tak jak inne. Liczy się to, co ponad tło
     const zasluga = zmiana(p.problem) - tlo;
-    const stopien = zapowiedz ? zasluga / zapowiedz : 0;
-    const o: OcenaReformy = { program: x.id, nazwa: p.nazwa, kto: x.kto, od: przed.data, data: s.data, problem: p.problem, przed: Math.round(10 * przed.problemy[p.problem]!) / 10, po: Math.round(10 * teraz[p.problem]!.poziom) / 10, zapowiedz: Math.round(10 * zapowiedz) / 10, tlo: Math.round(10 * tlo) / 10, werdykt: stopien > 0.55 ? 'sukces' : stopien > 0.1 ? 'czesciowo' : 'porazka' };
+    // Przy drobnych obietnicach dwa punkty w tę czy w tamtą to jeszcze szum, a nie werdykt
+    const stopien = zapowiedz ? zasluga / (Math.sign(zapowiedz) * Math.max(3, Math.abs(zapowiedz))) : 0;
+    const o: OcenaReformy = { program: x.id, nazwa: p.nazwa, kto: x.kto, od: przed.data, data: s.data, problem: p.problem, przed: Math.round(10 * przed.problemy[p.problem]!) / 10, po: Math.round(10 * teraz[p.problem]!.poziom) / 10, zapowiedz: Math.round(10 * zapowiedz) / 10, tlo: Math.round(10 * tlo) / 10, werdykt: stopien > 0.55 && zmiana(p.problem) * zapowiedz > 0 ? 'sukces' : stopien > 0.1 ? 'czesciowo' : 'porazka' };
     s.reformy = [...l, o].slice(-60);
     if (s.partie.some((q) => q.id === x.kto) && partia(s, x.kto).wycofana === undefined) {
       const ile = o.werdykt === 'sukces' ? 1.6 : o.werdykt === 'porazka' ? -1.8 : 0.2;

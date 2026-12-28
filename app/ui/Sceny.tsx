@@ -49,7 +49,7 @@ export interface WScenie extends Osoba { kolor: string; nastroj?: Nastroj }
 /** Scena z postaciami. Ozdoba: treść jest zawsze w tekście obok, więc czytnik ekranu ją pomija. */
 export function Scena({ nazwa, kolor, ludzie = [], klasa = '', dzieci }: { nazwa: string; kolor: string; ludzie?: readonly WScenie[]; klasa?: string; dzieci?: ReactNode }) {
   const s = (SCENY[nazwa] ?? SCENY['narada']!)(kolor);
-  return <div className={`scena ${klasa}`} aria-hidden>
+  return <div className={`ilustracja ${klasa}`} aria-hidden>
     <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice">{s.tlo}</svg>
     {ludzie.length > 0 && <div className={`scena-ludzie l${Math.min(6, ludzie.length)}`}>{ludzie.slice(0, 6).map((o, i) => <Postac key={`${o.nazwa}${i}`} o={o} kolor={o.kolor} nastroj={o.nastroj ?? s.nastroj ?? 'spokoj'} />)}</div>}
     {s.przod && <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" className="przod">{s.przod}</svg>}

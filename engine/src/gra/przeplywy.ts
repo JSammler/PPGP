@@ -356,14 +356,25 @@ export function widokPrzeplywow(w: Swiat, s: StanGry) {
 }
 /** Wędrówka głosów między dwoma ostatnimi wyborami tego samego rodzaju, osobno dla każdego regionu: kto urósł, kto stracił i kto komu najpewniej oddał wyborców. */
 export function przeplywyRegionow(w: Swiat, s: StanGry, id?: string) {
-  const x = id ? s.wyniki.find((y) => y.id === id) : s.wyniki.findLast((y) => y.rodzaj === 'parlament');
-  const przed = x && s.wyniki.slice(0, s.wyniki.indexOf(x)).findLast((y) => y.rodzaj === x.rodzaj);
+  type W = { id: string; rodzaj: string; tytul: string; data: string; listy: readonly { id: string; skrot: string; nazwa: string; czlonkowie?: readonly string[] }[]; regiony: Readonly<Record<string, readonly number[]>> };
+  // Archiwum zaczyna się od prawdziwych wyborów sprzed gry, więc jest z czym porównać już pierwszy wynik
+  const wszystkie: W[] = [...w.t.historia, ...s.wyniki];
+  const x = id ? wszystkie.find((y) => y.id === id) : wszystkie.findLast((y) => y.rodzaj === 'parlament');
+  const przed = x && wszystkie.slice(0, wszystkie.indexOf(x)).findLast((y) => y.rodzaj === x.rodzaj);
   if (!x || !przed) return null;
-  // Listy bywają różne, więc porównujemy partie prowadzące: głosy bloku idą na konto jego największej partii
-  const kto = (l: { id: string; czlonkowie: string[] }): string => l.czlonkowie[0] ?? l.id;
-  const suma = (y: typeof x, woj: string): Map<string, number> => { const m = new Map<string, number>(); (y.regiony[woj] ?? []).forEach((v, i) => { const l = y.listy[i]; if (l) m.set(kto(l), (m.get(kto(l)) ?? 0) + v); }); return m; };
+  // Listy bywają różne, więc porównujemy partie prowadzące: głosy bloku idą na konto jego gospodarza
+  const kto = (l: W['listy'][number]): string => l.czlonkowie?.[0] ?? l.id;
+  const suma = (y: W, woj: string): Map<string, number> => {
+    const g = y.regiony[woj] ?? [];
+    const razem = g.reduce((q, v) => q + v, 0) || 1;
+    const m = new Map<string, number>();
+    g.forEach((v, i) => { const l = y.listy[i]; if (l) m.set(kto(l), (m.get(kto(l)) ?? 0) + (100 * v) / razem); });
+    return m;
+  };
+  const listy: Record<string, { skrot: string; nazwa: string; kolor: string }> = {};
+  for (const y of [przed, x]) for (const l of y.listy) { const q = s.partie.find((r) => r.id === kto(l)); listy[kto(l)] = { skrot: q?.skrot ?? l.skrot, nazwa: q?.nazwa ?? l.nazwa, kolor: q?.kolor ?? '#8a8f98' }; }
   return {
-    tytul: x.tytul, data: x.data, dataPrzed: przed.data,
+    tytul: x.tytul, data: x.data, dataPrzed: przed.data, listy,
     regiony: w.t.swiat.wojewodztwa.map((v) => {
       const [a, b] = [suma(przed, v.id), suma(x, v.id)];
       const zmiany = [...new Set([...a.keys(), ...b.keys()])].map((p) => ({ partia: p, zmiana: Math.round(10 * ((b.get(p) ?? 0) - (a.get(p) ?? 0))) / 10, teraz: Math.round(10 * (b.get(p) ?? 0)) / 10 })).sort((p, q) => q.zmiana - p.zmiana);

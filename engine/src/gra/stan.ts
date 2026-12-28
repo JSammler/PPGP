@@ -1,4 +1,5 @@
 /** Pełny stan gry: zwykłe dane, które można zapisać do pliku i odtworzyć co do bitu. */
+import { zDatami } from '../kalendarz.ts';
 import type { EpokiGry, FabulyGry, KanalGry, LudzieGry, OcenaReformy, OsiagniecieGry, Rocznik, RolaWatku, Slowo, StrategiaGry, WspolneKolo } from './stanOpowiesci.ts';
 import type { Automat, BilansKadencji, Dyplomacja, Kryzys, KryzysMiniony, Obietnica, OrganizacjaGry, PoprawkaDruku, Referendum, Sledcza, SpolkiGry, ReferendumMinione, Wyscig } from './stanPanstwa.ts';
 import { polePrzestrzenne } from '../prognoza.ts';
@@ -494,7 +495,7 @@ export const wielkoscStruktur = (p: Partia): number => { const v = Object.values
 /** Partie, które może prowadzić człowiek albo komputer: bez zbiorczej kategorii i bez wycofanych. */
 export const grajace = (w: Swiat, s: StanGry): Partia[] => s.partie.filter((p) => p.id !== w.t.kraj.zbiorcza && p.wycofana === undefined);
 export function zapisz(s: StanGry, rodzaj: RodzajWpisu, tekst: string, partiaId?: string, wazne = false): void {
-  s.kronika.push({ tydzien: s.tydzien, data: s.data, rodzaj, tekst, ...(partiaId ? { partia: partiaId } : {}), ...(wazne ? { wazne } : {}) });
+  s.kronika.push({ tydzien: s.tydzien, data: s.data, rodzaj, tekst: zDatami(tekst), ...(partiaId ? { partia: partiaId } : {}), ...(wazne ? { wazne } : {}) });
 }
 /** Połowa zaniku w tygodniach -> mnożnik na tydzień. */
 export const naTydzien = (polowa: number): number => 0.5 ** (1 / polowa);

@@ -2,6 +2,7 @@
  * Raporty: roczne podsumowanie, sprawozdanie z prac izby, sprawozdanie partii i bilans kadencji. Silnik układa dokument z bloków (tekst, liczby, wykresy, tabele),
  * a ekran i wydruk tylko go rysują. Każde zdanie wynika z liczb zapisanych w rocznikach.
  */
+import { dataSlownie } from '../kalendarz.ts';
 import { nazwaOsoby, partia, znajdz, type StanGry, type Swiat } from './stan.ts';
 import { FUNKCJE_ZARZADU } from './zarzad.ts';
 import { izbaPl } from './ustawy.ts';
@@ -26,8 +27,7 @@ export interface Raport20 {
 }
 const L = (x: number, n = 0): string => x.toLocaleString('pl-PL', { minimumFractionDigits: n, maximumFractionDigits: n });
 const zn = (x: number, n = 1, j = ''): string => `${x > 0 ? '+' : x < 0 ? '−' : '±'}${L(Math.abs(x), n)}${j}`;
-const MIESIACE = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
-const dzien = (d: string): string => `${Number(d.slice(8, 10))} ${MIESIACE[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+const dzien = dataSlownie;
 const krotko = (d: string): string => `${d.slice(8, 10)}.${d.slice(5, 7)}`;
 export function odmien(n: number, jeden: string, kilka: string, wiele: string): string { const [d, j] = [Math.abs(n) % 100, Math.abs(n) % 10]; return `${L(n)} ${n === 1 ? jeden : j > 1 && j < 5 && (d < 12 || d > 14) ? kilka : wiele}`; }
 const zl = (x: number): string => (Math.abs(x) >= 1e6 ? `${L(x / 1e6, 1)} mln zł` : `${L(Math.round(x / 1000))} tys. zł`);

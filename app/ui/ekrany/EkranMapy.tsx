@@ -18,12 +18,12 @@ function Zywa() {
 }
 /** Wędrówka głosów między dwoma wyborami, województwo po województwie. */
 function Wedrowka() {
-  const { v, sl } = uzyjGry();
-  const partia = new Map(v.partie.map((p) => [p.id, p]));
+  const { sl } = uzyjGry();
   const d = uzyjDanych('wedrowka', {});
   const [woj, ustaw] = useState<string | null>(null);
   if (d === undefined) return <p aria-busy>Liczymy głosy…</p>;
   if (!d) return <Karta tytul="Wędrówka głosów"><p>Do porównania trzeba dwóch wyborów tego samego rodzaju. Ta mapa ożyje po kolejnych wyborach do Sejmu.</p></Karta>;
+  const partia = new Map(Object.entries(d.listy));
   const r = d.regiony.find((x) => x.id === woj) ?? d.regiony[0]!;
   const zwyciezca = new Map(d.regiony.map((x) => [x.id, x.zmiany[0]]));
   return <div className="z-boku"><Karta tytul={`Kto zyskał najwięcej: ${d.dataPrzed.slice(0, 4)} → ${d.data.slice(0, 4)}`}>

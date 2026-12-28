@@ -13,7 +13,8 @@ const KROKI: readonly { tytul: string; tekst: string; ekran: Ekran; przycisk?: s
 export function Samouczek() {
   const { v, rob, zajete, idz } = uzyjGry();
   const k = v.samouczek;
-  if (k === null || !KROKI[k]) return null;
+  // Kto przewinął dwa miesiące, ten już sobie radzi
+  if (k === null || !KROKI[k] || v.tydzien > 9) return null;
   const x = KROKI[k];
   const dalej = (n: number | null): void => { void rob('samouczek', { krok: n }); };
   const szefowa = v.zarzad.funkcje.find((f) => f.id === 'sztab')?.osoba;

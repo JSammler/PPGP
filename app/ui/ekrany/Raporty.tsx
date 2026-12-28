@@ -8,7 +8,7 @@ import { dataDluga, dziesiate } from '../format.ts';
 import { zagraj } from '../dzwiek.ts';
 
 type Ktory = { rodzaj: Raport['rodzaj']; numer: number };
-const OBRAZ = { rok: 'miasto', izba: 'izba', partia: 'kongres', kadencja: 'flagi' } as const;
+const OBRAZ = { rok: 'miasto', izba: 'izba', partia: 'kongres', kadencja: 'urna' } as const;
 /** Zapis do pliku: w aplikacji od razu PDF, w przeglądarce okno druku z opcją „Zapisz jako PDF”. */
 function uzyjWydruku(r: Raport | null | undefined, nazwa: string): { drukuj: () => void; stan: string; drukuje: boolean } {
   const [drukuje, ustaw] = useState(false);

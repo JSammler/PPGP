@@ -10,8 +10,8 @@ export type Raport = NonNullable<Wynik<'raport'>>;
 type Blok = Raport['sekcje'][number]['bloki'][number];
 type Barwy = (id: string | undefined, i: number) => string;
 /** Kolejne serie bez partii: stała kolejność barw, sprawdzona pod kątem daltonizmu. */
-const SERIE = ['#1f5fa8', '#c2571a', '#2f7d4f', '#7a4aa0'];
-const OKLADKA: Record<string, string> = { rok: 'miasto', izba: 'izba', partia: 'kongres', kadencja: 'flagi' };
+const SERIE = ['#1f5fa8', '#c2571a', '#7a4aa0', '#2f7d4f'];
+const OKLADKA: Record<string, string> = { rok: 'miasto', izba: 'izba', partia: 'kongres', kadencja: 'urna' };
 const wart = (x: number, j: string): string => `${Number.isInteger(x) ? liczba(x) : dziesiate(x)}${j}`;
 
 function Linie({ b, kolor }: { b: Extract<Blok, { typ: 'linie' }>; kolor: Barwy }) {
@@ -49,21 +49,21 @@ export function Dokument({ r, gracz }: { r: Raport; gracz: { nazwa: string; skro
     if (b.typ === 'wniosek') return <p key={i} className="r-wniosek">{b.tekst}</p>;
     if (b.typ === 'liczby') return <Liczby key={i} l={b.pozycje} />;
     if (b.typ === 'os') return <figure key={i}><figcaption><b>{b.tytul}</b></figcaption>{b.zdarzenia.length ? <ol className="r-os">{b.zdarzenia.map((z, k) => <li key={k}><time>{dataKrotka(z.data)}</time><span>{z.tekst}</span></li>)}</ol> : <p className="r-pusto">Brak wpisów.</p>}</figure>;
-    if (b.typ === 'tabela') return <figure key={i} className={b.wiersze.length > 12 ? 'dluga' : ''}><figcaption><small>Tabela {++tabela}</small><b>{b.tytul}</b></figcaption>{b.wiersze.length ? <table><thead><tr>{b.kolumny.map((k) => <th key={k.nazwa} scope="col" className={k.liczba ? 'l' : ''}>{k.nazwa}</th>)}</tr></thead><tbody>{b.wiersze.map((w, k) => <tr key={k} className={w[0] === 'Razem' ? 'suma' : ''}>{w.map((x, j) => <td key={j} className={b.kolumny[j]?.liczba ? 'l' : ''}>{x}</td>)}</tr>)}</tbody></table> : <p className="r-pusto">{b.pusta}</p>}</figure>;
+    if (b.typ === 'tabela') return <figure key={i} className={b.wiersze.length > 12 ? 'dluga' : ''}><figcaption><small>Tabela {++tabela}</small><b>{b.tytul}</b></figcaption>{b.wiersze.length ? <table><thead><tr>{b.kolumny.map((k) => <th key={k.nazwa} scope="col" className={k.liczba ? 'l' : ''}>{k.nazwa}</th>)}</tr></thead><tbody>{b.wiersze.map((w, k) => <tr key={k} className={w[0] === 'Razem' && k === b.wiersze.length - 1 ? 'suma' : ''}>{w.map((x, j) => <td key={j} className={b.kolumny[j]?.liczba ? 'l' : ''}>{x}</td>)}</tr>)}</tbody></table> : <p className="r-pusto">{b.pusta}</p>}</figure>;
     const nr = ++wykres;
     return <figure key={i}><figcaption><small>Wykres {nr}</small><b>{b.tytul}</b><span>{b.opis}</span></figcaption>
       {b.typ === 'linie' ? <Linie b={b} kolor={kolor} /> : b.typ === 'slupki' ? (b.pozycje.length ? <Slupki b={b} kolor={kolor} /> : <p className="r-pusto">Za mało danych.</p>) : <div className="r-izba"><Sala razem={b.kluby.reduce((a, k) => a + k.mandaty, 0)} kluby={b.kluby.map((k, q) => ({ id: k.partia, nazwa: r.partie[k.partia]?.nazwa ?? '', kolor: kolor(k.partia, 0), ile: k.mandaty, strona: q }))} /><ul>{b.kluby.map((k) => <li key={k.partia}><i style={{ background: kolor(k.partia, 0) }} />{r.partie[k.partia]?.skrot} <b>{k.mandaty}</b></li>)}</ul></div>}
     </figure>;
   };
-  return <article className="raport" lang="pl" style={{ ['--r' as string]: gracz.kolor, ['--na-r' as string]: naKolorze(gracz.kolor) }}>
-    <section className="kartka okladka">
+  return <article className="dokument" lang="pl" style={{ ['--r' as string]: gracz.kolor, ['--na-r' as string]: naKolorze(gracz.kolor) }}>
+    <section className="papier okladka">
       <header><span>{r.wydawca}</span><span>{r.sygnatura}</span></header>
       <Scena nazwa={OKLADKA[r.rodzaj] ?? 'miasto'} kolor={gracz.kolor} />
       <div className="tytulowa"><p>{r.nadtytul}</p><h1>{r.tytul}</h1><p className="haslo">{r.haslo}</p></div>
       <Liczby l={r.glowne} />
       <footer><Znak p={gracz} duzy /><span><b>{r.okres}</b>{r.trwa ? 'Dane wstępne, okres jeszcze trwa. ' : ''}Stan na {dataDluga(r.data)}</span></footer>
     </section>
-    <section className="kartka">
+    <section className="papier">
       <div className="r-spis"><h2>Spis treści</h2><ol>{r.sekcje.map((s) => <li key={s.id}><a href={`#r-${s.id}`} onClick={(e) => { e.preventDefault(); e.currentTarget.closest('.raport')?.querySelector(`#r-${s.id}`)?.scrollIntoView({ block: 'start' }); }}>{s.tytul}</a></li>)}</ol></div>
       <div className="r-skrot"><h2>Najważniejsze w skrócie</h2><ul>{r.skrot.map((t) => <li key={t}>{t}</li>)}</ul></div>
       {r.sekcje.map((s, i) => <section key={s.id} id={`r-${s.id}`} className="r-sekcja"><h2><i>{i + 1}</i>{s.tytul}</h2>{s.bloki.map(blok)}</section>)}

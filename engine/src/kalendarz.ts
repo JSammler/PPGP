@@ -9,6 +9,11 @@ const naTekst = (ms: number): string => new Date(ms).toISOString().slice(0, 10);
 
 export const dodajDni = (data: string, dni: number): string => naTekst(Date.parse(data) + dni * DOBA);
 
+const MIESIACE = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+export const dataSlownie = (d: string): string => `${Number(d.slice(8, 10))} ${MIESIACE[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+/** Zamienia daty techniczne w zdaniu na czytelne: „2030-05-12” na „12 maja 2030”. */
+export const zDatami = (tekst: string): string => tekst.replace(/\b\d{4}-\d{2}-\d{2}\b/g, dataSlownie);
+
 /** Dodaje miesiące; gdy dnia brakuje w miesiącu, bierze ostatni (31 stycznia + 1 miesiąc = 28 lutego). */
 export function dodajMiesiace(data: string, ile: number): string {
   const [r, m, d] = data.split('-').map(Number) as [number, number, number];
