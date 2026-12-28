@@ -1,4 +1,5 @@
 /** Ludzie: parlamentarzyści i zaplecze partii. Każdy ma nazwisko, cechy, lojalność i drogę zawodową. Wszyscy są zmyśleni. */
+import { poOdejsciu } from './wiezi.ts';
 import { hareNiemeyer } from '../podzial.ts';
 import { normalna, strumien, type Los } from '../losowosc.ts';
 import { srednia } from './sondazeGry.ts';
@@ -184,7 +185,8 @@ export function tydzienLudzi(w: Swiat, s: StanGry): Osoba[] {
     if (o.partia === s.gracz) { chetni.push(o); continue; }
     const dokad = nowyDom(w, s, o);
     zapisz(s, 'partie', `${nazwaOsoby(o)} odchodzi z klubu ${partia(s, o.partia).skrot}${dokad === w.t.kraj.zbiorcza ? '' : ` i przechodzi do ${partia(s, dokad).skrot}`}.`, o.partia, dokad === s.gracz);
-    przenies(w, s, o, dokad);
+    const skad = o.partia;
+    przenies(w, s, o, dokad); poOdejsciu(s, o.id, nazwaOsoby(o), skad, dokad);
   }
   uzupelnijZaplecze(w, s);
   return chetni;

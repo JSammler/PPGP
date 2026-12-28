@@ -65,6 +65,7 @@ import { obsadzZarzad, posiedzeniaZarzadow } from './zarzad.ts';
 import { noweWydarzenia, poTerminie } from './wydarzenia.ts';
 import { budzetNaStart, porzadekObradTygodnia, tydzienBudzetu } from './posiedzenie.ts';
 import { tydzienRozpedu } from './rozped.ts';
+import { tydzienDawnychSpraw } from './dawneSprawy.ts';
 import { pustePrzeplywy, tydzienPrzeplywow, zmianaPokolen } from './przeplywy.ts';
 import { tydzienMow } from './wystapienia.ts';
 import { obsadzKancelarie } from './kancelaria.ts';
@@ -317,6 +318,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   // 5. Sondaże i media
   publikujSondaze(w, s, poparcieTeraz(w, s), faza(s) === 'kampania' ? 0.8 : 0.4);
   tydzienRozpedu(w, s, nowa);
+  tydzienDawnychSpraw(w, s, grajace(w, s), nowa);
   tydzienPrzeplywow(w, s, nowa);
   zmianaPokolen(w, s);
   tydzienRzecznikow(w, s);

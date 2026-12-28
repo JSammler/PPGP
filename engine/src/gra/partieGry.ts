@@ -92,9 +92,13 @@ export function tydzienPartii(w: Swiat, s: StanGry, p: Partia): void {
   s.nastroje = { ...s.nastroje, oceny: { ...s.nastroje.oceny, [p.id]: { ...op, lider: op.lider * 0.98, wiarygodnosc: op.wiarygodnosc * 0.985 } } };
   p.wydatkiKampanii = faza(s) === 'kampania' ? p.wydatkiKampanii : 0;
   // Im gęstsza sieć biur, tym więcej pracy trzeba, żeby ją utrzymać. Bez pracy organizacyjnej struktury i członkowie powoli się wykruszają, a partie z sondażowym wiatrem same rosną
-  for (const v of Object.keys(p.struktury)) p.struktury[v] = ogranicz(p.struktury[v]! * (0.998 - 0.00006 * p.struktury[v]!) + 0.12 * Math.min(1, u * 8) + 0.3 * (wplywZarzadu(s, p, 'sekretarz') - 1), 0, 100);
+  // Koło bez ludzi istnieje tylko na papierze: gęstszą sieć, niż są w stanie obsłużyć członkowie, coraz trudniej utrzymać
+  const udzwig = Math.max(38, 21 * Math.log(p.czlonkowie / 1500));
+  for (const v of Object.keys(p.struktury)) p.struktury[v] = ogranicz(p.struktury[v]! * (0.998 - 0.00006 * p.struktury[v]!) + 0.12 * Math.min(1, u * 8) + 0.3 * (wplywZarzadu(s, p, 'sekretarz') - 1) - par.strukturyNadmiar * Math.max(0, p.struktury[v]! - udzwig), 0, 100);
   s.rozglos[p.id] = (s.rozglos[p.id] ?? 0) + 0.8 * (wplywZarzadu(s, p, 'rzecznik') - 1);
-  p.czlonkowie = Math.max(100, Math.round(p.czlonkowie * 0.998 + 100 * u));
+  // Partia nie zapisze więcej ludzi, niż ma chętnych: tłok ponad pojemność to martwe dusze, które przestają płacić składki. Stare partie mają pojemność z tradycji
+  const pojemnosc = Math.max(w.t.partie.find((x) => x.id === p.id)?.czlonkowie ?? 0, par.czlonkowiePodstawa + par.czlonkowieZPoparcia * u);
+  p.czlonkowie = Math.max(100, Math.round(p.czlonkowie * (0.998 - par.martweDusze * ogranicz(p.czlonkowie / pojemnosc - 1, 0, 2)) + 100 * u));
   if (p.wysilek) for (const id of Object.keys(p.wysilek)) p.wysilek[id]! *= 0.8;
   p.znajomosc = ogranicz(p.znajomosc + (p.nowa ? 8 * u * (1 - p.znajomosc / 100) - 0.2 : 0), 0, 100);
   for (const [id, r] of Object.entries(p.relacje)) p.relacje[id] = r * 0.995;

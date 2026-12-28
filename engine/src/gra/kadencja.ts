@@ -1,5 +1,5 @@
 /** Życie dłuższe niż jedna kampania: nowa kadencja, wybory głowy państwa, komisje śledcze, rozłamy i koniec partii. */
-import { dodajZuzycie } from './przeplywy.ts';
+import { dodajZuzycie, odbuduj } from './przeplywy.ts';
 import { frakcjaOsoby } from './frakcje.ts';
 import { dodajDni, dodajMiesiace } from '../kalendarz.ts';
 import { strumien } from '../losowosc.ts';
@@ -196,6 +196,10 @@ function poWyborach(w: Swiat, s: StanGry, poprzednie: StanGry['archiwum'][number
   for (const p of grajace(w, s)) {
     const [teraz, dawniej] = [wynik[p.id]?.procent ?? 0, poprzednie?.[p.id]?.procent ?? 100 * (w.t.model.start[p.id] ?? 0)];
     const porazka = dawniej > 1 && (teraz < 0.68 * dawniej || (!wynik[p.id]?.mandaty && mandatyDawniej(poprzednie, w, p.id) > 0));
+    // Przegrana, na którą czekało się całą kadencję, podważa sens przywództwa; wygrana daje nowy kredyt
+    const zwyciezca = Math.max(...Object.values(wynik).map((x) => x.procent));
+    if (dawniej >= 12 && !s.rzad.udzial[p.id] && teraz < zwyciezca) dodajZuzycie(s, p.id, w.t.parametry.zuzyciePrzegranej * ogranicz(1 + (dawniej - teraz) / 12, 0.5, 2));
+    else if (teraz === zwyciezca && !s.rzad.udzial[p.id]) odbuduj(s, p.id, 0.8);
     if (p.id === s.gracz) {
       if (porazka) dodajSprawe(s, kartaKongresu(s, p, 'Kto odpowie za wynik?', `Partia miała około ${dawniej.toFixed(0)}% głosów, a teraz ma ${teraz.toFixed(1).replace('.', ',')}%. Działacze żądają rozliczeń.`, 'trwac'));
       continue;

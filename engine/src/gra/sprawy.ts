@@ -1,4 +1,5 @@
 /** Sprawy parlamentu i rządu, w których decyduje lider. Każda ma termin i rozsądny wybór domyślny: brak odpowiedzi nie psuje gry. */
+import { poOdejsciu } from './wiezi.ts';
 import { rozstrzygnijFabule } from './fabuly.ts';
 import { rozstrzygnijEpoke } from './epoki.ts';
 import { rozstrzygnijSlowa } from './slowa.ts';
@@ -35,6 +36,7 @@ import { drukBudzetu, propozycjaBudzetu } from './budzet.ts';
 import { zlozBudzet } from './posiedzenie.ts';
 import { rozstrzygnijInterakcje } from './interakcje.ts';
 import { rozstrzygnijKoalicjeLokalna, rozstrzygnijLokalna } from './samorzad.ts';
+import { rozstrzygnijDawnaSprawe } from './dawneSprawy.ts';
 import { rozstrzygnijOdplyw } from './przeplywy.ts';
 import { rozstrzygnijBoom } from './rozped.ts';
 import { rozstrzygnijZarzad } from './zarzad.ts';
@@ -220,7 +222,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
         return { ok: true, opis: `${nazwaOsoby(os)} zostaje. Ambitni koledzy notują, że warto grozić odejściem.` };
       } else for (const y of s.osoby) if (y.partia === ja.id) y.lojalnosc = Math.min(100, y.lojalnosc + 1);
       const dokad = s.partie.some((p) => p.id === tekst('dokad') && p.wycofana === undefined) ? tekst('dokad') : w.t.kraj.zbiorcza;
-      przenies(w, s, os, dokad);
+      przenies(w, s, os, dokad); poOdejsciu(s, os.id, nazwaOsoby(os), ja.id, dokad);
       uzupelnijZaplecze(w, s);
       zapisz(s, 'partie', `${nazwaOsoby(os)} odchodzi z klubu ${ja.skrot}${dokad === w.t.kraj.zbiorcza ? '' : ` i przechodzi do ${skr(s, dokad)}`}.`, ja.id, true);
       return { ok: true, opis: `${nazwaOsoby(os)} odchodzi.` };
@@ -288,6 +290,7 @@ function wykonajWybor(w: Swiat, s: StanGry, x: Sprawa, opcja: string): Skutek {
     case 'druga-miasta': s.samorzad.wskazanie = opcja; return { ok: true, opis: opcja === 'nikt' ? 'W każdym mieście zdecydują wyborcy.' : 'Lokalni ludzie dostają jasny sygnał.' };
     case 'przywodztwo': return rozstrzygnijPrzywodztwo(w, s, opcja);
   }
+  if (x.typ === 'dawna-sprawa') return rozstrzygnijDawnaSprawe(s, x, opcja);
   if (x.typ === 'odplyw') return rozstrzygnijOdplyw(s, x, opcja);
   if (x.typ === 'boom' || x.typ === 'idea') return rozstrzygnijBoom(w, s, x, opcja);
   if (x.typ === 'zarzad') return rozstrzygnijZarzad(w, s, x, opcja);

@@ -103,9 +103,9 @@
   },
   "polowaZaniku": {
     "kampania": {
-      "wartosc": 4,
-      "status": "ZAŁOŻENIE",
-      "opis": "Po ilu tygodniach skutek słabnie o połowę"
+      "wartosc": 2.5,
+      "status": "OSZACOWANE",
+      "opis": "Po ilu tygodniach skutek słabnie o połowę. W eksperymentach reklama znika po 1-2 tygodniach; dłużej, bo działania partii to także rozmowy i spotkania"
     },
     "wydarzenie": {
       "wartosc": 6,

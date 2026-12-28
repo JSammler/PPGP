@@ -22,8 +22,11 @@ export function przeniesZapis(s: StanGry): void {
   s.przeplywy ??= { zuzycie: {}, wpadki: {}, stale: {}, wahajacy: {}, tlo: 0.11, strumienie: {}, liderzy: {}, odplywy: {}, szczyty: {} };
   // Wersja 1.3 karała małe nowe partie za sam rozmiar i ta strata rosła bez końca. Zdejmujemy ją, żeby gracz nie musiał jej odrabiać
   for (const p of s.partie) if (p.nowa) s.przeplywy.stale[p.id] = Math.max(-0.5, s.przeplywy.stale[p.id] ?? 0);
+  // Dawne wpisy miały daty techniczne
+  for (const k of s.kronika) k.tekst = zDatami(k.tekst);
   s.wersja = WERSJA_STANU;
 }
+
 export { CECHY, type Cecha } from './cechy.ts';
 /** Tyle o liderze podaje gracz przy zakładaniu partii. */
 export interface DaneLidera { imie: string; nazwisko: string; plec: 'k' | 'm'; wiek: number; cechy: Record<Cecha, number>; przeszlosc: string }
@@ -292,6 +295,7 @@ export interface WynikArchiwalny {
 }
 /** Trwałe przepływy wyborców. Udziały liczone wśród wszystkich wyborców, `stale` w logarytmie szans. */
 export interface Przeplywy {
+  /** Głośne wpadki, do których ktoś może wrócić. */ afery?: { partia: string; tydzien: number; data: string; sila: number; odslona: number }[];
   /** Żelazny elektorat: udział wyborców, którzy zostają przy partii mimo wszystko. */ rdzen?: Record<string, number>;
   /** 0-100, utracone zaufanie. */ zuzycie: Record<string, number>; /** Suma złych ocen z bieżącego tygodnia. */ wpadki: Record<string, number>; stale: Record<string, number>;
   /** Niezdecydowani według partii, z której odeszli. */ wahajacy: Record<string, number>; /** Niezdecydowani bez dawnej partii. */ tlo: number;

@@ -84,7 +84,7 @@ describe('skutki działań', () => {
     const zysk = (ile: number, tydzien = 0): number => kraj({ ...z(...Array.from({ length: ile }, () => wplyw({ partia: 'ko', sila: 0.015 }))), tydzien })[p('ko')]! - kraj(n0)[p('ko')]!;
     expect(zysk(10)).toBeLessThan(10 * zysk(1) * 0.75);
     expect(zysk(1000)).toBeLessThan(0.05);
-    expect(zysk(1, 4) / zysk(1)).toBeCloseTo(0.5, 1);
+    expect(zysk(1, m.par.polowaZaniku.kampania) / zysk(1)).toBeCloseTo(0.5, 1);
     let n = z(wplyw({ partia: 'ko', sila: 0.015 }));
     for (let i = 0; i < 60; i++) n = nastepnyTydzien(m, n, 1);
     expect(n.wplywy).toHaveLength(0);
