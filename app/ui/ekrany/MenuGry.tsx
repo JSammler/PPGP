@@ -5,8 +5,8 @@ import { wolaj } from '../klient.ts';
 import { Kropka, Okno } from '../czesci.tsx';
 import { dataDluga } from '../format.ts';
 
-export interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean; /** Które głosowania otwierają salę obrad. */ transmisje: 'wszystkie' | 'wazne' | 'nigdy'; /** Jak ogłaszany jest exit poll. */ noc: 'sztaby' | 'slupki' | 'bez' }
-const DOMYSLNE: Ustawienia = { motyw: 'auto', kontrast: false, tekst: 100, ruch: true, transmisje: 'wazne', noc: 'sztaby' };
+export interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean; /** Które głosowania otwierają salę obrad. */ transmisje: 'wszystkie' | 'wazne' | 'nigdy'; /** Jak ogłaszany jest exit poll. */ noc: 'sztaby' | 'slupki' | 'bez'; dzwiek: boolean }
+const DOMYSLNE: Ustawienia = { motyw: 'auto', kontrast: false, tekst: 100, ruch: true, transmisje: 'wazne', noc: 'sztaby', dzwiek: true };
 export const KontekstUstawien = createContext<ReturnType<typeof uzyjUstawien>>([DOMYSLNE, () => {}]);
 export const uzyjWspolnych = (): ReturnType<typeof uzyjUstawien> => useContext(KontekstUstawien);
 export function uzyjUstawien(): [Ustawienia, (u: Partial<Ustawienia>) => void] {
@@ -19,6 +19,7 @@ export function uzyjUstawien(): [Ustawienia, (u: Partial<Ustawienia>) => void] {
     ciemny.addEventListener('change', f);
     h.dataset['kontrast'] = String(u.kontrast);
     h.dataset['ruch'] = String(u.ruch);
+    h.dataset['dzwiek'] = String(u.dzwiek);
     h.style.fontSize = `${u.tekst}%`;
     localStorage.setItem('ustawienia', JSON.stringify(u));
     return () => ciemny.removeEventListener('change', f);
@@ -33,6 +34,7 @@ export function PanelUstawien({ ustawienia: [u, zmien] }: { ustawienia: ReturnTy
     <label>Głosowania na żywo<select value={u.transmisje} onChange={(e) => zmien({ transmisje: e.target.value as Ustawienia['transmisje'] })}><option value="wazne">Tylko ważne</option><option value="wszystkie">Wszystkie</option><option value="nigdy">Nie otwieraj sali</option></select></label>
     <label className="tak"><input type="checkbox" checked={u.kontrast} onChange={(e) => zmien({ kontrast: e.target.checked })} />Wysoki kontrast</label>
     <label className="tak"><input type="checkbox" checked={u.ruch} onChange={(e) => zmien({ ruch: e.target.checked })} />Animacje</label>
+    <label className="tak"><input type="checkbox" checked={u.dzwiek} onChange={(e) => zmien({ dzwiek: e.target.checked })} />Dźwięki (dżingiel, gwar sali, laska marszałkowska)</label>
   </div>;
 }
 export function ListaZapisow({ wczytaj }: { wczytaj: (v: Widok) => void }) {

@@ -1,32 +1,24 @@
-import { Info, Karta, Wskazowki, uzyjGry, Kropka } from '../czesci.tsx';
+import { Info, Karta, uzyjGry, Kropka } from '../czesci.tsx';
 import type { Widok } from '../../../engine/src/index.ts';
 import { RaportSztabu } from './Dzialania.tsx';
 import { WspolneListy } from './Sondaze.tsx';
-import { KartaOferty } from './Wybory.tsx';
+import { Skrzynka } from './Skrzynka.tsx';
+import { BanerEpoki } from './Historie.tsx';
+import { Odznaka, Scena } from '../Sceny.tsx';
 import { PasekKryzysu } from './Kryzys.tsx';
 import { KtoRzadzi, NaPosiedzeniu } from '../panstwo.tsx';
-import { DziennikDecyzji, Fale, Gabinet, Kafle, Zmiany } from './Biuro.tsx';
+import { DziennikDecyzji, Fale, Gabinet, Kafle } from './Biuro.tsx';
 import { OdOstatniejTury, WToku } from './Ruch.tsx';
 import { CelKwartalu } from './Grafik.tsx';
 import { Wklady } from '../wykresy.tsx';
 import { dataDluga, dataKrotka, DNI, GLOS, ile, liczba, PRZYCZYNA, PRZYCZYNA_OPIS, setne, TYGODNIE, zeZnakiem } from '../format.ts';
 
-export function Wydarzenia() {
-  const { v, rob, zajete, decyzje, idz } = uzyjGry();
-  return <>
-    {decyzje.map((d, i) => <Karta key={`d${i}`} tytul={d.tytul} klasa="rozstrzygniete"><p className="drobne">Twoja decyzja: {d.wybor}</p><p>{d.opis}</p><Zmiany lista={d.zmiany} puste="Na razie nic się nie zmieniło. Skutki przyjdą później albo zależą od innych." /></Karta>)}
-    {v.sprawy.map((w) => <Karta key={w.klucz} tytul={w.tytul} klasa="wydarzenie" dodatek={<span className="termin">{{ wstrzas: 'nagłe zdarzenie', budowa: 'budowa', cel: 'cel kwartału', boom: 'fala poparcia', idea: 'moda na ideę', spolka: 'spółki państwowe', 'zadanie-org': 'organizacje', protest: 'protest', kryzys: 'kryzys', 'kryzys-opozycja': 'kryzys', sledcza: 'komisja śledcza', przywodztwo: 'kongres', kontrasygnata: 'podpis', gosc: 'dyplomacja', 'rozmowy-gosc': 'dyplomacja', glosowanie: 'Sejm', dlug: 'Sejm', posel: 'klub', zarzad: 'zarząd partii', frakcja: 'frakcje w partii', miedzy: 'inne partie', debata: 'debata', sad: 'sąd', sedzia: 'Trybunał', wyrok: 'Trybunał', 'oferta-rzadu': 'negocjacje koalicyjne', lokalna: 'samorząd', unia: 'Unia', gwiazda: 'partia', 'koalicja-lokalna': 'samorząd', kampania: 'kampania', glowa: 'wybory prezydenckie', 'glowa-druga': 'wybory prezydenckie', 'druga-miasta': 'druga tura w miastach' }[w.typ] ?? 'rząd i parlament'} · {w.tygodni <= 1 ? 'ostatni tydzień na decyzję' : `${ile(w.tygodni, TYGODNIE)} na decyzję`}</span>}>
-      <p>{w.tekst}</p>
-      <div className="opcje">{w.opcje.map((o) => <button type="button" key={o.id} disabled={zajete} onClick={() => { void rob('sprawa', { klucz: w.klucz, opcja: o.id }).then((x) => { if (x.ok && (w.typ === 'misja' || w.typ === 'budzet') && o.id === 'sam') idz('rzad'); if (x.ok && w.typ === 'oferta-rzadu' && o.id === 'rozmowy') idz('rzad'); }); }}><b>{o.tekst}</b><span>{o.opis}</span></button>)}</div>
-    </Karta>)}
-    {v.oferty.map((o) => <KartaOferty key={`${o.arena}/${o.od}`} o={o} />)}
-    {v.wydarzenia.map((w) => <Karta key={w.klucz} tytul={w.tytul} klasa="wydarzenie" dodatek={<span className="termin">{w.kategoria} · {w.termin <= (v.tura.dni ? 1 : v.tura.ile) ? 'ostatnia tura na decyzję' : `${ile(w.termin, TYGODNIE)} na decyzję`}</span>}>
-      <p>{w.tekst}</p>
-      <div className="opcje">{w.opcje.map((o, i) => <button type="button" key={i} disabled={zajete} onClick={() => void rob('decyzja', { klucz: w.klucz, opcja: i })}><b>{o.tekst}</b><span>{o.ryzyko}</span><Wskazowki lista={o.skutki} /></button>)}</div>
-    </Karta>)}
-  </>;
+/** Nowy raport roczny i świeże osiągnięcia: małe święta, które łatwo przegapić. */
+function Nowosci() {
+  const { v, idz } = uzyjGry();
+  return <>{v.rok && <button type="button" className="nowy-raport" onClick={() => idz('raporty')}><Scena nazwa="miasto" kolor={v.moja.kolor} /><span><small>Świeżo z drukarni</small><b>Raport za {v.rok} rok jest gotowy</b><em>Podsumowanie roku, Sejmu i partii, do czytania albo zapisania jako PDF</em></span></button>}
+    {v.noweOsiagniecia.map((o) => <button key={o.id} type="button" className="nowe-osiagniecie" onClick={() => idz('historie')}><Odznaka nazwa={o.obraz} /><span><small>Osiągnięcie</small><b>{o.nazwa}</b><em>{o.opis}</em></span></button>)}</>;
 }
-
 /** Trwająca kampania do urzędu prezydenta, samorządu albo Parlamentu Europejskiego: na samej górze, żeby nie minęła niezauważona. */
 function BanerWyborow() {
   const { v, idz } = uzyjGry();
@@ -124,13 +116,13 @@ export function Pulpit() {
   const { v, idz } = uzyjGry();
   const partie = [...v.partie].filter((p) => !p.zbiorcza && p.wycofana === null).sort((a, b) => b.sondaz - a.sondaz);
   const spokojnie = !v.wydarzenia.length && !v.sprawy.length && !v.oferty.length;
-  return <><h1 className="ukryte">Biuro</h1><Gabinet /><Kafle /><WToku /><Fale /><div className="pulpit">
+  return <><h1 className="ukryte">Biuro</h1><Gabinet /><Kafle /><BanerEpoki /><Nowosci /><WToku /><Fale /><div className="pulpit">
     <div className="kolumna" id="decyzje">
       <BanerWyborow />
       <NaPosiedzeniu />
       <PasekKryzysu />
       <OdOstatniejTury />
-      <Wydarzenia />
+      <Skrzynka />
       {spokojnie && <Karta tytul={v.faza === 'po' ? 'Wyniki są znane' : 'Nic nie czeka na decyzję'}><p>{v.faza === 'po' ? 'Wyniki znajdziesz w wieczorze wyborczym. Przycisk „Nowa kadencja” przenosi do pierwszego posiedzenia Sejmu.' : 'Sztab pracuje według stałego planu. Możesz zająć się projektami w Sejmie, rozmowami albo przewinąć czas do następnej sprawy.'}</p>{v.faza !== 'po' && <p className="przyciski"><button type="button" onClick={() => idz('parlament')}>Sejm i Senat</button><button type="button" onClick={() => idz('dzialania')}>Działania</button></p>}</Karta>}
       <DziennikDecyzji />
       <WUnii />

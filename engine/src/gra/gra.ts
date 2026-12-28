@@ -138,6 +138,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   for (const p of grajace(w, s)) p.zaplecze = zapleczeStartowe(p.nowa ? 0 : srednia(w, s)[p.id] ?? 0);
   tydzienMediow(w, s, {});
   zapiszHistorie(w, s);
+  s.samouczek = 0;
   zastosujScenariusz(w, s, start.scenariusz);
   tydzienRocznika(w, s);
   { const p = partia(s, s.gracz), n = dlugoscTury(w, s).ile; p.dni *= n; p.sztab *= n; }

@@ -1,4 +1,5 @@
 /** To, co widzi gracz: sondaże, dane publiczne i sprawy własnej partii. Prawdziwego poparcia tu nie ma i nie wolno go dodać. */
+import { charakter, stosunek } from './wiezi.ts';
 import { widokFabul } from './fabuly.ts';
 import { widokEpok } from './epoki.ts';
 import { widokRywali } from './rywale.ts';
@@ -165,7 +166,7 @@ export function widok(w: Swiat, s: StanGry) {
       const d = znajdz(t.wydarzenia, a.id, 'wydarzenie');
       return { klucz: a.klucz, id: d.id, kategoria: d.kategoria, tytul: d.tytul, tekst: wstawNazwy(s, d.tekst, a.partia), termin: a.termin - s.tydzien, opcje: d.opcje.map((o) => ({ tekst: wstawNazwy(s, o.tekst, a.partia), ryzyko: o.ryzyko, skutki: wskazowki(w, o), losowe: o.wyniki.length > 1 })) };
     }),
-    sprawy: s.sprawy.map((x) => ({ klucz: x.klucz, typ: x.typ, tytul: x.tytul, tekst: x.tekst, tygodni: x.termin - s.tydzien, opcje: x.opcje, obraz: x.obraz ?? null, postacie: x.postacie ?? [], watek: x.watek ?? null, wazna: WAZNE.test(x.typ), dane: x.typ === 'slowa' ? x.dane ?? null : null })), plan: s.plan, raporty: s.raporty.slice(-12), budzetSztabu: Math.round(budzetSztabu(s, ja)), zarzad: widokZarzadu(s), wnetrze: widokFrakcji(w, s), debaty: widokDebat(s), inicjatywy: Object.fromEntries(grajace(w, s).filter((p) => p.id !== s.gracz).map((p) => [p.id, t.interakcje.filter((d) => d.gracz).map((d) => ({ id: d.id, nazwa: d.gracz!, przeszkoda: przeszkodaInicjatywy(w, s, d, p.id) }))])),
+    sprawy: s.sprawy.map((x) => ({ klucz: x.klucz, typ: x.typ, tytul: x.tytul, tekst: x.tekst, tygodni: x.termin - s.tydzien, opcje: x.opcje, obraz: x.obraz ?? null, postacie: x.postacie ?? [], watek: x.watek ?? null, wazna: WAZNE.test(x.typ), dane: x.typ === 'slowa' ? x.dane ?? null : null })), plan: s.plan, raporty: s.raporty.slice(-12), budzetSztabu: Math.round(budzetSztabu(s, ja)), zarzad: widokZarzadu(w, s), wnetrze: widokFrakcji(w, s), debaty: widokDebat(s), inicjatywy: Object.fromEntries(grajace(w, s).filter((p) => p.id !== s.gracz).map((p) => [p.id, t.interakcje.filter((d) => d.gracz).map((d) => ({ id: d.id, nazwa: d.gracz!, przeszkoda: przeszkodaInicjatywy(w, s, d, p.id) }))])),
     samorzad: { data: s.samorzad.data, koniec: s.samorzad.koniec, opieka: s.samorzad.opieka.length, rzadzimy: Object.values(s.samorzad.jednostki).some((j) => j.szef?.partia === s.gracz) },
     unia: { wybory: s.unia.dataWyborow, koniec: s.unia.koniec, zalegle: s.unia.wdrozenia.filter((x) => x.krok > 0).length, zamrozone: s.unia.fundusze.zamrozone > 0, glosowania: doGlosowaniaUE(s).map((a) => ({ nr: a.nr, nazwa: wzorAktu(w, a).nazwa, gdzie: a.etap as 'parlament' | 'rada' })), ostatnie: s.unia.glosowania.flatMap((g) => { const a = s.unia.akty.find((x) => x.nr === g.nr); return a ? [{ nr: g.nr, gdzie: g.gdzie, nazwa: wzorAktu(w, a).nazwa, przyjete: (g.gdzie === 'rada' ? a.rada : a.pe)!.przyjete }] : []; }) },
     parlamentTydzien: wTygodniu(s), panstwo: widokPanstwa(w, s), posiedzenie: porzadekObradTygodnia(w, s).map((x) => ({ ...x, komisja: x.komisja ? znajdz(t.komisje, x.komisja, 'komisja').nazwa : null })), sondazeAWynik: s.archiwum.map((a) => ({ data: a.data, partie: Object.entries(a.partie).filter(([id]) => id !== t.kraj.zbiorcza && a.przed[id]).map(([id, x]) => ({ id, wynik: x.procent, sondaz: a.przed[id]!.sondaz, nastroje: a.przed[id]!.nastroje })).filter((x) => x.wynik >= 0.5 || x.sondaz >= 0.5).sort((x, y) => y.wynik - x.wynik) })), komitetySondaz: s.wybory.wynik ? [] : (s.wybory.komitety.length ? s.wybory.komitety : s.porozumienia.parlament).filter((k) => k.czlonkowie.length > 1).map((k) => ({ nazwa: k.nazwa, forma: 'rodzaj' in k ? (k.rodzaj === 'koalicja' ? 'koalicja' as const : 'lista' as const) : k.forma, czlonkowie: k.czlonkowie, sondaz: zaokr(100 * k.czlonkowie.reduce((a, id) => a + (sr[id] ?? 0), 0)) })), kadencja: s.parlament.kadencja, koniecKadencji: s.parlament.koniec, przemowienie: s.wybory.przemowienie ?? null, tworzeRzad: s.rzad.proces?.kandydat === s.gracz && !s.wybory.wynik, mandatyKlubow: mandaty0(s),
@@ -219,12 +220,14 @@ export function prognozaGracza(w: Swiat, s: StanGry, losowania = 200) {
 }
 export type PrognozaGracza = ReturnType<typeof prognozaGracza>;
 
-function widokZarzadu(s: StanGry) {
+function widokZarzadu(w: Swiat, s: StanGry) {
   const p = partia(s, s.gracz);
   const ludzie = s.osoby.filter((o) => o.partia === p.id);
   return {
-    funkcje: FUNKCJE_ZARZADU.map((f) => { const o = ludzie.find((x) => x.id === p.zarzad[f.id]); return { id: f.id, nazwa: f.nazwa, opis: f.opis, cecha: f.cecha, osoba: o ? { id: o.id, nazwa: nazwaOsoby(o), ocena: Math.round(o.cechy[f.cecha]), lojalnosc: Math.round(o.lojalnosc), ambicja: Math.round(o.ambicja) } : null, wplyw: Math.round(100 * (wplywZarzadu(s, p, f.id) - 1)) }; }),
-    kandydaci: ludzie.map((o) => ({ id: o.id, nazwa: nazwaOsoby(o), cechy: o.cechy, lojalnosc: Math.round(o.lojalnosc) })).sort((a, b) => (a.nazwa < b.nazwa ? -1 : 1)),
+    funkcje: FUNKCJE_ZARZADU.map((f) => { const o = ludzie.find((x) => x.id === p.zarzad[f.id]); return { id: f.id, nazwa: f.nazwa, opis: f.opis, cecha: f.cecha, osoba: o ? { id: o.id, nazwa: nazwaOsoby(o), ocena: Math.round(o.cechy[f.cecha]), lojalnosc: Math.round(o.lojalnosc), ambicja: Math.round(o.ambicja), plec: o.plec, wiek: o.wiek, cel: charakter(w, o).cel.nazwa, usposobienie: charakter(w, o).usposobienie.nazwa, doLidera: Math.round(stosunek(s, o.id, p.lider.id)) } : null, wplyw: Math.round(100 * (wplywZarzadu(s, p, f.id) - 1)) }; }),
+    // Kto przy stole się lubi, a kto nie: z tego biorą się sojusze i kłótnie
+    pary: (s.ludzie?.wiezi ?? []).filter((v) => Math.abs(v.ile) >= 15 && [v.a, v.b].every((id) => id === p.lider.id || Object.values(p.zarzad).includes(id))).map((v) => ({ a: v.a, b: v.b, ile: Math.round(v.ile), powod: v.powod })), lider: p.lider.id,
+    kandydaci: ludzie.map((o) => ({ id: o.id, nazwa: nazwaOsoby(o), plec: o.plec, wiek: o.wiek, ambicja: Math.round(o.ambicja), cechy: o.cechy, lojalnosc: Math.round(o.lojalnosc) })).sort((a, b) => (a.nazwa < b.nazwa ? -1 : 1)),
   };
 }
 function widokDebat(s: StanGry) {

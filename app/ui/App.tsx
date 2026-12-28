@@ -28,27 +28,17 @@ import { Kronika } from './ekrany/Kronika.tsx';
 import { Pomoc } from './ekrany/Pomoc.tsx';
 import { Wieczor } from './ekrany/Wieczor.tsx';
 import { Posiedzenie } from './ekrany/Posiedzenie.tsx';
+import { Narada } from './ekrany/Narada.tsx';
+import { Strategia } from './ekrany/Strategia.tsx';
+import { Rywale } from './ekrany/Rywale.tsx';
+import { Historie } from './ekrany/Historie.tsx';
+import { Raporty } from './ekrany/Raporty.tsx';
+import { Samouczek } from './ekrany/Samouczek.tsx';
+import { RozmowaWStudiu } from './ekrany/RozmowaWStudiu.tsx';
+import { Dzialy, EKRANY, Naglowek, Szukaj } from './Nawigacja.tsx';
+import { zagraj } from './dzwiek.ts';
 
-/** Menu w sześciu działach. Klawisz działa z każdego miejsca; słowa pomagają znaleźć ekran przez Ctrl+K. */
-const MENU: readonly { nazwa: string; kolor: string; ekrany: readonly [Ekran, string, string, string, string][] }[] = [
-  { nazwa: 'Partia', kolor: '#2f6fb3', ekrany: [['pulpit', 'Biuro', '1', '🏠', 'pulpit start telewizor decyzje dashboard'], ['dzialania', 'Działania', '2', '📋', 'plan sztab grafik lider czas forma cel spot objazd kampania zbiórka'], ['partia', 'Moja partia', '3', '🚩', 'pieniądze kasa kredyt frakcje zarząd listy lider członkowie'], ['media', 'Media', '9', '📺', 'prasa redakcje debaty rzecznik briefing sprostowanie telewizja']] },
-  { nazwa: 'Kraj', kolor: '#2e8b57', ekrany: [['sondaze', 'Sondaże', '5', '📈', 'poparcie wykres mandaty'], ['mapa', 'Mapa', '4', '🗺️', 'województwa powiaty'], ['spoleczenstwo', 'Społeczeństwo', '6', '👥', 'problemy grupy nastroje poglądy'], ['organizacje', 'Organizacje', 'O', '🤝', 'związki kościół protest pracodawcy']] },
-  { nazwa: 'Państwo', kolor: '#a8432f', ekrany: [['parlament', 'Sejm i Senat', 'S', '🏛️', 'ustawy głosowania kluby poprawki komisje'], ['rzad', 'Rząd', '8', '💼', 'ministrowie koalicja spółki kryzys ambasadorowie budżet'], ['samorzad', 'Samorząd', 'W', '🏘️', 'miasta powiaty sejmiki budowy inwestycje'], ['unia', 'Unia', 'E', '⭐', 'europa bruksela dyrektywy fundusze delegacja europosłowie dotacje'], ['sady', 'Trybunał i sądy', 'J', '⚖️', 'sędziowie skarga proces'], ['ustroj', 'Ustrój', 'U', '📜', 'konstytucja ordynacja reguły']] },
-  { nazwa: 'Rywalizacja', kolor: '#8a5fb0', ekrany: [['wybory', 'Wybory', 'V', '🗳️', 'listy koalicja referendum prezydent'], ['partie', 'Partie i rozmowy', '7', '💬', 'rywale umowy transfer'], ['ludzie', 'Politycy', 'L', '👤', 'posłowie osoby życiorys']] },
-  { nazwa: 'Archiwum', kolor: '#8a7440', ekrany: [['kronika', 'Kronika', '0', '📰', 'historia bilans kadencji dawne partie'], ['pomoc', 'Pomoc', 'H', '❔', 'jak grać klawisze']] },
-];
-/** Szybkie przejście: wpisz kilka liter i naciśnij Enter. */
-function Szukaj({ zamknij, idz }: { zamknij: () => void; idz: (e: Ekran) => void }) {
-  const [t, ustaw] = useState('');
-  const [n, ustawN] = useState(0);
-  const prosto = (x: string): string => x.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l');
-  const l = EKRANY.filter(([, nazwa, , , slowa]) => prosto(t).split(/\s+/).every((s) => prosto(`${nazwa} ${slowa}`).includes(s)));
-  const wejdz = (e?: Ekran): void => { if (e) { idz(e); zamknij(); } };
-  return <Okno tytul="Dokąd?" zamknij={zamknij}><input autoFocus type="search" aria-label="Szukaj ekranu" placeholder="np. kasa, debata, sędziowie" value={t} onChange={(e) => { ustaw(e.target.value); ustawN(0); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); wejdz(l[n]?.[0]); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); ustawN((x) => Math.max(0, Math.min(l.length - 1, x + (e.key === 'ArrowDown' ? 1 : -1)))); } }} />
-    <ul className="wyniki-szukania">{l.map(([id, nazwa, k, ikona], i) => <li key={id}><button type="button" className={i === n ? 'wybrany' : ''} onClick={() => wejdz(id)}><span aria-hidden>{ikona}</span>{nazwa}<kbd>{k}</kbd></button></li>)}{!l.length && <li className="drobne">Nie ma takiego ekranu.</li>}</ul></Okno>;
-}
-const EKRANY = MENU.flatMap((d) => d.ekrany);
-const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, wybory: Wybory, parlament: Parlament, rzad: Rzad, sady: Sady, samorzad: Samorzad, unia: Unia, organizacje: Organizacje, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc };
+const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, wybory: Wybory, parlament: Parlament, rzad: Rzad, sady: Sady, samorzad: Samorzad, unia: Unia, organizacje: Organizacje, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc, narada: Narada, strategia: Strategia, rywale: Rywale, historie: Historie, raporty: Raporty };
 
 export function App() {
   const [sl, ustawSl] = useState<Slowniki | null>(null);
@@ -74,6 +64,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const [wieczor, ustawWieczor] = useState(v.faza === 'po');
   const [czlowiek, ustawCzlowieka] = useState<string | null>(null);
   const [sala, ustawSale] = useState<{ relacje: number[]; koniec: 'tura' | 'przewin' | null } | null>(null);
+  const [rozmowaPominieta, ustawRozmowe] = useState(false);
   const [archiwalny, ustawArchiwalny] = useState<string | null>(null);
   const { transmisje } = ustawienia[0];
   const blokada = useRef(false);
@@ -106,6 +97,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
         if (r.widok.sprawy.some((y) => y.klucz === klucz)) ustawDymek(odp);
         else ustawDecyzje((l) => [...l, { tytul: w.tytul, wybor: w.opcje.find((y) => y.id === opcja)?.tekst ?? '', opis: odp.tekst, zmiany: r.zmiany }]);
       } else if (!wSali || !odp.ok) ustawDymek(odp);
+      if (!odp.ok) zagraj('alarm'); else if (m === 'decyzja' || m === 'sprawa') zagraj('papier');
       ustawV(r.widok);
       return odp;
     });
@@ -124,6 +116,8 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       ustawDecyzje([]);
       ustawPominiete(false);
       ustawPoprzedni(v);
+      ustawRozmowe(false);
+      if (r.widok.noweOsiagniecia.some((o) => !v.noweOsiagniecia.some((y) => y.id === o.id))) zagraj('sukces');
       ustawV(r.widok);
       if (r.powod) ustawDymek({ ok: true, tekst: m === 'przewin' ? `${ile(r.tur, r.widok.dzienna ? DNI : TYGODNIE)} dalej. ${r.powod}` : r.powod });
       const pokaz = transmisje === 'nigdy' ? [] : r.nowe.filter((x) => x.ludzie || transmisje === 'wszystkie').map((x) => x.id);
@@ -138,12 +132,12 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const zakoncz = useCallback((m: 'tura' | 'przewin') => { if (uwagi.length && !pominiete) ustawPominiete(true); else if (doSali) { ustawPominiete(false); ustawSale({ relacje: [], koniec: m }); } else koniecTury(m); }, [uwagi, pominiete, koniecTury, doSali]);
 
   useEffect(() => {
-    if (sala || archiwalny || v.wieczory.length) return;
+    if (sala || archiwalny || v.wieczory.length || (v.studio && !rozmowaPominieta)) return;
     const f = (e: KeyboardEvent): void => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!document.querySelector('dialog[open]')) ustawSzukam(true); return; }
       if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (e.target as HTMLElement).closest('input:not([type=checkbox], [type=radio], [type=range]), select, textarea')) return;
-      const x = EKRANY.find(([, , k]) => k === e.key.toUpperCase());
-      if (x) idz(x[0]);
+      const x = EKRANY.find((y) => y.klawisz === e.key.toUpperCase());
+      if (x) idz(x.id);
       else if (e.key === 'Escape') ustawMenu(true);
       else if (v.faza !== 'po' && e.key.toUpperCase() === 'T') zakoncz('tura');
       else if (v.faza !== 'po' && e.key.toUpperCase() === 'P') zakoncz('przewin');
@@ -152,7 +146,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
     };
     window.addEventListener('keydown', f);
     return () => window.removeEventListener('keydown', f);
-  }, [idz, zakoncz, v.faza, v.wieczory, archiwalny, sala]);
+  }, [idz, zakoncz, v.faza, v.wieczory, v.studio, rozmowaPominieta, archiwalny, sala]);
 
   const ja = v.partie.find((p) => p.id === v.gracz)!;
   const doDecyzji = v.wydarzenia.length + v.oferty.length + v.sprawy.length;
@@ -166,6 +160,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   // Najpierw głosowania z tego tygodnia, potem noc wyborcza
   const noc = archiwalny ?? v.wieczory[0];
   if (noc && !sala) return <Gra.Provider value={kontekst}><WieczorOgolny key={noc} id={noc} zamknij={() => { if (archiwalny) ustawArchiwalny(null); else void rob('wieczorObejrzany', { id: noc }).then(() => { ustawDymek(null); idz('wybory'); }); }} /></Gra.Provider>;
+  if (v.studio && !rozmowaPominieta && !sala) return <Gra.Provider value={kontekst}><RozmowaWStudiu pomin={() => ustawRozmowe(true)} />{dymki}</Gra.Provider>;
   if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} zamknij={() => ustawSale(null)} koniec={sala.koniec ? () => koniecTury(sala.koniec!) : null} />{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
   return <Gra.Provider value={kontekst}>
     <a className="pomin" href="#tresc">Przejdź do treści</a>
@@ -173,7 +168,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       <nav aria-label="Ekrany">
         <button type="button" className="tozsamosc" onClick={() => idz('partia')}><Znak p={ja} duzy /><span><b>{ja.nazwa}</b><small>{ja.lider}</small></span></button>
         <button type="button" className="szukaj" onClick={() => ustawSzukam(true)}>Szukaj <kbd>Ctrl K</kbd></button>
-        <div className="dzialy">{MENU.map((d) => <section key={d.nazwa} style={{ ['--dzial' as string]: d.kolor }}><h2>{d.nazwa}</h2><ul>{d.ekrany.map(([id, nazwa, k, ikona]) => <li key={id}><button type="button" aria-current={ekran === id ? 'page' : undefined} onClick={() => idz(id)}><i aria-hidden>{ikona}</i><span>{nazwa}</span>{znaczek[id] ? <em aria-label={`${znaczek[id]} spraw`}>{znaczek[id]}</em> : <kbd>{k}</kbd>}</button></li>)}</ul></section>)}</div>
+        <Dzialy ekran={ekran} idz={idz} znaczek={znaczek} />
         <button type="button" className="cichy menu" onClick={() => ustawMenu(true)}>Menu i zapisy <kbd>Esc</kbd></button>
       </nav>
       <header className="gora">
@@ -185,12 +180,14 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
           <div><dt>Sondaże</dt><dd>{ja.sondaz.toLocaleString('pl-PL')}%</dd></div>
         </dl>
         {v.faza === 'po' ? <div className="tura"><button type="button" onClick={() => ustawWieczor(true)}>Wieczór wyborczy</button><button type="button" className="glowny" disabled={zajete} onClick={dalej}>Nowa kadencja</button></div> : <div className="tura">
+          <button type="button" className="szybko" aria-pressed={v.szybko} disabled={zajete} onClick={() => void rob('tempoGry', { szybko: !v.szybko })} title="Szybka kadencja: tura trwa około miesiąca, a drobne sprawy załatwia sztab.">⏩<span> Szybko</span></button>
           <button type="button" onClick={() => zakoncz('przewin')} disabled={zajete} title="Klawisz P. Czas płynie, aż coś się wydarzy.">Przewiń</button>
           <button type="button" className="glowny" onClick={() => zakoncz('tura')} disabled={zajete} title="Klawisz T. Tura skończy się wcześniej, jeśli coś będzie wymagało Twojej decyzji.">{nazwaTury}</button>
         </div>}
       </header>
-      <main id="tresc" ref={main} tabIndex={-1}><Oslona key={ekran}><Tresc /></Oslona></main>
+      <main id="tresc" ref={main} tabIndex={-1}><Naglowek ekran={ekran} idz={idz} znaczek={znaczek} /><Oslona key={ekran}><Tresc /></Oslona></main>
     </div>
+    <Samouczek />
     {dymki}
     {pominiete && <Okno tytul="Na pewno kończysz turę?" zamknij={() => ustawPominiete(false)}><ul>{uwagi.map((u) => <li key={u}>{u}</li>)}</ul><p className="przyciski"><button type="button" onClick={() => ustawPominiete(false)}>Wróć do gry</button><button type="button" className="glowny" onClick={() => zakoncz('tura')}>Zakończ turę</button></p></Okno>}
     {czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}

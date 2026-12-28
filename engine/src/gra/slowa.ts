@@ -95,6 +95,8 @@ export function odpowiedzWStudiu(w: Swiat, s: StanGry, d: { pytanie: string; odp
   const klucz = kluczStudia(s);
   if (!klucz || s.ostatnieWydarzenia[klucz] !== undefined) return { ok: false, powod: 'Kamery już zgasły.' };
   const q = znajdz(w.t.studio, d.pytanie, 'pytanie');
+  // Wyjście bez komentarza: kamery gasną, nikt nie ma czego cytować
+  if (!d.odpowiedz) { s.ostatnieWydarzenia[klucz] = s.tydzien; return { ok: true, opis: 'Lider wychodzi bez komentarza. Prowadząca zostaje z pytaniem i pustym krzesłem.' }; }
   const o = znajdz(q.odpowiedzi, d.odpowiedz, 'odpowiedź');
   if (s.ostatnieWydarzenia[`${klucz}/${q.id}`] !== undefined) return { ok: false, powod: 'Na to pytanie już padła odpowiedź.' };
   s.ostatnieWydarzenia[`${klucz}/${q.id}`] = s.tydzien;

@@ -1,19 +1,39 @@
 import { useMemo, useState } from 'react';
-import { Info, Karta, Kropka, Okno, Pasek, uzyjDanych, uzyjGry, uzyjPartii, Zakladki, Znak } from '../czesci.tsx';
-import { CECHA, ile as ileCo, OSOBY } from '../format.ts';
+import { Info, Karta, Kropka, Liczba, Okno, Pasek, uzyjDanych, uzyjGry, uzyjPartii, Zakladki, Znak } from '../czesci.tsx';
+import { CECHA, dataKrotka, ETAP, ile as ileCo, OSOBY } from '../format.ts';
+import { Portret } from '../Sceny.tsx';
 
-/** Życiorys w oknie: otwiera się z każdego miejsca, w którym pojawia się nazwisko. */
+const GLOSY: Record<string, string> = { za: 'za', przeciw: 'przeciw', wstrzymuje: 'wstrzymał(a) się', nieobecny: 'nieobecność' };
+const stosunek = (x: number): string => (x > 45 ? 'przyjaźń' : x > 15 ? 'sympatia' : x > -15 ? 'obojętność' : x > -45 ? 'niechęć' : 'wrogość');
+/** Profil w oknie: otwiera się z każdego miejsca, w którym pojawia się nazwisko. */
 export function OknoOsoby({ id, zamknij }: { id: string; zamknij: () => void }) {
+  const { v, rob, zajete, osoba } = uzyjGry();
   const partia = uzyjPartii();
   const o = uzyjDanych('osoba', { id });
+  const [z, ustaw] = useState('kim');
   if (o === undefined) return <Okno tytul="Wczytuję…" zamknij={zamknij}><p aria-busy>Szukamy teczki.</p></Okno>;
   if (o === null) return <Okno tytul="Brak danych" zamknij={zamknij}><p>Ta osoba nie działa już w polityce.</p></Okno>;
   const p = partia(o.partia);
-  return <Okno tytul={o.nazwa} zamknij={zamknij} szerokie><div className="zyciorys">
-    <p className="wiersz">{p && <Znak p={p} duzy />}<span><b>{p?.zbiorcza ? 'niezrzeszeni' : p?.nazwa}</b>{o.lider ? ', szef partii' : ''}<br /><span className="drobne">{o.funkcja} · {o.wiek} lat · województwo {o.region} · renoma {o.renoma} na 100</span></span></p>
-    <div className="dwie"><div><h3>Droga</h3><p className="drobne">{o.wyksztalcenie}</p><ol className="droga">{o.etapy.map((e, i) => <li key={i} className={e.wGrze ? 'nowe' : ''}><time>{e.lata}</time><span>{e.funkcja}</span></li>)}</ol></div>
-      <div><h3>Cechy</h3><table><tbody>{Object.entries(o.cechy).map(([c, x]) => <tr key={c}><th scope="row" title={CECHA[c]?.[1]}>{CECHA[c]?.[0] ?? c}</th><td><Pasek ile={x} opis={`${CECHA[c]?.[0]}: ${x}`} /></td><td className="l">{x}</td></tr>)}</tbody></table>
-        <h3>Jaki jest</h3><ul className="punkty">{[...o.mocne, ...o.slabe, o.pasja, o.ambicja, ...(o.swoj && o.poziomLojalnosci !== null ? [`${o.lojalnosc} Lojalność: ${o.poziomLojalnosci}.`] : [])].map((x) => <li key={x}>{x}</li>)}</ul></div></div>
+  const kolor = p?.kolor ?? '#6b7280';
+  const cechy = Object.entries(o.cechy);
+  const mapa = cechy.map(([, x], i) => { const a = (2 * Math.PI * i) / cechy.length - Math.PI / 2; return [70 * (x / 100) * Math.cos(a), 70 * (x / 100) * Math.sin(a)].map((y) => y.toFixed(1)).join(' '); });
+  return <Okno tytul={o.nazwa} zamknij={zamknij} szerokie><div className="profil" style={{ ['--p' as string]: kolor }}>
+    <header><Portret o={o} kolor={kolor} duzy nastroj={o.poziomLojalnosci !== null && o.poziomLojalnosci < 35 ? 'smutek' : 'spokoj'} />
+      <div><p>{p && <Znak p={p} />} <b>{p?.zbiorcza ? 'niezrzeszeni' : p?.nazwa}</b></p><p className="funkcja">{o.funkcja}</p><p className="drobne">{o.wiek} lat · {o.region} · {o.przeszlosc.toLowerCase()}</p>
+        <p className="wiersz">{o.lider && <span className="etykieta">lider partii</span>}{o.nastepca && <span className="etykieta">następca</span>}<span className="etykieta" title={o.charakter.usposobienie.opis}>{o.charakter.usposobienie.nazwa}</span></p></div>
+      <dl><div><dt>Znana twarz</dt><dd>{o.slawa}<small> ze 100</small></dd></div><div><dt>Renoma</dt><dd>{o.renoma}<small> ze 100</small></dd></div>{o.poziomLojalnosci !== null && <div><dt>Lojalność</dt><dd className={o.poziomLojalnosci < 40 ? 'zle' : ''}>{o.poziomLojalnosci}</dd></div>}{o.doLidera !== null && <div><dt>Stosunek do Ciebie</dt><dd className={o.doLidera < -15 ? 'zle' : o.doLidera > 15 ? 'dobrze' : ''}>{stosunek(o.doLidera)}</dd></div>}</dl></header>
+    <Zakladki lista={[['kim', 'Kim jest'], ['praca', 'Praca w Sejmie'], ['ludzie', `Ludzie i pamięć${o.wiezi.length ? ` (${o.wiezi.length})` : ''}`], ['droga', 'Kariera']]} wybrana={z} wybierz={ustaw} />
+    {z === 'kim' && <div className="dwie"><div>
+      <svg viewBox="-110 -96 220 192" className="roza" role="img" aria-label={cechy.map(([c, x]) => `${CECHA[c]?.[0]}: ${Math.round(x)}`).join(', ')}>{[25, 50, 75, 100].map((r) => <circle key={r} r={0.7 * r} />)}<path d={`M${mapa.join('L')}Z`} />{cechy.map(([c, x], i) => { const a = (2 * Math.PI * i) / cechy.length - Math.PI / 2; return <text key={c} x={83 * Math.cos(a)} y={83 * Math.sin(a)} textAnchor={Math.abs(Math.cos(a)) < 0.3 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end'}><title>{CECHA[c]?.[1]}</title>{CECHA[c]?.[0]}<tspan x={83 * Math.cos(a)} dy="11">{Math.round(x)}</tspan></text>; })}</svg></div>
+      <div><dl className="charakter"><dt>Chce</dt><dd><b>{o.charakter.cel.nazwa}.</b> {o.charakter.cel.opis}</dd><dt>Słabość</dt><dd><b>{o.charakter.slabosc.nazwa}.</b> {o.charakter.slabosc.opis}</dd>{o.poziomAmbicji !== null && <><dt>Ambicja</dt><dd><Pasek ile={o.poziomAmbicji} opis={`Ambicja: ${o.poziomAmbicji}`} /> {o.poziomAmbicji}</dd></>}</dl>
+        <ul className="punkty">{[...o.mocne, ...o.slabe, o.pasja].map((x) => <li key={x}>{x}</li>)}</ul></div></div>}
+    {z === 'praca' && <><dl className="liczby"><Liczba nazwa="Głosowania" wartosc={o.naSali.glosow} />{o.naSali.zKlubem !== null && <Liczba nazwa="Zgodnie z klubem" wartosc={`${o.naSali.zKlubem}%`} />}{o.naSali.obecnosc !== null && <Liczba nazwa="Obecność" wartosc={`${o.naSali.obecnosc}%`} />}<Liczba nazwa="Prowadzi ustawy" wartosc={o.prowadzi.length} /></dl>
+      {o.prowadzi.length > 0 && <ul className="punkty">{o.prowadzi.map((d) => <li key={d.nazwa}>Sprawozdawca: <b>{d.nazwa}</b> <small>({ETAP[d.etap] ?? d.etap})</small></li>)}</ul>}
+      {o.glosy.length ? <ul className="glosowania-krotko">{o.glosy.map((g) => <li key={g.id}><span className={g.glos === 'za' ? 'dobrze' : g.glos === 'przeciw' ? 'zle' : ''} aria-hidden>{g.glos === 'za' ? '✓' : g.glos === 'przeciw' ? '✕' : '–'}</span><span>{g.sprawa}<small>{dataKrotka(g.data)} · {GLOSY[g.glos]}{g.zKlubem ? '' : ' · inaczej niż klub'}</small></span><b /></li>)}</ul> : <p className="drobne">Ta osoba nie ma mandatu albo jeszcze nie głosowała.</p>}</>}
+    {z === 'ludzie' && <div className="dwie"><div><h3>Bliscy i wrogowie</h3>{o.wiezi.length ? <ul className="wiezi">{o.wiezi.map((w) => <li key={w.id}><Portret o={w} kolor={partia(w.partia)?.kolor ?? '#6b7280'} /><span><button type="button" className="lacze" onClick={() => osoba(w.id)}>{w.nazwa}</button> <b className={w.ile > 0 ? 'dobrze' : 'zle'}>{w.ile > 0 ? '♥' : '⚡'} {stosunek(w.ile)}</b><small>{w.powod}</small></span></li>)}</ul> : <p className="drobne">Trzyma się na uboczu: ani przyjaciół, ani wrogów.</p>}</div>
+      <div><h3>Co pamięta</h3>{o.pamiec.length ? <ol className="r-os">{o.pamiec.map((m, i) => <li key={i} className={m.ton > 0 ? 'plus' : m.ton < 0 ? 'minus' : ''}><time>{dataKrotka(m.data)} {m.data.slice(0, 4)}</time><span>{m.tekst}</span></li>)}</ol> : <p className="drobne">Nic szczególnego jeszcze się nie wydarzyło.</p>}</div></div>}
+    {z === 'droga' && <><p className="drobne">{o.wyksztalcenie}</p><ol className="droga">{o.etapy.map((e, i) => <li key={i} className={e.wGrze ? 'nowe' : ''}><time>{e.lata}</time><span>{e.funkcja}</span></li>)}</ol></>}
+    {o.swoj && !o.lider && !o.nastepca && <p className="przyciski lewo"><button type="button" disabled={zajete || v.faza === 'po'} onClick={() => void rob('nastepca', { co: 'wybierz', id: o.id })}>Wskaż na następcę</button></p>}
     <p className="drobne">Postać i życiorys są zmyślone.</p></div></Okno>;
 }
 const RODZAJ = [['', 'Wszyscy'], ['urzad', 'Najwyższe urzędy'], ['byly', 'Byłe urzędy'], ['lider', 'Liderzy partii'], ['klub', 'Szefowie klubów']] as const;
