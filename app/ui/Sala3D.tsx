@@ -7,7 +7,7 @@ import { KODY, ZNAKI, type DaneSali3D, type Rola } from './sala.tsx';
 import type { Figura, Miejsce } from './scena3d/ludzie.ts';
 import { silnik, zOczu, type Silnik } from './scena3d/silnik.ts';
 import type { Wnetrze } from './scena3d/wnetrza.ts';
-import { tempo } from './format.ts';
+import { chwilaGlosu } from './format.ts';
 
 export const KOLOR_BEZ_PARTII = '#3a3f4b';
 /** Miejsce, z którego gracz patrzy, i pełny ekran przechodzą między debatą a głosowaniem. */
@@ -106,7 +106,7 @@ export function Sala3D({ ludzie, izba, nazwa, glosy, kandydaci, ujawnione = 1, m
   if (!jest3d) return <><p className="drobne">To urządzenie nie wyświetla grafiki 3D, więc pokazujemy schemat.</p>{schemat}</>;
 
   const siadaj = (r: Rola, kto: string | null = siedzi): void => { pamiec.rola = r; pamiec.siedzi = kto; ustawRole(r); ustawSiedzi(kto); ustawWybrana(null); };
-  const kod = (id: string): string | undefined => (glosy && tempo(id) <= ujawnione ? glosy[id] : undefined);
+  const kod = (id: string): string | undefined => { const k = glosy?.[id]; return k !== undefined && chwilaGlosu(id, k) <= ujawnione ? k : undefined; };
   const opisGlosu = (id: string): string => { const k = kod(id); return k === undefined ? (ujawnione < 1 ? 'jeszcze nie głosuje' : 'nie głosuje') : KODY[k] ?? `głos na: ${kandydaci?.[Number(k)]?.nazwa ?? '?'}`; };
   const kto = (id: string): ReactNode => { const f = s!.figura(id); return f && <><b>{f.nazwa}</b><span>{partia(f.partia) && <><Kropka kolor={kolor(f.partia)} />{partia(f.partia)!.skrot}</>}{f.rola && `${partia(f.partia) ? ', ' : ''}${f.rola}`}</span>{glosy && f.glosuje && <span>{opisGlosu(id)}</span>}</>; };
   const oczami = teraz === 'lawa' ? ja?.nazwa : teraz === 'mownica' ? mowca?.nazwa : teraz === 'marszalek' ? obsada.marszalek?.nazwa : teraz === 'rzad' ? obsada.rzad[0]?.nazwa : undefined;

@@ -45,3 +45,9 @@ export const CECHA: Record<string, readonly [string, string]> = {
 };
 /** Stała kolejność zapalania się głosów: każdy naciska przycisk w swoim tempie. */
 export const tempo = (id: string): number => { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return ((h >>> 0) % 997) / 997; };
+/** Rundy głosowania po wezwaniach marszałka: najpierw „za”, potem „przeciw”, na końcu wstrzymujący się. Wybór osoby to jedna runda. */
+const RUNDA: Record<string, readonly [number, number]> = { z: [0.01, 0.33], p: [0.35, 0.67], w: [0.69, 1] };
+/** Kiedy zapala się głos tej osoby, 0-1. */
+export const chwilaGlosu = (id: string, kod: string): number => { const [a, b] = RUNDA[kod] ?? [0, 1]; return a + (b - a) * tempo(id); };
+/** Do kiedy głosujący tak trzymają rękę w górze. */
+export const koniecRundy = (kod: string): number => RUNDA[kod]?.[1] ?? 1;

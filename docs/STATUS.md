@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 2.1.0, 29.12.2026.** Zapisy z wersji 1.0-2.0 działają.
+**Wersja 2.1.1, 29.12.2026.** Zapisy z wersji 1.0-2.1 działają.
+
+2.1.1: marszałek odczytuje formułę głosowania i ogłasza wynik (`app/ui/formula.ts`), sala głosuje kolejno za, przeciw i wstrzymuje się; prezydium stoi na wyższym podeście; przysięga z rękami wzdłuż ciała.
 
 Nowe w 2.1: sale Sejmu, Senatu i komisji w 3D z widokiem 360 stopni oczami posła w ławie, mówcy, marszałka, rządu albo z galerii, także podczas debat i głosowań; politycy w kolorach partii; zaprzysiężenie prezydenta i rządu jako sceny po wyborach, z powtórką w Kronice. Dawny widok sali jest pod przyciskiem „Schemat”. Kod: `app/ui/scena3d/`, `app/ui/Sala3D.tsx`, `engine/src/gra/uroczystosci.ts`.
 

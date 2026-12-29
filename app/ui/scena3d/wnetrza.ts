@@ -172,13 +172,14 @@ function sejm(ile: number): Wnetrze {
   b.dodaj(m.podloga, pierscien(promien + 0.4, R, -0.02, wys + 0.02, 0, PI, 64)).blok(m.podloga, 0, -0.05, -1, 2 * R, 0.05, 18).dodaj(m.podloga, new CircleGeometry(6.6, 48, 0, PI).rotateX(PI / 2).translate(0, 0.004, 0));
   b.dodaj(m.pulpit, pierscien(promien + 0.42, promien + 0.5, wys, wys + 1.05, 0.03, PI - 0.03, 64));
   const SC = -9.4; // ściana prezydialna
+  const POD = 1.8; // podest prezydium: marszałek siedzi wyraźnie wyżej niż stoi mówca
   b.blok(zielen, 0, 0, SC - 0.6, 15.4, 13, 0.3);
   for (const s of [-1, 1]) {
     // Kamienne filary, zielone płyciny i tablice wyników
     b.blok(kam, s * 9.35, 0, SC, 3.5, 13, 1).blok(kam, s * 16.9, 0, SC - 0.1, 11.7, 13, 0.6).blok(ciemna, s * 14.6, 3.1, SC + 0.24, 5.4, 2.7, 0.06).blok(kam, s * 14.6, 2.9, SC + 0.2, 5.8, 0.2, 0.3);
     b.blok(m.pulpit, s * 14.6, 0, SC + 0.22, 6.4, 2.5, 0.1);
     // Drzwi po bokach prezydium
-    b.blok(m.pulpit, s * 5, 1.1, SC - 0.4, 1.5, 2.6, 0.12).blok(zloto, s * 5 - s * 0.55, 2.3, SC - 0.32, 0.05, 0.16, 0.04).blok(jasnyTynk, s * 5, 3.7, SC - 0.42, 1.75, 0.12, 0.14);
+    b.blok(m.pulpit, s * 4.4, POD, SC - 0.4, 1.5, 2.6, 0.12).blok(zloto, s * 4.4 - s * 0.55, POD + 1.2, SC - 0.32, 0.05, 0.16, 0.04).blok(jasnyTynk, s * 4.4, POD + 2.6, SC - 0.42, 1.75, 0.12, 0.14);
     // Ściany boczne do półkola
     b.blok(kam, s * R, 0, -4.7, 0.4, 13, 9.6);
   }
@@ -188,8 +189,8 @@ function sejm(ile: number): Wnetrze {
   // Wstęga z godłem
   b.dodaj(obraz(wstega()), new PlaneGeometry(2.7, 11.2).translate(0, 7.3, SC - 0.3)).dodaj(obraz(godlo('#c8142e', '#d9a93a'), true), new PlaneGeometry(1.9, 2.22).translate(0, 8.6, SC - 0.24));
   // Krzyż nad lewymi drzwiami, tak jak na sali
-  b.blok(m.pulpit, -5, 4.3, SC - 0.4, 0.07, 0.62, 0.05).blok(m.pulpit, -5, 4.68, SC - 0.4, 0.36, 0.07, 0.05);
-  flagi(b, [[-7, 0.95, SC + 0.95, false], [-6.35, 0.95, SC + 0.95, true]], 2.9);
+  b.blok(m.pulpit, -4.4, 4.95, SC - 0.4, 0.07, 0.62, 0.05).blok(m.pulpit, -4.4, 5.33, SC - 0.4, 0.36, 0.07, 0.05);
+  flagi(b, [[-6.2, POD, SC + 0.95, false], [-5.55, POD, SC + 0.95, true]], 2.9);
   // Galeria z kolumnami dookoła i ściana za nią
   b.dodaj(kam, pierscien(R, R + 0.3, 0, 4.4, 0, PI, 64)).dodaj(jasnyTynk, pierscien(R - 2.1, R + 3.4, 4.35, 4.6, 0, PI, 64)).dodaj(m.pulpit, pierscien(R - 2.1, R - 1.98, 4.6, 5.55, 0, PI, 64)).dodaj(mat({ color: 0xb7a78c }), pierscien(R + 3.2, R + 3.5, 4.4, 13, 0, PI, 64)).dodaj(jasnyTynk, pierscien(R - 2.3, R - 1.3, 10.4, 11.4, 0, PI, 64));
   const kolumna = mat({ color: 0xf1ece0 });
@@ -201,12 +202,14 @@ function sejm(ile: number): Wnetrze {
   for (let i = 0; i <= 12; i++) { const a = (i * PI) / 12; b.dodaj(jasnyTynk, new BoxGeometry(12, 0.1, 0.12).translate(6, 0, 0).rotateY(-a).translate(0, 12.9, 0.5)); }
   for (const r of [4, 8, 12]) b.dodaj(jasnyTynk, pierscien(r - 0.08, r + 0.08, 12.84, 12.96, 0, PI, 40).translate(0, 0, 0.5));
   // Prezydium: podest, stół marszałka i niższy rząd dla sekretarzy
-  b.blok(m.podloga, 0, 0, -7.35, 15.4, 0.95, 4.1).blok(m.podloga, 0, 0, -4.75, 8.4, 0.5, 1.4);
-  for (let i = 0; i < 3; i++) for (const s of [-1, 1]) b.blok(m.podloga, s * 5.6, 0, -4.95 + i * 0.32 - 0.1, 2.2, 0.95 - (i + 1) * 0.24, 0.34);
-  b.blok(m.pulpit, 0, 0.5, -5.35, 7.4, 1.4, 0.14).blok(m.blat, 0, 1.68, -5.62, 7.2, 0.06, 0.72).blok(zloto, 0, 1.9, -5.35, 7.5, 0.05, 0.2);
-  for (const x of [-3.4, 3.4]) b.blok(m.pulpit, x, 0.95, -5.65, 0.12, 0.75, 0.7);
-  for (const x of [-1.75, 0.45, 2.65]) mikrofon(b, czarny, x, 1.74, -5.6, 0.34, -1);
-  for (const x of [-1.9, 0.35, 2.4]) b.blok(m.papier, x, 1.745, -5.72, 0.22, 0.015, 0.3);
+  b.blok(m.podloga, 0, 0, -7.35, 13.2, POD, 4.1).blok(m.podloga, 0, 0, -4.75, 8.4, 0.5, 1.4);
+  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) b.blok(m.podloga, s * 5.5, 0, -5.13 + i * 0.3, 2, POD - ((i + 1) * POD) / 7, 0.32);
+  b.blok(m.pulpit, 0, 0.5, -5.35, 7.4, POD + 0.33, 0.14).blok(m.blat, 0, POD + 0.73, -5.62, 7.2, 0.06, 0.72).blok(zloto, 0, POD + 0.83, -5.35, 7.5, 0.05, 0.2);
+  for (const x of [-3.4, 3.4]) b.blok(m.pulpit, x, POD, -5.65, 0.12, 0.75, 0.7);
+  for (const x of [-1.75, 0.45, 2.65]) mikrofon(b, czarny, x, POD + 0.79, -5.6, 0.34, -1);
+  for (const x of [-1.9, 0.35, 2.4]) b.blok(m.papier, x, POD + 0.795, -5.72, 0.22, 0.015, 0.3);
+  // Fotele stoją jeszcze o stopień wyżej, żeby z ław było widać prowadzących
+  b.blok(m.podloga, 0, POD, -6.45, 6.6, 0.3, 1.3);
   // Mównica
   b.blok(m.podloga, 0, 0, -3.35, 3, 0.45, 1.5).dodaj(m.pulpit, new CylinderGeometry(0.78, 0.68, 1.12, 20, 1, true, -PI / 2, PI).translate(0, 1.01, -3.2)).dodaj(m.blat, new CylinderGeometry(0.8, 0.8, 0.05, 20, 1, false, -PI / 2, PI).translate(0, 1.58, -3.2)).blok(zloto, 0, 0.62, -2.5, 0.5, 0.03, 0.03);
   mikrofon(b, czarny, -0.16, 1.6, -2.85, 0.3, -1); mikrofon(b, czarny, 0.16, 1.6, -2.85, 0.3, -1); b.blok(m.papier, 0, 1.61, -3.02, 0.3, 0.012, 0.24);
@@ -221,17 +224,18 @@ function sejm(ile: number): Wnetrze {
   }
   // Lampy na filarach
   for (const s of [-1, 1]) b.dodaj(niebo, new SphereGeometry(0.16, 12, 8).translate(s * 7.5, 4.6, SC + 0.55)).blok(zloto, s * 7.5, 4.2, SC + 0.5, 0.08, 0.35, 0.08);
-  const prez: Miejsce = { x: 0, y: 0.95, z: -6.2, kat: 0, siedzi: true };
+  const prez: Miejsce = { x: 0, y: POD + 0.3, z: -6.2, kat: 0, siedzi: true };
   const sekretarze = [-2.2, 2.2].map((x): Miejsce => ({ ...prez, x }));
   const g = b.gotowe();
   fotele(g, miejsca, skora, 0x2d211a, false); fotele(g, [prez, ...sekretarze, ...rzad, ...goscie], 0x7a2f28, 0x2d211a, true);
   swiatlo(g, [7, 17, 5], 25, 1.6, 2.7, 0xb5a38e);
-  return { grupa: g, tablica: tablica.pisz, marszalek: prez, sekretarze, mownica: { x: 0, y: 0.45, z: -3.42, kat: 0, siedzi: false }, rzad, goscie, lawy: miejsca, galeria: { z: [0, 7.6, R - 2.6], na: [0, 2.4, -6] }, etykiety: wys + 2.2 };
+  return { grupa: g, tablica: tablica.pisz, marszalek: prez, sekretarze, mownica: { x: 0, y: 0.45, z: -3.42, kat: 0, siedzi: false }, rzad, goscie, lawy: miejsca, galeria: { z: [0, 7.6, R - 2.6], na: [0, 2.8, -6] }, etykiety: wys + 2.2 };
 }
 
 // ---------- Senat ----------
 
 function senat(ile: number): Wnetrze {
+  const POD = 0.95; // podest prezydium, wyżej niż mównica
   const b = new Budowa();
   const m = { pulpit: polysk({ map: drewno('#b9692e', 4) }), blat: polysk({ map: drewno('#cc7f3f', 6) }), podloga: mat({ map: wykladzina('#8c8b8a') }), papier: mat({ color: 0xf6f4ee }) };
   const [sciana, bialy, czarny, zloto, swieci, ciemne] = [mat({ color: 0xd9dde0 }), mat({ color: 0xf4f3ef }), mat({ color: 0x17181b }), mat({ color: 0xc9a24a }), jasny(0xffffff), mat({ map: drewno('#4a2c1c') })];
@@ -250,13 +254,14 @@ function senat(ile: number): Wnetrze {
   b.blok(czarny, 0, 2.6, Z1 - 0.06, 3, 1.5, 0.1).dodaj(tablica.material, new PlaneGeometry(2.8, 1.4).rotateY(PI).translate(0, 3.35, Z1 - 0.13));
   b.blok(czarny, -4.9, 2.5, Z0 + 0.12, 2, 1.15, 0.08).dodaj(tablica.material, new PlaneGeometry(1.85, 0.93).translate(-4.9, 3.08, Z0 + 0.18));
   b.dodaj(obraz(godlo('#6b3423', '#4a2316'), true), new PlaneGeometry(1.35, 1.58).translate(2.7, 3.5, Z0 + 0.06));
-  flagi(b, [[-3.35, 0.3, Z0 + 0.6, false], [-2.75, 0.3, Z0 + 0.6, true]], 2.6);
+  flagi(b, [[-3.35, POD, Z0 + 0.6, false], [-2.75, POD, Z0 + 0.6, true]], 2.6);
   // Laska marszałkowska w stojaku
-  b.walec(zloto, -1.9, 0.3, Z0 + 0.6, 0.03, 2, 0.045, 10).dodaj(zloto, new SphereGeometry(0.08, 10, 8).translate(-1.9, 2.36, Z0 + 0.6));
+  b.walec(zloto, -1.9, POD, Z0 + 0.6, 0.03, 2, 0.045, 10).dodaj(zloto, new SphereGeometry(0.08, 10, 8).translate(-1.9, POD + 2.06, Z0 + 0.6));
   // Prezydium i mównica
-  b.blok(m.podloga, 0, 0, -4.4, 8.4, 0.3, 2.4).blok(m.pulpit, 0, 0, -3.1, 6.6, 1.36, 0.12).blok(m.blat, 0, 1.02, -3.42, 6.5, 0.05, 0.6).blok(m.blat, 0, 1.36, -3.12, 6.7, 0.05, 0.24);
+  b.blok(m.podloga, 0, 0, -4.4, 8.4, POD, 2.4).blok(m.pulpit, 0, 0, -3.1, 6.6, POD + 0.86, 0.12).blok(m.blat, 0, POD + 0.72, -3.42, 6.5, 0.05, 0.6).blok(m.blat, 0, POD + 0.84, -3.12, 6.7, 0.05, 0.24).blok(m.podloga, 0, POD, -4.15, 6.2, 0.22, 1.1);
+  for (let i = 0; i < 4; i++) for (const s of [-1, 1]) b.blok(m.podloga, s * (4.35 + i * 0.3), 0, -4.75, 0.32, POD - ((i + 1) * POD) / 5, 1.4);
   for (const s of [-1, 1]) b.blok(m.pulpit, s * 3.3, 0, -3.5, 0.1, 1.06, 0.9).blok(m.pulpit, s * 4.4, 0, -2.75, 1.6, 0.95, 0.1).blok(m.blat, s * 4.4, 0.93, -3, 1.6, 0.05, 0.55);
-  for (const x of [-1.1, 0.4, 1.9]) mikrofon(b, czarny, x, 1.07, -3.4, 0.32, -1);
+  for (const x of [-1.1, 0.4, 1.9]) mikrofon(b, czarny, x, POD + 0.77, -3.4, 0.32, -1);
   b.blok(m.podloga, 0, 0, -1.9, 1.7, 0.14, 1.3).blok(m.pulpit, 0, 0.14, -1.5, 1.15, 1.08, 0.08).blok(m.blat, 0, 1.18, -1.7, 1.2, 0.05, 0.5).blok(m.pulpit, -0.56, 0.14, -1.72, 0.06, 1.05, 0.45).blok(m.pulpit, 0.56, 0.14, -1.72, 0.06, 1.05, 0.45);
   mikrofon(b, czarny, -0.12, 1.23, -1.6, 0.28, -1); mikrofon(b, czarny, 0.12, 1.23, -1.6, 0.28, -1);
   // Sufit z owalnym świetlnym gzymsem
@@ -264,7 +269,7 @@ function senat(ile: number): Wnetrze {
   b.dodaj(bialy, new PlaneGeometry(2 * X, Z1 - Z0).rotateX(PI / 2).translate(0, H, (Z0 + Z1) / 2));
   b.dodaj(bialy, new TorusGeometry(1, 0.055, 8, 64).scale(X * 0.78, (Z1 - Z0) * 0.37, 3).rotateX(PI / 2).translate(0, H - 0.12, Zs)).dodaj(swieci, new TorusGeometry(1, 0.02, 6, 64).scale(X * 0.73, (Z1 - Z0) * 0.34, 3).rotateX(PI / 2).translate(0, H - 0.05, Zs));
   b.dodaj(jasny(0xf7f4ec), new CircleGeometry(1, 48).scale(X * 0.72, (Z1 - Z0) * 0.33, 1).rotateX(PI / 2).translate(0, H - 0.02, Zs));
-  const prez: Miejsce = { x: 0, y: 0.3, z: -4, kat: 0, siedzi: true };
+  const prez: Miejsce = { x: 0, y: POD + 0.22, z: -4, kat: 0, siedzi: true };
   const sekretarze = [-1.5, 1.5].map((x): Miejsce => ({ ...prez, x }));
   const g = b.gotowe();
   fotele(g, [...miejsca, prez, ...sekretarze], 0x2c3d72, 0x8a8d92, true);

@@ -4,7 +4,7 @@ import type { WidokParlamentu } from '../../engine/src/index.ts';
 import { Info, Karta, Kropka, naKolorze, uzyjDanych, uzyjGry, uzyjPartii } from './czesci.tsx';
 import { obsadaSali, type OsobaNaSali, type RodzajIzby } from './obsada.ts';
 import { WynikGlosowania } from './ekrany/Parlament.tsx';
-import { dataKrotka, tempo } from './format.ts';
+import { chwilaGlosu, dataKrotka } from './format.ts';
 
 type Miejsce = OsobaNaSali;
 type Znak = Miejsce['znaki'][number];
@@ -72,7 +72,7 @@ function Lawy({ ludzie, glosy, kandydaci, nazwa, izba, ujawnione = 1, mowca }: D
   const uklad = useMemo(() => (izba === null ? przyStole(wLawach.length) : { ...rozstaw(wLawach.length), szer: 0, stol: null }), [izba, wLawach.length]);
   const { miejsca, promien: r, dol, stol } = uklad;
   const poId = useMemo(() => new Map(wLawach.map((x, i) => [x.id, { x, i }])), [wLawach]);
-  const kod = (id: string): string | undefined => (glosy && tempo(id) <= ujawnione ? glosy[id] : undefined);
+  const kod = (id: string): string | undefined => { const k = glosy?.[id]; return k !== undefined && chwilaGlosu(id, k) <= ujawnione ? k : undefined; };
   const czeka = ujawnione < 1;
   const opisGlosu = (k: string | undefined): string => (k === undefined ? (czeka ? 'jeszcze nie głosuje' : 'nie głosuje') : KODY[k] ?? `głos na: ${kandydaci?.[Number(k)]?.nazwa ?? '?'}`);
   const gora = izba === null ? -dol - r - 14 : -268;

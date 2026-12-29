@@ -70,8 +70,9 @@ function Przebieg({ u, zamknij }: { u: WidokUroczystosci; zamknij: () => void })
       if (oko === 'lawa') return zOczu(s.figura(poselMoj!.id)!.miejsce, poselMoj!.id, [0, 1.8, -4]);
       return { ...zOczu({ x: 1.7, y: 0.1, z: 1.9, kat: 0, siedzi: false }, null, [0, 2.35, -5]), pole: 58 };
     }
+    const slubuje = etap === 'ministrowie' && kolej < u.osoby.length - 1 ? s.figura(u.osoby[kolej + 1]!.id)?.miejsce : undefined;
     // Przy wspólnym zdjęciu goście stają naprzeciw rządu
-    if (oko === 'widownia') return etap === 'koniec' ? { ...zOczu({ x: 0, y: 0, z: 3.4, kat: 0, siedzi: false }, null, [0, 1.35, -4]), pole: 62 } : etap === 'akty' ? { ...zOczu({ x: 0.3, y: 0, z: 6.4, kat: 0, siedzi: false }, null, [-1.6, 1.3, 1]), pole: 70 } : { ...zOczu({ x: -0.6, y: 0, z: 4.4, kat: 0, siedzi: false }, null, etap === 'przysiega' ? [2.6, 1.45, 1.4] : [3, 1.4, -1.5]), pole: 66 };
+    if (oko === 'widownia') return etap === 'koniec' ? { ...zOczu({ x: 0, y: 0, z: 3.4, kat: 0, siedzi: false }, null, [0, 1.35, -4]), pole: 62 } : etap === 'akty' ? { ...zOczu({ x: 0.3, y: 0, z: 6.4, kat: 0, siedzi: false }, null, [-1.6, 1.3, 1]), pole: 70 } : { ...zOczu({ x: -0.6, y: 0, z: 4.4, kat: 0, siedzi: false }, null, etap === 'przysiega' ? [2.6, 1.45, 1.4] : slubuje ? [slubuje.x, 1.4, slubuje.z] : [3, 1.4, -1.5]), pole: 66 };
     const kto = oko === 'glowa' ? u.glowa : oko === 'szef' ? u.osoby[0]! : minister!;
     const m = miejsceW(s, kto.id);
     return zOczu(m, kto.id, etap === 'koniec' ? [0, 1.8, 6] : oko === 'glowa' ? [4.6, 1.45, etap === 'przysiega' ? 1.75 : 1.2] : [-4.4, 1.55, 2.2]);
@@ -90,26 +91,31 @@ function Przebieg({ u, zamknij }: { u: WidokUroczystosci; zamknij: () => void })
     if (u.rodzaj === 'glowa') {
       s.wstan(etap !== 'poczatek');
       s.idz(u.glowa.id, etap === 'poczatek' ? DROGA : s.pokoj!.mownica, 1500);
-      s.przysiega(etap === 'przysiega' ? u.glowa.id : null);
     } else {
       const wszyscy = [u.glowa, ...u.osoby];
       wszyscy.forEach((x) => s.idz(x.id, miejsceW(s, x.id), 1400));
-      if (etap !== 'poczatek' && etap !== 'akty') for (const x of u.osoby) s.teczka(x.id, true);
-      s.przysiega(etap === 'przysiega' ? u.osoby[0]!.id : null);
+      // Przysięga się z rękami wzdłuż ciała, więc teczki wracają dopiero do wspólnego zdjęcia
+      for (const x of u.osoby) s.teczka(x.id, etap === 'koniec');
     }
     if (etap === 'koniec') { s.oklaski(5); zagraj('oklaski'); }
   }, [u, etap]);
   const zaloz = (s: Silnik): void => { uloz(s); ustawEtap(s); };
-  useEffect(() => { if (s3?.pokoj) s3.patrz(kadr(s3)); }, [oko, etap]);
+  useEffect(() => { if (s3?.pokoj) s3.patrz(kadr(s3)); }, [oko, etap, etap === 'ministrowie' && oko === 'widownia' ? kolej : 0]);
   useEffect(() => { if (etap === 'poczatek') zagraj(u.rodzaj === 'glowa' ? 'laska' : 'gwar'); }, []);
 
   // Akty powołania i ślubowanie ministrów idą po kolei
   const ilu = etap === 'akty' ? u.osoby.length : etap === 'ministrowie' ? u.osoby.length - 1 : 0;
   useEffect(() => {
     if (!ilu || !s3) return;
-    if (kolej >= ilu) { if (etap === 'ministrowie') s3.przysiega(null); return; }
+    if (kolej >= ilu) return;
     const x = u.osoby[etap === 'akty' ? kolej : kolej + 1]!;
-    if (etap === 'ministrowie') { s3.przysiega(x.id); const t = setTimeout(() => ustawKolej((k) => k + 1), CZAS_SLUBU); return () => clearTimeout(t); }
+    if (etap === 'ministrowie') {
+      // Składający przysięgę występuje krok przed szereg, a potem wraca
+      const m = s3.figura(x.id)!.miejsce;
+      s3.idz(x.id, { ...m, x: m.x + Math.sin(m.kat) * 0.6, z: m.z + Math.cos(m.kat) * 0.6 }, 350);
+      const t = setTimeout(() => ustawKolej((k) => k + 1), CZAS_SLUBU);
+      return () => { clearTimeout(t); s3.idz(x.id, m, 350); };
+    }
     const w = s3.pokoj!;
     s3.idz(x.id, { x: w.marszalek.x + 1.15, y: 0, z: w.marszalek.z, kat: -Math.PI / 2, siedzi: false }, CZAS_AKTU * 0.42);
     const a = setTimeout(() => { s3.teczka(x.id, true); zagraj('papier'); s3.idz(x.id, s3.figura(x.id)!.miejsce, CZAS_AKTU * 0.45); }, CZAS_AKTU * 0.55);

@@ -3,7 +3,8 @@ import { zagraj } from '../dzwiek.ts';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Glos, Transmisja, WidokPosiedzenia } from '../../../engine/src/index.ts';
 import { Czlowiek, Info, Karta, Kropka, uzyjDanych, uzyjGry, uzyjPartii } from '../czesci.tsx';
-import { dataDluga, GLOS, tempo } from '../format.ts';
+import { dataDluga, GLOS, chwilaGlosu } from '../format.ts';
+import { ogloszenie, przebieg, wezwania } from '../formula.ts';
 import { wolaj } from '../klient.ts';
 import { Sala, tablicaWyniku, type Rola } from '../sala.tsx';
 import { Kuluary } from './Parlament.tsx';
@@ -11,19 +12,19 @@ import { Odprawa } from './Odprawa.tsx';
 import { Glosy, WynikGlosowania } from './Parlament.tsx';
 
 type Punkt = WidokPosiedzenia[number];
-const CZAS = 3600;
 const zatrzymaj = (): boolean => document.documentElement.dataset['ruch'] === 'false' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Relacja({ id, dalej, ostatnia }: { id: number; dalej: () => void; ostatnia: boolean }) {
   const [t, ustawT] = useState<Transmisja | null>(null);
   const [czesc, ustawCzesc] = useState(0);
-  useEffect(() => { let trwa = true; ustawT(null); ustawCzesc(0); void wolaj('transmisja', { id }).then((x) => { if (!trwa) return; if (x) ustawT(x); else dalej(); }); return () => { trwa = false; }; }, [id]);
+  const [runda, ustawRunde] = useState(0);
+  useEffect(() => { let trwa = true; ustawT(null); ustawCzesc(0); ustawRunde(0); void wolaj('transmisja', { id }).then((x) => { if (!trwa) return; if (x) ustawT(x); else dalej(); }); return () => { trwa = false; }; }, [id]);
   useEffect(() => {
     if (!t) return;
     if (zatrzymaj()) { ustawCzesc(1); return; }
     const start = performance.now();
     let klatka = 0;
-    const f = (): void => { const x = Math.min(1, (performance.now() - start) / CZAS); ustawCzesc((y) => Math.max(y, x)); if (x < 1) klatka = requestAnimationFrame(f); };
+    const f = (): void => { const x = przebieg(performance.now() - start, !!t.g.kandydaci); ustawRunde(x.runda); ustawCzesc((y) => Math.max(y, x.czesc)); if (x.czesc < 1) klatka = requestAnimationFrame(f); };
     klatka = requestAnimationFrame(f);
     return () => cancelAnimationFrame(klatka);
   }, [t]);
@@ -31,19 +32,23 @@ function Relacja({ id, dalej, ostatnia }: { id: number; dalej: () => void; ostat
   const { g } = t;
   const koniec = czesc >= 1;
   // Tablica liczy głosy, które już zapaliły się na sali; ostateczne liczby bierze z protokołu
-  const oddane = Object.entries(t.glosy).filter(([o]) => tempo(o) <= czesc).map(([, k]) => k);
+  const oddane = Object.entries(t.glosy).filter(([o, k]) => chwilaGlosu(o, k) <= czesc).map(([, k]) => k);
   const teraz = (x: number, kod: string): number => (koniec ? x : oddane.filter((k) => k === kod).length);
   const tablica = g.kandydaci ? g.kandydaci.map((k, i) => [k.nazwa, teraz(k.glosy, String(i)), ''] as const) : ([['Za', teraz(g.za, 'z'), 'dobrze'], ['Przeciw', teraz(g.przeciw, 'p'), 'zle'], ['Wstrzymało się', teraz(g.wstrzymalo, 'w'), '']] as const);
   const liczby = { za: teraz(g.za, 'z'), przeciw: teraz(g.przeciw, 'p'), wstrzymalo: teraz(g.wstrzymalo, 'w'), ...(g.kandydaci ? { kandydaci: g.kandydaci.map((k, i) => teraz(k.glosy, String(i))) } : {}) };
   const werdykt = !koniec ? 'Trwa głosowanie…' : g.kandydaci ? (g.przyjete ? '✓ Wybór dokonany' : '✕ Nikt nie ma większości') : g.przyjete ? '✓ Przyjęte' : '✕ Odrzucone';
+  // Marszałek najpierw pyta, a na koniec ogłasza wynik
+  const slowa = koniec ? [ogloszenie(g)] : wezwania(g).slice(0, runda + 1);
+  const marszalek = <p className="formula" aria-live="polite"><b>{g.komisja ? 'Przewodniczący' : 'Marszałek'}:</b> „{slowa.map((x, i) => <span key={x} className={i < slowa.length - 1 ? 'bylo' : ''}>{i ? ' ' : ''}{x}</span>)}”</p>;
   const przycisk = koniec ? <button type="button" className="glowny" autoFocus onClick={dalej}>{ostatnia ? 'Dalej' : 'Następne głosowanie'}</button> : <button type="button" onClick={() => ustawCzesc(1)}>Pokaż wynik od razu</button>;
   return <>
     <Karta tytul={g.sprawa} dodatek={<span className="termin">{t.komisja ? `${t.komisja}, ${t.izba}` : t.izba}{g.runda ? `, tura ${g.runda}` : ''}</span>}>
       <dl className="tablica" aria-label="Tablica wyników">{tablica.map(([n, x, k]) => <div key={n} className={k}><dt>{n}</dt><dd>{x}</dd></div>)}<div><dt>Potrzeba</dt><dd>{g.potrzeba}</dd></div></dl>
       <p className={`werdykt ${koniec ? (g.przyjete ? 'dobrze' : 'zle') : ''}`} role="status">{werdykt}</p>
+      {marszalek}
       <p className="przyciski">{przycisk}</p>
       <Sala ludzie={t.sala} izba={g.komisja ? null : g.izba} glosy={t.glosy} kandydaci={g.kandydaci} nazwa={t.komisja ?? t.izba} ujawnione={koniec ? 1 : czesc} tablica={tablicaWyniku(g, liczby)}
-        akcje={() => <><p><b>{g.sprawa}</b></p><p className="liczby-sali">{tablica.map(([n, x]) => <span key={n}>{n} <b>{x}</b></span>)}<span>Potrzeba <b>{g.potrzeba}</b></span></p><p className={koniec ? (g.przyjete ? 'dobrze' : 'zle') : ''}><b>{werdykt}</b></p><div className="wiersz">{przycisk}</div></>} />
+        akcje={() => <><p><b>{g.sprawa}</b></p>{marszalek}<p className="liczby-sali">{tablica.map(([n, x]) => <span key={n}>{n} <b>{x}</b></span>)}<span>Potrzeba <b>{g.potrzeba}</b></span></p><p className={koniec ? (g.przyjete ? 'dobrze' : 'zle') : ''}><b>{werdykt}</b></p><div className="wiersz">{przycisk}</div></>} />
       {koniec && <WynikGlosowania g={g} otwarte />}
     </Karta></>;
 }

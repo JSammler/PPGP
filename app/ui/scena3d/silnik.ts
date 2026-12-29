@@ -1,7 +1,7 @@
 /** Kamera z oczu polityka: obrót o 360 stopni, przybliżenie, przejścia między miejscami, wskazywanie ludzi. Jedno płótno na całą grę. */
 import { NeutralToneMapping, CanvasTexture, Color, PCFShadowMap, PerspectiveCamera, Scene, Sprite, SpriteMaterial, SRGBColorSpace, Vector3, WebGLRenderer } from 'three';
 import { naKolorze } from '../czesci.tsx';
-import { tempo } from '../format.ts';
+import { chwilaGlosu, koniecRundy, tempo } from '../format.ts';
 import { oczy, Tlum, type Figura, type Miejsce, type Znacznik } from './ludzie.ts';
 import { etykieta } from './tekstury.ts';
 import { wnetrze, type Pokoj, type Wnetrze } from './wnetrza.ts';
@@ -215,11 +215,11 @@ export class Silnik {
     if (!t) return;
     t.figury.forEach((f, i) => {
       const s = t.stany[i]!;
-      const k = g && f.glosuje && tempo(f.id) <= g.ujawnione ? g.glosy[f.id] : undefined;
+      const k = g && f.glosuje && g.glosy[f.id] !== undefined && chwilaGlosu(f.id, g.glosy[f.id]!) <= g.ujawnione ? g.glosy[f.id] : undefined;
       const kandydat = k !== undefined && g!.kolory && /^\d/.test(k);
       const znak: Znacznik | null = k === 'z' ? 'za' : k === 'p' ? 'przeciw' : k === 'w' ? 'wstrzymuje' : kandydat ? 'kandydat' : null;
       if (znak !== s.znak) { s.znak = znak; if (kandydat) t.kolorZnaku(i, g!.kolory![Number(k)] ?? '#888'); t.ustawZnak(i); }
-      this.podnies(i, znak && g!.ujawnione < 1 ? 1 : 0);
+      this.podnies(i, znak && g!.ujawnione < koniecRundy(k!) ? 1 : 0);
     });
     t.gotowe(); this.zadaj();
   }
@@ -227,8 +227,6 @@ export class Silnik {
     const s = this.tlum!.stany[i]!;
     if (bezRuchu()) { if (s.reka !== cel) { s.reka = cel; this.tlum!.ustawRece(i); } this.rece.delete(i); } else if (s.reka !== cel) this.rece.set(i, cel); else this.rece.delete(i);
   }
-  /** Ręka w górze przy ślubowaniu. */
-  przysiega(id: string | null): void { const t = this.tlum; if (!t) return; const n = t.numer(id); t.stany.forEach((s, i) => { if (s.reka || i === n) this.podnies(i, i === n ? 0.93 : 0); }); t.gotowe(); this.zadaj(); }
   wstan(tak: boolean): void { const t = this.tlum; if (!t) return; t.stany.forEach((s, i) => { const siedzi = !tak && t.figury[i]!.miejsce.siedzi; if (i !== this.mowca && t.figury[i]!.miejsce.siedzi && s.miejsce.siedzi !== siedzi) { s.miejsce = { ...s.miejsce, siedzi }; t.ustaw(i); } }); t.gotowe(); this.r.shadowMap.needsUpdate = true; this.zadaj(); }
   oklaski(sekundy: number): void {
     const t = this.tlum;
@@ -245,7 +243,7 @@ export class Silnik {
     if (!t || i < 0) return;
     this.ruchy = this.ruchy.filter((x) => x.i !== i);
     const s = t.stany[i]!;
-    if (bezRuchu() || !czas) { s.miejsce = dokad; t.ustaw(i); t.gotowe(); this.r.shadowMap.needsUpdate = true; } else this.ruchy.push({ i, z: s.miejsce, do: dokad, od: performance.now(), czas, idzie: Math.hypot(s.miejsce.x - dokad.x, s.miejsce.z - dokad.z) > 0.3 });
+    if (bezRuchu() || !czas) { s.miejsce = dokad; t.ustaw(i); t.gotowe(); this.r.shadowMap.needsUpdate = true; } else this.ruchy.push({ i, z: s.miejsce, do: dokad, od: performance.now(), czas, idzie: Math.hypot(s.miejsce.x - dokad.x, s.miejsce.z - dokad.z) > 0.65 });
     this.zadaj();
   }
 
