@@ -216,17 +216,18 @@ function sejm(ile: number): Wnetrze {
   // Stół stenografów
   b.dodaj(m.pulpit, pierscien(2.3, 2.4, 0, 0.78, 0.5, PI - 0.5, 20).translate(0, 0, -2.2)).dodaj(m.blat, pierscien(1.8, 2.4, 0.76, 0.8, 0.5, PI - 0.5, 20).translate(0, 0, -2.2));
   // „Pociąg” rządu z lewej i takie same ławy kancelarii naprzeciwko. Biegną równolegle do skrajnych ław poselskich,
-  // a siedzący są bokiem do posłów i twarzą do marszałka. Każdy następny rząd jest o stopień wyżej
+  // a siedzący są bokiem do posłów i twarzą do marszałka. Stoją na podeście tej samej wysokości co prezydium
   const [rzad, goscie]: [Miejsce[], Miejsce[]] = [[], []];
   for (const s of [-1, 1]) {
     for (let i = 0; i < 8; i++) {
-      const [x, y] = [s * (8.5 + i * 1.12), 0.16 + i * 0.17];
-      b.blok(m.podloga, x + s * 0.02, 0, -3.35, 1.13, y, 3).blok(m.pulpit, x - s * 0.62, y - 0.12, -3.35, 0.08, 0.92, 2.9).blok(m.blat, x - s * 0.47, y + 0.76, -3.35, 0.36, 0.04, 2.9);
+      const [x, y] = [s * (8.5 + i * 1.12), POD + i * 0.12];
+      b.blok(m.podloga, x + s * 0.02, 0, -3.35, 1.13, y, 3).blok(m.pulpit, x - s * 0.62, 0, -3.35, 0.08, y + 0.8, 2.9).blok(m.blat, x - s * 0.47, y + 0.76, -3.35, 0.36, 0.04, 2.9);
       // Pełny bok od strony posłów
       b.blok(m.pulpit, x, 0, -1.86, 1.13, y + 0.86, 0.09).blok(m.blat, x, y + 0.86, -1.86, 1.13, 0.05, 0.14);
       for (let k = 0; k < 3; k++) (s < 0 ? rzad : goscie).push({ x, y, z: -2.5 - k * 0.86, kat: (-s * PI) / 2, siedzi: true });
     }
-    b.blok(m.pulpit, s * 17, 0, -3.35, 0.1, 2.3, 3);
+    // Przejście za ławami łączy ich podest z prezydium
+    b.blok(m.pulpit, s * 17, 0, -3.35, 0.1, POD + 1.9, 3).blok(m.podloga, s * 11.8, 0, -5.12, 10.5, POD, 0.6);
   }
   // Loża głowy państwa na galerii, po stronie kancelarii
   const LOZA = (25 * PI) / 180;
