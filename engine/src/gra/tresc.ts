@@ -85,6 +85,8 @@ const Izba = z.strictObject({ m: T, d: T, ms: T, czlonek: T, czlonkini: T, czlon
 const Ustroj = z.strictObject({
   izby: z.tuple([Izba, Izba]), trybunal: T, glowa: T, glowaD: T, wyboryGlowy: T, rada: T, poczatek: T, marszalkowie: z.tuple([T, T]), komisje: z.record(T, T), drugaIzba: z.record(T, N), niezrzeszeniZaRzadem: z.tuple([N, N]),
   glowaPanstwa: z.strictObject({ partia: T, koniec: T, kadencja: N }), kancelaria: z.array(z.strictObject({ id: T, nazwa: T })), zrodla: T,
+  /** Roty przysiąg z konstytucji. `osDodatku`: oś poglądów, od której zależy, kto dodaje słowa dobrowolne. */
+  przysiegi: z.strictObject({ glowa: z.strictObject({ m: T, k: T }), rzad: T, urzadSzefa: z.strictObject({ m: T, k: T }), dodatek: T, osDodatku: T, zgromadzenie: T, zrodlo: T }),
   /** Budżet, nad którym parlament pracuje w dniu startu. */
   budzetStart: z.strictObject({ rok: N, kto: T, data: T, deficyt: z.union([z.literal(-1), z.literal(0), z.literal(1)]), wiecej: z.array(T), mniej: z.array(T), uwaga: T }),
 });

@@ -43,3 +43,5 @@ export const CECHA: Record<string, readonly [string, string]> = {
   charyzma: ['Charyzma', 'Objazdy, konwencje, nabór członków, debaty'], kompetencje: ['Kompetencje', 'Mobilizacja, struktury, obietnice, debaty'], medialnosc: ['Medialność', 'Wywiady, internet, narzucanie tematu, debaty'],
   negocjacje: ['Negocjacje', 'Rozmowy o wspólnych listach, darczyńcy'], uczciwosc: ['Uczciwość', 'Mniejsze ryzyko kłopotliwych spraw'], odpornosc: ['Odporność', 'Obrona przed atakami i skuteczność własnych'],
 };
+/** Stała kolejność zapalania się głosów: każdy naciska przycisk w swoim tempie. */
+export const tempo = (id: string): number => { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return ((h >>> 0) % 997) / 997; };

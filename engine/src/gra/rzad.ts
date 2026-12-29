@@ -1,4 +1,5 @@
 /** Rząd: umowa koalicyjna, trzy kroki powołania, wota zaufania i nieufności, ministrowie i decyzje Rady Ministrów. */
+import { zaprzysiezenieRzadu } from './uroczystosci.ts';
 import { exposeDomyslne } from './wystapienia.ts';
 import { marszalekZUmowy, sprawdzUmowe } from './koalicja.ts';
 import { strumien } from '../losowosc.ts';
@@ -172,7 +173,9 @@ export function powolajRzad(w: Swiat, s: StanGry, sklad: readonly string[], umow
   }
   for (const a of sklad) for (const b of sklad) if (a !== b) { const p = partia(s, a); p.relacje[b] = ogranicz(Math.max(12, (p.relacje[b] ?? 0) + (cicho ? 0 : 15)), -100, 100); }
   for (const p of grajace(w, s)) if (!s.rzad.udzial[p.id] && !cicho) p.relacje[szef] = ogranicz((p.relacje[szef] ?? 0) - 8, -100, 100);
-  if (!cicho) zapisz(s, 'rzad', `Nowy rząd: ${nazwaOsoby(partia(s, szef).lider)} (${sklad.map((p) => partia(s, p).skrot).join(', ')}).`, szef, true);
+  if (cicho) return;
+  zapisz(s, 'rzad', `Nowy rząd: ${nazwaOsoby(partia(s, szef).lider)} (${sklad.map((p) => partia(s, p).skrot).join(', ')}).`, szef, true);
+  zaprzysiezenieRzadu(w, s);
 }
 export const partiaResortu = (s: StanGry, resort: string): string => osoba(s, s.rzad.ministrowie[resort] ?? null)?.partia ?? '';
 

@@ -125,6 +125,18 @@
     "nazwa": "szef Biura Bezpieczeństwa Narodowego"
    }
   ],
+  "przysiegi": {
+   "glowa": {
+    "m": "Obejmując z woli Narodu urząd Prezydenta Rzeczypospolitej Polskiej, uroczyście przysięgam, że dochowam wierności postanowieniom Konstytucji, będę strzegł niezłomnie godności Narodu, niepodległości i bezpieczeństwa Państwa, a dobro Ojczyzny oraz pomyślność obywateli będą dla mnie zawsze najwyższym nakazem.",
+    "k": "Obejmując z woli Narodu urząd Prezydenta Rzeczypospolitej Polskiej, uroczyście przysięgam, że dochowam wierności postanowieniom Konstytucji, będę strzegła niezłomnie godności Narodu, niepodległości i bezpieczeństwa Państwa, a dobro Ojczyzny oraz pomyślność obywateli będą dla mnie zawsze najwyższym nakazem."
+   },
+   "rzad": "Obejmując urząd {urzad}, uroczyście przysięgam, że dochowam wierności postanowieniom Konstytucji i innym prawom Rzeczypospolitej Polskiej, a dobro Ojczyzny oraz pomyślność obywateli będą dla mnie zawsze najwyższym nakazem.",
+   "urzadSzefa": { "m": "Prezesa Rady Ministrów", "k": "Prezesa Rady Ministrów" },
+   "dodatek": "Tak mi dopomóż Bóg.",
+   "osDodatku": "swiatopoglad",
+   "zgromadzenie": "Zgromadzenie Narodowe",
+   "zrodlo": "Konstytucja RP, art. 130 (Prezydent) i art. 151 (Rada Ministrów). Końcowe słowa są dobrowolne."
+  },
   "budzetStart": {
    "rok": 2027,
    "kto": "ko",

@@ -11,7 +11,7 @@ import {
   glosyNaSali, inicjatywa, powolajDoZarzadu, przygotujDebate, wyznaczSzefaKlubu, wniesProjekt, wotumNieufnosci, wycofaj, wyjdzZKoalicji, wykonaj, wymienMinistra, zlozSkarge, poprosOPytanie, audyt, przyjmijPostulat, rozmowaZFrakcja, zmienZaplecze, type RodzajZaplecza, widokSadow, otworzRozmowy, przyjmijZadania, negocjujZaproszenie, odpowiedzRzadowi, type Przydzial, przyjmijWarunki, rozpocznijRozmowy, zakonczRozmowy, zaproponujWarunki, ustawTemat, ustawRegiony, wyjazd, wystawKandydata, prawybory, zbiorkaPodpisow, poziomKampaniiGlowy, prosOPoparcie, widokWyborow, wieczorOgolny, type Arena, type WarunkiListy, type RodzajKampanii, zaprosDoRzadu, zdecyduj, zerwij, type Druk, type Glos, type NowyProjekt, type Odpowiedz, type Sposob, type Slowniki, type StanGry, type Start, type Swiat,
 } from '../../engine/src/index.ts';
 import {
-  podpiszDokument, filmKadencji, historiaPartii, listaRaportow, oddajWladze, odpowiedzWStudiu, przeplywyRegionow, raport, rozpracujRywala, rozwiazKolo, ruchWKomisji, skontrujRywala, ustawBastion, ustawCelownik, ustawKanal,
+  obejrzanaUroczystosc, uroczystosc, podpiszDokument, filmKadencji, historiaPartii, listaRaportow, oddajWladze, odpowiedzWStudiu, przeplywyRegionow, raport, rozpracujRywala, rozwiazKolo, ruchWKomisji, skontrujRywala, ustawBastion, ustawCelownik, ustawKanal,
   widokKomisji, widokReform, widokSlow, wybierzNastepce, wybierzSprawozdawce, zadanieNastepcy, zalozKolo, zmienSzyld, type RodzajRaportu,
 } from '../../engine/src/index.ts';
 
@@ -120,6 +120,8 @@ export class Sesja {
   async kampaniaGlowy(d: { poziom: number }) { return this.po(this.zmien((s) => poziomKampaniiGlowy(s, d.poziom))); }
   async poparcieGlowy(d: { partia: string; sposob: 'program' | 'obietnica' }) { return this.po(this.zmien((s) => prosOPoparcie(this.w, s, d.partia, d.sposob))); }
   async wieczorObejrzany(d: { id: string }) { return this.po(this.zmien((s) => { s.wieczory = s.wieczory.filter((x) => x !== d.id); return { ok: true as const, opis: '' }; })); }
+  async uroczystosc(d: { numer: number }) { return uroczystosc(this.w, this.stan, d.numer); }
+  async uroczystoscObejrzana(d: { numer: number }) { return this.po(this.zmien((s) => { obejrzanaUroczystosc(s, d.numer); return { ok: true as const, opis: '' }; })); }
   async sady() { return widokSadow(this.w, this.stan); }
   async skargaTK(d: { program: string }) { return this.po(this.zmien((s) => zlozSkarge(this.w, s, s.gracz, d.program))); }
   async prosbaTK(d: { druk: number }) { return this.po(this.zmien((s) => poprosOPytanie(s, d.druk))); }
@@ -311,7 +313,7 @@ export class Sesja {
 }
 
 export const METODY = [
-  'slowniki', 'losujLidera', 'sprawdzPartie', 'nowa', 'widok', 'tura', 'przewin', 'akcja', 'decyzja', 'kredyt', 'lista', 'oferta', 'zerwij', 'pakt', 'program', 'warunki', 'przyjmijWarunki', 'zakonczRozmowy', 'temat', 'regionyKampanii', 'wyjazd', 'kandydatGlowy', 'prawybory', 'podpisyGlowy', 'kampaniaGlowy', 'poparcieGlowy', 'wieczorObejrzany', 'wybory', 'wieczorOgolny',
+  'slowniki', 'losujLidera', 'sprawdzPartie', 'nowa', 'widok', 'tura', 'przewin', 'akcja', 'decyzja', 'kredyt', 'lista', 'oferta', 'zerwij', 'pakt', 'program', 'warunki', 'przyjmijWarunki', 'zakonczRozmowy', 'temat', 'regionyKampanii', 'wyjazd', 'kandydatGlowy', 'prawybory', 'podpisyGlowy', 'kampaniaGlowy', 'poparcieGlowy', 'wieczorObejrzany', 'uroczystosc', 'uroczystoscObejrzana', 'wybory', 'wieczorOgolny',
   'rozmowaZNaczelnym', 'liniaRzecznika', 'grafik', 'projekty', 'inwestycja', 'dotacja', 'glosBudowa', 'delegacja', 'zadanieDelegacji', 'sprawa', 'plan', 'projekt', 'stanowisko', 'dyscyplina', 'przekonaj', 'ruchKomisji', 'sprawozdawca', 'komisja', 'bastion', 'celownik', 'szyld', 'kolo', 'kanal', 'nastepca', 'rywal', 'studio', 'podpis', 'tempoGry', 'samouczek', 'raporty', 'raport', 'film', 'historiaPartii', 'slowa', 'reformy', 'wedrowka', 'wycofaj', 'sady', 'skargaTK', 'prosbaTK', 'audyt', 'frakcja', 'zaplecze', 'zapros', 'doStolu', 'przyjmijZadania', 'negocjujRzad', 'odpowiedzRzad', 'nieufnosc', 'odwolajMinistra', 'minister', 'priorytet', 'rzadowe', 'marszalek', 'sledcza', 'przemow', 'zarzad', 'szefKlubu', 'probaDebaty', 'inicjatywa', 'glosy', 'opieka', 'kierunekSamorzadu', 'kandydatSamorzadu', 'odwolanieSamorzadu', 'kampaniaSamorzadowa', 'bezKoalicji', 'wojewoda', 'samorzad', 'samorzadJednostka',
   'glosujUE', 'stanowiskoUE', 'negocjujUE', 'ustepstwoUE', 'sprawozdanieUE', 'stanowiskoPE', 'grupaPE', 'zaprosPE', 'zalozPE', 'sciagnijUE', 'lokomotywa', 'kampaniaUE', 'podzialUE', 'unia', 'uniaAkt',
   'glosujTeraz', 'stanowiskoSali', 'wystap', 'expose', 'zlozBudzet', 'posiedzenie', 'transmisja', 'mownica', 'budzet', 'ocenaBudzetu',

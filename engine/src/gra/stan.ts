@@ -40,6 +40,8 @@ export interface Polityk extends DaneLidera {
   /** Funkcje zdobyte w trakcie gry; wcześniejsze życie dopisuje życiorys. */
   kariera: Etap[];
 }
+export interface GoscUroczystosci { id: string; nazwa: string; plec: 'k' | 'm'; wiek: number; partia: string; urzad: string }
+export interface Uroczystosc { numer: number; rodzaj: 'glowa' | 'rzad'; data: string; glowa: GoscUroczystosci; marszalek: GoscUroczystosci | null; /** Przy rządzie: szef i ministrowie. */ osoby: GoscUroczystosci[]; widziana: boolean }
 export interface Osoba extends Polityk { partia: string; /** Niezrzeszony, który głosuje z rządem. */ zaRzadem?: boolean }
 
 /** Skrzydło partii. `sila`: część partii, 0-1; `lider`: id osoby; `kierunek`: gdzie chce ją przesunąć na osi `os`. */
@@ -328,6 +330,7 @@ export interface StanGry {
   ludzie?: LudzieGry; fabuly?: FabulyGry; epoki?: EpokiGry; slowa?: Slowo[]; reformy?: OcenaReformy[]; kanal?: KanalGry; strategia?: StrategiaGry; wspolneKolo?: WspolneKolo | null;
   /** Podpisy złożone przez gracza: dokument -> rysunek, data i osoba. */ podpisy?: Record<string, { kreski: string; data: string; kto: string }>;
   roczniki?: Rocznik[]; osiagniecia?: OsiagniecieGry[]; scenariusz?: string; /** Krok samouczka albo null, gdy gracz go zamknął. */ samouczek?: number | null; /** Tura trwa miesiąc, a drobne sprawy załatwia sztab. */ szybko?: boolean;
+  /** Od wersji 2.1: zaprzysiężenia głowy państwa i rządów. */ uroczystosci?: Uroczystosc[];
   /** Od wersji 1.5. Starsze zapisy nie mają tych pól: moduły zakładają je przy pierwszym tygodniu. */
   wstrzasy?: { aktywne: Wstrzas[]; minione: (Wstrzas & { koniec: string })[] };
   projekty?: { numer: number; lista: Projekt[] };

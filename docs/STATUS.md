@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 2.0.0, 28.12.2026.** Zapisy z wersji 1.0-1.5 działają.
+**Wersja 2.1.0, 29.12.2026.** Zapisy z wersji 1.0-2.0 działają.
+
+Nowe w 2.1: sale Sejmu, Senatu i komisji w 3D z widokiem 360 stopni oczami posła w ławie, mówcy, marszałka, rządu albo z galerii, także podczas debat i głosowań; politycy w kolorach partii; zaprzysiężenie prezydenta i rządu jako sceny po wyborach, z powtórką w Kronice. Dawny widok sali jest pod przyciskiem „Schemat”. Kod: `app/ui/scena3d/`, `app/ui/Sala3D.tsx`, `engine/src/gra/uroczystosci.ts`.
 
 Nowe w 2.0: siedem działów zamiast 19 pozycji menu, dolny pasek na telefonie, skrzynka decyzji, ilustracje, raporty z roku, Sejmu, partii i kadencji z eksportem do PDF, dokumenty partii i odręczne podpisy, film z roku, nowe profile polityków, fabuły, więzi i urazy, epoki, strategia (bastion, celownik, kanał, wspólne koło, szyld), plany rywali, sala narad, następca, komisja śledcza na punkty, budżet na suwakach, scenariusze, osiągnięcia, samouczek, dźwięki, mapa żywa i wędrówka głosów. Silnik: pamięć afer, koszt przegranych wyborów, realna liczba członków i struktur, krótszy skutek kampanii.
 

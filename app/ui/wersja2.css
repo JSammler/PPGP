@@ -80,3 +80,30 @@
 @media (min-width: 761px) { body:has(.samouczek) .dymki { left: 1.2rem; transform: none; width: min(26rem, 40vw); } .start > .ilustracja { width: 100%; max-width: none; height: 15rem; aspect-ratio: auto; } }
 @media (max-width: 760px) { .naglowek-dzialu { margin: -.75rem -.75rem 1rem !important; } .naglowek-dzialu > nav { padding: 0 .75rem; } }
 .rozmowa-tresc .na-zywo-studio { width: max-content; }
+
+/* Sala 3D, od wersji 2.1 */
+.obrady select[aria-label='Sala komisji'] { width: auto; max-width: 14rem; padding: .25rem .4rem; font-size: .8125rem; }
+.przelacznik-sali { margin: .3rem 0 .5rem; gap: .35rem; }
+.sala3d { position: relative; aspect-ratio: 16 / 9; max-height: 78vh; width: 100%; background: #1c1a17; border-radius: 8px; overflow: hidden; color: #fff; }
+.sala3d.czeka { display: grid; place-items: center; }
+.sala3d > canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: pan-y; cursor: grab; }
+.sala3d > canvas:focus-visible { outline: 3px solid #ffd76a; outline-offset: -3px; }
+.sala3d.pelna { position: fixed; inset: 0; z-index: 45; aspect-ratio: auto; max-height: none; border-radius: 0; } .sala3d.pelna > canvas { touch-action: none; }
+.sala3d button, .sala3d select { background: #14130fd9; color: #fff; border-color: #ffffff59; } .sala3d button:hover:not(:disabled, .glowny, [aria-pressed=true]) { background: #3a362cf2; } .sala3d button[aria-pressed=true], .sala3d button.glowny, .sala3d button.glowny:hover:not(:disabled), .sala3d button[aria-pressed=true]:hover:not(:disabled) { background: #f2e8cf; color: #1d1b17; border-color: #f2e8cf; } .sala3d button.glowny:hover:not(:disabled) { background: #fff; } .sala3d button:disabled { opacity: .55; }
+.sala3d .drobne, .sala3d small { color: #d8d2c3; }
+.ster-kamery { position: absolute; right: .6rem; top: .6rem; z-index: 2; display: flex; gap: .25rem; align-items: center; } .ster-kamery button { min-width: 2.2rem; padding: .3rem .5rem; }
+.kompas { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #14130fd9; border: 1px solid #ffffff59; font-size: .8rem; color: #ffd76a; } .kompas > span { display: block; line-height: 1; }
+.miejsca-kamery { position: absolute; left: .6rem; top: .6rem; z-index: 2; display: flex; flex-wrap: wrap; gap: .25rem; max-width: calc(100% - 25rem); } .miejsca-kamery button { padding: .3rem .6rem; } .miejsca-kamery select { width: auto; max-width: 15rem; padding: .3rem; }
+.czyimi-oczami { position: absolute; left: .6rem; bottom: .6rem; z-index: 2; margin: 0; background: #14130fcc; border-radius: 6px; padding: .25rem .6rem; font-size: .8125rem; display: flex; gap: .6rem; align-items: center; } .sala3d.pelna:has(.akcje-sali) .czyimi-oczami { bottom: auto; top: 3.4rem; }
+.wybrana-osoba { position: absolute; right: .6rem; bottom: .6rem; z-index: 4; display: grid; gap: .25rem; background: #14130ff2; border-left: 6px solid; border-radius: 8px; padding: .6rem .8rem; min-width: 15rem; max-width: 22rem; font-size: .875rem; } .wybrana-osoba > .cichy { position: absolute; right: .3rem; top: .3rem; border: 0; padding: .1rem .4rem; }
+.akcje-sali { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 3; width: min(52rem, calc(100% - 1.2rem)); max-height: 46vh; overflow-y: auto; background: #14130fe0; border-radius: 10px; padding: .8rem 1.1rem; display: grid; gap: .55rem; } .akcje-sali p { margin: 0; max-width: none; } .akcje-sali .dobrze { color: #7be09a; } .akcje-sali .zle { color: #ff9a94; }
+.sala3d.pelna .wybrana-osoba { bottom: auto; top: 3.4rem; }
+.liczby-sali { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; } .liczby-sali b { font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+.rota { font: 1.1875rem/1.5 Georgia, "Noto Serif", serif; } .rota .przyszle { opacity: .28; } .rota span { transition: opacity .3s; }
+.tytul-uroczystosci { position: absolute; left: .8rem; top: 3.3rem; z-index: 1; margin: 0; font-size: 1.75rem; color: #fff; text-shadow: 0 1px 8px #000c; pointer-events: none; } .tytul-uroczystosci small { display: block; font: 400 .875rem system-ui, sans-serif; color: #f2e8cf; }
+.lista-uroczystosci { list-style: none; padding: 0; display: grid; gap: .5rem; } .lista-uroczystosci li { display: flex; gap: 1rem; justify-content: space-between; align-items: center; background: var(--karta); border: 1px solid var(--linia); border-radius: 8px; padding: .6rem .9rem; } .lista-uroczystosci span { display: grid; } .lista-uroczystosci time { font-size: .8125rem; color: var(--tekst-2); }
+.bez-przewijania, .bez-przewijania body { overflow: hidden; } .dymki { z-index: 50; }
+@media (max-width: 760px) {
+  .sala3d { aspect-ratio: 4 / 5; } .kompas { display: none; } .ster-kamery button { white-space: nowrap; font-size: .875rem; } .miejsca-kamery { right: 0; max-width: none; top: 3.2rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-right: .6rem; } .miejsca-kamery button, .miejsca-kamery select { flex: none; font-size: .8125rem; padding: .3rem .45rem; min-height: 2.2rem; }
+  .tytul-uroczystosci { top: auto; position: static; display: none; } .akcje-sali { bottom: .6rem; max-height: 40vh; padding: .6rem .8rem; } .rota { font-size: 1rem; } .sala3d.pelna:has(.akcje-sali) .czyimi-oczami { top: 5.9rem; } .sala3d.pelna .wybrana-osoba { top: 5.9rem; }
+}

@@ -32,6 +32,7 @@ export * from './gra/frakcje.ts';
 export * from './gra/sprawy.ts';
 export * from './gra/kadencja.ts';
 export * from './gra/widokParlamentu.ts';
+export * from './gra/uroczystosci.ts';
 export * from './gra/kampania.ts';
 export * from './gra/listy.ts';
 export * from './gra/kampanie.ts';

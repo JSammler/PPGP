@@ -384,7 +384,7 @@ export function turaGracza(w: Swiat, stan: StanGry): { stan: StanGry; krokow: nu
     i++;
     if (s.szybko && !dni) sztabDecyduje(w, s);
     if (!dni) zapas.dni -= Math.max(0, w.t.parametry.dniLidera - ja().dni);
-    if (s.wieczory.length || faza(s) !== f || s.parlament.kadencja !== kadencja || turaDzienna(w, s) !== codziennie || Object.keys(s.kampanie).length > kampanii) break;
+    if (s.wieczory.length || (s.uroczystosci?.at(-1)?.numer ?? 0) !== (stan.uroczystosci?.at(-1)?.numer ?? 0) || faza(s) !== f || s.parlament.kadencja !== kadencja || turaDzienna(w, s) !== codziennie || Object.keys(s.kampanie).length > kampanii) break;
     const nowe = s.sprawy.filter((x) => !byly.has(x.klucz));
     if (dni ? nowe.length || s.aktywne.some((x) => !byly.has(x.klucz)) : nowe.some((x) => NIE_POCZEKA.test(x.klucz) && x.termin <= s.tydzien + ile - i)) break;
     if (!dni && !s.szybko && i < ile && porzadekObradTygodnia(w, s).some((p) => p.wazny)) break;
@@ -406,6 +406,7 @@ export function turaGracza(w: Swiat, stan: StanGry): { stan: StanGry; krokow: nu
 export function powodPauzy(w: Swiat, przed: StanGry, s: StanGry): string | null {
   if (faza(s) === 'po') return 'Głosowanie zakończone.';
   if (s.wieczory.length) return 'Zamykają się lokale wyborcze. Zaczyna się wieczór wyborczy.';
+  if ((s.uroczystosci?.at(-1)?.numer ?? 0) !== (przed.uroczystosci?.at(-1)?.numer ?? 0)) return s.uroczystosci!.at(-1)!.rodzaj === 'glowa' ? 'Zaprzysiężenie głowy państwa.' : 'Zaprzysiężenie nowego rządu.';
   if (s.aktywne.some((a) => !przed.aktywne.some((b) => b.klucz === a.klucz))) return 'Nowe wydarzenie czeka na decyzję.';
   if (s.sprawy.some((a) => !przed.sprawy.some((b) => b.klucz === a.klucz))) return `Do decyzji: ${s.sprawy.find((a) => !przed.sprawy.some((b) => b.klucz === a.klucz))!.tytul}.`;
   if (s.parlament.kadencja !== przed.parlament.kadencja) return 'Zaczyna się nowa kadencja.';

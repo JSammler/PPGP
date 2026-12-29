@@ -3,9 +3,8 @@ import { useEffect, useState } from 'react';
 import type { Glos, WidokAktu, WidokUnii } from '../../../engine/src/index.ts';
 import { Delegacja } from './Delegacja.tsx';
 import { Czlowiek, Info, Karta, Kropka, Liczba, Okno, Pasek, Stan, Tabela, uzyjDanych, uzyjGry, Zakladki } from '../czesci.tsx';
-import { dataDluga, dziesiate, ile, liczba, procent, TYGODNIE, zeZnakiem, zl } from '../format.ts';
+import { dataDluga, dziesiate, ile, liczba, procent, tempo, TYGODNIE, zeZnakiem, zl } from '../format.ts';
 import { wolaj } from '../klient.ts';
-import { tempo } from '../sala.tsx';
 
 const RODZAJ: Record<string, string> = { dyrektywa: 'dyrektywa', rozporzadzenie: 'rozporządzenie', decyzja: 'decyzja' };
 const NAZWA: Record<Glos, string> = { za: 'Za', przeciw: 'Przeciw', wstrzymuje: 'Wstrzymanie' };

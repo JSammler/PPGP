@@ -9,17 +9,17 @@ import { progKlubu } from './kadencja.ts';
 import { mandaty, osoba, wIzbie, wszyscy, zyciorys, type Czlowiek } from './osoby.ts';
 import { checKoalicji, czerwoneLinie, funkcjaMinistra, kosztProgramow, partiaResortu, podzialTek, postulatyPartii, prognozaRzadu, przeszkodaNieufnosci, wiekszoscIzby, zapleczeRzadu, zebranySklad } from './rzad.ts';
 import { partia, type Glos, nazwaOsoby, znajdz, type Druk, type Glosowanie, type StanGry, type Swiat, type Wiekszosc } from './stan.ts';
-import { budzetProgramow, izbaPl, komisjaDruku, KONCOWE, MIN_NOWA, obowiazuje, ocenaDruku, opisTrybu, prognozaDruku, przeszkodaProjektu, stanowisko, szefRzadu, wymaganaWiekszosc, zdanieRzadu, type NowyProjekt } from './ustawy.ts';
+import { budzetProgramow, izbaPl, komisjaDruku, KONCOWE, MIN_NOWA, obowiazuje, ocenaDruku, opisTrybu, prognozaDruku, przeszkodaProjektu, skladKomisji, stanowisko, szefRzadu, wymaganaWiekszosc, zdanieRzadu, type NowyProjekt } from './ustawy.ts';
 
 const kluby = (w: Swiat, s: StanGry, izba: 0 | 1): string[] => { const m = mandaty(s, izba); return Object.keys(m).filter((p) => p !== w.t.kraj.zbiorcza && m[p]).sort((a, b) => m[b]! - m[a]! || (a < b ? -1 : 1)); };
-const krotko = (s: StanGry, id: string | null) => { const x = osoba(s, id); return x ? { id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia } : null; };
+const krotko = (s: StanGry, id: string | null) => { const x = osoba(s, id); return x ? { id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, plec: x.o.plec, wiek: x.o.wiek } : null; };
 const pokazGlosowanie = (g: Glosowanie) => { const { odstepstwa: _, sklad: _2, ...reszta } = g; return { ...reszta, wymog: opisWiekszosci(g.wiekszosc) }; };
 /** Miejsce partii od lewej do prawej strony sali: suma jej poglądów na wszystkich osiach. Kto nie ma własnych poglądów, siada pośrodku. */
 export const stronaSali = (w: Swiat, s: StanGry, partia: string): number => (s.nastroje.pozycje[partia] ?? w.t.model.osie.map(() => 4)).reduce((a, b) => a + b, 0);
 /** Kto gdzie siedzi: sektory od lewicy do prawicy, w sektorze najpierw osoby z funkcjami. */
-function miejscaNaSali(w: Swiat, s: StanGry, ludzie: readonly Czlowiek[], znaki: (id: string) => RodzajZnaku[]) {
+export function miejscaNaSali(w: Swiat, s: StanGry, ludzie: readonly Czlowiek[], znaki: (id: string) => RodzajZnaku[]) {
   const strona = Object.fromEntries([...new Set(ludzie.map((x) => x.partia))].map((p) => [p, stronaSali(w, s, p)]));
-  return ludzie.map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, znaki: znaki(x.o.id) }))
+  return ludzie.map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), partia: x.partia, plec: x.o.plec, wiek: x.o.wiek, znaki: znaki(x.o.id) }))
     .sort((a, b) => strona[a.partia]! - strona[b.partia]! || (a.partia < b.partia ? -1 : a.partia > b.partia ? 1 : 0) || b.znaki.length - a.znaki.length || (a.id < b.id ? -1 : 1));
 }
 type RodzajZnaku = 'lider' | 'premier' | 'minister' | 'marszalek' | 'wicemarszalek' | 'szef';
@@ -75,7 +75,7 @@ export function widokParlamentu(w: Swiat, s: StanGry) {
       sala: miejscaNaSali(w, s, wIzbie(s, i), znaki),
       progi: { klub: progKlubu(w, s, i), kolo: w.ustroj<number>(s, 'progi.kolo') },
       szef: krotko(s, s.parlament.marszalkowie[i]), zastepcy: s.parlament.wicemarszalkowie[i].map((x) => krotko(s, x)).filter((x) => x !== null),
-      komisje: t.komisje.filter((k) => k.izba === i).map((k) => ({ id: k.id, nazwa: k.nazwa, partia: s.parlament.komisje[k.id] ?? null })),
+      komisje: t.komisje.filter((k) => k.izba === i).map((k) => ({ id: k.id, nazwa: k.nazwa, partia: s.parlament.komisje[k.id] ?? null, sala: miejscaNaSali(w, s, skladKomisji(s, k.id, i), znaki) })),
     })),
     druki, glosowania: wszystkieGlosowania(s).slice(0, 60).map(({ g, druk }) => ({ ...pokazGlosowanie(g), druk: druk ?? null })),
     wKlubie: ([0, 1] as const).map((i) => wIzbie(s, i).filter((x) => x.partia === ja).map((x) => ({ id: x.o.id, nazwa: nazwaOsoby(x.o), opis: `negocjacje ${Math.round(x.o.cechy.negocjacje)}, lojalność ${x.lider ? 100 : Math.round(x.o.lojalnosc)}` })).sort((a, b) => (a.nazwa < b.nazwa ? -1 : 1))),
@@ -91,8 +91,8 @@ export function widokPanstwa(w: Swiat, s: StanGry) {
   const g = s.glowa;
   const swoj = !!s.rzad.udzial[g.partia];
   return {
-    glowa: { tytul: u.glowa, id: g.id, nazwa: nazwaOsoby(g), partia: g.partia, do: g.do, od: g.kariera.find((e) => e.funkcja === u.glowa && !e.do)?.od ?? null, swoj, wybory: g.wybory?.data ?? null },
-    kancelaria: u.kancelaria.flatMap((x) => { const o = g.kancelaria[x.id]; return o ? [{ stanowisko: x.nazwa, id: o.id, nazwa: nazwaOsoby(o) }] : []; }),
+    glowa: { tytul: u.glowa, id: g.id, nazwa: nazwaOsoby(g), partia: g.partia, plec: g.plec, wiek: g.wiek, do: g.do, od: g.kariera.find((e) => e.funkcja === u.glowa && !e.do)?.od ?? null, swoj, wybory: g.wybory?.data ?? null },
+    kancelaria: u.kancelaria.flatMap((x) => { const o = g.kancelaria[x.id]; return o ? [{ stanowisko: x.nazwa, id: o.id, nazwa: nazwaOsoby(o), plec: o.plec, wiek: o.wiek }] : []; }),
     szef: krotko(s, s.rzad.premier), ustepuje: s.rzad.ustepuje, marszalkowie: ([0, 1] as const).map((i) => ({ izba: izbaPl(w, i).marszalek, osoba: krotko(s, s.parlament.marszalkowie[i]) })),
     ministrowie: w.t.resorty.flatMap((r) => { const o = krotko(s, s.rzad.ministrowie[r.id] ?? null); return o ? [{ ...o, resort: r.nazwa }] : []; }),
   };

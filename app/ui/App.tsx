@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Slowniki, Widok } from '../../engine/src/index.ts';
 import { wolaj } from './klient.ts';
 import { Oslona, Gra, Info, Okno, Znak, type Ekran, type Kontekst, type Odp } from './czesci.tsx';
@@ -37,6 +37,8 @@ import { Samouczek } from './ekrany/Samouczek.tsx';
 import { RozmowaWStudiu } from './ekrany/RozmowaWStudiu.tsx';
 import { Dzialy, EKRANY, Naglowek, Szukaj } from './Nawigacja.tsx';
 import { zagraj } from './dzwiek.ts';
+/** Grafika 3D wczytuje się dopiero wtedy, gdy jest potrzebna. */
+const Uroczystosc = lazy(() => import('./ekrany/Uroczystosc.tsx').then((m) => ({ default: m.Uroczystosc })));
 
 const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, wybory: Wybory, parlament: Parlament, rzad: Rzad, sady: Sady, samorzad: Samorzad, unia: Unia, organizacje: Organizacje, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc, narada: Narada, strategia: Strategia, rywale: Rywale, historie: Historie, raporty: Raporty };
 
@@ -66,7 +68,9 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const [sala, ustawSale] = useState<{ relacje: number[]; koniec: 'tura' | 'przewin' | null } | null>(null);
   const [rozmowaPominieta, ustawRozmowe] = useState(false);
   const [archiwalny, ustawArchiwalny] = useState<string | null>(null);
+  const [dawnaUroczystosc, ustawUroczystosc] = useState<number | null>(null);
   const { transmisje } = ustawienia[0];
+  const uroczystosc = dawnaUroczystosc ?? (transmisje === 'nigdy' ? null : v.uroczystosci.czeka);
   const blokada = useRef(false);
   const main = useRef<HTMLElement>(null);
 
@@ -132,7 +136,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const zakoncz = useCallback((m: 'tura' | 'przewin') => { if (uwagi.length && !pominiete) ustawPominiete(true); else if (doSali) { ustawPominiete(false); ustawSale({ relacje: [], koniec: m }); } else koniecTury(m); }, [uwagi, pominiete, koniecTury, doSali]);
 
   useEffect(() => {
-    if (sala || archiwalny || v.wieczory.length || (v.studio && !rozmowaPominieta)) return;
+    if (sala || archiwalny || uroczystosc !== null || v.wieczory.length || (v.studio && !rozmowaPominieta)) return;
     const f = (e: KeyboardEvent): void => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!document.querySelector('dialog[open]')) ustawSzukam(true); return; }
       if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (e.target as HTMLElement).closest('input:not([type=checkbox], [type=radio], [type=range]), select, textarea')) return;
@@ -146,13 +150,14 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
     };
     window.addEventListener('keydown', f);
     return () => window.removeEventListener('keydown', f);
-  }, [idz, zakoncz, v.faza, v.wieczory, v.studio, rozmowaPominieta, archiwalny, sala]);
+  }, [idz, zakoncz, v.faza, v.wieczory, v.studio, rozmowaPominieta, archiwalny, uroczystosc, sala]);
 
+  const poUroczystosci = useCallback(() => { if (dawnaUroczystosc !== null) ustawUroczystosc(null); else if (v.uroczystosci.czeka !== null) void rob('uroczystoscObejrzana', { numer: v.uroczystosci.czeka }).then(() => ustawDymek(null)); }, [dawnaUroczystosc, v.uroczystosci.czeka, rob]);
   const ja = v.partie.find((p) => p.id === v.gracz)!;
   const doDecyzji = v.wydarzenia.length + v.oferty.length + v.sprawy.length;
   const znaczek: Partial<Record<Ekran, number>> = { pulpit: doDecyzji, parlament: v.posiedzenie.length };
   const nazwaTury = v.tura.dni ? (v.tura.ile === 1 ? 'Następny dzień' : `Dalej o ${ile(v.tura.ile, DNI)}`) : v.faza === 'kampania' ? 'Zakończ tydzień' : 'Do następnego posiedzenia';
-  const kontekst = useMemo<Kontekst>(() => ({ v, poprzedni, sl, idz, rob, zajete, decyzje, osoba: ustawCzlowieka, naSale, obejrzyjWieczor: ustawArchiwalny }), [v, poprzedni, sl, idz, rob, zajete, decyzje, naSale]);
+  const kontekst = useMemo<Kontekst>(() => ({ v, poprzedni, sl, idz, rob, zajete, decyzje, osoba: ustawCzlowieka, naSale, obejrzyjWieczor: ustawArchiwalny, obejrzyjUroczystosc: ustawUroczystosc }), [v, poprzedni, sl, idz, rob, zajete, decyzje, naSale]);
   const Tresc = TRESC[ekran];
   const menuOkno = menu && <MenuGry v={v} zamknij={() => ustawMenu(false)} wczytaj={(x) => { ustawV(x); ustawMenu(false); }} wyjdz={() => ustawV(null)} ustawienia={ustawienia} />;
   if (v.faza === 'po' && wieczor) return <Gra.Provider value={kontekst}><Wieczor zamknij={() => ustawWieczor(false)} dalej={dalej} menu={() => ustawMenu(true)} />{menuOkno}</Gra.Provider>;
@@ -160,6 +165,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   // Najpierw głosowania z tego tygodnia, potem noc wyborcza
   const noc = archiwalny ?? v.wieczory[0];
   if (noc && !sala) return <Gra.Provider value={kontekst}><WieczorOgolny key={noc} id={noc} zamknij={() => { if (archiwalny) ustawArchiwalny(null); else void rob('wieczorObejrzany', { id: noc }).then(() => { ustawDymek(null); idz('wybory'); }); }} /></Gra.Provider>;
+  if (uroczystosc !== null && !sala) return <Gra.Provider value={kontekst}><Oslona><Suspense fallback={<p aria-busy>Goście zajmują miejsca…</p>}><Uroczystosc key={uroczystosc} numer={uroczystosc} zamknij={poUroczystosci} /></Suspense></Oslona></Gra.Provider>;
   if (v.studio && !rozmowaPominieta && !sala) return <Gra.Provider value={kontekst}><RozmowaWStudiu pomin={() => ustawRozmowe(true)} />{dymki}</Gra.Provider>;
   if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} zamknij={() => ustawSale(null)} koniec={sala.koniec ? () => koniecTury(sala.koniec!) : null} />{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
   return <Gra.Provider value={kontekst}>

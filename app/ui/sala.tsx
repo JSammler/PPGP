@@ -1,14 +1,15 @@
 /** Sala obrad: miejsce każdej osoby, znaki przy ważnych funkcjach i głosy w wybranym głosowaniu. */
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import type { WidokParlamentu } from '../../engine/src/index.ts';
 import { Info, Karta, Kropka, naKolorze, uzyjDanych, uzyjGry, uzyjPartii } from './czesci.tsx';
+import { obsadaSali, type OsobaNaSali, type RodzajIzby } from './obsada.ts';
 import { WynikGlosowania } from './ekrany/Parlament.tsx';
-import { dataKrotka } from './format.ts';
+import { dataKrotka, tempo } from './format.ts';
 
-type Miejsce = WidokParlamentu['izby'][number]['sala'][number];
+type Miejsce = OsobaNaSali;
 type Znak = Miejsce['znaki'][number];
-const ZNAKI: Record<Znak, readonly [string, string]> = { marszalek: ['M', 'marszałek'], premier: ['P', 'szef rządu'], lider: ['L', 'lider partii'], szef: ['K', 'szef klubu lub koła'], minister: ['R', 'minister'], wicemarszalek: ['W', 'wicemarszałek'] };
-const KODY: Record<string, string> = { z: 'za', p: 'przeciw', w: 'wstrzymuje się', n: 'poza salą' };
+export const ZNAKI: Record<Znak, readonly [string, string]> = { marszalek: ['M', 'marszałek'], premier: ['P', 'szef rządu'], lider: ['L', 'lider partii'], szef: ['K', 'szef klubu lub koła'], minister: ['R', 'minister'], wicemarszalek: ['W', 'wicemarszałek'] };
+export const KODY: Record<string, string> = { z: 'za', p: 'przeciw', w: 'wstrzymuje się', n: 'poza salą' };
 
 /** Miejsca posłów w półkolu, które otwiera się ku górze, w stronę prezydium. */
 function rozstaw(razem: number) {
@@ -44,39 +45,27 @@ function przyStole(ile: number) {
   return { miejsca, promien: 15, dol: r, szer: prosta / 2 + r, stol: { w: prosta + 2 * (r - STOL.brzeg), h: 2 * (r - STOL.brzeg) } };
 }
 interface Postac { id: string; nazwa: string; partia: string; rola: string; litera: string; x: number; y: number; r: number; glosuje: boolean }
-/** Stała kolejność zapalania się głosów: każdy naciska przycisk w swoim tempie. */
-export const tempo = (id: string): number => { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return ((h >>> 0) % 997) / 997; };
 
-interface DaneSali { ludzie: readonly Miejsce[]; nazwa: string; /** Prezydium, rząd i galeria; komisja obraduje bez nich. */ izba: 0 | 1 | null; glosy: Record<string, string> | null; kandydaci?: readonly { nazwa: string; partia: string }[] | undefined; /** Jaka część głosów już się zapaliła, 0-1. */ ujawnione?: number; mowca?: { nazwa: string; partia: string } | null }
+export interface DaneSali { ludzie: readonly Miejsce[]; nazwa: string; /** Prezydium, rząd i galeria; komisja obraduje bez nich. */ izba: RodzajIzby; glosy: Record<string, string> | null; kandydaci?: readonly { nazwa: string; partia: string }[] | undefined; /** Jaka część głosów już się zapaliła, 0-1. */ ujawnione?: number; mowca?: { osoba: string; nazwa: string; partia: string } | null }
 /**
  * Sala od strony ław poselskich: u góry galeria z głową państwa, pod nią prezydium z marszałkiem, niżej mównica,
  * a po jej lewej stronie ławy rządowe (tylko w pierwszej izbie). Kto siedzi w prezydium albo w rządzie, nie zajmuje już fotela w ławach.
  * Kluby siedzą od lewicy przez środek do prawicy, patrząc na ekran od strony ław.
  * W drugiej izbie nie ma ław rządowych: jej członkowie w rządzie siedzą na swoich zwykłych miejscach.
  */
-export function Lawy({ ludzie, glosy, kandydaci, nazwa, izba, ujawnione = 1, mowca }: DaneSali) {
+function Lawy({ ludzie, glosy, kandydaci, nazwa, izba, ujawnione = 1, mowca }: DaneSali) {
   const { osoba, v } = uzyjGry();
   const partia = uzyjPartii();
   const [kto, ustaw] = useState<string | null>(null);
   const P = v.panstwo;
   const { postacie, galeria } = useMemo(() => {
-    if (izba === null) return { postacie: [] as Postac[], galeria: [] as Postac[] };
-    const naSali = new Set(ludzie.map((x) => x.id));
-    const l: Postac[] = [];
-    const prowadzi = P.marszalkowie[izba]?.osoba;
-    if (prowadzi) l.push({ ...prowadzi, rola: P.marszalkowie[izba]!.izba, litera: 'M', x: 0, y: -118, r: 21, glosuje: naSali.has(prowadzi.id) });
-    // Dwoje sekretarzy obrad z dwóch największych klubów, każde po swojej stronie sali
-    const kluby = [...new Set(ludzie.map((x) => x.partia))];
-    const licz = (p: string) => ludzie.filter((x) => x.partia === p).length;
-    const najwieksze = [...kluby].sort((a, b) => licz(b) - licz(a)).slice(0, 2);
-    const zwykli = kluby.filter((p) => najwieksze.includes(p)).map((p) => ludzie.filter((x) => x.partia === p && !x.znaki.length).at(-1)).filter((x) => !!x);
-    zwykli.forEach((x, i) => l.push({ id: x.id, nazwa: x.nazwa, partia: x.partia, rola: 'sekretarz obrad', litera: '', x: i ? 54 : -54, y: -112, r: 13, glosuje: true }));
-    const rzad = izba === 1 ? [] : [...(P.szef ? [{ ...P.szef, rola: 'szef rządu', litera: 'P' }] : []), ...P.ministrowie.filter((m) => m.id !== P.szef?.id).map((m) => ({ id: m.id, nazwa: m.nazwa, partia: m.partia, rola: `minister (${m.resort.replace('Ministerstwo ', '')})`, litera: 'R' }))].filter((m) => m.id !== prowadzi?.id);
-    const kol = Math.ceil(rzad.length / 2);
-    rzad.forEach((m, i) => l.push({ ...m, x: -148 - (i % kol) * Math.min(34, 340 / Math.max(1, kol - 1)), y: i < kol ? -64 : -100, r: m.litera === 'P' ? 17 : 13, glosuje: naSali.has(m.id) }));
-    const g = P.glowa;
-    const gal: Postac[] = [{ id: g.id, nazwa: g.nazwa, partia: g.partia, rola: g.tytul, litera: '★', x: 0, y: -222, r: 23, glosuje: false }, ...P.kancelaria.map((k, i): Postac => ({ id: k.id, nazwa: k.nazwa, partia: '', rola: k.stanowisko, litera: '', x: (i % 2 ? 1 : -1) * (58 + 40 * Math.floor(i / 2)), y: -218, r: 13, glosuje: false }))];
-    return { postacie: l, galeria: gal };
+    const o = obsadaSali(ludzie, izba, P);
+    const kol = Math.ceil(o.rzad.length / 2);
+    const l: Postac[] = [
+      ...(o.marszalek ? [{ ...o.marszalek, x: 0, y: -118, r: 21 }] : []), ...o.sekretarze.map((x, i) => ({ ...x, x: i ? 54 : -54, y: -112, r: 13 })),
+      ...o.rzad.map((m, i) => ({ ...m, x: -148 - (i % kol) * Math.min(34, 340 / Math.max(1, kol - 1)), y: i < kol ? -64 : -100, r: m.litera === 'P' ? 17 : 13 })),
+    ];
+    return { postacie: l, galeria: o.galeria.map((x, i): Postac => (i ? { ...x, x: (i % 2 ? -1 : 1) * (58 + 40 * Math.floor((i - 1) / 2)), y: -218, r: 13 } : { ...x, x: 0, y: -222, r: 23 })) };
   }, [izba, ludzie, P]);
   const zajete = useMemo(() => new Set(postacie.map((x) => x.id)), [postacie]);
   const wLawach = useMemo(() => ludzie.filter((x) => !zajete.has(x.id)), [ludzie, zajete]);
@@ -133,24 +122,47 @@ export function Lawy({ ludzie, glosy, kandydaci, nazwa, izba, ujawnione = 1, mow
   </div>;
 }
 
+/** Kto siedzi w oczach gracza i co może zrobić z tego miejsca. */
+export type Rola = 'lawa' | 'mownica' | 'marszalek' | 'rzad' | 'galeria';
+export interface DaneSali3D extends DaneSali { tablica: { tytul: string; wiersze: readonly (readonly [string, string])[] }; /** Przyciski i napisy na pełnym ekranie, zależne od miejsca. */ akcje?: ((rola: Rola) => ReactNode) | undefined }
+const Sala3D = lazy(() => import('./Sala3D.tsx').then((m) => ({ default: m.Sala3D })));
+const pamietany = (): boolean => { try { return localStorage.getItem('widokSali') !== 'schemat'; } catch { return true; } };
+/** Sala oczami polityka albo schemat z góry. Wybór zostaje na następne posiedzenia. */
+export function Sala(d: DaneSali3D) {
+  const [trojwymiar, ustaw] = useState(pamietany);
+  const wybierz = (x: boolean): void => { try { localStorage.setItem('widokSali', x ? 'sala' : 'schemat'); } catch { /* bez pamięci */ } ustaw(x); };
+  return <div className="sala-widok"><div className="wiersz przelacznik-sali" role="group" aria-label="Widok sali"><button type="button" className="maly" aria-pressed={trojwymiar} onClick={() => wybierz(true)}>Z sali, 360°</button><button type="button" className="maly" aria-pressed={!trojwymiar} onClick={() => wybierz(false)}>Schemat</button></div>
+    {trojwymiar ? <Suspense fallback={<div className="sala3d czeka" aria-busy>Otwieramy salę…</div>}><Sala3D {...d} schemat={<Lawy {...d} />} /></Suspense> : <Lawy {...d} />}</div>;
+}
+
+/** To, co świeci na tablicach w sali. */
+export const tablicaWyniku = (g: { sprawa: string; za: number; przeciw: number; wstrzymalo: number; kandydaci?: readonly { nazwa: string; glosy: number }[] | undefined }, l: { za: number; przeciw: number; wstrzymalo: number; kandydaci?: readonly number[] } = { za: g.za, przeciw: g.przeciw, wstrzymalo: g.wstrzymalo }): DaneSali3D['tablica'] =>
+  ({ tytul: g.sprawa, wiersze: g.kandydaci ? g.kandydaci.map((k, i) => [k.nazwa, String(l.kandydaci?.[i] ?? k.glosy)] as const) : [['Głosowało', String(l.za + l.przeciw + l.wstrzymalo)], ['Za', String(l.za)], ['Przeciw', String(l.przeciw)], ['Wstrzymało się', String(l.wstrzymalo)]] });
 const FILTRY = [['', 'wszystkie'], ['izba', 'nad ustawami'], ['komisja', 'w komisjach'], ['ludzie', 'rząd, marszałkowie, wota']] as const;
 export function SalaObrad({ p }: { p: WidokParlamentu }) {
   const { v, osoba, naSale } = uzyjGry();
   const partia = uzyjPartii();
   const [izba, ustawIzbe] = useState<0 | 1>(0);
+  const [wybranaKomisja, ustawKomisje] = useState('');
   const [numer, ustawNumer] = useState<number | null>(null);
   const [filtr, ustawFiltr] = useState('');
   const glosy = uzyjDanych('glosy', { id: numer ?? -1 });
   const g = p.glosowania.find((x) => x.id === numer);
   const iz = p.izby[izba]!;
+  // Głosowanie komisji oglądamy w sali komisji, z tymi, którzy przy stole naprawdę byli
+  const kom = g ? null : iz.komisje.find((k) => k.id === wybranaKomisja) ?? null;
+  const przyStoleGlosowali = g?.komisja && glosy ? iz.sala.filter((x) => glosy[x.id] !== undefined) : [];
+  const ludzie = kom ? kom.sala : przyStoleGlosowali.length ? przyStoleGlosowali : iz.sala;
+  const przyStole = !!kom || przyStoleGlosowali.length > 0;
   const lista = p.glosowania.filter((x) => (filtr === 'komisja' ? x.komisja : filtr === 'izba' ? x.druk !== null && !x.komisja : filtr === 'ludzie' ? x.druk === null : true));
   const nowe = new Set(v.parlamentTydzien.glosowania.map((x) => x.id));
   return <div className="obrady">
-    <Karta tytul={g ? g.sprawa : iz.m} dodatek={<span className="wiersz">{g ? <><button type="button" className="maly" onClick={() => naSale([g.id])}>▶ Obejrzyj głosowanie</button><button type="button" className="maly" onClick={() => ustawNumer(null)}>Pokaż kluby</button></> : ([0, 1] as const).map((i) => <button key={i} type="button" className="maly" aria-pressed={i === izba} onClick={() => ustawIzbe(i)}>{p.izby[i]!.m}</button>)}<Info>Każdy znak to jedna osoba. Najedź, żeby zobaczyć, kto to. Kliknij, żeby otworzyć życiorys. Po prawej wybierz głosowanie, a sala pokaże, kto jak głosował.</Info></span>}>
+    <Karta tytul={g ? g.sprawa : kom ? kom.nazwa : iz.m} dodatek={<span className="wiersz">{g ? <><button type="button" className="maly" onClick={() => naSale([g.id])}>▶ Obejrzyj głosowanie</button><button type="button" className="maly" onClick={() => ustawNumer(null)}>Pokaż kluby</button></> : <>{([0, 1] as const).map((i) => <button key={i} type="button" className="maly" aria-pressed={i === izba && !kom} onClick={() => { ustawIzbe(i); ustawKomisje(''); }}>{p.izby[i]!.m}</button>)}<select aria-label="Sala komisji" value={kom?.id ?? ''} onChange={(e) => { const k = e.target.value; ustawKomisje(k); if (k) ustawIzbe(p.izby[1]?.komisje.some((x) => x.id === k) ? 1 : 0); }}><option value="">Komisje…</option>{p.izby.map((x) => <optgroup key={x.m} label={x.m}>{x.komisje.map((k) => <option key={k.id} value={k.id}>{k.nazwa}</option>)}</optgroup>)}</select></>}<Info>Każdy znak to jedna osoba. Najedź, żeby zobaczyć, kto to. Kliknij, żeby otworzyć życiorys. Po prawej wybierz głosowanie, a sala pokaże, kto jak głosował.</Info></span>}>
       {g?.komisja && <p className="drobne">Głosowała komisja. Reszta izby nie brała udziału.</p>}
-      <Lawy ludzie={iz.sala} izba={izba} glosy={g ? glosy ?? {} : null} kandydaci={g?.kandydaci} nazwa={iz.m} />
+      {kom && <p className="drobne">{kom.partia ? `Przewodnictwo: ${partia(kom.partia)?.skrot}. ` : ''}Przy stole siedzi {kom.sala.length} osób.</p>}
+      <Sala ludzie={ludzie} izba={przyStole ? null : izba} glosy={g ? glosy ?? {} : null} kandydaci={g?.kandydaci} nazwa={kom?.nazwa ?? iz.m} tablica={g ? tablicaWyniku(g) : kom ? { tytul: kom.nazwa, wiersze: [['Członkowie', String(kom.sala.length)]] } : { tytul: iz.m, wiersze: iz.kluby.slice(0, 5).map((k) => [partia(k.partia)?.skrot ?? '', String(k.ile)] as const) }} />
       {g && <WynikGlosowania key={g.id} g={g} otwarte />}
-      <details><summary>Lista osób na sali ({iz.sala.length})</summary><div className="przewijana wysoka"><table><thead><tr><th scope="col">Osoba</th><th scope="col">Klub</th><th scope="col">Funkcja</th>{g && <th scope="col">Głos</th>}</tr></thead><tbody>{iz.sala.map((x) => <tr key={x.id}><th scope="row"><button type="button" className="lacze" onClick={() => osoba(x.id)}>{x.nazwa}</button></th><td><Kropka kolor={partia(x.partia)?.kolor ?? '#888'} />{partia(x.partia)?.skrot}</td><td>{x.znaki.map((z) => ZNAKI[z][1]).join(', ')}</td>{g && <td>{((k) => (k === undefined ? '' : KODY[k] ?? g.kandydaci?.[Number(k)]?.nazwa ?? ''))(glosy?.[x.id])}</td>}</tr>)}</tbody></table></div></details>
+      <details><summary>Lista osób na sali ({ludzie.length})</summary><div className="przewijana wysoka"><table><thead><tr><th scope="col">Osoba</th><th scope="col">Klub</th><th scope="col">Funkcja</th>{g && <th scope="col">Głos</th>}</tr></thead><tbody>{ludzie.map((x) => <tr key={x.id}><th scope="row"><button type="button" className="lacze" onClick={() => osoba(x.id)}>{x.nazwa}</button></th><td><Kropka kolor={partia(x.partia)?.kolor ?? '#888'} />{partia(x.partia)?.skrot}</td><td>{x.znaki.map((z) => ZNAKI[z][1]).join(', ')}</td>{g && <td>{((k) => (k === undefined ? '' : KODY[k] ?? g.kandydaci?.[Number(k)]?.nazwa ?? ''))(glosy?.[x.id])}</td>}</tr>)}</tbody></table></div></details>
     </Karta>
     <Karta tytul="Głosowania" klasa="lista-glosowan" dodatek={<select aria-label="Rodzaj głosowań" value={filtr} onChange={(e) => ustawFiltr(e.target.value)}>{FILTRY.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>}>
       {lista.length ? <ol className="glosowania">{lista.map((x) => <li key={x.id}><button type="button" aria-pressed={x.id === numer} onClick={() => { ustawNumer(x.id); ustawIzbe(x.izba); }}>

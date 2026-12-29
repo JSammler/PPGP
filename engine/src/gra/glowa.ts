@@ -20,6 +20,7 @@ import { izbaPl } from './ustawy.ts';
 import { zapiszWynik } from './wyniki.ts';
 import { wolaPrawybory } from './wyscigi.ts';
 import { doSeniorow } from './seniorzy.ts';
+import { zaprzysiezenieGlowy } from './uroczystosci.ts';
 
 interface Kandydatura { p: string; id: string; o: Polityk }
 export const DNI_ZGLOSZEN = 44;
@@ -357,6 +358,7 @@ function obejmijUrzad(w: Swiat, s: StanGry): void {
   const swieza = osoba(s, o.id)?.o ?? o;
   s.glowa = { ...samPolityk(swieza), izba: null, partia: p, do: dodajMiesiace(od, 12 * ordynacjaGlowy(w, s).kadencjaLat), kadencja: zostaje ? g.kadencja + 1 : 1, ostatnie, kancelaria: zostaje ? g.kancelaria : {} };
   zapisz(s, 'wybory', `Zaprzysiężenie: ${nazwaOsoby(s.glowa)} obejmuje urząd „${glowa}”.`, p, true);
+  zaprzysiezenieGlowy(w, s);
   if (zostaje) return;
   zacznij(s.glowa, glowa, od);
   obsadzKancelarie(w, s);

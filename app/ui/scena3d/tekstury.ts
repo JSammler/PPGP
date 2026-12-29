@@ -1,0 +1,162 @@
+/** Tekstury rysowane na płótnie: drewno, kamień, dywany, flagi, godło i tablice. Żadnych plików graficznych, więc gra dalej mieści się w jednym pliku. */
+import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
+
+type Rysuj = (c: CanvasRenderingContext2D, w: number, h: number) => void;
+export function plotno(w: number, h: number, f: Rysuj): HTMLCanvasElement {
+  const e = document.createElement('canvas');
+  e.width = w; e.height = h;
+  f(e.getContext('2d')!, w, h);
+  return e;
+}
+/** `metry`: ile metrów sali pokrywa jeden kafel. Geometria ma współrzędne tekstury w metrach. */
+export function tekstura(w: number, h: number, f: Rysuj, metry?: readonly [number, number]): CanvasTexture {
+  const t = new CanvasTexture(plotno(w, h, f));
+  t.colorSpace = SRGBColorSpace;
+  t.anisotropy = 4;
+  if (metry) { t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(1 / metry[0], 1 / metry[1]); }
+  return t;
+}
+/** Własny generator, żeby słoje i żyły kamienia były zawsze takie same. */
+const los = (ziarno: number) => () => { ziarno = (Math.imul(ziarno, 1664525) + 1013904223) >>> 0; return ziarno / 4294967296; };
+
+export const drewno = (kolor: string, ziarno = 7): CanvasTexture => tekstura(256, 256, (c, w, h) => {
+  const r = los(ziarno);
+  c.fillStyle = kolor; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) {
+    const y = r() * h;
+    c.strokeStyle = r() > 0.5 ? `rgba(30,12,2,${0.05 + r() * 0.13})` : `rgba(255,215,160,${0.03 + r() * 0.08})`;
+    c.lineWidth = 0.6 + r() * 2.4;
+    c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(w * 0.3, y + (r() - 0.5) * 16, w * 0.7, y + (r() - 0.5) * 16, w, y); c.stroke();
+  }
+}, [1.6, 0.8]);
+export const kamien = (kolor: string, plyta: readonly [number, number], ziarno = 3): CanvasTexture => tekstura(512, 512, (c, w, h) => {
+  const r = los(ziarno);
+  c.fillStyle = kolor; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { c.fillStyle = r() > 0.5 ? `rgba(255,240,215,${r() * 0.09})` : `rgba(60,35,20,${r() * 0.09})`; c.beginPath(); c.ellipse(r() * w, r() * h, 8 + r() * 60, 4 + r() * 20, r() * 3, 0, 7); c.fill(); }
+  // Cztery płyty o trochę innym odcieniu i spoiny
+  for (const [x, y, a] of [[0, 0, 0.1], [1, 1, 0.07], [1, 0, 0]] as const) { c.fillStyle = `rgba(50,25,10,${a})`; c.fillRect((x * w) / 2, (y * h) / 2, w / 2, h / 2); }
+  c.strokeStyle = 'rgba(40,25,15,.5)'; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, h - 2); c.beginPath(); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+}, [plyta[0] * 2, plyta[1] * 2]);
+export const wykladzina = (kolor: string, ziarno = 5): CanvasTexture => tekstura(128, 128, (c, w, h) => {
+  const r = los(ziarno);
+  c.fillStyle = kolor; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2600; i++) { c.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.08)'; c.fillRect(r() * w, r() * h, 1.6, 1.6); }
+}, [1, 1]);
+/** Dywan pałacowy: miętowe tło z drobnymi rombami. */
+export const dywan = (): CanvasTexture => tekstura(256, 256, (c, w, h) => {
+  const r = los(11);
+  c.fillStyle = '#8fb3a2'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 5000; i++) { c.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.05)' : 'rgba(20,60,45,.06)'; c.fillRect(r() * w, r() * h, 2, 2); }
+  for (const [x, y] of [[0.25, 0.25], [0.75, 0.75]] as const) { c.save(); c.translate(x * w, y * h); c.rotate(Math.PI / 4); c.fillStyle = '#c9a66a'; c.fillRect(-7, -7, 14, 14); c.fillStyle = '#7d5a35'; c.fillRect(-3, -3, 6, 6); c.restore(); }
+}, [1.1, 1.1]);
+export const medalion = (): CanvasTexture => tekstura(512, 512, (c, w) => {
+  const s = w / 2;
+  c.clearRect(0, 0, w, w); c.translate(s, s);
+  for (const [r, k] of [[1, '#7a6a45'], [0.94, '#b9a670'], [0.86, '#8a7848'], [0.8, '#a8bfa6'], [0.55, '#b9a670'], [0.5, '#8fb3a2']] as const) { c.fillStyle = k; c.beginPath(); c.arc(0, 0, s * r, 0, 7); c.fill(); }
+  for (let i = 0; i < 24; i++) { c.save(); c.rotate((i * Math.PI) / 12); c.fillStyle = i % 2 ? '#7a6a45' : '#c9b57d'; c.beginPath(); c.ellipse(0, -s * 0.67, s * 0.05, s * 0.11, 0, 0, 7); c.fill(); c.restore(); }
+});
+/** Srebrna ściana sali senackiej: pionowe pasy z ażurowym wzorem. */
+export const kotara = (): CanvasTexture => tekstura(256, 512, (c, w, h) => {
+  const g = c.createLinearGradient(0, 0, w, 0);
+  for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, i % 2 ? '#d3d6d9' : '#a9adb2');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = '#f1f3f5'; c.lineWidth = 2;
+  for (let i = 0; i < 8; i++) { const x = (i + 0.5) * (w / 8); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); for (let k = 0; k < 6; k++) { c.beginPath(); c.ellipse(x, (k + (i % 2 ? 0.3 : 0.8)) * (h / 6), 7, 15, 0, 0, 7); c.stroke(); } }
+}, [1.6, 3.2]);
+
+/** Orzeł w koronie. Rysunek w polu 100 na 118. */
+export function orzel(c: CanvasRenderingContext2D, x: number, y: number, s: number): void {
+  c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round';
+  const pioro = (px: number, py: number, dl: number, sz: number, kat: number): void => { c.save(); c.translate(px, py); c.rotate(kat); c.beginPath(); c.moveTo(-sz * 0.6, 0); c.quadraticCurveTo(-sz, dl * 0.75, 0, dl); c.quadraticCurveTo(sz, dl * 0.75, sz * 0.6, 0); c.closePath(); c.fill(); c.stroke(); c.restore(); };
+  c.fillStyle = '#fdfdfb'; c.strokeStyle = '#a9adb0'; c.lineWidth = 0.7;
+  for (const b of [-1, 1]) {
+    c.save(); c.translate(50, 0); c.scale(b, 1);
+    // Lotki: długie na zewnątrz, krótsze przy ciele
+    for (let i = 0; i < 8; i++) pioro(40 - i * 4.1, 24 + i * 2.6, [44, 48, 48, 45, 40, 34, 28, 22][i]!, 3.5, -0.2 + i * 0.045);
+    // Ramię skrzydła
+    c.beginPath(); c.moveTo(6, 40); c.bezierCurveTo(14, 26, 20, 22, 25, 12); c.bezierCurveTo(29, 3, 38, 3, 43, 9); c.bezierCurveTo(47, 15, 46, 24, 42, 31); c.bezierCurveTo(34, 40, 20, 46, 8, 54); c.closePath(); c.fill(); c.stroke();
+    for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(36 - i * 6, 25 + i * 5, 4.6, 0.2, 2.6); c.stroke(); }
+    c.restore();
+  }
+  for (let i = -3; i <= 3; i++) pioro(50 + i * 2.2, 78, 34 - Math.abs(i) * 3.2, 4, -i * 0.2);
+  c.beginPath(); c.moveTo(50, 27); c.bezierCurveTo(60, 32, 64, 48, 61, 62); c.bezierCurveTo(59, 74, 55, 80, 50, 84); c.bezierCurveTo(45, 80, 41, 74, 39, 62); c.bezierCurveTo(36, 48, 40, 32, 50, 27); c.fill(); c.stroke();
+  for (let k = 0; k < 5; k++) for (let i = -2; i <= 2; i++) { c.beginPath(); c.arc(50 + i * 4 + (k % 2 ? 2 : 0), 42 + k * 7, 2.4, 0.3, 2.8); c.stroke(); }
+  // Szyja i głowa zwrócona w prawo heraldycznie
+  c.beginPath(); c.moveTo(43, 38); c.bezierCurveTo(44, 28, 47, 26, 44, 20); c.bezierCurveTo(43, 12, 56, 10, 57, 19); c.bezierCurveTo(58, 27, 57, 32, 58, 40); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#e2b437'; c.strokeStyle = '#8f6a12';
+  c.beginPath(); c.moveTo(45, 17); c.quadraticCurveTo(37, 17, 38, 25); c.quadraticCurveTo(41, 22, 45, 22); c.closePath(); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(44, 13); c.lineTo(42, 4); c.lineTo(46.5, 7.5); c.lineTo(50, 1.5); c.lineTo(53.500, 7.5); c.lineTo(58, 4); c.lineTo(56.5, 13); c.quadraticCurveTo(50, 10, 44, 13); c.fill(); c.stroke();
+  for (const b of [-1, 1]) { c.save(); c.translate(50 + b * 11, 76); c.rotate(-b * 0.45); c.fillRect(-1.8, -4, 3.6, 13); for (const k of [-0.7, 0, 0.7]) { c.save(); c.translate(0, 8); c.rotate(k); c.beginPath(); c.ellipse(0, 4.5, 1.5, 5, 0, 0, 7); c.fill(); c.stroke(); c.restore(); } c.restore(); }
+  c.fillStyle = '#222'; c.beginPath(); c.arc(47.5, 18, 1.1, 0, 7); c.fill();
+  c.restore();
+}
+/** Tarcza z godłem: czerwona jak w Sejmie albo brązowa jak w Senacie. */
+export const godlo = (tlo: string, ramka: string): CanvasTexture => tekstura(512, 600, (c, w, h) => {
+  c.clearRect(0, 0, w, h);
+  const obrys = (m: number): void => { c.beginPath(); c.moveTo(m, m); c.lineTo(w - m, m); c.lineTo(w - m, h * 0.86 - m * 0.4); c.quadraticCurveTo(w - m, h * 0.92, w * 0.8, h * 0.92 - m * 0.2); c.quadraticCurveTo(w * 0.58, h * 0.92, w / 2, h - m); c.quadraticCurveTo(w * 0.42, h * 0.92, w * 0.2, h * 0.92 - m * 0.2); c.quadraticCurveTo(m, h * 0.92, m, h * 0.86 - m * 0.4); c.closePath(); };
+  obrys(4); c.fillStyle = ramka; c.fill(); obrys(16); c.fillStyle = tlo; c.fill();
+  orzel(c, 36, 34, 4.4);
+});
+/** Pionowa wstęga narodowa: biel z lewej, czerwień z prawej, z miękkimi fałdami. */
+export const wstega = (): CanvasTexture => tekstura(256, 1024, (c, w, h) => {
+  c.fillStyle = '#f7f5f0'; c.fillRect(0, 0, w / 2, h); c.fillStyle = '#cf1f35'; c.fillRect(w / 2, 0, w / 2, h);
+  for (let i = 0; i < 8; i++) { const x = (i * w) / 8; const g = c.createLinearGradient(x, 0, x + w / 8, 0); g.addColorStop(0, 'rgba(0,0,0,.16)'); g.addColorStop(0.35, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(0,0,0,.1)'); c.fillStyle = g; c.fillRect(x, 0, w / 8, h); }
+});
+/** Flaga na drzewcu, zwisająca. */
+export const flaga = (ue: boolean): CanvasTexture => tekstura(256, 512, (c, w, h) => {
+  if (ue) {
+    c.fillStyle = '#1b3f94'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#ffd617';
+    for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; const [x, y] = [w / 2 + Math.sin(a) * 74, h * 0.42 - Math.cos(a) * 118]; c.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 6 : 15; const b = (k * Math.PI) / 5; c.lineTo(x + Math.sin(b) * r, y - Math.cos(b) * r); } c.fill(); }
+  } else { c.fillStyle = '#f7f5f0'; c.fillRect(0, 0, w, h); c.fillStyle = '#d4213d'; c.beginPath(); c.moveTo(w * 0.52, 0); c.lineTo(w, 0); c.lineTo(w, h); c.lineTo(w * 0.36, h); c.fill(); }
+  for (let i = 0; i < 5; i++) { const x = (i * w) / 5; const g = c.createLinearGradient(x, 0, x + w / 5, 0); g.addColorStop(0, 'rgba(0,0,0,.28)'); g.addColorStop(0.5, 'rgba(255,255,255,.1)'); g.addColorStop(1, 'rgba(0,0,0,.2)'); c.fillStyle = g; c.fillRect(x, 0, w / 5, h); }
+});
+/** Twarz na głowie: rysunek jest biały, a kolor skóry nadaje postać. */
+export const twarz = (): CanvasTexture => tekstura(512, 256, (c, w, h) => {
+  c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
+  const [x, y] = [w * 0.25, h * 0.5];
+  c.translate(x, y); c.scale(1.3, 1.25); c.translate(-x, -y);
+  for (const b of [-1, 1]) {
+    c.fillStyle = 'rgba(214,90,70,.22)'; c.beginPath(); c.arc(x + b * 26, y + 17, 10, 0, 7); c.fill();
+    c.fillStyle = '#fdfdfd'; c.beginPath(); c.ellipse(x + b * 17, y - 3, 7.5, 5, 0, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(50,28,20,.95)'; c.lineWidth = 2.4; c.beginPath(); c.ellipse(x + b * 17, y - 3, 7.5, 5, 0, Math.PI, 0); c.stroke();
+    c.fillStyle = '#33241c'; c.beginPath(); c.arc(x + b * 17, y - 2.6, 4.3, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(x + b * 17 + 1.3, y - 4, 1.1, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(66,42,30,.95)'; c.lineWidth = 3.6; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + b * 9, y - 12); c.quadraticCurveTo(x + b * 17, y - 17, x + b * 26, y - 12); c.stroke();
+  }
+  c.strokeStyle = '#94402f'; c.lineWidth = 3.8; c.beginPath(); c.moveTo(x - 11, y + 27); c.quadraticCurveTo(x, y + 32, x + 11, y + 27); c.stroke();
+});
+/** Marynarka: klapy, zapięcie i kieszenie. Przód jest na szwie tekstury, więc każda połowa leży na innym jej brzegu. */
+export const marynarka = (): CanvasTexture => tekstura(512, 256, (c, w, h) => {
+  c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
+  c.lineCap = c.lineJoin = 'round';
+  for (const b of [1, -1]) {
+    c.save(); if (b < 0) { c.translate(w, 0); c.scale(-1, 1); }
+    c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.moveTo(0, h * 0.62); c.lineTo(26, h * 0.3); c.lineTo(40, h * 0.27); c.lineTo(38, h * 0.18); c.lineTo(58, h * 0.1); c.lineTo(30, 0); c.lineTo(0, 0); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, h * 0.62); c.lineTo(26, h * 0.3); c.lineTo(40, h * 0.27); c.lineTo(38, h * 0.18); c.lineTo(58, h * 0.1); c.stroke();
+    c.beginPath(); c.moveTo(1, h * 0.6); c.lineTo(1, h); c.moveTo(44, h * 0.82); c.lineTo(78, h * 0.81); c.stroke();
+    c.restore();
+  }
+  c.fillStyle = 'rgba(0,0,0,.75)'; for (const y of [0.68, 0.8]) { c.beginPath(); c.arc(7, h * y, 4, 0, 7); c.fill(); }
+  c.fillStyle = 'rgba(255,255,255,1)'; c.fillRect(w - 62, h * 0.36, 24, 7);
+});
+/** Kryształowa misa żyrandola. */
+export const krysztaly = (): CanvasTexture => tekstura(512, 256, (c, w, h) => {
+  c.fillStyle = '#ffe9b0'; c.fillRect(0, 0, w, h);
+  const r = los(33);
+  for (let x = 0; x < 64; x++) for (let y = 0; y < 14; y++) { c.fillStyle = ['#fffaf0', '#fff0c8', '#f3d58c', '#e2bb66'][Math.floor(r() * 4)]!; c.beginPath(); const [cx, cy] = [(x + (y % 2) / 2) * 8, y * 19]; c.moveTo(cx, cy); c.lineTo(cx + 3.6, cy + 9); c.lineTo(cx, cy + 18); c.lineTo(cx - 3.6, cy + 9); c.fill(); }
+});
+/** Okno z widokiem na drzewa. */
+export const okno = (): CanvasTexture => tekstura(256, 512, (c, w, h) => {
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#dff0fb'); g.addColorStop(0.7, '#f6fbff'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const r = los(21);
+  for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(${90 + r() * 50},${130 + r() * 50},${90 + r() * 30},.5)`; c.beginPath(); c.arc(r() * w, h * 0.72 + r() * h * 0.3, 14 + r() * 26, 0, 7); c.fill(); }
+  c.fillStyle = '#f4f1e8'; c.fillRect(w / 2 - 5, 0, 10, h); for (const k of [0.25, 0.5, 0.75]) c.fillRect(0, h * k - 4, w, 8); c.strokeStyle = '#f4f1e8'; c.lineWidth = 16; c.strokeRect(0, 0, w, h);
+});
+/** Tabliczka z nazwą klubu nad sektorem. */
+export const etykieta = (tekst: string, kolor: string, napis: string): HTMLCanvasElement => plotno(384, 96, (c, w, h) => {
+  c.font = '700 50px "Segoe UI", system-ui, sans-serif';
+  const s = Math.min(w - 8, c.measureText(tekst).width + 56);
+  c.fillStyle = kolor; c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 4; c.beginPath(); c.roundRect((w - s) / 2, 10, s, h - 20, 20); c.fill(); c.stroke();
+  c.fillStyle = napis; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(tekst, w / 2, h / 2 + 3, w - 40);
+});

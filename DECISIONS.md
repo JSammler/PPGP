@@ -166,3 +166,10 @@
 | 162 | 2026-12-28 | Tempo wzrostu nowej partii zostaje bez zmian | Pomiar „biernej” partii był błędny: skrypt odpowiadał na wydarzenia. Partia naprawdę bierna ma po trzech latach ok. 1% |
 | 163 | 2026-12-28 | Dyscyplina klubów zostaje na poziomie 99,2-99,8% | Tyle mają duże kluby w danych (KO 99,7-99,8%) |
 | 164 | 2026-12-28 | Podpis to kreski w liczbach całkowitych, najwyżej 20 tys. znaków, w zapisie gry. Podpis pod umową jest przypisany do składu koalicji | Zapis zostaje mały, a nowa koalicja wymaga nowego podpisu |
+| 165 | 2026-12-29 | Sale w 3D rysuje `three` (WebGL), bez plików graficznych. Tekstury, godło i twarze powstają w kodzie | Gracz chciał widoku 360 stopni z pierwszej osoby, a gra ma pozostać jednym plikiem. Plik urósł z 3,6 do ok. 4,2 MB |
+| 166 | 2026-12-29 | Schemat sali zostaje jako drugi widok i zastępuje 3D, gdy urządzenie nie ma WebGL | Schemat działa wszędzie i szybciej pokazuje, kto jak głosował |
+| 167 | 2026-12-29 | Politycy na sali noszą marynarki w kolorze partii, a goście z kancelarii granatowe | Życzenie gracza. Od razu widać układ sił |
+| 168 | 2026-12-29 | Uroczystości są opcjonalnym polem zapisu, wersja zapisu zostaje 12. Gra pamięta 16 ostatnich, a nieobejrzana po 60 dniach nie otwiera się sama | Zapisy z 1.0-2.0 mają działać |
+| 169 | 2026-12-29 | Rząd przysięga w chwili powołania, przed głową państwa, także gdy jest to krok konstytucyjny z głosowaniem Sejmu | Silnik powołuje rząd jedną decyzją. Osobna kolejność przysięgi i wotum nic by nie zmieniała w grze |
+| 170 | 2026-12-29 | Słowa „Tak mi dopomóż Bóg” zależą od poglądów partii na osi światopoglądowej | Konstytucja zostawia je do wyboru |
+| 171 | 2026-12-29 | Silnik 3D rysuje tylko wtedy, gdy coś się zmienia, a na słabym sprzęcie sam zmniejsza rozdzielczość w ruchu | Gra ma działać także na starszym laptopie i telefonie |
