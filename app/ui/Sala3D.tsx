@@ -75,7 +75,7 @@ export function Sala3D({ ludzie, izba, nazwa, glosy, kandydaci, ujawnione = 1, m
     const srodek: readonly [number, number, number] = izba === null ? [0, 0.9, 0] : [w.marszalek.x, w.marszalek.y + 0.6, w.marszalek.z];
     if (teraz === 'mownica') return { ...zOczu(w.mownica, mowi), nachylenie: 0.03, pole: 72 };
     if (teraz === 'marszalek') { const k = zOczu(w.marszalek, obsada.marszalek?.id ?? null); return { ...k, y: k.y + 0.14, nachylenie: -0.05, pole: 72 }; }
-    if (teraz === 'rzad') { const m = s.figura(obsada.rzad[0]!.id)!.miejsce; return { ...zOczu(m, obsada.rzad[0]!.id, [2, 1.2, 9]), pole: 74 }; }
+    if (teraz === 'rzad') { const m = s.figura(obsada.rzad[0]!.id)!.miejsce; return { ...zOczu(m, obsada.rzad[0]!.id, [0, 2.2, -4.6]), pole: 74 }; }
     if (teraz === 'galeria' || !ja) { const [x, y, z] = w.galeria.z; return { ...zOczu({ x, y: y - 1.66, z, kat: 0, siedzi: false }, null, w.galeria.na), pole: 66 }; }
     // Mówca siedzący w ławie wstał, więc jego miejsce bierzemy z planu sali, a nie z mównicy
     return zOczu(s.figura(ja.id)!.miejsce, ja.id === mowi ? null : ja.id, srodek);
@@ -89,7 +89,7 @@ export function Sala3D({ ludzie, izba, nazwa, glosy, kandydaci, ujawnione = 1, m
         ...(obsada.marszalek ? f(obsada.marszalek, w.marszalek) : []), ...obsada.sekretarze.flatMap((x, i) => f(x, w.sekretarze[i])),
         ...obsada.rzad.flatMap((x, i) => f(x, w.rzad[i])),
         // Głowa państwa nie siedzi drugi raz, jeśli ma tu już miejsce
-        ...obsada.galeria.filter((x) => !zajete.has(x.id) && !wLawach.some((y) => y.id === x.id)).flatMap((x, i) => f({ ...x, rola: x.rola }, w.goscie[i])).map((x) => ({ ...x, partia: x.partia || 'gosc' })),
+        ...obsada.galeria.filter((x) => !zajete.has(x.id) && !wLawach.some((y) => y.id === x.id)).flatMap((x, i) => f(x, x.id === v.panstwo.glowa.id ? w.loza ?? w.goscie[i] : w.goscie[obsada.galeria.indexOf(x) - (w.loza ? 1 : 0)])).map((x) => ({ ...x, partia: x.partia || 'gosc' })),
       ];
     }, izba === null ? [] : [...new Set(wLawach.map((x) => x.partia))].map((p) => ({ partia: p, nazwa: partia(p)?.zbiorcza ? 'niezrzeszeni' : partia(p)?.skrot ?? '', kolor: kolor(p) })));
   };

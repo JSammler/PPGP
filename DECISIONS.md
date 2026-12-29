@@ -175,3 +175,4 @@
 | 171 | 2026-12-29 | Silnik 3D rysuje tylko wtedy, gdy coś się zmienia, a na słabym sprzęcie sam zmniejsza rozdzielczość w ruchu | Gra ma działać także na starszym laptopie i telefonie |
 | 172 | 2026-12-29 | Marszałek pyta kolejno: kto jest za, kto przeciw, kto się wstrzymał, a sala głosuje w tej kolejności | Życzenie gracza. W prawdziwym Sejmie wszyscy naciskają przyciski naraz, ale tak lepiej widać przebieg. Wynik można pokazać od razu |
 | 173 | 2026-12-29 | Przysięga jest składana z rękami wzdłuż ciała, a uniesiona ręka przy głosowaniu jest zawsze zgięta w łokciu | Wyprostowana, uniesiona ręka źle się kojarzy |
+| 174 | 2026-12-29 | Rząd i kancelaria prezydenta siedzą naprzeciw siebie, bokiem do posłów, a prezydent ma lożę na galerii. Schemat pokazuje ten sam układ | Prośba gracza i zdjęcie prawdziwej sali |

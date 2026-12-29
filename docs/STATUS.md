@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 2.1.1, 29.12.2026.** Zapisy z wersji 1.0-2.1 działają.
+**Wersja 2.1.2, 29.12.2026.** Zapisy z wersji 1.0-2.1 działają.
+
+2.1.2: układ Sejmu według zdjęcia sali: „pociąg” rządu równolegle do ław, bokiem do posłów i twarzą do marszałka, naprzeciwko kancelaria prezydenta, prezydent w loży na galerii, zielone fotele, prezydium we wnęce.
 
 2.1.1: marszałek odczytuje formułę głosowania i ogłasza wynik (`app/ui/formula.ts`), sala głosuje kolejno za, przeciw i wstrzymuje się; prezydium stoi na wyższym podeście; przysięga z rękami wzdłuż ciała.
 

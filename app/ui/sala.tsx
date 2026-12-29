@@ -60,12 +60,14 @@ function Lawy({ ludzie, glosy, kandydaci, nazwa, izba, ujawnione = 1, mowca }: D
   const P = v.panstwo;
   const { postacie, galeria } = useMemo(() => {
     const o = obsadaSali(ludzie, izba, P);
-    const kol = Math.ceil(o.rzad.length / 2);
+    // „Pociąg” rządu po lewej, kancelaria naprzeciwko, oba w rzędach po trzy osoby. Głowa państwa jest na galerii
+    const wPociagu = (i: number, strona: number): { x: number; y: number } => ({ x: strona * (150 + Math.floor(i / 3) * 36), y: -52 - (i % 3) * 30 });
+    const [glowa, ...kancelaria] = o.galeria;
     const l: Postac[] = [
       ...(o.marszalek ? [{ ...o.marszalek, x: 0, y: -118, r: 21 }] : []), ...o.sekretarze.map((x, i) => ({ ...x, x: i ? 54 : -54, y: -112, r: 13 })),
-      ...o.rzad.map((m, i) => ({ ...m, x: -148 - (i % kol) * Math.min(34, 340 / Math.max(1, kol - 1)), y: i < kol ? -64 : -100, r: m.litera === 'P' ? 17 : 13 })),
+      ...o.rzad.map((m, i) => ({ ...m, ...wPociagu(i, -1), r: m.litera === 'P' ? 17 : 13 })),
     ];
-    return { postacie: l, galeria: o.galeria.map((x, i): Postac => (i ? { ...x, x: (i % 2 ? -1 : 1) * (58 + 40 * Math.floor((i - 1) / 2)), y: -218, r: 13 } : { ...x, x: 0, y: -222, r: 23 })) };
+    return { postacie: l, galeria: [...(glowa ? [{ ...glowa, x: 0, y: -222, r: 23 }] : []), ...kancelaria.map((x, i): Postac => ({ ...x, ...wPociagu(i, 1), r: 13 }))] };
   }, [izba, ludzie, P]);
   const zajete = useMemo(() => new Set(postacie.map((x) => x.id)), [postacie]);
   const wLawach = useMemo(() => ludzie.filter((x) => !zajete.has(x.id)), [ludzie, zajete]);
@@ -97,9 +99,10 @@ function Lawy({ ludzie, glosy, kandydaci, nazwa, izba, ujawnione = 1, mowca }: D
   return <div className="lawy">
     <svg viewBox={`${-W} ${gora} ${2 * W} ${wys}`} style={izba === null ? { maxHeight: '20rem' } : undefined} role="img" aria-label={`${nazwa}: miejsca ${ludzie.length} osób${izba === null ? '' : izba === 0 ? ', prezydium, ławy rządowe i galeria' : ', prezydium i galeria'}. Lista osób jest w tabeli poniżej.`} onMouseOver={(e) => ustaw(zdarzenie(e))} onMouseLeave={() => ustaw(null)} onClick={(e) => { const i = zdarzenie(e); if (i !== null) osoba(i); }}>
       {izba !== null && <g className="meble">
-        <rect x={-196} y={-256} width={392} height={62} rx={8} className="galeria" /><text x={208} y={-219} className="podpis-sali">galeria</text>
+        <rect x={-80} y={-256} width={160} height={62} rx={8} className="galeria" /><text x={92} y={-219} className="podpis-sali">galeria</text>
         <path d="M-96 -78 Q0 -104 96 -78 L88 -58 Q0 -80 -88 -58 Z" className="stol" />
-        {izba === 0 && <><rect x={-512} y={-126} width={386} height={84} rx={8} className="pociag" /><text x={-506} y={-132} className="podpis-sali">rząd</text></>}
+        {izba === 0 && <><rect x={-512} y={-132} width={384} height={98} rx={8} className="pociag" /><text x={-506} y={-138} className="podpis-sali">rząd</text></>}
+        <rect x={128} y={-132} width={Math.ceil(Math.max(1, galeria.length - 1) / 3) * 36 + 8} height={98} rx={8} className="pociag" /><text x={134} y={-138} className="podpis-sali">kancelaria prezydenta</text>
         <path d="M-26 -40 h52 l-8 34 h-36 Z" className="stol" /><text x={36} y={-14} className="podpis-sali">mównica</text>
         {mowca && <circle cx={0} cy={-48} r={15} fill={partia(mowca.partia)?.kolor ?? '#888'} stroke="var(--tekst)" strokeWidth={2} />}
       </g>}
