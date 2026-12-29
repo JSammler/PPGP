@@ -31,6 +31,7 @@ export function Pomoc() {
       <li>W „Mojej partii” są frakcje, zaplecze i kongres. Gdy na kongresie wygra ktoś inny, grasz dalej jako nowy lider. Frakcja bez miejsc w zarządzie i bez spełnionych postulatów postawi ultimatum, a na końcu może odejść. Młodzieżówka, biuro prasowe i eksperci kosztują co tydzień.</li>
       <li>Kończysz turę przyciskiem u góry. Bilans każdej kadencji znajdziesz w „Kronice”. „Przewiń” puszcza czas, aż coś będzie wymagało uwagi. „Szybko” zmienia turę w miesiąc, a drobne sprawy oddaje sztabowi.</li>
       <li>„Raporty” to gotowe dokumenty z roku, z prac Sejmu, z prac partii i z całej kadencji. Każdy przeczytasz w grze albo zapiszesz jako PDF. Obok jest filmowy skrót.</li>
+      <li>Raporty i dokumenty partii, czyli deklarację programową, umowę koalicyjną i porozumienie wyborcze, można podpisać. Na końcu dokumentu jest pole, w którym rysujesz podpis myszką albo palcem. Podpis zostaje w zapisie gry i w PDF.</li>
       <li>W „Strategii” wybierasz decyzje na lata: bastion, wyborców na celowniku, własny kanał, wspólne koło z małą partią i nowy szyld. W „Sali narad” widać, kto z kim trzyma i kogo szykujesz na następcę.</li>
       <li>„Plany rywali” pokazują ślady cudzych zamiarów. Rozpracowany plan można skontrować, zanim się powiedzie.</li>
       <li>Budżet układasz suwakami w zakładce „Rząd”, gdy to Wasz szef rządu składa projekt, zwykle we wrześniu. Od razu widać reakcję grup, rynków i klubów.</li>

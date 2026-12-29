@@ -20,3 +20,10 @@
 @page { size: A4; margin: 17mm 16mm 19mm; @bottom-left { font: 8pt "Segoe UI", sans-serif; color: #6b665b; } @bottom-right { content: counter(page); font: 8pt "Segoe UI", sans-serif; color: #6b665b; } }
 @page okladka { margin: 0; @bottom-left { content: ""; } @bottom-right { content: ""; } }
 @media print { html, body { background: #fff; font-size: 100% !important; } body:has(#wydruk) > :not(#wydruk) { display: none !important; } #wydruk { display: block; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; } .dokument { max-width: none; } .dokument .papier { box-shadow: none; margin: 0; padding: 0; background: none; } .dokument .okladka { page: okladka; min-height: 296mm; height: 296mm; padding: 8mm 17mm 14mm !important; break-after: page; background: var(--papier); } }
+
+.podpisy-dok { margin-top: 9mm; break-inside: avoid; } .podpisy-dok > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(62mm, 1fr)); gap: 7mm 9mm; } .podpisy-dok > div > div { break-inside: avoid; min-width: 0; max-width: 105mm; }
+.podpis-kartka { border-bottom: .4mm solid var(--druk); } .podpis-kartka svg { display: block; width: 100%; } .czeka-na-podpis { background: #fbf6df; border: 1px dashed var(--druk-2); border-bottom: .5mm solid var(--druk); } .czeka-na-podpis svg { cursor: crosshair; touch-action: none; user-select: none; } .dokument .czeka-na-podpis svg text { font-size: 26px; fill: #6f6a58; pointer-events: none; }
+.podpis-kto { display: grid; margin: 1.5mm 0 0 !important; font-size: 9pt; } .podpis-kto span { color: var(--druk-2); } .podpis-przyciski { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 0 !important; font-size: .875rem; }
+.okladka-mala em.podpisany { color: var(--dobrze); }
+@media (max-width: 760px) { .podpisy-dok > div { grid-template-columns: minmax(0, 1fr); } .podpis-przyciski button { min-height: 2.75rem; } }
+@media (max-width: 760px) { .pasek-raportu { position: static; } .pasek-raportu .rosnie { display: none; } }

@@ -165,3 +165,4 @@
 | 161 | 2026-12-28 | Zapaść zależy głównie od zużytego zaufania, a nie od losu | Życzenie gracza: upadek tylko po serii win |
 | 162 | 2026-12-28 | Tempo wzrostu nowej partii zostaje bez zmian | Pomiar „biernej” partii był błędny: skrypt odpowiadał na wydarzenia. Partia naprawdę bierna ma po trzech latach ok. 1% |
 | 163 | 2026-12-28 | Dyscyplina klubów zostaje na poziomie 99,2-99,8% | Tyle mają duże kluby w danych (KO 99,7-99,8%) |
+| 164 | 2026-12-28 | Podpis to kreski w liczbach całkowitych, najwyżej 20 tys. znaków, w zapisie gry. Podpis pod umową jest przypisany do składu koalicji | Zapis zostaje mały, a nowa koalicja wymaga nowego podpisu |

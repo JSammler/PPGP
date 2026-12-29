@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { dataSlownie, filmKadencji, grajace, listaRaportow, nowaGra, partia, przebiegTury, przeniesZapis, przeplywyRegionow, raport, rozstrzygnijSprawe, srednia, Swiat, ustawBastion, ustawCelownik, widok, zdecyduj, zmienSzyld, type StanGry } from '../../engine/src/index.ts';
+import { dataSlownie, filmKadencji, grajace, listaRaportow, nowaGra, partia, podpiszDokument, przebiegTury, przeniesZapis, przeplywyRegionow, raport, rozstrzygnijSprawe, srednia, Swiat, ustawBastion, ustawCelownik, widok, zdecyduj, zmienSzyld, type StanGry } from '../../engine/src/index.ts';
 import { startNowej, wczytajTresc } from '../../engine/node/gra.ts';
 import { rozstrzygnijDawnaSprawe, tydzienDawnychSpraw } from '../../engine/src/gra/dawneSprawy.ts';
 
@@ -73,6 +73,39 @@ describe('realna wielkość partii', () => {
   test('partia, której nikt nie prowadzi, nie wygrywa sama', () => {
     const s = graj(nowaGra(w, 'bierna', startNowej(w, 'bierna', 'centryzm')), 60, true);
     expect(srednia(w, s)[s.gracz] ?? 0).toBeLessThan(0.05);
+  });
+});
+
+describe('podpisy', () => {
+  test('gracz podpisuje raport, a podpis można wymazać', () => {
+    const s = structuredClone(dlugo);
+    const wez = () => raport(w, s, { rodzaj: 'partia', numer: 2027 })!;
+    expect(wez().strony[0]!.podpis).toBeNull();
+    expect(podpiszDokument(s, { id: wez().id, kreski: 'M10 20L30 40L50 20M60 60L90 70' }).ok).toBe(true);
+    expect(wez().strony[0]!.podpis?.kreski).toContain('M60 60');
+    expect(listaRaportow(w, s).podpisane).toContain('partia-2027');
+    expect(podpiszDokument(s, { id: wez().id, kreski: null }).ok).toBe(true);
+    expect(wez().strony[0]!.podpis).toBeNull();
+  });
+  test('śmieci zamiast rysunku nie trafiają do zapisu', () => {
+    const s = structuredClone(dlugo);
+    for (const kreski of ['', '<script>', 'M1 2 L', 'M1 2' + 'L3 4'.repeat(6000)]) expect(podpiszDokument(s, { id: 'rok-2027', kreski }).ok).toBe(false);
+    expect(podpiszDokument(s, { id: '../x', kreski: 'M1 2L3 4' }).ok).toBe(false);
+  });
+  test('umowa koalicyjna ma podpisy partnerów, a pole gracza czeka', () => {
+    const s = gra();
+    const d = listaRaportow(w, s).dokumenty;
+    expect(d.map((x) => x.rodzaj)).toEqual(['program', 'umowa']);
+    for (const x of d) {
+      const r = raport(w, s, x)!;
+      expect(JSON.stringify(r)).not.toMatch(/NaN|undefined/);
+      expect(r.strony[0]).toMatchObject({ nasza: true, podpis: null });
+      expect(r.strony.slice(1).every((q) => q.podpis)).toBe(true);
+      expect(podpiszDokument(s, { id: r.id, kreski: null, sam: true }).ok).toBe(true);
+      expect(raport(w, s, x)!.strony[0]!.podpis).not.toBeNull();
+    }
+    expect(raport(w, s, d[1]!)!.strony.length).toBeGreaterThan(2);
+    expect(listaRaportow(w, gra('pis')).dokumenty.map((x) => x.rodzaj)).toEqual(['program']);
   });
 });
 

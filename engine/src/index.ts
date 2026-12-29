@@ -81,6 +81,7 @@ export * from './gra/nastepca.ts';
 export * from './gra/fabuly.ts';
 export * from './gra/epoki.ts';
 export * from './gra/slowa.ts';
+export { podpiszDokument } from './gra/dokumentyPartii.ts';
 export * from './gra/reformy.ts';
 export * from './gra/strategia.ts';
 export * from './gra/roczniki.ts';

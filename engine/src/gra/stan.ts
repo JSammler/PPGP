@@ -326,6 +326,7 @@ export interface CelKwartalu { id: 'sondaze' | 'czlonkowie' | 'struktury' | 'kas
 export interface StanGry {
   /** Od wersji 2.0, tak samo opcjonalne. */
   ludzie?: LudzieGry; fabuly?: FabulyGry; epoki?: EpokiGry; slowa?: Slowo[]; reformy?: OcenaReformy[]; kanal?: KanalGry; strategia?: StrategiaGry; wspolneKolo?: WspolneKolo | null;
+  /** Podpisy złożone przez gracza: dokument -> rysunek, data i osoba. */ podpisy?: Record<string, { kreski: string; data: string; kto: string }>;
   roczniki?: Rocznik[]; osiagniecia?: OsiagniecieGry[]; scenariusz?: string; /** Krok samouczka albo null, gdy gracz go zamknął. */ samouczek?: number | null; /** Tura trwa miesiąc, a drobne sprawy załatwia sztab. */ szybko?: boolean;
   /** Od wersji 1.5. Starsze zapisy nie mają tych pól: moduły zakładają je przy pierwszym tygodniu. */
   wstrzasy?: { aktywne: Wstrzas[]; minione: (Wstrzas & { koniec: string })[] };

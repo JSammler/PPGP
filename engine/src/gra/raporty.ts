@@ -7,10 +7,12 @@ import { nazwaOsoby, partia, znajdz, type StanGry, type Swiat } from './stan.ts'
 import { FUNKCJE_ZARZADU } from './zarzad.ts';
 import { izbaPl } from './ustawy.ts';
 import { osoba } from './osoby.ts';
+import { dokumentPartii, dokumentyPartii, stronaGracza, type Strona } from './dokumentyPartii.ts';
 import { widokBilansu } from './bilans.ts';
 import type { MigawkaRoku, Rocznik, UstawaRoku } from './stanOpowiesci.ts';
 
-export type RodzajRaportu = 'rok' | 'izba' | 'partia' | 'kadencja';
+export type RodzajRaportu = 'rok' | 'izba' | 'partia' | 'kadencja' | 'program' | 'umowa' | 'lista';
+type RodzajOkresowy = 'rok' | 'izba' | 'partia' | 'kadencja';
 interface LiczbaRaportu { nazwa: string; wartosc: string; zmiana?: string; dobrze?: 1 | -1 | 0 }
 type BlokRaportu =
   | { typ: 'tekst'; tekst: string[] }
@@ -21,7 +23,8 @@ type BlokRaportu =
   | { typ: 'os'; tytul: string; zdarzenia: { data: string; tekst: string }[] }
   | { typ: 'izba'; tytul: string; opis: string; kluby: { partia: string; mandaty: number }[] }
   | { typ: 'wniosek'; tekst: string };
-interface Raport20 {
+export interface Raport20 {
+  /** Miejsca na podpisy na końcu dokumentu, pierwsze dla gracza. */ strony: Strona[];
   id: string; rodzaj: RodzajRaportu; tytul: string; nadtytul: string; okres: string; sygnatura: string; wydawca: string; data: string; trwa: boolean;
   haslo: string; glowne: LiczbaRaportu[]; skrot: string[]; sekcje: { id: string; tytul: string; bloki: BlokRaportu[] }[]; partie: Record<string, { nazwa: string; skrot: string; kolor: string }>;
 }
@@ -177,17 +180,19 @@ function sekcjeRoku(w: Swiat, s: StanGry, o: Okres): Raport20['sekcje'] {
   ];
 }
 // ---------- Całość ----------
-const KLUCZ: Record<RodzajRaportu, string> = { rok: 'R', izba: 'I', partia: 'P', kadencja: 'K' };
+const KLUCZ: Record<RodzajOkresowy, string> = { rok: 'R', izba: 'I', partia: 'P', kadencja: 'K' };
 export function listaRaportow(w: Swiat, s: StanGry) {
   const n = izbaPl(w, 0);
   const lata = [...(s.roczniki ?? [])].reverse();
   const kadencje = [{ nr: s.parlament.kadencja, trwa: true, od: s.parlament.od }, ...[...s.bilans.kadencje].reverse().map((k) => ({ nr: k.kadencja, trwa: false, od: k.od }))];
   return {
     lata: lata.map((r) => ({ rok: r.rok, trwa: !r.zamkniety, od: r.od.data, do: r.do.data, raporty: ([['rok', `Rok ${r.rok}`, 'Scena polityczna, stan kraju, społeczeństwo, kalendarium'], ['izba', `${n.m} w ${r.rok} r.`, 'Ustawy, głosowania, dyscyplina, sojusze'], ['partia', `Partia w ${r.rok} r.`, 'Finanse, struktury, obietnice, ludzie']] as const).map(([rodzaj, tytul, opis]) => ({ rodzaj, tytul, opis })) })),
+    podpisane: Object.keys(s.podpisy ?? {}), dokumenty: dokumentyPartii(s),
     kadencje: kadencje.map((k) => ({ ...k, tytul: `${k.nr}. kadencja` })),
   };
 }
 export function raport(w: Swiat, s: StanGry, d: { rodzaj: RodzajRaportu; numer: number }): Raport20 | null {
+  if (d.rodzaj === 'program' || d.rodzaj === 'umowa' || d.rodzaj === 'lista') return dokumentPartii(w, s, d.rodzaj);
   const wszystkie = s.roczniki ?? [];
   const n = izbaPl(w, 0);
   const p = partia(s, s.gracz);
@@ -205,6 +210,7 @@ export function raport(w: Swiat, s: StanGry, d: { rodzaj: RodzajRaportu; numer: 
   const wspolne = {
     id: `${d.rodzaj}-${d.numer}`, rodzaj: d.rodzaj, okres: `${dzien(o.od.data)} – ${dzien(o.do.data)}`, sygnatura: `${KLUCZ[d.rodzaj]}/${d.numer}/${String(p.skrot).toUpperCase()}`, data: s.data, trwa: o.trwa,
     partie: Object.fromEntries(s.partie.map((q) => [q.id, { nazwa: q.nazwa, skrot: q.skrot, kolor: q.kolor }])),
+    strony: [stronaGracza(s, `${d.rodzaj}-${d.numer}`, d.rodzaj === 'partia' ? 'w imieniu zarządu partii' : 'przeczytano i przyjęto do wiadomości')],
   };
   const dSond = (o.do.sondaze[p.id] ?? 0) - (o.od.sondaze[p.id] ?? 0);
   const pr = problemy(w, o);

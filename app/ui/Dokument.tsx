@@ -1,4 +1,5 @@
 /** Dokument raportu: okładka, spis, streszczenie, numerowane rozdziały, wykresy i tabele. Ten sam na ekranie i na papierze. */
+import { Podpisy } from './Podpis.tsx';
 import type { ReactNode } from 'react';
 import { naKolorze, Znak } from './czesci.tsx';
 import { Sala } from './wykresy.tsx';
@@ -6,12 +7,14 @@ import { Scena } from './Sceny.tsx';
 import { dataDluga, dataKrotka, dziesiate, liczba } from './format.ts';
 import type { Wynik } from '../wspolne/sesja.ts';
 
+/** Raport opisuje okres, a dokument partyjny tylko ustalenia, więc nie ma opisu metody. */
+const okresowy = (r: Raport): boolean => r.okres.includes(' – ');
 export type Raport = NonNullable<Wynik<'raport'>>;
 type Blok = Raport['sekcje'][number]['bloki'][number];
 type Barwy = (id: string | undefined, i: number) => string;
 /** Kolejne serie bez partii: stała kolejność barw, sprawdzona pod kątem daltonizmu. */
 const SERIE = ['#1f5fa8', '#c2571a', '#7a4aa0', '#2f7d4f'];
-const OKLADKA: Record<string, string> = { rok: 'miasto', izba: 'izba', partia: 'kongres', kadencja: 'urna' };
+const OKLADKA: Record<string, string> = { rok: 'miasto', izba: 'izba', partia: 'kongres', kadencja: 'urna', program: 'wiec', umowa: 'narada', lista: 'kongres' };
 const wart = (x: number, j: string): string => `${Number.isInteger(x) ? liczba(x) : dziesiate(x)}${j}`;
 
 function Linie({ b, kolor }: { b: Extract<Blok, { typ: 'linie' }>; kolor: Barwy }) {
@@ -41,7 +44,7 @@ function Slupki({ b, kolor }: { b: Extract<Blok, { typ: 'slupki' }>; kolor: Barw
 }
 const Liczby = ({ l }: { l: Raport['glowne'] }) => <dl className="r-liczby">{l.map((x) => <div key={x.nazwa}><dt>{x.nazwa}</dt><dd>{x.wartosc}</dd>{x.zmiana && <dd className={`zm ${x.dobrze === 1 ? 'dobrze' : x.dobrze === -1 ? 'zle' : ''}`}>{x.zmiana}</dd>}</div>)}</dl>;
 
-export function Dokument({ r, gracz }: { r: Raport; gracz: { nazwa: string; skrot: string; kolor: string; logo?: string | null } }) {
+export function Dokument({ r, gracz, druk = false }: { r: Raport; druk?: boolean; gracz: { nazwa: string; skrot: string; kolor: string; logo?: string | null } }) {
   const kolor: Barwy = (id, i) => (id && r.partie[id]?.kolor) || SERIE[i % SERIE.length]!;
   let [wykres, tabela] = [0, 0];
   const blok = (b: Blok, i: number): ReactNode => {
@@ -64,10 +67,12 @@ export function Dokument({ r, gracz }: { r: Raport; gracz: { nazwa: string; skro
       <footer><Znak p={gracz} duzy /><span><b>{r.okres}</b>{r.trwa ? 'Dane wstępne, okres jeszcze trwa. ' : ''}Stan na {dataDluga(r.data)}</span></footer>
     </section>
     <section className="papier">
-      <div className="r-spis"><h2>Spis treści</h2><ol>{r.sekcje.map((s) => <li key={s.id}><a href={`#r-${s.id}`} onClick={(e) => { e.preventDefault(); e.currentTarget.closest('.raport')?.querySelector(`#r-${s.id}`)?.scrollIntoView({ block: 'start' }); }}>{s.tytul}</a></li>)}</ol></div>
+      <div className="r-spis"><h2>Spis treści</h2><ol>{r.sekcje.map((s) => <li key={s.id}><a href={`#r-${s.id}`} onClick={(e) => { e.preventDefault(); e.currentTarget.closest('.dokument')?.querySelector(`#r-${s.id}`)?.scrollIntoView({ block: 'start' }); }}>{s.tytul}</a></li>)}</ol></div>
       <div className="r-skrot"><h2>Najważniejsze w skrócie</h2><ul>{r.skrot.map((t) => <li key={t}>{t}</li>)}</ul></div>
       {r.sekcje.map((s, i) => <section key={s.id} id={`r-${s.id}`} className="r-sekcja"><h2><i>{i + 1}</i>{s.tytul}</h2>{s.bloki.map(blok)}</section>)}
-      <aside className="r-metoda"><h3>Jak powstał ten raport</h3><p>Wszystkie liczby pochodzą z danych zebranych od {r.okres.split(' – ')[0]} do {r.okres.split(' – ')[1]}. Poparcie to średnia sondaży, więc może się różnić od wyniku wyborów o kilka punktów. Zmiany podajemy względem początku okresu. Osoby są zmyślone.</p><p className="r-podpis"><span>{r.wydawca}</span><span>{dataDluga(r.data)}</span></p></aside>
+      {!okresowy(r) && <Podpisy r={r} druk={druk} />}
+      {okresowy(r) && <aside className="r-metoda"><h3>Jak powstał ten raport</h3><p>Wszystkie liczby pochodzą z danych zebranych od {r.okres.split(' – ')[0]} do {r.okres.split(' – ')[1]}. Poparcie to średnia sondaży, więc może się różnić od wyniku wyborów o kilka punktów. Zmiany podajemy względem początku okresu. Osoby są zmyślone.</p><p className="r-podpis"><span>{r.wydawca}</span><span>{dataDluga(r.data)}</span></p></aside>}
+      {okresowy(r) && <Podpisy r={r} druk={druk} />}
     </section>
   </article>;
 }
