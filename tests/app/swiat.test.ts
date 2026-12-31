@@ -8,6 +8,7 @@ let B: typeof import('../../app/ui/scena3d/budynki.ts');
 let M: typeof import('../../app/ui/scena3d/miejsca.ts');
 let U: typeof import('../../app/ui/scena3d/urzedy.ts');
 const TV = [{ skrot: 'TV', kolor: '#112233' }];
+let ST: typeof import('../../app/ui/scena3d/studio.ts');
 let W: typeof import('../../app/ui/scena3d/wnetrza.ts');
 beforeAll(async () => {
   vi.stubGlobal('document', { createElement: () => ({ width: 1, height: 1, getContext: () => pedzel }), documentElement: { dataset: {} } });
@@ -15,6 +16,7 @@ beforeAll(async () => {
   B = await import('../../app/ui/scena3d/budynki.ts');
   M = await import('../../app/ui/scena3d/miejsca.ts');
   U = await import('../../app/ui/scena3d/urzedy.ts');
+  ST = await import('../../app/ui/scena3d/studio.ts');
   W = await import('../../app/ui/scena3d/wnetrza.ts');
 });
 
@@ -75,6 +77,11 @@ describe('budynki', () => {
     // Gdziekolwiek da się zrobić krok, podłoga nie ucieka spod nóg
     for (let x = -13; x < 15.5; x += 0.13) for (let z = -5; z < 16.5; z += 0.13) if (t.wolno(x, z)) for (const [a, b] of [[x + 0.1, z], [x, z + 0.1]] as const) if (t.wolno(a, b)) expect(Math.abs(t.y(a, b) - t.y(x, z)), `skok podłogi w (${x.toFixed(1)}, ${z.toFixed(1)})`).toBeLessThan(0.12);
   });
+  it('choinka i ktoś, kto czeka w holu, nie zagradzają drogi', () => sprawdz(B.gmach({ kluby: [klub(1), klub(2)], moje: klub(99), mojeBiuro: 'x', marszalek: 'A', redakcje: TV, choinka: true, zaczepka: 'Pytanie' })));
+  it('plac z protestem i zimą', () => { const s = B.plac({ protest: { kto: 'Rolnicy', haslo: 'Nie dla ustawy' }, zima: true }); sprawdz(s); expect(s.miejsca['protest']).toHaveLength(30); });
+  it('studio telewizyjne', () => { for (const n of [0, 2, 8]) sprawdz(ST.studio({ nazwa: 'TV', skrot: 'TV', kolor: '#123456' }, Array.from({ length: n }, (_, i) => klub(i)), { tytul: 'a', wiersze: ['b'] })); });
+  it('gość z zagranicy stoi w Pałacu, w kancelarii i w centrali', () => { const g = { panstwo: 'JP', kraj: 'Japonia', akcja: 'x' }; for (const s of [U.palacPrezydencki('P', g), U.kancelaria([], g), M.centrala(klub(1), '#fff', TV, { gosc: g, jak: 'porazka' }), M.centrala(klub(1), '#fff', TV, { gosc: g, jak: 'sukces' })]) { sprawdz(s); expect(s.cele.some((c) => c.id === 'gosc')).toBe(true); } });
+  it('każda placówka ma swoją flagę', async () => { const { wczytajTresc } = await import('../../engine/node/gra.ts'); const { FLAGI } = await import('../../app/ui/scena3d/tekstury.ts'); for (const p of wczytajTresc().dyplomacja.placowki) if (!p.organizacja) expect(FLAGI[p.id], p.id).toBeDefined(); });
   it('każde ministerstwo', async () => { const { wczytajTresc } = await import('../../engine/node/gra.ts'); for (const r of wczytajTresc().resorty) sprawdz(B.ministerstwo(r.id, r.nazwa)); });
   it('po salach da się przejść między ławami, a galeria jest osobno', () => {
     const s = W.wnetrze('sejm', 440);

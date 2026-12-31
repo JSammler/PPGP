@@ -2,7 +2,7 @@
 import { type BufferGeometry, CanvasTexture, BoxGeometry, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, IcosahedronGeometry, PlaneGeometry, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, type Group, type Material } from 'three';
 import { naKolorze } from '../czesci.tsx';
 import type { Miejsce } from './ludzie.ts';
-import { drewno, elewacja, etykieta, godlo, kamien, kratka, meander, okno, pejzaz, regal, sztukateria, szyld, tablicaMarmur, wykladzina, zlobki } from './tekstury.ts';
+import { drewno, elewacja, etykieta, godlo, kamien, kratka, meander, okno, pejzaz, regal, sztukateria, szyld, tablicaMarmur, wykladzina, zlobki, transparent } from './tekstury.ts';
 import { prostokat, teren, type Prostokat, type Punkt, type Teren } from './teren.ts';
 import { Budowa, flagi, fotele, jasny, krzesla, krzeslaPalacowe, mat, obraz, pierscien, polysk, swiatlo } from './wnetrza.ts';
 
@@ -222,7 +222,7 @@ export class Dom extends Budowa {
 
 // ---------- Gmach Sejmu i Senatu ----------
 
-export interface DaneGmachu { kluby: readonly PokojKlubu[]; moje: PokojKlubu; mojeBiuro: string; marszalek: string; /** Czyje kostki są na mikrofonach. */ redakcje: readonly Redakcja[] }
+export interface DaneGmachu { kluby: readonly PokojKlubu[]; moje: PokojKlubu; mojeBiuro: string; marszalek: string; /** Czyje kostki są na mikrofonach. */ redakcje: readonly Redakcja[]; /** W holu stoi choinka. */ choinka?: boolean; /** Ktoś czeka na gracza przy wejściu. */ zaczepka?: string | null }
 const WYS = 4.1;
 const GLEBIA = 6.6;
 /** Szerokość korytarza i galerii przed gabinetami. */
@@ -437,6 +437,8 @@ export function gmach(d: DaneGmachu): Strefa {
   b.miejsca['kuluary'] = [...grupa(-5.6, 7, 3, G), ...grupa(8.4, 8, 2, G), ...grupa(-6.6, 13, 2, G), ...grupa(7.4, 13.6, 3, G), ...grupa(12.6, 9, 3), ...grupa(12.4, -1.2, 2), ...grupa(-3.2, -1.1, 2), ...grupa(5.4, -1.1, 3)];
   for (const m of b.miejsca['kuluary']) b.zderz(m.x, m.z, 0.3, 0.3);
 
+  if (d.choinka) { b.poziom = -DOL; choinka(b, -1.4, 6, 4.4); b.poziom = 0; }
+  if (d.zaczepka) { b.miejsca['zaczepka'] = [{ x: 3.7, y: G, z: 11.9, kat: -0.8, siedzi: false }]; b.zderz(3.7, 11.9, 0.3, 0.3); b.cel('zaczepka', d.zaczepka, 'Zatrzymaj się i porozmawiaj', 3.4, 12.1, { x: 1.9, z: 13.2, kat: 2.2 }, 2.2); }
   b.cel('sejm', 'Sala posiedzeń Sejmu', 'Wejdź na salę', 15.7, 3.6, { x: 13.7, z: 3.6, kat: -PI / 2 }, 2.3)
     .cel('galeria', 'Galeria dla gości', 'Wejdź na galerię', 13.5, 16.8, { x: 13.5, z: 15.3, kat: PI }, 1.8)
     .cel('dziennikarze', 'Media na kanapach', 'Podejdź do dziennikarzy', -11.6, 8.9, { x: -11.65, z: 7.7, kat: 0 }, 1.9)
@@ -458,13 +460,43 @@ export function gmach(d: DaneGmachu): Strefa {
 
 // ---------- Plac przed Sejmem ----------
 
-function drzewo(b: Dom, kora: Material, lisc: Material, x: number, z: number, h: number): void {
+function drzewo(b: Dom, kora: Material, lisc: Material | null, x: number, z: number, h: number): void {
   b.walec(kora, x, 0, z, 0.2, h * 0.45, 0.13, 8).zderz(x, z, 0.45, 0.45);
+  // Zimą zostają same gałęzie
+  if (!lisc) { for (let i = 0; i < 9; i++) { const q = i * 2.3 + x; const y = h * (0.36 + i * 0.045); b.pret(kora, [x, y, z], [x + Math.sin(q) * h * 0.2, y + h * 0.22, z + Math.cos(q) * h * 0.2], 0.035, 5); } return; }
   for (let i = 0; i < 4; i++) { const a = i * 2.1 + x; b.dodaj(lisc, new IcosahedronGeometry(h * (0.24 - i * 0.02), 1).translate(x + Math.sin(a) * h * 0.13, h * (0.55 + i * 0.12), z + Math.cos(a) * h * 0.13)); }
 }
-export function plac(): Strefa {
+/** Choinka z lampkami, bombkami i prezentami. */
+function choinka(b: Dom, x: number, z: number, h: number): void {
+  const [igly, czerwien] = [mat({ color: 0x1f5a36 }, true), mat({ color: 0xc0202f, emissive: 0x2a0508 })];
+  const [lampki, bombki] = [[jasny(0xffe9a8), jasny(0xfff6dc)], [b.zloto, czerwien, b.bialy]];
+  b.walec(b.stolarka, x, 0, z, 0.42, 0.36, 0.34, 14).zderz(x, z, h * 0.44, h * 0.44, false);
+  for (let i = 0; i < 5; i++) { const [r, y] = [h * (0.25 - i * 0.045), 0.35 + i * h * 0.165]; b.dodaj(igly, new ConeGeometry(r, h * 0.3, 18).translate(x, y + h * 0.15, z)); for (let k = 0; k < 11 - i; k++) { const a = k * 2.4 + i; const q = r * 0.9; b.dodaj((k % 2 ? lampki : bombki)[(k + i) % (k % 2 ? 2 : 3)]!, new SphereGeometry(k % 2 ? 0.032 : 0.07, 8, 6).translate(x + Math.sin(a) * q, y + 0.05, z + Math.cos(a) * q)); } }
+  b.dodaj(b.zloto, new IcosahedronGeometry(0.16, 0).translate(x, h + 0.1, z));
+  for (const [i, [dx, dz, s]] of ([[0.95, 0.5, 0.34], [-0.8, 0.75, 0.42], [0.15, 1.05, 0.28], [-1, -0.2, 0.3]] as const).entries()) b.blok(bombki[i % 3]!, x + dx, 0, z + dz, s, s * 0.7, s).blok(bombki[(i + 1) % 3]!, x + dx, 0, z + dz, s + 0.01, s * 0.71, 0.05);
+}
+/** Protest na chodniku: barierki, transparent i tablice z hasłem. Ludzi rozstawia obsada. */
+function protest(b: Dom, x: { kto: string; haslo: string }): void {
+  const plansza = obraz(transparent(x.haslo.toLocaleUpperCase('pl')));
+  const [kij, metal] = [b.jasneDrewno, mat({ color: 0xa8adb3 })];
+  for (const s of [-1, 1]) b.pret(kij, [-15 + s * 2.6, 0, 13.9], [-15 + s * 2.6, 2.75, 13.9], 0.025, 6);
+  for (const k of [0, PI]) b.naScianie(plansza, -15, 2.2, 13.9 + Math.cos(k) * 0.02, 5.2, 0.98, k);
+  const male = [obraz(transparent('DOŚĆ!', 512, 320)), obraz(transparent('SŁUCHAJCIE NAS', 512, 320, '#f3d23b', '#1b1b1d')), obraz(transparent(x.kto.toLocaleUpperCase('pl'), 512, 320, '#ffffff', '#1f4597'))];
+  b.miejsca['protest'] = [];
+  for (let i = 0; i < 30; i++) {
+    const [px, pz] = [-20.6 + (i % 10) * 1.18 + (i % 3) * 0.14, 14.6 + Math.floor(i / 10) * 0.95 + (i % 2) * 0.16];
+    const kat = PI + Math.sin(i * 1.7) * 0.35;
+    b.miejsca['protest']!.push({ x: px, y: 0, z: pz, kat, siedzi: false });
+    if (i % 4 === 1) { b.pret(kij, [px + 0.3, 0.7, pz - 0.15], [px + 0.3, 2.3, pz - 0.15], 0.014, 5); for (const k of [0, PI]) b.naScianie(male[i % 3]!, px + 0.3, 2.2, pz - 0.15 + Math.cos(k) * 0.015, 0.78, 0.49, k); }
+  }
+  for (let i = 0; i < 7; i++) { const q = -20.4 + i * 1.95; for (const y of [0.25, 1]) b.pret(metal, [q - 0.9, y, 13.35], [q + 0.9, y, 13.35], 0.02, 5); for (let k = 0; k < 7; k++) b.pret(metal, [q - 0.9 + k * 0.3, 0.05, 13.35], [q - 0.9 + k * 0.3, 1, 13.35], 0.012, 4); }
+  b.zderz(-14.8, 15.4, 12.6, 4.2);
+  b.cel('protest', `Protest: ${x.kto}`, 'Podejdź do protestujących', -8.6, 15.6, { x: -7.3, z: 15.6, kat: -PI / 2 }, 2);
+  b.napisy.push({ x: -15, z: 16.8, tekst: 'Protest' });
+}
+export function plac(o: { protest?: { kto: string; haslo: string } | null; zima?: boolean } = {}): Strefa {
   const b = new Dom();
-  const [mur, okna, trawa, bruk, asfalt, kora, lisc, fryz, gzyms] = [mat({ map: kamien('#ece5d5', [2.2, 1.1], 41, true) }), mat({ map: elewacja() }), mat({ map: wykladzina('#6f9a55') }), mat({ map: kamien('#b9b2a5', [0.8, 0.8], 12, true) }), mat({ color: 0x4a4c50 }), mat({ color: 0x5a4433 }, true), mat({ color: 0x5f8f4a }, true), mat({ map: kamien('#d9cdb4', [0.7, 1.8], 61, true) }), mat({ color: 0xf6f1e5 })];
+  const [mur, okna, trawa, bruk, asfalt, kora, lisc, fryz, gzyms] = [mat({ map: kamien('#ece5d5', [2.2, 1.1], 41, true) }), mat({ map: elewacja() }), mat({ map: wykladzina(o.zima ? '#eef2f5' : '#6f9a55') }), mat({ map: kamien('#b9b2a5', [0.8, 0.8], 12, true) }), mat({ color: 0x4a4c50 }), mat({ color: 0x5a4433 }, true), mat({ color: 0x5f8f4a }, true), mat({ map: kamien('#d9cdb4', [0.7, 1.8], 61, true) }), mat({ color: 0xf6f1e5 })];
   b.podloga(trawa, -46, -30, 46, 17).podloga(bruk, -7, 0, 7, 17.2, 0.02).podloga(bruk, -46, 13.5, 46, 17.5, 0.02).podloga(asfalt, -46, 17.5, 46, 27, 0.01).podloga(trawa, -46, 27, 46, 44);
   for (let x = -42; x < 44; x += 6) b.blok(b.bialy, x, 0.012, 22.2, 2.6, 0.008, 0.16);
   // Skrzydła po bokach, wejście pośrodku i rotunda sali posiedzeń za nim
@@ -478,9 +510,10 @@ export function plac(): Strefa {
   b.godloNa(0, 9.8, -0.44, 0, 1.9).tabliczka('SEJM RZECZYPOSPOLITEJ POLSKIEJ', '#7a1f2b', 0, 4.35, -0.2, 0, 3.6);
   // Maszty, drzewa, latarnie, ogrodzenie
   flagi(b, [[-8.2, 0, 4.6, false], [-9.7, 0, 4.6, false], [8.2, 0, 4.6, true], [9.7, 0, 4.6, false]], 6.4);
-  for (const [x, z, h] of [[-14, 6, 6.5], [-20, 9.5, 7.5], [-27, 6, 7], [-34, 10, 8], [14, 6, 7], [20.5, 9.5, 6.4], [27, 5.5, 7.6], [34, 9.8, 7], [-12, 32, 8], [2, 33, 7], [15, 31.5, 8.4], [-28, 33, 7.6], [30, 33, 8]] as const) drzewo(b, kora, lisc, x, z, h);
+  for (const [x, z, h] of [[-14, 6, 6.5], [-20, 9.5, 7.5], [-27, 6, 7], [-34, 10, 8], [14, 6, 7], [20.5, 9.5, 6.4], [27, 5.5, 7.6], [34, 9.8, 7], [-12, 32, 8], [2, 33, 7], [15, 31.5, 8.4], [-28, 33, 7.6], [30, 33, 8]] as const) drzewo(b, kora, o.zima ? null : lisc, x, z, h);
   for (const x of [-24, -10.5, 10.5, 24]) b.walec(b.czarny, x, 0, 13.2, 0.06, 3.6, 0.04, 8).dodaj(b.lampa, new SphereGeometry(0.22, 12, 9).translate(x, 3.75, 13.2)).zderz(x, 13.2, 0.3, 0.3);
   for (const s of [-1, 1]) { b.zderz(s * 26.6, 12.9, 39, 0.14); for (let x = 7.4; x < 46; x += 0.42) b.blok(b.czarny, s * x, 0, 12.9, 0.03, 1.25, 0.03); for (const y of [0.25, 1.15]) b.blok(b.czarny, s * 26.6, y, 12.9, 38.6, 0.05, 0.05); }
+  if (o.protest) protest(b, o.protest);
   // Rządowa limuzyna przy krawężniku
   const [lakier, guma, szkloAuta] = [polysk({ color: 0x14161b, specular: 0x9aa4b4, shininess: 90 }), mat({ color: 0x17181a }, true), mat({ color: 0x3d4a57 }, true)];
   const auto = (x: number, z: number): void => {
@@ -493,7 +526,7 @@ export function plac(): Strefa {
   for (const m of b.miejsca['kuluary']) b.zderz(m.x, m.z, 0.3, 0.3);
   b.cel('gmach', 'Gmach Sejmu', 'Wejdź do środka', 0, 0, { x: 0, z: 1.2, kat: 0 }, 1.8).cel('auto', 'Rządowa limuzyna', 'Wybierz, dokąd jedziemy', 4.6, 17.6, { x: 4, z: 16.4, kat: 0.4 }, 2);
   b.napisy.push({ x: 0, z: -4.5, tekst: 'Sejm' }, { x: 4.6, z: 20.8, tekst: 'Limuzyna' });
-  return b.skoncz({ wejscie: { x: 0, z: 1.2, kat: 0 }, gdzie: (x, z) => Math.abs(x) < 38 && z > -0.1 && z < 18.4, trasy: [[[-34, 15.4], [34, 15.4]], [[30, 14.6], [-30, 14.6]], [[1.6, 3.4], [1.6, 14.8], [22, 15.9], [1.6, 14.8]]], tlo: 0xbfd9ec, slonce: [14, 26, 24], zasieg: 36, sila: 2.1, niebo: 1.7, ziemia: 0x8a8f7a });
+  return b.skoncz({ wejscie: { x: 0, z: 1.2, kat: 0 }, gdzie: (x, z) => Math.abs(x) < 38 && z > -0.1 && z < 18.4, trasy: [o.protest ? [[-5, 15.4], [34, 15.4]] : [[-34, 15.4], [34, 15.4]], o.protest ? [[30, 14.6], [-4, 14.6]] : [[30, 14.6], [-30, 14.6]], [[1.6, 3.4], [1.6, 14.8], [22, 15.9], [1.6, 14.8]]], tlo: 0xbfd9ec, slonce: [14, 26, 24], zasieg: 36, sila: 2.1, niebo: 1.7, ziemia: 0x8a8f7a });
 }
 
 // ---------- Ministerstwo ----------

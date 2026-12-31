@@ -347,3 +347,52 @@ export const flagaPozioma = (): CanvasTexture => tekstura(768, 512, (c, w, h) =>
   c.fillStyle = '#123f9b'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffd400';
   for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; const [x, y] = [w / 2 + Math.sin(a) * 160, h / 2 - Math.cos(a) * 160]; c.beginPath(); for (let k = 0; k < 10; k++) { const [q, r] = [(k * Math.PI) / 5, k % 2 ? 11 : 28]; c.lineTo(x + Math.sin(q) * r, y - Math.cos(q) * r); } c.fill(); }
 });
+
+// ---------- Flagi państw ----------
+/** Uproszczone flagi: pasy (poziome `p` albo pionowe `v`), krzyż `k` (kolor, tło, obwódka) i znak `z` na środku lub w rogu. */
+type OpisFlagi = { p?: string[]; v?: string[]; k?: [string, string, string?]; z?: ['kolo' | 'gwiazda' | 'polksiezyc' | 'lisc' | 'romb', string, number, number, number]; rog?: string };
+const [CZ, NI, BI, ZI, ZO, CR] = ['#d0202f', '#1f4597', '#f7f5f0', '#1f7a45', '#f4c61f', '#1b1b1d'];
+export const FLAGI: Record<string, OpisFlagi> = {
+  PL: { p: [BI, CZ] }, DE: { p: [CR, CZ, ZO] }, FR: { v: [NI, BI, CZ] }, IT: { v: [ZI, BI, CZ] }, ES: { p: [CZ, ZO, ZO, CZ] }, CZ: { p: [BI, CZ], rog: NI }, SK: { p: [BI, NI, CZ] }, LT: { p: [ZO, ZI, CZ] }, LV: { p: ['#8d2436', '#8d2436', BI, '#8d2436', '#8d2436'] }, EE: { p: ['#2f7fc8', CR, BI] }, HU: { p: [CZ, BI, ZI] }, RO: { v: [NI, ZO, CZ] }, BG: { p: [BI, ZI, CZ] }, AT: { p: [CZ, BI, CZ] }, BE: { v: [CR, ZO, CZ] }, NL: { p: [CZ, BI, NI] }, DK: { k: [BI, CZ] }, SE: { k: [ZO, '#1f6fae'] }, FI: { k: [NI, BI] }, IE: { v: [ZI, BI, '#ea8a2c'] }, PT: { v: [ZI, ZI, CZ, CZ, CZ], z: ['kolo', ZO, 0.4, 0.5, 0.17] }, GR: { p: ['#2f6fc0', BI, '#2f6fc0', BI, '#2f6fc0', BI, '#2f6fc0'] }, HR: { p: [CZ, BI, NI], z: ['romb', CZ, 0.5, 0.45, 0.2] }, SI: { p: [BI, NI, CZ] }, CY: { p: [BI], z: ['kolo', '#d9822b', 0.5, 0.48, 0.18] }, MT: { v: [BI, CZ] }, LU: { p: [CZ, BI, '#35a7dc'] },
+  US: { p: [CZ, BI, CZ, BI, CZ, BI, CZ], z: ['gwiazda', BI, 0.2, 0.28, 0.2], rog: 'kanton' }, GB: { k: [CZ, NI, BI] }, UA: { p: ['#2f6fc0', '#f7d21f'] }, NO: { k: [NI, CZ, BI] }, TR: { p: [CZ], z: ['polksiezyc', BI, 0.42, 0.5, 0.24] }, KR: { p: [BI], z: ['kolo', CZ, 0.5, 0.5, 0.22] }, JP: { p: [BI], z: ['kolo', CZ, 0.5, 0.5, 0.27] }, CA: { v: [CZ, BI, BI, CZ], z: ['lisc', CZ, 0.5, 0.5, 0.26] }, CN: { p: [CZ], z: ['gwiazda', ZO, 0.2, 0.3, 0.2] }, IN: { p: ['#ea8a2c', BI, ZI], z: ['kolo', NI, 0.5, 0.5, 0.12] }, IL: { p: [BI, NI, BI, BI, BI, NI, BI], z: ['gwiazda', NI, 0.5, 0.5, 0.17] }, VA: { v: [ZO, BI] }, MD: { v: [NI, ZO, CZ] }, GE: { k: [CZ, BI] }, CH: { p: [CZ], z: ['romb', BI, 0.5, 0.5, 0.01] }, BR: { p: [ZI], z: ['romb', ZO, 0.5, 0.5, 0.4] }, AU: { p: [NI], z: ['gwiazda', BI, 0.7, 0.55, 0.16], rog: 'kanton' }, EG: { p: [CZ, BI, CR] }, SA: { p: [ZI] }, KZ: { p: ['#29a9c5'], z: ['kolo', ZO, 0.5, 0.45, 0.2] },
+};
+export const flagaPanstwa = (id: string): CanvasTexture => tekstura(384, 256, (c, w, h) => {
+  const f = FLAGI[id] ?? { p: ['#8a8f98', BI, '#8a8f98'] };
+  (f.p ?? []).forEach((k, i, l) => { c.fillStyle = k; c.fillRect(0, (i * h) / l.length, w, h / l.length + 1); });
+  (f.v ?? []).forEach((k, i, l) => { c.fillStyle = k; c.fillRect((i * w) / l.length, 0, w / l.length + 1, h); });
+  if (f.k) {
+    const [kolor, tlo, obwodka] = f.k;
+    const x = id === 'GB' || id === 'GE' ? w / 2 : w * 0.37;
+    c.fillStyle = tlo; c.fillRect(0, 0, w, h);
+    if (id === 'GB') for (const [k, g] of [[BI, 46], [CZ, 16]] as const) { c.strokeStyle = k; c.lineWidth = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, h); c.moveTo(w, 0); c.lineTo(0, h); c.stroke(); }
+    for (const [k, g] of [...(obwodka ? [[obwodka, 78]] as const : []), [kolor, 46]] as const) { c.fillStyle = k; c.fillRect(x - g / 2, 0, g, h); c.fillRect(0, h / 2 - g / 2, w, g); }
+  }
+  if (id === 'CH') { c.fillStyle = BI; c.fillRect(w / 2 - 24, h / 2 - 76, 48, 152); c.fillRect(w / 2 - 76, h / 2 - 24, 152, 48); }
+  if (f.rog === 'kanton') { c.fillStyle = NI; c.fillRect(0, 0, w * 0.42, h * 0.56); } else if (f.rog) { c.fillStyle = f.rog; c.beginPath(); c.moveTo(0, 0); c.lineTo(w * 0.42, h / 2); c.lineTo(0, h); c.fill(); }
+  if (f.z && id !== 'CH') {
+    const [co, kolor, a, b, d] = f.z;
+    const [x, y, r] = [a * w, b * h, d * h];
+    c.fillStyle = kolor; c.beginPath();
+    if (co === 'kolo') { c.arc(x, y, r, 0, 7); c.fill(); if (id === 'KR') { c.fillStyle = NI; c.beginPath(); c.arc(x, y, r, 0.3, Math.PI + 0.3); c.fill(); } } else if (co === 'polksiezyc') { c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = f.p![0]!; c.beginPath(); c.arc(x + r * 0.3, y, r * 0.8, 0, 7); c.fill(); } else if (co === 'romb') { c.moveTo(x - r * 1.6, y); c.lineTo(x, y - r); c.lineTo(x + r * 1.6, y); c.lineTo(x, y + r); c.fill(); if (id === 'BR') { c.fillStyle = NI; c.beginPath(); c.arc(x, y, r * 0.5, 0, 7); c.fill(); } } else { const n = co === 'lisc' ? 11 : id === 'IL' ? 6 : 5; for (let i = 0; i < n * 2; i++) { const q = i % 2 ? r * (co === 'lisc' ? 0.6 : 0.42) : r; const s = (i * Math.PI) / n; c.lineTo(x + Math.sin(s) * q, y - Math.cos(s) * q); } c.fill(); }
+  }
+  for (let i = 0; i < 4; i++) { const x = (i * w) / 4; const g = c.createLinearGradient(x, 0, x + w / 4, 0); g.addColorStop(0, 'rgba(0,0,0,.18)'); g.addColorStop(0.5, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(0,0,0,.12)'); c.fillStyle = g; c.fillRect(x, 0, w / 4, h); }
+});
+/** Telebim: tytuł, wiersze i pasek wyniku. `udzial`: część paska na zielono, reszta na czerwono. */
+export interface Telebim { tytul: string; wiersze: readonly string[]; udzial?: number | undefined; tlo?: string }
+export const telebim = (t: Telebim): CanvasTexture => tekstura(768, 432, (c, w, h) => {
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, t.tlo ?? '#1d3f86'); g.addColorStop(1, '#0f2350'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffd617'; c.font = '700 34px "Segoe UI", system-ui, sans-serif'; c.fillText(t.tytul.toLocaleUpperCase('pl'), w / 2, 48, w - 40);
+  c.fillStyle = '#fff'; c.font = '600 46px "Segoe UI", system-ui, sans-serif';
+  // Długie nazwy łamią się na dwa wiersze
+  const l = t.wiersze.flatMap((x) => { if (c.measureText(x).width < w - 60) return [x]; const s = x.split(' '); const n = Math.ceil(s.length / 2); return [s.slice(0, n).join(' '), s.slice(n).join(' ')]; });
+  l.forEach((x, i) => c.fillText(x, w / 2, 125 + i * 62, w - 50));
+  if (t.udzial !== undefined) { c.fillStyle = '#c93a45'; c.fillRect(60, h - 88, w - 120, 40); c.fillStyle = '#3fa66a'; c.fillRect(60, h - 88, (w - 120) * t.udzial, 40); c.fillStyle = '#fff'; c.fillRect(w / 2 - 2, h - 98, 4, 60); }
+});
+/** Transparent na płótnie albo tekturze. */
+export const transparent = (tekst: string, w = 1024, h = 192, tlo = '#f6f2e6', kolor = '#b01e2c'): CanvasTexture => tekstura(w, h, (c) => {
+  c.fillStyle = tlo; c.fillRect(0, 0, w, h); c.fillStyle = kolor; c.textAlign = 'center'; c.textBaseline = 'middle';
+  // Tablica na kiju mieści słowa jedno pod drugim, długi transparent jeden wiersz
+  const l = h / w > 0.4 ? tekst.split(' ') : [tekst];
+  let r = (h * 0.72) / l.length; do { c.font = `900 ${r}px "Arial Narrow", Impact, "Segoe UI", sans-serif`; r -= 4; } while (l.some((x) => c.measureText(x).width > w - 50) && r > 24);
+  l.forEach((x, i) => c.fillText(x, w / 2, h * (0.12 + (0.76 * (i + 0.5)) / l.length) + 4, w - 30));
+});

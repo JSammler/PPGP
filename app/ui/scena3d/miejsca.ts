@@ -1,8 +1,9 @@
 /** Kolejne miejsca do chodzenia: Sala Kolumnowa, hol Senatu, stołówka i centrala partii. Wymiary w metrach. */
-import { BoxGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, type Material } from 'three';
+import { BoxGeometry, ConeGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, type Material } from 'three';
 import { Dom, type Redakcja, type Strefa } from './budynki.ts';
 import type { Miejsce } from './ludzie.ts';
-import { azur, drewno, godlo, kamien, litery, marmurRamki, marmurSenatu, medalion, orzelZBrazu, sztukateria, szyld, wykladzina, zlobki } from './tekstury.ts';
+import type { Punkt } from './teren.ts';
+import { azur, drewno, flagaPanstwa, godlo, kamien, litery, marmurRamki, marmurSenatu, medalion, orzelZBrazu, sztukateria, szyld, transparent, wykladzina, zlobki } from './tekstury.ts';
 import { flagi, jasny, mat, obraz, polysk } from './wnetrza.ts';
 
 const PI = Math.PI;
@@ -11,6 +12,21 @@ export const stoi = (x: number, z: number, kat: number): Miejsce => ({ x, y: 0, 
 export function zyrandol(b: Dom, x: number, z: number, h: number, zwis = 1.3, r = 0.75): void {
   b.dodaj(b.mosiadz, new TorusGeometry(r, 0.03, 6, 28).rotateX(PI / 2).translate(x, h - zwis, z)).walec(b.mosiadz, x, h - zwis, z, 0.02, zwis, 0.02, 6);
   for (let i = 0; i < 12; i++) { const a = (i * PI) / 6; b.dodaj(b.lampa, new SphereGeometry(0.075, 8, 6).translate(x + Math.sin(a) * r, h - zwis + 0.1, z + Math.cos(a) * r)); }
+}
+/** Gość z zagranicy czeka między flagą Polski a flagą swojego kraju. `kat`: w którą stronę patrzy. */
+export interface GoscZagraniczny { panstwo: string; kraj: string; akcja: string }
+export function powitanie(b: Dom, g: GoscZagraniczny, x: number, z: number, kat: number, stan: Punkt): void {
+  const [sx, sz] = [Math.sin(kat), Math.cos(kat)];
+  const plotno = obraz(flagaPanstwa(g.panstwo)); const nasza = obraz(flagaPanstwa('PL'));
+  for (const s of [-1, 1]) {
+    const [fx, fz] = [x - sx * 0.8 + sz * s * 1.35, z - sz * 0.8 - sx * s * 1.35];
+    b.walec(b.zloto, fx, 0, fz, 0.2, 0.06, 0.16, 16).walec(b.zloto, fx, 0, fz, 0.022, 2.7, 0.018, 8).dodaj(b.zloto, new ConeGeometry(0.045, 0.16, 8).translate(fx, 2.78, fz)).zderz(fx, fz, 0.35, 0.35);
+    // Flaga rozpięta do środka, ku rozmówcom
+    for (const k of [0, PI]) b.naScianie(s < 0 ? nasza : plotno, fx - sz * s * 0.5 + Math.sin(kat + k) * 0.012, 2.28, fz + sx * s * 0.5 + Math.cos(kat + k) * 0.012, 0.98, 0.66, kat + k);
+  }
+  b.miejsca['gosc'] = [{ ...stoi(x, z, kat), y: b.poziom }]; b.zderz(x, z, 0.4, 0.4);
+  b.cel('gosc', `Gość: ${g.kraj}`, g.akcja, x, z, stan, 2);
+  b.napisy.push({ x, z: z - 1.2, tekst: 'Gość' });
 }
 /** Konferencja: mówca za mównicą, kamery i dziennikarze naprzeciw. Bez konferencji zostaje sama mównica. */
 function konferencja(b: Dom, x: number, z: number, kat: number, redakcje: readonly Redakcja[], trwa: boolean, front: Material): void {
@@ -191,7 +207,21 @@ export function stolowka(): Strefa {
 // ---------- Centrala partii ----------
 
 /** Biuro partii: sztab przy biurkach, sala zarządu za szybą, gabinet lidera i kąt prasowy z szyldem. */
-export function centrala(moja: { skrot: string; nazwa: string; kolor: string }, napis: string, redakcje: readonly Redakcja[]): Strefa {
+/** Nastrój po wyborach: klęska zostawia puste biurka i kartony, sukces balony i konfetti. */
+function poWyborach(b: Dom, jak: 'sukces' | 'porazka', barwa: Material, H: number): void {
+  if (jak === 'porazka') {
+    for (const [x, y, z] of [[-3.3, 0, 4.2], [-3.3, 0.36, 4.2], [-3.3, 0, 4.8], [2.2, 0, 7.9], [2.2, 0.36, 7.9], [2.8, 0, 8], [5.3, 0.72, 5]] as const) b.dodaj(b.jasneDrewno, new BoxGeometry(0.52, 0.35, 0.42).translate(x, y + 0.175, z)).blok(b.papier, x, y + 0.351, z, 0.54, 0.004, 0.08);
+    b.zderz(-3.3, 4.5, 0.7, 1.1).zderz(2.5, 7.95, 1.2, 0.6);
+    // Plakat odkleił się z jednej strony, a tabliczka czeka na nowego najemcę
+    b.dodaj(barwa, new BoxGeometry(1.1, 0.75, 0.01).rotateZ(0.32).translate(-1.4, 0.5, 0.3)).tabliczka('BIURO DO WYNAJĘCIA', '#6b6f76', 3.4, 2.75, 0.17, 0, 1.6);
+    return;
+  }
+  const kolory = [barwa, b.bialy, b.zloto];
+  for (let i = 0; i < 26; i++) { const [x, z] = [-3 + ((i * 2.37) % 8.4), 0.8 + ((i * 3.11) % 8)]; b.dodaj(kolory[i % 3]!, new SphereGeometry(0.17, 12, 9).scale(1, 1.18, 1).translate(x, H - 0.24, z)).pret(b.bialy, [x, H - 0.45, z], [x + 0.05, H - 1.1, z], 0.004, 3); }
+  for (let i = 0; i < 90; i++) b.blok(kolory[i % 3]!, -3.4 + ((i * 1.93) % 9), 0.002, 0.7 + ((i * 2.71) % 8.4), 0.07, 0.004, 0.04);
+  b.naScianie(obraz(transparent('DZIĘKUJEMY!', 1024, 192, '#ffffff', '#1b1c1f')), 1, 2.95, 0.2, 3.4, 0.62, 0);
+}
+export function centrala(moja: { skrot: string; nazwa: string; kolor: string }, napis: string, redakcje: readonly Redakcja[], o: { jak?: 'sukces' | 'porazka' | null; gosc?: GoscZagraniczny | null } = {}): Strefa {
   const b = new Dom();
   const [H, Z] = [3.3, 9.6];
   const [sciana, barwa, wykl, podl, szklo] = [mat({ color: 0xf1efe9 }), mat({ color: moja.kolor }), mat({ map: wykladzina('#74797f') }), mat({ map: drewno('#b98d5f', 19) }), mat({ color: 0xbfd6dc, transparent: true, opacity: 0.28 })];
@@ -220,6 +250,8 @@ export function centrala(moja: { skrot: string; nazwa: string; kolor: string }, 
   b.mebel(b.bialy, -2.6, 0, 9.2, 2, 0.9, 0.6).blok(b.czarny, -3, 0.9, 9.2, 0.35, 0.4, 0.35).walec(b.bialy, -2.3, 0.9, 9.2, 0.05, 0.1, 0.05, 10).kwiat(5.4, 9, 1.5);
   for (const x of [-10, -6.4, 3.6, 8, 11.6]) b.naScianie(b.szyba, x, 1.9, Z - 0.13, 1.5, 1.9, PI);
   for (const [x, z] of [[-8.2, 4.8], [1, 3], [1, 7], [10.4, 2.6], [10.4, 7.4]] as const) b.blok(b.lampa, x, H - 0.05, z, 1.7, 0.05, 0.7);
+  if (o.jak) poWyborach(b, o.jak, barwa, H);
+  if (o.gosc) powitanie(b, o.gosc, 3.7, 8.5, PI, { x: 3.7, z: 6.9, kat: 0 });
   b.miejsca['sztab'] = biurka.map((x) => x.za); b.miejsca['wolontariusze'] = [stoi(4.2, 4.5, 2.2), stoi(-1.3, 8.5, -2.4), biurka[1]!.goscie[0]!]; for (const m of b.miejsca['wolontariusze'].slice(0, 2)) b.zderz(m.x, m.z, 0.3, 0.3);
   b.miejsca['lider'] = [za]; b.miejsca['goscieLidera'] = [goscie[0]!];
   b.cel('biurko', 'Gabinet lidera', 'Usiądź do dokumentów', 10.4, 3.1, { x: 10.4, z: 4.3, kat: PI }, 2)
@@ -229,5 +261,5 @@ export function centrala(moja: { skrot: string; nazwa: string; kolor: string }, 
     .cel('prasa', 'Kąt prasowy', 'Biuro prasowe i linia przekazu', 10.4, 6.9, { x: 10.4, z: 8, kat: PI }, 1.6)
     .cel('wyjazd', 'Wyjście z centrali', 'Wróć na plac albo jedź dalej', 1, Z, { x: 1, z: Z - 1.3, kat: PI }, 1.7);
   b.napisy.push({ x: -8.2, z: 8.6, tekst: 'Zarząd' }, { x: 1, z: 5.2, tekst: 'Sztab' }, { x: 9, z: 4.6, tekst: 'Lider' }, { x: 7.8, z: 6.4, tekst: 'Prasa' });
-  return b.skoncz({ wejscie: { x: 1, z: 8.2, kat: PI }, gdzie: (x, z) => x > -12 && x < 14 && z > 0 && z < Z, trasy: [[[1, 7.4], [1, 3.4], [2.4, 4.6], [1, 3.4]]], zasieg: 15, srodek: 1, sila: 0.85, niebo: 2.05 });
+  return b.skoncz({ wejscie: { x: 1, z: 8.2, kat: PI }, gdzie: (x, z) => x > -12 && x < 14 && z > 0 && z < Z, trasy: [[[1, 7.4], [1, 3.4], [2.4, 4.6], [1, 3.4]]], zasieg: 15, srodek: 1, sila: o.jak === 'porazka' ? 0.6 : 0.85, niebo: o.jak === 'porazka' ? 1.45 : 2.05 });
 }

@@ -1,4 +1,4 @@
-/** Spacer z pierwszej osoby: Sejm i Senat, Pałac, kancelaria premiera, Parlament Europejski, urzędy marszałkowskie i ambasady. Otwiera się tylko na życzenie gracza. */
+/** Spacer z pierwszej osoby: Sejm i Senat, Pałac, kancelaria premiera, Parlament Europejski, urzędy marszałkowskie, ambasady i telewizja. Otwiera się tylko na życzenie gracza. */
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type PointerEvent as Dotyk, type ReactNode } from 'react';
 import type { Widok, WidokJednostki, WidokParlamentu, WidokUnii } from '../../../engine/src/index.ts';
 import { Gra, Kropka, naKolorze, Okno, uzyjDanych, uzyjGry, uzyjPartii, uzyjStron, type Ekran, type Kontekst, type Odp } from '../czesci.tsx';
@@ -8,13 +8,17 @@ import { KOLOR_BEZ_PARTII, Okno3D, pamiec, ulozSale } from '../Sala3D.tsx';
 import { gmach, ministerstwo, plac, type Cel, type PokojKlubu, type Strefa } from '../scena3d/budynki.ts';
 import { centrala, holSenatu, salaKolumnowa, stolowka } from '../scena3d/miejsca.ts';
 import { ambasada, europarlament, kancelaria, palacPrezydencki, salaSzczytow, urzadMarszalkowski } from '../scena3d/urzedy.ts';
+import { studio } from '../scena3d/studio.ts';
+import type { Telebim } from '../scena3d/tekstury.ts';
 import type { Figura, Miejsce } from '../scena3d/ludzie.ts';
 import { silnik, type Silnik } from '../scena3d/silnik.ts';
 import type { Punkt, Teren } from '../scena3d/teren.ts';
 import { dzialacz } from '../postac.tsx';
 import { Audiencja } from './Audiencja.tsx';
 import { Mownica } from './Mownica.tsx';
-import { Biblioteka, Biurko, Bufet, Dziennikarze, Klub, Komisja, Konferencja, KonferencjaMarszalka, Marszalek, Minister, PrzyStole, Relacja, Sekretariat, sprawyKlubu, wystepuje, type Gosc } from './Pokoje.tsx';
+import { Biblioteka, Biurko, Bufet, Dziennikarze, Karty, Klub, Komisja, Konferencja, KonferencjaMarszalka, Marszalek, Minister, PrzyStole, Relacja, Sekretariat, sprawyKlubu, wystepuje, type Gosc } from './Pokoje.tsx';
+import { Debaty } from './Media.tsx';
+import { gdzieGosc, goscV, MIEJSCE_ZACZEPKI, PowitanieGoscia, RozmowaSprawa, RozmowaZaczepka, toSzczyt } from './Rozmowy.tsx';
 import { GabinetAmbasadora, PodpisaneUstawy, PosiedzenieRzadu, SalaRozmow, Sejmik, WyborAmbasady, WyborSejmiku } from './Urzedy.tsx';
 
 /** Gdzie stoi gracz. Zostaje na czas głosowania i uroczystości, a po nowej turze spacer zaczyna się od wejścia. */
@@ -38,7 +42,7 @@ const CELE_SAL: Record<string, readonly Cel[]> = {
 interface Miejscowka { teren: Teren; cele: readonly Cel[]; napisy: Strefa['napisy']; wejscie: Punkt }
 
 /** Dane miejsc spoza parlamentu, wczytywane tylko tam, gdzie są potrzebne. */
-interface Dane { unia: WidokUnii | undefined; sejmik: WidokJednostki | undefined; ambasador: { nazwa: string } | null; strona: (partie: readonly string[]) => number }
+interface Dane { unia: WidokUnii | undefined; sejmik: WidokJednostki | undefined; ambasador: { nazwa: string } | null; strona: (partie: readonly string[]) => number; /** Kraj gościa. */ gosc: string | null }
 const OCHRONA: Record<string, string> = { prezydent: 'Służba Ochrony Państwa', kancelaria: 'Służba Ochrony Państwa', ambasada: 'ochrona ambasady' };
 /** Kto gdzie stoi i siedzi. Wybór zależy od tury, więc w kuluarach co posiedzenie stoi kto inny. */
 function obsada(s: Strefa, strefa: string, v: Widok, p: WidokParlamentu, kolor: (p: string) => string, ministrowie: Widok['panstwo']['ministrowie'], resort: string | undefined, dane: Dane) {
@@ -50,6 +54,12 @@ function obsada(s: Strefa, strefa: string, v: Widok, p: WidokParlamentu, kolor: 
   const obcy = (n: number, rola: string, barwa: string, m: Miejsce | undefined): string => { const x = dzialacz(n, `${v.ziarno}/${strefa}/${rola}`); const id = `gosc/${rola}/${n}`; if (m) ludzie.push({ ...x, id, nazwa: '', partia: 'gosc', kolor: barwa, miejsce: m, rola, glosuje: false }); return id; };
   s.miejsca['straz']?.forEach((m, i) => obcy(i, OCHRONA[strefa] ?? 'Straż Marszałkowska', '#1f2a44', m));
   const P = v.panstwo;
+  // Kto czeka na lidera, ten staje na miejscu przed wszystkimi innymi
+  const z = v.zaczepka;
+  const mz = s.miejsca['zaczepka']?.[0];
+  if (z && mz) { if (z.kto) postaw(z.kto, mz, 'chce porozmawiać'); else { obcy(77, z.medium ?? 'dziennikarz', '#7a2f3a', mz); ludzie.at(-1)!.mikrofon = true; } }
+  if (dane.gosc) obcy(55, `przywódca: ${dane.gosc}`, '#27324a', s.miejsca['gosc']?.[0]);
+  s.miejsca['protest']?.forEach((m, i) => obcy(i, 'protestuje', ['#5b6677', '#7b5a48', '#4e6b5a', '#8a7a4a', '#6b4a63', '#a33a3a', '#3f5f8a'][i % 7]!, m));
   if (['gmach', 'plac', 'kolumnowa', 'stolowka', 'przedsenat'].includes(strefa)) {
     const posly = p.izby.flatMap((i) => i.sala);
     // Wspólna funkcja: szefowie i liderzy trafiają do swoich pokoi, reszta do kuluarów
@@ -98,7 +108,15 @@ function obsada(s: Strefa, strefa: string, v: Widok, p: WidokParlamentu, kolor: 
       const f = v.zarzad.funkcje.flatMap((x) => (x.osoba ? [{ ...x.osoba, partia: v.gracz, rola: x.nazwa, id0: x.id }] : []));
       postaw(f.find((x) => x.id0 === 'rzecznik'), s.miejsca['rzecznik']?.[0], 'rzecznik');
       let n = 1; for (const x of f) if (postaw(x, s.miejsca['zarzad']?.[n], x.rola)) n++;
-      s.miejsca['sztab']?.forEach((m, i) => obcy(i, 'sztab', ['#5b6677', '#7b5a48', '#4e6b5a'][i % 3]!, m)); s.miejsca['wolontariusze']?.forEach((m, i) => obcy(i, 'wolontariat', kolor(v.gracz), m));
+      // Po klęsce przy biurkach zostaje jedna osoba, a wolontariat wraca do domów
+      const pusto = v.poWyborach === 'porazka'; s.miejsca['sztab']?.slice(0, pusto ? 1 : undefined).forEach((m, i) => obcy(i, pusto ? 'pakuje kartony' : 'sztab', ['#5b6677', '#7b5a48', '#4e6b5a'][i % 3]!, m)); if (!pusto) s.miejsca['wolontariusze']?.forEach((m, i) => obcy(i, 'wolontariat', kolor(v.gracz), m));
+    } else if (strefa === 'studio') {
+      obcy(0, 'prowadzi program', '#7a2f4a', s.miejsca['prowadzaca']![0]); obcy(0, 'komentuje sondaże', '#3b4a68', s.miejsca['rozmowca']![0]);
+      s.miejsca['operatorzy']!.forEach((m, i) => obcy(i, 'operator kamery', '#2d3138', m)); s.miejsca['rezyser']!.forEach((m, i) => obcy(i, 'reżyserka', '#4a4f5c', m)); obcy(0, 'makijaż i fryzury', '#6a4a5c', s.miejsca['wizaz']![0]);
+      s.miejsca['widownia']!.forEach((m, i) => { if (tempo(`widownia${i}/${v.tydzien}`) > 0.3) obcy(i, 'publiczność', ['#5b6677', '#7b5a48', '#4e6b5a', '#8a7a4a', '#6b4a63'][i % 5]!, m); });
+      // Rywale przychodzą obejrzeć mównice dopiero w tygodniu debaty
+      const d = debataWkrotce(v);
+      if (d && (Date.parse(d.data) - Date.parse(v.data)) / 86_400_000 <= 7) d.uczestnicy.forEach((u, i) => { if (u.partia === v.gracz || u.nieobecny) return; const g = dzialacz(0, u.osoba); postaw({ id: u.osoba, nazwa: u.nazwa, partia: u.partia, plec: v.partie.find((x) => x.id === u.partia)?.plecLidera ?? g.plec, wiek: g.wiek }, s.miejsca['debata']![i], 'przed debatą'); });
     } else if (strefa === 'kancelaria') { postaw(P.szef, s.miejsca['rada']?.[0], 'szef rządu'); obcy(0, 'szef kancelarii', '#3a4152', s.miejsca['premier']?.[3]); ministrowie.forEach((m, i) => postaw(m, s.miejsca['rada']?.[i + 1], m.resort)); }
     else if (strefa === 'europarlament' && dane.unia) {
       const u = dane.unia;
@@ -136,6 +154,21 @@ function obsada(s: Strefa, strefa: string, v: Widok, p: WidokParlamentu, kolor: 
   return { ludzie, trasy };
 }
 
+const debataWkrotce = (v: Widok): Widok['debaty'][number] | undefined => v.debaty.findLast((d) => !d.odbyta && d.uczestnicy.length > 0);
+const skrotRedakcji = (n: string): string => n.split(/\s+/).map((q) => q[0]).join('').toLocaleUpperCase('pl').slice(0, 3);
+const proc = (x: number): string => `${x.toLocaleString('pl-PL', { maximumFractionDigits: 1 })}%`;
+/** Co widać na ekranach: ostatnie głosowanie, temat szczytu, sondaż albo zapowiedź debaty. Zawsze to, co jest w grze. */
+const telebimyUE = (u: WidokUnii): Telebim[] => {
+  const a = [...u.akty, ...u.dawne].find((x) => x.pe);
+  const razem = u.pe.grupy.filter((g) => g.mandaty).sort((x, y) => y.mandaty - x.mandaty);
+  return [a?.pe ? { tytul: 'Wynik głosowania', wiersze: [a.nazwa, `${a.pe.za} za, ${a.pe.przeciw} przeciw`], udzial: a.pe.za / Math.max(1, a.pe.za + a.pe.przeciw) } : { tytul: 'Parlament Europejski', wiersze: ['Dziś bez głosowań', `${u.pe.razem} miejsc`] }, { tytul: 'Największe grupy', wiersze: razem.slice(0, 4).map((g) => `${g.skrot}: ${g.mandaty}`) }];
+};
+const telebimySzczytu = (u: WidokUnii): Telebim[] => {
+  const o = u.szczyty.at(0);
+  const t = u.szczyt;
+  return [{ tytul: 'Rada Europejska', wiersze: t ? [t.temat, t.runda ? `Runda ${Math.min(3, t.runda)} z 3` : 'Początek rozmów'] : ['Następny szczyt', 'jest w przygotowaniu'] }, o ? { tytul: 'Ostatni szczyt', wiersze: [o.temat, o.weto ? 'bez zgody' : `nasz cel: ${o.wynik} na 100`], udzial: o.weto ? 0 : o.wynik / 100 } : { tytul: 'Rada Europejska', wiersze: [`${u.panstwa.length} państw przy stole`] }];
+};
+const wStudiu = (v: Widok): Telebim => { const d = debataWkrotce(v); return d ? { tytul: 'Debata wyborcza', wiersze: [d.nazwa, d.data.split('-').reverse().join('.')], tlo: '#7a1f36' } : { tytul: 'Sondaż tygodnia', wiersze: [...v.partie].filter((x) => !x.zbiorcza && x.wycofana === null).sort((a, b) => b.sondaz - a.sondaz).slice(0, 4).map((x) => `${x.skrot}  ${proc(x.sondaz)}`) }; };
 const partiaNapis = (v: Widok, id: string): string => v.partie.find((x) => x.id === id)?.skrot ?? 'lokalny komitet';
 /** Plan piętra widziany z góry. Kółka przenoszą od razu na miejsce. */
 function Plan({ m, idzDo, strzalka }: { m: Miejscowka; idzDo: (c: Cel) => void; strzalka: (e: SVGGElement | null) => void }) {
@@ -165,6 +198,13 @@ function Drazek({ s, rusza }: { s: Silnik; rusza: () => void }) {
   return <div className="drazek" aria-hidden onPointerDown={(e) => { rusza(); palec.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); rusz(e); }} onPointerMove={rusz} onPointerUp={pusc} onPointerCancel={pusc}><span ref={galka} /></div>;
 }
 
+/** Bieżąca zaczepka w oknie miejsca. Czyta świeży stan, więc po odpowiedzi znika. */
+function Zatrzymany({ rodzaj }: { rodzaj?: 'rada' | 'protest' }) {
+  const { v } = uzyjGry();
+  const z = v.zaczepka;
+  if (z && (!rodzaj || z.rodzaj === rodzaj)) return <RozmowaZaczepka z={z} />;
+  return rodzaj ? null : <p>Rozmowa skończona. Każde idzie w swoją stronę.</p>;
+}
 /** Treść jest funkcją, żeby po każdym poleceniu pokazywała świeży stan parlamentu. */
 interface Panel { tytul: string; tresc: (p: WidokParlamentu) => ReactNode }
 let ostatniStart: object | null = null;
@@ -176,7 +216,7 @@ export function Swiat({ start, zamknij, ekrany }: { /** Nowy obiekt przy każdym
   const s = silnik();
   const klucz = `${v.ziarno}/${v.tydzien}/${v.dzien}`;
   if (gdzie?.gra !== klucz) gdzie = { gra: klucz, strefa: 'gmach', punkt: null };
-  if (start !== ostatniStart) { ostatniStart = start; if (start.dokad) gdzie = { gra: klucz, strefa: start.dokad, punkt: null }; else if (/^(ambasada|sejmik)/.test(gdzie.strefa)) gdzie = { gra: klucz, strefa: 'gmach', punkt: null }; }
+  if (start !== ostatniStart) { ostatniStart = start; if (start.dokad && !(start.dokad === 'gmach' && gdzie.strefa === 'gmach')) gdzie = { gra: klucz, strefa: start.dokad, punkt: null }; else if (/^(ambasada|sejmik)/.test(gdzie.strefa)) gdzie = { gra: klucz, strefa: 'gmach', punkt: null }; }
   const [strefa, ustawStrefe] = useState(gdzie.strefa);
   const [miejsce, ustawMiejsce] = useState<Miejscowka | null>(null);
   const [bliski, ustawBliski] = useState<Cel | null>(null);
@@ -200,12 +240,20 @@ export function Swiat({ start, zamknij, ekrany }: { /** Nowy obiekt przy każdym
   const sejmik = uzyjDanych('samorzadJednostka', { id: rodzaj === 'sejmik' ? ktory! : '14' });
   const placowka = rodzaj === 'ambasada' ? dyplomacja?.placowki.find((x) => x.id === ktory) : undefined;
   /** Zanim dane dojdą, w tle zostaje poprzednie miejsce. */
-  const saDane = rodzaj === 'europarlament' || rodzaj === 'radaue' ? !!unia : rodzaj === 'sejmik' ? !!sejmik : rodzaj === 'ambasada' ? !!placowka : true;
+  const saDane = goscV(v) && gdzieGosc(v)[0] === rodzaj ? !!dyplomacja : rodzaj === 'europarlament' || rodzaj === 'radaue' ? !!unia : rodzaj === 'sejmik' ? !!sejmik : rodzaj === 'ambasada' ? !!placowka : true;
   const komisje = p?.izby.flatMap((i) => i.komisje.filter((k) => k.sala.length)) ?? [];
   const komisja = rodzaj === 'komisja' ? komisje.find((k) => k.id === ktory) : undefined;
   const moja = partia(v.gracz)!;
   const kluby = useMemo<PokojKlubu[]>(() => [...new Set((p?.izby ?? []).flatMap((i) => i.kluby.filter((k) => k.grupa).map((k) => k.partia)))].filter((id) => id !== v.gracz).flatMap((id) => { const x = partia(id); return x && !x.zbiorcza ? [{ id, skrot: x.skrot, nazwa: x.nazwa, kolor: x.kolor }] : []; }), [p, v.partie]);
-  const nazwaStrefy = rodzaj === 'gmach' ? 'Gmach Sejmu i Senatu' : rodzaj === 'plac' ? 'Plac przed Sejmem' : rodzaj === 'kancelaria' ? 'Kancelaria premiera' : rodzaj === 'sejm' ? 'Sala posiedzeń Sejmu' : rodzaj === 'senat' ? 'Sala posiedzeń Senatu' : rodzaj === 'galeria' ? 'Galeria dla gości' : rodzaj === 'kolumnowa' ? 'Sala Kolumnowa' : rodzaj === 'stolowka' ? 'Stołówka sejmowa' : rodzaj === 'przedsenat' ? 'Hol Senatu' : rodzaj === 'prezydent' ? 'Pałac Prezydencki' : rodzaj === 'centrala' ? `Centrala partii ${moja.nazwa}` : rodzaj === 'europarlament' ? 'Parlament Europejski' : rodzaj === 'radaue' ? 'Sala szczytów Rady Europejskiej' : rodzaj === 'sejmik' ? `Urząd marszałkowski: ${sejmik?.nazwa ?? ''}` : rodzaj === 'ambasada' ? `${placowka?.organizacja ? 'Przedstawicielstwo' : 'Ambasada'} RP: ${placowka?.stolica ?? ''}` : resort?.nazwa ?? komisja?.nazwa ?? '';
+  const stacja = useMemo(() => [...sl.media].filter((m) => /telewizja/.test(m.typ)).sort((a, b) => b.zasieg - a.zasieg)[v.tydzien % 2] ?? sl.media[0]!, [sl.media, v.tydzien]);
+  const wizyta = goscV(v);
+  const uGoscia = !!wizyta && gdzieGosc(v)[0] === rodzaj;
+  const krajGoscia = wizyta ? dyplomacja?.placowki.find((x) => x.id === wizyta.panstwo)?.nazwa : undefined;
+  /** Rozmówca, który już poszedł, i gość, który skończył rozmowy, nie czekają dalej. */
+  const czeka = useRef({ zaczepka: false, gosc: false });
+  czeka.current = { zaczepka: !!v.zaczepka, gosc: uGoscia };
+  const aktywny = (c: Cel): boolean => (c.id === 'zaczepka' ? czeka.current.zaczepka : c.id === 'gosc' ? czeka.current.gosc : true);
+  const nazwaStrefy = rodzaj === 'studio' ? stacja.nazwa : rodzaj === 'gmach' ? 'Gmach Sejmu i Senatu' : rodzaj === 'plac' ? 'Plac przed Sejmem' : rodzaj === 'kancelaria' ? 'Kancelaria premiera' : rodzaj === 'sejm' ? 'Sala posiedzeń Sejmu' : rodzaj === 'senat' ? 'Sala posiedzeń Senatu' : rodzaj === 'galeria' ? 'Galeria dla gości' : rodzaj === 'kolumnowa' ? 'Sala Kolumnowa' : rodzaj === 'stolowka' ? 'Stołówka sejmowa' : rodzaj === 'przedsenat' ? 'Hol Senatu' : rodzaj === 'prezydent' ? 'Pałac Prezydencki' : rodzaj === 'centrala' ? `Centrala partii ${moja.nazwa}` : rodzaj === 'europarlament' ? 'Parlament Europejski' : rodzaj === 'radaue' ? 'Sala szczytów Rady Europejskiej' : rodzaj === 'sejmik' ? `Urząd marszałkowski: ${sejmik?.nazwa ?? ''}` : rodzaj === 'ambasada' ? `${placowka?.organizacja ? 'Przedstawicielstwo' : 'Ambasada'} RP: ${placowka?.stolica ?? ''}` : resort?.nazwa ?? komisja?.nazwa ?? '';
 
   const zapisz = (x: Punkt): void => {
     gdzie!.punkt = x;
@@ -214,6 +262,7 @@ export function Swiat({ start, zamknij, ekrany }: { /** Nowy obiekt przy każdym
     let [naj, ocena] = [null as Cel | null, Infinity];
     const pietro = teren.current?.y(x.x, x.z) ?? 0;
     for (const c of cele.current) {
+      if (!aktywny(c)) continue;
       // Z galerii nie otwiera się drzwi, które są piętro niżej
       if (teren.current && Math.abs(teren.current.y(c.stan.x, c.stan.z) - pietro) > 1.4) continue;
       const [dx, dz] = [c.x - x.x, c.z - x.z];
@@ -234,9 +283,10 @@ export function Swiat({ start, zamknij, ekrany }: { /** Nowy obiekt przy każdym
       if (izba !== null) sil.tablica([['Na sali', String(p!.izby[izba]!.sala.length)], ['Głosowań dziś', String(v.posiedzenie.filter((y) => y.izba === izba && !y.komisja).length)]], p!.izby[izba]!.m);
       m = { ...x, napisy: [], cele: CELE_SAL[rodzaj]!.map((c) => (c.x === 99 ? { ...c, x: x.wejscie.x + 0.6, z: x.wejscie.z - 0.6, stan: { ...x.wejscie, kat: x.wejscie.kat + PI } } : c)) };
     } else {
-      const redakcje = [...sl.media].sort((a, b) => b.zasieg - a.zasieg).slice(0, 7).map((y, i) => ({ skrot: y.nazwa.split(/\s+/).map((q) => q[0]).join('').toLocaleUpperCase('pl').slice(0, 3), kolor: ['#1f4fa3', '#c4202f', '#0f7a5a', '#d9861a', '#5a2d82', '#1c1f26', '#0c86b0'][i]! }));
-      const x = sil.pokazStrefe(`${strefa}/${klucz}/${kluby.map((k) => k.id).join()}`, () => (rodzaj === 'plac' ? plac() : rodzaj === 'kancelaria' ? kancelaria(sl.resorty) : rodzaj === 'europarlament' ? europarlament() : rodzaj === 'radaue' ? salaSzczytow(unia!.panstwa.length + 2) : rodzaj === 'sejmik' ? urzadMarszalkowski(sejmik!.nazwa.toLocaleUpperCase('pl'), sejmik!.sklad.reduce((a, y) => a + y.ile, 0)) : rodzaj === 'ambasada' ? ambasada(placowka!.stolica, placowka!.organizacja ? 'PRZEDSTAWICIELSTWO RP' : 'AMBASADA RP') : rodzaj === 'kolumnowa' ? salaKolumnowa(redakcje, wystepuje(v, 0)) : rodzaj === 'przedsenat' ? holSenatu(redakcje, wystepuje(v, 1)) : rodzaj === 'prezydent' ? palacPrezydencki(v.panstwo.glowa.tytul.toLocaleUpperCase('pl')) : rodzaj === 'centrala' ? centrala(moja, naKolorze(moja.kolor), redakcje) : rodzaj === 'stolowka' ? stolowka() : resort ? ministerstwo(resort.id, resort.nazwa) : gmach({ kluby, moje: { id: moja.id, skrot: moja.skrot, nazwa: moja.nazwa, kolor: moja.kolor }, mojeBiuro: poslowie ? 'Twoje biuro' : 'Pokój gościnny partii', marszalek: 'MARSZAŁEK SEJMU', redakcje })),
-        (st) => obsada(st, rodzaj, v, p!, kolor, v.panstwo.ministrowie, resort?.nazwa, { unia, sejmik, ambasador: placowka?.ambasador ?? null, strona }));
+      const redakcje = [...sl.media].sort((a, b) => b.zasieg - a.zasieg).slice(0, 7).map((y, i) => ({ skrot: skrotRedakcji(y.nazwa), kolor: ['#1f4fa3', '#c4202f', '#0f7a5a', '#d9861a', '#5a2d82', '#1c1f26', '#0c86b0'][i]! }));
+      const gosc3d = uGoscia && wizyta ? { panstwo: wizyta.panstwo, kraj: krajGoscia ?? wizyta.panstwo, akcja: 'Przywitaj się i porozmawiaj' } : null;
+      const x = sil.pokazStrefe(`${strefa}/${klucz}/${kluby.map((k) => k.id).join()}`, () => (rodzaj === 'plac' ? plac({ protest: v.protesty[0] ?? null, zima: /-(12|01|02)-/.test(v.data) }) : rodzaj === 'studio' ? studio({ nazwa: stacja.nazwa, skrot: skrotRedakcji(stacja.nazwa), kolor: '#1f4fa3' }, (debataWkrotce(v)?.uczestnicy ?? []).map((u) => ({ skrot: partia(u.partia)?.skrot ?? '', kolor: kolor(u.partia) })), wStudiu(v)) : rodzaj === 'kancelaria' ? kancelaria(sl.resorty, gosc3d) : rodzaj === 'europarlament' ? europarlament(330, telebimyUE(unia!)) : rodzaj === 'radaue' ? salaSzczytow(unia!.panstwa.length + 2, telebimySzczytu(unia!)) : rodzaj === 'sejmik' ? urzadMarszalkowski(sejmik!.nazwa.toLocaleUpperCase('pl'), sejmik!.sklad.reduce((a, y) => a + y.ile, 0)) : rodzaj === 'ambasada' ? ambasada(placowka!.stolica, placowka!.organizacja ? 'PRZEDSTAWICIELSTWO RP' : 'AMBASADA RP') : rodzaj === 'kolumnowa' ? salaKolumnowa(redakcje, wystepuje(v, 0)) : rodzaj === 'przedsenat' ? holSenatu(redakcje, wystepuje(v, 1)) : rodzaj === 'prezydent' ? palacPrezydencki(v.panstwo.glowa.tytul.toLocaleUpperCase('pl'), gosc3d) : rodzaj === 'centrala' ? centrala(moja, naKolorze(moja.kolor), redakcje, { jak: v.poWyborach, gosc: gosc3d }) : rodzaj === 'stolowka' ? stolowka() : resort ? ministerstwo(resort.id, resort.nazwa) : gmach({ kluby, moje: { id: moja.id, skrot: moja.skrot, nazwa: moja.nazwa, kolor: moja.kolor }, mojeBiuro: poslowie ? 'Twoje biuro' : 'Pokój gościnny partii', marszalek: 'MARSZAŁEK SEJMU', redakcje, choinka: /-12-|-01-0[1-6]/.test(v.data), zaczepka: v.zaczepka && MIEJSCE_ZACZEPKI[v.zaczepka.rodzaj][0] === 'gmach' ? v.zaczepka.tytul : null })),
+        (st) => obsada(st, rodzaj, v, p!, kolor, v.panstwo.ministrowie, resort?.nazwa, { unia, sejmik, ambasador: placowka?.ambasador ?? null, strona, gosc: gosc3d?.kraj ?? null }));
       m = x;
     }
     cele.current = m.cele; teren.current = m.teren; znane[strefa] = m.cele;
@@ -267,6 +317,13 @@ export function Swiat({ start, zamknij, ekrany }: { /** Nowy obiekt przy każdym
       case 'senat': return wejscieNaSale(1);
       case 'galeria': case 'kolumnowa': case 'stolowka': case 'przedsenat': return przejdz(co);
       case 'konferencja0': case 'konferencja1': { const izba = co === 'konferencja0' ? 0 : 1; return pokaz(izba ? 'Konferencje w Senacie' : 'Konferencje w Sali Kolumnowej', (q) => <KonferencjaMarszalka p={q} izba={izba} otworz={otworz} />); }
+      case 'zaczepka': return v.zaczepka ? pokaz(v.zaczepka.tytul, () => <Zatrzymany />) : undefined;
+      case 'gosc': return wizyta ? pokaz(`Gość: ${krajGoscia ?? ''}`, () => <PowitanieGoscia panstwo={wizyta.panstwo} kraj={krajGoscia ?? ''} />) : undefined;
+      case 'protest': { const x = v.protesty[0]; return pokaz(x ? `Protest: ${x.kto}` : 'Protest', () => <><Zatrzymany rodzaj="protest" />{x && <p className="drobne">{x.powod}</p>}<p className="przyciski lewo"><button type="button" onClick={() => otworz('organizacje')}>Kto protestuje i czego chce</button><button type="button" onClick={() => otworz('parlament', 'obrady')}>Ustawy w toku</button></p></>); }
+      case 'wywiad': return pokaz(c.nazwa, () => <><p>„Trzy, dwa…” Czerwona lampka zapala się nad obiektywem.</p>{v.wiadomosci.length > 0 && <><h3>O to dziś zapytają</h3><ul className="punkty">{v.wiadomosci.slice(0, 3).map((x, i) => <li key={i}>{x.tekst}</li>)}</ul></>}<Karty id={['wywiad', 'spot']} /></>);
+      case 'debata': return pokaz('Debaty', () => <Debaty />);
+      case 'rezyserka': return otworz('media', 'serwisy');
+      case 'garderoba': return pokaz(c.nazwa, () => <><p>Puder, światło, trzy głębokie oddechy. Tu można jeszcze poćwiczyć.</p><Karty id={['szkolenie_mediow', 'szkolenie']} /></>);
       case 'biblioteka': return pokaz(c.nazwa, (q) => <Biblioteka p={q} otworz={otworz} />);
       case 'audiencja': return pokaz(`Audiencja: ${v.panstwo.glowa.nazwa}`, () => <Audiencja />);
       case 'kancelariaGlowy': return otworz('rzad', 'dyplomacja');
@@ -282,7 +339,7 @@ export function Swiat({ start, zamknij, ekrany }: { /** Nowy obiekt przy każdym
       case 'drzwi': return zaDrzwi();
       case 'komisje': return pokaz('Sale komisji', () => <ul className="wybor-miejsc">{komisje.map((k) => <li key={k.id}><button type="button" onClick={() => przejdz(`komisja/${k.id}`)}><b>{k.nazwa}</b><small>{p.izby[0]!.komisje.includes(k) ? 'Sejm' : 'Senat'}{k.partia ? `, przewodniczy ${partia(k.partia)?.skrot}` : ''}</small></button></li>)}</ul>);
       case 'auto': case 'wyjazd': {
-        const inne = ([['prezydent', 'Pałac Prezydencki', v.panstwo.glowa.nazwa, 'Jedziemy Krakowskim Przedmieściem…'], ['kancelaria', 'Kancelaria premiera', `${v.panstwo.szef?.nazwa ?? 'bez szefa rządu'}, posiedzenia rządu i ministerstwa`, 'Jedziemy Alejami Ujazdowskimi…'], ['centrala', 'Centrala partii', 'sztab, zarząd i biuro prasowe', 'Wracamy do swoich…'], ['europarlament', 'Parlament Europejski', 'nasza delegacja, Komisja i szczyty', 'Lecimy do Strasburga…']] as const).filter(([x]) => x !== rodzaj);
+        const inne = ([['prezydent', 'Pałac Prezydencki', v.panstwo.glowa.nazwa, 'Jedziemy Krakowskim Przedmieściem…'], ['kancelaria', 'Kancelaria premiera', `${v.panstwo.szef?.nazwa ?? 'bez szefa rządu'}, posiedzenia rządu i ministerstwa`, 'Jedziemy Alejami Ujazdowskimi…'], ['centrala', 'Centrala partii', 'sztab, zarząd i biuro prasowe', 'Wracamy do swoich…'], ['studio', 'Studio telewizyjne', 'wywiady, debaty i reżyserka', 'Jedziemy do telewizji…'], ['europarlament', 'Parlament Europejski', 'nasza delegacja, Komisja i szczyty', 'Lecimy do Strasburga…']] as const).filter(([x]) => x !== rodzaj);
         const sejmiki = (): void => pokaz('Do którego województwa?', () => <WyborSejmiku jedz={(x, n) => przejdz(`sejmik/${x}`, null, `Jedziemy: ${n}…`)} />);
         const ambasady = (): void => pokaz('Do której ambasady?', () => <WyborAmbasady jedz={(x, n) => przejdz(`ambasada/${x}`, null, `Lecimy: ${n}…`)} />);
         return pokaz(co === 'auto' ? 'Dokąd jedziemy?' : 'Wychodzisz. Dokąd dalej?', () => <ul className="wybor-miejsc">{co === 'wyjazd' && <li><button type="button" onClick={() => przejdz('plac', { x: 3, z: 15.6, kat: PI }, 'Wracamy na Wiejską…')}><b>Plac przed Sejmem</b><small>Sejm i Senat</small></button></li>}
@@ -297,14 +354,14 @@ export function Swiat({ start, zamknij, ekrany }: { /** Nowy obiekt przy każdym
       case 'relacja': return pokaz(c.nazwa, () => <Relacja />);
       case 'bufet': return pokaz(c.nazwa, (q) => <Bufet p={q} otworz={otworz} />);
       case 'premier': return otworz('rzad', 'koalicja');
-      case 'rada': return pokaz('Posiedzenie rządu', (q) => <PosiedzenieRzadu p={q} otworz={otworz} />);
+      case 'rada': return pokaz('Posiedzenie rządu', (q) => <><Zatrzymany rodzaj="rada" /><PosiedzenieRzadu p={q} otworz={otworz} /></>);
       case 'ministerstwo': return przejdz(`min/${id}`);
       case 'podpisy': return pokaz(c.nazwa, (q) => <PodpisaneUstawy p={q} otworz={otworz} />);
       case 'delegacja': return otworz('unia', 'delegacja');
       case 'aktyUE': case 'rozmowyUE': return otworz('unia', 'akty');
       case 'grupyUE': return otworz('unia', 'parlament');
       case 'komisjaUE': return otworz('unia', 'przeglad');
-      case 'szczyt': return otworz('unia', 'panstwa');
+      case 'szczyt': return v.sprawy.some(toSzczyt) ? pokaz('Szczyt Rady Europejskiej', () => <RozmowaSprawa pasuje={toSzczyt} koniec={<><p>Tłumacze zdejmują słuchawki, a przywódcy zbierają teczki. Obrady zakończone.</p><p className="przyciski lewo"><button type="button" onClick={() => otworz('unia', 'panstwa')}>Stosunki z państwami</button></p></>} />) : otworz('unia', 'panstwa');
       case 'szczyty': return przejdz('radaue');
       case 'sejmik': case 'marszalekWoj': return pokaz(c.nazwa, () => <Sejmik id={ktory!} czesc={co === 'sejmik' ? 'rada' : 'urzad'} otworz={otworz} />);
       case 'budowy': return otworz('samorzad', 'budowy');
@@ -322,7 +379,7 @@ export function Swiat({ start, zamknij, ekrany }: { /** Nowy obiekt przy każdym
       }
     }
   };
-  const dzialaj = (): void => { if (bliski) { zagraj('papier'); cel1(bliski); } };
+  const dzialaj = (): void => { if (bliski && aktywny(bliski)) { zagraj('papier'); cel1(bliski); } };
   const skok = (c: Cel): void => {
     if (!miejsce || !s) return;
     ustawPlan(false); ustawRuszyl(true);
@@ -366,12 +423,12 @@ export function Swiat({ start, zamknij, ekrany }: { /** Nowy obiekt przy każdym
     sterowanie={<div className="miejsca-kamery"><button type="button" onClick={wyjdz}>← Wróć do biura</button><button type="button" aria-pressed={plan} onClick={() => akcje.current.plan()}>Plan i miejsca <kbd>M</kbd></button></div>}>
     <h1 className="nazwa-strefy" key={strefa}>{nazwaStrefy}</h1>
     {!ruszyl && !panel && <p className="podpowiedz-ruchu"><span className="mysz"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> chodzenie, <kbd>Shift</kbd> szybciej, przeciągnij obraz, żeby się rozejrzeć</span><span className="palce">Drążek: chodzenie. Przeciągnij obraz, żeby się rozejrzeć.</span></p>}
-    {bliski && !panel && !plan && !podroz && <button type="button" className="glowny akcja-swiata" onClick={dzialaj}><small>{bliski.nazwa}</small>{bliski.akcja} <kbd>E</kbd></button>}
+    {bliski && aktywny(bliski) && !panel && !plan && !podroz && <button type="button" className="glowny akcja-swiata" onClick={dzialaj}><small>{bliski.nazwa}</small>{bliski.akcja} <kbd>E</kbd></button>}
     {w && !panel && <div className="wybrana-osoba" style={{ borderColor: w.kolor }}><button type="button" className="cichy" aria-label="Zamknij" onClick={() => ustawWybrana(null)}>✕</button><b>{w.nazwa || w.rola}</b><span>{partia(w.partia) && <><Kropka kolor={w.kolor} />{partia(w.partia)!.skrot}</>}{w.nazwa && w.rola && `, ${w.rola}`}</span>{zdanie(w) && <em>{zdanie(w)}</em>}
       <div className="wiersz">{partia(w.partia) && <button type="button" onClick={() => osoba(w.id)}>Życiorys</button>}{rodzaj === 'stolowka' && w.partia !== 'gosc' && <button type="button" onClick={() => pokaz('Rozmowa przy obiedzie', () => <PrzyStole ludzie={[w]} />)}>Zagadaj</button>}{kluby.some((k) => k.id === w.partia) && <button type="button" style={{ background: w.kolor, color: naKolorze(w.kolor) }} onClick={() => pokaz(partia(w.partia)!.nazwa, (q) => <Klub p={q} id={w.partia} otworz={otworz} />)}>Porozmawiaj o głosowaniach</button>}</div></div>}
     {plan && miejsce && <section className="plan-swiata" aria-label="Plan i lista miejsc"><header><h2>{nazwaStrefy}</h2><button type="button" className="cichy" aria-label="Zamknij plan" onClick={() => ustawPlan(false)}>✕</button></header>
       {miejsce.napisy.length > 0 && <Plan m={miejsce} idzDo={skok} strzalka={(e) => { strzalka.current = e; if (e && gdzie?.punkt) e.setAttribute('transform', `translate(${gdzie.punkt.x} ${gdzie.punkt.z}) rotate(${180 - (gdzie.punkt.kat * 180) / PI})`); }} />}
-      <p className="drobne">Wybierz miejsce, a staniesz przy nim od razu.</p><div className="lista-miejsc">{miejsce.cele.map((c) => <button key={c.nazwa} type="button" onClick={() => skok(c)}>{c.nazwa}</button>)}</div></section>}
+      <p className="drobne">Wybierz miejsce, a staniesz przy nim od razu.</p><div className="lista-miejsc">{miejsce.cele.filter(aktywny).map((c) => <button key={c.nazwa} type="button" onClick={() => skok(c)}>{c.nazwa}</button>)}</div></section>}
     {!panel && !plan && <Drazek s={s} rusza={() => ustawRuszyl(true)} />}
     {podroz && <div className="podroz" role="status">{podroz}</div>}
   </Okno3D>

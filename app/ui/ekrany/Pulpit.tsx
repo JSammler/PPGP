@@ -9,6 +9,7 @@ import { BanerEpoki } from './Historie.tsx';
 import { Odznaka, Scena } from '../Sceny.tsx';
 import { PasekKryzysu } from './Kryzys.tsx';
 import { KtoRzadzi, NaPosiedzeniu } from '../panstwo.tsx';
+import { KtosCzeka } from './Rozmowy.tsx';
 import { DziennikDecyzji, Fale, Gabinet, Kafle } from './Biuro.tsx';
 import { OdOstatniejTury, WToku } from './Ruch.tsx';
 import { CelKwartalu } from './Grafik.tsx';
@@ -103,13 +104,13 @@ function WUnii() {
 }
 /** Najbliższa debata i wynik ostatniej. */
 function DebataNaPulpicie() {
-  const { v, rob, zajete, idz } = uzyjGry();
+  const { v, rob, zajete, idz, doSejmu } = uzyjGry();
   const przyszla = [...v.debaty].reverse().find((d) => !d.odbyta && d.uczestnicy.length);
   const ostatnia = v.debaty.find((d) => d.odbyta);
   const ja = przyszla?.uczestnicy.find((u) => u.partia === v.gracz && !u.nieobecny);
   if (!przyszla && !(ostatnia && v.faza === 'kampania')) return null;
   return <Karta tytul="Debaty" dodatek={<button type="button" className="lacze" onClick={() => idz('media')}>Wszystkie</button>}>
-    {przyszla && <><p><b>{przyszla.nazwa}</b>, {dataDluga(przyszla.data)}.{ja ? ` Występuje ${ja.nazwa}.` : ''}</p>{ja && <p className="wiersz"><button type="button" disabled={zajete || ja.przygotowanie! >= 3} onClick={() => void rob('probaDebaty')}>Próba przed debatą</button><span className="drobne">Przygotowanie {ja.przygotowanie} z 3. Próba zajmuje dzień lidera.</span></p>}</>}
+    {przyszla && <><p><b>{przyszla.nazwa}</b>, {dataDluga(przyszla.data)}.{ja ? ` Występuje ${ja.nazwa}.` : ''}</p>{ja && <p className="wiersz"><button type="button" disabled={zajete || ja.przygotowanie! >= 3} onClick={() => void rob('probaDebaty')}>Próba przed debatą</button><span className="drobne">Przygotowanie {ja.przygotowanie} z 3. Próba zajmuje dzień lidera.</span></p>}<p className="wiersz"><button type="button" onClick={() => doSejmu('studio')}>Zobacz studio</button></p></>}
     {ostatnia && <ol className="noty">{ostatnia.uczestnicy.filter((u) => u.nota !== null).slice(0, 5).map((u) => <li key={u.partia}><Kropka kolor={partiaKolor(v, u.partia)} />{u.nazwa} <b>{u.nota!.toFixed(1).replace('.', ',')}</b></li>)}</ol>}
   </Karta>;
 }
@@ -130,8 +131,8 @@ function DoSejmu() {
 export function Pulpit() {
   const { v, idz, wynik } = uzyjGry();
   const partie = [...v.partie].filter((p) => !p.zbiorcza && p.wycofana === null).sort((a, b) => b.sondaz - a.sondaz);
-  const spokojnie = !v.wydarzenia.length && !v.sprawy.length && !v.oferty.length;
-  return <><h1 className="ukryte">Biuro</h1><div id="decyzje"><Skrzynka />{spokojnie && !wynik && <DoSejmu />}<DoAmbasady /></div><Gabinet /><Kafle /><BanerEpoki /><Nowosci /><WToku /><Fale /><div className="pulpit">
+  const spokojnie = !v.zaczepka && !v.wydarzenia.length && !v.sprawy.length && !v.oferty.length;
+  return <><h1 className="ukryte">Biuro</h1><div id="decyzje"><Skrzynka />{spokojnie && !wynik && <DoSejmu />}<KtosCzeka /><DoAmbasady /></div><Gabinet /><Kafle /><BanerEpoki /><Nowosci /><WToku /><Fale /><div className="pulpit">
     <div className="kolumna">
       <BanerWyborow />
       <NaPosiedzeniu />

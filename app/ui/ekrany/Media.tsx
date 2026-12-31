@@ -5,7 +5,7 @@ import { dataDluga, dataKrotka, dziesiate, liczba, zeZnakiem } from '../format.t
 
 const TON = { 1: ['▲', 'przychylnie'], 0: ['●', 'neutralnie'], [-1]: ['▼', 'krytycznie'] } as const;
 const TAKTYKA = { rzeczowa: 'fakty i liczby', ofensywna: 'atak', spokojna: 'spokój' };
-function Debaty() {
+export function Debaty() {
   const { v, rob, zajete, osoba } = uzyjGry();
   const partia = uzyjPartii();
   if (!v.debaty.length) return <p>Debaty odbywają się w kampanii: jedna w prywatnej telewizji dla czołówki sondaży, jedna w telewizji publicznej dla komitetów z listami w całym kraju i na koniec starcie dwóch najsilniejszych partii.</p>;

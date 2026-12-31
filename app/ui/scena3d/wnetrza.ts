@@ -442,7 +442,8 @@ function palac(): Wnetrze {
 const POKOJE: Record<Pokoj, (ile: number) => Wnetrze> = { sejm, senat, komisja, palac };
 const gotowe = new Map<string, Wnetrze>();
 /** Oddaje karcie graficznej siatki i tekstury. */
-export const zwolnij = (g: Group): void => g.traverse((o) => { if (o instanceof Mesh) { (o.geometry as BufferGeometry).dispose(); const m = o.material as MeshLambertMaterial; m.map?.dispose(); m.dispose(); } });
+/** Światło trzyma na karcie graficznej mapę cieni, więc też trzeba je oddać. */
+export const zwolnij = (g: Group): void => g.traverse((o) => { if (o instanceof DirectionalLight) o.dispose(); if (o instanceof Mesh) { (o.geometry as BufferGeometry).dispose(); const m = o.material as MeshLambertMaterial; m.map?.dispose(); m.dispose(); } });
 /** Wnętrze powstaje raz i czeka w pamięci; zależy tylko od liczby miejsc. */
 export function wnetrze(p: Pokoj, ile: number): Wnetrze {
   const klucz = `${p}/${ile}`;

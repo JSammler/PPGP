@@ -57,7 +57,7 @@ export function Dziennikarze({ otworz }: { otworz: Otworz }) {
     <p className="przyciski lewo"><button type="button" onClick={() => otworz('dzialania')}>Umów wywiad</button><button type="button" onClick={() => otworz('media')}>Biuro prasowe</button></p></>;
 }
 /** Karty tych samych działań, które są w zwykłym menu. */
-const Karty = ({ id }: { id: readonly string[] }) => { const { v } = uzyjGry(); return <div className="karty-akcji">{id.flatMap((x) => v.akcje.filter((a) => a.id === x)).map((a) => <KartaAkcji key={a.id} a={a} />)}</div>; };
+export const Karty = ({ id }: { id: readonly string[] }) => { const { v } = uzyjGry(); return <div className="karty-akcji">{id.flatMap((x) => v.akcje.filter((a) => a.id === x)).map((a) => <KartaAkcji key={a.id} a={a} />)}</div>; };
 export function Konferencja() {
   const { v } = uzyjGry();
   return <><p>Trzynaście mikrofonów, trzy kamery i hol za plecami. Czekają, o czym będziesz mówić.</p>

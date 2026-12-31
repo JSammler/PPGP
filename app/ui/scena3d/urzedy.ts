@@ -2,8 +2,8 @@
 import { BoxGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, IcosahedronGeometry, SphereGeometry, type Material } from 'three';
 import { Dom, kolorResortu, type Strefa } from './budynki.ts';
 import type { Miejsce } from './ludzie.ts';
-import { stoi, zyrandol } from './miejsca.ts';
-import { drewno, dywanRomby, flagaPozioma, kamien, litery, marmurZylkowany, mozaika, sztukateria, wykladzina, zaluzje, zlotaKrata } from './tekstury.ts';
+import { powitanie, stoi, zyrandol, type GoscZagraniczny } from './miejsca.ts';
+import { drewno, dywanRomby, flagaPozioma, kamien, litery, marmurZylkowany, mozaika, sztukateria, telebim, wykladzina, zaluzje, zlotaKrata, type Telebim } from './tekstury.ts';
 import { amfiteatr, flagi, jasny, mat, obraz, pierscien, polysk } from './wnetrza.ts';
 
 const PI = Math.PI;
@@ -23,7 +23,9 @@ function bukiet(b: Dom, x: number, y: number, z: number, barwy: readonly Materia
 // ---------- Pałac Prezydencki ----------
 
 /** Według zdjęć: sień z arkadami i schodami, sala z zielonymi kolumnami, a za nią gabinet z wielkim obrazem i lustrem. Kancelaria obok jest wymyślona. */
-export function palacPrezydencki(tytul: string): Strefa {
+/** Dwa ekrany w sali i to, co na nich widać. */
+const ekrany = (t: readonly Telebim[]): Material[] => [0, 1].map((i) => { const x = t[i % Math.max(1, t.length)]; return x ? jasny(0xffffff, telebim(x)) : jasny(0x23406a); });
+export function palacPrezydencki(tytul: string, gosc: GoscZagraniczny | null = null): Strefa {
   const b = new Dom();
   bialeDrzwi(b);
   const [DOL, H, KOL] = [1.8, 7.2, 4.9];
@@ -32,12 +34,14 @@ export function palacPrezydencki(tytul: string): Strefa {
   // Sień na dole
   b.poziom = -DOL;
   b.podloga(sien, -7, 8, 7, 15).sufit(-7, 8, 7, 15, 4.4).podloga(sien, -5.4, 5.4, -2.6, 8);
-  b.sciana('x', 8, -7, 7, 4.4, krem, [{ gdzie: -4, szer: 2.6, wys: 1.9, rama: krem }, { gdzie: 0, szer: 2.6, wys: 1.9, rama: krem }], null).sciana('x', 15, -7, 7, 4.4, krem, [{ gdzie: 0, szer: 2.4, wys: 3, zamkniete: true }], null).sciana('z', -7, 8, 15, 4.4, krem, [], null).sciana('z', 7, 8, 15, 4.4, krem, [], null);
+  b.sciana('x', 8, -7, 7, 4.4, krem, [-4, 0, 4].map((x) => ({ gdzie: x, szer: 2.6, wys: 1.9, rama: krem })), null).sciana('x', 15, -7, 7, 4.4, krem, [{ gdzie: 0, szer: 2.4, wys: 3, zamkniete: true }], null).sciana('z', -7, 8, 15, 4.4, krem, [], null).sciana('z', 7, 8, 15, 4.4, krem, [], null);
   // Nad arkadami znika nadproże: zostaje półkole
-  for (const x of [-4, 0]) b.arkada(krem, x, 1.9, 8.02, 2.6, 0, 0.3);
+  for (const x of [-4, 0, 4]) b.arkada(krem, x, 1.9, 8.02, 2.6, 0, 0.3);
   for (const x of [-6.2, -2, 2, 6.2]) kinkiet(b, x, 2.5, 8.16, 0);
   b.blok(czarny, -4, 0, 6.8, 2.8, 0.32, 2.4).zderz(-4, 7, 2.8, 2.4).sciana('x', 5.4, -5.4, -2.6, 4.4, b.bialy, [], null).sciana('z', -5.4, 5.4, 8, 4.4, b.bialy, [], null).sciana('z', -2.6, 5.4, 8, 4.4, b.bialy, [], null).sufit(-5.4, 5.4, -2.6, 8, 4.4); bukiet(b, -4, 1.25, 6.2, [b.zielen, mat({ color: 0xe8b7a0 }), b.bialy], 0.34); b.walec(b.bialy, -4, 0.32, 6.2, 0.2, 0.95, 0.24, 18);
   // Stół z księgą i krzesło, jak na zdjęciu
+  // Prawy łuk: garderoba dla gości, wieszak i pejzaż
+  b.podloga(sien, 2.6, 5.4, 5.4, 8).sciana('x', 5.4, 2.6, 5.4, 4.4, b.bialy, [], null).sciana('z', 5.4, 5.4, 8, 4.4, b.bialy, [], null).sciana('z', 2.6, 5.4, 8, 4.4, b.bialy, [], null).sufit(2.6, 5.4, 5.4, 8, 4.4).obrazek(2, 4, 1.35, 5.56, 0, 1.5).kwiat(3.1, 6, 1.1);
   b.mebel(b.czarny, 5, 0, 8.75, 2.1, 0.78, 0.7).blok(b.papier, 5, 0.78, 8.75, 0.5, 0.04, 0.34).blok(b.czarny, 3.2, 0.42, 8.6, 0.6, 0.08, 0.55).blok(b.czarny, 3.2, 0.42, 8.33, 0.6, 0.85, 0.07).zderz(3.2, 8.6, 0.6, 0.6); for (const s of [-1, 1]) for (const q of [-1, 1]) b.walec(b.czarny, 3.2 + s * 0.26, 0, 8.6 + q * 0.23, 0.025, 0.42, 0.025, 6);
   b.kwiat(-6.4, 14.3, 1.7).kwiat(6.4, 14.3, 1.7).obrazek(1, -6.86, 2.2, 11.5, PI / 2, 2).obrazek(0, 6.86, 2.2, 11.5, -PI / 2, 2);
   for (const x of [-3.6, 3.6]) b.blok(b.lampa, x, 4.36, 11.6, 1.6, 0.05, 1.6);
@@ -87,6 +91,7 @@ export function palacPrezydencki(tytul: string): Strefa {
   const biurka = [b.biurko(-7.6, -18, 1, 2), b.biurko(-2.8, -18, 1, 2)];
   const narada = b.stol(-7.2, -13.2, 3, 1.1, 'x', 5);
   b.regalNa(-5.2, GZ + 0.34, 0, 2).kwiat(-9.6, -11.8, 1.7).kwiat(-0.7, -19.3, 1.6).obrazek(1, -10.06, 2.4, -15.6, PI / 2, 1.8); zyrandol(b, -5, -15.6, HG, 1.05, 0.6);
+  if (gosc) powitanie(b, gosc, 0, -5.6, 0, { x: 0, z: -4, kat: PI });
   b.miejsca['glowa'] = [za]; b.miejsca['kancelaria'] = [...biurka.map((x) => x.za), ...narada]; b.miejsca['goscieStolu'] = [przyStole[1]!];
   const dol = (x: number, z: number, kat: number): Miejsce => ({ x, y: -DOL, z, kat, siedzi: false });
   b.miejsca['straz'] = [dol(-2, 14.3, PI), dol(2, 14.3, PI), stoi(5.1, -6, 0)];
@@ -109,7 +114,7 @@ const dywanObramowanie = (): ReturnType<typeof wykladzina> => wykladzina('#7c7a4
 
 export interface Resorcik { id: string; nazwa: string }
 /** Według zdjęć: marmurowy hol z rzędem flag, krata ze złotymi gałązkami i sala Rady Ministrów ze stołem w podkowę. Korytarz ministerstw i gabinet premiera są wymyślone. */
-export function kancelaria(resorty: readonly Resorcik[]): Strefa {
+export function kancelaria(resorty: readonly Resorcik[], gosc: GoscZagraniczny | null = null): Strefa {
   const b = new Dom();
   b.stolarka = polysk({ map: drewno('#3a231a', 5) }); b.plycina = polysk({ map: drewno('#4f3226', 9) });
   const [H, Z, KOR] = [4.4, 10, -4.6];
@@ -164,6 +169,7 @@ export function kancelaria(resorty: readonly Resorcik[]): Strefa {
   for (let i = 0; i < 9; i++) { const x = -17.6 + i * 4.65; b.blok(b.lampa, x, 3.55, KOR / 2, 1.4, 0.05, 0.4); if (Math.abs(Math.abs(x) - 6.6) > 1.6) b.obrazek(i, x, 2, -0.14, PI, 1.2); }
   b.miejsca['straz'] = [stoi(2.4, 8.9, PI)]; b.miejsca['kuluary'] = [stoi(-3.6, 4.6, 1.3), stoi(-2.9, 5, 1.3 + PI), stoi(12.6, -0.6, PI), stoi(-14, -0.6, PI)];
   for (const m of [...b.miejsca['straz'], ...b.miejsca['kuluary']]) b.zderz(m.x, m.z, 0.3, 0.3);
+  if (gosc) powitanie(b, gosc, 3.5, 1.9, 0, { x: 3.5, z: 3.5, kat: PI });
   b.cel('rada', 'Sala Rady Ministrów', 'Posiedzenie rządu', 13.4, 5, { x: 11.6, z: 5, kat: PI / 2 }, 2.4)
     .cel('premier', 'Gabinet premiera', 'Sprawy rządu', -14, 4, { x: -14, z: 5.6, kat: PI }, 2.5)
     .cel('wyjazd', 'Wyjście z kancelarii', 'Wróć na plac albo jedź dalej', 0, Z, { x: 0, z: Z - 1.4, kat: PI }, 1.8);
@@ -183,8 +189,9 @@ function flagiPanstw(b: Dom, barwy: Map<number, Material>, l: readonly (readonly
   });
 }
 /** Według zdjęcia sali w Strasburgu: błękitne ławy w półkolu, biała podświetlona ściana, wielka flaga i galeria dookoła. */
-export function europarlament(ile = 330): Strefa {
+export function europarlament(ile = 330, tresc: readonly Telebim[] = []): Strefa {
   const b = new Dom();
+  const naEkranie = ekrany(tresc);
   const m = { podloga: mat({ map: wykladzina('#b39a70') }), pulpit: polysk({ color: 0x1b4596, specular: 0x5577aa }), blat: polysk({ color: 0x8fa9dd, specular: 0x99aacc }), papier: mat({ color: 0xf6f4ee }) };
   const { miejsca, promien, wys, wolno, y } = amfiteatr(b, ile, { r0: 5.4, krok: 1.02, stopien: 0.17, naOsobe: 0.68, kat: [0.05, PI - 0.05], przejscia: 5, szerPrzejscia: 1.15, minRzedow: 8, maxRzedow: 14 }, m);
   const [R, Z0, H] = [promien + 1.5, -7.4, 8.6];
@@ -205,7 +212,7 @@ export function europarlament(ile = 330): Strefa {
   b.naScianie(obraz(flagaPozioma()), 0, 5.1, Z0 + 0.14, 4.6, 3.07, 0);
   const barwy = new Map<number, Material>();
   flagiPanstw(b, barwy, Array.from({ length: 14 }, (_, i) => [-6.1 - (i % 7) * 0.42, 0, Z0 + 0.55 + Math.floor(i / 7) * 0.4] as const)); flagiPanstw(b, barwy, Array.from({ length: 13 }, (_, i) => [6.1 + (i % 7) * 0.42, 0, Z0 + 0.55 + Math.floor(i / 7) * 0.4] as const), 2.6, 14);
-  for (const s of [-1, 1]) b.zderz(s * 7.4, Z0 + 0.8, 3.6, 1).blok(b.czarny, s * (R - 4.4), 3.4, Z0 + 0.18, 2.8, 1.6, 0.08).naScianie(jasny(0x23406a), s * (R - 4.4), 4.2, Z0 + 0.24, 2.6, 1.45, 0);
+  for (const s of [-1, 1]) b.zderz(s * 7.4, Z0 + 0.8, 3.6, 1).blok(b.czarny, s * (R - 4.4), 3.4, Z0 + 0.18, 2.8, 1.6, 0.08).naScianie(naEkranie[s < 0 ? 0 : 1]!, s * (R - 4.4), 4.2, Z0 + 0.24, 2.6, 1.45, 0);
   // Mównica oraz ławy Komisji i Rady po bokach
   b.dodaj(m.pulpit, new BoxGeometry(0.7, 1.1, 0.4).translate(0, 0.55, -1.7)).blok(m.blat, 0, 1.1, -1.72, 0.8, 0.05, 0.5).zderz(0, -1.7, 0.8, 0.5); for (const x of [-0.14, 0.14]) b.pret(b.czarny, [x, 1.14, -1.7], [x, 1.42, -1.84], 0.009, 5);
   const lawy: Miejsce[] = [];
@@ -223,8 +230,9 @@ export function europarlament(ile = 330): Strefa {
   return b.skoncz({ wejscie: { x: -R + 1.4, z: -0.9, kat: PI / 2 + 0.28 }, gdzie: (x, z) => Math.abs(x) < R && z > Z0 && wolno(x, z), y, trasy: [[[-4.6, 0.6], [4.4, 0.6]]], zasieg: 22, sila: 0.5, niebo: 2.3, ziemia: 0xb8b4aa });
 }
 /** Według zdjęcia sali szczytów: okrągły stół, dywan i sufit z kolorowych pól. `osob`: ile państw siada przy stole. */
-export function salaSzczytow(osob: number): Strefa {
+export function salaSzczytow(osob: number, tresc: readonly Telebim[] = []): Strefa {
   const b = new Dom();
+  const naEkranie = ekrany(tresc);
   const [R, H] = [11, 5.4];
   const [dywan, sufit, sciana, szyby, blat, deska, kwiaty] = [mat({ map: mozaika(false) }), mat({ map: mozaika(true), emissive: 0x3c3c3c }), mat({ color: 0xb9b6b0 }), polysk({ color: 0x2a2f36, specular: 0x8899aa }), polysk({ map: drewno('#d9b98a', 31) }), polysk({ map: drewno('#c79f6b', 33) }), [mat({ color: 0xd62f3a }), mat({ color: 0xe8604a }), b.zielen]];
   b.dodaj(dywan, new CircleGeometry(R + 0.2, 64).rotateX(-PI / 2)).dodaj(sufit, new CircleGeometry(R + 0.2, 64).rotateX(PI / 2).translate(0, H, 0)).dodaj(jasny(0xfdfdf8), pierscien(4.2, 4.7, H - 0.12, H - 0.06, 0, 2 * PI, 64)).dodaj(b.bialy, pierscien(4.7, 4.9, H - 0.3, H - 0.04, 0, 2 * PI, 64));
@@ -241,7 +249,7 @@ export function salaSzczytow(osob: number): Strefa {
     l.push(m); b.siedzenia.czarne.push(m);
     b.dodaj(b.papier, new BoxGeometry(0.24, 0.012, 0.3).rotateY(a).translate(sx * 3.86, 0.768, sz * 3.86)).dodaj(b.bialy, new BoxGeometry(0.34, 0.12, 0.03).rotateY(a).translate(sx * 3.5, 0.82, sz * 3.5)).pret(b.czarny, [sx * 3.6 + sz * 0.22, 0.76, sz * 3.6 - sx * 0.22], [sx * 3.85 + sz * 0.22, 1.05, sz * 3.85 - sx * 0.22], 0.008, 4);
   }
-  for (const s of [-1, 1]) { const a = s * 0.62 + PI; b.dodaj(b.czarny, new BoxGeometry(2, 1.2, 0.08).rotateY(a + PI).translate(Math.sin(a) * (R - 0.3), 1.75, Math.cos(a) * (R - 0.3))).dodaj(jasny(0x2c5a9a), new BoxGeometry(1.86, 1.06, 0.1).rotateY(a + PI).translate(Math.sin(a) * (R - 0.32), 1.75, Math.cos(a) * (R - 0.32))); }
+  for (const s of [-1, 1]) { const a = s * 0.62 + PI; b.dodaj(b.czarny, new BoxGeometry(2, 1.2, 0.08).rotateY(a + PI).translate(Math.sin(a) * (R - 0.3), 1.75, Math.cos(a) * (R - 0.3))).naScianie(naEkranie[s < 0 ? 0 : 1]!, Math.sin(a) * (R - 0.36), 1.75, Math.cos(a) * (R - 0.36), 1.86, 1.06, a + PI); }
   const barwy = new Map<number, Material>(); flagiPanstw(b, barwy, Array.from({ length: 14 }, (_, i) => [(i - 6.5) * 0.42, 0, -Math.sqrt((R - 0.5) ** 2 - ((i - 6.5) * 0.42) ** 2)] as const), 2.4);
   // Stolik Komisji i stanowisko do rozmów w cztery oczy
   b.mebel(deska, -8.6, 0, 1.6, 0.8, 0.75, 2.2).tabliczka('KOMISJA', '#16408f', -8.18, 0.45, 1.6, PI / 2, 1.1); const kom = [1, 2.2].map((z) => b.siedzenie('czarne', -9.4, z, PI / 2));

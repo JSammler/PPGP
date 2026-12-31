@@ -7,6 +7,7 @@ import { widokRywali } from './rywale.ts';
 import { widokNastepcy } from './nastepca.ts';
 import { widokStrategii } from './strategia.ts';
 import { widokStudia } from './slowa.ts';
+import { widokPoWyborach, widokProtestow, widokZaczepki } from './zaczepki.ts';
 import { widokWstrzasow } from './wstrzasy.ts';
 import { widokGrafiku } from './grafik.ts';
 import { doGlosowaniaUE, wzorAktu } from './unia.ts';
@@ -176,7 +177,7 @@ export function widok(w: Swiat, s: StanGry) {
     /** Wybory, które już są w kalendarzu, najbliższe pierwsze. */
     najblizsze: [{ rodzaj: 'parlament' as const, data: s.wybory.wynik ? null : s.wybory.data }, ...(['glowa', 'samorzad', 'unia'] as const).map((rodzaj) => ({ rodzaj, data: dataKampanii(s, rodzaj) }))].flatMap((x) => (x.data && x.data > s.data ? [{ rodzaj: x.rodzaj, data: x.data, nazwa: NAZWY_WYBOROW[x.rodzaj], dni: dniMiedzy(s.data, x.data), druga: x.rodzaj === 'glowa' ? !!s.glowa.wybory?.druga : x.rodzaj === 'samorzad' && !s.samorzad.data }] : [])).sort((a, b) => a.dni - b.dni),
     rozped: widokRozpedu(w, s), przeplywy: widokPrzeplywow(w, s), wiadomosci: s.wiadomosci, redakcje: widokMediow(w, s), wstrzasy: widokWstrzasow(w, s), grafik: widokGrafiku(w, s), archiwumPartii: widokArchiwum(s), slady: s.slady.slice(-25).reverse(),
-    fabuly: widokFabul(w, s), epoki: widokEpok(w, s), rywale: widokRywali(w, s), nastepca: widokNastepcy(s), strategia: widokStrategii(w, s), studio: widokStudia(w, s), tempo: tempoGry(s), zalatwione: (s.zalatwione ?? []).slice().reverse(), prasa: (s.prasa ?? []).slice().reverse(), scenariusz: w.t.scenariusze.find((x) => x.id === s.scenariusz)?.nazwa ?? null,
+    fabuly: widokFabul(w, s), epoki: widokEpok(w, s), rywale: widokRywali(w, s), nastepca: widokNastepcy(s), strategia: widokStrategii(w, s), studio: widokStudia(w, s), zaczepka: widokZaczepki(w, s), protesty: widokProtestow(w, s), poWyborach: widokPoWyborach(s), tempo: tempoGry(s), zalatwione: (s.zalatwione ?? []).slice().reverse(), prasa: (s.prasa ?? []).slice().reverse(), scenariusz: w.t.scenariusze.find((x) => x.id === s.scenariusz)?.nazwa ?? null,
     punktyKomisji: Math.floor(s.parlament.wplywy ?? 2), samouczek: s.samouczek ?? null, mapaZywa: widokZywejMapy(s), noweOsiagniecia: (s.osiagniecia ?? []).filter((o) => o.data && o.data >= dodajDni(s.data, -21)).map((o) => ({ id: o.id, nazwa: znajdz(t.osiagniecia, o.id, 'osiągnięcie').nazwa, opis: znajdz(t.osiagniecia, o.id, 'osiągnięcie').opis, obraz: znajdz(t.osiagniecia, o.id, 'osiągnięcie').obraz, data: o.data })),
     rok: (() => { const r2 = s.roczniki?.findLast((y) => y.zamkniety); return r2 && dniMiedzy(r2.do.data, s.data) < 45 ? r2.rok : null; })(),
     media: s.media, kronika: s.kronika.slice(-450),

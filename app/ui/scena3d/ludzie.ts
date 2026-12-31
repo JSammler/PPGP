@@ -60,7 +60,9 @@ export class Tlum {
   private readonly numery: Map<string, number>;
   /** Skąd patrzymy. Znaki głosów tuż przed oczami są mniejsze, żeby nie zasłaniały sali. */
   private oko: readonly [number, number] = [0, 99];
+  private readonly prosto: boolean;
   constructor(figury: readonly Figura[], prosto = false) {
+    this.prosto = prosto;
     this.figury = figury;
     this.numery = new Map(figury.map((f, i) => [f.id, i]));
     const w3 = (wzory[prosto ? 'proste' : 'pelne'] ??= bryly(prosto));
@@ -71,7 +73,7 @@ export class Tlum {
       const x = new InstancedMesh(w3[k], k === 'glowa' ? materialy.twarz : k === 'tulow' ? materialy.marynarka : /^(za|przeciw|wstrzymuje|kandydat)$/.test(k) ? materialy.swieci : materialy.zwykly, ile);
       x.instanceMatrix.setUsage(DynamicDrawUsage);
       x.frustumCulled = false;
-      x.visible = !prosto || !DROBIAZGI.test(k);
+      x.visible = false;
       x.castShadow = k === 'tulow' || k === 'glowa' || k === 'nogiStojace';
       for (let i = 0; i < ile; i++) x.setMatrixAt(i, ZERO);
       this.cz[k] = x;
@@ -96,7 +98,11 @@ export class Tlum {
   numer(id: string | null | undefined): number { return id ? this.numery.get(id) ?? -1 : -1; }
   gotowe(): void { for (const x of Object.values(this.cz)) { x.instanceMatrix.needsUpdate = true; if (x.instanceColor) x.instanceColor.needsUpdate = true; } }
   kolorZnaku(i: number, kolor: string): void { this.cz.kandydat.setColorAt(i, new Color(kolor)); }
-  private daj(k: Czesc, j: number, s: Stan, lok: Matrix4 | null): void { this.cz[k].setMatrixAt(j, lok && !s.ukryta ? m.multiplyMatrices(s.baza, lok) : ZERO); }
+  private daj(k: Czesc, j: number, s: Stan, lok: Matrix4 | null): void {
+    // Części, której nikt w tym tłumie nie używa, karta graficzna w ogóle nie liczy
+    if (lok && !s.ukryta && !(this.prosto && DROBIAZGI.test(k))) this.cz[k].visible = true;
+    this.cz[k].setMatrixAt(j, lok && !s.ukryta ? m.multiplyMatrices(s.baza, lok) : ZERO);
+  }
   /** Przelicza całą postać po zmianie miejsca albo widoczności. */
   ustaw(i: number): void {
     const [f, s] = [this.figury[i]!, this.stany[i]!];

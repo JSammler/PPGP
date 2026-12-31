@@ -1,6 +1,10 @@
 # Status
 
-**Wersja 3.2.0, 31.12.2026.** Zapisy z wersji 1.0-3.1 działają.
+**Wersja 3.3.0, 31.12.2026.** Zapisy z wersji 1.0-3.2 działają.
+
+Nowe w 3.3: ludzie sami podchodzą do lidera (`engine/src/gra/zaczepki.ts`, `app/ui/ekrany/Rozmowy.tsx`), goście z zagranicy czekają w kancelarii, Pałacu albo centrali z flagą swojego kraju, rundy szczytu rozgrywa się przy okrągłym stole, minister pyta o zdanie na posiedzeniu rządu. Przed Sejmem stają protesty, w grudniu jest choinka i śnieg, a centrala wygląda inaczej po klęsce i po sukcesie. Nowe miejsce: studio telewizyjne (`app/ui/scena3d/studio.ts`). Ekrany w Parlamencie Europejskim i na szczycie pokazują ostatnie głosowanie i temat rozmów. W sieni Pałacu jest trzeci łuk.
+
+Wydajność 3.3 (pomiar w programowym WebGL, bez karty graficznej): budowa miejsca 14-64 ms, 30-111 rysowań na klatkę, 22-342 tys. trójkątów, w sali plenarnej PE ok. 900 tys. Pamięć nie rośnie po trzech rundach przez 14 miejsc. Tura silnika 32-73 ms. Płynności na prawdziwej karcie graficznej jeszcze nie zmierzono.
 
 Nowe w 3.2: miejsca z listy gracza (`app/ui/scena3d/urzedy.ts`, panele w `app/ui/ekrany/Urzedy.tsx`). Według zdjęć: Pałac Prezydencki (sień, sala z zielonymi kolumnami, gabinet), kancelaria premiera (hol z flagami, sala Rady Ministrów) i Parlament Europejski z salą szczytów. Wymyślone: korytarz 19 ministerstw, gabinet premiera, urząd marszałkowski z sejmikiem (16 województw) i ambasada z flagami Polski i Unii przed wejściem. Zbliżająca się wizyta pokazuje na pulpicie kartę „Jedź do ambasady”, a w ambasadzie wybiera się program wizyty (`ulozProgram`).
 
