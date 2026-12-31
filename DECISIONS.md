@@ -185,3 +185,5 @@
 | 181 | 2026-12-31 | W pamięci jest jeden budynek naraz. Pokoje klubów i kół powstają z danych gry, a korytarz rośnie z ich liczbą | Skład izb zmienia się po wyborach i rozłamach, a telefon ma mało pamięci |
 | 182 | 2026-12-31 | Partia bez mandatów wchodzi na galerię, a na salę nie | Tak działa prawdziwy Sejm |
 | 183 | 2026-12-31 | Uproszczone postacie włączają się od razu na ekranach dotykowych, a na komputerze dopiero, gdy obraz się zacina. Przechodnie przystają po 25 sekundach bez ruchu gracza | Płynność i bateria |
+| 184 | 2026-12-31 | Hol i piętro mają układ ze zdjęć i opisu gracza: na dole po lewej Sala Kolumnowa, na podeście Senat, na górze w lewo media i korytarz klubów, w prawo sala Sejmu. Piętra nie leżą nad sobą, a Sala Kolumnowa i stołówka są osobnymi strefami | Kolizje liczą się na planie z góry, więc w jednym punkcie może być tylko jedna podłoga |
+| 185 | 2026-12-31 | Rozmowa w stołówce nie zajmuje dnia lidera, ale mieszczą się trzy na turę i jedna z tą samą osobą na 6 tygodni. Gra pokazuje te same powody, z których liczy wynik | Wybór rozmówcy i tematu ma być decyzją, a nie klikaniem |

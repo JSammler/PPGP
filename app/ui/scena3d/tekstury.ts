@@ -206,3 +206,50 @@ export const elewacja = (): CanvasTexture => tekstura(256, 256, (c, w, h) => {
   const g = c.createLinearGradient(0, 40, 0, 200); g.addColorStop(0, '#9fc0d6'); g.addColorStop(1, '#5f7c90'); c.fillStyle = g; c.fillRect(w * 0.28, h * 0.16, w * 0.44, h * 0.62);
   c.strokeStyle = '#f7f4ec'; c.lineWidth = 7; c.strokeRect(w * 0.28, h * 0.16, w * 0.44, h * 0.62); c.beginPath(); c.moveTo(w / 2, h * 0.16); c.lineTo(w / 2, h * 0.78); c.moveTo(w * 0.28, h * 0.4); c.lineTo(w * 0.72, h * 0.4); c.stroke();
 }, [3, 3.6]);
+/** Posadzka holu: jasny marmur z ciemnym meandrem, który zazębia się jak puzzle. */
+export const meander = (): CanvasTexture => tekstura(512, 512, (c, w, h) => {
+  const r = los(17);
+  c.fillStyle = '#d9d8cc'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1800; i++) { c.fillStyle = r() > 0.5 ? 'rgba(255,255,250,.2)' : 'rgba(110,115,105,.1)'; c.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); }
+  // Płyta w kształcie krótkiego krzyża, przesunięta w co drugim rzędzie
+  const plyta = (x: number, y: number): void => {
+    const [a, b, z] = [w * 0.25, h * 0.125, w * 0.085];
+    c.beginPath();
+    for (const [i, [q, v]] of ([[-a, -b], [-a + z, -b], [-a + z, -b - z], [a - z, -b - z], [a - z, -b], [a, -b], [a, b], [a - z, b], [a - z, b + z], [-a + z, b + z], [-a + z, b], [-a, b]] as const).entries()) if (i) c.lineTo(x + q, y + v); else c.moveTo(x + q, y + v);
+    c.closePath(); c.stroke();
+  };
+  c.strokeStyle = '#4d5250'; c.lineWidth = 9; c.lineJoin = 'miter';
+  for (const [x, y] of [[0.25, 0.25], [0.75, 0.75]] as const) for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) plyta((x + dx) * w, (y + dy) * h);
+  c.strokeStyle = 'rgba(90,95,90,.25)'; c.lineWidth = 1.5; c.strokeRect(0, 0, w, h);
+}, [2.4, 2.4]);
+/** Żłobkowana kolumna z szarobeżowego marmuru. */
+export const zlobki = (): CanvasTexture => tekstura(512, 512, (c, w, h) => {
+  const r = los(23);
+  const n = 20;
+  c.fillStyle = '#b9b09a'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) { c.fillStyle = r() > 0.5 ? 'rgba(240,235,215,.16)' : 'rgba(80,70,50,.12)'; c.fillRect(r() * w, r() * h, 2 + r() * 5, 6 + r() * 26); }
+  for (let i = 0; i < n; i++) { const x = (i * w) / n; const g = c.createLinearGradient(x, 0, x + w / n, 0); g.addColorStop(0, 'rgba(45,38,25,.55)'); g.addColorStop(0.3, 'rgba(60,50,35,.12)'); g.addColorStop(0.65, 'rgba(255,250,235,.34)'); g.addColorStop(1, 'rgba(45,38,25,.45)'); c.fillStyle = g; c.fillRect(x, 0, w / n + 1, h); }
+});
+/** Biała ściana podzielona listwami na pola, jak w korytarzach Sejmu. */
+export const sztukateria = (tlo: string, pole: string, wys = 4.1): CanvasTexture => tekstura(256, 512, (c, w, h) => {
+  c.fillStyle = tlo; c.fillRect(0, 0, w, h);
+  const m = h / wys;
+  const rama = (y0: number, y1: number): void => {
+    const [x, y, s, t] = [w * 0.1, h - y1 * m, w * 0.8, (y1 - y0) * m];
+    c.fillStyle = pole; c.fillRect(x, y, s, t);
+    c.strokeStyle = 'rgba(120,115,100,.5)'; c.lineWidth = 3; c.strokeRect(x, y, s, t); c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 2.5; c.strokeRect(x + 3, y + 3, s - 6, t - 6);
+  };
+  rama(0.22, 0.95); rama(1.2, wys - 0.35);
+  c.fillStyle = 'rgba(125,120,105,.4)'; c.fillRect(0, h - 1.09 * m, w, 3); c.fillStyle = 'rgba(255,255,255,.95)'; c.fillRect(0, h - 1.12 * m, w, 4); c.fillStyle = 'rgba(120,115,100,.35)'; c.fillRect(0, h - 0.13 * m, w, 0.13 * m);
+}, [2.3, wys]);
+/** Kratka osłaniająca grzejnik. */
+export const kratka = (): CanvasTexture => tekstura(128, 128, (c, w, h) => {
+  c.fillStyle = '#17150f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#7a6a48'; c.lineWidth = 3;
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) { c.beginPath(); c.arc((i + 0.5) * (w / 4), (k + 1) * (h / 4), w / 8, Math.PI, 0); c.stroke(); }
+});
+/** Tablica pamiątkowa: rząd rytych linijek zamiast czytelnego tekstu. */
+export const tablicaMarmur = (): CanvasTexture => tekstura(256, 384, (c, w, h) => {
+  c.fillStyle = '#ebe9df'; c.fillRect(0, 0, w, h); c.strokeStyle = '#a9a595'; c.lineWidth = 8; c.strokeRect(10, 10, w - 20, h - 20);
+  const r = los(41); c.fillStyle = '#a08a4c';
+  for (let i = 0; i < 13; i++) { const d = (0.35 + r() * 0.4) * w; const g = i === 4 || i === 5 ? 13 : 6; c.fillRect((w - d) / 2, 60 + i * 22, d, g); }
+});

@@ -101,10 +101,10 @@ export function flagi(b: Budowa, l: readonly (readonly [number, number, number, 
     b.dodaj(unia ? ue : pl, g.translate(x + 0.08, y + wys * 0.63, z + 0.05));
   }
 }
-export function swiatlo(g: Group, slonce: readonly [number, number, number], zasieg: number, sila = 1.5, niebo = 1.75, ziemia = 0x8a7460): void {
+export function swiatlo(g: Group, slonce: readonly [number, number, number], zasieg: number, sila = 1.5, niebo = 1.75, ziemia = 0x8a7460, srodek = 0): void {
   g.add(new HemisphereLight(0xfffaf0, ziemia, niebo), new AmbientLight(0xffffff, 0.35));
   const d = new DirectionalLight(0xfff3df, sila);
-  d.position.set(...slonce); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); d.shadow.bias = -0.0006; d.shadow.normalBias = 0.03; d.shadow.radius = 4;
+  d.position.set(slonce[0] + srodek, slonce[1], slonce[2]); d.target.position.set(srodek, 0, 0); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); d.shadow.bias = -0.0006; d.shadow.normalBias = 0.03; d.shadow.radius = 4;
   Object.assign(d.shadow.camera, { left: -zasieg, right: zasieg, top: zasieg, bottom: -zasieg, near: 1, far: 60 });
   g.add(d, d.target);
 }

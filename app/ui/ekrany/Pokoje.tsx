@@ -1,5 +1,6 @@
 /** Co da się załatwić w poszczególnych miejscach budynku. Wszystko korzysta z tych samych poleceń co zwykłe ekrany, więc nic nie jest dostępne wyłącznie na piechotę. */
 import type { WidokParlamentu } from '../../../engine/src/index.ts';
+import { useState } from 'react';
 import { Czlowiek, Info, Karta, Kropka, Pasek, uzyjDanych, uzyjGry, uzyjPartii, type Ekran } from '../czesci.tsx';
 import { ETAP, GLOS, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
 import { Kuluary } from './Parlament.tsx';
@@ -64,6 +65,23 @@ export function Bufet({ p, otworz }: Parl) {
     <h3>Kto się waha</h3>{waha.length ? <ul className="punkty">{waha.map(({ id, d }) => <li key={id}><Kropka kolor={partia(id)?.kolor ?? '#888'} /><b>{partia(id)?.skrot}</b> nie wie, co zrobić z projektem „{d.nazwa}”.</li>)}</ul> : <p className="drobne">Wszyscy udają, że od dawna wiedzą, jak zagłosują.</p>}
     <h3>Kto coś knuje</h3>{slady.length ? <ul className="inicjatywy">{slady.map((r) => <li key={r.partia}><span><b>{partia(r.partia)!.lider}</b>: {r.slad}</span><button type="button" disabled={zajete} onClick={() => void rob('rywal', { partia: r.partia, co: 'rozpracuj' })}>Rozpracuj plan</button></li>)}</ul> : <p className="drobne">Cisza. Albo nikt nic nie planuje, albo zamilkli na Twój widok.</p>}
     <p className="przyciski lewo"><button type="button" onClick={() => otworz('rywale')}>Plany rywali</button></p></>;
+}
+export interface Gosc { id: string; nazwa: string; partia: string }
+const SZANSA = { dobra: ['dobrze', 'powinno pójść dobrze'], niepewna: ['', 'może pójść różnie'], slaba: ['zle', 'łatwo o zgrzyt'] } as const;
+/** Rozmowa przy obiedzie. Ten sam wybór jest w oknie życiorysu, więc nie trzeba iść do stołówki. */
+export function PrzyStole({ ludzie }: { ludzie: readonly Gosc[] }) {
+  const { rob, zajete, osoba } = uzyjGry();
+  const partia = uzyjPartii();
+  const [id, ustaw] = useState(ludzie[0]?.id ?? '');
+  const r = uzyjDanych('rozmowca', { id });
+  if (!ludzie.length) return <p>Stolik jest pusty. Zostały okruszki i czyjś druk sejmowy.</p>;
+  return <>{ludzie.length > 1 && <div className="filtry" role="group" aria-label="Z kim rozmawiasz">{ludzie.map((x) => <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => ustaw(x.id)}><Kropka kolor={partia(x.partia)?.kolor ?? '#888'} />{x.nazwa} <small>{partia(x.partia)?.skrot}</small></button>)}</div>}
+    {r === undefined ? <p aria-busy>Odsuwasz krzesło…</p> : r === null ? <p>Tej osoby już tu nie ma.</p> : <>
+      <p><button type="button" className="lacze" onClick={() => osoba(id)}>{ludzie.find((x) => x.id === id)?.nazwa}</button>, {r.region}. <b>{r.usposobienie.nazwa}.</b> {r.usposobienie.opis} Słabość: <b>{r.slabosc.nazwa.toLocaleLowerCase('pl')}</b>.</p>
+      <p>Stosunek do Ciebie: <b>{r.stosunek}</b> <Pasek ile={r.stosunek + 100} max={200} znacznik={100} opis={`Stosunek: ${r.stosunek}`} /></p>
+      {r.przeszkoda ? <p className="powod">{r.przeszkoda}</p> : <p className="drobne">Rozmowy nie zajmują dnia lidera. W tej turze zdążysz jeszcze porozmawiać {r.zostalo === 1 ? 'raz' : `${r.zostalo} razy`}.</p>}
+      {([false, true] as const).map((polityczny) => <section key={String(polityczny)}><h3>{polityczny ? 'O polityce' : 'O życiu'} <Info>{polityczny ? 'Udana rozmowa mocniej poprawia stosunki, także między partiami, i daje informacje. Nieudana psuje jedno i drugie.' : 'Mały, ale bezpieczny krok: nawet nieudana pogawędka prawie nic nie psuje.'}</Info></h3>
+        <ul className="wybor-miejsc">{r.tematy.filter((t) => t.polityczny === polityczny).map((t) => <li key={t.id}><button type="button" disabled={zajete || r.przeszkoda !== null} onClick={() => void rob('przyStole', { osoba: id, temat: t.id })}><b>{t.nazwa}</b><small>{t.opis}</small><small className={SZANSA[t.szansa][0]}>{SZANSA[t.szansa][1]}</small><small>{t.powody.map((q) => `${q.za ? '+' : '−'} ${q.tekst}`).join(' · ')}</small></button></li>)}</ul></section>)}</>}</>;
 }
 export function Minister({ resort, otworz }: { resort: string; otworz: Otworz }) {
   const r = uzyjDanych('rzad');

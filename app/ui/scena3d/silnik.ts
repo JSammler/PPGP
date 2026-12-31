@@ -188,7 +188,7 @@ export class Silnik {
       const a = Math.atan2(dx, dz);
       const x = s.miejsce.x + (dx / d) * v;
       const z = s.miejsce.z + (dz / d) * v;
-      s.miejsce = { x, z, y: Math.abs(Math.sin((teraz / 1000) * w.tempo * 4.4)) * 0.028, kat: s.miejsce.kat + kat(a - s.miejsce.kat) * Math.min(1, dt * 6), siedzi: false };
+      s.miejsce = { x, z, y: (this.spacer?.y(x, z) ?? 0) + Math.abs(Math.sin((teraz / 1000) * w.tempo * 4.4)) * 0.028, kat: s.miejsce.kat + kat(a - s.miejsce.kat) * Math.min(1, dt * 6), siedzi: false };
       t.ustaw(w.i);
     }
     t.gotowe(); this.brudne = true;

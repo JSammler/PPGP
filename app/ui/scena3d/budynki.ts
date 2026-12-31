@@ -1,8 +1,8 @@
 /** Budynki do chodzenia: gmach Sejmu z kuluarami i gabinetami, plac przed nim, kancelaria premiera i ministerstwo. Wymiary w metrach. */
-import { CanvasTexture, CapsuleGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, DoubleSide, IcosahedronGeometry, PlaneGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, type Group, type Material } from 'three';
+import { type BufferGeometry, CanvasTexture, BoxGeometry, CapsuleGeometry, ConeGeometry, CylinderGeometry, DoubleSide, IcosahedronGeometry, PlaneGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, type Group, type Material } from 'three';
 import { naKolorze } from '../czesci.tsx';
 import type { Miejsce } from './ludzie.ts';
-import { drewno, elewacja, etykieta, godlo, kamien, medalion, okno, pejzaz, regal, szachownica, szyld, wykladzina } from './tekstury.ts';
+import { drewno, elewacja, etykieta, godlo, kamien, kratka, meander, okno, pejzaz, regal, szachownica, sztukateria, szyld, tablicaMarmur, wykladzina, zlobki } from './tekstury.ts';
 import { prostokat, teren, type Prostokat, type Punkt, type Teren } from './teren.ts';
 import { Budowa, flagi, fotele, jasny, mat, obraz, pierscien, polysk, swiatlo } from './wnetrza.ts';
 
@@ -16,16 +16,25 @@ export interface Strefa {
 export interface PokojKlubu { id: string; skrot: string; nazwa: string; kolor: string }
 
 const PI = Math.PI;
+type Punkt3 = readonly [number, number, number];
 const pow = <T,>(n: number, f: (i: number) => T): T[] => Array.from({ length: n }, (_, i) => f(i));
-interface Drzwi { gdzie: number; szer?: number; wys?: number; /** Zamknięte prowadzą do innej części budynku, a otwarte do pokoju. */ zamkniete?: boolean; od?: number }
+interface Drzwi { gdzie: number; szer?: number; wys?: number; /** Zamknięte prowadzą do innej części budynku, a otwarte do pokoju. */ zamkniete?: boolean; od?: number; /** Po której stronie stoją otwarte skrzydła. */ skrzydla?: -1 | 1; rama?: Material }
 
 /** Budowa z kolizjami: każda ściana i każdy mebel zostawia ślad na planie. */
 class Dom extends Budowa {
   readonly plan: Prostokat[] = [];
+  /** Wysokość podłogi, na której stoi to, co właśnie budujemy. */
+  poziom = 0;
+  /** Ściany niższego piętra nie zasłaniają ludzi na wyższym. */
+  niska = false;
+  override dodaj(m: Material, g: BufferGeometry): this { return super.dodaj(m, this.poziom ? g.translate(0, this.poziom, 0) : g); }
   readonly siedzenia: Record<'skora' | 'goscie' | 'stol', Miejsce[]> = { skora: [], goscie: [], stol: [] };
   readonly cele: Cel[] = [];
   readonly miejsca: Record<string, Miejsce[]> = {};
   readonly napisy: Strefa['napisy'] = [];
+  /** Ościeżnice i skrzydła drzwi oraz ich płyciny. */
+  stolarka: Material = polysk({ map: drewno('#6b3f26') });
+  plycina: Material = polysk({ map: drewno('#a9774a', 12) });
   readonly drewno = polysk({ map: drewno('#6b3f26') });
   readonly jasneDrewno = polysk({ map: drewno('#a9774a', 12) });
   readonly zloto = mat({ color: 0xc9a24a, emissive: 0x2a1d04 }, true);
@@ -33,6 +42,8 @@ class Dom extends Budowa {
   /** Sufit świeci odbitym światłem, inaczej byłby ciemniejszy od ścian. */
   readonly biel = mat({ color: 0xf5f2ea, emissive: 0x3a3730 });
   readonly czarny = mat({ color: 0x1b1c1f }, true);
+  readonly zelazo = mat({ color: 0x23221f });
+  readonly mosiadz = mat({ color: 0x9c7a3a, emissive: 0x1d1405 });
   readonly papier = mat({ color: 0xf6f4ee });
   readonly zielen = mat({ color: 0x3f7a45 }, true);
   readonly lampa = jasny(0xfffbee);
@@ -47,7 +58,7 @@ class Dom extends Budowa {
   /** Prosta ściana wzdłuż osi x albo z, z otworami drzwiowymi, listwą i boazerią. */
   sciana(os: 'x' | 'z', stala: number, od: number, doo: number, h: number, m: Material, drzwi: readonly Drzwi[] = [], boazeria: Material | null = this.jasneDrewno, y0 = 0): this {
     const klocek = (mm: Material, a: number, b: number, y: number, wys: number, gr: number): void => { if (b - a < 0.005) return; const s = (a + b) / 2; if (os === 'x') this.blok(mm, s, y, stala, b - a, wys, gr); else this.blok(mm, stala, y, s, gr, wys, b - a); };
-    const slad = (a: number, b: number): void => { if (b - a < 0.005) return; const s = (a + b) / 2; if (os === 'x') this.zderz(s, stala, b - a, 0.2, true); else this.zderz(stala, s, 0.2, b - a, true); };
+    const slad = (a: number, b: number): void => { if (b - a < 0.005) return; const s = (a + b) / 2; if (os === 'x') this.zderz(s, stala, b - a, 0.2, !this.niska); else this.zderz(stala, s, 0.2, b - a, !this.niska); };
     const odcinek = (a: number, b: number): void => { klocek(m, a, b, y0, h - y0, 0.2); if (boazeria) klocek(boazeria, a, b, y0, 0.95, 0.25); klocek(this.bialy, a, b, h - 0.16, 0.12, 0.28); slad(a, b); };
     let p = od;
     for (const d of [...drzwi].sort((a, b) => a.gdzie - b.gdzie)) {
@@ -56,15 +67,18 @@ class Dom extends Budowa {
       odcinek(p, a);
       klocek(m, a, b, prog + wys, h - prog - wys, 0.2);
       if (prog > y0) klocek(m, a, b, y0, prog - y0, 0.2);
-      klocek(this.drewno, a - 0.1, a + 0.02, prog, wys + 0.1, 0.32); klocek(this.drewno, b - 0.02, b + 0.1, prog, wys + 0.1, 0.32); klocek(this.drewno, a - 0.1, b + 0.1, prog + wys, 0.14, 0.34);
+      const rama = d.rama ?? this.stolarka;
+      klocek(rama, a - 0.1, a + 0.02, prog, wys + 0.1, 0.32); klocek(rama, b - 0.02, b + 0.1, prog, wys + 0.1, 0.32); klocek(rama, a - 0.1, b + 0.1, prog + wys, 0.14, 0.34);
+      // Otwarte skrzydła stoją prostopadle do ściany, po stronie pokoju
+      if (d.skrzydla) for (const e of [a + 0.03, b - 0.03]) { const [q, g] = [stala + d.skrzydla * (szer / 4 + 0.1), szer / 2]; const [x, zz, sx, sz] = os === 'x' ? [e, q, 0.05, g] : [q, e, g, 0.05]; this.blok(this.stolarka, x, prog, zz, sx, wys - 0.02, sz).zderz(x, zz, sx, sz); for (const [y, hh] of [[0.2, wys * 0.36], [wys * 0.5, wys * 0.4]] as const) this.blok(this.plycina, x, prog + y, zz, sx + (os === 'x' ? 0.03 : -0.26), hh, sz + (os === 'x' ? -0.26 : 0.03)); }
       if (d.zamkniete) {
         slad(a, b);
         const n = szer > 1.6 ? 2 : 1;
         for (let i = 0; i < n; i++) {
           const [q, w] = [a + (i * szer) / n, szer / n];
-          klocek(this.drewno, q + 0.02, q + w - 0.02, prog, wys, 0.1);
+          klocek(this.stolarka, q + 0.004, q + w - 0.004, prog, wys, 0.1);
           // Płyciny skrzydła i klamka
-          for (const [y, hh] of [[0.2, wys * 0.36], [wys * 0.5, wys * 0.4]] as const) klocek(this.jasneDrewno, q + 0.16, q + w - 0.16, prog + y, hh, 0.13);
+          for (const [y, hh] of [[0.2, wys * 0.36], [wys * 0.5, wys * 0.4]] as const) klocek(this.plycina, q + 0.16, q + w - 0.16, prog + y, hh, 0.13);
           const g = n === 2 ? (i ? q + 0.12 : q + w - 0.12) : q + w - 0.14;
           klocek(this.zloto, g - 0.025, g + 0.025, prog + 0.95, 0.24, 0.2);
         }
@@ -94,12 +108,38 @@ class Dom extends Budowa {
     return this;
   }
   kolumna(m: Material, x: number, z: number, h: number, r = 0.42): this { return this.blok(this.bialy, x, 0, z, r * 2.5, 0.22, r * 2.5).walec(m, x, 0.22, z, r, h - 0.6, r * 0.88, 24).walec(this.bialy, x, h - 0.38, z, r * 0.9, 0.2, r * 1.2, 20).blok(this.bialy, x, h - 0.18, z, r * 2.6, 0.18, r * 2.6).zderz(x, z, r * 2.3, r * 2.3, true); }
+  /** Żłobkowana kolumna z cienkim pierścieniem u dołu i u góry. */
+  slup(m: Material, x: number, z: number, h: number, r = 0.27): this { return this.walec(m, x, 0, z, r, h, r * 0.88, 28).walec(this.bialy, x, 0, z, r * 1.22, 0.1, r * 1.12, 24).walec(this.bialy, x, h - 0.14, z, r * 0.95, 0.14, r * 1.3, 24).zderz(x, z, r * 1.8, r * 1.8, true); }
+  /** Pręt między dwoma punktami. */
+  pret(m: Material, a: Punkt3, b: Punkt3, r: number, n = 6): this {
+    const [dx, dy, dz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const p = Math.hypot(dx, dz);
+    return this.dodaj(m, new CylinderGeometry(r, r, Math.hypot(p, dy), n).rotateX(Math.atan2(p, dy)).rotateY(Math.atan2(dx, dz)).translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2));
+  }
+  /** Kuta balustrada z mosiężną poręczą. Na planie zostawia cienką przeszkodę. */
+  balustrada(a: Punkt3, b: Punkt3, kolizja = true): this {
+    const [dl, kat] = [Math.hypot(b[0] - a[0], b[2] - a[2]), Math.atan2(b[0] - a[0], b[2] - a[2])];
+    const n = Math.max(1, Math.round(dl / 0.62));
+    const w = (i: number): Punkt3 => [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n, a[2] + ((b[2] - a[2]) * i) / n];
+    this.pret(this.mosiadz, [a[0], a[1] + 1, a[2]], [b[0], b[1] + 1, b[2]], 0.032, 8).pret(this.zelazo, [a[0], a[1] + 0.12, a[2]], [b[0], b[1] + 0.12, b[2]], 0.012, 5);
+    for (let i = 0; i <= n; i++) {
+      const [x, y, zz] = w(i);
+      this.walec(this.zelazo, x, y, zz, 0.014, 1, 0.014, 5);
+      if (i === n) break;
+      this.dodaj(this.mosiadz, new BoxGeometry(0.03, 0.12, 0.085).rotateY(kat).translate(x, y + 0.56, zz));
+      const [x2, y2, z2] = w(i + 0.5);
+      // Zwieszony łuk i kwiat w środku każdego pola
+      this.dodaj(this.zelazo, new TorusGeometry(dl / n / 2 - 0.02, 0.009, 4, 9, PI).rotateZ(PI).scale(1, 1.7, 1).rotateY(kat - PI / 2).translate(x2, y2 + 0.92, z2)).dodaj(this.mosiadz, new ConeGeometry(0.035, 0.09, 5).rotateX(PI).translate(x2, y2 + 0.36, z2));
+    }
+    if (kolizja) this.zderz((a[0] + b[0]) / 2, (a[2] + b[2]) / 2, Math.max(0.1, Math.abs(b[0] - a[0])), Math.max(0.1, Math.abs(b[2] - a[2])));
+    return this;
+  }
   regalNa(x: number, z: number, kat: number, w = 2.2): this {
     const bok = Math.abs(Math.sin(kat)) > 0.5;
     this.mebel(this.drewno, x, 0, z, bok ? 0.38 : w, 2.35, bok ? w : 0.38);
     return this.naScianie(this.ksiazki, x + Math.sin(kat) * 0.2, 1.2, z + Math.cos(kat) * 0.2, w - 0.12, 2.16, kat);
   }
-  siedzenie(rodzaj: 'skora' | 'goscie' | 'stol', x: number, z: number, kat: number): Miejsce { const m = { x, y: 0, z, kat, siedzi: true }; this.siedzenia[rodzaj].push(m); this.zderz(x, z, 0.5, 0.5); return m; }
+  siedzenie(rodzaj: 'skora' | 'goscie' | 'stol', x: number, z: number, kat: number): Miejsce { const m = { x, y: this.poziom, z, kat, siedzi: true }; this.siedzenia[rodzaj].push(m); this.zderz(x, z, 0.5, 0.5); return m; }
   kanapa(m: Material, x: number, z: number, kat: number, w = 2): this {
     const bok = Math.abs(Math.sin(kat)) > 0.5;
     const [sx, sz] = [Math.sin(kat), Math.cos(kat)];
@@ -128,12 +168,12 @@ class Dom extends Budowa {
     return m;
   }
   cel(id: string, nazwa: string, akcja: string, x: number, z: number, stan: Punkt, zasieg = 1.9): this { this.cele.push({ id, nazwa, akcja, x, z, stan, zasieg }); return this; }
-  skoncz(o: { wejscie: Punkt; gdzie: (x: number, z: number) => boolean; y?: (x: number, z: number) => number; trasy: Trasa[]; tlo?: number; slonce?: readonly [number, number, number]; zasieg: number; sila?: number; niebo?: number; ziemia?: number }): Strefa {
+  skoncz(o: { wejscie: Punkt; gdzie: (x: number, z: number) => boolean; y?: (x: number, z: number) => number; trasy: Trasa[]; tlo?: number; slonce?: readonly [number, number, number]; zasieg: number; /** Środek budynku: dookoła niego liczą się cienie. */ srodek?: number; sila?: number; niebo?: number; ziemia?: number }): Strefa {
     const g = this.gotowe();
     if (this.siedzenia.skora.length) fotele(g, this.siedzenia.skora, 0x3a211a, 0x2a2522, true);
     if (this.siedzenia.goscie.length) fotele(g, this.siedzenia.goscie, 0x7a2430, 0x4a3322, false);
     if (this.siedzenia.stol.length) fotele(g, this.siedzenia.stol, 0x3b4658, 0x8a8d92, true);
-    swiatlo(g, o.slonce ?? [6, 18, 7], o.zasieg, o.sila ?? 0.95, o.niebo ?? 2, o.ziemia ?? 0xb8a890);
+    swiatlo(g, o.slonce ?? [6, 18, 7], o.zasieg, o.sila ?? 0.95, o.niebo ?? 2, o.ziemia ?? 0xb8a890, o.srodek);
     return { grupa: g, teren: teren(this.plan, o.gdzie, o.y), wejscie: o.wejscie, cele: this.cele, miejsca: this.miejsca, trasy: o.trasy, tlo: o.tlo ?? 0x1c1a17, napisy: this.napisy };
   }
 }
@@ -143,25 +183,33 @@ class Dom extends Budowa {
 export interface DaneGmachu { kluby: readonly PokojKlubu[]; moje: PokojKlubu; mojeBiuro: string; marszalkowie: readonly [string, string] }
 const WYS = 4.1;
 const GLEBIA = 6.6;
-/** Hol wejściowy, kuluary i pokoje po obu stronach. Korytarz jest tym dłuższy, im więcej klubów i kół w izbach. */
+/** Szerokość korytarza i galerii przed gabinetami. */
+const KOR = 5.6;
+/** O ile hol leży niżej niż piętro i jak wysoko jest podest schodów. */
+const DOL = 3.3;
+const PODEST = 1.05;
+/** Bieg schodów wzdłuż ściany: osiem stopni, spocznik i znowu osiem. Długość 5,6 m. */
+const bieg = (d: number): number => { const r = (DOL - PODEST) / 2; return PODEST + r * Math.min(1, Math.max(0, d) / 2.3) + r * Math.min(1, Math.max(0, d - 3.3) / 2.3); };
+/** Wysokość podłogi w gmachu: na górze zero, w holu minus 3,3 m. */
+const wysokosc = (x: number, z: number): number => {
+  if (z <= 0 || x <= -9 || x >= 11 || (z < 2.9 && x <= -5)) return 0;
+  if (z < 2.9) return -DOL + (x < 0.6 ? bieg(0.6 - x) : x > 5.4 ? bieg(x - 5.4) : PODEST);
+  return -DOL + (x > 0.9 && x < 5.1 && z < 5 ? (PODEST * (5 - z)) / 2.1 : 0);
+};
+/** Gmach według zdjęć z Sejmu: na dole hol z meandrem na posadzce i schodami, na górze galeria z kolumnami, w lewo kanapy mediów i długi korytarz klubów, w prawo sala posiedzeń. */
 export function gmach(d: DaneGmachu): Strefa {
   const b = new Dom();
-  const [sciana, kamienna, posadzka, chodnik, parkiet, granat, zielonyDywan] = [mat({ color: 0xefe8d8 }), mat({ map: kamien('#d8c8ab', [1.6, 1.2], 9, true) }), mat({ map: szachownica() }), mat({ map: wykladzina('#8f2230') }), mat({ map: drewno('#9a6b43', 21) }), mat({ map: wykladzina('#35506f') }), mat({ map: wykladzina('#44684f') })];
-  const trzon = mat({ map: kamien('#c9b594', [0.8, 2.4], 31, true) });
-  // Kolejki miejsc: północ i południe, w prawo i w lewo od środka. Pokój staje tam, gdzie korytarz jest najkrótszy
-  const koniec = [5.2, 5.2, 10.2, 10.2];
+  b.stolarka = polysk({ map: drewno('#3b2117', 3) }); b.plycina = polysk({ map: drewno('#4c2c1e', 8) });
+  const [sciana, biala, dolna, marmur, stopien, posadzka, chodnik, parkiet, granat, zielonyDywan, kolumna, fuga, krata] = [mat({ color: 0xefe8d8 }), mat({ map: sztukateria('#f6f5f1', '#eeeeea'), emissive: 0x35363a }), mat({ map: sztukateria('#eef1f6', '#e0e6f0', DOL), emissive: 0x33363e }), mat({ map: kamien('#dedbcf', [1.5, 1.5], 5, true), emissive: 0x1c1c1c }), mat({ map: kamien('#d3d3c8', [2.4, 1.2], 27, true) }), mat({ map: meander() }), mat({ map: wykladzina('#8f2230') }), mat({ map: drewno('#9a6b43', 21) }), mat({ map: wykladzina('#35506f') }), mat({ map: wykladzina('#44684f') }), mat({ map: zlobki() }), mat({ color: 0x2b2a27 }), jasny(0xffffff, kratka())];
+  const gladka = mat({ color: 0xe9edf3, emissive: 0x33363e });
+  b.biel.emissive.setHex(0x6a6a6c); b.bialy.emissive.setHex(0x2c2c2e);
   const drzwi: Record<'pn' | 'pd', Drzwi[]> = { pn: [], pd: [] };
   interface Pokoj { x0: number; x1: number; s: -1 | 1; zw: number; x: number; kat: number; z: (gl: number) => number; wejscie: number }
-  const pokoj = (w: number, k = koniec.indexOf(Math.min(...koniec))): Pokoj => {
-    const strona = k % 2 ? -1 : 1;
-    const [s, zw] = k < 2 ? [-1 as const, -5] : [1 as const, 0];
-    const [a, c] = [strona * koniec[k]!, strona * (koniec[k]! + w)];
-    koniec[k] = koniec[k]! + w;
-    const [x0, x1] = [Math.min(a, c), Math.max(a, c)];
-    const x = (x0 + x1) / 2;
-    const wejscie = x0 + 1.25;
-    drzwi[s < 0 ? 'pn' : 'pd'].push({ gdzie: wejscie });
-    return { x0, x1, s, zw, x, wejscie, kat: s < 0 ? 0 : PI, z: (gl) => zw + s * gl };
+  const pokoj = (x0: number, w: number, s: -1 | 1): Pokoj => {
+    const zw = s < 0 ? -KOR : 0;
+    const wejscie = x0 + 1.35;
+    drzwi[s < 0 ? 'pn' : 'pd'].push({ gdzie: wejscie, szer: 1.6, wys: 2.5, skrzydla: s });
+    return { x0, x1: x0 + w, s, zw, x: x0 + w / 2, wejscie, kat: s < 0 ? 0 : PI, z: (gl) => zw + s * gl };
   };
   const wnetrze = (p: Pokoj, podl: Material, dywan: Material, herb = NaN): void => {
     const [z0, z1] = [Math.min(p.zw, p.z(GLEBIA)), Math.max(p.zw, p.z(GLEBIA))];
@@ -170,111 +218,239 @@ export function gmach(d: DaneGmachu): Strefa {
     const tyl = p.z(GLEBIA);
     b.sciana('x', tyl, p.x0, p.x1, 3.4, sciana);
     const n = Math.max(2, Math.floor((p.x1 - p.x0) / 2.6));
-    for (let i = 0; i < n; i++) if (!(Math.abs(p.x0 + ((i + 0.5) * (p.x1 - p.x0)) / n - herb) < 1.15)) b.blok(b.bialy, p.x0 + ((i + 0.5) * (p.x1 - p.x0)) / n, 0.98, tyl - p.s * 0.13, 1.5, 0.08, 0.2).naScianie(b.szyba, p.x0 + ((i + 0.5) * (p.x1 - p.x0)) / n, 2.05, tyl - p.s * 0.125, 1.35, 2, p.kat);
+    for (let i = 0; i < n; i++) { const x = p.x0 + ((i + 0.5) * (p.x1 - p.x0)) / n; if (!(Math.abs(x - herb) < 1.15)) b.blok(b.bialy, x, 0.98, tyl - p.s * 0.13, 1.5, 0.08, 0.2).naScianie(b.szyba, x, 2.05, tyl - p.s * 0.125, 1.35, 2, p.kat); }
   };
-  const tabliczkaPokoju = (p: Pokoj, tekst: string, kolor: string, napis = tekst): void => { b.tabliczka(tekst, kolor, p.wejscie + 1.75, 1.95, p.zw - p.s * 0.14, p.kat, 1.7); b.napisy.push({ x: p.x, z: p.z(p.s < 0 ? 4.6 : 5.6), tekst: napis }); };
+  const tabliczkaPokoju = (p: Pokoj, tekst: string, kolor: string, napis = tekst): void => { b.tabliczka(tekst, kolor, p.wejscie, 2.9, p.zw - p.s * 0.14, p.kat, 1.5); b.napisy.push({ x: p.x, z: p.z(p.s < 0 ? 4.6 : 5.6), tekst: napis }); };
   /** Z planu gracz staje w pokoju, przodem do gospodarza. */
   const stan = (p: Pokoj, x: number, gl: number): Punkt => ({ x, z: p.z(gl), kat: p.kat + PI });
+  const krzeslo = (x: number, z: number): void => { b.mebel(b.czarny, x, 0.42, z, 0.5, 0.07, 0.46).blok(b.czarny, x, 0.49, z - 0.2, 0.46, 0.95, 0.06); for (const [i, k] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) b.blok(b.czarny, x + i * 0.21, 0, z + k * 0.19, 0.05, 0.42, 0.05); };
+  /** Czarny stół z figurką, jaki stoi pod ścianami holu. */
+  const stolik = (x: number, z: number): void => { b.mebel(b.czarny, x, 0.74, z, 1.5, 0.07, 0.6); for (const s of [-1, 1]) b.blok(b.czarny, x + s * 0.6, 0, z, 0.12, 0.74, 0.5); b.walec(b.zelazo, x, 0.81, z, 0.1, 0.06).dodaj(b.zelazo, new CapsuleGeometry(0.07, 0.2, 4, 8).translate(x, 1.03, z)).dodaj(b.zelazo, new SphereGeometry(0.06, 8, 6).translate(x + 0.02, 1.24, z)); krzeslo(x - 1.1, z); krzeslo(x + 1.1, z); };
 
-  // Gabinet z biurkiem: marszałkowie i lider partii
-  const gabinet = (p: Pokoj, id: string, nazwa: string, akcja: string, tekst: string, kolor: string, podl: Material, dywan: Material, herb: boolean): void => {
-    wnetrze(p, podl, dywan, herb ? p.x + 0.7 : NaN); tabliczkaPokoju(p, tekst, kolor, herb ? 'Marszałek' : d.moje.skrot);
+  // ----- Piętro: gabinety za galerią -----
+  const gabinet = (p: Pokoj, id: string, nazwa: string, akcja: string, tekst: string, kolor: string, dywan: Material, herb: boolean): void => {
+    wnetrze(p, parkiet, dywan, herb ? p.x + 0.7 : NaN); tabliczkaPokoju(p, tekst, kolor, herb ? 'Marszałek' : d.moje.skrot);
     const { za, goscie } = b.biurko(p.x + 0.7, p.z(4.5), p.s < 0 ? 1 : -1, 2.4);
     b.regalNa(p.x1 - 0.32, p.z(2.3), -PI / 2, 2.6).kwiat(p.x1 - 0.5, p.z(GLEBIA - 0.6)).kwiat(p.x0 + 0.5, p.z(GLEBIA - 0.6)).kanapa(mat({ color: 0x5b3326 }, true), p.x0 + 0.65, p.z(4.1), PI / 2, 2.2).obrazek(p.x0 > 0 ? 1 : 2, p.x0 + 0.15, 2, p.z(4.1), PI / 2);
     b.mebel(b.jasneDrewno, p.x0 + 1.75, 0, p.z(4.1), 0.6, 0.42, 1.1);
     if (herb) { b.godloNa(p.x + 0.7, 2.75, p.z(GLEBIA) - p.s * 0.2, p.kat); flagi(b, [[p.x - 0.9, 0, p.z(GLEBIA - 0.55), false], [p.x + 2.3, 0, p.z(GLEBIA - 0.55), true]], 2.3); }
-    b.miejsca[id] = [za, ...goscie, { x: p.x - 1.4, y: 0, z: p.z(2.6), kat: p.kat + 0.5, siedzi: false }];
+    b.miejsca[id] = [za, ...goscie, { x: p.x - 1.2, y: 0, z: p.z(2.6), kat: p.kat + 0.5, siedzi: false }];
     b.cel(id, nazwa, akcja, p.x + 0.7, p.z(3.3), stan(p, p.x + 0.7, 1.5), 2.3);
   };
-  const m0 = pokoj(9.2, 0);
-  gabinet(m0, 'marszalek0', 'Gabinet marszałka Sejmu', 'Porządek obrad i rozmowa', d.marszalkowie[0], '#7a1f2b', parkiet, chodnik, true);
-  const moj = pokoj(8.6, 1);
-  gabinet(moj, 'biurko', d.mojeBiuro, 'Usiądź do dokumentów', d.mojeBiuro, d.moje.kolor, parkiet, granat, false);
+  const moj = pokoj(-13.4, 8.6, -1);
+  gabinet(moj, 'biurko', d.mojeBiuro, 'Usiądź do dokumentów', d.mojeBiuro, d.moje.kolor, granat, false);
   b.naScianie(obraz(szyld(d.moje.skrot, d.moje.nazwa, d.moje.kolor, naKolorze(d.moje.kolor))), moj.x1 - 0.14, 1.95, moj.z(5), -PI / 2, 1.5, 1.5);
-  gabinet(pokoj(8, 2), 'marszalek1', 'Gabinet marszałka Senatu', 'Porządek obrad i rozmowa', d.marszalkowie[1], '#2c3d72', parkiet, granat, true);
+  gabinet(pokoj(-4.8, 9.2, -1), 'marszalek0', 'Gabinet marszałka Sejmu', 'Porządek obrad i rozmowa', d.marszalkowie[0], '#7a1f2b', chodnik, true);
+  gabinet(pokoj(4.4, 8, -1), 'marszalek1', 'Gabinet marszałka Senatu', 'Porządek obrad i rozmowa', d.marszalkowie[1], '#2c3d72', granat, true);
 
-  // Pokoje klubów i kół: stół narad, szyld, regał
-  for (const k of d.kluby) {
-    const p = pokoj(6.8);
+  // ----- Korytarz klubów i kół: tym dłuższy, im więcej ich w izbach -----
+  const SZER = 6.8;
+  const KON = -14.4; // tu zaczyna się korytarz
+  d.kluby.forEach((k, i) => {
+    const p = pokoj(KON - SZER * (Math.floor(i / 2) + 1), SZER, i % 2 ? 1 : -1);
     wnetrze(p, parkiet, zielonyDywan); tabliczkaPokoju(p, k.skrot, k.kolor);
-    b.miejsca[`klub/${k.id}`] = b.stol(p.x + 0.55, p.z(3.8), 1.35, 2.7, 'z', 7);
+    b.miejsca[`klub/${k.id}`] = b.stol(p.x + 0.65, p.z(3.9), 1.35, 2.7, 'z', 7);
     b.naScianie(obraz(szyld(k.skrot, k.nazwa, k.kolor, naKolorze(k.kolor))), p.x1 - 0.14, 1.95, p.z(3.8), -PI / 2, 1.5, 1.5).regalNa(p.x0 + 0.32, p.z(4.4), PI / 2, 2).kwiat(p.x1 - 0.5, p.z(GLEBIA - 0.6)).mebel(b.drewno, p.x1 - 0.45, 0, p.z(0.75), 0.6, 0.85, 0.9).walec(b.czarny, p.x1 - 0.45, 0.85, p.z(0.65), 0.12, 0.34, 0.1, 12);
-    b.cel(`klub/${k.id}`, k.nazwa, 'Porozmawiaj z klubem', p.x + 0.55, p.z(2), stan(p, p.x + 0.3, 0.9), 2);
-  }
-
-  const [P, L] = [Math.max(koniec[0]!, koniec[2]!) + 1.6, -Math.max(koniec[1]!, koniec[3]!) - 1.6];
-  // Kuluary: ściany z drzwiami, czerwony chodnik, kinkiety i obrazy
-  b.podloga(posadzka, L, -5, P, 0).blok(chodnik, (L + P) / 2, 0, -2.5, P - L - 1.2, 0.012, 2.2).sufit(L, -5, P, 0, WYS);
-  b.sciana('x', -5, L, P, WYS, sciana, [...drzwi.pn, { gdzie: 0, szer: 2.9, wys: 3, zamkniete: true }]);
-  b.sciana('x', 0, L, -10, WYS, sciana, drzwi.pd.filter((x) => x.gdzie < 0)).sciana('x', 0, 10, P, WYS, sciana, drzwi.pd.filter((x) => x.gdzie > 0));
-  b.sciana('z', P, -5, 0, WYS, sciana, [{ gdzie: -2.5, szer: 2.2, wys: 2.8, zamkniete: true }]).sciana('z', L, -5, 0, WYS, sciana, [{ gdzie: -2.5, szer: 2.2, wys: 2.8, zamkniete: true }]);
-  b.tabliczka('SENAT', '#2c3d72', P - 0.15, 3.3, -2.5, -PI / 2, 2.2).tabliczka('SALE KOMISJI', '#4a5a49', L + 0.15, 3.3, -2.5, PI / 2, 2.4);
-  for (let x = L + 3; x < P - 2; x += 4.6) b.blok(b.lampa, x, WYS - 0.07, -2.5, 1.3, 0.06, 0.5);
-  const wolna = (x: number, l: readonly Drzwi[]): boolean => l.every((q) => Math.abs(q.gdzie - x) > 1.8 && Math.abs(q.gdzie + 1.75 - x) > 1.8);
-  let nr = 0;
-  for (let x = L + 2; x < P - 1.5; x += 3.1) { if (Math.abs(x) > 4.6 && wolna(x, drzwi.pn)) b.obrazek(nr++, x, 2, -4.86, 0, 1.3); if (Math.abs(x) > 11.4 && wolna(x, drzwi.pd)) b.obrazek(nr++, x, 2, -0.14, PI, 1.3); }
-  // Portal sali posiedzeń
-  for (const s of [-1, 1]) b.kolumna(trzon, s * 2.15, -4.5, WYS, 0.28);
-  b.blok(kamienna, 0, 3.15, -4.75, 4, 0.5, 0.35).tabliczka('SALA POSIEDZEŃ', '#7a1f2b', 0, 3.4, -4.56, 0, 1.9).kwiat(-3.4, -4.5, 1.8).kwiat(3.4, -4.5, 1.8);
-
-  // Hol: dwa rzędy kolumn, schody na galerię, bufet i wejście z ulicy
-  const [H, ZH] = [6.2, 16];
-  b.podloga(posadzka, -10, 0, 10, ZH).dodaj(mat({ map: medalion(), transparent: true }), new CircleGeometry(2.3, 48).rotateX(-PI / 2).translate(0, 0.012, 7)).blok(chodnik, 0, 0, 1.9, 2.4, 0.012, 3.8).sufit(-10, 0, 10, ZH, H);
-  b.sciana('z', -10, 0, ZH, H, kamienna, [{ gdzie: 11.2, szer: 1.6, wys: 2.5, od: 2.1, zamkniete: true }], null).sciana('z', 10, 0, ZH, H, kamienna, [], null).sciana('x', ZH, -10, 10, H, kamienna, [{ gdzie: 0, szer: 3.2, wys: 3, zamkniete: true }], null);
-  b.blok(kamienna, 0, WYS, 0, 20.2, H - WYS, 0.3);
-  for (const s of [-1, 1]) {
-    for (const z of [2.6, 6.4, 10.2, 14]) b.kolumna(trzon, s * 5.2, z, H, 0.44);
-    b.kolumna(trzon, s * 9.4, 0.1, WYS, 0.34).kolumna(trzon, s * 3.4, 0.1, WYS, 0.34);
-    for (const z of [2.6, 6.4]) b.blok(b.zloto, s * 9.86, 2.5, z, 0.08, 0.45, 0.1).dodaj(b.lampa, new SphereGeometry(0.15, 12, 8).translate(s * 9.72, 3.05, z));
-    b.naScianie(b.szyba, s * 5.6, 3, ZH - 0.12, 2.1, 3.4, PI);
-  }
-  for (const [x, z] of [[-2.4, 4.5], [2.4, 4.5], [-2.4, 11], [2.4, 11], [-7.6, 6], [7.6, 6]] as const) b.dodaj(b.lampa, new CylinderGeometry(0.55, 0.42, 0.16, 20).translate(x, H - 0.9, z)).dodaj(b.zloto, new TorusGeometry(0.56, 0.03, 6, 24).rotateX(PI / 2).translate(x, H - 0.82, z)).walec(b.zloto, x, H - 0.82, z, 0.015, 0.82, 0.015, 5);
-  b.godloNa(0, 5.15, 0.17, 0, 1.3);
-  flagi(b, [[-2.5, 0, 0.75, false], [2.5, 0, 0.75, true]], 2.7);
-  // Schody w lewo, z mosiężną poręczą
-  const [SX, SG, SW] = [-6.1, -9, 2.1]; // początek, koniec biegu i wysokość podestu
-  const stopni = 14;
-  for (let i = 0; i < stopni; i++) { const [x, y] = [SX - ((i + 0.5) * (SX - SG)) / stopni, ((i + 1) * SW) / stopni]; b.blok(kamienna, x, 0, 11.2, (SX - SG) / stopni + 0.01, y, 2.6); b.blok(chodnik, x, y, 11.2, (SX - SG) / stopni, 0.012, 1.5); }
-  b.blok(kamienna, (SG - 10) / 2, 0, 11.2, 10 + SG, SW, 2.6);
-  for (const z of [9.85, 12.55]) {
-    b.zderz((SX - 10) / 2, z, 10 + SX, 0.12);
-    for (let i = 0; i <= 8; i++) { const x = SX - (i * (SX + 9.9)) / 8; b.walec(b.zloto, x, Math.max(0, Math.min(1, (SX - x) / (SX - SG))) * SW, z, 0.02, 0.95, 0.02, 6); }
-    b.dodaj(b.zloto, new CylinderGeometry(0.035, 0.035, Math.hypot(SX - SG, SW), 8).rotateZ(PI / 2 - Math.atan2(SW, SX - SG) + PI / 2 - PI / 2).translate((SX + SG) / 2, SW / 2 + 0.95, z)).blok(b.zloto, (SG - 9.9) / 2, SW + 0.93, z, 0.9, 0.05, 0.06);
-  }
-  b.tabliczka('GALERIA', '#7a1f2b', -9.87, SW + 2.85, 11.2, PI / 2, 1.6);
-  // Bufet po prawej: lada, półka i stoliki
-  b.mebel(b.drewno, 9.1, 0, 11.6, 0.7, 1.05, 4).blok(kamienna, 9.05, 1.05, 11.6, 0.85, 0.05, 4.1).blok(b.jasneDrewno, 9.8, 1.3, 11.6, 0.25, 1.5, 3.6);
-  for (let i = 0; i < 12; i++) b.walec(i % 3 ? b.bialy : b.zloto, 9.72, 1.36 + (i % 2) * 0.62, 10.1 + i * 0.27, 0.06, 0.2, 0.05, 8);
-  b.walec(b.czarny, 9.05, 1.1, 10.4, 0.2, 0.4, 0.17, 14).tabliczka('BUFET', '#5a3a22', 9.86, 3.35, 11.6, -PI / 2, 1.6);
-  b.miejsca['bufet'] = [{ x: 9.55, y: 0, z: 11.2, kat: -PI / 2, siedzi: false }];
-  for (const z of [9.4, 13.4]) { b.walec(b.bialy, 7.4, 0.72, z, 0.42, 0.04).walec(b.czarny, 7.4, 0, z, 0.04, 0.72, 0.04, 8).zderz(7.4, z, 0.8, 0.8); b.miejsca['bufet']!.push(b.siedzenie('stol', 7.4, z - 0.75, 0), b.siedzenie('stol', 7.4, z + 0.75, PI)); }
-  // Straż przy wejściu
-  b.mebel(b.drewno, -3.4, 0, 14.4, 1.7, 1.05, 0.7).blok(b.bialy, -3.4, 1.05, 14.4, 1.8, 0.04, 0.8);
-  for (const s of [-1, 1]) b.blok(b.bialy, s * 0.75, 0, 13.9, 0.14, 2.2, 0.5).zderz(s * 0.75, 13.9, 0.14, 0.5);
-  b.blok(b.bialy, 0, 2.2, 13.9, 1.64, 0.18, 0.5);
-  b.miejsca['straz'] = [{ x: -3.4, y: 0, z: 15.15, kat: PI, siedzi: false }, { x: 2, y: 0, z: 14.7, kat: PI, siedzi: false }, { x: 1.95, y: 0, z: -4.05, kat: 0.2, siedzi: false }];
-  // Miejsce dla kamer przy sali posiedzeń
-  for (const x of [5.4, 6.6]) { for (let i = 0; i < 3; i++) b.dodaj(b.czarny, new CylinderGeometry(0.014, 0.014, 1.35, 5).rotateZ(0.22).rotateY((i * 2 * PI) / 3).translate(x, 0.67, -0.95)); b.blok(b.czarny, x, 1.35, -1.05, 0.16, 0.2, 0.46).dodaj(b.czarny, new CylinderGeometry(0.07, 0.05, 0.12, 12).rotateX(PI / 2).translate(x, 1.46, -1.33)).zderz(x, -0.95, 0.5, 0.5); }
-  b.miejsca['dziennikarze'] = [{ x: 5.35, y: 0, z: -0.35, kat: PI, siedzi: false }, { x: 6.7, y: 0, z: -0.35, kat: PI, siedzi: false }, { x: 4.4, y: 0, z: -1.35, kat: PI + 0.5, siedzi: false }];
-  // Rozmowy w kuluarach: pary i trójki przy ścianach, środek zostaje wolny
-  const grupa = (x: number, z: number, n: number): Miejsce[] => pow(n, (i) => { const a = (i * 2 * PI) / n + x; return { x: x + Math.sin(a) * 0.55, y: 0, z: z + Math.cos(a) * 0.55, kat: a + PI, siedzi: false }; });
-  b.miejsca['kuluary'] = [...grupa(-7.6, 0.9, 3), ...grupa(7.6, 2.6, 2), ...grupa(-3, 8.7, 2), ...grupa(L + 3.4, -1, 2), ...grupa(P - 3.4, -4, 3), ...grupa(-7.7, 4.6, 2), ...grupa(2.1, 10.2, 3)];
-  for (const m of b.miejsca['kuluary']!) b.zderz(m.x, m.z, 0.3, 0.3);
-
-  b.cel('sejm', 'Sala posiedzeń Sejmu', 'Wejdź na salę', 0, -4.6, { x: 0, z: -2.7, kat: 0 }, 2.1)
-    .cel('galeria', 'Galeria dla gości', 'Wejdź na galerię', -9.8, 11.2, { x: -8.8, z: 11.2, kat: PI / 2 }, 1.7)
-    .cel('senat', 'Sala posiedzeń Senatu', 'Przejdź do Senatu', P, -2.5, { x: P - 1.5, z: -2.5, kat: -PI / 2 }, 2)
-    .cel('komisje', 'Sale komisji', 'Wybierz komisję', L, -2.5, { x: L + 1.5, z: -2.5, kat: PI / 2 }, 2)
-    .cel('wyjscie', 'Wyjście na plac', 'Wyjdź z gmachu', 0, 16, { x: 0, z: 14.9, kat: PI }, 1.7)
-    .cel('bufet', 'Bufet sejmowy', 'Posłuchaj plotek', 8.6, 11.6, { x: 7.4, z: 11.5, kat: PI / 2 }, 1.7)
-    .cel('dziennikarze', 'Dziennikarze', 'Podejdź do kamer', 5.9, -1.6, { x: 5.9, z: -2.9, kat: 0 }, 1.8);
-  b.napisy.push({ x: 0, z: 8, tekst: 'Hol' }, { x: 0, z: -6.6, tekst: 'Sala Sejmu' }, { x: P + 2.4, z: -2.5, tekst: 'Senat' }, { x: L - 2.8, z: -2.5, tekst: 'Komisje' });
-  return b.skoncz({
-    wejscie: { x: 0, z: 12.6, kat: PI }, gdzie: (x, z) => x > L && x < P && z > -5 - GLEBIA && z < ZH,
-    y: (x, z) => (x < SX && z > 9.85 && z < 12.55 ? Math.min(1, (SX - x) / (SX - SG)) * SW : 0),
-    trasy: [[[L + 1.6, -2], [P - 1.6, -2]], [[P - 2.4, -3], [L + 2.4, -3]], [[-1.2, 12], [-1.2, -2.2], [-9, -2.4], [-1.2, -2.2]], [[1.3, 5.2], [1.3, -2.2], [P - 5, -2.5], [1.3, -2.2]], [[L + 5, -2.7], [-3, -1.6]], [[3.9, 12.4], [3.9, 3], [1.9, 0.4], [1.6, -2.6], [1.9, 0.4], [3.9, 3]]],
-    zasieg: Math.max(P, -L) + 3, sila: 0.75, niebo: 2.05,
+    b.cel(`klub/${k.id}`, k.nazwa, 'Porozmawiaj z klubem', p.x + 0.65, p.z(2), stan(p, p.x + 0.4, 0.9), 2);
   });
+  const rzedow = Math.max(1, Math.ceil(d.kluby.length / 2));
+  const L = KON - SZER * rzedow - 1.6;
+  const [WSCH, POLUDNIE] = [16, 17];
+  b.podloga(marmur, L, -KOR, -14, 0);
+  b.sciana('x', -KOR, L, -14, WYS, biala, drzwi.pn.filter((x) => x.gdzie < -14), null).sciana('x', 0, L, -14, WYS, biala, drzwi.pd, null);
+  b.sciana('z', L, -KOR, 0, WYS, biala, [{ gdzie: -KOR / 2, szer: 2.2, wys: 2.8, zamkniete: true }], null).tabliczka('SALE KOMISJI', '#4a5a49', L + 0.14, 3.3, -KOR / 2, PI / 2, 2.2);
+  // Świetlik przez całą długość i niższy sufit nad kolumnami
+  const [SRO, DLU] = [(L - 14) / 2, -14 - L];
+  b.blok(b.lampa, SRO, WYS, -KOR / 2, DLU, 0.05, 2.5);
+  for (const s of [-1, 1]) {
+    b.blok(b.biel, SRO, 3.72, -KOR / 2 + s * 2.03, DLU, 0.42, 1.55).blok(b.bialy, SRO, 3.6, -KOR / 2 + s * 1.62, DLU, 0.14, 0.62);
+    for (const r of [1.18, 1.3]) b.blok(fuga, SRO, 0, -KOR / 2 + s * r, DLU, 0.006, 0.05);
+    b.blok(fuga, SRO, 0, -KOR / 2 + s * 2.62, DLU, 0.006, 0.05);
+    for (let i = 0; i <= rzedow * 2; i++) b.slup(kolumna, KON - (i * SZER) / 2, -KOR / 2 + s * 1.98, 3.62, 0.22);
+    for (let i = 0; i < rzedow; i++) b.naScianie(krata, KON - SZER * i - 1.7, 0.56, s < 0 ? -KOR + 0.115 : -0.115, 1.2, 0.78, s < 0 ? 0 : PI);
+  }
+  // Rząd bez pary: na wolnym miejscu wisi obraz zamiast drzwi
+  for (let i = d.kluby.length; i < rzedow * 2; i++) b.obrazek(i, KON - SZER * (Math.floor(i / 2) + 0.75), 2, i % 2 ? -0.16 : -KOR + 0.16, i % 2 ? PI : 0, 1.8);
+
+  // ----- Galeria nad holem -----
+  for (const [x0, z0, x1, z1] of [[-14, -KOR, WSCH, 0], [-14, 0, -9, POLUDNIE], [11, 0, WSCH, POLUDNIE], [-9, 0, -5, 2.9]] as const) b.podloga(marmur, x0, z0, x1, z1);
+  b.sufit(-14, -KOR, WSCH, POLUDNIE, WYS);
+  b.sciana('x', -KOR, -14, WSCH, WYS, biala, drzwi.pn.filter((x) => x.gdzie > -14), null);
+  b.sciana('z', -14, 0, POLUDNIE, WYS, biala, [], null).sciana('x', POLUDNIE, -14, -9, WYS, biala, [], null);
+  b.sciana('z', WSCH, -KOR, POLUDNIE, WYS, biala, [{ gdzie: 3.6, szer: 2.9, wys: 3, zamkniete: true }], null).sciana('x', POLUDNIE, 11, WSCH, WYS, biala, [{ gdzie: 13.5, szer: 1.6, wys: 2.5, zamkniete: true }], null);
+  // Wejście w korytarz
+  for (const z of [-KOR + 0.2, -0.2]) b.blok(stopien, -14, 0, z, 0.5, 3.4, 0.4).zderz(-14, z, 0.5, 0.4, true);
+  b.blok(b.bialy, -14, 3.4, -KOR / 2, 0.5, WYS - 3.4, KOR).tabliczka('KLUBY I KOŁA', '#4a5a49', -13.73, 3.72, -KOR / 2, PI / 2, 2);
+  // Światło spod sufitu wzdłuż ściany z gabinetami i nad holem
+  b.blok(b.lampa, 1, WYS - 0.05, -KOR + 0.5, 29, 0.05, 0.5);
+  for (const x of [-4, 1, 6]) b.blok(b.lampa, x, WYS - 0.05, 9.5, 3.2, 0.05, 9);
+  for (const x of [-11.5, 13.5]) b.blok(b.lampa, x, WYS - 0.05, 8.5, 0.6, 0.05, 13);
+  for (const [x, z] of [[-9, 0], [-5, 0], [-1, 0], [3, 0], [7, 0], [11, 0], [-9, 2.9], [11, 2.9], [-9, 7.6], [11, 7.6], [-9, 12.3], [11, 12.3]] as const) b.slup(kolumna, x, z, WYS, 0.3);
+  for (const x of [-7, 10.6]) b.mebel(b.czarny, x, 0, -KOR + 0.45, 1.5, 0.95, 0.5);
+  for (const x of [-8.4, -5.6, 9.3, 12]) krzeslo(x, -KOR + 0.5);
+  b.obrazek(0, 14.2, 2.1, -KOR + 0.16, 0, 1.9).obrazek(1, WSCH - 0.16, 2.1, -2.6, -PI / 2, 2.2).obrazek(2, WSCH - 0.16, 2.1, 9.6, -PI / 2, 2.2).kwiat(15.3, -5, 1.7);
+  for (const z of [3, 7.5, 12]) b.obrazek(Math.round(z), -13.84, 2.15, z, PI / 2, 1.8);
+  // Portal sali posiedzeń
+  for (const s of [-1, 1]) b.slup(kolumna, 15.5, 3.6 + s * 2.05, WYS, 0.26).kwiat(15.4, 3.6 + s * 3.1, 1.7);
+  b.blok(stopien, 15.75, 3.15, 3.6, 0.35, 0.55, 3.9).tabliczka('SALA POSIEDZEŃ', '#7a1f2b', 15.55, 3.43, 3.6, -PI / 2, 1.9);
+  b.tabliczka('GALERIA DLA GOŚCI', '#7a1f2b', 13.5, 2.95, POLUDNIE - 0.14, PI, 1.9);
+  // Media: kanapy przy wejściu w korytarz i kamery koło schodów
+  const skora = mat({ color: 0x2b211c }, true);
+  const siedzaMedia: Miejsce[] = [];
+  for (const z of [6.2, 11]) {
+    b.kanapa(skora, -13.15, z, PI / 2, 2.5).kanapa(skora, -10.15, z, -PI / 2, 2.5).mebel(b.czarny, -11.65, 0, z, 0.65, 0.42, 1.3).blok(b.papier, -11.6, 0.42, z + 0.2, 0.24, 0.02, 0.32).blok(b.zelazo, -11.7, 0.42, z - 0.25, 0.3, 0.02, 0.22);
+    for (const [x, dz, kat] of [[-13.02, -0.6, PI / 2], [-13.02, 0.6, PI / 2], [-10.28, 0.4, -PI / 2]] as const) siedzaMedia.push({ x, y: 0, z: z + dz, kat, siedzi: true });
+  }
+  for (const [x, z] of [[-13.1, 2.3], [-12.1, 1.7], [-10.2, 3.5]] as const) { for (let i = 0; i < 3; i++) b.dodaj(b.czarny, new CylinderGeometry(0.014, 0.014, 1.35, 5).rotateZ(0.22).rotateY((i * 2 * PI) / 3).translate(x, 0.67, z)); b.blok(b.czarny, x, 1.35, z, 0.16, 0.2, 0.46).dodaj(b.czarny, new CylinderGeometry(0.07, 0.05, 0.12, 12).rotateX(PI / 2).translate(x, 1.46, z + 0.28)).zderz(x, z, 0.5, 0.5); }
+  b.miejsca['dziennikarze'] = [{ x: -13.1, y: 0, z: 1.65, kat: 0.2, siedzi: false }, { x: -10.2, y: 0, z: 2.85, kat: 0, siedzi: false }, { x: -12.4, y: 0, z: 4, kat: PI - 0.5, siedzi: false }, ...siedzaMedia];
+  b.zderz(-12.4, 4, 0.3, 0.3);
+
+  // ----- Balustrady i schody -----
+  const [G, P] = [-DOL, PODEST - DOL];
+  const pol = G + bieg(2.8);
+  b.balustrada([-5, 0, 0.05], [11, 0, 0.05]).balustrada([-9, 0, 2.9], [-9, 0, POLUDNIE]).balustrada([11, 0, 2.9], [11, 0, POLUDNIE]).balustrada([-9, 0, 2.9], [-5, 0, 2.9]);
+  for (const [x0, k] of [[0.6, -1], [5.4, 1]] as const) b.balustrada([x0, P, 2.9], [x0 + k * 2.3, pol, 2.9]).balustrada([x0 + k * 2.3, pol, 2.9], [x0 + k * 3.3, pol, 2.9]).balustrada([x0 + k * 3.3, pol, 2.9], [x0 + k * 5.6, 0, 2.9]).balustrada([x0 - k * 0.3, G, 5], [x0 - k * 0.3, P, 2.9]).zderz(x0 - k * 0.15, 2.9, 0.3, 0.1);
+  // Od tego miejsca wszystko stoi na posadzce holu
+  b.poziom = -DOL; b.niska = true;
+  b.podloga(posadzka, -9, 0, 11, POLUDNIE);
+  const klocek = (x: number, z: number, w: number, dl: number, h: number): void => { b.blok(gladka, x, 0, z, w, h - 0.05, dl).blok(stopien, x, h - 0.05, z, w + 0.02, 0.05, dl + 0.06); };
+  klocek(3, 1.45, 4.8, 2.9, PODEST);
+  for (let i = 0; i < 7; i++) klocek(3, 5 - 0.3 * (i + 0.5), 4.4, 0.3, (PODEST * (i + 1)) / 7);
+  for (const [x0, k] of [[0.6, -1], [5.4, 1]] as const) {
+    const r = (DOL - PODEST) / 16;
+    for (let i = 0; i < 8; i++) { klocek(x0 + k * 0.2875 * (i + 0.5), 1.45, 0.2875, 2.9, PODEST + r * (i + 1)); klocek(x0 + k * (3.3 + 0.2875 * (i + 0.5)), 1.45, 0.2875, 2.9, PODEST + r * (9 + i)); }
+    klocek(x0 + k * 2.8, 1.45, 1, 2.9, PODEST + r * 8);
+  }
+  // Ściany holu pod galerią i kamienny gzyms na wysokości piętra
+  b.sciana('x', 2.8, -9, -5, DOL, dolna, [], null).sciana('z', -9.1, 2.8, POLUDNIE, DOL, dolna, [{ gdzie: 9.4, szer: 4, wys: 2.65, rama: b.bialy }], null).sciana('z', 11.1, 2.8, POLUDNIE, DOL, dolna, [{ gdzie: 11, szer: 2, wys: 2.5, zamkniete: true }], null);
+  b.sciana('x', -0.1, -5, 11, DOL, dolna, [{ gdzie: 3, szer: 1.7, wys: 1.95, od: PODEST, rama: stopien }], null);
+  b.poziom = 0;
+  for (const [x, z, w, dl] of [[3, 0.02, 16, 0.24], [-9, 9.95, 0.24, 14.3], [11, 9.95, 0.24, 14.3], [-7, 2.9, 4.2, 0.24]] as const) b.blok(stopien, x, -0.32, z, w, 0.33, dl);
+  b.poziom = -DOL;
+  b.sciana('x', POLUDNIE, -9.1, 11.1, DOL + WYS, dolna, [{ gdzie: 2, szer: 3.2, wys: 2.8, zamkniete: true }], null).blok(stopien, 1, DOL - 0.3, POLUDNIE - 0.05, 20, 0.33, 0.3);
+  for (const x of [-6, -2, 2, 6, 9.4]) b.naScianie(b.szyba, x, DOL + 2.1, POLUDNIE - 0.12, 1.9, 2.9, PI);
+  // Marmurowy portal na podeście: przejście do Senatu
+  for (const s of [-1, 1]) b.blok(stopien, 3 + s * 1.03, PODEST, 0.06, 0.32, 1.95, 0.2);
+  b.blok(stopien, 3, PODEST + 1.93, 0.06, 2.4, 0.3, 0.24).tabliczka('SENAT', '#2c3d72', 3, PODEST + 2.08, 0.19, 0, 0.95);
+  b.podloga(marmur, 1.9, -2.6, 4.1, 0, PODEST).blok(b.lampa, 3, PODEST + 2.02, -1.4, 2, 0.04, 2.2);
+  for (const s of [-1, 1]) b.blok(b.bialy, 3 + s * 1, PODEST, -1.3, 0.08, 2.05, 2.5);
+  b.blok(b.bialy, 3, PODEST, -2.6, 2.1, 2.05, 0.08).blok(b.stolarka, 3, PODEST, -2.52, 0.95, 1.9, 0.06).blok(b.plycina, 3, PODEST + 0.95, -2.49, 0.65, 0.75, 0.06).blok(b.plycina, 3, PODEST + 0.15, -2.49, 0.65, 0.65, 0.06).blok(b.zloto, 3.36, PODEST + 0.9, -2.46, 0.03, 0.14, 0.05);
+  // Zasłony w wejściu do Sali Kolumnowej i smuga ciepłego światła na jej parkiecie
+  const zaslona = mat({ color: 0x3d4a47 }, true);
+  b.podloga(parkiet, -13.6, 7.2, -9, 11.6, 0.01).blok(mat({ color: 0x3a2a1c }), -13.6, 0, 9.4, 0.1, 2.8, 4.4);
+  for (const s of [-1, 1]) {
+    b.blok(mat({ color: 0x54402c }), -11.4, 0, 9.4 + s * 2.1, 4.4, 2.8, 0.1);
+    const g = new PlaneGeometry(1, 1, 26, 12);
+    const q = g.attributes['position']!;
+    for (let i = 0; i < q.count; i++) {
+      const [u, t] = [q.getX(i) + 0.5, 0.5 - q.getY(i)]; // od ściany do środka i od góry do dołu
+      const zwis = t < 0.62 ? 1 - 0.78 * Math.pow(t / 0.62, 1.7) : 0.22 + 0.1 * ((t - 0.62) / 0.38);
+      q.setXYZ(i, -9.02 + 0.07 * Math.sin(u * 40) * (0.5 + t * 0.5), 2.62 * (1 - t), 9.4 + s * (2 - 2.04 * u * zwis));
+    }
+    g.computeVertexNormals(); b.dodaj(zaslona, g).blok(b.mosiadz, -8.98, 0.98, 9.4 + s * 1.77, 0.1, 0.06, 0.5);
+  }
+  b.blok(mat({ color: 0x3a2c1e }), -11.4, 2.75, 9.4, 4.5, 0.06, 4.4).blok(zaslona, -9, 2.45, 9.4, 0.12, 0.22, 4).tabliczka('SALA KOLUMNOWA', '#5a4322', -8.98, 2.96, 9.4, PI / 2, 1.9);
+  b.tabliczka('STOŁÓWKA', '#5a3a22', 10.98, 2.92, 11, -PI / 2, 1.7);
+  // Pod schodami: gablota z laską marszałkowską, tablice pamiątkowe, czarne stoły
+  b.mebel(b.stolarka, -4.6, 0, 3.35, 1.1, 0.25, 0.6).blok(b.stolarka, -4.6, 1.95, 3.35, 1.1, 0.12, 0.6).blok(b.bialy, -4.6, 0.25, 3.1, 1, 1.7, 0.03).walec(b.zloto, -4.6, 0.3, 3.35, 0.03, 1.45, 0.03, 8).dodaj(b.zloto, new SphereGeometry(0.08, 10, 8).translate(-4.6, 1.8, 3.35));
+  for (const i of [-1, 1]) for (const k of [-1, 1]) b.blok(b.stolarka, -4.6 + i * 0.52, 0.25, 3.35 + k * 0.27, 0.05, 1.7, 0.05);
+  const tablica = obraz(tablicaMarmur());
+  b.naScianie(tablica, -3.3, 1.35, 2.99, 0.95, 1.4, 0).naScianie(tablica, 9.6, 1.35, 2.99, 0.95, 1.4, 0);
+  stolik(-1.2, 3.55); stolik(7.6, 3.55);
+  b.walec(b.mosiadz, 5.9, 0, 6, 0.28, 0.04).walec(b.mosiadz, 5.9, 0, 6, 0.025, 1.3, 0.025, 8).blok(b.mosiadz, 5.9, 1.05, 6, 0.8, 1.05, 0.04).zderz(5.9, 6, 0.6, 0.4).naScianie(jasny(0xdfe8df), 5.9, 1.57, 6.03, 0.72, 0.96, 0);
+  // Straż przy wejściu
+  b.mebel(b.stolarka, -2.2, 0, 14.9, 1.8, 1.05, 0.7).blok(stopien, -2.2, 1.05, 14.9, 1.9, 0.05, 0.8);
+  for (const s of [-1, 1]) b.blok(b.bialy, 2 + s * 0.75, 0, 14.7, 0.14, 2.2, 0.5).zderz(2 + s * 0.75, 14.7, 0.14, 0.5);
+  b.blok(b.bialy, 2, 2.2, 14.7, 1.64, 0.18, 0.5).kwiat(-8.4, 15.9, 1.8).kwiat(10.4, 15.9, 1.8).kwiat(10.4, 3.5, 1.8);
+  b.poziom = 0; b.niska = false;
+
+  b.miejsca['straz'] = [{ x: -2.2, y: G, z: 15.7, kat: PI, siedzi: false }, { x: 4, y: G, z: 15.4, kat: PI, siedzi: false }, { x: 14.9, y: 0, z: 1, kat: -PI / 2 + 0.3, siedzi: false }];
+  for (const m of b.miejsca['straz']) b.zderz(m.x, m.z, 0.3, 0.3);
+  // Rozmowy na boku: pary i trójki, środek przejść zostaje wolny
+  const grupa = (x: number, z: number, n: number, y = 0): Miejsce[] => pow(n, (i) => { const a = (i * 2 * PI) / n + x; return { x: x + Math.sin(a) * 0.55, y, z: z + Math.cos(a) * 0.55, kat: a + PI, siedzi: false }; });
+  b.miejsca['kuluary'] = [...grupa(-5.6, 7, 3, G), ...grupa(8.4, 8, 2, G), ...grupa(-6.6, 13, 2, G), ...grupa(7.4, 13.6, 3, G), ...grupa(12.6, 9, 3), ...grupa(12.4, -1.2, 2), ...grupa(-3.2, -1.1, 2), ...grupa(5.4, -1.1, 3)];
+  for (const m of b.miejsca['kuluary']) b.zderz(m.x, m.z, 0.3, 0.3);
+
+  b.cel('sejm', 'Sala posiedzeń Sejmu', 'Wejdź na salę', 15.7, 3.6, { x: 13.7, z: 3.6, kat: -PI / 2 }, 2.3)
+    .cel('galeria', 'Galeria dla gości', 'Wejdź na galerię', 13.5, 16.8, { x: 13.5, z: 15.3, kat: PI }, 1.8)
+    .cel('dziennikarze', 'Media na kanapach', 'Podejdź do dziennikarzy', -11.6, 4.4, { x: -11.3, z: 2.4, kat: 0 }, 2.3)
+    .cel('komisje', 'Sale komisji', 'Wybierz komisję', L, -KOR / 2, { x: L + 1.5, z: -KOR / 2, kat: PI / 2 }, 2)
+    .cel('senat', 'Sala posiedzeń Senatu', 'Przejdź do Senatu', 3, 0.2, { x: 3, z: 1.5, kat: 0 }, 1.6)
+    .cel('kolumnowa', 'Sala Kolumnowa', 'Wejdź za zasłonę', -8.9, 9.4, { x: -7.4, z: 9.4, kat: PI / 2 }, 2)
+    .cel('stolowka', 'Stołówka sejmowa', 'Wejdź na obiad', 10.9, 11, { x: 9.5, z: 11, kat: -PI / 2 }, 1.8)
+    .cel('wyjscie', 'Wyjście na plac', 'Wyjdź z gmachu', 2, 17, { x: 2, z: 15.8, kat: PI }, 1.6);
+  b.napisy.push({ x: 1.5, z: 10, tekst: 'Hol' }, { x: -11.6, z: 8.9, tekst: 'Media' }, { x: 18.6, z: 3.9, tekst: 'Sejm' }, { x: 3, z: 2.2, tekst: 'Senat' }, { x: -5.2, z: 9.8, tekst: 'Kolumnowa' }, { x: 7.8, z: 11.4, tekst: 'Stołówka' }, { x: 13.5, z: 14.6, tekst: 'Galeria' }, { x: L - 2.8, z: -2.5, tekst: 'Komisje' });
+  const tam = (...l: [number, number][]): Trasa => [...l, ...l.slice(1, -1).reverse()];
+  return b.skoncz({
+    wejscie: { x: 2, z: 13.4, kat: PI }, gdzie: (x, z) => x > L && x < WSCH && z > -KOR - GLEBIA && z < POLUDNIE, y: wysokosc,
+    trasy: [tam([L + 1.6, -2.4], [14, -2.9]), tam([13.2, -3.6], [L + 2.4, -3.3]), tam([-2.4, 12], [2.2, 6.6], [2.6, 1.6], [-7, 1.6], [-7, -2], [KON - 5, -2.6]), tam([6.4, 11.8], [4, 7.2], [3.6, 1.3], [12.4, 1.3], [13.2, 5.6]), tam([KON - 3, -2.8], [-8.2, -2.2]), tam([-3.6, 11], [4.6, 10.4], [8.6, 10.6])],
+    zasieg: (WSCH - L) / 2 + 3, srodek: (WSCH + L) / 2, sila: 0.7, niebo: 2.1,
+  });
+}
+
+// ---------- Sala Kolumnowa i stołówka ----------
+
+/** Sala narad klubów i wysłuchań: dwa rzędy białych kolumn, stół prezydialny i krzesła dla gości. */
+export function salaKolumnowa(): Strefa {
+  const b = new Dom();
+  const [X, Z, H] = [11, 7, 5.2];
+  const [sciana, parkiet, kolumna, czerwony] = [mat({ map: sztukateria('#f2ecdc', '#e9e1cd', H) }), mat({ map: drewno('#a87a4c', 21) }), mat({ map: zlobki(), color: 0xffffff, emissive: 0x2c2a24 }), mat({ map: wykladzina('#8f2230') })];
+  b.podloga(parkiet, -X, -Z, X, Z).sufit(-X, -Z, X, Z, H).blok(czerwony, 0.6, 0, 0, 14, 0.012, 1.5);
+  b.sciana('x', -Z, -X, X, H, sciana, [], null).sciana('x', Z, -X, X, H, sciana, [], null).sciana('z', -X, -Z, Z, H, sciana, [], null).sciana('z', X, -Z, Z, H, sciana, [{ gdzie: 0, szer: 2.6, wys: 2.9, zamkniete: true }], null);
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) b.slup(kolumna, -8.6 + i * 3.5, s * 4.9, H, 0.34);
+  for (let i = 0; i < 5; i++) b.naScianie(b.szyba, -6.9 + i * 3.5, 2.75, -Z + 0.12, 1.8, 3.2, 0).obrazek(i, -6.9 + i * 3.5, 2.5, Z - 0.16, PI, 1.7);
+  // Żyrandole: pierścień świec na mosiężnej obręczy
+  for (const x of [-5, 0.5, 6]) { b.dodaj(b.mosiadz, new TorusGeometry(0.75, 0.03, 6, 28).rotateX(PI / 2).translate(x, H - 1.3, 0)).walec(b.mosiadz, x, H - 1.3, 0, 0.02, 1.3, 0.02, 6); for (let i = 0; i < 12; i++) { const a = (i * PI) / 6; b.dodaj(b.lampa, new SphereGeometry(0.075, 8, 6).translate(x + Math.sin(a) * 0.75, H - 1.2, Math.cos(a) * 0.75)); } }
+  // Prezydium na podwyższeniu
+  b.blok(b.drewno, -9.6, 0, 0, 2.6, 0.001, 7).mebel(b.drewno, -8.5, 0, 0, 0.8, 0.78, 5.4).blok(b.bialy, -8.5, 0.78, 0, 0.9, 0.04, 5.5);
+  b.miejsca['prezydium'] = [-1.8, 0, 1.8].map((z) => b.siedzenie('skora', -9.4, z, PI / 2));
+  for (const z of [-1.8, 0, 1.8]) b.walec(b.czarny, -8.4, 0.82, z, 0.05, 0.02).pret(b.czarny, [-8.4, 0.82, z], [-8.62, 1.12, z], 0.009);
+  b.godloNa(-X + 0.15, 3.4, 0, PI / 2, 1.2); flagi(b, [[-10.3, 0, -2.6, false], [-10.3, 0, 2.6, true]], 2.9);
+  b.miejsca['goscie'] = [];
+  for (let r = 0; r < 6; r++) for (const s of [-1, 1]) for (let i = 0; i < 4; i++) b.miejsca['goscie'].push(b.siedzenie('goscie', -5.2 + r * 1.35, s * (1.25 + i * 0.68), -PI / 2));
+  // Stół z materiałami organizacji
+  b.mebel(b.jasneDrewno, 7.2, 0, -6.1, 2.6, 0.8, 0.7);
+  for (let i = 0; i < 6; i++) b.blok([b.papier, b.szyba, mat({ color: 0x4d7a9a })][i % 3]!, 6.2 + i * 0.4, 0.8, -6.1, 0.24, 0.03 + (i % 3) * 0.03, 0.32);
+  b.miejsca['stol'] = [{ x: 7.2, y: 0, z: -6.62, kat: 0, siedzi: false }]; b.kwiat(10.3, -6.3, 1.8).kwiat(10.3, 6.3, 1.8);
+  b.cel('narada', 'Stół prezydialny', 'Zwołaj naradę klubu', -8.2, 0, { x: -6.6, z: 0, kat: -PI / 2 }, 2)
+    .cel('wysluchanie', 'Wysłuchanie publiczne', 'Porozmawiaj z organizacjami', 7.2, -5.8, { x: 7.2, z: -4.4, kat: PI }, 2)
+    .cel('drzwi', 'Wyjście', 'Wróć do holu', X, 0, { x: X - 1.5, z: 0, kat: -PI / 2 }, 1.9);
+  b.napisy.push({ x: -8.6, z: 3.6, tekst: 'Prezydium' }, { x: 7.4, z: -3.2, tekst: 'Organizacje' }, { x: 9.4, z: 1.4, tekst: 'Hol' });
+  return b.skoncz({ wejscie: { x: X - 1.5, z: 0, kat: -PI / 2 }, gdzie: (x, z) => Math.abs(x) < X && Math.abs(z) < Z, trasy: [[[8.8, 4.1], [-6.4, 4.1]]], zasieg: 14, sila: 0.8, niebo: 2.05 });
+}
+export const STOLIKOW = 10;
+/** Stołówka: lada, okna na ogród i stoliki, przy których siedzą razem ludzie z różnych partii. Jedno krzesło przy każdym jest wolne dla gracza. */
+export function stolowka(): Strefa {
+  const b = new Dom();
+  const [X, Z, H] = [10.5, 7, 3.7];
+  const [sciana, plytki, posadzka, blat, sok, zupa, chleb] = [mat({ color: 0xf1ead6 }), mat({ map: kamien('#dfe6e0', [0.3, 0.3], 14, true) }), mat({ map: szachownica() }), mat({ color: 0xece3cf }), mat({ color: 0xd9822b }), mat({ color: 0xb8432c }), mat({ color: 0xc08a4a })];
+  b.podloga(posadzka, -X, -Z, X, Z).sufit(-X, -Z, X, Z, H);
+  b.sciana('x', -Z, -X, X, H, plytki, [], null).sciana('x', Z, -X, X, H, sciana, [{ gdzie: -8, szer: 2, wys: 2.5, zamkniete: true }]).sciana('z', -X, -Z, Z, H, sciana).sciana('z', X, -Z, Z, H, sciana);
+  for (const x of [-6.5, -2, 2.5, 7]) for (const z of [-1.5, 3.5]) b.dodaj(b.lampa, new CylinderGeometry(0.34, 0.42, 0.16, 20).translate(x, H - 0.95, z)).walec(b.zelazo, x, H - 0.9, z, 0.012, 0.9, 0.012, 5);
+  for (const z of [-3.6, -0.6, 2.4, 5.2]) b.naScianie(b.szyba, X - 0.13, 2.2, z, 1.9, 2.2, -PI / 2);
+  for (const [i, x] of [-3.6, 0.6, 4.8].entries()) b.obrazek(i, x, 2.2, Z - 0.16, PI, 1.7);
+  // Lada z szybą, garnkami i tablicą dnia
+  b.mebel(b.jasneDrewno, 0, 0, -5.2, 12, 0.92, 0.8).blok(b.bialy, 0, 0.92, -5.2, 12.2, 0.05, 0.95).mebel(b.bialy, 0, 0, -6.65, 12, 0.9, 0.5);
+  b.blok(mat({ color: 0xcfe3e6, transparent: true, opacity: 0.35 }), -1.5, 0.97, -5.35, 6.5, 0.5, 0.04);
+  for (let i = 0; i < 7; i++) { const x = -4.2 + i * 0.9; b.walec(b.czarny, x, 0.97, -5.05, 0.24, 0.13, 0.27, 16).walec([zupa, chleb, b.zielen, sok][i % 4]!, x, 1.08, -5.05, 0.22, 0.03, 0.22, 16); }
+  for (let i = 0; i < 9; i++) b.walec(b.bialy, 2.6 + (i % 3) * 0.28, 0.97, -5.3 + Math.floor(i / 3) * 0.2, 0.1, 0.05 + (i % 4) * 0.05, 0.12, 12);
+  b.walec(b.czarny, 4.6, 0.97, -5.2, 0.2, 0.5, 0.17, 14).tabliczka('DANIE DNIA: PIEROGI', '#2c3a30', -1.5, 2.65, -Z + 0.14, 0, 3.4).tabliczka('KOMPOT 6 ZŁ', '#2c3a30', 3.6, 2.65, -Z + 0.14, 0, 2.2);
+  b.miejsca['bufet'] = [-2.4, 2.2].map((x) => ({ x, y: 0, z: -5.95, kat: 0, siedzi: false }));
+  b.miejsca['kolejka'] = [0.8, 1.6].map((x) => ({ x, y: 0, z: -4.2, kat: PI, siedzi: false })); for (const m of b.miejsca['kolejka']) b.zderz(m.x, m.z, 0.3, 0.3);
+  // Stoliki: trzy zajęte krzesła i jedno wolne, od strony przejścia
+  for (let i = 0; i < STOLIKOW; i++) {
+    const [x, z] = [-7.6 + (i % 5) * 3.8, i < 5 ? -1.6 : 3.2];
+    b.mebel(blat, x, 0.72, z, 1.15, 0.05, 1.15).walec(b.zelazo, x, 0, z, 0.05, 0.72, 0.05, 8).walec(b.zelazo, x, 0, z, 0.32, 0.03);
+    b.miejsca[`stolik/${i}`] = [b.siedzenie('stol', x - 0.95, z, PI / 2), b.siedzenie('stol', x, z - 0.95, 0), b.siedzenie('stol', x + 0.95, z, -PI / 2)];
+    b.siedzenie('stol', x, z + 0.95, PI);
+    for (const [k, [dx, dz]] of ([[-0.35, 0], [0, -0.35], [0.35, 0]] as const).entries()) b.walec(b.bialy, x + dx, 0.77, z + dz, 0.12, 0.015, 0.14, 14).walec([chleb, zupa, b.zielen][(i + k) % 3]!, x + dx, 0.785, z + dz, 0.09, 0.02, 0.08, 10).walec([sok, b.szyba][(i + k) % 2]!, x + dx * 0.6 + 0.16, 0.77, z + dz * 0.6 + 0.16, 0.035, 0.12, 0.04, 8);
+    b.cel(`stolik/${i}`, `Stolik ${i + 1}`, 'Dosiądź się', x, z, { x: x + 0.35, z: z + 1.55, kat: PI + 0.2 }, 1.85);
+  }
+  b.kwiat(-9.8, -4, 1.7).kwiat(9.8, 6.3, 1.7).mebel(b.drewno, -5.4, 0, 6.5, 1.3, 1, 0.5);
+  b.cel('bufet', 'Lada', 'Posłuchaj plotek przy ladzie', -1.6, -4.9, { x: -1.6, z: -3.6, kat: PI }, 1.7)
+    .cel('drzwi', 'Wyjście', 'Wróć do holu', -8, Z, { x: -8, z: 5.7, kat: PI }, 1.7);
+  b.napisy.push({ x: 0, z: -5.7, tekst: 'Lada' }, { x: -8, z: 6.2, tekst: 'Hol' });
+  return b.skoncz({ wejscie: { x: -8, z: 5.6, kat: 2.5 }, gdzie: (x, z) => Math.abs(x) < X && Math.abs(z) < Z, trasy: [[[-9.6, 0.9], [9.6, 0.9]], [[8.6, 5.3], [-6, 5.3]]], zasieg: 13, sila: 0.85, niebo: 2.05 });
 }
 
 // ---------- Plac przed Sejmem ----------
