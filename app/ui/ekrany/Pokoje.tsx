@@ -1,0 +1,91 @@
+/** Co da się załatwić w poszczególnych miejscach budynku. Wszystko korzysta z tych samych poleceń co zwykłe ekrany, więc nic nie jest dostępne wyłącznie na piechotę. */
+import type { WidokParlamentu } from '../../../engine/src/index.ts';
+import { Czlowiek, Info, Karta, Kropka, Pasek, uzyjDanych, uzyjGry, uzyjPartii, type Ekran } from '../czesci.tsx';
+import { ETAP, GLOS, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
+import { Kuluary } from './Parlament.tsx';
+import { Resort } from './Rzad.tsx';
+import { Skrzynka } from './Skrzynka.tsx';
+
+export type Otworz = (e: Ekran, start?: string) => void;
+type Parl = { p: WidokParlamentu; otworz: Otworz };
+const GLOSOWANE = ['podpisy', 'komisja', 'czytanie', 'druga', 'ponownie', 'weto'];
+/** Stanowisko klubu, które warto usłyszeć: najbliższe głosowania najpierw. */
+export const sprawyKlubu = (p: WidokParlamentu, klub: string) => p.druki.filter((d) => d.trwa && GLOSOWANE.includes(d.etap)).sort((a, b) => a.tygodni - b.tygodni).flatMap((d) => { const x = d.stanowiska.find((y) => y.partia === klub); return x ? [{ d, x }] : []; });
+
+export function Biurko({ otworz }: { otworz: Otworz }) {
+  const { v, wynik } = uzyjGry();
+  const czeka = v.wydarzenia.length + v.sprawy.length + v.oferty.length;
+  return <>{czeka || wynik ? <Skrzynka /> : <p>Blat jest pusty. Wszystkie sprawy tej tury są załatwione.</p>}
+    <p className="przyciski lewo"><button type="button" onClick={() => otworz('dzialania')}>Działania</button><button type="button" onClick={() => otworz('narada')}>Sala narad</button><button type="button" onClick={() => otworz('parlament', 'nowy')}>Napisz projekt ustawy</button><button type="button" onClick={() => otworz('partia')}>Sprawy partii</button></p></>;
+}
+export function Marszalek({ p, izba, otworz, naSale }: Parl & { izba: 0 | 1; naSale: () => void }) {
+  const { v } = uzyjGry();
+  const m = v.panstwo.marszalkowie[izba]!;
+  const porzadek = v.posiedzenie.filter((x) => x.izba === izba);
+  const kolejne = p.druki.filter((d) => d.trwa && d.izba === izba).sort((a, b) => a.tygodni - b.tygodni).slice(0, 6);
+  return <><p>{m.osoba ? <>{m.izba.charAt(0).toUpperCase() + m.izba.slice(1)}: <Czlowiek {...m.osoba} />.</> : 'Fotel marszałka jest pusty.'} Zastępcy: {p.izby[izba]!.zastepcy.map((x, i) => <span key={x.id}>{i > 0 && ', '}<Czlowiek {...x} /></span>)}.</p>
+    <h3>Porządek obrad</h3>
+    {porzadek.length ? <><ul className="zadania">{porzadek.map((x) => <li key={x.klucz} className={x.wazny ? 'pilne' : ''}>{x.wazny && <span aria-label="Ważne">!</span>}{x.tytul} <span className="drobne">{x.komisja ?? 'cała izba'}, {x.faza}</span></li>)}</ul><p className="przyciski lewo"><button type="button" className="glowny" onClick={naSale}>Idź na salę</button></p></> : <p className="drobne">Na tym posiedzeniu izba nad niczym nie głosuje.</p>}
+    <h3>W kolejce</h3>
+    {kolejne.length ? <ul className="programy">{kolejne.map((d) => <li key={d.id}><b>{d.nazwa}</b><small>druk {d.id} · {ETAP[d.etap]} · {d.tygodni > 0 ? `jeszcze ${ile(d.tygodni, TYGODNIE)}` : 'teraz'}</small></li>)}</ul> : <p className="drobne">Żaden projekt nie czeka w tej izbie.</p>}
+    <p className="przyciski lewo"><button type="button" onClick={() => otworz('parlament', 'nowy')}>Złóż projekt ustawy</button><button type="button" onClick={() => otworz('parlament', 'obrady')}>Wszystkie projekty</button><button type="button" onClick={() => otworz('parlament', 'izby')}>Izby i komisje</button></p></>;
+}
+export function Klub({ p, id, otworz }: Parl & { id: string }) {
+  const { v, rob, zajete } = uzyjGry();
+  const x = uzyjPartii()(id);
+  if (!x) return <p>Ten klub właśnie się rozwiązał. Na drzwiach został jaśniejszy ślad po tabliczce.</p>;
+  const sprawy = sprawyKlubu(p, id);
+  const izby = p.izby.flatMap((i) => { const k = i.kluby.find((y) => y.partia === id); return k ? [{ ...k, izba: i.m }] : []; });
+  return <><p>{izby.map((k) => `${k.izba}: ${ile(k.ile, MANDATY)}${k.grupa ? ` (${k.grupa})` : ''}`).join(', ')}. {izby.flatMap((k) => (k.szef ? [k.szef] : [])).slice(0, 1).map((s) => <span key={s.id}>Klubem kieruje <Czlowiek {...s} />.</span>)}</p>
+    <p>Relacje z nami: <b>{x.relacja}</b> <Pasek ile={x.relacja + 100} max={200} znacznik={100} opis={`Relacje: ${x.relacja}`} /></p>
+    <h3>O czym warto porozmawiać</h3>
+    {sprawy.length ? <ul className="kluby">{sprawy.slice(0, 6).map(({ d, x: s }) => <li key={d.id}><b>{d.nazwa}</b><span className={`glos ${s.glos}`}>{GLOS[s.glos]}{s.umowa ? ' (umowa)' : s.niepewny ? ' (waha się)' : ''}</span>
+      <span className="drobne">{s.powody.map((q) => `${q.za ? '+' : '−'} ${q.tekst}`).join(' · ') || 'Brak wyraźnego zdania'}</span>
+      {d.rozmowy.includes(id) ? <span className="drobne">O tym już rozmawialiście.</span> : <Kuluary druk={d.id} klub={id} glos={s.glos} nasz={d.moj} zlagodz={d.moj && d.rodzaj === 'program' && d.skala === 1} />}</li>)}</ul> : <p className="drobne">Żaden projekt nie czeka na głos tego klubu.</p>}
+    {v.inicjatywy[id] && <><h3>Wasza inicjatywa <Info>Każdy gest zajmuje dzień lidera. Druga strona odpowie zgodnie z relacjami i swoim stylem.</Info></h3><ul className="inicjatywy">{v.inicjatywy[id].map((d) => <li key={d.id}><button type="button" disabled={zajete || d.przeszkoda !== null} onClick={() => void rob('inicjatywa', { id: d.id, partner: id })}>{d.nazwa}</button>{d.przeszkoda && <span className="powod">{d.przeszkoda}</span>}</li>)}</ul></>}
+    <p className="przyciski lewo"><button type="button" onClick={() => otworz('partie')}>Partie i umowy</button></p></>;
+}
+export function Dziennikarze({ otworz }: { otworz: Otworz }) {
+  const { v, sl, rob, zajete } = uzyjGry();
+  const { relacje, rozmowa } = v.redakcje;
+  return <><p>Kamery stoją tu od rana. Możesz też umówić się z naczelnym bez mikrofonów: zajmuje to dzień lidera, najwyżej raz na dwa tygodnie.</p>
+    {v.wiadomosci.length > 0 && <><h3>O to dziś pytają</h3><ul className="punkty">{v.wiadomosci.slice(0, 3).map((x, i) => <li key={i}>{x.tekst}</li>)}</ul></>}
+    <h3>Redakcje</h3>{rozmowa && <p className="powod">{rozmowa}</p>}
+    <ul className="inicjatywy">{[...sl.media].sort((a, b) => b.zasieg - a.zasieg).slice(0, 8).map((m) => <li key={m.id}><button type="button" disabled={zajete || rozmowa !== null} onClick={() => void rob('rozmowaZNaczelnym', { medium: m.id })}>{m.nazwa}</button><span className="drobne">stosunek do nas: {Math.round(relacje[m.id] ?? 0)}</span></li>)}</ul>
+    <p className="przyciski lewo"><button type="button" onClick={() => otworz('dzialania')}>Umów wywiad</button><button type="button" onClick={() => otworz('media')}>Biuro prasowe</button></p></>;
+}
+/** Plotki są prawdziwe: to ślady planów rywali i kluby, które się wahają. */
+export function Bufet({ p, otworz }: Parl) {
+  const { v, rob, zajete } = uzyjGry();
+  const partia = uzyjPartii();
+  const waha = [...new Set(v.partie.map((x) => x.id))].filter((x) => x !== v.gracz).flatMap((id) => sprawyKlubu(p, id).filter((y) => y.x.niepewny && !y.x.umowa).slice(0, 1).map((y) => ({ id, ...y }))).slice(0, 4);
+  const slady = v.rywale.filter((r) => r.slad && !r.plan && partia(r.partia)).slice(0, 4);
+  return <><p>Przy pierogach mówi się więcej niż z mównicy.</p>
+    <h3>Kto się waha</h3>{waha.length ? <ul className="punkty">{waha.map(({ id, d }) => <li key={id}><Kropka kolor={partia(id)?.kolor ?? '#888'} /><b>{partia(id)?.skrot}</b> nie wie, co zrobić z projektem „{d.nazwa}”.</li>)}</ul> : <p className="drobne">Wszyscy udają, że od dawna wiedzą, jak zagłosują.</p>}
+    <h3>Kto coś knuje</h3>{slady.length ? <ul className="inicjatywy">{slady.map((r) => <li key={r.partia}><span><b>{partia(r.partia)!.lider}</b>: {r.slad}</span><button type="button" disabled={zajete} onClick={() => void rob('rywal', { partia: r.partia, co: 'rozpracuj' })}>Rozpracuj plan</button></li>)}</ul> : <p className="drobne">Cisza. Albo nikt nic nie planuje, albo zamilkli na Twój widok.</p>}
+    <p className="przyciski lewo"><button type="button" onClick={() => otworz('rywale')}>Plany rywali</button></p></>;
+}
+export function Minister({ resort, otworz }: { resort: string; otworz: Otworz }) {
+  const r = uzyjDanych('rzad');
+  const x = r?.resorty.find((y) => y.id === resort);
+  if (!r) return <p aria-busy>Sekretariat szuka teczki…</p>;
+  if (!x) return <p>Tego resortu już nie ma.</p>;
+  return <><ul className="resorty"><Resort x={x} r={r} /></ul><p className="przyciski lewo"><button type="button" onClick={() => otworz('rzad', 'programy')}>Programy rządu</button><button type="button" onClick={() => otworz('rzad', 'ministerstwa')}>Wszystkie resorty</button></p></>;
+}
+export function Sekretariat({ resort }: { resort: string }) {
+  const { v, sl } = uzyjGry();
+  const problemy = v.spoleczenstwo.problemy.filter((p) => sl.resorty.find((x) => x.id === resort)?.problemy.includes(p.id));
+  return <>{problemy.map((p) => { const swoje = sl.programy.filter((x) => x.problem === p.id); const dziala = v.rzad.programy.flatMap((y) => { const d = swoje.find((x) => x.id === y.id); return d ? [{ ...y, d }] : []; }); const mozna = v.rzad.mozliwe.filter((m) => !dziala.some((y) => y.id === m.id)).flatMap((m) => { const d = swoje.find((x) => x.id === m.id); return d ? [d] : []; });
+    return <Karta key={p.id} poziom={3} tytul={p.nazwa} dodatek={<span className="drobne">skala problemu {p.poziom} na 100</span>}><p>{p.opis}</p>
+      {dziala.length ? <ul className="programy">{dziala.map((y) => <li key={y.id}><b>{y.d.nazwa}</b><Pasek ile={y.postep} opis={`Postęp: ${y.postep}%`} /><small>{y.zaTygodni ? `pierwsze skutki za ${ile(y.zaTygodni, TYGODNIE)}` : `działa w ${y.postep}%`}</small></li>)}</ul> : <p className="drobne">Resort nie prowadzi tu żadnego nowego programu.</p>}
+      {mozna.length > 0 && <details><summary>Pomysły w szufladzie ({mozna.length})</summary><ul className="punkty">{mozna.map((d) => <li key={d.id}><b>{d.nazwa}.</b> {d.opis} <span className="drobne">{koszt(d.kosztMld)}</span></li>)}</ul></details>}</Karta>; })}</>;
+}
+export function Komisja({ p, id, otworz }: Parl & { id: string }) {
+  const { v } = uzyjGry();
+  const partia = uzyjPartii();
+  const k = p.izby.flatMap((i) => i.komisje).find((x) => x.id === id);
+  const druki = p.druki.filter((d) => d.trwa && d.etap === 'komisja' && d.komisja.nazwa === k?.nazwa);
+  return <><p>{k?.partia ? `Przewodniczy ${partia(k.partia)?.nazwa}.` : 'Komisja nie ma przewodniczącego.'} Zasiada tu {ile(k?.sala.length ?? 0, ['osoba', 'osoby', 'osób'])}{k?.sala.some((x) => x.partia === v.gracz) ? ', w tym ktoś z Twojej partii' : ''}.</p>
+    <h3>Nad czym pracuje</h3>{druki.length ? <ul className="programy">{druki.map((d) => <li key={d.id}><b><Kropka kolor={partia(d.kto)?.kolor ?? '#888'} />{d.nazwa}</b><small>druk {d.id}, {d.tygodni > 0 ? `jeszcze ${ile(d.tygodni, TYGODNIE)}` : 'głosowanie na tym posiedzeniu'}</small></li>)}</ul> : <p className="drobne">Na stole leży tylko protokół z poprzedniego posiedzenia.</p>}
+    <p className="przyciski lewo"><button type="button" onClick={() => otworz('parlament', 'obrady')}>Rozgrywka w komisjach i poprawki</button></p></>;
+}

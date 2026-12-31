@@ -2,6 +2,7 @@
 import { AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CapsuleGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide, Group, HemisphereLight, InstancedMesh, LatheGeometry, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshPhongMaterial, PlaneGeometry, PointLight, Quaternion, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector2, Vector3, type Material } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Miejsce } from './ludzie.ts';
+import { prostokat, teren, type Punkt, type Teren } from './teren.ts';
 import { drewno, dywan, flaga, godlo, kamien, kotara, krysztaly, medalion, okno, plotno, wstega, wykladzina } from './tekstury.ts';
 
 export type Pokoj = 'sejm' | 'senat' | 'komisja' | 'palac';
@@ -11,6 +12,7 @@ export interface Wnetrze {
   /** Punkt, z którego widać całość, i cel, na który patrzy kamera. */
   galeria: { z: readonly [number, number, number]; na: readonly [number, number, number] };
   /** Wysokość, na której wiszą tabliczki klubów. */ etykiety: number;
+  /** Spacer po sali: gdzie wolno stanąć i gdzie są drzwi. */ spacer?: { teren: Teren; wejscie: Punkt }; galeriaSpacer?: { teren: Teren; wejscie: Punkt };
 }
 const [PI, cos, sin] = [Math.PI, Math.cos, Math.sin];
 const pow = <T,>(n: number, f: (i: number) => T): T[] => Array.from({ length: n }, (_, i) => f(i));
@@ -18,7 +20,7 @@ const pow = <T,>(n: number, f: (i: number) => T): T[] => Array.from({ length: n 
 const kuPunktowi = (x: number, z: number, cx = 0, cz = 0): number => Math.atan2(cx - x, cz - z);
 
 /** Zbiera bryły według materiału i łączy je w jedną siatkę, żeby cała sala rysowała się szybko. */
-class Budowa {
+export class Budowa {
   readonly grupa = new Group();
   private readonly l = new Map<Material, BufferGeometry[]>();
   dodaj(mat: Material, g: BufferGeometry): this {
@@ -58,10 +60,10 @@ export function pierscien(r0: number, r1: number, y0: number, y1: number, a0: nu
   g.setAttribute('position', new BufferAttribute(new Float32Array(p), 3)); g.setAttribute('normal', new BufferAttribute(new Float32Array(n), 3)); g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
   return g;
 }
-const mat = (o: ConstructorParameters<typeof MeshLambertMaterial>[0], cien = false): MeshLambertMaterial => { const m = new MeshLambertMaterial({ side: DoubleSide, ...o }); m.userData['cien'] = cien; return m; };
-const polysk = (o: ConstructorParameters<typeof MeshPhongMaterial>[0]): MeshPhongMaterial => { const m = new MeshPhongMaterial({ side: DoubleSide, shininess: 45, specular: 0x4a3a2a, ...o }); m.userData['cien'] = true; return m; };
-const obraz = (map: CanvasTexture, przezroczysty = false): MeshLambertMaterial => mat({ map, transparent: przezroczysty, ...(przezroczysty ? { alphaTest: 0.4 } : {}) });
-const jasny = (kolor: number, map?: CanvasTexture): MeshBasicMaterial => new MeshBasicMaterial({ color: kolor, side: DoubleSide, ...(map ? { map } : {}) });
+export const mat = (o: ConstructorParameters<typeof MeshLambertMaterial>[0], cien = false): MeshLambertMaterial => { const m = new MeshLambertMaterial({ side: DoubleSide, ...o }); m.userData['cien'] = cien; return m; };
+export const polysk = (o: ConstructorParameters<typeof MeshPhongMaterial>[0]): MeshPhongMaterial => { const m = new MeshPhongMaterial({ side: DoubleSide, shininess: 45, specular: 0x4a3a2a, ...o }); m.userData['cien'] = true; return m; };
+export const obraz = (map: CanvasTexture, przezroczysty = false): MeshLambertMaterial => mat({ map, transparent: przezroczysty, ...(przezroczysty ? { alphaTest: 0.4 } : {}) });
+export const jasny = (kolor: number, map?: CanvasTexture): MeshBasicMaterial => new MeshBasicMaterial({ color: kolor, side: DoubleSide, ...(map ? { map } : {}) });
 
 /** Elektroniczna tablica: jedna tekstura dla wszystkich ekranów sali. */
 function tablicaSali() {
@@ -87,7 +89,7 @@ function tablicaSali() {
   } };
 }
 /** Flaga na drzewcu ze złotą głowicą. */
-function flagi(b: Budowa, l: readonly (readonly [number, number, number, boolean])[], wys = 2.7): void {
+export function flagi(b: Budowa, l: readonly (readonly [number, number, number, boolean])[], wys = 2.7): void {
   const [pl, ue, drzewce, zloto] = [obraz(flaga(false)), obraz(flaga(true)), mat({ color: 0x5b3a20 }, true), mat({ color: 0xd9a93a, emissive: 0x3a2a05 })];
   for (const [x, y, z, unia] of l) {
     b.walec(drzewce, x, y, z, 0.022, wys, 0.018, 8).walec(zloto, x, y, z, 0.17, 0.06, 0.13).dodaj(zloto, new ConeGeometry(0.045, 0.16, 8).translate(x, y + wys + 0.07, z));
@@ -99,7 +101,7 @@ function flagi(b: Budowa, l: readonly (readonly [number, number, number, boolean
     b.dodaj(unia ? ue : pl, g.translate(x + 0.08, y + wys * 0.63, z + 0.05));
   }
 }
-function swiatlo(g: Group, slonce: readonly [number, number, number], zasieg: number, sila = 1.5, niebo = 1.75, ziemia = 0x8a7460): void {
+export function swiatlo(g: Group, slonce: readonly [number, number, number], zasieg: number, sila = 1.5, niebo = 1.75, ziemia = 0x8a7460): void {
   g.add(new HemisphereLight(0xfffaf0, ziemia, niebo), new AmbientLight(0xffffff, 0.35));
   const d = new DirectionalLight(0xfff3df, sila);
   d.position.set(...slonce); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); d.shadow.bias = -0.0006; d.shadow.normalBias = 0.03; d.shadow.radius = 4;
@@ -107,7 +109,7 @@ function swiatlo(g: Group, slonce: readonly [number, number, number], zasieg: nu
   g.add(d, d.target);
 }
 /** Fotele: jedna siatka powielona na wszystkie miejsca. */
-function fotele(g: Group, l: readonly Miejsce[], kolor: number, nogi: number, porecze: boolean): void {
+export function fotele(g: Group, l: readonly Miejsce[], kolor: number, nogi: number, porecze: boolean): void {
   const czesci: [BufferGeometry[], number][] = [[[new BoxGeometry(0.46, 0.09, 0.46).translate(0, 0.42, 0), new BoxGeometry(0.46, 0.6, 0.08).rotateX(-0.12).translate(0, 0.76, -0.25)], kolor], [[new CylinderGeometry(0.03, 0.03, 0.4, 6).translate(0, 0.2, 0), new BoxGeometry(0.4, 0.03, 0.4).translate(0, 0.02, 0), ...(porecze ? [-1, 1].map((s) => new BoxGeometry(0.05, 0.04, 0.38).translate(s * 0.27, 0.64, 0)) : [])], nogi]];
   for (const [czesc, k] of czesci) {
     const m = new InstancedMesh(mergeGeometries(czesc), mat({ color: k }, true), Math.max(1, l.length));
@@ -120,7 +122,7 @@ function fotele(g: Group, l: readonly Miejsce[], kolor: number, nogi: number, po
 
 interface Amfiteatr { r0: number; krok: number; stopien: number; naOsobe: number; kat: readonly [number, number]; przejscia: number; szerPrzejscia: number; minRzedow: number; maxRzedow: number }
 /** Rzędy w półkolu z promienistymi przejściami. Miejsca wracają od lewej strony sali do prawej, tak samo jak na schemacie. */
-function amfiteatr(b: Budowa, ile: number, a: Amfiteatr, m: { podloga: Material; pulpit: Material; blat: Material; papier: Material }): { miejsca: Miejsce[]; promien: number; wys: number } {
+function amfiteatr(b: Budowa, ile: number, a: Amfiteatr, m: { podloga: Material; pulpit: Material; blat: Material; papier: Material }): { miejsca: Miejsce[]; promien: number; wys: number; /** Między rzędami chodzi się tylko promienistymi przejściami. */ wolno: (x: number, z: number) => boolean; y: (x: number, z: number) => number } {
   const [od, doo] = a.kat;
   const uzytek = (r: number): number => (doo - od) * r - a.przejscia * a.szerPrzejscia;
   let n = a.minRzedow;
@@ -154,7 +156,19 @@ function amfiteatr(b: Budowa, ile: number, a: Amfiteatr, m: { podloga: Material;
     }
   });
   miejsca.sort((x, y) => y.a - x.a || x.r - y.r);
-  return { miejsca: miejsca.map(({ a: _, r: _2, ...x }) => x), promien: pr.at(-1)!, wys: (n - 1) * a.stopien };
+  const przejscia = {
+    wolno: (x: number, z: number): boolean => {
+      const r = Math.hypot(x, z);
+      if (z < 0.2 || r < a.r0 - 0.75) return true;
+      if (r > pr.at(-1)! + 0.1) return false;
+      const kat = Math.atan2(z, x);
+      const [przerwa, zapas] = [a.szerPrzejscia / r, 0.27 / r];
+      const szer = (doo - od - a.przejscia * przerwa) / sekt;
+      return Array.from({ length: a.przejscia }, (_, i) => od + (i + 1) * szer + i * przerwa).some((k) => kat > k + zapas && kat < k + przerwa - zapas);
+    },
+    y: (x: number, z: number): number => { const r = Math.hypot(x, z); return z < 0.2 ? 0 : Math.max(0, Math.min(n - 1, Math.floor((r - a.r0 + 0.62) / a.krok))) * a.stopien; },
+  };
+  return { miejsca: miejsca.map(({ a: _, r: _2, ...x }) => x), promien: pr.at(-1)!, wys: (n - 1) * a.stopien, ...przejscia };
 }
 /** Mikrofon na giętkiej szyi. */
 const mikrofon = (b: Budowa, m: Material, x: number, y: number, z: number, wys = 0.32, ku = 1): void => { b.dodaj(m, new CylinderGeometry(0.008, 0.008, wys, 5).rotateX(-0.35 * ku).translate(x, y + wys / 2, z)).dodaj(m, new CapsuleGeometry(0.02, 0.05, 2, 6).rotateX(-0.6 * ku).translate(x, y + wys * 0.97, z - 0.35 * ku * wys * 0.5)); };
@@ -167,7 +181,7 @@ function sejm(ile: number): Wnetrze {
   const m = { pulpit: polysk({ map: braz }), blat: polysk({ map: drewno('#80502f', 9) }), podloga: mat({ map: wykladzina('#48706a') }), papier: mat({ color: 0xf4f2ec }) };
   const [kam, zielen, ciemna, jasnyTynk, zloto, czarny, skora] = [mat({ map: kamien('#b99878', [1.7, 2.1]) }), mat({ color: 0xaebba4 }), mat({ color: 0x5a7462 }), mat({ color: 0xe9e4d6 }), mat({ color: 0xc9a24a, emissive: 0x2a1d04 }), mat({ color: 0x1c1b1a }), 0x1f6a50];
   const R = 22.5;
-  const { miejsca, promien, wys } = amfiteatr(b, ile, { r0: 6.9, krok: 1.02, stopien: 0.23, naOsobe: 0.68, kat: [0.06, PI - 0.06], przejscia: 5, szerPrzejscia: 1.15, minRzedow: 10, maxRzedow: 14 }, m);
+  const { miejsca, promien, wys, ...rzedy } = amfiteatr(b, ile, { r0: 6.9, krok: 1.02, stopien: 0.23, naOsobe: 0.68, kat: [0.06, PI - 0.06], przejscia: 5, szerPrzejscia: 1.15, minRzedow: 10, maxRzedow: 14 }, m);
   // Podłoga i wyłożenie za ostatnim rzędem
   b.dodaj(m.podloga, pierscien(promien + 0.4, R, -0.02, wys + 0.02, 0, PI, 64)).blok(m.podloga, 0, -0.05, -1, 2 * R, 0.05, 18).dodaj(m.podloga, new CircleGeometry(6.6, 48, 0, PI).rotateX(PI / 2).translate(0, 0.004, 0));
   b.dodaj(m.pulpit, pierscien(promien + 0.42, promien + 0.5, wys, wys + 1.05, 0.03, PI - 0.03, 64));
@@ -236,6 +250,8 @@ function sejm(ile: number): Wnetrze {
   b.dodaj(m.podloga, pierscien(R - 1.95, R - 0.2, 4.6, 5.05, LOZA - 0.07, LOZA + 0.07, 6)).dodaj(m.blat, pierscien(R - 2.16, R - 1.94, 5.55, 5.62, LOZA - 0.075, LOZA + 0.075, 6));
   b.dodaj(obraz(godlo('#c8142e', '#d9a93a'), true), new PlaneGeometry(0.62, 0.73).rotateY(PI + PI / 2 - LOZA).translate((R - 2.14) * cos(LOZA), 5.07, (R - 2.14) * sin(LOZA)));
   flagi(b, [[(R - 1.2) * cos(LOZA + 0.06), 4.6, (R - 1.2) * sin(LOZA + 0.06), false]], 2.4);
+  // Drzwi z kuluarów w obu bocznych ścianach
+  for (const s of [-1, 1]) b.blok(m.pulpit, s * (R - 0.24), 0, -0.78, 0.1, 2.5, 1.5).blok(jasnyTynk, s * (R - 0.22), 2.5, -0.78, 0.16, 0.14, 1.8).blok(zloto, s * (R - 0.32), 1.05, -0.62, 0.05, 0.2, 0.05).blok(zloto, s * (R - 0.32), 1.05, -0.94, 0.05, 0.2, 0.05);
   // Lampy na filarach
   for (const s of [-1, 1]) b.dodaj(niebo, new SphereGeometry(0.16, 12, 8).translate(s * 8.3, 4.6, SP + 0.4)).blok(zloto, s * 8.3, 4.2, SP + 0.33, 0.08, 0.35, 0.08);
   const prez: Miejsce = { x: 0, y: POD + 0.3, z: -6.2, kat: 0, siedzi: true };
@@ -243,7 +259,12 @@ function sejm(ile: number): Wnetrze {
   const g = b.gotowe();
   fotele(g, miejsca, skora, 0x2d211a, false); fotele(g, [prez, ...sekretarze, ...rzad, ...goscie, loza], 0x1f6a50, 0x2d211a, true);
   swiatlo(g, [7, 17, 5], 25, 1.6, 2.7, 0xb5a38e);
-  return { grupa: g, tablica: tablica.pisz, marszalek: prez, sekretarze, mownica: { x: 0, y: 0.45, z: -3.42, kat: 0, siedzi: false }, rzad, goscie, loza, lawy: miejsca, galeria: { z: [0, 7.6, R - 2.6], na: [0, 2.8, -6] }, etykiety: wys + 2.2 };
+  return { grupa: g, tablica: tablica.pisz, marszalek: prez, sekretarze, mownica: { x: 0, y: 0.45, z: -3.42, kat: 0, siedzi: false }, rzad, goscie, loza, lawy: miejsca, galeria: { z: [0, 7.6, R - 2.6], na: [0, 2.8, -6] }, etykiety: wys + 2.2,
+    spacer: { wejscie: { x: 21.4, z: -0.75, kat: -PI / 2 }, teren: teren([prostokat(0, -3.1, 3.3, 1.9), prostokat(0, -0.65, 4.6, 1.7), prostokat(0, -7, 16, 6.6), ...[-1, 1].map((s) => prostokat(s * 15.2, -5, 14.8, 6.5))], (x, z) => Math.abs(x) < 21.9 && rzedy.wolno(x, z), rzedy.y) },
+    galeriaSpacer: {
+      wejscie: { x: -5.62, z: 20.98, kat: 2.92 },
+      teren: teren([...pow(19, (i) => prostokat((R - 1.8) * cos((i * PI) / 18), (R - 1.8) * sin((i * PI) / 18), 0.6, 0.6)), prostokat(lx, lz, 2.6, 2.6)], (x, z) => { const r = Math.hypot(x, z); return z > 0.6 && r > R - 1.68 && r < R + 2.8; }, () => 4.6),
+    } };
 }
 
 // ---------- Senat ----------
@@ -253,7 +274,7 @@ function senat(ile: number): Wnetrze {
   const b = new Budowa();
   const m = { pulpit: polysk({ map: drewno('#b9692e', 4) }), blat: polysk({ map: drewno('#cc7f3f', 6) }), podloga: mat({ map: wykladzina('#8c8b8a') }), papier: mat({ color: 0xf6f4ee }) };
   const [sciana, bialy, czarny, zloto, swieci, ciemne] = [mat({ color: 0xd9dde0 }), mat({ color: 0xf4f3ef }), mat({ color: 0x17181b }), mat({ color: 0xc9a24a }), jasny(0xffffff), mat({ map: drewno('#4a2c1c') })];
-  const { miejsca, promien, wys } = amfiteatr(b, ile, { r0: 4.6, krok: 1.32, stopien: 0.1, naOsobe: 0.86, kat: [0.1, PI - 0.1], przejscia: 4, szerPrzejscia: 1.05, minRzedow: 4, maxRzedow: 8 }, m);
+  const { miejsca, promien, wys, ...rzedy } = amfiteatr(b, ile, { r0: 4.6, krok: 1.32, stopien: 0.1, naOsobe: 0.86, kat: [0.1, PI - 0.1], przejscia: 4, szerPrzejscia: 1.05, minRzedow: 4, maxRzedow: 8 }, m);
   const [X, Z0, Z1, H] = [promien + 2.6, -5.6, promien + 2.6, 5.2];
   b.blok(m.podloga, 0, -0.05, (Z0 + Z1) / 2, 2 * X, 0.05, Z1 - Z0).dodaj(m.podloga, pierscien(promien + 0.65, promien + 2, -0.02, wys, 0, PI, 48));
   b.blok(mat({ map: kotara() }), 0, 0, Z0 - 0.1, 2 * X, H, 0.2).blok(sciana, 0, 0, Z1 + 0.1, 2 * X, H, 0.2);
@@ -288,7 +309,8 @@ function senat(ile: number): Wnetrze {
   const g = b.gotowe();
   fotele(g, [...miejsca, prez, ...sekretarze], 0x2c3d72, 0x8a8d92, true);
   swiatlo(g, [5, 12, 7], 15, 1.1, 2.5, 0xc6c8cc);
-  return { grupa: g, tablica: tablica.pisz, marszalek: prez, sekretarze, mownica: { x: 0, y: 0.14, z: -2.12, kat: 0, siedzi: false }, rzad: [], goscie: pow(8, (i): Miejsce => ({ x: X - 0.8, y: 0, z: -3.4 + i * 0.85, kat: -PI / 2, siedzi: true })), lawy: miejsca, galeria: { z: [0, 4.1, Z1 - 0.6], na: [0, 1.2, -4] }, etykiety: wys + 2 };
+  return { grupa: g, tablica: tablica.pisz, marszalek: prez, sekretarze, mownica: { x: 0, y: 0.14, z: -2.12, kat: 0, siedzi: false }, rzad: [], goscie: pow(8, (i): Miejsce => ({ x: X - 0.8, y: 0, z: -3.4 + i * 0.85, kat: -PI / 2, siedzi: true })), lawy: miejsca, galeria: { z: [0, 4.1, Z1 - 0.6], na: [0, 1.2, -4] }, etykiety: wys + 2,
+    spacer: { wejscie: { x: -X + 1, z: -2.55, kat: PI / 2 }, teren: teren([prostokat(0, -4.2, 10.8, 3.2), prostokat(0, -1.85, 1.8, 1.1), prostokat(-6.6, Z0 + 0.75, 1, 1), prostokat(6.6, Z0 + 0.75, 1, 1), prostokat(X - 0.7, -0.4, 1.1, 7)], (x, z) => Math.abs(x) < X - 0.35 && z > Z0 + 0.35 && z < Z1 - 0.35 && (rzedy.wolno(x, z) || Math.hypot(x, z) > promien + 0.75), (x, z) => (z > 0 && Math.hypot(x, z) > promien + 0.65 ? (Math.hypot(x, z) < promien + 2 ? wys : 0) : rzedy.y(x, z))) } };
 }
 
 // ---------- Komisja ----------
@@ -333,7 +355,8 @@ function komisja(ile: number): Wnetrze {
   fotele(g, lawy, 0x39404e, 0x25272c, true);
   swiatlo(g, [3, 9, 6], X + 1, 1.2, 1.9, 0xa09080);
   const stoi: Miejsce = { x: 0, y: 0, z: -Z + 1, kat: 0, siedzi: false };
-  return { grupa: g, tablica: tablica.pisz, marszalek: stoi, sekretarze: [], mownica: stoi, rzad: [], goscie: [], lawy, galeria: { z: [X - 0.7, 2.9, Z - 0.6], na: [-1, 0.6, -0.6] }, etykiety: 2 };
+  return { grupa: g, tablica: tablica.pisz, marszalek: stoi, sekretarze: [], mownica: stoi, rzad: [], goscie: [], lawy, galeria: { z: [X - 0.7, 2.9, Z - 0.6], na: [-1, 0.6, -0.6] }, etykiety: 2,
+    spacer: { wejscie: { x: X - 1, z: -Z + 1.1, kat: -PI / 4 }, teren: teren([prostokat(0, 0, prosta + 2 * r + 0.9, 2 * r + 0.9)], (x, z) => Math.abs(x) < X - 0.4 && Math.abs(z) < Z - 0.4) } };
 }
 
 // ---------- Sala Kolumnowa pałacu ----------
@@ -399,6 +422,8 @@ function palac(): Wnetrze {
 
 const POKOJE: Record<Pokoj, (ile: number) => Wnetrze> = { sejm, senat, komisja, palac };
 const gotowe = new Map<string, Wnetrze>();
+/** Oddaje karcie graficznej siatki i tekstury. */
+export const zwolnij = (g: Group): void => g.traverse((o) => { if (o instanceof Mesh) { (o.geometry as BufferGeometry).dispose(); const m = o.material as MeshLambertMaterial; m.map?.dispose(); m.dispose(); } });
 /** Wnętrze powstaje raz i czeka w pamięci; zależy tylko od liczby miejsc. */
 export function wnetrze(p: Pokoj, ile: number): Wnetrze {
   const klucz = `${p}/${ile}`;
@@ -406,7 +431,7 @@ export function wnetrze(p: Pokoj, ile: number): Wnetrze {
   if (!x) {
     x = POKOJE[p](ile);
     // Pamiętamy cztery ostatnie, resztę oddajemy karcie graficznej
-    if (gotowe.size >= 4) { const [k, stare] = gotowe.entries().next().value!; stare.grupa.traverse((o) => { if (o instanceof Mesh) { (o.geometry as BufferGeometry).dispose(); const m = o.material as MeshLambertMaterial; m.map?.dispose(); m.dispose(); } }); gotowe.delete(k); }
+    if (gotowe.size >= 4) { const [k, stare] = gotowe.entries().next().value!; zwolnij(stare.grupa); gotowe.delete(k); }
   }
   // Ostatnio używane na koniec, żeby nie oddać sali, na którą gracz właśnie patrzy
   gotowe.delete(klucz);

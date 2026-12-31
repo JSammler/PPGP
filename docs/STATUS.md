@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 2.2.1, 31.12.2026.** Zapisy z wersji 1.0-2.2 działają.
+**Wersja 3.0.0, 31.12.2026.** Zapisy z wersji 1.0-2.2 działają.
+
+Nowe w 3.0: spacer po Sejmie z pierwszej osoby. Zwykłe menu zostaje, a po załatwieniu spraw z biurka gra pyta „Czy chcesz iść do Sejmu?” albo, gdy są głosowania, proponuje „Przejdź do Sejmu”. Strefy: gmach (hol, kuluary, biuro, gabinety marszałków, pokoje klubów i kół), sale Sejmu, Senatu i komisji, galeria, plac, kancelaria premiera, 19 ministerstw. Kod: `app/ui/scena3d/teren.ts` (kolizje), `budynki.ts` (układ), `silnik.ts` (chodzenie), `app/ui/ekrany/Swiat.tsx` i `Pokoje.tsx` (działania). Test `tests/app/swiat.test.ts` sprawdza, że wszędzie da się dojść. Wnętrza poza salami są urządzone z wyobraźni, bez zdjęć. Szybkości na prawdziwym telefonie nie zmierzono.
 
 2.2.1: po pierwszych wyborach partia bez mandatów w Sejmie i Senacie nie trafia sama na obrady (`prowadziNaObrady`). Salę może otworzyć przyciskiem.
 

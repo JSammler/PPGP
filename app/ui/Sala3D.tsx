@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Kropka, naKolorze, uzyjGry, uzyjPartii } from './czesci.tsx';
 import { zagraj } from './dzwiek.ts';
 import { obsadaSali, type Funkcyjny } from './obsada.ts';
+import type { Widok } from '../../engine/src/index.ts';
 import { KODY, ZNAKI, type DaneSali3D, type Rola } from './sala.tsx';
 import type { Figura, Miejsce } from './scena3d/ludzie.ts';
 import { silnik, zOczu, type Silnik } from './scena3d/silnik.ts';
@@ -11,7 +12,7 @@ import { chwilaGlosu } from './format.ts';
 
 export const KOLOR_BEZ_PARTII = '#3a3f4b';
 /** Miejsce, z którego gracz patrzy, i pełny ekran przechodzą między debatą a głosowaniem. */
-const pamiec: { rola: Rola; siedzi: string | null; pelny: boolean } = { rola: 'lawa', siedzi: null, pelny: false };
+export const pamiec: { rola: Rola; siedzi: string | null; pelny: boolean } = { rola: 'lawa', siedzi: null, pelny: false };
 
 /** Płótno, sterowanie i pełny ekran: wspólne dla posiedzeń i uroczystości. */
 export function Okno3D({ gotowe, zmiana, opis, pelny, ustawPelny, bezPelnego, naWybor, dymek, children, sterowanie }: { /** Scena zawsze zajmuje cały ekran, a Esc ją kończy. */ bezPelnego?: boolean; gotowe: (s: Silnik) => void; /** Kiedy sala ma się ułożyć od nowa. */ zmiana: readonly unknown[]; opis: string; pelny: boolean; ustawPelny: (x: boolean) => void; naWybor?: ((id: string) => void) | undefined; dymek?: ((id: string) => ReactNode) | undefined; children?: ReactNode; sterowanie?: ReactNode }) {
@@ -49,6 +50,24 @@ export function Okno3D({ gotowe, zmiana, opis, pelny, ustawPelny, bezPelnego, na
   </div>;
 }
 
+/** Rozsadza ludzi po sali. Wspólne dla posiedzeń i spaceru, na którym gracz nie siedzi w ławie (`bez`). */
+export function ulozSale(s: Silnik, v: Widok, partia: ReturnType<typeof uzyjPartii>, ludzie: DaneSali3D['ludzie'], izba: DaneSali3D['izba'], spacer?: { bez: string }): void {
+  const kolor = (p: string): string => partia(p)?.kolor ?? KOLOR_BEZ_PARTII;
+  const obsada = obsadaSali(ludzie, izba, v.panstwo);
+  const zajete = new Set([...(obsada.marszalek ? [obsada.marszalek] : []), ...obsada.sekretarze, ...obsada.rzad].map((x) => x.id));
+  const wLawach = ludzie.filter((x) => !zajete.has(x.id));
+  const klucz = `${spacer ? `spacer/${s.oszczednie}/` : ''}${v.ziarno}/${ludzie.map((x) => x.id + kolor(x.partia)).join()}/${[...zajete].join()}/${obsada.galeria.map((x) => x.id).join()}`;
+  s.pokaz(izba === null ? 'komisja' : izba ? 'senat' : 'sejm', wLawach.length, klucz, (w: Wnetrze): Figura[] => {
+    const f = (x: Funkcyjny, m: Miejsce | undefined): Figura[] => (m ? [{ ...x, kolor: kolor(x.partia), miejsce: m }] : []);
+    return ([
+      ...wLawach.map((x, i): Figura => ({ id: x.id, nazwa: x.nazwa, partia: x.partia, plec: x.plec, wiek: x.wiek, kolor: kolor(x.partia), miejsce: w.lawy[i]!, rola: x.znaki.map((z) => ZNAKI[z][1]).join(', '), glosuje: true })),
+      ...(obsada.marszalek ? f(obsada.marszalek, w.marszalek) : []), ...obsada.sekretarze.flatMap((x, i) => f(x, w.sekretarze[i])),
+      ...obsada.rzad.flatMap((x, i) => f(x, w.rzad[i])),
+      // Głowa państwa nie siedzi drugi raz, jeśli ma tu już miejsce
+      ...obsada.galeria.filter((x) => !zajete.has(x.id) && !wLawach.some((y) => y.id === x.id)).flatMap((x, i) => f(x, x.id === v.panstwo.glowa.id ? w.loza ?? w.goscie[i] : w.goscie[obsada.galeria.indexOf(x) - (w.loza ? 1 : 0)])).map((x) => ({ ...x, partia: x.partia || 'gosc' })),
+    ] as Figura[]).filter((x) => x.id !== spacer?.bez);
+  }, izba === null ? [] : [...new Set(wLawach.map((x) => x.partia))].map((p) => ({ partia: p, nazwa: partia(p)?.zbiorcza ? 'niezrzeszeni' : partia(p)?.skrot ?? '', kolor: kolor(p) })));
+}
 const NAZWY: Record<Rola, string> = { lawa: 'Z ławy', mownica: 'Z mównicy', marszalek: 'Fotel marszałka', rzad: 'Ława rządowa', galeria: 'Z galerii' };
 export function Sala3D({ ludzie, izba, nazwa, glosy, kandydaci, ujawnione = 1, mowca, tablica, akcje, schemat }: DaneSali3D & { schemat: ReactNode }) {
   const { v, osoba } = uzyjGry();
@@ -80,19 +99,7 @@ export function Sala3D({ ludzie, izba, nazwa, glosy, kandydaci, ujawnione = 1, m
     // Mówca siedzący w ławie wstał, więc jego miejsce bierzemy z planu sali, a nie z mównicy
     return zOczu(s.figura(ja.id)!.miejsce, ja.id === mowi ? null : ja.id, srodek);
   };
-  const uloz = (s: Silnik): void => {
-    const klucz = `${v.ziarno}/${ludzie.map((x) => x.id + kolor(x.partia)).join()}/${[...zajete].join()}/${obsada.galeria.map((x) => x.id).join()}`;
-    s.pokaz(izba === null ? 'komisja' : izba ? 'senat' : 'sejm', wLawach.length, klucz, (w: Wnetrze): Figura[] => {
-      const f = (x: Funkcyjny, m: Miejsce | undefined): Figura[] => (m ? [{ ...x, kolor: kolor(x.partia), miejsce: m }] : []);
-      return [
-        ...wLawach.map((x, i): Figura => ({ id: x.id, nazwa: x.nazwa, partia: x.partia, plec: x.plec, wiek: x.wiek, kolor: kolor(x.partia), miejsce: w.lawy[i]!, rola: x.znaki.map((z) => ZNAKI[z][1]).join(', '), glosuje: true })),
-        ...(obsada.marszalek ? f(obsada.marszalek, w.marszalek) : []), ...obsada.sekretarze.flatMap((x, i) => f(x, w.sekretarze[i])),
-        ...obsada.rzad.flatMap((x, i) => f(x, w.rzad[i])),
-        // Głowa państwa nie siedzi drugi raz, jeśli ma tu już miejsce
-        ...obsada.galeria.filter((x) => !zajete.has(x.id) && !wLawach.some((y) => y.id === x.id)).flatMap((x, i) => f(x, x.id === v.panstwo.glowa.id ? w.loza ?? w.goscie[i] : w.goscie[obsada.galeria.indexOf(x) - (w.loza ? 1 : 0)])).map((x) => ({ ...x, partia: x.partia || 'gosc' })),
-      ];
-    }, izba === null ? [] : [...new Set(wLawach.map((x) => x.partia))].map((p) => ({ partia: p, nazwa: partia(p)?.zbiorcza ? 'niezrzeszeni' : partia(p)?.skrot ?? '', kolor: kolor(p) })));
-  };
+  const uloz = (s: Silnik): void => ulozSale(s, v, partia, ludzie, izba);
   const pierwszy = useRef(true);
   const zaloz = (s: Silnik): void => { uloz(s); s.ustawMowce(izba === null || !mowi ? null : mowi); s.patrz(kadr(s), pierwszy.current); pierwszy.current = false; };
   const s = jest3d ? silnik()! : null;

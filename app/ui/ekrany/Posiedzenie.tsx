@@ -118,7 +118,7 @@ function Debata({ p, glosuj }: { p: Punkt; glosuj: () => void }) {
 
 /** Tydzień, w którym odprawa już się odbyła. */
 let odprawiony = '';
-export function Posiedzenie({ relacje, zamknij, koniec }: { relacje: number[]; zamknij: () => void; /** Gdy sala otworzyła się przy końcu tygodnia. */ koniec: (() => void) | null }) {
+export function Posiedzenie({ relacje, zamknij, koniec, izba }: { relacje: number[]; /** Gracz usiadł w tej izbie, więc jej punkty idą pierwsze. */ izba?: 0 | 1 | undefined; zamknij: () => void; /** Gdy sala otworzyła się przy końcu tygodnia. */ koniec: (() => void) | null }) {
   useEffect(() => zagraj('laska'), []);
   const { v, rob, zajete } = uzyjGry();
   const [kolejka, ustawKolejke] = useState(relacje);
@@ -126,7 +126,7 @@ export function Posiedzenie({ relacje, zamknij, koniec }: { relacje: number[]; z
   const [obejrzane, ustawObejrzane] = useState(0);
   const punkty = uzyjDanych('posiedzenie');
   const tylkoRelacja = relacje.length > 0;
-  const p = punkty?.find((x) => x.klucz === wybrany) ?? punkty?.[0];
+  const p = punkty?.find((x) => x.klucz === wybrany) ?? punkty?.find((x) => x.izba === izba) ?? punkty?.[0];
   const [odprawa, ustawOdprawe] = useState(odprawiony !== `${v.ziarno}/${v.tydzien}`);
   const poOdprawie = (): void => { odprawiony = `${v.ziarno}/${v.tydzien}`; ustawOdprawe(false); };
   const naOdprawie = odprawa && !tylkoRelacja && !kolejka.length && !!punkty?.some((x) => x.stanowiska.some((y) => y.partia === v.gracz));

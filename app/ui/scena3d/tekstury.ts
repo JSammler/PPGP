@@ -29,10 +29,14 @@ export const drewno = (kolor: string, ziarno = 7): CanvasTexture => tekstura(256
     c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(w * 0.3, y + (r() - 0.5) * 16, w * 0.7, y + (r() - 0.5) * 16, w, y); c.stroke();
   }
 }, [1.6, 0.8]);
-export const kamien = (kolor: string, plyta: readonly [number, number], ziarno = 3): CanvasTexture => tekstura(512, 512, (c, w, h) => {
+/** `gladki`: drobne ziarno i cienkie żyłki zamiast dużych plam, na posadzki i ściany oglądane z bliska. */
+export const kamien = (kolor: string, plyta: readonly [number, number], ziarno = 3, gladki = false): CanvasTexture => tekstura(512, 512, (c, w, h) => {
   const r = los(ziarno);
   c.fillStyle = kolor; c.fillRect(0, 0, w, h);
-  for (let i = 0; i < 260; i++) { c.fillStyle = r() > 0.5 ? `rgba(255,240,215,${r() * 0.09})` : `rgba(60,35,20,${r() * 0.09})`; c.beginPath(); c.ellipse(r() * w, r() * h, 8 + r() * 60, 4 + r() * 20, r() * 3, 0, 7); c.fill(); }
+  if (gladki) {
+    for (let i = 0; i < 2600; i++) { c.fillStyle = r() > 0.5 ? 'rgba(255,250,235,.16)' : 'rgba(70,45,25,.1)'; c.fillRect(r() * w, r() * h, 1 + r() * 2.4, 1 + r() * 2.4); }
+    for (let i = 0; i < 26; i++) { c.strokeStyle = r() > 0.4 ? 'rgba(255,250,235,.2)' : 'rgba(90,60,35,.13)'; c.lineWidth = 0.6 + r() * 1.6; let [x, y] = [r() * w, r() * h]; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 7; k++) { x += 14 + r() * 26; y += r() * 40 - 20; c.lineTo(x, y); } c.stroke(); }
+  } else for (let i = 0; i < 260; i++) { c.fillStyle = r() > 0.5 ? `rgba(255,240,215,${r() * 0.09})` : `rgba(60,35,20,${r() * 0.09})`; c.beginPath(); c.ellipse(r() * w, r() * h, 8 + r() * 60, 4 + r() * 20, r() * 3, 0, 7); c.fill(); }
   // Cztery płyty o trochę innym odcieniu i spoiny
   for (const [x, y, a] of [[0, 0, 0.1], [1, 1, 0.07], [1, 0, 0]] as const) { c.fillStyle = `rgba(50,25,10,${a})`; c.fillRect((x * w) / 2, (y * h) / 2, w / 2, h / 2); }
   c.strokeStyle = 'rgba(40,25,15,.5)'; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, h - 2); c.beginPath(); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
@@ -160,3 +164,45 @@ export const etykieta = (tekst: string, kolor: string, napis: string): HTMLCanva
   c.fillStyle = kolor; c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 4; c.beginPath(); c.roundRect((w - s) / 2, 10, s, h - 20, 20); c.fill(); c.stroke();
   c.fillStyle = napis; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(tekst, w / 2, h / 2 + 3, w - 40);
 });
+/** Regał: rzędy grzbietów książek i teczek. */
+export const regal = (): CanvasTexture => tekstura(512, 512, (c, w, h) => {
+  const r = los(77);
+  c.fillStyle = '#3a2417'; c.fillRect(0, 0, w, h);
+  for (let p = 0; p < 5; p++) {
+    const dol = (p + 1) * (h / 5) - 8;
+    for (let x = 8; x < w - 14;) { const [s, wys] = [9 + r() * 15, 58 + r() * 26]; c.fillStyle = ['#7d2a2a', '#28486b', '#2f5a41', '#b08a45', '#5a3d6b', '#d8d0bd', '#3b3f47', '#8c5a33'][Math.floor(r() * 8)]!; if (r() > 0.07) { c.fillRect(x, dol - wys, s, wys); c.fillStyle = 'rgba(255,235,180,.45)'; c.fillRect(x + 1.5, dol - wys * 0.78, s - 3, 3); } x += s + 1; }
+    c.fillStyle = '#6b4529'; c.fillRect(0, dol, w, 8);
+  }
+});
+/** Obraz na ścianę: wzgórza, niebo i drzewa. Każde ziarno daje inny pejzaż. */
+export const pejzaz = (ziarno: number): CanvasTexture => tekstura(384, 256, (c, w, h) => {
+  const r = los(ziarno * 7919);
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, ['#8fb4cf', '#d9b08c', '#a7a9b8'][ziarno % 3]!); g.addColorStop(0.65, '#f3e6c8'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 4; i++) { const y = h * (0.5 + i * 0.12); const f = r() * 6; c.fillStyle = ['#8b9d86', '#6f8a63', '#547048', '#3d5532'][i]!; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w; x += 12) c.lineTo(x, y + Math.sin(x * 0.012 * (i + 1) + f) * 16 + r() * 3); c.lineTo(w, h); c.fill(); }
+  for (let i = 0; i < 26; i++) { const x = r() * w; const y = h * (0.66 + r() * 0.3); c.fillStyle = `rgba(${40 + r() * 40},${70 + r() * 40},35,.75)`; c.beginPath(); c.ellipse(x, y, 5 + r() * 9, 8 + r() * 14, 0, 0, 7); c.fill(); }
+  c.fillStyle = 'rgba(90,60,20,.1)'; c.fillRect(0, 0, w, h);
+});
+/** Kwadratowy szyld: znak i podpis, dla klubów i ministerstw. */
+export const szyld = (znak: string, podpis: string, tlo: string, napis: string): CanvasTexture => tekstura(512, 512, (c, w, h) => {
+  c.fillStyle = tlo; c.fillRect(0, 0, w, h); c.strokeStyle = napis; c.globalAlpha = 0.5; c.lineWidth = 6; c.strokeRect(16, 16, w - 32, h - 32); c.globalAlpha = 1;
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = napis;
+  c.font = `800 ${znak.length > 3 ? Math.min(170, 620 / znak.length) : 210}px "Segoe UI", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`; c.fillText(znak, w / 2, h * 0.42, w - 70);
+  c.font = '600 38px "Segoe UI", system-ui, sans-serif';
+  const linie: string[] = [];
+  for (const x of podpis.split(' ')) { const o = linie.at(-1); if (o !== undefined && c.measureText(`${o} ${x}`).width < w - 80) linie[linie.length - 1] = `${o} ${x}`; else linie.push(x); }
+  linie.slice(0, 3).forEach((x, i) => c.fillText(x, w / 2, h * 0.7 + i * 44, w - 60));
+});
+/** Biało-czarna szachownica z marmuru na posadzkę holu. */
+export const szachownica = (): CanvasTexture => tekstura(512, 512, (c, w) => {
+  const r = los(55);
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) { c.fillStyle = (i + k) % 2 ? '#8d8478' : '#e6dfd1'; c.fillRect((i * w) / 4, (k * w) / 4, w / 4, w / 4); }
+  for (let i = 0; i < 240; i++) { c.strokeStyle = r() > 0.5 ? 'rgba(255,255,255,.14)' : 'rgba(60,50,40,.12)'; c.lineWidth = 0.6 + r() * 1.6; const [x, y] = [r() * w, r() * w]; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + r() * 60 - 30, y + r() * 60 - 30, x + r() * 120 - 60, y + r() * 120 - 60); c.stroke(); }
+  c.strokeStyle = 'rgba(50,42,34,.45)'; c.lineWidth = 2; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo((i * w) / 4, 0); c.lineTo((i * w) / 4, w); c.moveTo(0, (i * w) / 4); c.lineTo(w, (i * w) / 4); c.stroke(); }
+}, [3.2, 3.2]);
+/** Elewacja: rząd okien na jasnym tynku. */
+export const elewacja = (): CanvasTexture => tekstura(256, 256, (c, w, h) => {
+  c.fillStyle = '#ece6d8'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#d6cebc'; c.fillRect(0, h - 14, w, 14); c.fillRect(w * 0.28 - 12, h * 0.16 - 10, w * 0.44 + 24, h * 0.62 + 20);
+  const g = c.createLinearGradient(0, 40, 0, 200); g.addColorStop(0, '#9fc0d6'); g.addColorStop(1, '#5f7c90'); c.fillStyle = g; c.fillRect(w * 0.28, h * 0.16, w * 0.44, h * 0.62);
+  c.strokeStyle = '#f7f4ec'; c.lineWidth = 7; c.strokeRect(w * 0.28, h * 0.16, w * 0.44, h * 0.62); c.beginPath(); c.moveTo(w / 2, h * 0.16); c.lineTo(w / 2, h * 0.78); c.moveTo(w * 0.28, h * 0.4); c.lineTo(w * 0.72, h * 0.4); c.stroke();
+}, [3, 3.6]);

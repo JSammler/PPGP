@@ -14,15 +14,17 @@ const BARK = new Vector3(0.205, 0.49, 0);
 /** Wysokość oczu nad podłogą. */
 export const oczy = (m: Miejsce): number => m.y + (m.siedzi ? BIODRA.siedzi : BIODRA.stoi) + 0.76;
 
-const lacz = (l: BufferGeometry[]): BufferGeometry => mergeGeometries(l.map((g) => { const n = g.index ? g.toNonIndexed() : g; return n; }));
-const kapsula = (r: number, dl: number): CapsuleGeometry => new CapsuleGeometry(r, dl, 2, 7);
-function bryly(): Record<Czesc, BufferGeometry> {
-  const tulow = new LatheGeometry([[0, -0.1], [0.19, -0.1], [0.185, 0.05], [0.195, 0.2], [0.225, 0.38], [0.215, 0.47], [0.15, 0.545], [0.07, 0.58], [0, 0.585]].map(([x, y]) => new Vector2(x, y)), 12).scale(1, 1, 0.6);
+const lacz = (l: BufferGeometry[]): BufferGeometry => mergeGeometries(l.map((x) => (x.index ? x.toNonIndexed() : x)));
+/** `prosto`: postać z trzy razy mniejszą liczbą trójkątów, dla telefonów i wolnych kart graficznych. */
+function bryly(prosto: boolean): Record<Czesc, BufferGeometry> {
+  const g = (n: number): number => (prosto ? Math.max(4, Math.round(n * 0.5)) : n);
+  const kapsula = (r: number, dl: number): CapsuleGeometry => new CapsuleGeometry(r, dl, prosto ? 1 : 2, g(7));
+  const tulow = new LatheGeometry([[0, -0.1], [0.19, -0.1], [0.185, 0.05], [0.195, 0.2], [0.225, 0.38], [0.215, 0.47], [0.15, 0.545], [0.07, 0.58], [0, 0.585]].map(([x, y]) => new Vector2(x, y)), g(12)).scale(1, 1, 0.6);
   const noga = (b: number): BufferGeometry[] => [kapsula(0.078, 0.36).rotateX(Math.PI / 2 - 0.05).translate(b * 0.1, -0.02, 0.23), kapsula(0.06, 0.34).translate(b * 0.1, -0.24, 0.45), new BoxGeometry(0.09, 0.07, 0.24).translate(b * 0.1, -0.435, 0.5)];
   const prosta = (b: number): BufferGeometry[] => [new CylinderGeometry(0.085, 0.06, 0.86, 7).translate(b * 0.095, -0.46, 0), new BoxGeometry(0.09, 0.06, 0.25).translate(b * 0.095, -0.87, 0.05)];
-  const czapka = (): BufferGeometry => new SphereGeometry(0.119, 14, 7, 0, Math.PI * 2, 0, Math.PI * 0.52).scale(0.93, 1.1, 1.02).rotateX(-0.56).translate(0, 0.014, -0.006);
+  const czapka = (): BufferGeometry => new SphereGeometry(0.119, g(14), g(7), 0, Math.PI * 2, 0, Math.PI * 0.52).scale(0.93, 1.1, 1.02).rotateX(-0.56).translate(0, 0.014, -0.006);
   // Nos i uszy biorą z tekstury czystą skórę, stąd stałe współrzędne
-  const dodatki = (): BufferGeometry[] => [new SphereGeometry(0.0165, 7, 6).scale(0.85, 1.5, 1).translate(0, -0.014, 0.109), ...[-1, 1].map((b) => new SphereGeometry(0.024, 7, 6).scale(0.5, 1.15, 0.8).translate(b * 0.1, -0.004, -0.002))].map((g) => { const uv = g.attributes['uv']!; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.75, 0.5); return g; });
+  const dodatki = (): BufferGeometry[] => [new SphereGeometry(0.0165, 7, 6).scale(0.85, 1.5, 1).translate(0, -0.014, 0.109), ...[-1, 1].map((b) => new SphereGeometry(0.024, 7, 6).scale(0.5, 1.15, 0.8).translate(b * 0.1, -0.004, -0.002))].map((x) => { const uv = x.attributes['uv']!; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.75, 0.5); return x; });
   return {
     tulow, nogiSiedzace: lacz([...noga(-1), ...noga(1)]), nogiStojace: lacz([...prosta(-1), ...prosta(1)]),
     // Ramię zwisa od barku w dół; zgięte ma przedramię oparte na pulpicie
@@ -30,8 +32,8 @@ function bryly(): Record<Czesc, BufferGeometry> {
     ramieZgiete: lacz([kapsula(0.052, 0.2).translate(0, -0.12, 0), kapsula(0.047, 0.22).rotateX(Math.PI / 2 - 0.12).translate(0, -0.235, 0.12)]), dlonZgieta: new SphereGeometry(0.047, 7, 6).scale(0.85, 0.6, 1.2).translate(0, -0.215, 0.3),
     koszula: new CylinderGeometry(0.13, 0.012, 0.34, 9, 1, true, -0.62, 1.24).scale(0.62, 1, 0.42).rotateX(-0.12).translate(0, 0.4, 0.098),
     krawat: lacz([new BoxGeometry(0.045, 0.05, 0.02).translate(0, 0.545, 0.128), new CylinderGeometry(0.018, 0.034, 0.28, 4).scale(1, 1, 0.35).rotateX(-0.13).translate(0, 0.38, 0.151)]),
-    glowa: lacz([new SphereGeometry(0.108, 18, 14).scale(0.92, 1.17, 1), ...dodatki()]), szyja: new CylinderGeometry(0.05, 0.058, 0.12, 8).translate(0, 0.6, 0),
-    krotkie: czapka(), dlugie: lacz([czapka(), new SphereGeometry(0.115, 12, 9).scale(1.12, 1.5, 0.72).translate(0, -0.07, -0.056)]), kok: lacz([czapka(), new SphereGeometry(0.052, 8, 6).translate(0, 0.085, -0.115)]),
+    glowa: lacz([new SphereGeometry(0.108, g(18), g(14)).scale(0.92, 1.17, 1), ...(prosto ? [] : dodatki())]), szyja: new CylinderGeometry(0.05, 0.058, 0.12, 8).translate(0, 0.6, 0),
+    krotkie: czapka(), dlugie: lacz([czapka(), new SphereGeometry(0.115, g(12), g(9)).scale(1.12, 1.5, 0.72).translate(0, -0.07, -0.056)]), kok: lacz([czapka(), new SphereGeometry(0.052, 8, 6).translate(0, 0.085, -0.115)]),
     broda: new SphereGeometry(0.113, 10, 5, 0.1, Math.PI - 0.2, Math.PI * 0.66, Math.PI * 0.28).scale(0.93, 1.17, 1.02),
     okulary: lacz([...[-1, 1].map((b) => new TorusGeometry(0.024, 0.0035, 4, 12).translate(b * 0.035, 0.004, 0.108)), new BoxGeometry(0.02, 0.004, 0.004).translate(0, 0.006, 0.109)]),
     teczka: new BoxGeometry(0.23, 0.31, 0.022),
@@ -39,7 +41,9 @@ function bryly(): Record<Czesc, BufferGeometry> {
   };
 }
 type Czesc = 'tulow' | 'nogiSiedzace' | 'nogiStojace' | 'ramieProste' | 'ramieZgiete' | 'dlonProsta' | 'dlonZgieta' | 'koszula' | 'krawat' | 'glowa' | 'szyja' | 'krotkie' | 'dlugie' | 'kok' | 'broda' | 'okulary' | 'teczka' | Znacznik;
-let wzory: Record<Czesc, BufferGeometry> | undefined;
+const wzory: Partial<Record<'pelne' | 'proste', Record<Czesc, BufferGeometry>>> = {};
+/** Drobiazgi, których z kilku metrów nie widać. */
+const DROBIAZGI = /^(koszula|krawat|okulary|dlonProsta|dlonZgieta|szyja)$/;
 let materialy: { zwykly: Material; twarz: Material; marynarka: Material; swieci: Material } | undefined;
 
 const ZERO = new Matrix4().makeScale(0, 0, 0);
@@ -56,17 +60,18 @@ export class Tlum {
   private readonly numery: Map<string, number>;
   /** Skąd patrzymy. Znaki głosów tuż przed oczami są mniejsze, żeby nie zasłaniały sali. */
   private oko: readonly [number, number] = [0, 99];
-  constructor(figury: readonly Figura[]) {
+  constructor(figury: readonly Figura[], prosto = false) {
     this.figury = figury;
     this.numery = new Map(figury.map((f, i) => [f.id, i]));
-    wzory ??= bryly();
+    const w3 = (wzory[prosto ? 'proste' : 'pelne'] ??= bryly(prosto));
     materialy ??= { zwykly: new MeshLambertMaterial(), twarz: new MeshLambertMaterial({ map: twarz() }), marynarka: new MeshLambertMaterial({ map: marynarka() }), swieci: new MeshLambertMaterial({ emissive: 0xffffff, emissiveIntensity: 0.25 }) };
     const n = Math.max(1, figury.length);
-    for (const k of Object.keys(wzory) as Czesc[]) {
+    for (const k of Object.keys(w3) as Czesc[]) {
       const ile = /ramie|dlon/.test(k) ? 2 * n : n;
-      const x = new InstancedMesh(wzory[k], k === 'glowa' ? materialy.twarz : k === 'tulow' ? materialy.marynarka : /^(za|przeciw|wstrzymuje|kandydat)$/.test(k) ? materialy.swieci : materialy.zwykly, ile);
+      const x = new InstancedMesh(w3[k], k === 'glowa' ? materialy.twarz : k === 'tulow' ? materialy.marynarka : /^(za|przeciw|wstrzymuje|kandydat)$/.test(k) ? materialy.swieci : materialy.zwykly, ile);
       x.instanceMatrix.setUsage(DynamicDrawUsage);
       x.frustumCulled = false;
+      x.visible = !prosto || !DROBIAZGI.test(k);
       x.castShadow = k === 'tulow' || k === 'glowa' || k === 'nogiStojace';
       for (let i = 0; i < ile; i++) x.setMatrixAt(i, ZERO);
       this.cz[k] = x;

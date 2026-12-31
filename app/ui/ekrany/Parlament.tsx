@@ -140,10 +140,10 @@ function Kluby({ p }: { p: WidokParlamentu }) {
   </Karta>; })}</div>;
 }
 
-export function Parlament() {
+export function Parlament({ start = 'sala' }: { start?: string }) {
   const { v } = uzyjGry();
   const partia = uzyjPartii();
-  const [z, ustawZ] = useState('sala');
+  const [z, ustawZ] = useState(start);
   const [kto, ustawKto] = useState('');
   const p = uzyjDanych('parlament');
   if (!p) return <Stan tytul="Sejm i Senat" />;

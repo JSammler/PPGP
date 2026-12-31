@@ -75,7 +75,7 @@ function Tworzenie({ r }: { r: WidokRzadu }) {
     {p.tworze && <><h3>Z kim rozmawiać</h3>{p.partnerzy.map((x) => <Rozmowy key={`${p.krok}/${x.partia}`} x={x} r={r} />)}{!p.partnerzy.length && <p className="drobne">Wszystkie kluby są już w koalicji.</p>}<p className="przyciski"><button type="button" className="glowny" disabled={zajete} onClick={() => naSale()}>Exposé i głosowanie</button></p></>}
   </Karta>;
 }
-function Resort({ x, r }: { x: WidokRzadu['resorty'][number]; r: WidokRzadu }) {
+export function Resort({ x, r }: { x: WidokRzadu['resorty'][number]; r: WidokRzadu }) {
   const { v, rob, zajete } = uzyjGry();
   const partia = uzyjPartii();
   const [kto, ustawKto] = useState('');
@@ -104,10 +104,10 @@ function Programy({ wRzadzie }: { wRzadzie: boolean }) {
         {wRzadzie && <><button type="button" className="maly" disabled={zajete || m.przeszkoda !== null} onClick={() => void rob('program', { id: m.id })}>{m.d.tryb === 'ustawa' ? 'Wyślij do Sejmu' : 'Przyjmij'}</button>{m.przeszkoda && <span className="powod">{m.przeszkoda}</span>}{!m.przeszkoda && m.uwaga && <span className="powod">{m.uwaga} Może znów przepaść.</span>}</>}</li>; })}</ul>
     </Karta></>;
 }
-export function Rzad() {
+export function Rzad({ start = 'koalicja' }: { start?: string }) {
   const { v, sl, rob, zajete } = uzyjGry();
   const partia = uzyjPartii();
-  const [z, ustawZ] = useState('koalicja');
+  const [z, ustawZ] = useState(start);
   const [kandydat, ustawKandydata] = useState('');
   const [pewne, ustawPewne] = useState('');
   const r = uzyjDanych('rzad');

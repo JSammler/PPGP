@@ -181,3 +181,7 @@
 | 177 | 2026-12-31 | Własna ustawa zatrzymuje czas opozycji zawsze, a partii rządzącej dopiero po pierwszym posiedzeniu | Rząd ma własne druki prawie na każdym posiedzeniu |
 | 178 | 2026-12-31 | Częstość wydarzeń spadła z 1,5 do 1,05, gdy przybyło 195 wydarzeń | Więcej różnorodności przy tej samej liczbie zdarzeń, bez zmiany balansu |
 | 179 | 2026-12-31 | Do pierwszych wyborów gra zawsze pokazuje ważne głosowania, a potem prowadzi na obrady i zatrzymuje na nich czas tylko wtedy, gdy partia ma mandat w Sejmie albo w Senacie. Własny projekt zatrzymuje czas zawsze | Prośba gracza |
+| 180 | 2026-12-31 | Spacer po Sejmie jest dodatkiem: gra zaczyna się w zwykłym menu, a pytanie o wyjście pojawia się dopiero na pustym biurku. Każde działanie z budynku jest też w menu | Decyzja gracza. Nikt nie musi chodzić, a urządzenie bez WebGL nic nie traci |
+| 181 | 2026-12-31 | W pamięci jest jeden budynek naraz. Pokoje klubów i kół powstają z danych gry, a korytarz rośnie z ich liczbą | Skład izb zmienia się po wyborach i rozłamach, a telefon ma mało pamięci |
+| 182 | 2026-12-31 | Partia bez mandatów wchodzi na galerię, a na salę nie | Tak działa prawdziwy Sejm |
+| 183 | 2026-12-31 | Uproszczone postacie włączają się od razu na ekranach dotykowych, a na komputerze dopiero, gdy obraz się zacina. Przechodnie przystają po 25 sekundach bez ruchu gracza | Płynność i bateria |

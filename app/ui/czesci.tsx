@@ -14,7 +14,7 @@ export interface Kontekst {
   /** Wykonuje rozkaz gracza, odświeża widok i pokazuje odpowiedź. */
   rob: <M extends Rozkaz>(m: M, ...d: Argument<M> extends undefined ? [] : [Argument<M>]) => Promise<Odp>;
   /** Otwiera salę obrad: porządek dnia albo relację z podanych głosowań. */
-  naSale: (relacje?: number[]) => void;
+  naSale: (relacje?: number[], /** Od której izby zacząć. */ izba?: 0 | 1) => void; /** Otwiera spacer po Sejmie. */ doSejmu: () => void;
   /** Odtwarza wieczór wyborczy z archiwum. */
   obejrzyjWieczor: (id: string) => void; /** Powtórka zaprzysiężenia z kroniki. */ obejrzyjUroczystosc: (numer: number) => void;
   /** Otwiera życiorys. */

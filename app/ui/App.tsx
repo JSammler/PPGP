@@ -41,6 +41,8 @@ import { zagraj } from './dzwiek.ts';
 /** Grafika 3D wczytuje się dopiero wtedy, gdy jest potrzebna. */
 const Uroczystosc = lazy(() => import('./ekrany/Uroczystosc.tsx').then((m) => ({ default: m.Uroczystosc })));
 
+const Swiat = lazy(() => import('./ekrany/Swiat.tsx').then((m) => ({ default: m.Swiat })));
+
 const TRESC = { pulpit: Pulpit, dzialania: Dzialania, partia: MojaPartia, mapa: EkranMapy, sondaze: Sondaze, spoleczenstwo: Spoleczenstwo, partie: Partie, wybory: Wybory, parlament: Parlament, rzad: Rzad, sady: Sady, samorzad: Samorzad, unia: Unia, organizacje: Organizacje, ustroj: Ustroj, ludzie: Ludzie, media: Media, kronika: Kronika, pomoc: Pomoc, narada: Narada, strategia: Strategia, rywale: Rywale, historie: Historie, raporty: Raporty };
 
 export function App() {
@@ -66,7 +68,8 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const [pominiete, ustawPominiete] = useState(false);
   const [wieczor, ustawWieczor] = useState(v.faza === 'po');
   const [czlowiek, ustawCzlowieka] = useState<string | null>(null);
-  const [sala, ustawSale] = useState<{ relacje: number[]; koniec: boolean } | null>(null);
+  const [sala, ustawSale] = useState<{ relacje: number[]; koniec: boolean; izba?: 0 | 1 | undefined } | null>(null);
+  const [spacer, ustawSpacer] = useState(false);
   const [rozmowaPominieta, ustawRozmowe] = useState(false);
   const [archiwalny, ustawArchiwalny] = useState<string | null>(null);
   const [dawnaUroczystosc, ustawUroczystosc] = useState<number | null>(null);
@@ -121,6 +124,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       const r = await wolaj('tura');
       ustawWynik(null);
       ustawPominiete(false);
+      ustawSpacer(false);
       ustawPoprzedni(v);
       ustawRozmowe(false);
       if (r.widok.noweOsiagniecia.some((o) => !v.noweOsiagniecia.some((y) => y.id === o.id))) zagraj('sukces');
@@ -131,14 +135,16 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       if (r.widok.faza === 'po') { ustawDymek(null); ustawWieczor(true); } else idz('pulpit');
     });
   }, [v, zablokuj, ustawV, idz, transmisje]);
-  const naSale = useCallback((relacje: number[] = []) => ustawSale({ relacje, koniec: !relacje.length }), []);
+  const naSale = useCallback((relacje: number[] = [], izba?: 0 | 1) => ustawSale({ relacje, koniec: !relacje.length, izba }), []);
+  const doSejmu = useCallback(() => { ustawDymek(null); ustawSpacer(true); }, []);
+  const zSejmu = useCallback(() => { ustawSpacer(false); idz('pulpit'); }, [idz]);
   // Przed końcem tygodnia ważne głosowanie odbywa się na oczach gracza
   const doSali = !v.dzienna && sama && v.posiedzenie.some((p) => p.wazny || transmisje === 'wszystkie');
   const dalej = useCallback(() => { ustawWieczor(false); koniecTury(); }, [koniecTury]);
   const zakoncz = useCallback(() => { if (uwagi.length && !pominiete) ustawPominiete(true); else if (doSali) { ustawPominiete(false); ustawSale({ relacje: [], koniec: true }); } else koniecTury(); }, [uwagi, pominiete, koniecTury, doSali]);
 
   useEffect(() => {
-    if (sala || archiwalny || uroczystosc !== null || v.wieczory.length || (v.studio && !rozmowaPominieta)) return;
+    if (sala || spacer || archiwalny || uroczystosc !== null || v.wieczory.length || (v.studio && !rozmowaPominieta)) return;
     const f = (e: KeyboardEvent): void => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!document.querySelector('dialog[open]')) ustawSzukam(true); return; }
       if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (e.target as HTMLElement).closest('input:not([type=checkbox], [type=radio], [type=range]), select, textarea')) return;
@@ -151,7 +157,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
     };
     window.addEventListener('keydown', f);
     return () => window.removeEventListener('keydown', f);
-  }, [idz, zakoncz, v.faza, v.wieczory, v.studio, rozmowaPominieta, archiwalny, uroczystosc, sala]);
+  }, [idz, zakoncz, v.faza, v.wieczory, v.studio, rozmowaPominieta, archiwalny, uroczystosc, sala, spacer]);
 
   const poUroczystosci = useCallback(() => { if (dawnaUroczystosc !== null) ustawUroczystosc(null); else if (v.uroczystosci.czeka !== null) void rob('uroczystoscObejrzana', { numer: v.uroczystosci.czeka }).then(() => ustawDymek(null)); }, [dawnaUroczystosc, v.uroczystosci.czeka, rob]);
   const ja = v.partie.find((p) => p.id === v.gracz)!;
@@ -159,7 +165,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const znaczek: Partial<Record<Ekran, number>> = { pulpit: doDecyzji, parlament: v.posiedzenie.length };
   const nazwaTury = v.tura.dni ? (v.tura.ile === 1 ? 'Następny dzień' : `Dalej o ${ile(v.tura.ile, DNI)}`) : v.faza === 'kampania' ? `Dalej o ${ile(v.tura.ile, TYGODNIE)}` : 'Dalej';
   const zamknijWynik = useCallback(() => ustawWynik(null), []);
-  const kontekst = useMemo<Kontekst>(() => ({ v, poprzedni, sl, idz, rob, zajete, wynik, zamknijWynik, osoba: ustawCzlowieka, naSale, obejrzyjWieczor: ustawArchiwalny, obejrzyjUroczystosc: ustawUroczystosc }), [v, poprzedni, sl, idz, rob, zajete, wynik, zamknijWynik, naSale]);
+  const kontekst = useMemo<Kontekst>(() => ({ v, poprzedni, sl, idz, rob, zajete, wynik, zamknijWynik, osoba: ustawCzlowieka, naSale, doSejmu, obejrzyjWieczor: ustawArchiwalny, obejrzyjUroczystosc: ustawUroczystosc }), [v, poprzedni, sl, idz, rob, zajete, wynik, zamknijWynik, naSale, doSejmu]);
   const Tresc = TRESC[ekran];
   const menuOkno = menu && <MenuGry v={v} zamknij={() => ustawMenu(false)} wczytaj={(x) => { ustawV(x); ustawMenu(false); }} wyjdz={() => ustawV(null)} ustawienia={ustawienia} />;
   if (v.faza === 'po' && wieczor) return <Gra.Provider value={kontekst}><Wieczor zamknij={() => ustawWieczor(false)} dalej={dalej} menu={() => ustawMenu(true)} />{menuOkno}</Gra.Provider>;
@@ -169,7 +175,8 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   if (noc && !sala) return <Gra.Provider value={kontekst}><WieczorOgolny key={noc} id={noc} zamknij={() => { if (archiwalny) ustawArchiwalny(null); else void rob('wieczorObejrzany', { id: noc }).then(() => { ustawDymek(null); idz('wybory'); }); }} /></Gra.Provider>;
   if (uroczystosc !== null && !sala) return <Gra.Provider value={kontekst}><Oslona><Suspense fallback={<p aria-busy>Goście zajmują miejsca…</p>}><Uroczystosc key={uroczystosc} numer={uroczystosc} zamknij={poUroczystosci} /></Suspense></Oslona></Gra.Provider>;
   if (v.studio && !rozmowaPominieta && !sala) return <Gra.Provider value={kontekst}><RozmowaWStudiu pomin={() => ustawRozmowe(true)} />{dymki}</Gra.Provider>;
-  if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} zamknij={() => ustawSale(null)} koniec={sala.koniec ? koniecTury : null} />{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
+  if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} izba={sala.izba} zamknij={() => ustawSale(null)} koniec={sala.koniec ? koniecTury : null} />{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
+  if (spacer && v.faza !== 'po') return <Gra.Provider value={kontekst}><Oslona><Suspense fallback={<main className="swiat-czeka" aria-busy>Idziemy na Wiejską…</main>}><Swiat zamknij={zSejmu} ekrany={TRESC} /></Suspense></Oslona>{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
   return <Gra.Provider value={kontekst}>
     <a className="pomin" href="#tresc">Przejdź do treści</a>
     <div className="uklad" style={{ ['--moj' as string]: ja.kolor }}>

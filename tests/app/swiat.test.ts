@@ -1,0 +1,76 @@
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import type { Strefa } from '../../app/ui/scena3d/budynki.ts';
+import { prostokat, przesun, teren, type Punkt, type Teren } from '../../app/ui/scena3d/teren.ts';
+
+// Tekstury rysują się na płótnie, którego tu nie ma: wystarczy atrapa, która przyjmie każde polecenie
+const pedzel: unknown = new Proxy(() => undefined, { get: (_, k) => (k === Symbol.toPrimitive ? () => 1 : k === 'width' ? 10 : pedzel), apply: () => pedzel, set: () => true });
+let B: typeof import('../../app/ui/scena3d/budynki.ts');
+let W: typeof import('../../app/ui/scena3d/wnetrza.ts');
+beforeAll(async () => {
+  vi.stubGlobal('document', { createElement: () => ({ width: 1, height: 1, getContext: () => pedzel }), documentElement: { dataset: {} } });
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  B = await import('../../app/ui/scena3d/budynki.ts');
+  W = await import('../../app/ui/scena3d/wnetrza.ts');
+});
+
+/** Wszystkie pola, do których da się dojść od wejścia, na siatce co 15 cm. */
+function dojscia(t: Teren, od: Punkt): (x: number, z: number, zasieg: number) => boolean {
+  const K = 0.15;
+  const byly = new Set<string>();
+  const kolejka: [number, number][] = [[0, 0]];
+  const pola: [number, number][] = [];
+  while (kolejka.length) {
+    const [i, j] = kolejka.pop()!;
+    const [x, z] = [od.x + i * K, od.z + j * K];
+    if (byly.has(`${i},${j}`) || !t.wolno(x, z)) continue;
+    byly.add(`${i},${j}`); pola.push([x, z]);
+    if (pola.length > 60_000) throw new Error('gracz wychodzi poza budynek');
+    kolejka.push([i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]);
+  }
+  return (x, z, zasieg) => pola.some(([a, b]) => Math.hypot(a - x, b - z) <= zasieg);
+}
+const klub = (i: number) => ({ id: `k${i}`, skrot: `K${i}`, nazwa: `Klub ${i}`, kolor: '#336699' });
+function sprawdz(s: Strefa): void {
+  expect(s.teren.wolno(s.wejscie.x, s.wejscie.z)).toBe(true);
+  const da = dojscia(s.teren, s.wejscie);
+  for (const c of s.cele) {
+    expect(s.teren.wolno(c.stan.x, c.stan.z), `${c.id}: miejsce z planu jest zastawione`).toBe(true);
+    expect(da(c.stan.x, c.stan.z, 0.25), `${c.id}: nie da się dojść`).toBe(true);
+    expect(Math.hypot(c.stan.x - c.x, c.stan.z - c.z), `${c.id}: z planu za daleko do działania`).toBeLessThan(c.zasieg);
+    expect(da(c.x, c.z, c.zasieg - 0.1), `${c.id}: nie da się podejść`).toBe(true);
+  }
+  // Przechodnie nie przenikają przez ściany i meble
+  for (const t of s.trasy) t.forEach(([x, z], i) => { const [a, b] = t[(i + 1) % t.length]!; for (let k = 0; k <= 40; k++) { const [q, w] = [x + ((a - x) * k) / 40, z + ((b - z) * k) / 40]; expect(s.teren.wolno(q, w), `przechodzień wpada na coś w (${q.toFixed(1)}, ${w.toFixed(1)})`).toBe(true); } });
+}
+
+describe('chodzenie', () => {
+  const t = teren([prostokat(0, 2, 4, 0.2, true)], () => true);
+  it('ściana zatrzymuje nawet długi krok, a po skosie pozwala się ślizgać', () => {
+    expect(przesun(t, 0, 0, 0, 5)[1]).toBeLessThan(1.7);
+    const [x, z] = przesun(t, 0, 1.5, 1, 1);
+    expect(x).toBeCloseTo(1, 1); expect(z).toBeLessThan(1.7);
+  });
+  it('kto utknął w przeszkodzie, może z niej wyjść', () => expect(przesun(t, 0, 2, 0, 1)[1]).toBeGreaterThan(2.5));
+  it('ściana zasłania ludzi za sobą, ale nie obok', () => { expect(t.zaslania(0, 0, 0, 4)).toBe(true); expect(t.zaslania(0, 0, 0, 1.5)).toBe(false); expect(t.zaslania(5, 0, 5, 4)).toBe(false); });
+});
+describe('budynki', () => {
+  it.each([0, 1, 5, 9, 14])('w gmachu z %i klubami da się wejść wszędzie', (n) => sprawdz(B.gmach({ kluby: Array.from({ length: n }, (_, i) => klub(i)), moje: klub(99), mojeBiuro: 'Twoje biuro', marszalkowie: ['A', 'B'] })));
+  it('plac i kancelaria', () => { sprawdz(B.plac()); sprawdz(B.kancelaria()); });
+  it('każde ministerstwo', async () => { const { wczytajTresc } = await import('../../engine/node/gra.ts'); for (const r of wczytajTresc().resorty) sprawdz(B.ministerstwo(r.id, r.nazwa)); });
+  it('po salach da się przejść między ławami, a galeria jest osobno', () => {
+    const s = W.wnetrze('sejm', 440);
+    const { teren: t, wejscie: w } = s.spacer!;
+    const da = dojscia(t, w);
+    expect(da(-20.6, -0.75, 0.3) && da(0, 1.2, 0.3) && da(0, 4.6, 0.3)).toBe(true);
+    // Najwyższy rząd leży wyżej niż środek sali i prowadzą do niego przejścia
+    const gora = Math.max(...s.lawy.map((m) => Math.hypot(m.x, m.z)));
+    const najwyzsze = s.lawy.filter((m) => Math.hypot(m.x, m.z) > gora - 0.3);
+    expect(najwyzsze.some((m) => da(m.x, m.z, 1.4))).toBe(true);
+    expect(t.y(0, gora)).toBeGreaterThan(2);
+    const g = s.galeriaSpacer!;
+    expect(g.teren.wolno(g.wejscie.x, g.wejscie.z)).toBe(true);
+    expect(dojscia(g.teren, g.wejscie)(-5.52, 20.62, 0.3)).toBe(true);
+    expect(dojscia(g.teren, g.wejscie)(-11.2, 21.2, 0.3)).toBe(true);
+    for (const p of ['senat', 'komisja'] as const) { const x = W.wnetrze(p, p === 'senat' ? 100 : 30).spacer!; expect(x.teren.wolno(x.wejscie.x, x.wejscie.z), p).toBe(true); expect(dojscia(x.teren, x.wejscie)(p === 'senat' ? 0 : 3.6, p === 'senat' ? 2.4 : -2.6, 0.4), p).toBe(true); }
+  });
+});

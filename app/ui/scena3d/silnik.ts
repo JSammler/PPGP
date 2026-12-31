@@ -4,11 +4,18 @@ import { naKolorze } from '../czesci.tsx';
 import { chwilaGlosu, koniecRundy, tempo } from '../format.ts';
 import { oczy, Tlum, type Figura, type Miejsce, type Znacznik } from './ludzie.ts';
 import { etykieta } from './tekstury.ts';
-import { wnetrze, type Pokoj, type Wnetrze } from './wnetrza.ts';
+import type { Strefa } from './budynki.ts';
+import { przesun, type Punkt, type Teren } from './teren.ts';
+import { wnetrze, zwolnij, type Pokoj, type Wnetrze } from './wnetrza.ts';
 
 export interface Kadr { x: number; y: number; z: number; /** Obrót w poziomie; zero patrzy w stronę +z. */ kat: number; nachylenie: number; pole: number; /** Czyimi oczami patrzymy: tej osoby nie rysujemy. */ kto: string | null }
 export interface Klub { nazwa: string; kolor: string; partia: string }
 interface Glosowanie { glosy: Readonly<Record<string, string>>; ujawnione: number; kolory: readonly string[] | null }
+/** Ktoś, kto chodzi tam i z powrotem między punktami. */
+interface Wedrowiec { i: number; trasa: readonly (readonly [number, number])[]; cel: number; tempo: number }
+const OCZY = 1.66;
+/** Po tylu milisekundach bez ruchu gracza ludzie w korytarzach przystają, żeby gra nie zużywała baterii. */
+const BEZCZYNNOSC = 25_000;
 interface Ruch { i: number; z: Miejsce; do: Miejsce; od: number; czas: number; idzie: boolean }
 export const bezRuchu = (): boolean => document.documentElement.dataset['ruch'] === 'false' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kat = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
@@ -56,6 +63,22 @@ export class Silnik {
   naWybor: ((id: string) => void) | null = null;
   naObrot: ((kat: number) => void) | null = null;
   kolkoPrzybliza = false;
+  /** Spacer: gdzie wolno iść. Bez niego kamera siedzi w miejscu. */
+  private spacer: Teren | null = null;
+  private strefa: Strefa | null = null;
+  private klawisze = new Set<string>();
+  private drazek: readonly [number, number] = [0, 0];
+  private poprzednio = 0;
+  private krokow = 0;
+  private chodzono = 0;
+  private podloga = 0;
+  private ruszono = 0;
+  private wedrowcy: Wedrowiec[] = [];
+  private ukryciWCieniu: number[] = [];
+  /** Uproszczone postacie: od razu na ekranach dotykowych, a gdzie indziej dopiero, gdy obraz się zacina. */
+  oszczednie = matchMedia('(pointer: coarse)').matches;
+  naOszczednie: (() => void) | null = null;
+  /** Gdzie stoi gracz: wołane w każdej klatce ruchu. */ naKrok: ((p: Punkt) => void) | null = null;
 
   constructor() {
     this.r = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -71,6 +94,7 @@ export class Silnik {
     c.addEventListener('pointerleave', () => this.naNajechanie?.(null, 0, 0));
     c.addEventListener('wheel', (e) => { if (!this.kolkoPrzybliza && !e.ctrlKey) return; e.preventDefault(); this.przybliz(e.deltaY > 0 ? 1.08 : 0.92); }, { passive: false });
     c.addEventListener('keydown', (e) => {
+      if (this.spacer) return;
       const o = { ArrowLeft: [0.14, 0], ArrowRight: [-0.14, 0], ArrowUp: [0, 0.09], ArrowDown: [0, -0.09] }[e.key];
       if (o) this.obroc(o[0]!, o[1]!); else if (e.key === '+' || e.key === '=') this.przybliz(0.88); else if (e.key === '-') this.przybliz(1.14); else return;
       e.preventDefault(); e.stopPropagation();
@@ -92,7 +116,7 @@ export class Silnik {
   odmontuj(e: HTMLElement): void {
     if (this.kontener !== e) return;
     this.obserwator?.disconnect(); this.obserwator = null;
-    this.kontener = null; this.naNajechanie = this.naWybor = this.naObrot = null;
+    this.kontener = null; this.naNajechanie = this.naWybor = this.naObrot = null; this.naKrok = this.naOszczednie = null; this.zakonczSpacer();
     this.wskazniki.clear();
     cancelAnimationFrame(this.klatka); this.klatka = 0;
     this.plotno.remove();
@@ -107,6 +131,68 @@ export class Silnik {
     this.zadaj();
   }
   private zadaj(): void { this.brudne = true; }
+
+  // ---------- Spacer ----------
+
+  /** Stawia gracza na ziemi. Od tej chwili klawisze i drążek poruszają kamerą. */
+  zacznijSpacer(t: Teren, p: Punkt): void {
+    this.spacer = t; this.klawisze.clear(); this.drazek = [0, 0]; this.krokow = 0; this.ruszono = performance.now();
+    this.podloga = t.y(p.x, p.z);
+    this.patrz({ x: p.x, y: this.podloga + OCZY, z: p.z, kat: p.kat, nachylenie: -0.03, pole: 70, kto: null }, true);
+    this.naKrok?.(p);
+  }
+  zakonczSpacer(): void { this.spacer = null; this.klawisze.clear(); this.drazek = [0, 0]; }
+  klawisz(kod: string, wcisniety: boolean): void { if (wcisniety) this.klawisze.add(kod); else this.klawisze.delete(kod); }
+  stoj(): void { this.klawisze.clear(); this.drazek = [0, 0]; }
+  /** Drążek na ekranie dotykowym: w bok i do przodu, od -1 do 1. */
+  ster(bok: number, przod: number): void { this.drazek = [bok, przod]; }
+  gdzie(): Punkt { return { x: this.kadr.x, z: this.kadr.z, kat: this.kadr.kat }; }
+  private idzie(dt: number): void {
+    const t = this.spacer!;
+    const k = (...l: string[]): number => (l.some((x) => this.klawisze.has(x)) ? 1 : 0);
+    const obrot = k('ArrowLeft', 'KeyQ') - k('ArrowRight');
+    let [przod, bok] = [k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown') + this.drazek[1], k('KeyD') - k('KeyA') + this.drazek[0]];
+    const dl = Math.hypot(przod, bok);
+    const cel = t.y(this.kadr.x, this.kadr.z);
+    if (!obrot && dl < 0.05 && Math.abs(cel - this.podloga) < 0.004) return;
+    this.przejscie = null;
+    if (dl > 1) { przod /= dl; bok /= dl; }
+    const a = kat(this.kadr.kat + obrot * dt * 1.9);
+    const v = (k('ShiftLeft', 'ShiftRight') ? 5.6 : 3.1) * dt;
+    const [x, z] = przesun(t, this.kadr.x, this.kadr.z, (Math.sin(a) * przod - Math.cos(a) * bok) * v, (Math.cos(a) * przod + Math.sin(a) * bok) * v);
+    this.krokow += Math.hypot(x - this.kadr.x, z - this.kadr.z);
+    this.podloga += (t.y(x, z) - this.podloga) * Math.min(1, dt * 11);
+    if (Math.abs(t.y(x, z) - this.podloga) < 0.004) this.podloga = t.y(x, z);
+    // Lekkie kołysanie w rytmie kroków
+    this.kadr = { ...this.kadr, x, z, kat: a, y: this.podloga + OCZY + (bezRuchu() ? 0 : Math.sin(this.krokow * 4.1) * 0.022) };
+    this.ruszono = performance.now(); this.brudne = true;
+    this.naKrok?.({ x, z, kat: a });
+  }
+  /** Przechodnie poruszają się do 30 razy na sekundę: tyle wystarcza, gdy gracz stoi. */
+  private chodza(teraz: number): void {
+    const t = this.tlum;
+    if (teraz - this.chodzono < 32) return;
+    const dt = Math.min(0.1, (teraz - this.chodzono) / 1000);
+    this.chodzono = teraz;
+    if (!t || !this.wedrowcy.length || this.ukryciWCieniu.length || bezRuchu() || teraz - this.ruszono > BEZCZYNNOSC) return;
+    for (const w of this.wedrowcy) {
+      const s = t.stany[w.i]!;
+      const [cx, cz] = w.trasa[w.cel]!;
+      const [dx, dz] = [cx - s.miejsce.x, cz - s.miejsce.z];
+      const d = Math.hypot(dx, dz);
+      if (d < 0.15) { w.cel = (w.cel + 1) % w.trasa.length; continue; }
+      // Ustępuje graczowi, zamiast przez niego przechodzić
+      const [px, pz] = [this.kadr.x - s.miejsce.x, this.kadr.z - s.miejsce.z];
+      if (Math.hypot(px, pz) < 1.15 && px * dx + pz * dz > 0) continue;
+      const v = Math.min(d, w.tempo * dt);
+      const a = Math.atan2(dx, dz);
+      const x = s.miejsce.x + (dx / d) * v;
+      const z = s.miejsce.z + (dz / d) * v;
+      s.miejsce = { x, z, y: Math.abs(Math.sin((teraz / 1000) * w.tempo * 4.4)) * 0.028, kat: s.miejsce.kat + kat(a - s.miejsce.kat) * Math.min(1, dt * 6), siedzi: false };
+      t.ustaw(w.i);
+    }
+    t.gotowe(); this.brudne = true;
+  }
 
   // ---------- Kamera ----------
 
@@ -156,6 +242,7 @@ export class Silnik {
       for (const [dy, r] of [[0, 0.17], [-0.42, 0.27]] as const) {
         const [x, yy, z] = [s.miejsce.x - o.x, y + dy - o.y, s.miejsce.z - o.z];
         const q = x * d.x + yy * d.y + z * d.z;
+        if (this.spacer && (q > 7 || this.spacer.zaslania(o.x, o.z, s.miejsce.x, s.miejsce.z))) continue;
         if (q > 0.2 && q < dl && x * x + yy * yy + z * z - q * q < r * r) { naj = i; dl = q; }
       }
     });
@@ -168,16 +255,37 @@ export class Silnik {
   pokaz(pokoj: Pokoj, ile: number, klucz: string, obsadz: (w: Wnetrze) => readonly Figura[], kluby: readonly Klub[] = []): void {
     const k = `${pokoj}/${ile}/${klucz}`;
     if (k === this.klucz) return;
-    this.klucz = k;
     const w = wnetrze(pokoj, ile);
     this.pokoj = w;
+    this.wstaw(k, w.grupa, obsadz(w), w.etykiety, kluby, 0x1c1a17, null);
+  }
+  /** Budynek do spaceru. W pamięci jest tylko ten, w którym stoi gracz. */
+  pokazStrefe(klucz: string, buduj: () => Strefa, obsadz: (s: Strefa) => { ludzie: readonly Figura[]; trasy: Readonly<Record<string, readonly (readonly [number, number])[]>> }): Strefa {
+    const k = `strefa/${klucz}/${this.oszczednie}`;
+    if (k === this.klucz && this.strefa) return this.strefa;
+    const s = buduj();
+    this.pokoj = null;
+    const { ludzie, trasy } = obsadz(s);
+    this.wstaw(k, s.grupa, ludzie, 0, [], s.tlo, s);
+    const t = this.tlum!;
+    this.wedrowcy = Object.entries(trasy).flatMap(([id, trasa], n) => { const i = t.numer(id); return i < 0 ? [] : [{ i, trasa, cel: 0, tempo: 1.05 + (n % 4) * 0.12 }]; });
+    // Cienie liczą się raz, więc przechodnie pojawiają się dopiero po nich: inaczej ich cień zostałby na podłodze
+    this.ukryciWCieniu = this.wedrowcy.map((x) => x.i);
+    for (const i of this.ukryciWCieniu) { t.stany[i]!.ukryta = true; t.ustaw(i); }
+    t.gotowe();
+    return s;
+  }
+  private wstaw(klucz: string, grupa: Strefa['grupa'], ludzie: readonly Figura[], etykiety: number, kluby: readonly Klub[], tlo: number, strefa: Strefa | null): void {
+    this.klucz = klucz;
+    if (this.strefa) zwolnij(this.strefa.grupa);
+    this.strefa = strefa; this.wedrowcy = []; this.ukryciWCieniu = [];
     this.tlum?.usun();
     this.ruchy = []; this.rece.clear(); this.mowca = -1; this.gestykuluje = false; this.oklaskiDo = 0;
     for (const s of this.etykiety) { (s.material as SpriteMaterial).map?.dispose(); s.material.dispose(); }
-    this.tlum = new Tlum(obsadz(w));
+    this.tlum = new Tlum(ludzie, this.oszczednie && /spacer|strefa/.test(klucz));
     this.scena = new Scene();
-    this.scena.background = new Color(0x1c1a17);
-    this.scena.add(w.grupa, this.tlum.grupa);
+    this.scena.background = new Color(tlo);
+    this.scena.add(grupa, this.tlum.grupa);
     this.etykiety = kluby.flatMap((kl) => {
       const l = this.tlum!.figury.filter((f) => f.partia === kl.partia && f.miejsce.z > 0);
       if (l.length < 3) return [];
@@ -186,7 +294,7 @@ export class Silnik {
       const t = new CanvasTexture(etykieta(kl.nazwa, kl.kolor, naKolorze(kl.kolor)));
       t.colorSpace = SRGBColorSpace;
       const s = new Sprite(new SpriteMaterial({ map: t, depthTest: true, toneMapped: false }));
-      s.position.set(x * d, w.etykiety, z * d); s.scale.set(2, 0.5, 1);
+      s.position.set(x * d, etykiety, z * d); s.scale.set(2, 0.5, 1);
       this.scena.add(s);
       return [s];
     });
@@ -258,6 +366,7 @@ export class Silnik {
     if (this.ciagle < 12 || this.odstep < 45) return;
     const nizej = Math.min(this.jakosc, devicePixelRatio) - 0.35;
     this.ciagle = 0;
+    if (this.spacer && !this.oszczednie) { this.oszczednie = true; this.naOszczednie?.(); }
     if (nizej < 0.6) return;
     this.jakosc = nizej; this.rozmiar();
   }
@@ -265,6 +374,11 @@ export class Silnik {
   private readonly petla = (teraz: number): void => {
     this.klatka = requestAnimationFrame(this.petla);
     const t = this.tlum;
+    if (this.spacer) {
+      const dt = Math.min(0.1, (teraz - this.poprzednio) / 1000);
+      this.idzie(dt); this.chodza(teraz);
+    }
+    this.poprzednio = teraz;
     if (this.przejscie) {
       const { z, do: d, od } = this.przejscie;
       const p = Math.min(1, (teraz - od) / 900);
@@ -320,6 +434,7 @@ export class Silnik {
     this.kamera.updateProjectionMatrix();
     this.kamera.lookAt(x + Math.sin(a) * Math.cos(nachylenie), y + Math.sin(nachylenie), z + Math.cos(a) * Math.cos(nachylenie));
     this.r.render(this.scena, this.kamera);
+    if (this.ukryciWCieniu.length && t) { for (const i of this.ukryciWCieniu) { t.stany[i]!.ukryta = false; t.ustaw(i); } this.ukryciWCieniu = []; t.gotowe(); this.brudne = true; }
     this.naObrot?.(a);
   };
 }
