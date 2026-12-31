@@ -19,8 +19,8 @@ export interface Kontekst {
   obejrzyjWieczor: (id: string) => void; /** Powtórka zaprzysiężenia z kroniki. */ obejrzyjUroczystosc: (numer: number) => void;
   /** Otwiera życiorys. */
   osoba: (id: string) => void;
-  /** Odpowiedzi na decyzje podjęte w tej turze. */
-  decyzje: { tytul: string; wybor: string; opis: string; zmiany: ZmianaSladu[] }[];
+  /** Skutki ostatniej decyzji: zostają na ekranie, dopóki gracz ich nie zamknie. */
+  wynik: { tytul: string; wybor: string; opis: string; zmiany: ZmianaSladu[]; obraz: string } | null; zamknijWynik: () => void;
 }
 export const Gra = createContext<Kontekst | null>(null);
 export const uzyjGry = (): Kontekst => useContext(Gra)!;

@@ -60,10 +60,12 @@ describe('zaplecze i nowe działania', () => {
     expect(zmienZaplecze(w, s, 'ko', 'mlodziez', -1).ok).toBe(true);
   });
   test('każde działanie opisane danymi ma dwa możliwe wyniki i zużywa zasoby', () => {
+    const bazy = [0, 1, 2, 3].map((i) => gra('ko', `akcja/${i}`));
     for (const a of w.t.akcje.filter((x) => x.wyniki)) {
       const opisy = new Set<string>();
       for (let i = 0; i < 40 && opisy.size < 2; i++) {
-        const s = gra('ko', `akcja/${a.id}/${i % 4}`);
+        const { ludnosc, ...reszta } = bazy[i % 4]!;
+        const s: StanGry = { ...(JSON.parse(JSON.stringify(reszta)) as StanGry), ludnosc };
         const p = partia(s, 'ko');
         s.tydzien = i; p.lider.cechy = { ...p.lider.cechy, ...Object.fromEntries(Object.keys(p.lider.cechy).map((c) => [c, i % 2 ? 20 : 80])) };
         const kasa = p.kasa;

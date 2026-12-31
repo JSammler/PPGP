@@ -20,6 +20,7 @@ export * from './gra/ludnosc.ts';
 export * from './gra/akcje.ts';
 export * from './gra/partieGry.ts';
 export * from './gra/wydarzenia.ts';
+export * from './gra/sztab.ts';
 export * from './gra/media.ts';
 export * from './gra/osoby.ts';
 export * from './gra/glosowania.ts';

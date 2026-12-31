@@ -109,7 +109,7 @@
   "opis": "Mnożnik skutków wydarzeń dla poparcia"
  },
  "czestoscWydarzen": {
-  "wartosc": 1.5,
+  "wartosc": 1.05,
   "opis": "Mnożnik częstości wydarzeń"
  },
  "waznoscTematu": {

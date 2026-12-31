@@ -1,3 +1,4 @@
+import { obrazDla } from './Sceny.tsx';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Slowniki, Widok } from '../../engine/src/index.ts';
 import { wolaj } from './klient.ts';
@@ -61,11 +62,11 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const [menu, ustawMenu] = useState(false);
   const [szukam, ustawSzukam] = useState(false);
   const [dymek, ustawDymek] = useState<Odp | null>(null);
-  const [decyzje, ustawDecyzje] = useState<Kontekst['decyzje']>([]);
+  const [wynik, ustawWynik] = useState<Kontekst['wynik']>(null);
   const [pominiete, ustawPominiete] = useState(false);
   const [wieczor, ustawWieczor] = useState(v.faza === 'po');
   const [czlowiek, ustawCzlowieka] = useState<string | null>(null);
-  const [sala, ustawSale] = useState<{ relacje: number[]; koniec: 'tura' | 'przewin' | null } | null>(null);
+  const [sala, ustawSale] = useState<{ relacje: number[]; koniec: boolean } | null>(null);
   const [rozmowaPominieta, ustawRozmowe] = useState(false);
   const [archiwalny, ustawArchiwalny] = useState<string | null>(null);
   const [dawnaUroczystosc, ustawUroczystosc] = useState<number | null>(null);
@@ -90,16 +91,16 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       const odp: Odp = { ok: o.ok, tekst: o.ok ? o.opis : o.powod, ...(o.powody ? { powody: o.powody } : {}), nowe: r.nowe, zmiany: r.zmiany };
       const wSali = m === 'glosujTeraz' || m === 'glosujUE' || m === 'expose';
       // Wota, wybory marszałka i inne głosowania wywołane decyzją gracza od razu widać na sali
-      if (!wSali && r.nowe.length && transmisje !== 'nigdy') ustawSale((x) => x ?? { relacje: r.nowe.map((y) => y.id), koniec: null });
+      if (!wSali && r.nowe.length && transmisje !== 'nigdy') ustawSale((x) => x ?? { relacje: r.nowe.map((y) => y.id), koniec: false });
       if (m === 'decyzja') {
         const { klucz, opcja } = d[0] as { klucz: string; opcja: number };
         const w = v.wydarzenia.find((y) => y.klucz === klucz)!;
-        ustawDecyzje((l) => [...l, { tytul: w.tytul, wybor: w.opcje[opcja]!.tekst, opis: odp.tekst, zmiany: r.zmiany }]);
+        ustawWynik({ tytul: w.tytul, wybor: w.opcje[opcja]!.tekst, opis: odp.tekst, zmiany: r.zmiany, obraz: obrazDla(null, w.kategoria) });
       } else if (m === 'sprawa') {
         const { klucz, opcja } = d[0] as { klucz: string; opcja: string };
         const w = v.sprawy.find((y) => y.klucz === klucz)!;
         if (r.widok.sprawy.some((y) => y.klucz === klucz)) ustawDymek(odp);
-        else ustawDecyzje((l) => [...l, { tytul: w.tytul, wybor: w.opcje.find((y) => y.id === opcja)?.tekst ?? '', opis: odp.tekst, zmiany: r.zmiany }]);
+        else ustawWynik({ tytul: w.tytul, wybor: w.opcje.find((y) => y.id === opcja)?.tekst ?? '', opis: odp.tekst, zmiany: r.zmiany, obraz: obrazDla(w.obraz, w.typ) });
       } else if (!wSali || !odp.ok) ustawDymek(odp);
       if (!odp.ok) zagraj('alarm'); else if (m === 'decyzja' || m === 'sprawa') zagraj('papier');
       ustawV(r.widok);
@@ -112,28 +113,27 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const uwagi = useMemo(() => [
     ...v.wydarzenia.filter((w) => w.termin <= (v.tura.dni ? 1 : v.tura.ile)).map((w) => `Mija termin decyzji: ${w.tytul}.`),
     ...v.sprawy.filter((w) => w.tygodni <= (v.tura.dni ? 1 : v.tura.ile)).map((w) => `Mija termin decyzji: ${w.tytul}.`),
-    ...(v.moja.dni >= 3 && !v.dzienna && !v.plan.lider ? [`Lider ma jeszcze ${ile(v.moja.dni, DNI)} wolnego czasu.`] : []),
   ], [v]);
-  const koniecTury = useCallback((m: 'tura' | 'przewin') => {
+  const koniecTury = useCallback(() => {
     void zablokuj(async () => {
-      const r = await wolaj(m);
-      ustawDecyzje([]);
+      const r = await wolaj('tura');
+      ustawWynik(null);
       ustawPominiete(false);
       ustawPoprzedni(v);
       ustawRozmowe(false);
       if (r.widok.noweOsiagniecia.some((o) => !v.noweOsiagniecia.some((y) => y.id === o.id))) zagraj('sukces');
       ustawV(r.widok);
-      if (r.powod) ustawDymek({ ok: true, tekst: m === 'przewin' ? `${ile(r.tur, r.widok.dzienna ? DNI : TYGODNIE)} dalej. ${r.powod}` : r.powod });
+      ustawDymek({ ok: true, tekst: `${ile(r.tur, v.dzienna ? DNI : TYGODNIE)} dalej. ${r.powod ?? 'Spokojny czas: nic nie wymagało Twojej decyzji.'}` });
       const pokaz = transmisje === 'nigdy' ? [] : r.nowe.filter((x) => x.ludzie || transmisje === 'wszystkie').map((x) => x.id);
-      ustawSale(pokaz.length && r.widok.faza !== 'po' ? { relacje: pokaz, koniec: null } : null);
+      ustawSale(pokaz.length && r.widok.faza !== 'po' ? { relacje: pokaz, koniec: false } : null);
       if (r.widok.faza === 'po') { ustawDymek(null); ustawWieczor(true); } else idz('pulpit');
     });
   }, [v, zablokuj, ustawV, idz, transmisje]);
-  const naSale = useCallback((relacje: number[] = []) => ustawSale({ relacje, koniec: relacje.length ? null : 'tura' }), []);
+  const naSale = useCallback((relacje: number[] = []) => ustawSale({ relacje, koniec: !relacje.length }), []);
   // Przed końcem tygodnia ważne głosowanie odbywa się na oczach gracza
   const doSali = !v.dzienna && transmisje !== 'nigdy' && v.posiedzenie.some((p) => p.wazny || transmisje === 'wszystkie');
-  const dalej = useCallback(() => { ustawWieczor(false); koniecTury('tura'); }, [koniecTury]);
-  const zakoncz = useCallback((m: 'tura' | 'przewin') => { if (uwagi.length && !pominiete) ustawPominiete(true); else if (doSali) { ustawPominiete(false); ustawSale({ relacje: [], koniec: m }); } else koniecTury(m); }, [uwagi, pominiete, koniecTury, doSali]);
+  const dalej = useCallback(() => { ustawWieczor(false); koniecTury(); }, [koniecTury]);
+  const zakoncz = useCallback(() => { if (uwagi.length && !pominiete) ustawPominiete(true); else if (doSali) { ustawPominiete(false); ustawSale({ relacje: [], koniec: true }); } else koniecTury(); }, [uwagi, pominiete, koniecTury, doSali]);
 
   useEffect(() => {
     if (sala || archiwalny || uroczystosc !== null || v.wieczory.length || (v.studio && !rozmowaPominieta)) return;
@@ -143,8 +143,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       const x = EKRANY.find((y) => y.klawisz === e.key.toUpperCase());
       if (x) idz(x.id);
       else if (e.key === 'Escape') ustawMenu(true);
-      else if (v.faza !== 'po' && e.key.toUpperCase() === 'T') zakoncz('tura');
-      else if (v.faza !== 'po' && e.key.toUpperCase() === 'P') zakoncz('przewin');
+      else if (v.faza !== 'po' && e.key.toUpperCase() === 'T') zakoncz();
       else return;
       e.preventDefault();
     };
@@ -156,8 +155,9 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const ja = v.partie.find((p) => p.id === v.gracz)!;
   const doDecyzji = v.wydarzenia.length + v.oferty.length + v.sprawy.length;
   const znaczek: Partial<Record<Ekran, number>> = { pulpit: doDecyzji, parlament: v.posiedzenie.length };
-  const nazwaTury = v.tura.dni ? (v.tura.ile === 1 ? 'Następny dzień' : `Dalej o ${ile(v.tura.ile, DNI)}`) : v.faza === 'kampania' ? 'Zakończ tydzień' : 'Do następnego posiedzenia';
-  const kontekst = useMemo<Kontekst>(() => ({ v, poprzedni, sl, idz, rob, zajete, decyzje, osoba: ustawCzlowieka, naSale, obejrzyjWieczor: ustawArchiwalny, obejrzyjUroczystosc: ustawUroczystosc }), [v, poprzedni, sl, idz, rob, zajete, decyzje, naSale]);
+  const nazwaTury = v.tura.dni ? (v.tura.ile === 1 ? 'Następny dzień' : `Dalej o ${ile(v.tura.ile, DNI)}`) : v.faza === 'kampania' ? `Dalej o ${ile(v.tura.ile, TYGODNIE)}` : 'Dalej';
+  const zamknijWynik = useCallback(() => ustawWynik(null), []);
+  const kontekst = useMemo<Kontekst>(() => ({ v, poprzedni, sl, idz, rob, zajete, wynik, zamknijWynik, osoba: ustawCzlowieka, naSale, obejrzyjWieczor: ustawArchiwalny, obejrzyjUroczystosc: ustawUroczystosc }), [v, poprzedni, sl, idz, rob, zajete, wynik, zamknijWynik, naSale]);
   const Tresc = TRESC[ekran];
   const menuOkno = menu && <MenuGry v={v} zamknij={() => ustawMenu(false)} wczytaj={(x) => { ustawV(x); ustawMenu(false); }} wyjdz={() => ustawV(null)} ustawienia={ustawienia} />;
   if (v.faza === 'po' && wieczor) return <Gra.Provider value={kontekst}><Wieczor zamknij={() => ustawWieczor(false)} dalej={dalej} menu={() => ustawMenu(true)} />{menuOkno}</Gra.Provider>;
@@ -167,7 +167,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   if (noc && !sala) return <Gra.Provider value={kontekst}><WieczorOgolny key={noc} id={noc} zamknij={() => { if (archiwalny) ustawArchiwalny(null); else void rob('wieczorObejrzany', { id: noc }).then(() => { ustawDymek(null); idz('wybory'); }); }} /></Gra.Provider>;
   if (uroczystosc !== null && !sala) return <Gra.Provider value={kontekst}><Oslona><Suspense fallback={<p aria-busy>Goście zajmują miejsca…</p>}><Uroczystosc key={uroczystosc} numer={uroczystosc} zamknij={poUroczystosci} /></Suspense></Oslona></Gra.Provider>;
   if (v.studio && !rozmowaPominieta && !sala) return <Gra.Provider value={kontekst}><RozmowaWStudiu pomin={() => ustawRozmowe(true)} />{dymki}</Gra.Provider>;
-  if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} zamknij={() => ustawSale(null)} koniec={sala.koniec ? () => koniecTury(sala.koniec!) : null} />{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
+  if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} zamknij={() => ustawSale(null)} koniec={sala.koniec ? koniecTury : null} />{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
   return <Gra.Provider value={kontekst}>
     <a className="pomin" href="#tresc">Przejdź do treści</a>
     <div className="uklad" style={{ ['--moj' as string]: ja.kolor }}>
@@ -186,16 +186,14 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
           <div><dt>Sondaże</dt><dd>{ja.sondaz.toLocaleString('pl-PL')}%</dd></div>
         </dl>
         {v.faza === 'po' ? <div className="tura"><button type="button" onClick={() => ustawWieczor(true)}>Wieczór wyborczy</button><button type="button" className="glowny" disabled={zajete} onClick={dalej}>Nowa kadencja</button></div> : <div className="tura">
-          <button type="button" className="szybko" aria-pressed={v.szybko} disabled={zajete} onClick={() => void rob('tempoGry', { szybko: !v.szybko })} title="Szybka kadencja: tura trwa około miesiąca, a drobne sprawy załatwia sztab.">⏩<span> Szybko</span></button>
-          <button type="button" onClick={() => zakoncz('przewin')} disabled={zajete} title="Klawisz P. Czas płynie, aż coś się wydarzy.">Przewiń</button>
-          <button type="button" className="glowny" onClick={() => zakoncz('tura')} disabled={zajete} title="Klawisz T. Tura skończy się wcześniej, jeśli coś będzie wymagało Twojej decyzji.">{nazwaTury}</button>
+          <button type="button" className="glowny dalej" onClick={zakoncz} disabled={zajete} title="Klawisz T. Gdy jest spokój, mija do kilku posiedzeń. Gdy dużo się dzieje, czas zatrzyma się wcześniej.">{zajete ? 'Czas płynie…' : nazwaTury}{!v.tura.dni && v.faza !== 'kampania' && !zajete && <small>{v.tura.ile > v.tura.pewne ? `od ${v.tura.pewne} do ${ile(v.tura.ile, TYGODNIE)}` : ile(v.tura.ile, TYGODNIE)}</small>}</button>
         </div>}
       </header>
       <main id="tresc" ref={main} tabIndex={-1}><Naglowek ekran={ekran} idz={idz} znaczek={znaczek} /><Oslona key={ekran}><Tresc /></Oslona></main>
     </div>
     <Samouczek />
     {dymki}
-    {pominiete && <Okno tytul="Na pewno kończysz turę?" zamknij={() => ustawPominiete(false)}><ul>{uwagi.map((u) => <li key={u}>{u}</li>)}</ul><p className="przyciski"><button type="button" onClick={() => ustawPominiete(false)}>Wróć do gry</button><button type="button" className="glowny" onClick={() => zakoncz('tura')}>Zakończ turę</button></p></Okno>}
+    {pominiete && <Okno tytul="Na pewno kończysz turę?" zamknij={() => ustawPominiete(false)}><ul>{uwagi.map((u) => <li key={u}>{u}</li>)}</ul><p className="przyciski"><button type="button" onClick={() => ustawPominiete(false)}>Wróć do gry</button><button type="button" className="glowny" onClick={zakoncz}>Zakończ turę</button></p></Okno>}
     {czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}
     {menuOkno}
     {szukam && <Szukaj zamknij={() => ustawSzukam(false)} idz={idz} />}

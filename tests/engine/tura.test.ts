@@ -20,7 +20,8 @@ describe('tura trwa do następnego posiedzenia', () => {
       const { ile, dni } = dlugoscTury(w, s);
       const x = turaGracza(w, s);
       expect(x.krokow).toBeLessThanOrEqual(ile);
-      if (!dni && x.krokow === ile && ile > 1) { pelne++; expect((x.stan.tydzien + 1) % CO_ILE_POSIEDZENIE).toBe(0); }
+      if (!dni && x.krokow === ile && ile >= CO_ILE_POSIEDZENIE) expect((x.stan.tydzien + 1) % CO_ILE_POSIEDZENIE).toBe(0);
+      if (!dni && (x.stan.tydzien + 1) % CO_ILE_POSIEDZENIE === 0) pelne++;
       s = x.stan;
       for (const d of s.parlament.druki) if (d.etap === 'komisja' || d.etap === 'druga') expect(d.termin % CO_ILE_POSIEDZENIE, `druk ${d.id}`).toBe(0);
       // Poza posiedzeniem nie ma głosowań nad drukami
@@ -39,7 +40,7 @@ describe('tura trwa do następnego posiedzenia', () => {
   });
   test('gracz ma na turę tyle czasu lidera, ile trwa', () => {
     const s = turaGracza(w, nowaGra(w, 'czas', psl)).stan;
-    expect(partia(s, 'psl').dni).toBeGreaterThan(w.t.parametry.dniLidera * (dlugoscTury(w, s).ile - 1));
+    expect(partia(s, 'psl').dni).toBeGreaterThan(w.t.parametry.dniLidera * (dlugoscTury(w, s).pewne - 1));
   });
   test('przez trzy lata żadne zwykłe wydarzenie nie wraca do gracza', { timeout: 60_000 }, () => {
     const s = nowaGra(w, 'powtorki', psl);

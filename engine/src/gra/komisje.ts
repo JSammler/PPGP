@@ -46,7 +46,7 @@ export function ruchWKomisji(w: Swiat, s: StanGry, dane: { druk: number; ruch: s
   const autor = d.kto === s.gracz ? null : partia(s, d.kto);
   const relacja = (ile: number): void => { if (autor) autor.relacje[s.gracz] = ogranicz((autor.relacje[s.gracz] ?? 0) + ile, -100, 100); };
   const grunt = (ile: number): void => { d.grunt = ogranicz(Math.round(100 * ((d.grunt ?? 0) + ile)) / 100, -0.8, 0.8); };
-  const przesun = (ile: number): void => { d.termin = ile < 0 ? Math.max(s.tydzien + 1, d.termin + ile) : naPosiedzenie(s, d.termin + ile); };
+  const przesun = (ile: number): void => { d.termin = naPosiedzenie(s, d.termin + ile); };
   let tekst: string;
   switch (r.id) {
     case 'pierwszy': przesun(-5); relacja(5); tekst = 'Komisja bierze projekt jako pierwszy punkt. Nikt nie zdążył przeczytać uzasadnienia, więc nikt się nie kłóci.'; break;

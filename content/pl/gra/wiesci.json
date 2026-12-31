@@ -1,0 +1,2090 @@
+[
+ {
+  "id": "paczek-roku",
+  "dzial": "gospodarka",
+  "tytul": "Pączek roku",
+  "tekst": "Ranking najlepszych pączków w kraju wygrała cukiernia bez szyldu. Kolejka ma trzysta metrów.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 2
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "rekordowy-eksport-okien",
+  "dzial": "gospodarka",
+  "tytul": "Rekordowy eksport okien",
+  "tekst": "Co trzecie okno w sąsiednim kraju jest z Polski. Producent mówi, że to widać.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": -0.2
+   },
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "huta-wygasza-piec",
+  "dzial": "gospodarka",
+  "tytul": "Huta wygasza piec",
+  "tekst": "W mieście na Śląsku gaśnie ostatni wielki piec. Mieszkańcy przyszli z krzesłami, żeby go pożegnać.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": 0.2
+   },
+   {
+    "co": "grupa",
+    "id": "przemysl",
+    "delta": -0.6
+   }
+  ]
+ },
+ {
+  "id": "start-up-z-rzeszowa-sprzedany-za-miliard",
+  "dzial": "gospodarka",
+  "tytul": "Start-up z Rzeszowa sprzedany za miliard",
+  "tekst": "Dwie informatyczki zaczynały w garażu. Garaż też był na sprzedaż.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -0.3
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "bezrobocie-bez-zmian",
+  "dzial": "gospodarka",
+  "tytul": "Bezrobocie bez zmian",
+  "tekst": "Ekonomiści mówią o stabilizacji. Dziennikarze ekonomiczni o braku tematu.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "kakao-drozeje-trzeci-miesiac",
+  "dzial": "gospodarka",
+  "tytul": "Kakao drożeje trzeci miesiąc",
+  "tekst": "Czekolada chudnie o dziesięć gramów. Opakowanie nie.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": 0.2
+   },
+   {
+    "co": "uwaga",
+    "id": "ceny",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "paliwo-spadlo-ponizej-szesciu-zlotych",
+  "dzial": "gospodarka",
+  "tytul": "Paliwo spadło poniżej sześciu złotych",
+  "tekst": "Kierowcy fotografują pylony na pamiątkę.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "upadla-fabryka-ceramiki",
+  "dzial": "gospodarka",
+  "tytul": "Upadła fabryka ceramiki",
+  "tekst": "Dwustu ludzi bez pracy, magazyn pełen kubków z napisem „Najlepszy szef”.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": 0.3
+   },
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": -0.5
+   }
+  ]
+ },
+ {
+  "id": "kawa-za-dwadziescia-piec-zlotych",
+  "dzial": "gospodarka",
+  "tytul": "Kawa za dwadzieścia pięć złotych",
+  "tekst": "W centrum stolicy pękła psychologiczna granica. Kawa była dobra.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": 0.1
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "polska-gra-podbija-swiat",
+  "dzial": "gospodarka",
+  "tytul": "Polska gra podbija świat",
+  "tekst": "W trzy dni sprzedano dwa miliony kopii. W Sejmie grają na telefonach.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.4
+   },
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "rolnicy-oddaja-ziemniaki-za-darmo",
+  "dzial": "gospodarka",
+  "tytul": "Rolnicy oddają ziemniaki za darmo",
+  "tekst": "Cena w skupie jest niższa niż koszt worka. Ustawiła się kolejka samochodów na dziesięć kilometrów.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 9
+   }
+  ],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -0.6
+   },
+   {
+    "co": "problem",
+    "id": "rolnictwo",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "zlotowka-mocna-jak-nigdy",
+  "dzial": "gospodarka",
+  "tytul": "Złotówka mocna jak nigdy",
+  "tekst": "Turyści się cieszą, eksporterzy liczą straty.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.3
+   },
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "listonosz-roku",
+  "dzial": "gospodarka",
+  "tytul": "Listonosz roku",
+  "tekst": "Pan Edward przez czterdzieści lat nie zgubił ani jednego listu. Jeden dostarczył po dwunastu latach.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "sklep-bez-kas-i-bez-kasjerow",
+  "dzial": "gospodarka",
+  "tytul": "Sklep bez kas i bez kasjerów",
+  "tekst": "Sieć otworzyła automatyczny sklep. Pierwszego dnia przyszli głównie inni kasjerzy.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "pracownicy",
+    "delta": -0.3
+   },
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "strefa-ekonomiczna-w-szczerym-polu",
+  "dzial": "gospodarka",
+  "tytul": "Strefa ekonomiczna w szczerym polu",
+  "tekst": "Droga już jest, latarnie też. Czekają na pierwszą fabrykę.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "mali-piekarze-zamykaja-piece",
+  "dzial": "gospodarka",
+  "tytul": "Mali piekarze zamykają piece",
+  "tekst": "Rachunki za prąd są wyższe niż utarg. Sąsiedzi robią zrzutkę.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.4
+   },
+   {
+    "co": "problem",
+    "id": "energia",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "rekordowa-zbiorka-na-dawny-zamek",
+  "dzial": "gospodarka",
+  "tytul": "Rekordowa zbiórka na dawny zamek",
+  "tekst": "Internauci złożyli się na dach. Dach jest droższy od zamku.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "kurier-dostal-napiwek-w-zlocie",
+  "dzial": "gospodarka",
+  "tytul": "Kurier dostał napiwek w złocie",
+  "tekst": "Klientka pomyliła pudełka. Kurier oddał. Obrączkę i napiwek.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "ceny-mieszkan-stanely",
+  "dzial": "gospodarka",
+  "tytul": "Ceny mieszkań stanęły",
+  "tekst": "Deweloperzy mówią o chwilowym spokoju. Kupujący o cudzie.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "mieszkania",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "czynsze-w-miastach-akademickich-w-gore",
+  "dzial": "gospodarka",
+  "tytul": "Czynsze w miastach akademickich w górę",
+  "tekst": "Pokój z oknem jest już pokojem premium.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 8
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 10
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "mieszkania",
+    "delta": 0.3
+   },
+   {
+    "co": "grupa",
+    "id": "najemcy",
+    "delta": -0.6
+   }
+  ]
+ },
+ {
+  "id": "nowy-robot-na-sali-operacyjnej",
+  "dzial": "zdrowie",
+  "tytul": "Nowy robot na sali operacyjnej",
+  "tekst": "Pierwszą operację wykonał w Poznaniu. Pacjent żartował, robot nie.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "kleszcze-budza-sie-wczesniej",
+  "dzial": "zdrowie",
+  "tytul": "Kleszcze budzą się wcześniej",
+  "tekst": "Lekarze apelują o długie skarpety. Moda się przyłącza.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 3
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 5
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "kolejka-do-kardiologa-krotsza-o-miesiac",
+  "dzial": "zdrowie",
+  "tytul": "Kolejka do kardiologa krótsza o miesiąc",
+  "tekst": "Nikt nie wie dlaczego. Ministerstwo też pyta.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "oddzial-zamkniety-przez-brak-anestezjologa",
+  "dzial": "zdrowie",
+  "tytul": "Oddział zamknięty przez brak anestezjologa",
+  "tekst": "Jedyny lekarz wziął urlop. Pierwszy od pięciu lat.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": 0.3
+   },
+   {
+    "co": "uwaga",
+    "id": "zdrowie",
+    "delta": 3
+   }
+  ]
+ },
+ {
+  "id": "grypa-kladzie-pol-klasy",
+  "dzial": "zdrowie",
+  "tytul": "Grypa kładzie pół klasy",
+  "tekst": "Druga połowa ma zastępstwo z wychowania fizycznego.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 3
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "polscy-lekarze-przeszczepili-twarz",
+  "dzial": "zdrowie",
+  "tytul": "Polscy lekarze przeszczepili twarz",
+  "tekst": "Trzydzieści godzin operacji. Pacjentka poprosiła o lusterko i kawę.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "budzetowka",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "sto-lat-i-pierwszy-mandat",
+  "dzial": "zdrowie",
+  "tytul": "Sto lat i pierwszy mandat",
+  "tekst": "Stulatek z Kielc jechał rowerem za szybko. Policjant prosił o wspólne zdjęcie.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "biegaja-za-apteke",
+  "dzial": "zdrowie",
+  "tytul": "Biegają za aptekę",
+  "tekst": "Miasteczko zebrało pieniądze na nocny dyżur apteki. Maratonem.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "ratownicy-z-medalem",
+  "dzial": "zdrowie",
+  "tytul": "Ratownicy z medalem",
+  "tekst": "Uratowali kierowcę z auta w stawie. Medal wpadł do stawu dzień później.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 0.4
+   }
+  ]
+ },
+ {
+  "id": "krwi-brakuje-w-calym-kraju",
+  "dzial": "zdrowie",
+  "tytul": "Krwi brakuje w całym kraju",
+  "tekst": "Punkty poboru proszą o pomoc. W akademikach ustawia się kolejka.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 6
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 8
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": 0.1
+   }
+  ]
+ },
+ {
+  "id": "szpital-odzyskal-dane-po-ataku",
+  "dzial": "zdrowie",
+  "tytul": "Szpital odzyskał dane po ataku",
+  "tekst": "Przez dwa tygodnie lekarze pisali ręcznie. Farmaceuci poprosili o tłumacza.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": 0.3
+   },
+   {
+    "co": "uwaga",
+    "id": "technologia",
+    "delta": 4
+   }
+  ]
+ },
+ {
+  "id": "leki-przeciw-otylosci-znikaja-z-aptek",
+  "dzial": "zdrowie",
+  "tytul": "Leki przeciw otyłości znikają z aptek",
+  "tekst": "Diabetycy proszą o rozsądek, influencerzy o receptę.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "lekcje-przez-telefon-do-babci",
+  "dzial": "edukacja",
+  "tytul": "Lekcje przez telefon do babci",
+  "tekst": "Szkoła w Lublinie zadaje rozmowę z dziadkami. Dziadkowie proszą o więcej prac domowych.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 0.4
+   },
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "olimpiada-z-fizyki-dla-polski",
+  "dzial": "edukacja",
+  "tytul": "Olimpiada z fizyki dla Polski",
+  "tekst": "Trzy złote medale. Najmłodszy laureat pyta, czy musi iść na poprawkę z plastyki.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "zabraklo-matematykow",
+  "dzial": "edukacja",
+  "tytul": "Zabrakło matematyków",
+  "tekst": "W co piątej szkole matematyki uczy ktoś od geografii. Mapy są coraz lepsze.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": 0.3
+   },
+   {
+    "co": "uwaga",
+    "id": "edukacja",
+    "delta": 3
+   }
+  ]
+ },
+ {
+  "id": "matura-bez-niespodzianek",
+  "dzial": "edukacja",
+  "tytul": "Matura bez niespodzianek",
+  "tekst": "Lektury jak zwykle: Wokulski znowu kocha i znowu bez wzajemności.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "=",
+    "wartosc": 5
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "dzieci-wymyslily-plac-zabaw",
+  "dzial": "edukacja",
+  "tytul": "Dzieci wymyśliły plac zabaw",
+  "tekst": "Zjeżdżalnia zaczyna się w bibliotece. Architekci są zazdrośni.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rodziny",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "kredyt-studencki-po-nowemu",
+  "dzial": "edukacja",
+  "tytul": "Kredyt studencki po nowemu",
+  "tekst": "Raty krótsze, formularz dłuższy.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "uczelnia-w-pierwszej-setce-swiata",
+  "dzial": "edukacja",
+  "tytul": "Uczelnia w pierwszej setce świata",
+  "tekst": "Po raz pierwszy w historii. Rektor płacze, studenci mają sesję.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": -0.2
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "szkola-bez-dzwonkow",
+  "dzial": "edukacja",
+  "tytul": "Szkoła bez dzwonków",
+  "tekst": "Uczniowie sami pilnują czasu. Nauczyciele rzadziej.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "podrecznik-z-mapa-bez-jednego-kraju",
+  "dzial": "edukacja",
+  "tytul": "Podręcznik z mapą bez jednego kraju",
+  "tekst": "Wydawnictwo przeprasza i wysyła naklejki. Kraj jest mały, ale dumny.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "zakaz-telefonow-dziala",
+  "dzial": "edukacja",
+  "tytul": "Zakaz telefonów działa",
+  "tekst": "Po miesiącu na przerwach słychać krzyk. Dyrektorka jest zachwycona.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "gmina-ma-dwoch-wojtow",
+  "dzial": "samorząd",
+  "tytul": "Gmina ma dwóch wójtów",
+  "tekst": "Sąd przywrócił starego, a nowy nie oddał kluczy. Pieczątki są dwie.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "najkrotsza-ulica-w-polsce",
+  "dzial": "samorząd",
+  "tytul": "Najkrótsza ulica w Polsce",
+  "tekst": "Ma siedem metrów i spór o parkowanie.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "lawka-za-sto-tysiecy",
+  "dzial": "samorząd",
+  "tytul": "Ławka za sto tysięcy",
+  "tekst": "Gra hymn, ładuje telefon i nie ma oparcia.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 0.1
+   },
+   {
+    "co": "antysystem",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "miasto-zasadzilo-las",
+  "dzial": "samorząd",
+  "tytul": "Miasto zasadziło las",
+  "tekst": "Sto hektarów na dawnej hałdzie. Pierwsze wprowadziły się dziki.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "tramwaj-wrocil-po-szescdziesieciu-latach",
+  "dzial": "samorząd",
+  "tytul": "Tramwaj wrócił po sześćdziesięciu latach",
+  "tekst": "Pierwszy kurs prowadzi wnuk ostatniego motorniczego.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "transport",
+    "delta": -0.3
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "rondo-z-rzezba-kapusty",
+  "dzial": "samorząd",
+  "tytul": "Rondo z rzeźbą kapusty",
+  "tekst": "Mieszkańcy głosowali dwa razy. Dwa razy wygrała kapusta.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "budzet-obywatelski-wygraly-koty",
+  "dzial": "samorząd",
+  "tytul": "Budżet obywatelski wygrały koty",
+  "tekst": "Domki dla wolno żyjących kotów pokonały parking. Dwudziestoma głosami.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "kapielisko-zamkniete-przez-sinice",
+  "dzial": "samorząd",
+  "tytul": "Kąpielisko zamknięte przez sinice",
+  "tekst": "W upał najdłuższą kolejkę ma fontanna.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 6
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 8
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "powiat-bez-autobusu",
+  "dzial": "samorząd",
+  "tytul": "Powiat bez autobusu",
+  "tekst": "Ostatnią linię zamknięto w piątek. W poniedziałek nikt nie przyszedł na targ.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "transport",
+    "delta": 0.3
+   },
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": -0.5
+   }
+  ]
+ },
+ {
+  "id": "radni-spiewali-koledy-zamiast-obradowac",
+  "dzial": "samorząd",
+  "tytul": "Radni śpiewali kolędy zamiast obradować",
+  "tekst": "Budżet przyjęto jednogłośnie, w tonacji C-dur.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "=",
+    "wartosc": 12
+   }
+  ],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "zegar-na-ratuszu-odmierza-po-swojemu",
+  "dzial": "samorząd",
+  "tytul": "Zegar na ratuszu odmierza po swojemu",
+  "tekst": "Spóźnia się godzinę od zmiany czasu. Mieszkańcy się przyzwyczaili.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 10
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 11
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "festyn-dyni-wiekszy-niz-wies",
+  "dzial": "samorząd",
+  "tytul": "Festyn dyni większy niż wieś",
+  "tekst": "Najcięższa dynia waży sześćset kilo i ma własnego opiekuna.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 9
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 10
+   }
+  ],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "gmina-sprzedala-szkole-za-zlotowke",
+  "dzial": "samorząd",
+  "tytul": "Gmina sprzedała szkołę za złotówkę",
+  "tekst": "Kupiło ją stowarzyszenie rodziców. Lekcje trwają.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 0.2
+   },
+   {
+    "co": "problem",
+    "id": "edukacja",
+    "delta": -0.1
+   }
+  ]
+ },
+ {
+  "id": "oczyszczalnia-wreszcie-dziala",
+  "dzial": "samorząd",
+  "tytul": "Oczyszczalnia wreszcie działa",
+  "tekst": "Rzeka znów ma ryby, a wędkarze znów mają wymówki.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "wojt-jezdzi-traktorem-do-pracy",
+  "dzial": "samorząd",
+  "tytul": "Wójt jeździ traktorem do pracy",
+  "tekst": "Służbowe auto oddał opiece społecznej.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "hala-sportowa-bez-wejscia",
+  "dzial": "samorząd",
+  "tytul": "Hala sportowa bez wejścia",
+  "tekst": "Wykonawca zapomniał o drzwiach. Projektant też.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 0.1
+   }
+  ]
+ },
+ {
+  "id": "bufet-sejmowy-zmienia-karte",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Bufet sejmowy zmienia kartę",
+  "tekst": "Schabowy zostaje. O sałatce mówi się w kuluarach jak o kryzysie.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "rekord-interpelacji",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Rekord interpelacji",
+  "tekst": "Jeden poseł złożył ich w tym roku tysiąc sześćset. Odpowiedź na wszystkie brzmi podobnie.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "rzezba-przed-sejmem-dostala-szalik",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Rzeźba przed Sejmem dostała szalik",
+  "tekst": "Nikt się nie przyznaje. Szalik jest ładny.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 11
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "urzad-odpisal-po-dziewieciu-latach",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Urząd odpisał po dziewięciu latach",
+  "tekst": "Decyzja jest pozytywna. Wnioskodawca zdążył zapomnieć, o co prosił.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "tysiac-spraw-zalatwionych-z-kanapy",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Tysiąc spraw załatwionych z kanapy",
+  "tekst": "Nowa usługa w aplikacji działa od pierwszego dnia. Informatycy są podejrzliwi.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -0.3
+   },
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "stenograf-przeszedl-na-emeryture",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Stenograf przeszedł na emeryturę",
+  "tekst": "Przez czterdzieści lat zapisał osiemset milionów słów. Najczęściej: „proszę o ciszę”.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "poslowie-zdawali-test-z-pierwszej-pomocy",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Posłowie zdawali test z pierwszej pomocy",
+  "tekst": "Zdało sześćdziesięciu. Manekin przeżył.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "nowa-oplata-od-deszczu",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Nowa opłata od deszczu",
+  "tekst": "Dotyczy dachów większych niż stodoła. Stodoły oddychają z ulgą.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "kontrola-zniknelo-tysiac-krzesel",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Kontrola: zniknęło tysiąc krzeseł",
+  "tekst": "Urząd kupił je sześć lat temu. Nikt na nich nie siedział.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": 0.3
+   },
+   {
+    "co": "antysystem",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "najkrotsze-posiedzenie-komisji",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Najkrótsze posiedzenie komisji",
+  "tekst": "Trwało cztery minuty. Porządek obrad czytano przez trzy.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "obywatelski-projekt-z-dwustoma-tysiacami-podpisow",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Obywatelski projekt z dwustoma tysiącami podpisów",
+  "tekst": "Trafił do marszałka na wózku ciągniętym przez kuca.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "straz-marszalkowska-znalazla-jeza",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Straż Marszałkowska znalazła jeża",
+  "tekst": "Ma na imię Kworum. Mieszka w ogrodzie.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 4
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 9
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "senat-obradowal-do-trzeciej",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Senat obradował do trzeciej",
+  "tekst": "Poprawiono dwadzieścia ustaw i jeden żyrandol.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "dzien-otwarty-w-kancelarii-premiera",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Dzień otwarty w kancelarii premiera",
+  "tekst": "Najwięcej osób chciało zobaczyć czajnik.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zaufanie_panstwa",
+    "delta": -0.1
+   }
+  ]
+ },
+ {
+  "id": "dworzec-z-peronem-widmo",
+  "dzial": "Sejm i urzędy",
+  "tytul": "Dworzec z peronem widmo",
+  "tekst": "Peron zbudowano, tor zaplanowano na przyszłą dekadę.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "transport",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "najpopularniejsze-imiona-roku",
+  "dzial": "społeczeństwo",
+  "tytul": "Najpopularniejsze imiona roku",
+  "tekst": "Wygrywają Zofia i Antoni. Jest też jeden Saturn.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "=",
+    "wartosc": 1
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "kolejka-po-chryzantemy",
+  "dzial": "społeczeństwo",
+  "tytul": "Kolejka po chryzantemy",
+  "tekst": "Ceny jak zwykle, pogoda jak zwykle, korki jak zwykle.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "=",
+    "wartosc": 11
+   },
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 10
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "milion-osob-na-szlakach",
+  "dzial": "społeczeństwo",
+  "tytul": "Milion osób na szlakach",
+  "tekst": "Tatry są pełne. Ktoś szedł na Giewont w klapkach. Ktoś zawsze idzie w klapkach.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 7
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 8
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "zaginiony-pies-wrocil-po-czterech-latach",
+  "dzial": "społeczeństwo",
+  "tytul": "Zaginiony pies wrócił po czterech latach",
+  "tekst": "Przeszedł trzysta kilometrów. Zjadł obiad i zasnął na swoim miejscu.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "studniowka-w-remizie",
+  "dzial": "społeczeństwo",
+  "tytul": "Studniówka w remizie",
+  "tekst": "Pożar w kuchni ugasili goście. Prosto z parkietu.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 2
+   }
+  ],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "pokolenie-bez-telewizora",
+  "dzial": "społeczeństwo",
+  "tytul": "Pokolenie bez telewizora",
+  "tekst": "Połowa młodych nie ma go w domu. Druga połowa ma go od rodziców.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.1
+   }
+  ]
+ },
+ {
+  "id": "kolo-gospodyn-podbilo-konkurs-kulinarny",
+  "dzial": "społeczeństwo",
+  "tytul": "Koło gospodyń podbiło konkurs kulinarny",
+  "tekst": "Finałowe danie: kluski z historią i masłem.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 0.3
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "dwie-siostry-spotkaly-sie-po-szescdziesieciu-latach",
+  "dzial": "społeczeństwo",
+  "tytul": "Dwie siostry spotkały się po sześćdziesięciu latach",
+  "tekst": "Mieszkały cztery przystanki od siebie.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "rekord-zbiorki-na-chore-dzieci",
+  "dzial": "społeczeństwo",
+  "tytul": "Rekord zbiórki na chore dzieci",
+  "tekst": "Licznik zatrzymał się dopiero po północy. Kraj też.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "=",
+    "wartosc": 1
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "zdrowie",
+    "delta": -0.2
+   },
+   {
+    "co": "polaryzacja",
+    "delta": -0.4
+   }
+  ]
+ },
+ {
+  "id": "biblioteka-wypozycza-wiertarki",
+  "dzial": "społeczeństwo",
+  "tytul": "Biblioteka wypożycza wiertarki",
+  "tekst": "I namioty, i formy do ciast. Regulamin ma nowy rozdział.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "coraz-wiecej-singli",
+  "dzial": "społeczeństwo",
+  "tytul": "Coraz więcej singli",
+  "tekst": "Producenci zup w małych słoikach zacierają ręce.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "demografia",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "malzenstwo-z-trzydziestoletnim-stazem-wygralo-dzialke",
+  "dzial": "społeczeństwo",
+  "tytul": "Małżeństwo z trzydziestoletnim stażem wygrało działkę",
+  "tekst": "Pokłócili się o to, gdzie postawić grilla. Są razem.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "nowe-mieszkanki-domu-seniora-maja-zespol-rockowy",
+  "dzial": "społeczeństwo",
+  "tytul": "Nowe mieszkanki domu seniora mają zespół rockowy",
+  "tekst": "Najmłodsza ma siedemdziesiąt cztery lata. Trasa objęła już trzy powiaty.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 0.4
+   }
+  ]
+ },
+ {
+  "id": "spis-ptakow-zimujacych",
+  "dzial": "społeczeństwo",
+  "tytul": "Spis ptaków zimujących",
+  "tekst": "Wróbli jest więcej. Wróble nie komentują.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 2
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -0.1
+   }
+  ]
+ },
+ {
+  "id": "rowerem-do-pracy-przez-cala-zime",
+  "dzial": "społeczeństwo",
+  "tytul": "Rowerem do pracy przez całą zimę",
+  "tekst": "Tysiąc osób ukończyło wyzwanie. Dziewięćset ma katar.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 3
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "osiedle-odcielo-sie-od-swiata",
+  "dzial": "społeczeństwo",
+  "tytul": "Osiedle odcięło się od świata",
+  "tekst": "Remont wszystkich trzech wjazdów zaczęto tego samego dnia.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "transport",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "kosciol-oddal-plebanie-rodzinom-po-pozarze",
+  "dzial": "społeczeństwo",
+  "tytul": "Kościół oddał plebanię rodzinom po pożarze",
+  "tekst": "Proboszcz zamieszkał w zakrystii.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "kosciol",
+    "delta": 0.4
+   }
+  ]
+ },
+ {
+  "id": "festiwal-w-srodku-lasu",
+  "dzial": "społeczeństwo",
+  "tytul": "Festiwal w środku lasu",
+  "tekst": "Trzydzieści tysięcy ludzi i ani jednego papierka. Leśnicy sprawdzili dwa razy.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 7
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 8
+   }
+  ],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.4
+   }
+  ]
+ },
+ {
+  "id": "mniej-slubow-wiecej-wesel",
+  "dzial": "społeczeństwo",
+  "tytul": "Mniej ślubów, więcej wesel",
+  "tekst": "Statystycy sprawdzają, jak to możliwe.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "mieszkanka-radomia-oddala-nagrode",
+  "dzial": "społeczeństwo",
+  "tytul": "Mieszkanka Radomia oddała nagrodę",
+  "tekst": "Wygrała samochód i dała go sąsiadce z trójką dzieci.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "mysliwce-poderwane-w-nocy",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Myśliwce poderwane w nocy",
+  "tekst": "Alarm trwał czterdzieści minut. Mieszkańcy pogranicza przestali wstawać z łóżek.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "obronnosc",
+    "delta": 4
+   },
+   {
+    "co": "problem",
+    "id": "obronnosc",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "rozbito-gang-falszywych-wnuczkow",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Rozbito gang fałszywych wnuczków",
+  "tekst": "Złapała ich babcia. Prawdziwa.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "bezpieczenstwo_wew",
+    "delta": -0.4
+   },
+   {
+    "co": "grupa",
+    "id": "seniorzy",
+    "delta": 0.4
+   }
+  ]
+ },
+ {
+  "id": "policja-szuka-wlasciciela-krokodyla",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Policja szuka właściciela krokodyla",
+  "tekst": "Krokodyl jest z drewna, ale zgłoszeń było trzydzieści.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "cwiczenia-rezerwistow",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Ćwiczenia rezerwistów",
+  "tekst": "Dwa tysiące osób dostało wezwanie. Jedna zapytała o obiad wegański i go dostała.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 0.3
+   },
+   {
+    "co": "problem",
+    "id": "obronnosc",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "wlamanie-do-sklepu-z-alarmami",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Włamanie do sklepu z alarmami",
+  "tekst": "Alarm nie zadziałał.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "bezpieczenstwo_wew",
+    "delta": 0.1
+   }
+  ]
+ },
+ {
+  "id": "nowe-radiowozy-bez-kol",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Nowe radiowozy bez kół",
+  "tekst": "Dostawca wysłał je osobno. Dokładnie do innego miasta.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "przemyt-w-kole-sera",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Przemyt w kole sera",
+  "tekst": "Celnicy przebili trzy gomółki. Czwarta była pyszna.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "bezpieczenstwo_wew",
+    "delta": -0.1
+   }
+  ]
+ },
+ {
+  "id": "bomba-z-czasow-wojny-pod-boiskiem",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Bomba z czasów wojny pod boiskiem",
+  "tekst": "Ewakuowano pół osiedla. Saperzy dostali domowe pierogi.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "falszywy-mandat-na-wycieraczce",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Fałszywy mandat na wycieraczce",
+  "tekst": "Oszuści dali kod do zapłaty. Prawdziwy mandat dostali później.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "bezpieczenstwo_wew",
+    "delta": 0.2
+   },
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": 0.1
+   }
+  ]
+ },
+ {
+  "id": "strazacy-zdjeli-z-drzewa-drona-kota-i-strazaka",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Strażacy zdjęli z drzewa drona, kota i strażaka",
+  "tekst": "W tej kolejności.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "nocny-atak-na-serwery-kolei",
+  "dzial": "bezpieczeństwo",
+  "tytul": "Nocny atak na serwery kolei",
+  "tekst": "Pociągi stanęły na dwie godziny. Pasażerowie nie zauważyli różnicy.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": 0.3
+   },
+   {
+    "co": "uwaga",
+    "id": "technologia",
+    "delta": 4
+   }
+  ]
+ },
+ {
+  "id": "zloty-medal-w-rzucie-mlotem",
+  "dzial": "kultura i sport",
+  "tytul": "Złoty medal w rzucie młotem",
+  "tekst": "Rzut był tak daleki, że zabrakło taśmy.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "film-z-podlasia-nagrodzony",
+  "dzial": "kultura i sport",
+  "tytul": "Film z Podlasia nagrodzony",
+  "tekst": "Cztery postacie, dwa zdania i sześć minut oklasków.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "reprezentacja-przegrala-z-wyspa",
+  "dzial": "kultura i sport",
+  "tytul": "Reprezentacja przegrała z wyspą",
+  "tekst": "Wyspa ma czterdzieści tysięcy mieszkańców i jednego bramkarza. Rybaka.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "reprezentacja-wygrala-po-karnych",
+  "dzial": "kultura i sport",
+  "tytul": "Reprezentacja wygrała po karnych",
+  "tekst": "Kraj nie spał do drugiej. Rano wszyscy byli mili.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "polaryzacja",
+    "delta": -0.5
+   }
+  ]
+ },
+ {
+  "id": "skoczek-wrocil-na-podium",
+  "dzial": "kultura i sport",
+  "tytul": "Skoczek wrócił na podium",
+  "tekst": "Przerwał serię jedenastu lat. Telewizor w remizie nie wytrzymał.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 3
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "muzeum-kupilo-obraz-do-gory-nogami",
+  "dzial": "kultura i sport",
+  "tytul": "Muzeum kupiło obraz do góry nogami",
+  "tekst": "Wisiał tak trzy tygodnie. Frekwencja wzrosła.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "pisarka-z-suwalk-w-finale-wielkiej-nagrody",
+  "dzial": "kultura i sport",
+  "tytul": "Pisarka z Suwałk w finale wielkiej nagrody",
+  "tekst": "Jej wydawca dodrukowuje. Jej sąsiedzi czytają.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "orkiestra-strazacka-zagrala-metal",
+  "dzial": "kultura i sport",
+  "tytul": "Orkiestra strażacka zagrała metal",
+  "tekst": "Tuba solo trwała cztery minuty.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "male_miasta",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "znaleziono-zaginiony-rekopis",
+  "dzial": "kultura i sport",
+  "tytul": "Znaleziono zaginiony rękopis",
+  "tekst": "Leżał w pudełku po butach. Pasował do niego lepiej niż buty.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "szachistka-ma-trzynascie-lat",
+  "dzial": "kultura i sport",
+  "tytul": "Szachistka ma trzynaście lat",
+  "tekst": "I trzech arcymistrzów na rozkładzie.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "teatr-gral-przy-swiecach",
+  "dzial": "kultura i sport",
+  "tytul": "Teatr grał przy świecach",
+  "tekst": "Zabrakło prądu w drugim akcie. Krytycy piszą o odwadze.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "energia",
+    "delta": 0.1
+   }
+  ]
+ },
+ {
+  "id": "serial-o-sejmie-skasowany",
+  "dzial": "kultura i sport",
+  "tytul": "Serial o Sejmie skasowany",
+  "tekst": "Scenarzyści uznali, że rzeczywistość ich wyprzedza.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "antysystem",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "zubr-na-parkingu-supermarketu",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Żubr na parkingu supermarketu",
+  "tekst": "Zjadł dekorację. Klienci czekali w autach.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "wilki-blizej-domow",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Wilki bliżej domów",
+  "tekst": "Myśliwi i przyrodnicy znów rozmawiają głośno.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -0.3
+   },
+   {
+    "co": "uwaga",
+    "id": "srodowisko",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "susza-w-maju",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Susza w maju",
+  "tekst": "Rzeki mają w maju poziom z sierpnia. Rolnicy patrzą w niebo.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "=",
+    "wartosc": 5
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "rolnictwo",
+    "delta": 0.4
+   },
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": 0.2
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -0.4
+   }
+  ]
+ },
+ {
+  "id": "rekordowe-zbiory-jablek",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Rekordowe zbiory jabłek",
+  "tekst": "Jabłek jest tyle, że sadownicy płacą uśmiechem. Skupy też.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 9
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 10
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "rolnictwo",
+    "delta": -0.2
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "przymrozek-zabral-truskawki",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Przymrozek zabrał truskawki",
+  "tekst": "Jedna noc i minus cztery stopnie.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 4
+   },
+   {
+    "pole": "miesiac",
+    "op": "<=",
+    "wartosc": 5
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "rolnictwo",
+    "delta": 0.3
+   },
+   {
+    "co": "grupa",
+    "id": "rolnicy",
+    "delta": -0.5
+   },
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": 0.1
+   }
+  ]
+ },
+ {
+  "id": "bocian-zenek-nie-odlecial",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Bocian Zenek nie odleciał",
+  "tekst": "Zimuje w kurniku. Kury mają wątpliwości.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": ">=",
+    "wartosc": 11
+   }
+  ],
+  "skutki": []
+ },
+ {
+  "id": "najcieplejsza-wigilia-w-historii",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Najcieplejsza Wigilia w historii",
+  "tekst": "Szesnaście stopni. Karp poprosił o lód.",
+  "warunki": [
+   {
+    "pole": "miesiac",
+    "op": "=",
+    "wartosc": 12
+   }
+  ],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": 0.2
+   }
+  ]
+ },
+ {
+  "id": "zamknieto-nielegalne-wysypisko",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Zamknięto nielegalne wysypisko",
+  "tekst": "Pod plandeką było siedem tysięcy opon i jeden fortepian.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "srodowisko",
+    "delta": -0.2
+   }
+  ]
+ },
+ {
+  "id": "panele-na-dachu-kazdej-remizy",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Panele na dachu każdej remizy",
+  "tekst": "Gmina ma prąd i jeszcze sprzedaje sąsiadom.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "energia",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "rekord-z-wiatru-i-slonca",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Rekord z wiatru i słońca",
+  "tekst": "Przez jeden dzień pół kraju działało na pogodzie.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "energia",
+    "delta": -0.3
+   },
+   {
+    "co": "opinia",
+    "os": "klimat",
+    "delta": 0.01
+   }
+  ]
+ },
+ {
+  "id": "lipa-ma-szescset-lat",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Lipa ma sześćset lat",
+  "tekst": "Pamięta trzy ustroje i jeden piorun.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "mleko-stanialo-maslo-nie",
+  "dzial": "środowisko i rolnictwo",
+  "tytul": "Mleko staniało, masło nie",
+  "tekst": "Ekonomiści rolni proszą o czas.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "ceny",
+    "delta": 0.1
+   }
+  ]
+ },
+ {
+  "id": "sasiedzi-wybrali-nowy-parlament",
+  "dzial": "ze świata",
+  "tytul": "Sąsiedzi wybrali nowy parlament",
+  "tekst": "Trzy tygodnie liczenia i remis. Będą liczyć jeszcze raz.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "polka-na-czele-europejskiej-agencji",
+  "dzial": "ze świata",
+  "tytul": "Polka na czele europejskiej agencji",
+  "tekst": "Zapowiada mniej papieru. Ogłosiła to na papierze.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "europa",
+    "delta": 0.01
+   }
+  ]
+ },
+ {
+  "id": "szczyt-bez-wspolnego-zdjecia",
+  "dzial": "ze świata",
+  "tytul": "Szczyt bez wspólnego zdjęcia",
+  "tekst": "Pokłócili się o to, kto stoi w środku.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "zamrozone-konto-dyktatora",
+  "dzial": "ze świata",
+  "tytul": "Zamrożone konto dyktatora",
+  "tekst": "Bank odkrył je po dwudziestu latach. Na koncie jest tyle co na nowy szpital.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "trzesienie-ziemi-na-poludniu-europy",
+  "dzial": "ze świata",
+  "tytul": "Trzęsienie ziemi na południu Europy",
+  "tekst": "Polscy ratownicy z psami lecą jako pierwsi.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "grupa",
+    "id": "mundurowi",
+    "delta": 0.4
+   }
+  ]
+ },
+ {
+  "id": "mocarstwo-grozi-clem-na-slodycze",
+  "dzial": "ze świata",
+  "tytul": "Mocarstwo grozi cłem na słodycze",
+  "tekst": "Producenci krówek proszą o spotkanie na szczycie.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "praca",
+    "delta": 0.1
+   },
+   {
+    "co": "grupa",
+    "id": "przedsiebiorcy",
+    "delta": -0.3
+   }
+  ]
+ },
+ {
+  "id": "rozejm-trwa-czwarty-dzien",
+  "dzial": "ze świata",
+  "tytul": "Rozejm trwa czwarty dzień",
+  "tekst": "Nikt nie mówi tego głośno, żeby nie zapeszyć.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "uwaga",
+    "id": "obronnosc",
+    "delta": -2
+   }
+  ]
+ },
+ {
+  "id": "polonia-zbudowala-szkole-za-oceanem",
+  "dzial": "ze świata",
+  "tytul": "Polonia zbudowała szkołę za oceanem",
+  "tekst": "Pierwszy dzwonek był punktualny. Drugi po polsku.",
+  "warunki": [],
+  "skutki": []
+ },
+ {
+  "id": "rakieta-z-polskim-instrumentem",
+  "dzial": "ze świata",
+  "tytul": "Rakieta z polskim instrumentem",
+  "tekst": "Mierzy pył na obcej planecie. Studenci z Gliwic nie śpią od tygodnia.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "problem",
+    "id": "technologia",
+    "delta": -0.2
+   },
+   {
+    "co": "grupa",
+    "id": "mlodzi",
+    "delta": 0.3
+   }
+  ]
+ },
+ {
+  "id": "unijny-szczyt-o-swicie",
+  "dzial": "ze świata",
+  "tytul": "Unijny szczyt o świcie",
+  "tekst": "Porozumienie osiągnięto o piątej rano. Nikt nie pamięta o czym.",
+  "warunki": [],
+  "skutki": [
+   {
+    "co": "opinia",
+    "os": "europa",
+    "delta": -0.01
+   }
+  ]
+ }
+]

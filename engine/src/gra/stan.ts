@@ -329,7 +329,9 @@ export interface StanGry {
   /** Od wersji 2.0, tak samo opcjonalne. */
   ludzie?: LudzieGry; fabuly?: FabulyGry; epoki?: EpokiGry; slowa?: Slowo[]; reformy?: OcenaReformy[]; kanal?: KanalGry; strategia?: StrategiaGry; wspolneKolo?: WspolneKolo | null;
   /** Podpisy złożone przez gracza: dokument -> rysunek, data i osoba. */ podpisy?: Record<string, { kreski: string; data: string; kto: string }>;
-  roczniki?: Rocznik[]; osiagniecia?: OsiagniecieGry[]; scenariusz?: string; /** Krok samouczka albo null, gdy gracz go zamknął. */ samouczek?: number | null; /** Tura trwa miesiąc, a drobne sprawy załatwia sztab. */ szybko?: boolean;
+  roczniki?: Rocznik[]; osiagniecia?: OsiagniecieGry[]; scenariusz?: string; /** Krok samouczka albo null, gdy gracz go zamknął. */ samouczek?: number | null; /** Ile spraw trafia do lidera. */ tempo?: 'wazne' | 'zwykle' | 'wszystko'; /** Dawna nazwa trybu „wazne” w zapisach sprzed wersji 2.2. */ szybko?: boolean;
+  /** Drobne sprawy, które sztab rozstrzygnął sam. */ zalatwione?: { tydzien: number; data: string; tytul: string; wybor: string; opis: string; zmiany: ZmianaSladu[] }[];
+  /** Wieści z kraju do przeglądu prasy. */ prasa?: { tydzien: number; data: string; dzial: string; tytul: string; tekst: string }[];
   /** Od wersji 2.1: zaprzysiężenia głowy państwa i rządów. */ uroczystosci?: Uroczystosc[];
   /** Od wersji 1.5. Starsze zapisy nie mają tych pól: moduły zakładają je przy pierwszym tygodniu. */
   wstrzasy?: { aktywne: Wstrzas[]; minione: (Wstrzas & { koniec: string })[] };

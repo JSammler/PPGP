@@ -8,7 +8,7 @@ const KROKI: readonly { tytul: string; tekst: string; ekran: Ekran; przycisk?: s
   { tytul: 'Najwięcej dzieje się w Sejmie', tekst: 'Składasz projekty, przekonujesz kluby, rozgrywasz komisje. Bez posłów też jest co robić: zbieraj podpisy pod projektem obywatelskim. Przed głosowaniem szef klubu powie, co radzi i dlaczego.', ekran: 'parlament', przycisk: 'Pokaż Sejm' },
   { tytul: 'Ludzie pamiętają', tekst: 'W sali narad siedzi zarząd. Każdy ma cel, słabość i kogoś, kogo nie znosi. Kliknij nazwisko, a zobaczysz całą teczkę. Pominięci odchodzą, docenieni zostają na lata.', ekran: 'narada', przycisk: 'Pokaż salę narad' },
   { tytul: 'Wybierz, gdzie się bijemy', tekst: 'W „Strategii” możemy zbudować bastion w jednym województwie albo wziąć na celownik wyborców innej partii. Dla małej partii to lepsze niż robienie wszystkiego po trochu.', ekran: 'strategia', przycisk: 'Pokaż Strategię' },
-  { tytul: 'Teraz przycisk u góry', tekst: '„Do następnego posiedzenia” przesuwa czas. Gra zatrzyma się wcześniej, gdy coś będzie wymagało Ciebie. Co roku w Archiwum pojawi się raport, który można wydrukować i powiesić w toalecie. Powodzenia!', ekran: 'pulpit', przycisk: 'Wróć do biura' },
+  { tytul: 'Teraz przycisk u góry', tekst: '„Dalej” przesuwa czas. W spokojnych miesiącach mija kilka posiedzeń naraz, a gdy dużo się dzieje, gra zatrzyma się wcześniej. Drobiazgi załatwiamy sami i zostawiamy raport. Co roku w Archiwum pojawi się raport, który można wydrukować i powiesić w toalecie. Powodzenia!', ekran: 'pulpit', przycisk: 'Wróć do biura' },
 ];
 export function Samouczek() {
   const { v, rob, zajete, idz } = uzyjGry();

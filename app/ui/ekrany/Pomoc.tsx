@@ -5,8 +5,8 @@ export function Pomoc() {
   return <><h1>Pomoc</h1><div className="dwie">
     <Karta tytul="Jak grać"><ol>
       <li>Menu ma siedem działów, a ekrany działu są zakładkami u góry. Każdy ekran znajdziesz też przez „Szukaj”.</li>
-      <li>Tura trwa do następnego posiedzenia Sejmu, czyli zwykle trzy tygodnie. Kończy się wcześniej, gdy coś wymaga Twojej decyzji. W kampanii do Sejmu tura to tydzień, na finiszu trzy dni, a przed samym głosowaniem jeden dzień.</li>
-      <li>W biurze czekają wydarzenia. Po każdej decyzji zobaczysz policzone zmiany, a „Twoje decyzje i co zmieniły” pokazuje je wszystkie. Możesz wybrać odpowiedź teraz albo później, ale po terminie skutki nastąpią same.</li>
+      <li>„Dalej” przesuwa czas o jedno do czterech posiedzeń Sejmu. W spokojnych miesiącach mija do dwunastu tygodni, a gdy dużo się dzieje, gra zatrzymuje się wcześniej. W kampanii do Sejmu tura to dwa tygodnie, potem tydzień, na finiszu kilka dni, a przed samym głosowaniem jeden dzień.</li>
+      <li>Na biurko trafiają tylko sprawy, które najwięcej ważą, zwykle do trzech naraz. Resztę załatwia sztab, a w Biurze widać, co postanowił i z jakim skutkiem. Tam też ustawisz, ile spraw chcesz widzieć. Po każdej decyzji zobaczysz policzone zmiany, a „Twoje decyzje i co zmieniły” pokazuje je wszystkie. Możesz wybrać odpowiedź teraz albo później, ale po terminie skutki nastąpią same.</li>
       <li>Codzienną pracę wykonuje sztab według stałego planu, a lider według tygodnia z sześciu bloków. Oba ustawiasz raz w Działaniach. Bez odpoczynku spada forma lidera i rosną gafy. Co kwartał zarząd rozlicza Was z jednego celu. Ty możesz zlecić coś ponad plan.</li>
       <li>W zakładce „Sejm i Senat” składasz projekty ustaw, przekonujesz kluby i ustalasz, jak głosują Wasi posłowie. Każdy klub podaje powody swojego głosu.</li>
       <li>Salę Sejmu, Senatu i każdej komisji oglądasz z pierwszej osoby. Wybierz ławę, mównicę, fotel marszałka, ławę rządową albo galerię, a potem przeciągnij obraz, żeby się rozejrzeć. Po kliknięciu osoby możesz usiąść na jej miejscu. „Schemat” pokazuje całą salę z góry.</li>
@@ -31,7 +31,7 @@ export function Pomoc() {
       <li>W „Wyborach” zadasz pytanie w referendum. Wynik wiąże, gdy zagłosuje ponad połowa uprawnionych.</li>
       <li>W „Trybunale i sądach” zgłaszasz kandydatów na sędziów (także z opozycji), zaskarżasz ustawy i pilnujesz procesów. Prezydent może zapytać Trybunał o ustawę przed podpisem, co wydłuża jej drogę o miesiące.</li>
       <li>W „Mojej partii” są frakcje, zaplecze i kongres. Gdy na kongresie wygra ktoś inny, grasz dalej jako nowy lider. Frakcja bez miejsc w zarządzie i bez spełnionych postulatów postawi ultimatum, a na końcu może odejść. Młodzieżówka, biuro prasowe i eksperci kosztują co tydzień.</li>
-      <li>Kończysz turę przyciskiem u góry. Bilans każdej kadencji znajdziesz w „Kronice”. „Przewiń” puszcza czas, aż coś będzie wymagało uwagi. „Szybko” zmienia turę w miesiąc, a drobne sprawy oddaje sztabowi.</li>
+      <li>Kończysz turę przyciskiem u góry. Bilans każdej kadencji znajdziesz w „Kronice”. „Przegląd prasy” w Biurze pokazuje, czym żyje kraj.</li>
       <li>„Raporty” to gotowe dokumenty z roku, z prac Sejmu, z prac partii i z całej kadencji. Każdy przeczytasz w grze albo zapiszesz jako PDF. Obok jest filmowy skrót.</li>
       <li>Raporty i dokumenty partii, czyli deklarację programową, umowę koalicyjną i porozumienie wyborcze, można podpisać. Na końcu dokumentu jest pole, w którym rysujesz podpis myszką albo palcem. Podpis zostaje w zapisie gry i w PDF.</li>
       <li>W „Strategii” wybierasz decyzje na lata: bastion, wyborców na celowniku, własny kanał, wspólne koło z małą partią i nowy szyld. W „Sali narad” widać, kto z kim trzyma i kogo szykujesz na następcę.</li>

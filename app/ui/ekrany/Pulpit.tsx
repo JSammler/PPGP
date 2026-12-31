@@ -2,7 +2,7 @@ import { Info, Karta, uzyjGry, Kropka } from '../czesci.tsx';
 import type { Widok } from '../../../engine/src/index.ts';
 import { RaportSztabu } from './Dzialania.tsx';
 import { WspolneListy } from './Sondaze.tsx';
-import { Skrzynka } from './Skrzynka.tsx';
+import { PrzegladPrasy, Skrzynka, ZalatwioneSztabu } from './Skrzynka.tsx';
 import { BanerEpoki } from './Historie.tsx';
 import { Odznaka, Scena } from '../Sceny.tsx';
 import { PasekKryzysu } from './Kryzys.tsx';
@@ -116,14 +116,15 @@ export function Pulpit() {
   const { v, idz } = uzyjGry();
   const partie = [...v.partie].filter((p) => !p.zbiorcza && p.wycofana === null).sort((a, b) => b.sondaz - a.sondaz);
   const spokojnie = !v.wydarzenia.length && !v.sprawy.length && !v.oferty.length;
-  return <><h1 className="ukryte">Biuro</h1><Gabinet /><Kafle /><BanerEpoki /><Nowosci /><WToku /><Fale /><div className="pulpit">
-    <div className="kolumna" id="decyzje">
+  return <><h1 className="ukryte">Biuro</h1><div id="decyzje"><Skrzynka /></div><Gabinet /><Kafle /><BanerEpoki /><Nowosci /><WToku /><Fale /><div className="pulpit">
+    <div className="kolumna">
       <BanerWyborow />
       <NaPosiedzeniu />
       <PasekKryzysu />
       <OdOstatniejTury />
-      <Skrzynka />
       {spokojnie && <Karta tytul={v.faza === 'po' ? 'Wyniki są znane' : 'Nic nie czeka na decyzję'}><p>{v.faza === 'po' ? 'Wyniki znajdziesz w wieczorze wyborczym. Przycisk „Nowa kadencja” przenosi do pierwszego posiedzenia Sejmu.' : 'Sztab pracuje według stałego planu. Możesz zająć się projektami w Sejmie, rozmowami albo przewinąć czas do następnej sprawy.'}</p>{v.faza !== 'po' && <p className="przyciski"><button type="button" onClick={() => idz('parlament')}>Sejm i Senat</button><button type="button" onClick={() => idz('dzialania')}>Działania</button></p>}</Karta>}
+      <ZalatwioneSztabu />
+      <PrzegladPrasy />
       <DziennikDecyzji />
       <WUnii />
       <RaportSztabu tygodni={1} />

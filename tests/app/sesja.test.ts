@@ -6,7 +6,7 @@ import { MagazynSqlite } from '../../app/glowny/sqlite.ts';
 import { AUTOZAPIS, METODY, obsluga, Sesja, type Magazyn } from '../../app/wspolne/sesja.ts';
 import { startNowej, wczytajTresc } from '../../engine/node/gra.ts';
 import { graj } from '../../engine/node/gra.ts';
-import { grajace, nowaGra, przebiegTury, PUNKTY_CECH, przewin, Swiat, turaGracza, wieczorWyborczy, type Start } from '../../engine/src/index.ts';
+import { grajace, nowaGra, przebiegTury, PUNKTY_CECH, Swiat, turaGracza, wieczorWyborczy, type Start } from '../../engine/src/index.ts';
 
 const w = new Swiat(wczytajTresc());
 const psl: Start = { rodzaj: 'istniejaca', partia: 'psl' };
@@ -68,16 +68,13 @@ describe('sesja', () => {
 });
 
 describe('przebieg gry', () => {
-  test('przewijanie zatrzymuje się na decyzji i daje ten sam stan co zwykłe tury', () => {
-    const s = nowaGra(w, 'przewin', psl);
-    // Pierwsza narada czeka od początku, więc odliczamy tury od stanu po przewinięciu
-    const x = przewin(w, s, 5);
-    let t = s;
-    for (let i = 0; i < 5 && t.tydzien < x.stan.tydzien; i++) t = turaGracza(w, t).stan;
-    expect(x.stan.tydzien).toBeGreaterThan(0);
-    expect(t.sondaze).toEqual(x.stan.sondaze);
-    expect(t.kronika).toEqual(x.stan.kronika);
-    expect(x.tur).toBe(x.stan.tydzien);
+  test('tura mija jednym kliknięciem i daje ten sam stan z tego samego ziarna', () => {
+    const s = nowaGra(w, 'dalej', psl);
+    const [a, b] = [turaGracza(w, s), turaGracza(w, s)];
+    expect(a.krokow).toBeGreaterThan(0);
+    expect(a.stan.tydzien).toBe(s.tydzien + a.krokow);
+    expect(a.stan.kronika).toEqual(b.stan.kronika);
+    expect(a.stan.sondaze).toEqual(b.stan.sondaze);
   });
 
   test('wieczór wyborczy kończy się dokładnie oficjalnym wynikiem', { timeout: 30_000 }, () => {

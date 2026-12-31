@@ -38,8 +38,6 @@ import { tydzienRywali } from './rywale.ts';
 import { tydzienNastepcy } from './nastepca.ts';
 import { tydzienStrategii } from './strategia.ts';
 import { tydzienKomisji } from './komisje.ts';
-import { rozstrzygnijSprawe } from './sprawy.ts';
-import { zdecyduj } from './wydarzenia.ts';
 import { tydzienReform } from './reformy.ts';
 import { tydzienRocznika } from './roczniki.ts';
 import { tydzienOsiagniec } from './osiagniecia.ts';
@@ -51,11 +49,13 @@ import { bledyNowejPartii, nazwiskaZajete, noweRuchy, relacjaStartowa, sztabTygo
 import { losujPolityka, obsadzIzbe, osoba, tydzienLudzi, uzupelnijZaplecze, zacznij } from './osoby.ts';
 import { powolajRzad, tydzienMarszalkow, tydzienRzadu, wybierzMarszalka } from './rzad.ts';
 import { dodajSprawe, noweSprawy, sprawaGlosowania, sprawyPoTerminie } from './sprawy.ts';
+import { ileNaBiurku, NIE_POCZEKA, odsiej, tempoGry, zawszeDlaLidera, type Tempo } from './sztab.ts';
+import { tydzienWiesci } from './wiesci.ts';
 import { CO_ILE_POSIEDZENIE, szefRzadu, tydzienDrukow } from './ustawy.ts';
 import { dniDoWyborow, faza } from './skutki.ts';
 import { bladPracowni, publikujSondaze, srednia } from './sondazeGry.ts';
 import { faleNaStart, tydzienSpoleczenstwa } from './spoleczenstwo.ts';
-import { grajace, nazwaOsoby, ogranicz, partia, WERSJA_STANU, zapisz, znajdz, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
+import { grajace, nazwaOsoby, ogranicz, partia, WERSJA_STANU, zapisz, type Partia, type Polityk, type StanGry, type Swiat } from './stan.ts';
 import { dzienDebat, probyDebaty } from './debaty.ts';
 import { tydzienInterakcji } from './interakcje.ts';
 import { samorzadNaStart, tydzienSamorzadu } from './samorzad.ts';
@@ -142,7 +142,7 @@ export function nowaGra(w: Swiat, ziarno: string, start: Start): StanGry {
   s.samouczek = 0;
   zastosujScenariusz(w, s, start.scenariusz);
   tydzienRocznika(w, s);
-  { const p = partia(s, s.gracz), n = dlugoscTury(w, s).ile; p.dni *= n; p.sztab *= n; }
+  { const p = partia(s, s.gracz), n = dlugoscTury(w, s).pewne; p.dni *= n; p.sztab *= n; }
   zapisz(s, 'rzad', `Urząd ${w.t.kraj.ustroj.glowaD} sprawuje ${nazwaOsoby(s.glowa)} (${partia(s, s.glowa.partia).skrot}), a rządem kieruje ${nazwaOsoby(osoba(s, s.rzad.premier)!.o)} (${partia(s, szefRzadu(s)).skrot}).`, undefined, true);
   return s;
 }
@@ -268,6 +268,7 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   tydzienTrybunalu(w, s, nowa);
   tydzienSadow(w, s, nowa);
   noweWydarzenia(w, s);
+  tydzienWiesci(w, s);
   tydzienOrganizacji(w, s, nowa);
   tydzienSpolek(w, s, nowa);
   tydzienDyplomacji(w, s, nowa);
@@ -332,77 +333,79 @@ function tydzien(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean }, dziennie: boo
   if (przed) wyjasnij(w, s, przed);
 }
 
-/** Ile kroków (tygodni albo dni) obejmie najbliższa tura gracza. Zwykle do następnego posiedzenia, w kampanii parlamentarnej tydzień, na finiszu trzy dni, a na samym końcu dzień. */
-export function dlugoscTury(w: Swiat, s: StanGry): { ile: number; dni: boolean } {
-  if (faza(s) === 'po') return { ile: 1, dni: false };
+const OSTATNIE_DNI = 3;
+/** Ile posiedzeń najwyżej może minąć między przystankami. */
+const POSIEDZEN: Record<Tempo, number> = { wazne: 5, zwykle: 4, wszystko: 1 };
+/**
+ * Najdłuższa możliwa tura w krokach (tygodniach albo dniach). `pewne`: do najbliższego posiedzenia, i na tyle gracz dostaje czasu lidera i sztabu.
+ * Gdy dużo się dzieje, tura kończy się po jednym posiedzeniu, a gdy jest spokój, trwa kilka.
+ */
+export function dlugoscTury(w: Swiat, s: StanGry): { ile: number; dni: boolean; pewne: number } {
+  const rowna = (ile: number, dni = false): { ile: number; dni: boolean; pewne: number } => ({ ile, dni, pewne: ile });
+  if (faza(s) === 'po') return rowna(1);
   if (turaDzienna(w, s)) {
     const zostalo = Math.min(dniDoWyborow(s), dniDoInnych(s));
-    return { ile: zostalo > OSTATNIE_DNI ? Math.min(3, zostalo - OSTATNIE_DNI) : 1, dni: true };
+    return rowna(zostalo > OSTATNIE_DNI ? Math.min(4, zostalo - OSTATNIE_DNI) : 1, true);
   }
-  if (s.szybko && faza(s) === 'przed') return { ile: 2 * CO_ILE_POSIEDZENIE - ((s.tydzien + 1) % CO_ILE_POSIEDZENIE), dni: false };
+  // Kampania płynie po dwa tygodnie, a od ostatniego miesiąca po jednym
+  if (faza(s) === 'kampania') return rowna(tempoGry(s) !== 'wszystko' && dniDoWyborow(s) > 30 ? 2 : 1);
   // Głosowania zapadają na początku tygodnia podzielnego przez trzy, więc tura kończy się tuż przed nimi: gracz siada do gotowego porządku obrad
-  return { ile: faza(s) === 'kampania' ? 1 : CO_ILE_POSIEDZENIE - ((s.tydzien + 1) % CO_ILE_POSIEDZENIE), dni: false };
+  const pewne = CO_ILE_POSIEDZENIE - ((s.tydzien + 1) % CO_ILE_POSIEDZENIE);
+  return { ile: pewne + CO_ILE_POSIEDZENIE * (POSIEDZEN[tempoGry(s)] - 1), dni: false, pewne };
 }
-const OSTATNIE_DNI = 3;
-/** Sprawy związane z kalendarzem izb, wyborów albo cudzą decyzją. Na te gracz musi odpowiedzieć przed terminem, więc tura się na nich zatrzymuje. Pozostałe poczekają. */
-const NIE_POCZEKA = /^(druk|rzad|misja|zaufanie|debata|glowa|glowa-druga|druga-miasta|unia\/(szczyt|rada|komisarz)|przywodztwo|kryzys|sedzia|sledcza|sad\/(wyborczy|finanse))\b/;
-
-/** W szybkiej kadencji sztab sam załatwia drobne sprawy zwykłą odpowiedzią, a do lidera trafia to, co zmienia los partii. */
-const DLA_LIDERA = /^(fabula|epoka|slowa|budzet|przywodztwo|kryzys|misja|zaufanie|oferta-rzadu|debata|glowa|sledcza|umowa|rzad|kryzys-opozycja|odplyw)$/;
-function sztabDecyduje(w: Swiat, s: StanGry): void {
-  let ile = 0;
-  for (const x of [...s.sprawy]) if (!DLA_LIDERA.test(x.typ) && !NIE_POCZEKA.test(x.klucz) && rozstrzygnijSprawe(w, s, x.klucz, x.domyslna).ok) ile++;
-  for (const a of [...s.aktywne]) {
-    const z = znajdz(w.t.wydarzenia, a.id, 'wydarzenie');
-    // Sztab wybiera to, co najmniej szkodzi partii
-    const waga = (o: (typeof z.opcje)[number]): number => o.wyniki.reduce((q, x) => q + x.szansa * x.skutki.reduce((a, y) => a + ('kto' in y && y.kto === 'gracz' && 'delta' in y ? Number(y.delta) : 0), 0), 0);
-    zdecyduj(w, s, a.klucz, z.opcje.map((o, i) => [waga(o), i] as const).sort((p, q) => q[0] - p[0])[0]![1]);
-    ile++;
-  }
-  if (ile) zapisz(s, 'decyzja', `Sztab załatwia drobne sprawy: ${ile}.`, s.gracz);
-}
-/** Tura gracza: kilka tygodni albo dni naraz. Kończy się wcześniej, gdy coś naprawdę wymaga decyzji. */
+/** Tura gracza: kilka tygodni albo dni naraz. Kończy się tym wcześniej, im więcej się dzieje. */
 export function turaGracza(w: Swiat, stan: StanGry): { stan: StanGry; krokow: number } {
-  const { ile, dni } = dlugoscTury(w, stan);
+  const { ile, dni, pewne } = dlugoscTury(w, stan);
   const s = kopia(stan);
   const ja = (): Partia => partia(s, s.gracz);
-  // Czas lidera i sztabu na całą turę rozkłada się na tygodnie, żeby stały plan nie zużył wszystkiego w pierwszym
+  // Czas lidera i sztabu na najbliższe posiedzenie rozkłada się na tygodnie, żeby stały plan nie zużył wszystkiego w pierwszym
   const zapas = { dni: ja().dni, sztab: ja().sztab };
   const przed = faza(s) === 'po' ? null : punktOdniesienia(w, s);
+  const znane = new Set([...stan.aktywne, ...stan.sprawy].map((x) => x.klucz));
+  const nowe = (): (StanGry['sprawy'][number] | StanGry['aktywne'][number])[] => [...s.aktywne, ...s.sprawy].filter((x) => !znane.has(x.klucz));
+  const uroczystosci = (x: StanGry): number => x.uroczystosci?.at(-1)?.numer ?? 0;
   let i = 0;
   while (i < ile) {
     const [f, kadencja, codziennie] = [faza(s), s.parlament.kadencja, turaDzienna(w, s)];
     const kampanii = Object.keys(s.kampanie).length;
-    const byly = new Set([...s.aktywne, ...s.sprawy].map((x) => x.klucz));
-    if (!dni) {
+    if (!dni && i < pewne) {
       const p = ja();
-      const [d, z] = [Math.ceil(zapas.dni / (ile - i)), Math.ceil(zapas.sztab / (ile - i))];
+      const [d, z] = [Math.ceil(zapas.dni / (pewne - i)), Math.ceil(zapas.sztab / (pewne - i))];
       [p.dni, p.sztab] = [d, z];
       zapas.dni -= d; zapas.sztab -= z;
     }
+    // To, czego gracz jeszcze nie widział, nie może przepaść po drodze
+    for (const x of nowe()) if (!NIE_POCZEKA.test(x.klucz)) x.termin = Math.max(x.termin, s.tydzien + 2);
+    for (const o of s.oferty) if (!stan.oferty.some((q) => q.od === o.od && q.arena === o.arena)) o.termin = Math.max(o.termin, s.tydzien + 2);
     przebiegTury(w, s);
     i++;
-    if (s.szybko && !dni) sztabDecyduje(w, s);
-    if (!dni) zapas.dni -= Math.max(0, w.t.parametry.dniLidera - ja().dni);
-    if (s.wieczory.length || (s.uroczystosci?.at(-1)?.numer ?? 0) !== (stan.uroczystosci?.at(-1)?.numer ?? 0) || faza(s) !== f || s.parlament.kadencja !== kadencja || turaDzienna(w, s) !== codziennie || Object.keys(s.kampanie).length > kampanii) break;
-    const nowe = s.sprawy.filter((x) => !byly.has(x.klucz));
-    if (dni ? nowe.length || s.aktywne.some((x) => !byly.has(x.klucz)) : nowe.some((x) => NIE_POCZEKA.test(x.klucz) && x.termin <= s.tydzien + ile - i)) break;
-    if (!dni && !s.szybko && i < ile && porzadekObradTygodnia(w, s).some((p) => p.wazny)) break;
+    odsiej(w, s, znane);
+    if (!dni && i <= pewne) zapas.dni -= Math.max(0, w.t.parametry.dniLidera - ja().dni);
+    if (s.wieczory.length || uroczystosci(s) !== uroczystosci(stan) || faza(s) !== f || s.parlament.kadencja !== kadencja || turaDzienna(w, s) !== codziennie || Object.keys(s.kampanie).length > kampanii) break;
+    const czeka = nowe();
+    if (dni) { if (czeka.length) break; continue; }
+    // Ostatni tydzień na sprawę, która nie poczeka
+    if (czeka.some((x) => NIE_POCZEKA.test(x.klucz) && x.termin <= s.tydzien + 1)) break;
+    if (i >= ile) break;
+    // Cudza ustawa z niepewnym wynikiem nie zatrzymuje czasu zaraz po poprzednim przystanku. Zawsze zatrzymują go wotum, absolutorium i własna ustawa opozycji: rząd ma ich na każdym posiedzeniu kilka
+    if (porzadekObradTygodnia(w, s).some((p) => p.wazny && (i > pewne || tempoGry(s) === 'wszystko' || p.druk === null || (!s.rzad.udzial[s.gracz] && s.parlament.druki.find((d) => d.id === p.druk)?.kto === s.gracz)))) break;
+    if ((s.tydzien + 1) % CO_ILE_POSIEDZENIE) continue;
+    // Na posiedzeniu: tura kończy się wcześniej, gdy czeka kilka dużych spraw albo od dwóch miesięcy leży pełne biurko
+    const duze = czeka.filter((x) => 'typ' in x && zawszeDlaLidera(x)).length;
+    if (s.oferty.length > stan.oferty.length || duze > 1 || (i > pewne + CO_ILE_POSIEDZENIE && czeka.length >= Math.min(3, ileNaBiurku(s)))) break;
   }
   if (!turaDzienna(w, s) && faza(s) !== 'po') {
-    const n = dlugoscTury(w, s).ile;
-    ja().dni *= n; ja().sztab *= n;
-    s.unia.rozmowy = -(n - 1) * ROZMOWY_W_TYGODNIU;
-    // Co pojawiło się po drodze, nie może przepaść, zanim gracz to zobaczy
-    const znane = new Set([...stan.aktywne, ...stan.sprawy].map((x) => x.klucz));
-    for (const x of [...s.aktywne, ...s.sprawy.filter((y) => !NIE_POCZEKA.test(y.klucz))]) if (!znane.has(x.klucz)) x.termin = Math.max(x.termin, s.tydzien + n + 1);
-    for (const o of s.oferty) if (!stan.oferty.some((q) => q.od === o.od && q.arena === o.arena)) o.termin = Math.max(o.termin, s.tydzien + n + 1);
+    const t = dlugoscTury(w, s);
+    ja().dni *= t.pewne; ja().sztab *= t.pewne;
+    s.unia.rozmowy = -(t.pewne - 1) * ROZMOWY_W_TYGODNIU;
+    for (const x of nowe()) if (!NIE_POCZEKA.test(x.klucz)) x.termin = Math.max(x.termin, s.tydzien + t.ile + 1);
+    for (const o of s.oferty) if (!stan.oferty.some((q) => q.od === o.od && q.arena === o.arena)) o.termin = Math.max(o.termin, s.tydzien + t.ile + 1);
   }
   if (przed && faza(s) !== 'po') wyjasnij(w, s, przed);
   return { stan: s, krokow: i };
 }
 
-/** Powody, dla których przewijanie czasu się zatrzymuje: coś wymaga uwagi gracza. */
+/** Dlaczego tura skończyła się właśnie teraz: coś wymaga uwagi gracza. */
 export function powodPauzy(w: Swiat, przed: StanGry, s: StanGry): string | null {
   if (faza(s) === 'po') return 'Głosowanie zakończone.';
   if (s.wieczory.length) return 'Zamykają się lokale wyborcze. Zaczyna się wieczór wyborczy.';
@@ -410,12 +413,12 @@ export function powodPauzy(w: Swiat, przed: StanGry, s: StanGry): string | null 
   if (s.aktywne.some((a) => !przed.aktywne.some((b) => b.klucz === a.klucz))) return 'Nowe wydarzenie czeka na decyzję.';
   if (s.sprawy.some((a) => !przed.sprawy.some((b) => b.klucz === a.klucz))) return `Do decyzji: ${s.sprawy.find((a) => !przed.sprawy.some((b) => b.klucz === a.klucz))!.tytul}.`;
   if (s.parlament.kadencja !== przed.parlament.kadencja) return 'Zaczyna się nowa kadencja.';
-  if (s.aktywne.some((a) => a.termin <= s.tydzien + dlugoscTury(w, s).ile)) return 'W tej turze mija termin decyzji.';
+  if (s.aktywne.some((a) => a.termin <= s.tydzien + dlugoscTury(w, s).pewne)) return 'W tej turze mija termin decyzji.';
   const wazny = porzadekObradTygodnia(w, s).find((p) => p.wazny);
   if (wazny) return `Zaczyna się posiedzenie. Głosowanie: ${wazny.tytul}.`;
   if (s.oferty.some((o) => !przed.oferty.some((q) => q.od === o.od && q.arena === o.arena))) return 'Inna partia proponuje wspólną listę.';
   if (faza(s) !== faza(przed)) return 'Zarządzono wybory.';
-  if (turaDzienna(w, s) && !turaDzienna(w, przed)) return 'Ostatnia prosta przed wyborami: od teraz tura to trzy dni, a na samym końcu jeden dzień.';
+  if (turaDzienna(w, s) && !turaDzienna(w, przed)) return 'Ostatnia prosta przed wyborami: od teraz tura to kilka dni, a na samym końcu jeden dzień.';
   for (const r of ['glowa', 'samorzad', 'unia'] as const) if (s.kampanie[r] && !przed.kampanie[r]) return `Zaczyna się kampania: ${NAZWY_WYBOROW[r].toLowerCase()}.`;
   if (partia(s, s.gracz).kasa < 0 && partia(przed, s.gracz).kasa >= 0) return 'Partia ma pustą kasę.';
   const nowe = s.kronika.filter((k) => k.tydzien > przed.tydzien || (k.tydzien === s.tydzien && k.data > przed.data)).find((k) => k.wazne && dotyczyGracza(s, k));
@@ -423,17 +426,4 @@ export function powodPauzy(w: Swiat, przed: StanGry, s: StanGry): string | null 
 }
 /** Cudze sprawy nie przerywają przewijania, chyba że zmieniają układ sił w kraju. */
 const dotyczyGracza = (s: StanGry, k: StanGry['kronika'][number]): boolean => k.partia === undefined || k.partia === s.gracz || k.rodzaj === 'wybory' || (k.rodzaj === 'rzad' && /rząd|koalicj/i.test(k.tekst));
-/** Przewija czas, aż coś się wydarzy, najwyżej `limit` tur. */
-export function przewin(w: Swiat, stan: StanGry, limit = 6): { stan: StanGry; powod: string; tur: number } {
-  let [s, tur] = [stan, 0];
-  for (let i = 1; i <= limit; i++) {
-    const { stan: n, krokow } = turaGracza(w, s);
-    tur += krokow;
-    const powod = powodPauzy(w, s, n);
-    s = n;
-    if (powod) return { stan: s, powod, tur };
-  }
-  return { stan: s, powod: 'Spokojne tygodnie: nic nie wymagało Twojej decyzji.', tur };
-}
-
 export const mandatyRazem = (w: Swiat, s: StanGry): number => { const x = w.ordynacjaList(s).sklad; return x.typ === 'stala' ? x.liczba : [...w.okregi(s).values()].reduce((a, b) => a + b, 0); };

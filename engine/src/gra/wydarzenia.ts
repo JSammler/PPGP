@@ -54,23 +54,23 @@ function uruchom(w: Swiat, s: StanGry, d: Wydarzenie, id: string): void {
   }
 }
 
-function rozstrzygnij(w: Swiat, s: StanGry, d: Wydarzenie, id: string, opcja: number): string {
+function rozstrzygnij(w: Swiat, s: StanGry, d: Wydarzenie, id: string, opcja: number, sztab = false): string {
   const o = d.opcje[opcja];
   if (!o) throw new Error(`${d.id}: nie ma opcji ${opcja}`);
   const x = strumien(s.ziarno, `wynik/${s.tydzien}/${d.id}/${id}/${opcja}`).ulamek();
   let suma = 0;
   const wynik = o.wyniki.find((q) => x < (suma += q.szansa)) ?? o.wyniki.at(-1)!;
   zastosuj(w, s, wynik.skutki, id, d.tytul, 1, wagaGlosu(w, s, id));
-  if (id === s.gracz) zapisz(s, 'decyzja', wstawNazwy(s, `${d.tytul}: ${o.tekst}. ${wynik.opis}`, id), id, true);
+  if (id === s.gracz) zapisz(s, 'decyzja', wstawNazwy(s, `${d.tytul}: ${o.tekst}. ${wynik.opis}`, id), id, !sztab);
   else if (d.zasieg === 'partia' && wynik.skutki.some((q) => q.co === 'poparcie' && Math.abs(q.sila) >= 0.02)) zapisz(s, 'partie', wstawNazwy(s, `${partia(s, id).skrot}. ${d.tytul}: ${wynik.opis}`, id), id);
   return wstawNazwy(s, wynik.opis || 'Decyzja podjęta.', id);
 }
 
-export function zdecyduj(w: Swiat, s: StanGry, kluczWydarzenia: string, opcja: number): string {
+export function zdecyduj(w: Swiat, s: StanGry, kluczWydarzenia: string, opcja: number, /** Decyzję podjął sztab, a nie lider. */ sztab = false): string {
   const a = s.aktywne.find((x) => x.klucz === kluczWydarzenia);
   if (!a) throw new Error('Ta sprawa jest już zamknięta');
   s.aktywne = s.aktywne.filter((x) => x !== a);
-  return rozstrzygnij(w, s, znajdz(w.t.wydarzenia, a.id, 'wydarzenie'), a.partia, opcja);
+  return rozstrzygnij(w, s, znajdz(w.t.wydarzenia, a.id, 'wydarzenie'), a.partia, opcja, sztab);
 }
 
 export function poTerminie(w: Swiat, s: StanGry): void {
@@ -117,7 +117,7 @@ export function omylnosc(w: Swiat, s: StanGry, id: string): number {
   const pycha = Math.min(1.5, (s.przeplywy.wladza?.[id] ?? 0) / 260) + 3 * Math.max(0, (srednia(w, s)[id] ?? 0) - 0.3);
   return w.t.parametry.omylnosc * ogranicz(1 + (60 - p.lider.cechy.kompetencje) / 60 + pycha + Math.max(0, 45 - (s.forma?.[id] ?? 60)) / 60, 0.5, 3);
 }
-function wybierzOpcje(w: Swiat, s: StanGry, d: Wydarzenie, id: string): number {
+export function wybierzOpcje(w: Swiat, s: StanGry, d: Wydarzenie, id: string): number {
   const los = strumien(s.ziarno, `komputer/opcja/${s.tydzien}/${d.id}/${id}`);
   const p = partia(s, id);
   const rodzina = w.linia(p.linia).rodzina;

@@ -176,3 +176,7 @@
 | 172 | 2026-12-29 | Marszałek pyta kolejno: kto jest za, kto przeciw, kto się wstrzymał, a sala głosuje w tej kolejności | Życzenie gracza. W prawdziwym Sejmie wszyscy naciskają przyciski naraz, ale tak lepiej widać przebieg. Wynik można pokazać od razu |
 | 173 | 2026-12-29 | Przysięga jest składana z rękami wzdłuż ciała, a uniesiona ręka przy głosowaniu jest zawsze zgięta w łokciu | Wyprostowana, uniesiona ręka źle się kojarzy |
 | 174 | 2026-12-29 | Rząd i kancelaria prezydenta siedzą naprzeciw siebie, bokiem do posłów, a prezydent ma lożę na galerii. Schemat pokazuje ten sam układ | Prośba gracza i zdjęcie prawdziwej sali |
+| 175 | 2026-12-31 | Gra sama dobiera długość tury: od posiedzenia do czterech, krócej, gdy dużo się dzieje. Kadencja ma trwać od 60 do 90 tur | Prośba gracza: rok ani kadencja nie mogą się dłużyć |
+| 176 | 2026-12-31 | Na biurko trafiają zwykle trzy sprawy, w tym jedno zwykłe wydarzenie, a resztę rozstrzyga sztab i zapisuje skutki. Gracz może wybrać jedną albo wszystkie | Treści może być dużo bez klikania |
+| 177 | 2026-12-31 | Własna ustawa zatrzymuje czas opozycji zawsze, a partii rządzącej dopiero po pierwszym posiedzeniu | Rząd ma własne druki prawie na każdym posiedzeniu |
+| 178 | 2026-12-31 | Częstość wydarzeń spadła z 1,5 do 1,05, gdy przybyło 195 wydarzeń | Więcej różnorodności przy tej samej liczbie zdarzeń, bez zmiany balansu |

@@ -1921,5 +1921,1130 @@
     ]
    }
   ]
+ },
+ {
+  "id": "maskotka",
+  "tytul": "Maskotka partii",
+  "tekst": "Rzecznik proponuje maskotkę. Projekt wstępny: borsuk w okularach.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Borsuk",
+    "opis": "Borsuka nie da się odzobaczyć.",
+    "wynik": "Borsuk ma więcej fanów niż wiceszef.",
+    "kto": [
+     "rzecznik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2.2
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -25000
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.3
+     }
+    ]
+   },
+   {
+    "tekst": "Poważna partia nie ma borsuka",
+    "opis": "Powaga jest za darmo.",
+    "wynik": "Borsuk zostaje w szufladzie i w sercach.",
+    "kto": [
+     "zastepca",
+     "program"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ]
+   },
+   {
+    "tekst": "Konkurs dla dzieci",
+    "opis": "Trzy tysiące rysunków.",
+    "wynik": "Wygrywa żółw. „Bo dojdzie”.",
+    "kto": [
+     "sekretarz",
+     "sztab"
+    ],
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "grupa",
+      "id": "rodziny",
+      "delta": 0.4
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -12000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ghostwriter",
+  "tytul": "Książka lidera",
+  "tekst": "Wydawnictwo chce książki. Lider ma tytuł i dwie strony.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Pisać samemu",
+    "opis": "Nocami.",
+    "wynik": "Książka jest krótka i prawdziwa.",
+    "kto": [
+     "program"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "dni",
+      "delta": -1
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.4
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "tekst": "Zatrudnić pisarza",
+    "opis": "Pisarz też ma prasę.",
+    "wynik": "Książka jest gruba i gładka.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -60000
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.4
+     }
+    ]
+   },
+   {
+    "tekst": "Odmówić",
+    "opis": "Papier jest drogi.",
+    "wynik": "Dwie strony leżą w sejfie.",
+    "kto": [
+     "skarbnik",
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "darowizna_krypto",
+  "tytul": "Darowizna w kryptowalucie",
+  "tekst": "Na konto partii wpłynęło pół bitcoina. Od „Anonima z Pułtuska”.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Zwrócić",
+    "opis": "Anonimowi trudno zwrócić.",
+    "wynik": "Prawnicy znaleźli sposób. Anonim jest wzruszony.",
+    "kto": [
+     "skarbnik",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "uchybienia",
+      "kto": "gracz",
+      "delta": -4
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ]
+   },
+   {
+    "tekst": "Zapytać komisję, co z tym zrobić",
+    "opis": "Odpowiedź za rok.",
+    "wynik": "Odpowiedź przychodzi za cztery miesiące. Rekord.",
+    "kto": [
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "uchybienia",
+      "kto": "gracz",
+      "delta": -2
+     }
+    ]
+   },
+   {
+    "tekst": "Zatrzymać",
+    "opis": "Kurs rośnie. Ryzyko też.",
+    "wynik": "Kurs rośnie. Kontrola też.",
+    "kto": [
+     "sztab"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 130000
+     },
+     {
+      "co": "uchybienia",
+      "kto": "gracz",
+      "delta": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hymn",
+  "tytul": "Hymn partii",
+  "tekst": "Klub kompozytorów-amatorów przysłał hymn. Ma siedem zwrotek i zmianę tonacji.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Śpiewać na każdym kongresie",
+    "opis": "Wszystkie siedem.",
+    "wynik": "Po czwartej zwrotce połowa sali zna refren.",
+    "kto": [
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.006
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.3
+     }
+    ]
+   },
+   {
+    "tekst": "Zamówić u znanego producenta",
+    "opis": "To kosztuje.",
+    "wynik": "Hit na dwa tygodnie. Potem dzwonek w telefonie.",
+    "kto": [
+     "rzecznik",
+     "sztab"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -90000
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.4
+     }
+    ]
+   },
+   {
+    "tekst": "Podziękować autorom",
+    "opis": "Autorzy mają uczucia.",
+    "wynik": "Autorzy piszą ósmą zwrotkę. O Was.",
+    "kto": [
+     "skarbnik",
+     "program"
+    ],
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kodeks_sieci",
+  "tytul": "Kodeks w internecie",
+  "tekst": "Po trzeciej awanturze w komentarzach sekretarz chce zasad dla wszystkich działaczy.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Zasady i kary",
+    "opis": "Działacze lubią pisać nocą.",
+    "wynik": "Nocą jest ciszej. Rano też.",
+    "kto": [
+     "sekretarz",
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -2
+     }
+    ]
+   },
+   {
+    "tekst": "Szkolenie bez kar",
+    "opis": "Kto przyjdzie?",
+    "wynik": "Przychodzą ci, którzy nie muszą.",
+    "kto": [
+     "program",
+     "rzecznik"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -15000
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ]
+   },
+   {
+    "tekst": "Wolność słowa",
+    "opis": "Także tego po północy.",
+    "wynik": "Mamy najgłośniejszych i najszczerszych.",
+    "kto": [
+     "sztab"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.007
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wiek_kandydatow",
+  "tytul": "Limit wieku na listach",
+  "tekst": "Młodzież chce, by na listach nie było nikogo po siedemdziesiątce. Senior partii ma siedemdziesiąt jeden lat.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Przyjąć limit",
+    "opis": "Starzy działacze mają kontakty.",
+    "wynik": "Senior dziękuje i zakłada stowarzyszenie.",
+    "kto": [
+     "sztab"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "mlodzi",
+      "delta": 7
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "starzy",
+      "delta": -8
+     },
+     {
+      "co": "grupa",
+      "id": "seniorzy",
+      "delta": -0.6
+     }
+    ]
+   },
+   {
+    "tekst": "Limit kadencji zamiast wieku",
+    "opis": "Boli każdego po trochu.",
+    "wynik": "Oburzeni są wszyscy, po równo.",
+    "kto": [
+     "program",
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.4
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -2
+     }
+    ]
+   },
+   {
+    "tekst": "Doświadczenie to zaleta",
+    "opis": "Młodzi wzdychają.",
+    "wynik": "Młodzi wzdychają. Głośno i na nagraniu.",
+    "kto": [
+     "zastepca",
+     "skarbnik"
+    ],
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "starzy",
+      "delta": 5
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "mlodzi",
+      "delta": -4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wlasny_sondaz",
+  "tytul": "Codzienny sondaż",
+  "tekst": "Sztab chce mierzyć nastroje każdego dnia. Skarbnik mierzy konto.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Codziennie",
+    "opis": "Od liczb kręci się w głowie.",
+    "wynik": "Liczby rosną, spadają i kosztują.",
+    "kto": [
+     "sztab"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -160000
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "dni",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "tekst": "Raz w miesiącu",
+    "opis": "Wystarczy, by się martwić.",
+    "wynik": "Raz w miesiącu wszyscy źle śpią.",
+    "kto": [
+     "skarbnik",
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -20000
+     }
+    ]
+   },
+   {
+    "tekst": "Pytać ludzi na ulicy",
+    "opis": "To nie jest próba losowa.",
+    "wynik": "Próba jest nielosowa i bardzo rozmowna.",
+    "kto": [
+     "rzecznik",
+     "program"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "samochod_lidera",
+  "tytul": "Samochód lidera",
+  "tekst": "Służbowe auto ma czterysta tysięcy kilometrów i jednego świerszcza. Świerszcz nie przestaje.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Kupić nowe",
+    "opis": "Dziennikarze znają cenniki.",
+    "wynik": "Nowe jest ciche. Internet nie.",
+    "kto": [
+     "zastepca",
+     "sztab"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -190000
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.8
+     },
+     {
+      "co": "dni",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "tekst": "Naprawić",
+    "opis": "Mechanik jest z naszych.",
+    "wynik": "Świerszcz zostaje. Mechanik też.",
+    "kto": [
+     "skarbnik",
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -14000
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ]
+   },
+   {
+    "tekst": "Oddać i jeździć koleją",
+    "opis": "Kolej ma swój rytm.",
+    "wynik": "Pierwsze trzy spotkania przepadły. Zdjęcia są piękne.",
+    "kto": [
+     "rzecznik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 60000
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "dni",
+      "delta": -1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dzialacz_roku",
+  "tytul": "Order za wytrwałość",
+  "tekst": "Partia nie ma żadnej nagrody dla szeregowych. Pan Kazimierz rozdaje ulotki od trzydziestu lat.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Pan Kazimierz",
+    "opis": "Inni też czekają.",
+    "wynik": "Pan Kazimierz prosi o nowe ulotki.",
+    "kto": [
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.6
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "tekst": "Dwadzieścia odznak na kongresie",
+    "opis": "Dwudziesta pierwsza osoba się obrazi.",
+    "wynik": "Obraża się dwudziesta druga.",
+    "kto": [
+     "zastepca"
+    ],
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -8000
+     }
+    ]
+   },
+   {
+    "tekst": "Zamiast odznak lepsze ulotki",
+    "opis": "Praktycznie i chłodno.",
+    "wynik": "Ulotki wreszcie nie brudzą rąk.",
+    "kto": [
+     "skarbnik",
+     "sztab"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -30000
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.004
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "goscie_kongresu",
+  "tytul": "Kto wystąpi na kongresie",
+  "tekst": "Jest jedno wolne miejsce na scenie. Na liście: noblistka, piłkarz i rolnik z filmiku o dziku.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Noblistka",
+    "opis": "Mówi trudno i krótko.",
+    "wynik": "Cztery minuty, które cytują podręczniki.",
+    "kto": [
+     "program"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -20000
+     }
+    ]
+   },
+   {
+    "tekst": "Piłkarz",
+    "opis": "Pytania będą o kolano.",
+    "wynik": "Pytania są o kolano. Sala pełna.",
+    "kto": [
+     "rzecznik",
+     "sztab"
+    ],
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2.4
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.4
+     },
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -45000
+     }
+    ]
+   },
+   {
+    "tekst": "Rolnik z dzikiem",
+    "opis": "Dzik też przyjedzie?",
+    "wynik": "Dzik nie przyjechał. Szkoda.",
+    "kto": [
+     "sekretarz"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "rolnicy",
+      "delta": 0.8
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sojusz_naukowcow",
+  "tytul": "Rada naukowa",
+  "tekst": "Dziesięcioro profesorów chce doradzać za darmo. Każdy ma inne zdanie.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Powołać",
+    "opis": "Profesorowie lubią mówić prawdę.",
+    "wynik": "Pierwsza opinia: „Program wymaga napisania”.",
+    "kto": [
+     "program"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "pragmatycy",
+      "delta": 3
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.4
+     }
+    ]
+   },
+   {
+    "tekst": "Zapraszać pojedynczo",
+    "opis": "Dyskretnie i skutecznie.",
+    "wynik": "Trzy rady naprawdę się przydają.",
+    "kto": [
+     "zastepca",
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "tekst": "Podziękować",
+    "opis": "Profesorowie piszą felietony.",
+    "wynik": "Felieton jest złośliwy i trafny.",
+    "kto": [
+     "sztab",
+     "skarbnik"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kasa_zapasowa",
+  "tytul": "Żelazna rezerwa",
+  "tekst": "Skarbnik chce zamrozić część pieniędzy na czarną godzinę. Sztab uważa, że ona właśnie bije.",
+  "warunki": [
+   {
+    "pole": "partia.kasa",
+    "op": ">=",
+    "wartosc": 1500000
+   }
+  ],
+  "opcje": [
+   {
+    "tekst": "Zamrozić",
+    "opis": "Mniej spotów, spokojniejszy sen.",
+    "wynik": "Bank daje odsetki, sztab ciche dni.",
+    "kto": [
+     "skarbnik"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 70000
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": -0.004
+     }
+    ]
+   },
+   {
+    "tekst": "Wydać na teren",
+    "opis": "Teren czekał długo.",
+    "wynik": "Dwanaście biur dostaje ogrzewanie.",
+    "kto": [
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -240000
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "tekst": "Wydać na kampanię wizerunkową",
+    "opis": "Lider na przystankach.",
+    "wynik": "Lider wisi na każdym przystanku.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -300000
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "zakaz_alkoholu",
+  "tytul": "Suchy klub",
+  "tekst": "Po ostatniej integracji zastępca proponuje całkowity zakaz alkoholu na imprezach partii.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Zakaz",
+    "opis": "Wesela działaczy też?",
+    "wynik": "Kompot wraca do łask.",
+    "kto": [
+     "zastepca",
+     "program"
+    ],
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -1.5
+     }
+    ]
+   },
+   {
+    "tekst": "Limit i taksówki",
+    "opis": "Rozsądnie i nudno.",
+    "wynik": "Taksówkarze znają już cały klub.",
+    "kto": [
+     "sekretarz",
+     "skarbnik"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -10000
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "tekst": "Bez zmian",
+    "opis": "Do następnej integracji.",
+    "wynik": "Do następnej integracji.",
+    "kto": [
+     "rzecznik",
+     "sztab"
+    ],
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "uchybienia",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "biuro_zagraniczne",
+  "tytul": "Biuro dla Polonii",
+  "tekst": "Rodacy za granicą chcą własnego biura partii. Najchętniej z pierogami.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Otworzyć w dwóch stolicach",
+    "opis": "Czynsze są w obcej walucie.",
+    "wynik": "Pierwsze zebranie kończy się o świcie.",
+    "kto": [
+     "zastepca",
+     "rzecznik"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -170000
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 2
+     }
+    ]
+   },
+   {
+    "tekst": "Biuro w sieci",
+    "opis": "Bez pierogów.",
+    "wynik": "Tysiąc osób na pierwszym spotkaniu. Wszystkie mikrofony włączone.",
+    "kto": [
+     "sztab",
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -20000
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 1
+     }
+    ]
+   },
+   {
+    "tekst": "Najpierw kraj",
+    "opis": "Kraj jest duży.",
+    "wynik": "Rodacy piszą list. Uprzejmy i długi.",
+    "kto": [
+     "skarbnik"
+    ],
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kto_mowi_w_niedziele",
+  "tytul": "Niedzielne programy",
+  "tekst": "Wszyscy chcą chodzić do telewizji w niedzielę. Miejsce jest jedno.",
+  "warunki": [],
+  "opcje": [
+   {
+    "tekst": "Zawsze lider",
+    "opis": "Lider też ma niedziele.",
+    "wynik": "Widzowie znają Wasz głos na pamięć.",
+    "kto": [
+     "sztab",
+     "rzecznik"
+    ],
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.2
+     },
+     {
+      "co": "dni",
+      "delta": -1
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "tekst": "Po kolei, według listy",
+    "opis": "Lista ma słabsze punkty.",
+    "wynik": "Dwa odkrycia i jedna katastrofa.",
+    "kto": [
+     "sekretarz"
+    ],
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 4
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "tekst": "Ten, kto zna temat",
+    "opis": "Trzeba to najpierw ustalić.",
+    "wynik": "Studio jest zaskoczone kompetencją.",
+    "kto": [
+     "program",
+     "zastepca"
+    ],
+    "odwazna": true,
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.6
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  }
 ]

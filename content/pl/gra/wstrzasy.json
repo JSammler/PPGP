@@ -4931,6 +4931,1603 @@
      "skutki": []
     }
    ]
+  },
+  {
+   "id": "cisza-lidera",
+   "obszar": "partia",
+   "nazwa": "Lider stracił głos",
+   "tekst": "{partia}: {lider} nie może mówić. Lekarz przepisał ciszę. Rzecznik przepisał kartki.",
+   "waga": 0.7,
+   "tygodnie": [
+    2,
+    4
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -3
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -1
+    }
+   ],
+   "koniec": {
+    "opis": "Głos wrócił. Pierwsze słowo brzmiało: „Nareszcie”.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1.5
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "kartki",
+     "tekst": "Występować z kartkami",
+     "opis": "Trochę dziwne, trochę urocze.",
+     "wynik": "„Tak”, „Nie” i „To wina rządu”. Trzy kartki wystarczają na trzy tygodnie.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "id": "zastepstwo",
+     "tekst": "Oddać mikrofon innym",
+     "opis": "Ktoś może się spodobać.",
+     "wynik": "Dwie osoby okazują się świetne. Lider notuje. Dosłownie.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "frakcje",
+       "kto": "gracz",
+       "delta": 4
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -0.5
+      }
+     ]
+    },
+    {
+     "id": "szept",
+     "tekst": "Szeptać do mikrofonu",
+     "opis": "Lekarz tego nie widział.",
+     "wynik": "Lekarz to widział.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "rozped",
+       "kto": "gracz",
+       "delta": 2
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wybory-w-kole",
+   "obszar": "partia",
+   "nazwa": "Wojna o prezesa koła",
+   "tekst": "{partia}: w jednym powiecie wybrano dwóch prezesów. Obaj mają pieczątkę i obaj zmienili zamki.",
+   "waga": 0.9,
+   "tygodnie": [
+    4,
+    7
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "frakcje",
+     "kto": "gracz",
+     "delta": -4
+    },
+    {
+     "co": "struktury",
+     "kto": "gracz",
+     "delta": -0.5
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "frakcje",
+     "kto": "gracz",
+     "delta": -0.6
+    }
+   ],
+   "koniec": {
+    "opis": "Powiat ma jednego prezesa, dwa zamki i spokój.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "komisarz",
+     "tekst": "Wysłać komisarza",
+     "opis": "Komisarz nie zna powiatu.",
+     "wynik": "Komisarz wymienia zamki po raz trzeci.",
+     "skraca": 3,
+     "skutki": [
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": -0.6
+      },
+      {
+       "co": "frakcje",
+       "kto": "gracz",
+       "delta": -1
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.5
+      }
+     ]
+    },
+    {
+     "id": "powtorka",
+     "tekst": "Powtórzyć wybory",
+     "opis": "Obaj mają rodziny.",
+     "wynik": "Wygrywa trzecia osoba. Skarbniczka.",
+     "skraca": 3,
+     "skutki": [
+      {
+       "co": "frakcje",
+       "kto": "gracz",
+       "delta": 3
+      },
+      {
+       "co": "struktury",
+       "kto": "gracz",
+       "delta": 0.6
+      }
+     ]
+    },
+    {
+     "id": "czekac",
+     "tekst": "Niech sami się dogadają",
+     "opis": "Zamki kosztują.",
+     "wynik": "Trzecia pieczątka jest już w drodze.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "frakcje",
+       "kto": "gracz",
+       "delta": -2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wizyta-gwiazdy",
+   "obszar": "partia",
+   "nazwa": "Gwiazda zaśpiewała o Was",
+   "tekst": "{partia}: znana piosenkarka zaśpiewała na koncercie zwrotkę o {lider}. Nikt nie wie, czy to pochwała.",
+   "waga": 0.7,
+   "tygodnie": [
+    2,
+    4
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "znajomosc",
+     "kto": "gracz",
+     "delta": 3
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": 3
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "znajomosc",
+     "kto": "gracz",
+     "delta": 0.6
+    }
+   ],
+   "koniec": {
+    "opis": "Piosenka spadła z list. Refren został.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "koncert",
+     "tekst": "Przyjść na następny koncert",
+     "opis": "Może nie być pochwałą.",
+     "wynik": "Była pochwałą. Chyba.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1.2
+      },
+      {
+       "co": "grupa",
+       "id": "mlodzi",
+       "delta": 0.8
+      }
+     ]
+    },
+    {
+     "id": "haslo",
+     "tekst": "Zrobić z tego hasło",
+     "opis": "Wytwórnia ma prawników.",
+     "wynik": "Wytwórnia przysyła fakturę i pozdrowienia.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -60000
+      },
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.008
+      }
+     ]
+    },
+    {
+     "id": "milczec",
+     "tekst": "Nie odpowiadać",
+     "opis": "Tajemnica służy.",
+     "wynik": "Fani tłumaczą zwrotkę w siedmiu wersjach.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prokurator-w-biurze",
+   "obszar": "partia",
+   "nazwa": "Przeszukanie w centrali",
+   "tekst": "{partia}: o szóstej rano ktoś zapukał. Wynieśli dwanaście segregatorów i, przez pomyłkę, ekspres do kawy.",
+   "waga": 0.8,
+   "tygodnie": [
+    5,
+    9
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "wiarygodnosc",
+     "kto": "gracz",
+     "delta": -1.5
+    },
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -5
+    },
+    {
+     "co": "uchybienia",
+     "kto": "gracz",
+     "delta": 3
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "rozped",
+     "kto": "gracz",
+     "delta": -0.8
+    }
+   ],
+   "koniec": {
+    "opis": "Segregatory wróciły. Ekspres też, odkamieniony.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "wspolpraca",
+     "tekst": "Oddać wszystko, o co proszą",
+     "opis": "Także to, o co nie proszą.",
+     "wynik": "Śledczy znajdują porządek. I przepis na sernik.",
+     "skraca": 4,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 2
+      },
+      {
+       "co": "uchybienia",
+       "kto": "gracz",
+       "delta": -4
+      }
+     ]
+    },
+    {
+     "id": "polityka",
+     "tekst": "„To zemsta”",
+     "opis": "Część ludzi uwierzy.",
+     "wynik": "Zwolennicy stoją pod biurem ze świeczkami.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.011
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 1.2
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -0.8
+      }
+     ]
+    },
+    {
+     "id": "kawa",
+     "tekst": "Kupić ekspres i pracować dalej",
+     "opis": "Trzeźwo.",
+     "wynik": "O dziewiątej wszyscy są przy biurkach.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -6000
+      },
+      {
+       "co": "frakcje",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awaria-rejestrow",
+   "obszar": "rzad",
+   "nazwa": "Rejestry państwa nie odpowiadają",
+   "tekst": "Od rana nie da się kupić auta, wziąć ślubu ani umrzeć w sposób urzędowo potwierdzony.",
+   "waga": 1.0,
+   "tygodnie": [
+    2,
+    4
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "rzad",
+     "delta": -2
+    },
+    {
+     "co": "problem",
+     "id": "technologia",
+     "delta": 0.6
+    },
+    {
+     "co": "problem",
+     "id": "zaufanie_panstwa",
+     "delta": 0.4
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "rzad",
+     "delta": -0.6
+    }
+   ],
+   "koniec": {
+    "opis": "Rejestry działają. Zaległe śluby trwają do nocy.",
+    "skutki": [
+     {
+      "co": "problem",
+      "id": "technologia",
+      "delta": -0.4
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "papier",
+     "tekst": "Zażądać powrotu do papieru",
+     "opis": "Papier nie ma awarii.",
+     "wynik": "Urzędnicy wyciągają stemple z piwnic. Z ulgą.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "grupa",
+       "id": "seniorzy",
+       "delta": 0.5
+      }
+     ]
+    },
+    {
+     "id": "pytania",
+     "tekst": "Zapytać, kto to budował",
+     "opis": "I za ile.",
+     "wynik": "Lista podwykonawców ma dziewięć pięter.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "rzad",
+       "delta": -1
+      },
+      {
+       "co": "rozped",
+       "kto": "gracz",
+       "delta": 3
+      }
+     ]
+    },
+    {
+     "id": "pomoc",
+     "tekst": "Zaproponować pomoc fachowców",
+     "opis": "Bez kamer.",
+     "wynik": "Trzy informatyczki z Waszej partii naprawiają jedną tabelę. Tę ważną.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minister-i-mikrofon",
+   "obszar": "rzad",
+   "nazwa": "Mikrofon był włączony",
+   "tekst": "Minister powiedział premierowi, co myśli o wyborcach. Mikrofon należał do trzech stacji.",
+   "waga": 1.0,
+   "tygodnie": [
+    3,
+    5
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "rzad",
+     "delta": -3
+    },
+    {
+     "co": "antysystem",
+     "delta": 0.6
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "rzad",
+     "delta": -0.5
+    }
+   ],
+   "koniec": {
+    "opis": "Minister przeprosił czwarty raz. Tym razem do dobrego mikrofonu.",
+    "skutki": [
+     {
+      "co": "antysystem",
+      "delta": -0.2
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "dymisja",
+     "tekst": "Zażądać dymisji",
+     "opis": "Jak wszyscy.",
+     "wynik": "Chór jest głośny. Solistów nie słychać.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.005
+      },
+      {
+       "co": "rzad",
+       "delta": -0.6
+      }
+     ]
+    },
+    {
+     "id": "wyborcy",
+     "tekst": "Pojechać do obrażonych wyborców",
+     "opis": "Mają o czym mówić.",
+     "wynik": "Czekają z ciastem i transparentem.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1.2
+      },
+      {
+       "co": "grupa",
+       "id": "male_miasta",
+       "delta": 0.8
+      }
+     ]
+    },
+    {
+     "id": "lustro",
+     "tekst": "Przyznać, że każdy tak czasem mówi",
+     "opis": "Uczciwe i ryzykowne.",
+     "wynik": "Część kraju klaszcze, część pyta, co mówicie Wy.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.4
+      },
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": -0.005
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zamrozone-ceny",
+   "obszar": "rzad",
+   "nazwa": "Ceny zamrożone na papierze",
+   "tekst": "Rząd zamroził ceny dwudziestu produktów. Producenci zmniejszyli opakowania. Masło mieści się w dłoni.",
+   "waga": 0.9,
+   "tygodnie": [
+    5,
+    9
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "problem",
+     "id": "ceny",
+     "delta": -0.6
+    },
+    {
+     "co": "uwaga",
+     "id": "ceny",
+     "delta": 6
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "problem",
+     "id": "ceny",
+     "delta": 0.15
+    },
+    {
+     "co": "grupa",
+     "id": "przedsiebiorcy",
+     "delta": -0.2
+    }
+   ],
+   "koniec": {
+    "opis": "Zamrażanie skończone. Masło odzyskało rozmiar i cenę.",
+    "skutki": [
+     {
+      "co": "problem",
+      "id": "ceny",
+      "delta": 0.3
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "linijka",
+     "tekst": "Mierzyć masło na konferencji",
+     "opis": "Linijka nie kłamie.",
+     "wynik": "Osiem milimetrów mniej. Cały kraj szuka linijek.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "rozped",
+       "kto": "gracz",
+       "delta": 3
+      },
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 1.5
+      },
+      {
+       "co": "rzad",
+       "delta": -0.6
+      }
+     ]
+    },
+    {
+     "id": "za",
+     "tekst": "Poprzeć zamrożenie",
+     "opis": "Ekonomiści zadzwonią.",
+     "wynik": "Dzwonią. Emeryci też, z podziękowaniami.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "seniorzy",
+       "delta": 1
+      },
+      {
+       "co": "grupa",
+       "id": "przedsiebiorcy",
+       "delta": -0.7
+      }
+     ]
+    },
+    {
+     "id": "plan",
+     "tekst": "Pokazać, co po zamrożeniu",
+     "opis": "Nikt nie pyta o „po”.",
+     "wynik": "Pytają miesiąc później. Macie gotową kartkę.",
+     "skraca": 2,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glosowanie-omylkowe",
+   "obszar": "izba",
+   "nazwa": "Klub pomylił przyciski",
+   "tekst": "W kluczowym głosowaniu cały klub większości zagłosował przeciw własnej ustawie. Ściąga miała błąd.",
+   "waga": 0.9,
+   "tygodnie": [
+    2,
+    4
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "rzad",
+     "delta": -1.5
+    },
+    {
+     "co": "antysystem",
+     "delta": 0.4
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "antysystem",
+     "delta": 0.1
+    }
+   ],
+   "koniec": {
+    "opis": "Ustawa przeszła za drugim razem. Ściąga wisi w ramce.",
+    "skutki": [
+     {
+      "co": "polaryzacja",
+      "delta": -0.2
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "smiech",
+     "tekst": "Pogratulować dobrej decyzji",
+     "opis": "Humor nic nie kosztuje.",
+     "wynik": "„Nareszcie głosujecie mądrze” — cytują wszyscy.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1.2
+      },
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 1.5
+      }
+     ]
+    },
+    {
+     "id": "regulamin",
+     "tekst": "Pilnować regulaminu powtórki",
+     "opis": "Nudne i ważne.",
+     "wynik": "Powtórka odbywa się zgodnie z przepisami. Dzięki Wam.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.8
+      }
+     ]
+    },
+    {
+     "id": "blokada",
+     "tekst": "Zablokować powtórkę",
+     "opis": "Mikrofony wyłączone, mównica pełna.",
+     "wynik": "Noc na sali. Do kanapek też jest kolejka.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.009
+      },
+      {
+       "co": "polaryzacja",
+       "delta": 1
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bufet-strajkuje",
+   "obszar": "izba",
+   "nazwa": "Strajk w sejmowym bufecie",
+   "tekst": "Panie z bufetu odłożyły chochle. Trzeci dzień bez schabowego. Obrady skracają się same.",
+   "waga": 0.6,
+   "tygodnie": [
+    2,
+    3
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "antysystem",
+     "delta": -0.3
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "grupa",
+     "id": "pracownicy",
+     "delta": 0.1
+    }
+   ],
+   "koniec": {
+    "opis": "Bufet wrócił. Podwyżka też. Schabowy po staremu.",
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": 0.4
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "chochla",
+     "tekst": "Stanąć za ladą",
+     "opis": "Czterysta porcji.",
+     "wynik": "Lider nakłada ziemniaki posłom wszystkich partii.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1.6
+      },
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 1.5
+      },
+      {
+       "co": "polaryzacja",
+       "delta": -0.4
+      }
+     ]
+    },
+    {
+     "id": "postulaty",
+     "tekst": "Poprzeć podwyżkę",
+     "opis": "Płaci kancelaria.",
+     "wynik": "Kierowniczka bufetu cytuje Was w wywiadzie.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "pracownicy",
+       "delta": 0.8
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.6
+      }
+     ]
+    },
+    {
+     "id": "kanapki",
+     "tekst": "Przynieść własne kanapki",
+     "opis": "Jajko i cebula.",
+     "wynik": "Klub pachnie. Sąsiedzi się przesiadają.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "frakcje",
+       "kto": "gracz",
+       "delta": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ewakuacja-sejmu",
+   "obszar": "izba",
+   "nazwa": "Alarm w Sejmie",
+   "tekst": "Czterystu posłów stoi na trawniku w różnych butach. Ktoś przypalił tosty.",
+   "waga": 0.7,
+   "tygodnie": [
+    1,
+    2
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "znajomosc",
+     "kto": "gracz",
+     "delta": 0.5
+    }
+   ],
+   "tydzien": [],
+   "koniec": {
+    "opis": "Tosty zabrano. Wniosek o zakaz tostera przepadł jednym głosem.",
+    "skutki": [
+     {
+      "co": "polaryzacja",
+      "delta": -0.4
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "trawnik",
+     "tekst": "Obradować na trawniku",
+     "opis": "Regulamin milczy.",
+     "wynik": "Najkrótsze i najlepsze posiedzenie sezonu.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "polaryzacja",
+       "delta": -0.6
+      }
+     ]
+    },
+    {
+     "id": "toster",
+     "tekst": "Przyznać się do tostera",
+     "opis": "To mógł być ktoś od Was.",
+     "wynik": "Był. Szczerość rozbraja straż.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.4
+      },
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "id": "spisek",
+     "tekst": "Zażądać śledztwa",
+     "opis": "W sprawie tostera?",
+     "wynik": "W sprawie tostera.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.004
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "susza-stulecia",
+   "obszar": "samorzad",
+   "nazwa": "Susza stulecia",
+   "tekst": "W trzystu gminach wodę dowożą beczkowozy. Rolnicy pokazują ziemię, która pęka jak talerz.",
+   "waga": 0.9,
+   "tygodnie": [
+    6,
+    11
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "problem",
+     "id": "rolnictwo",
+     "delta": 1
+    },
+    {
+     "co": "problem",
+     "id": "srodowisko",
+     "delta": 0.6
+    },
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": -1
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "problem",
+     "id": "rolnictwo",
+     "delta": 0.2
+    },
+    {
+     "co": "problem",
+     "id": "ceny",
+     "delta": 0.1
+    }
+   ],
+   "koniec": {
+    "opis": "Spadł deszcz. Ludzie wyszli na ulice i nikt nie otworzył parasola.",
+    "skutki": [
+     {
+      "co": "problem",
+      "id": "rolnictwo",
+      "delta": -0.6
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "woda",
+     "tekst": "Wysłać wodę do gmin",
+     "opis": "Cystern nie ma w cenniku.",
+     "wynik": "Cysterna z przyczepioną kartką: „Nie dziękujcie”.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -110000
+      },
+      {
+       "co": "grupa",
+       "id": "male_miasta",
+       "delta": 1
+      },
+      {
+       "co": "grupa",
+       "id": "rolnicy",
+       "delta": 0.8
+      }
+     ]
+    },
+    {
+     "id": "retencja",
+     "tekst": "Program małej retencji",
+     "opis": "Woda wróci za kilka lat.",
+     "wynik": "Hydrolodzy płaczą ze szczęścia. Do wiadra.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.6
+      },
+      {
+       "co": "problem",
+       "id": "srodowisko",
+       "delta": -0.3
+      }
+     ]
+    },
+    {
+     "id": "modlitwa",
+     "tekst": "Pojechać na mszę o deszcz",
+     "opis": "Pada albo nie pada.",
+     "wynik": "Pada dwa dni później. Proboszcz nie jest zdziwiony.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "kosciol",
+       "delta": 1
+      },
+      {
+       "co": "grupa",
+       "id": "rolnicy",
+       "delta": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gmina-bankrut",
+   "obszar": "samorzad",
+   "nazwa": "Gmina ogłosiła niewypłacalność",
+   "tekst": "Wójt zbudował aquapark dla dwóch tysięcy mieszkańców. Komornik zajął zjeżdżalnię.",
+   "waga": 0.8,
+   "tygodnie": [
+    6,
+    10
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "problem",
+     "id": "zaufanie_panstwa",
+     "delta": 0.5
+    },
+    {
+     "co": "grupa",
+     "id": "male_miasta",
+     "delta": -0.6
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "grupa",
+     "id": "male_miasta",
+     "delta": -0.1
+    }
+   ],
+   "koniec": {
+    "opis": "Gmina została przyłączona do sąsiedniej. Zjeżdżalnia działa w soboty.",
+    "skutki": [
+     {
+      "co": "problem",
+      "id": "zaufanie_panstwa",
+      "delta": -0.2
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "limity",
+     "tekst": "Zaproponować limity długu",
+     "opis": "Wójtowie zadzwonią. Wszyscy.",
+     "wynik": "Wójtowie dzwonią. Mieszkańcy piszą dziękczynnie.",
+     "skraca": 2,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.6
+      },
+      {
+       "co": "frakcje",
+       "kto": "gracz",
+       "id": "samorzadowcy",
+       "delta": -3
+      }
+     ]
+    },
+    {
+     "id": "ratunek",
+     "tekst": "Pożyczka z budżetu państwa",
+     "opis": "Inne gminy patrzą.",
+     "wynik": "Inne gminy przysyłają projekty aquaparków.",
+     "skraca": 3,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "male_miasta",
+       "delta": 1
+      },
+      {
+       "co": "problem",
+       "id": "finanse",
+       "delta": 0.3
+      }
+     ]
+    },
+    {
+     "id": "zjezdzalnia",
+     "tekst": "Zjechać przed komornikiem",
+     "opis": "Woda jest zimna.",
+     "wynik": "Zdjęcie ze zjeżdżalni wisi w lodziarni.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": -0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blokada-kanalu",
+   "obszar": "zagranica",
+   "nazwa": "Statek utknął w kanale",
+   "tekst": "Jeden kontenerowiec stanął w poprzek najważniejszego szlaku świata. W środku: Wasze pralki.",
+   "waga": 0.8,
+   "tygodnie": [
+    3,
+    6
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "problem",
+     "id": "ceny",
+     "delta": 0.6
+    },
+    {
+     "co": "problem",
+     "id": "praca",
+     "delta": 0.2
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "problem",
+     "id": "ceny",
+     "delta": 0.15
+    },
+    {
+     "co": "grupa",
+     "id": "przedsiebiorcy",
+     "delta": -0.2
+    }
+   ],
+   "koniec": {
+    "opis": "Statek ruszył. Pralki dopłyną na święta. Nie wiadomo które.",
+    "skutki": [
+     {
+      "co": "problem",
+      "id": "ceny",
+      "delta": -0.4
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "zapasy",
+     "tekst": "Pytać o zapasy państwa",
+     "opis": "Dobre pytanie.",
+     "wynik": "Zapasy są. W magazynie bez klucza.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "rzad",
+       "delta": -0.6
+      }
+     ]
+    },
+    {
+     "id": "firmy",
+     "tekst": "Pomoc dla firm, które stoją",
+     "opis": "Pieniądze szybciej niż statek.",
+     "wynik": "Trzysta firm nie zwalnia ludzi.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "grupa",
+       "id": "przedsiebiorcy",
+       "delta": 1
+      },
+      {
+       "co": "problem",
+       "id": "finanse",
+       "delta": 0.2
+      }
+     ]
+    },
+    {
+     "id": "mem",
+     "tekst": "Zrobić mem",
+     "opis": "Statek sam się prosi.",
+     "wynik": "Milion wyświetleń. Statek stoi.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimpiada-skandal",
+   "obszar": "zagranica",
+   "nazwa": "Skandal na igrzyskach",
+   "tekst": "Sędzia z zaprzyjaźnionego kraju odebrał Polsce złoto. Powtórka jest jednoznaczna, przyjaźń mniej.",
+   "waga": 0.6,
+   "tygodnie": [
+    2,
+    4
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "mobilizacja",
+     "kto": "gracz",
+     "sila": 0.003
+    },
+    {
+     "co": "polaryzacja",
+     "delta": -0.8
+    }
+   ],
+   "tydzien": [],
+   "koniec": {
+    "opis": "Medal wrócił pocztą. Kurier dostał brawa.",
+    "skutki": [
+     {
+      "co": "polaryzacja",
+      "delta": -0.4
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "protest",
+     "tekst": "Oficjalny protest",
+     "opis": "Dyplomaci sportowi piszą wolno.",
+     "wynik": "Komisja ogląda powtórkę dziewiętnaście razy.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 0.8
+      }
+     ]
+    },
+    {
+     "id": "zbiorka",
+     "tekst": "Zbiórka na własny medal",
+     "opis": "Złoto jest drogie.",
+     "wynik": "Medal jest większy niż oryginał. Znacznie.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -15000
+      },
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "id": "bojkot",
+     "tekst": "Bojkot ich sera",
+     "opis": "Ser niczemu nie winien.",
+     "wynik": "Producent sera przysyła przeprosiny i ser.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.007
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": -0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "komisja-bez-tlumacza",
+   "obszar": "unia",
+   "nazwa": "Kryzys jednego przecinka",
+   "tekst": "W unijnym rozporządzeniu brak przecinka zmienia „pomoc rolnikom” w „pomoc, rolnikom kary”. Obowiązuje od poniedziałku.",
+   "waga": 0.8,
+   "tygodnie": [
+    3,
+    6
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": -0.8
+    },
+    {
+     "co": "opinia",
+     "os": "europa",
+     "delta": -0.01
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "grupa",
+     "id": "rolnicy",
+     "delta": -0.1
+    }
+   ],
+   "koniec": {
+    "opis": "Przecinek wrócił. Kary cofnięto.",
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "rolnicy",
+      "delta": 0.6
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "przecinek",
+     "tekst": "Zawieźć przecinek do Brukseli",
+     "opis": "Wielki, z drewna.",
+     "wynik": "Drewniany przecinek stoi w holu Komisji do dziś.",
+     "skraca": 2,
+     "skutki": [
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 2.5
+      },
+      {
+       "co": "lider",
+       "kto": "gracz",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "id": "prawnicy",
+     "tekst": "Wysłać prawników",
+     "opis": "Skutecznie, bez zdjęć.",
+     "wynik": "Załatwione w osiem dni. Nikt nie wie.",
+     "skraca": 3,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.4
+      },
+      {
+       "co": "grupa",
+       "id": "rolnicy",
+       "delta": 0.5
+      }
+     ]
+    },
+    {
+     "id": "winni",
+     "tekst": "„Zawsze tak nas traktują”",
+     "opis": "Wieś słucha.",
+     "wynik": "Wieś klaszcze. Przecinek dalej brakuje.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "mobilizacja",
+       "kto": "gracz",
+       "sila": 0.008
+      },
+      {
+       "co": "opinia",
+       "os": "europa",
+       "delta": -0.02
+      },
+      {
+       "co": "grupa",
+       "id": "rolnicy",
+       "delta": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wspolna-latarka",
+   "obszar": "unia",
+   "nazwa": "Przerwa w dostawach prądu",
+   "tekst": "Awaria w jednym kraju zgasiła światło w pięciu. W północnej Polsce kolację jedzą przy świecach.",
+   "waga": 0.9,
+   "tygodnie": [
+    2,
+    4
+   ],
+   "warunki": [],
+   "start": [
+    {
+     "co": "problem",
+     "id": "energia",
+     "delta": 0.9
+    },
+    {
+     "co": "uwaga",
+     "id": "energia",
+     "delta": 8
+    }
+   ],
+   "tydzien": [
+    {
+     "co": "problem",
+     "id": "energia",
+     "delta": 0.1
+    }
+   ],
+   "koniec": {
+    "opis": "Światło wróciło. Za dziewięć miesięcy sprawdzimy demografię.",
+    "skutki": [
+     {
+      "co": "problem",
+      "id": "energia",
+      "delta": -0.4
+     },
+     {
+      "co": "problem",
+      "id": "demografia",
+      "delta": -0.2
+     }
+    ]
+   },
+   "opcje": [
+    {
+     "id": "agregaty",
+     "tekst": "Agregaty dla szpitali",
+     "opis": "Trzeba je znaleźć.",
+     "wynik": "Dwa pożyczył cyrk. Działały najlepiej.",
+     "skraca": 1,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -60000
+      },
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1.8
+      },
+      {
+       "co": "problem",
+       "id": "zdrowie",
+       "delta": -0.2
+      }
+     ]
+    },
+    {
+     "id": "atom",
+     "tekst": "Przypomnieć o własnych elektrowniach",
+     "opis": "Budowa trwa dłużej niż awaria.",
+     "wynik": "Wykres jest dobry. Widać go przy świecy.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "wiarygodnosc",
+       "kto": "gracz",
+       "delta": 1
+      },
+      {
+       "co": "problem",
+       "id": "energia",
+       "delta": -0.2
+      }
+     ]
+    },
+    {
+     "id": "swiece",
+     "tekst": "Rozdać świece z hasłem",
+     "opis": "Trochę romantycznie.",
+     "wynik": "Hasło kapie woskiem na obrus.",
+     "skraca": 0,
+     "skutki": [
+      {
+       "co": "kasa",
+       "kto": "gracz",
+       "zl": -20000
+      },
+      {
+       "co": "znajomosc",
+       "kto": "gracz",
+       "delta": 1.8
+      }
+     ]
+    }
+   ]
   }
  ]
 }

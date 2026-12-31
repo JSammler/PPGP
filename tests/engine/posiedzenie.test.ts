@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { wczytajTresc } from '../../engine/node/gra.ts';
 import {
-  bladBudzetu, budzetRoku, drukBudzetu, glosujTeraz, mandaty, nowaGra, osoba, partia, porzadekObradTygodnia, przewin, propozycjaBudzetu, przeszkodaMowy, skutekBudzetu, Swiat, transmisja, tura, tydzienBudzetu,
+  bladBudzetu, budzetRoku, drukBudzetu, glosujTeraz, mandaty, nowaGra, osoba, partia, porzadekObradTygodnia, propozycjaBudzetu, przeszkodaMowy, skutekBudzetu, Swiat, transmisja, tura, turaGracza, tydzienBudzetu,
   widok, widokOsoby, widokPosiedzenia, wniesProjekt, wotumZaufania, wyglosExpose, wystap, zlozBudzet, type StanGry,
 } from '../../engine/src/index.ts';
 
@@ -38,15 +38,14 @@ describe('głosowania na żywo', () => {
     expect(a1.parlament.druki[0]!.termin).toBe(b1.parlament.druki[0]!.termin);
     expect(a1.parlament.druki[0]!.glosowania.map((g) => g.za)).toEqual(b1.parlament.druki[0]!.glosowania.map((g) => g.za));
   });
-  it('przewijanie zatrzymuje się przed ważnym głosowaniem', () => {
+  it('tura kończy się przed ważnym głosowaniem', () => {
     let s = tura(w, gra());
     const id = w.t.programy.find((p) => wniesProjekt(w, s, 'lewica', { rodzaj: 'program', tresc: [p.id], tryb: 'poselski' }).ok)!.id;
     const druk = s.parlament.druki.find((d) => d.tresc[0] === id)!.id;
     for (let i = 0; i < 40; i++) {
       const czeka = porzadekObradTygodnia(w, s).find((p) => p.druk === druk);
       if (czeka) { expect(czeka.wazny).toBe(true); return; }
-      const x = przewin(w, s);
-      s = x.stan;
+      s = turaGracza(w, s).stan;
       const etap = s.parlament.druki.find((d) => d.id === druk)!;
       expect(etap.glosowania).toHaveLength(0);
     }

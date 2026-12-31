@@ -1613,5 +1613,1279 @@
     ]
    }
   }
+ },
+ {
+  "id": "drzwi",
+  "nazwa": "Od drzwi do drzwi",
+  "opis": "Lider i trzydziestu działaczy, jedno osiedle, sto dwadzieścia dzwonków.",
+  "koszt": 8000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 3,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.5,
+   "kampania": 0.65
+  },
+  "wyniki": {
+   "szansa": 0.7,
+   "udany": {
+    "opis": "Osiemdziesiąt rozmów i cztery herbaty.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Osiedle ogląda mecz. Nikt nie otwiera.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "kawa_z_rywalem",
+  "nazwa": "Kawa z przeciwnikiem",
+  "opis": "Rozmowa bez kamer z kimś, kogo na co dzień cytujesz tylko w złości.",
+  "koszt": 1000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "negocjacje",
+  "odstep": 8,
+  "grupa": "program",
+  "chec": {
+   "zwykla": 0.28,
+   "kampania": 0.1
+  },
+  "wyniki": {
+   "szansa": 0.65,
+   "udany": {
+    "opis": "Zgadzacie się w jednej sprawie. To już coś.",
+    "skutki": [
+     {
+      "co": "polaryzacja",
+      "delta": -1
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.4
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.6
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Ktoś zrobił zdjęcie. Oba obozy żądają wyjaśnień.",
+    "skutki": [
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": -0.005
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "festyn",
+  "nazwa": "Festyn rodzinny",
+  "opis": "Dmuchany zamek, grochówka i lider bez krawata.",
+  "koszt": 75000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 6,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.45
+  },
+  "wyniki": {
+   "szansa": 0.75,
+   "udany": {
+    "opis": "Zamek stoi, grochówki brakło, zdjęcia są świetne.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "grupa",
+      "id": "rodziny",
+      "delta": 0.5
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.005
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Zamek uleciał przy silnym wietrze. Pusty, na szczęście.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "pociag",
+  "nazwa": "Tydzień w pociągach",
+  "opis": "Sześć linii, trzy opóźnienia i setki rozmów w przedziałach.",
+  "koszt": 14000,
+  "dni": 2,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "odpornosc",
+  "odstep": 10,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.28,
+   "kampania": 0.4
+  },
+  "wyniki": {
+   "szansa": 0.72,
+   "udany": {
+    "opis": "Pasażerowie mówią o wszystkim, najchętniej o rozkładzie.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1.4
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "uwaga",
+      "id": "transport",
+      "delta": 3
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Pociąg utknął w polu. Przemówienie też.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1.5
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "nocna_zmiana",
+  "nazwa": "Nocna zmiana",
+  "opis": "Piekarnia, sortownia albo zajezdnia, od dziesiątej do szóstej rano.",
+  "koszt": 2000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "odpornosc",
+  "odstep": 7,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.33,
+   "kampania": 0.45
+  },
+  "wyniki": {
+   "szansa": 0.72,
+   "udany": {
+    "opis": "Sto bochenków i jedna dobra rozmowa o płacach.",
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "pracownicy",
+      "delta": 0.8
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1.2
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Lider zasnął na worku mąki.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "remont_swietlicy",
+  "nazwa": "Remont świetlicy",
+  "opis": "Działacze malują, działaczki wiercą, wieś przynosi ciasto.",
+  "koszt": 35000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 7,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.2
+  },
+  "wyniki": {
+   "szansa": 0.8,
+   "udany": {
+    "opis": "Świetlica jest zielona i pełna.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": 0.7
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 1.5
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Farba schnie do dziś. Kolor też był zły.",
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": -6000
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "baza_ludzi",
+  "nazwa": "Porządek w kartotece",
+  "opis": "Telefony, adresy i kto naprawdę chce pomagać.",
+  "koszt": 22000,
+  "dni": 0,
+  "sztab": 2,
+  "cel": null,
+  "efekt": 0,
+  "cecha": null,
+  "odstep": 9,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.2
+  },
+  "wyniki": {
+   "szansa": 0.85,
+   "udany": {
+    "opis": "Odnaleziono trzystu chętnych, do których nikt nigdy nie zadzwonił.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 1.5
+     },
+     {
+      "co": "mobilizacja",
+      "kto": "gracz",
+      "sila": 0.004
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Połowa numerów należy do pizzerii.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "sciaga",
+  "nazwa": "Ściąga dla kandydatów",
+  "opis": "Jedna kartka: dziesięć pytań i dziesięć krótkich odpowiedzi.",
+  "koszt": 9000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 8,
+  "grupa": "program",
+  "chec": {
+   "zwykla": 0.33,
+   "kampania": 0.45
+  },
+  "wyniki": {
+   "szansa": 0.8,
+   "udany": {
+    "opis": "Wszyscy mówią to samo. Pierwszy raz.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Ściąga wyciekła. Dziennikarze pytają o jedenaste.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -0.6
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "program_dla_wsi",
+  "nazwa": "Zebrania wiejskie",
+  "opis": "Dziesięć remiz w dziesięć wieczorów i jeden temat: czego brakuje.",
+  "koszt": 28000,
+  "dni": 2,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "negocjacje",
+  "odstep": 9,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.33,
+   "kampania": 0.4
+  },
+  "wyniki": {
+   "szansa": 0.74,
+   "udany": {
+    "opis": "Najczęściej brakuje autobusu. Lista jest gotowa.",
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "rolnicy",
+      "delta": 0.8
+     },
+     {
+      "co": "grupa",
+      "id": "male_miasta",
+      "delta": 0.6
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.6
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.6
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "W czterech remizach trwają wesela.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "dni",
+      "delta": -1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "spacer_badawczy",
+  "nazwa": "Spacer z mieszkańcami",
+  "opis": "Dziury w chodniku, ciemne przejścia i pan, który wie wszystko.",
+  "koszt": 2000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "negocjacje",
+  "odstep": 3,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.35
+  },
+  "wyniki": {
+   "szansa": 0.78,
+   "udany": {
+    "opis": "Lista trzydziestu usterek. Dwanaście naprawiono do piątku.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.5
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Pan, który wie wszystko, mówi cztery godziny.",
+    "skutki": [
+     {
+      "co": "dni",
+      "delta": -1
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "wlasna_gazeta",
+  "nazwa": "Gazeta sąsiedzka",
+  "opis": "Cztery strony: rozkład jazdy, przepis na ciasto i odrobina polityki.",
+  "koszt": 65000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "medialnosc",
+  "odstep": 9,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.33,
+   "kampania": 0.4
+  },
+  "wyniki": {
+   "szansa": 0.76,
+   "udany": {
+    "opis": "Przepis robi furorę. Polityka też się przeczytała.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "grupa",
+      "id": "seniorzy",
+      "delta": 0.6
+     },
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Błąd w rozkładzie jazdy. Pół miasta spóźnione.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": -1
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "klub_dyskusyjny",
+  "nazwa": "Wieczór niewygodnych pytań",
+  "opis": "Zapraszacie ludzi, którzy na Was nie głosują. I oni przychodzą.",
+  "koszt": 7000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "odpornosc",
+  "odstep": 5,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.4
+  },
+  "wyniki": {
+   "szansa": 0.64,
+   "udany": {
+    "opis": "Trzy godziny. Siedem osób bierze deklaracje.",
+    "skutki": [
+     {
+      "co": "niezdecydowani",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.2
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.8
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Pytania były naprawdę niewygodne.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.8
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "liga_podworkowa",
+  "nazwa": "Liga podwórkowa",
+  "opis": "Osiem drużyn, dwa boiska i puchar z pokrywki.",
+  "koszt": 26000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 12,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.33,
+   "kampania": 0.2
+  },
+  "wyniki": {
+   "szansa": 0.82,
+   "udany": {
+    "opis": "Puchar z pokrywki idzie do Mławy.",
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.7
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.6
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Finał przerwał deszcz i mama bramkarza.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "konsultacje_z_nauczycielami",
+  "nazwa": "Pokój nauczycielski",
+  "opis": "Duża przerwa, twarde krzesło i lista spraw od wuefistki.",
+  "koszt": 1000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 7,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.33,
+   "kampania": 0.3
+  },
+  "wyniki": {
+   "szansa": 0.72,
+   "udany": {
+    "opis": "Lista ma dwa punkty wspólne dla wszystkich. Oba są rozsądne.",
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "budzetowka",
+      "delta": 0.8
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.6
+     },
+     {
+      "co": "uwaga",
+      "id": "edukacja",
+      "delta": 2
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Dzwonek przerwał najważniejsze zdanie.",
+    "skutki": [
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -0.5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "seria_filmow",
+  "nazwa": "Program w minutę",
+  "opis": "Dziesięć filmów po sześćdziesiąt sekund, każdy o jednej sprawie.",
+  "koszt": 48000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "medialnosc",
+  "odstep": 6,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.44,
+   "kampania": 0.6
+  },
+  "wyniki": {
+   "szansa": 0.7,
+   "udany": {
+    "opis": "Trzeci film ogląda milion osób. Był o śmieciach.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 2.5
+     },
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.4
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Algorytm wolał kota sąsiadów.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 0.6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "fundusz_prawny",
+  "nazwa": "Bezpłatne porady prawne",
+  "opis": "Raz w miesiącu, w każdym biurze, dla każdego.",
+  "koszt": 32000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 10,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.2
+  },
+  "wyniki": {
+   "szansa": 0.84,
+   "udany": {
+    "opis": "Czterysta spraw. Połowa dotyczy czynszów.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.2
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.5
+     },
+     {
+      "co": "grupa",
+      "id": "najemcy",
+      "delta": 0.7
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Prawnik przyszedł, kolejka nie.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.2
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dzien_otwarty",
+  "nazwa": "Dzień otwarty centrali",
+  "opis": "Można usiąść w fotelu lidera i zajrzeć do kuchni.",
+  "koszt": 18000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 14,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.28,
+   "kampania": 0.3
+  },
+  "wyniki": {
+   "szansa": 0.78,
+   "udany": {
+    "opis": "Dzieci uchwalają darmowe lody. Jednogłośnie.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "antysystem",
+      "delta": -0.3
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Ktoś zajrzał do niewłaściwej szafy.",
+    "skutki": [
+     {
+      "co": "uchybienia",
+      "kto": "gracz",
+      "delta": 2
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "gabinet_cieni",
+  "nazwa": "Posiedzenie gabinetu cieni",
+  "opis": "Własny rząd, własny stół i własna lista spraw na poniedziałek.",
+  "koszt": 15000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 6,
+  "grupa": "program",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.35
+  },
+  "wyniki": {
+   "szansa": 0.7,
+   "udany": {
+    "opis": "Dziennikarze porównują oba gabinety. Punkt po punkcie.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.2
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": 3
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": 1
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Dwoje ministrów cieni rzuciło sobie cień.",
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "delta": -2
+     },
+     {
+      "co": "rozped",
+      "kto": "gracz",
+      "delta": -1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "oboz_mlodych",
+  "nazwa": "Letni obóz młodzieżówki",
+  "opis": "Namioty, warsztaty i jedna gitara za dużo.",
+  "koszt": 95000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 26,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.22,
+   "kampania": 0.15
+  },
+  "wyniki": {
+   "szansa": 0.8,
+   "udany": {
+    "opis": "Wraca dwustu działaczy i dziesięć nowych par.",
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "mlodzi",
+      "delta": 6
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.8
+     },
+     {
+      "co": "czlonkowie",
+      "kto": "gracz",
+      "procent": 1.5
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Deszcz, komary i gitara.",
+    "skutki": [
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "mlodzi",
+      "delta": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "porzadki_w_wydatkach",
+  "nazwa": "Przegląd wydatków",
+  "opis": "Skarbnik czyta wszystkie umowy. Na głos.",
+  "koszt": 3000,
+  "dni": 0,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "kompetencje",
+  "odstep": 14,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.1
+  },
+  "wyniki": {
+   "szansa": 0.86,
+   "udany": {
+    "opis": "Partia płaciła za trzy telefony, których nikt nie ma.",
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 85000
+     },
+     {
+      "co": "uchybienia",
+      "kto": "gracz",
+      "delta": -3
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Oszczędności zjadła kolacja po przeglądzie.",
+    "skutki": [
+     {
+      "co": "kasa",
+      "kto": "gracz",
+      "zl": 8000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "wizyta_w_koszarach",
+  "nazwa": "Dzień w koszarach",
+  "opis": "Pobudka o szóstej, grochówka i pytania o buty.",
+  "koszt": 3000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "odpornosc",
+  "odstep": 10,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.28,
+   "kampania": 0.3
+  },
+  "wyniki": {
+   "szansa": 0.74,
+   "udany": {
+    "opis": "Buty są za małe. Teraz wie o tym cały kraj.",
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "mundurowi",
+      "delta": 0.9
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.6
+     },
+     {
+      "co": "uwaga",
+      "id": "obronnosc",
+      "delta": 3
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Lider maszeruje w przeciwną stronę.",
+    "skutki": [
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1.5
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "kolacja_wigilijna",
+  "nazwa": "Stół dla samotnych",
+  "opis": "Sto miejsc, barszcz i nikt nie siedzi sam. Najlepiej w grudniu, ale głód nie zna kalendarza.",
+  "koszt": 30000,
+  "dni": 1,
+  "sztab": 1,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 26,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.28,
+   "kampania": 0.15
+  },
+  "wyniki": {
+   "szansa": 0.88,
+   "udany": {
+    "opis": "Najdłużej zostają ci, którzy przyszli „tylko na chwilę”.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 1.4
+     },
+     {
+      "co": "grupa",
+      "id": "seniorzy",
+      "delta": 0.7
+     },
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.4
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Barszcz był za słony. Nikt nie narzekał.",
+    "skutki": [
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "debata_uczniow",
+  "nazwa": "Debata w liceum",
+  "opis": "Uczniowie pytają, lider odpowiada, dyrektorka pilnuje czasu.",
+  "koszt": 1000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "charyzma",
+  "odstep": 6,
+  "grupa": "kampania",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.35
+  },
+  "wyniki": {
+   "szansa": 0.68,
+   "udany": {
+    "opis": "Najlepsze pytanie zadała dziewczyna z ostatniej ławki.",
+    "skutki": [
+     {
+      "co": "grupa",
+      "id": "mlodzi",
+      "delta": 0.9
+     },
+     {
+      "co": "znajomosc",
+      "kto": "gracz",
+      "delta": 1
+     },
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": 0.6
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "„A pan w to wierzy?” I cisza.",
+    "skutki": [
+     {
+      "co": "lider",
+      "kto": "gracz",
+      "delta": -0.9
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "most_do_samorzadu",
+  "nazwa": "Narada z wójtami",
+  "opis": "Dwudziestu wójtów, jeden projektor i zero złudzeń.",
+  "koszt": 12000,
+  "dni": 1,
+  "sztab": 0,
+  "cel": null,
+  "efekt": 0,
+  "cecha": "negocjacje",
+  "odstep": 9,
+  "grupa": "organizacja",
+  "chec": {
+   "zwykla": 0.39,
+   "kampania": 0.25
+  },
+  "wyniki": {
+   "szansa": 0.76,
+   "udany": {
+    "opis": "Trzech wójtów prosi o numer telefonu.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 1.2
+     },
+     {
+      "co": "frakcje",
+      "kto": "gracz",
+      "id": "samorzadowcy",
+      "delta": 4
+     },
+     {
+      "co": "wiarygodnosc",
+      "kto": "gracz",
+      "delta": 0.5
+     }
+    ]
+   },
+   "nieudany": {
+    "opis": "Wójtowie rozmawiają głównie ze sobą.",
+    "skutki": [
+     {
+      "co": "struktury",
+      "kto": "gracz",
+      "delta": 0.3
+     }
+    ]
+   }
+  }
  }
 ]
