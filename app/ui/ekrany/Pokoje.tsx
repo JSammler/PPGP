@@ -1,8 +1,8 @@
 /** Co da się załatwić w poszczególnych miejscach budynku. Wszystko korzysta z tych samych poleceń co zwykłe ekrany, więc nic nie jest dostępne wyłącznie na piechotę. */
-import type { WidokParlamentu } from '../../../engine/src/index.ts';
+import type { Widok, WidokParlamentu } from '../../../engine/src/index.ts';
 import { useState } from 'react';
 import { Czlowiek, Info, Karta, Kropka, Pasek, uzyjDanych, uzyjGry, uzyjPartii, type Ekran } from '../czesci.tsx';
-import { ETAP, GLOS, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
+import { ETAP, GLOS, ile, koszt, MANDATY, tempo, TYGODNIE } from '../format.ts';
 import { KartaAkcji } from './Dzialania.tsx';
 import { Kuluary } from './Parlament.tsx';
 import { Resort } from './Rzad.tsx';
@@ -66,6 +66,42 @@ export function Konferencja() {
 }
 export function Relacja() {
   return <><p>„Za chwilę wchodzimy na żywo. Trzydzieści sekund, jedno pytanie, proszę nie patrzeć w dół”.</p><Karty id={['wywiad', 'sniadanie_prasowe']} /></>;
+}
+/** Terminarz sal konferencyjnych na tę turę. Wynika z porządku obrad, a poza posiedzeniami z kalendarza marszałków. */
+export const wystepuje = (v: Widok, izba: 0 | 1): boolean => !!v.panstwo.marszalkowie[izba]!.osoba && (v.posiedzenie.some((x) => x.izba === izba && !x.komisja) || tempo(`konferencja/${izba}/${v.tydzien}`) < (izba ? 0.6 : 0.5));
+/** Konferencja marszałka: odpowiedzi biorą się z prawdziwego porządku obrad i prognoz. */
+export function KonferencjaMarszalka({ p, izba, otworz }: Parl & { izba: 0 | 1 }) {
+  const { v } = uzyjGry();
+  const partia = uzyjPartii();
+  const [pytanie, zadaj] = useState<string | null>(null);
+  const m = v.panstwo.marszalkowie[izba]!;
+  const nazwa = izba ? 'Senat' : 'Sejm';
+  if (!wystepuje(v, izba)) return <><p>Mównica jest pusta. {izba ? 'Marszałek Senatu' : 'Marszałek Sejmu'} nie ma dziś konferencji.</p><p className="drobne">Konferencje są zawsze, gdy {nazwa} głosuje, a czasem także między posiedzeniami.{wystepuje(v, izba ? 0 : 1) ? ` Dziś mikrofony stoją ${izba ? 'w Sali Kolumnowej' : 'w holu Senatu'}.` : ''}</p></>;
+  const dzis = v.posiedzenie.filter((x) => x.izba === izba && !x.komisja);
+  const moje = p.druki.filter((d) => d.trwa && d.izba === izba).sort((a, b) => a.tygodni - b.tygodni);
+  const napiety = [...moje].filter((d) => d.prognoza).sort((a, b) => Math.abs(a.prognoza!.za - a.prognoza!.potrzeba) - Math.abs(b.prognoza!.za - b.prognoza!.potrzeba))[0];
+  const waha = [...new Set(moje.flatMap((d) => d.stanowiska.filter((s) => s.niepewny && !s.umowa && s.partia !== v.gracz).map((s) => s.partia)))].flatMap((id) => partia(id)?.skrot ?? []);
+  const kolejny = moje.find((d) => d.tygodni > 0);
+  const pytania: [string, string][] = [
+    ['Nad czym dziś głosujecie?', dzis.length ? `„${dzis.length === 1 ? 'Jeden punkt' : `Punktów jest ${dzis.length}`}: ${dzis.slice(0, 4).map((x) => x.tytul).join('; ')}${dzis.length > 4 ? ' i kolejne' : ''}. Proszę o punktualność, także siebie”.` : `„Dziś ${nazwa} nie głosuje. To nie znaczy, że odpoczywa”.`],
+    ['Które głosowanie jest najbardziej niepewne?', napiety && Math.abs(napiety.prognoza!.za - napiety.prognoza!.potrzeba) > 0.08 * napiety.prognoza!.potrzeba ? `„Szczerze? Żadne. Najmniejszy zapas ma projekt «${napiety.nazwa}», a i tam nikt nie wstrzymuje oddechu”. Według obliczeń ${napiety.prognoza!.za} osób jest za, a potrzeba ${napiety.prognoza!.potrzeba}.` : napiety ? `„Nie obstawiam, ale przy projekcie «${napiety.nazwa}» liczymy głosy dwa razy”. Według obliczeń ${napiety.prognoza!.za} osób jest za, a potrzeba ${napiety.prognoza!.potrzeba}.` : '„Na razie żadne. Proszę zapytać za trzy tygodnie”.'],
+    ['Kto jeszcze się waha?', waha.length ? `„Nazwisk nie podam, kluby mogę”: ${waha.join(', ')}.` : '„Wszyscy mówią, że są zdecydowani. Zobaczymy przy przyciskach”.'],
+    ['Co będzie następne?', kolejny ? `„Projekt «${kolejny.nazwa}», za ${ile(kolejny.tygodni, TYGODNIE)}”. Etap: ${ETAP[kolejny.etap]}.` : '„Kalendarz jest pusty, ale znam ten budynek. Do wieczora coś przyjdzie”.'],
+  ];
+  return <><p>{m.osoba && <Czlowiek {...m.osoba} />} odpowiada na pytania. Możesz stanąć z tyłu i też o coś zapytać.</p>
+    <div className="filtry" role="group" aria-label="Zadaj pytanie">{pytania.map(([q]) => <button key={q} type="button" aria-pressed={pytanie === q} onClick={() => zadaj(q)}>{q}</button>)}</div>
+    {pytanie && <p aria-live="polite">{pytania.find(([q]) => q === pytanie)?.[1]}</p>}
+    <h3>Po konferencji mikrofony jeszcze stoją</h3><Karty id={['temat']} />
+    <p className="przyciski lewo"><button type="button" onClick={() => otworz('parlament', 'obrady')}>Projekty w {izba ? 'Senacie' : 'Sejmie'} i komisjach</button></p></>;
+}
+export function Biblioteka({ p, otworz }: Parl) {
+  const { v } = uzyjGry();
+  const partia = uzyjPartii();
+  const gotowe = p.druki.filter((d) => d.etap === 'obowiazuje').sort((a, b) => b.id - a.id);
+  const nasze = gotowe.filter((d) => d.kto === v.gracz).length;
+  return <><p>Zielone lampy, skrzypiący parkiet i wszystko, co kiedyś uchwalono.</p>
+    <h3>Ostatnio weszły w życie</h3>{gotowe.length ? <><ul className="programy">{gotowe.slice(0, 8).map((d) => <li key={d.id}><b><Kropka kolor={partia(d.kto)?.kolor ?? '#888'} />{d.nazwa}</b><small>druk {d.id}</small></li>)}</ul><p className="drobne">{nasze ? `Wasze ustawy na tej półce: ${nasze}.` : 'Waszej ustawy na tej półce jeszcze nie ma.'}</p></> : <p className="drobne">W tej grze żadna nowa ustawa jeszcze nie obowiązuje.</p>}
+    <p className="przyciski lewo"><button type="button" onClick={() => otworz('kronika')}>Kronika</button><button type="button" onClick={() => otworz('raporty')}>Raporty i dokumenty</button><button type="button" onClick={() => otworz('parlament', 'nowy')}>Napisz projekt ustawy</button></p></>;
 }
 /** Plotki są prawdziwe: to ślady planów rywali i kluby, które się wahają. */
 export function Bufet({ p, otworz }: Parl) {

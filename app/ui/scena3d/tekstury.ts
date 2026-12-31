@@ -253,3 +253,46 @@ export const tablicaMarmur = (): CanvasTexture => tekstura(256, 384, (c, w, h) =
   const r = los(41); c.fillStyle = '#a08a4c';
   for (let i = 0; i < 13; i++) { const d = (0.35 + r() * 0.4) * w; const g = i === 4 || i === 5 ? 13 : 6; c.fillRect((w - d) / 2, 60 + i * 22, d, g); }
 });
+/** Marmurowa posadzka w holu Senatu: jasna krata, a w niej na przemian szare i białe płyty z czarnym paskiem. */
+export const marmurSenatu = (): CanvasTexture => tekstura(512, 512, (c, w, h) => {
+  const r = los(67);
+  const zyly = (x: number, y: number, s: number, t: number, n: number, k: string): void => { c.save(); c.beginPath(); c.rect(x, y, s, t); c.clip(); for (let i = 0; i < n; i++) { c.strokeStyle = r() > 0.5 ? k : 'rgba(255,255,255,.28)'; c.lineWidth = 0.8 + r() * 3; const q = y + r() * t; c.beginPath(); c.moveTo(x, q); c.bezierCurveTo(x + s * 0.3, q - 22 * r(), x + s * 0.7, q + 26 * r(), x + s, q - 12 + 24 * r()); c.stroke(); } c.restore(); };
+  c.fillStyle = '#eceae4'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2; i++) for (let k = 0; k < 2; k++) {
+    const [x, y] = [(i * w) / 2 + 22, (k * h) / 2 + 22];
+    const szara = (i + k) % 2 === 0;
+    c.fillStyle = szara ? '#8d929a' : '#dedcd5'; c.fillRect(x, y, w / 2 - 44, h / 2 - 62); zyly(x, y, w / 2 - 44, h / 2 - 62, szara ? 34 : 12, szara ? 'rgba(55,60,70,.3)' : 'rgba(120,120,125,.18)');
+    c.fillStyle = '#4a4d52'; c.fillRect(x, y + h / 2 - 54, w / 2 - 44, 9);
+  }
+  c.strokeStyle = 'rgba(90,90,90,.28)'; c.lineWidth = 1.5; for (const q of [11, w / 2 - 11, w / 2 + 11, w - 11]) { c.beginPath(); c.moveTo(q, 0); c.lineTo(q, h); c.moveTo(0, q); c.lineTo(w, q); c.stroke(); }
+}, [2.4, 1.7]);
+/** Biała posadzka z szarymi obwódkami i cienkim czarnym wzorem, jak przed Salą Kolumnową. */
+export const marmurRamki = (): CanvasTexture => tekstura(512, 256, (c, w, h) => {
+  const r = los(71);
+  c.fillStyle = '#e9e7e1'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 26; i++) { c.strokeStyle = 'rgba(135,135,140,.16)'; c.lineWidth = 0.8 + r() * 2.4; const y = r() * h; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(w * 0.3, y - 30 * r(), w * 0.7, y + 30 * r(), w, y); c.stroke(); }
+  c.fillStyle = '#a3a5a6'; c.fillRect(0, 0, w, 26);
+  c.strokeStyle = '#a3a5a6'; c.lineWidth = 16; c.strokeRect(60, 74, w - 120, h - 118); c.strokeStyle = '#3f4144'; c.lineWidth = 3; c.strokeRect(28, 46, w - 56, h - 64); c.strokeRect(92, 106, w - 184, h - 182);
+}, [2.6, 1.3]);
+/** Skrzydło z mosiądzu i ażurowego szkła. */
+export const azur = (): CanvasTexture => tekstura(256, 512, (c, w, h) => {
+  c.fillStyle = '#1d1a14'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#a8894a'; for (const x of [10, 26, w - 34, w - 18]) c.fillRect(x, 0, 6, h); for (const y of [8, 22, h - 30, h - 16]) c.fillRect(0, y, w, 6);
+  for (let i = 0; i < 3; i++) for (let k = 0; k < 6; k++) {
+    const [x, y, s, t] = [44 + i * 57, 44 + k * 72, 52, 66];
+    const g = c.createLinearGradient(x, y, x + s, y + t); g.addColorStop(0, '#cfd3d2'); g.addColorStop(1, '#8f9592'); c.fillStyle = g; c.fillRect(x, y, s, t);
+    c.strokeStyle = 'rgba(38,36,30,.8)'; c.lineWidth = 2.2;
+    for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) { c.beginPath(); c.arc(x + a * s, y + b * t, 24, 0, 7); c.save(); c.clip(); c.stroke(); c.restore(); c.beginPath(); c.ellipse(x + s / 2, y + t / 2, 8 + a * 9, 18 + b * 9, (a - b) * 0.8, 0, 7); c.stroke(); }
+    c.beginPath(); c.arc(x + s / 2, y + t / 2, 5, 0, 7); c.stroke();
+  }
+});
+/** Ciemny orzeł z brązu, bez tarczy, prosto na białej ścianie. */
+export const orzelZBrazu = (): CanvasTexture => tekstura(512, 600, (c, w, h) => {
+  c.clearRect(0, 0, w, h); orzel(c, 36, 34, 4.4);
+  c.globalCompositeOperation = 'source-atop'; const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, 'rgba(92,96,92,.94)'); g.addColorStop(1, 'rgba(38,42,40,.94)'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over';
+});
+/** Metalowe litery na ścianie. */
+export const litery = (wiersze: readonly string[], kolor = '#4b4e50'): CanvasTexture => tekstura(1024, 128 * wiersze.length, (c, w, h) => {
+  c.clearRect(0, 0, w, h); c.fillStyle = kolor; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 84px Georgia, "Times New Roman", serif';
+  wiersze.forEach((x, i) => c.fillText(x, w / 2, (i + 0.5) * 128, w - 24));
+});

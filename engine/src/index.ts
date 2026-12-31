@@ -43,6 +43,7 @@ export * from './gra/widokWyborow.ts';
 export * from './gra/zarzad.ts';
 export * from './gra/interakcje.ts';
 export * from './gra/stolowka.ts';
+export * from './gra/audiencja.ts';
 export * from './gra/debaty.ts';
 export * from './gra/samorzad.ts';
 export * from './gra/fundusze.ts';

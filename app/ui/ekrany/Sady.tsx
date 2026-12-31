@@ -1,3 +1,4 @@
+import { Audiencja } from './Audiencja.tsx';
 import { useState } from 'react';
 import type { WidokSadow } from '../../../engine/src/index.ts';
 import { Info, Karta, Kropka, Liczba, Pasek, Stan, uzyjDanych, uzyjGry, uzyjPartii, Zakladki } from '../czesci.tsx';
@@ -61,6 +62,7 @@ function Trybunal({ d }: { d: WidokSadow }) {
       <Karta tytul="Wyroki">{d.wyroki.length ? <ul className="programy">{d.wyroki.slice(0, 12).map((x) => { const [z, t, k] = WYNIK[x.wynik]; return <li key={x.id}><button type="button" className="lacze" onClick={() => ustaw(x.id)}>{x.nazwa}</button><small><span className={k}>{z} {t}</span> · {dataKrotka(x.data)} {x.data.slice(0, 4)}{x.ogloszony ? '' : ' · rząd nie ogłosił wyroku'}</small></li>; })}</ul> : <p>Pierwsze wyroki pojawią się, gdy prezydent lub posłowie skierują tu ustawę.</p>}</Karta>
     </div>
     <div className="dwie">
+      <Karta tytul="Audiencja u prezydenta"><Audiencja /></Karta>
       <Karta tytul="Zanim prezydent podpisze" dodatek={<Info>Prezydent sam decyduje: podpis, weto albo pytanie do Trybunału. Prośba kosztuje dzień lidera i pomaga tym bardziej, im lepsze są Wasze relacje z jego obozem. Budżetu zawetować nie może.</Info>}>{d.pytania.length ? <ul className="programy">{d.pytania.map((x) => <li key={x.druk}><b>{x.nazwa}</b><small>{ETAP[x.etap]} · wątpliwości prawników: {x.watpliwosci}</small>{x.poproszono ? <small>Prośba złożona.</small> : <button type="button" disabled={zajete || v.moja.dni < 1} onClick={() => void rob('prosbaTK', { druk: x.druk })}>Poproś o pytanie do Trybunału</button>}</li>)}</ul> : <p>Żadna ustawa nie jest tak blisko podpisu.</p>}</Karta>
       <Karta tytul="Zaskarż ustawę" dodatek={<Info>Wniosek podpisuje 50 posłów albo 30 senatorów. Liczymy Wasz klub i kluby, którym ustawa wyraźnie się nie podoba.</Info>}>{d.skargi.length ? <ul className="programy">{d.skargi.slice(0, 10).map((x) => <li key={x.program}><b>{x.nazwa}</b><small>wątpliwości prawników: {x.watpliwosci} · podpisy: {x.pierwsza} posłów, {x.druga} senatorów</small>{x.przeszkoda ? <small className="powod">{x.przeszkoda}</small> : <button type="button" disabled={zajete} onClick={() => void rob('skargaTK', { program: x.program })}>Złóż wniosek</button>}</li>)}</ul> : <p>Rząd nie wprowadził jeszcze żadnego programu.</p>}</Karta>
     </div></>;

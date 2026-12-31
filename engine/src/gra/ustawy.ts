@@ -508,7 +508,7 @@ function decyzjaGlowy(w: Swiat, s: StanGry, d: Druk): void {
   const decyzja = (co: 'podpis' | 'weto' | 'trybunal'): void => { d.decyzja = { data: s.data, co, kto: s.glowa.id, nazwa: nazwaOsoby(s.glowa) }; };
   if (d.rodzaj === 'konstytucja') { decyzja('podpis'); wejdzWZycie(w, s, d); return; }
   const los = strumien(s.ziarno, `decyzja-glowy/${d.id}`);
-  const x = ocenaDruku(w, s, { ...d, umowy: {} }, s.glowa.partia).wynik + 0.35 + 0.45 * normalna(los);
+  const x = ocenaDruku(w, s, { ...d, umowy: {} }, s.glowa.partia).wynik + 0.35 + (d.audiencja?.sila ?? 0) + 0.45 * normalna(los);
   // Ustawy budżetowej nie można zawetować: zostaje podpis albo pytanie do trybunału
   if (d.rodzaj === 'budzet') {
     if (x > -1.6 || los.ulamek() > 0.3) { decyzja('podpis'); krokDruku(s, d, 'podpis', `${duza(glowa)} podpisuje ustawę budżetową`, true); wejdzWZycie(w, s, d); return; }

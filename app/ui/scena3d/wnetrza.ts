@@ -89,8 +89,8 @@ function tablicaSali() {
   } };
 }
 /** Flaga na drzewcu ze złotą głowicą. */
-export function flagi(b: Budowa, l: readonly (readonly [number, number, number, boolean])[], wys = 2.7): void {
-  const [pl, ue, drzewce, zloto] = [obraz(flaga(false)), obraz(flaga(true)), mat({ color: 0x5b3a20 }, true), mat({ color: 0xd9a93a, emissive: 0x3a2a05 })];
+export function flagi(b: Budowa, l: readonly (readonly [number, number, number, boolean])[], wys = 2.7, mosiezne = false): void {
+  const [pl, ue, drzewce, zloto] = [obraz(flaga(false)), obraz(flaga(true)), mat({ color: mosiezne ? 0xb08d45 : 0x5b3a20 }, true), mat({ color: 0xd9a93a, emissive: 0x3a2a05 })];
   for (const [x, y, z, unia] of l) {
     b.walec(drzewce, x, y, z, 0.022, wys, 0.018, 8).walec(zloto, x, y, z, 0.17, 0.06, 0.13).dodaj(zloto, new ConeGeometry(0.045, 0.16, 8).translate(x, y + wys + 0.07, z));
     // Tkanina zwisa w fałdach: walec o falistym obwodzie, węższy u dołu
@@ -108,15 +108,28 @@ export function swiatlo(g: Group, slonce: readonly [number, number, number], zas
   Object.assign(d.shadow.camera, { left: -zasieg, right: zasieg, top: zasieg, bottom: -zasieg, near: 1, far: 60 });
   g.add(d, d.target);
 }
+/** Ta sama bryła powielona w wielu miejscach. */
+function powiel(g: Group, bryla: BufferGeometry, m: Material, l: readonly Miejsce[]): void {
+  const s = new InstancedMesh(bryla, m, Math.max(1, l.length));
+  s.castShadow = s.receiveShadow = true; s.frustumCulled = false;
+  const [x, q, os, w] = [new Matrix4(), new Quaternion(), new Vector3(0, 1, 0), new Vector3(1, 1, 1)];
+  l.forEach((f, i) => s.setMatrixAt(i, x.compose(new Vector3(f.x, f.y, f.z), q.setFromAxisAngle(os, f.kat), w)));
+  g.add(s);
+}
+/** Czarne krzesła ze skrzyżowanym oparciem, jak w stołówce. */
+export function krzesla(g: Group, l: readonly Miejsce[]): void {
+  const pret = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, r = 0.016): BufferGeometry => { const [a, b] = [new Vector3(x0, y0, z0), new Vector3(x1, y1, z1)]; const d = b.clone().sub(a); return new CylinderGeometry(r, r, d.length(), 5).applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), d.normalize())).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); };
+  powiel(g, mergeGeometries([
+    new CylinderGeometry(0.21, 0.2, 0.035, 14).translate(0, 0.45, 0), new CylinderGeometry(0.24, 0.24, 0.085, 10, 1, true, PI - 0.95, 1.9).scale(1, 1, 0.42).translate(0, 0.88, -0.11),
+    pret(-0.17, 0, 0.17, -0.15, 0.45, 0.14), pret(0.17, 0, 0.17, 0.15, 0.45, 0.14), pret(-0.19, 0, -0.22, -0.18, 0.9, -0.2, 0.019), pret(0.19, 0, -0.22, 0.18, 0.9, -0.2, 0.019),
+    pret(-0.18, 0.47, -0.19, 0.17, 0.86, -0.21, 0.013), pret(0.18, 0.47, -0.19, -0.17, 0.86, -0.21, 0.013), pret(-0.17, 0.2, 0.16, 0.17, 0.2, 0.16, 0.01), pret(-0.18, 0.2, -0.2, 0.18, 0.2, -0.2, 0.01),
+  ].map((x) => (x.index ? x.toNonIndexed() : x))), polysk({ color: 0x1d1c1f, specular: 0x555555 }), l);
+}
 /** Fotele: jedna siatka powielona na wszystkie miejsca. */
 export function fotele(g: Group, l: readonly Miejsce[], kolor: number, nogi: number, porecze: boolean): void {
   const czesci: [BufferGeometry[], number][] = [[[new BoxGeometry(0.46, 0.09, 0.46).translate(0, 0.42, 0), new BoxGeometry(0.46, 0.6, 0.08).rotateX(-0.12).translate(0, 0.76, -0.25)], kolor], [[new CylinderGeometry(0.03, 0.03, 0.4, 6).translate(0, 0.2, 0), new BoxGeometry(0.4, 0.03, 0.4).translate(0, 0.02, 0), ...(porecze ? [-1, 1].map((s) => new BoxGeometry(0.05, 0.04, 0.38).translate(s * 0.27, 0.64, 0)) : [])], nogi]];
   for (const [czesc, k] of czesci) {
-    const m = new InstancedMesh(mergeGeometries(czesc), mat({ color: k }, true), Math.max(1, l.length));
-    m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
-    const [x, q, os, s] = [new Matrix4(), new Quaternion(), new Vector3(0, 1, 0), new Vector3(1, 1, 1)];
-    l.forEach((f, i) => m.setMatrixAt(i, x.compose(new Vector3(f.x, f.y, f.z), q.setFromAxisAngle(os, f.kat), s)));
-    g.add(m);
+    powiel(g, mergeGeometries(czesc), mat({ color: k }, true), l);
   }
 }
 

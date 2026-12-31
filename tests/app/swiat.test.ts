@@ -5,11 +5,14 @@ import { prostokat, przesun, teren, type Punkt, type Teren } from '../../app/ui/
 // Tekstury rysują się na płótnie, którego tu nie ma: wystarczy atrapa, która przyjmie każde polecenie
 const pedzel: unknown = new Proxy(() => undefined, { get: (_, k) => (k === Symbol.toPrimitive ? () => 1 : k === 'width' ? 10 : pedzel), apply: () => pedzel, set: () => true });
 let B: typeof import('../../app/ui/scena3d/budynki.ts');
+let M: typeof import('../../app/ui/scena3d/miejsca.ts');
+const TV = [{ skrot: 'TV', kolor: '#112233' }];
 let W: typeof import('../../app/ui/scena3d/wnetrza.ts');
 beforeAll(async () => {
   vi.stubGlobal('document', { createElement: () => ({ width: 1, height: 1, getContext: () => pedzel }), documentElement: { dataset: {} } });
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   B = await import('../../app/ui/scena3d/budynki.ts');
+  M = await import('../../app/ui/scena3d/miejsca.ts');
   W = await import('../../app/ui/scena3d/wnetrza.ts');
 });
 
@@ -54,12 +57,14 @@ describe('chodzenie', () => {
   it('ściana zasłania ludzi za sobą, ale nie obok', () => { expect(t.zaslania(0, 0, 0, 4)).toBe(true); expect(t.zaslania(0, 0, 0, 1.5)).toBe(false); expect(t.zaslania(5, 0, 5, 4)).toBe(false); });
 });
 describe('budynki', () => {
-  it.each([0, 1, 5, 9, 14])('w gmachu z %i klubami da się wejść wszędzie', (n) => sprawdz(B.gmach({ kluby: Array.from({ length: n }, (_, i) => klub(i)), moje: klub(99), mojeBiuro: 'Twoje biuro', marszalkowie: ['A', 'B'], redakcje: [{ skrot: 'TV', kolor: '#112233' }] })));
-  it('plac, stołówka, Sala Kolumnowa i kancelaria', () => { sprawdz(B.plac()); sprawdz(B.stolowka()); sprawdz(B.salaKolumnowa()); sprawdz(B.kancelaria()); });
+  it.each([0, 1, 5, 9, 14])('w gmachu z %i klubami da się wejść wszędzie', (n) => sprawdz(B.gmach({ kluby: Array.from({ length: n }, (_, i) => klub(i)), moje: klub(99), mojeBiuro: 'Twoje biuro', marszalek: 'A', redakcje: TV })));
+  it('plac i kancelaria', () => { sprawdz(B.plac()); sprawdz(B.kancelaria()); });
+  it.each([true, false])('Sala Kolumnowa i hol Senatu (konferencja: %s)', (trwa) => { for (const s of [M.salaKolumnowa(TV, trwa), M.holSenatu(TV, trwa)]) { sprawdz(s); expect(s.miejsca['mowca']).toHaveLength(trwa ? 1 : 0); } });
+  it('stołówka, Pałac Prezydencki i centrala partii', () => { sprawdz(M.stolowka()); sprawdz(M.palacPrezydencki('PREZYDENT')); sprawdz(M.centrala(klub(1), '#fff', TV)); });
   it('hol leży niżej niż piętro, a schody łączą je bez skoków', () => {
-    const { teren: t, cele } = B.gmach({ kluby: [klub(1)], moje: klub(99), mojeBiuro: 'x', marszalkowie: ['A', 'B'], redakcje: [{ skrot: 'TV', kolor: '#112233' }] });
+    const { teren: t, cele } = B.gmach({ kluby: [klub(1)], moje: klub(99), mojeBiuro: 'x', marszalek: 'A', redakcje: TV });
     expect(t.y(2, 13)).toBeCloseTo(-3.3); expect(t.y(-7, 1.5)).toBe(0); expect(t.y(13, 3)).toBe(0);
-    for (const c of cele.filter((x) => ['stolowka', 'kolumnowa', 'wyjscie'].includes(x.id))) expect(t.y(c.stan.x, c.stan.z), c.id).toBeCloseTo(-3.3);
+    for (const c of cele.filter((x) => ['przedsenat', 'kolumnowa', 'wyjscie'].includes(x.id))) expect(t.y(c.stan.x, c.stan.z), c.id).toBeCloseTo(-3.3);
     // Gdziekolwiek da się zrobić krok, podłoga nie ucieka spod nóg
     for (let x = -13; x < 15.5; x += 0.13) for (let z = -5; z < 16.5; z += 0.13) if (t.wolno(x, z)) for (const [a, b] of [[x + 0.1, z], [x, z + 0.1]] as const) if (t.wolno(a, b)) expect(Math.abs(t.y(a, b) - t.y(x, z)), `skok podłogi w (${x.toFixed(1)}, ${z.toFixed(1)})`).toBeLessThan(0.12);
   });

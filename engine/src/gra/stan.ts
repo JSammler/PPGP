@@ -130,6 +130,8 @@ export interface Druk {
   /** Poseł, który prowadzi projekt i odpowiada za niego nazwiskiem. */ sprawozdawca?: string; /** Nastawienie izby po ruchach w komisji: dodatnie pomaga projektowi. */ grunt?: number;
   /** Co zrobiła głowa państwa i kto nią wtedy był. */
   decyzja?: { data: string; co: 'podpis' | 'weto' | 'trybunal'; kto: string; nazwa: string };
+  /** Rozmowa lidera gracza z głową państwa. Dodatnia siła skłania do podpisu, ujemna do weta. */
+  audiencja?: { cel: 'podpis' | 'weto'; sila: number };
 }
 export interface Porazka { etap: EtapDruku; tydzien: number; glowa: string; kadencja: number; ile: number }
 export * from './stanPanstwa.ts';

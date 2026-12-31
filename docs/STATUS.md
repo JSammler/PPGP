@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 3.0.0, 31.12.2026.** Zapisy z wersji 1.0-2.2 działają.
+**Wersja 3.1.0, 31.12.2026.** Zapisy z wersji 1.0-3.0 działają.
+
+Nowe w 3.1: wejście do Senatu jest na dole po prawej, a stołówka za portalem na schodach. Hol Senatu z flagami, mównicą i gabinetem marszałka, Sala Kolumnowa z przedsionkiem i stołówka są według zdjęć gracza. Konferencje marszałków (`wystepuje`, `KonferencjaMarszalka`) odbywają się przy każdym posiedzeniu izby i w części pozostałych tur, a odpowiedzi biorą się z porządku obrad i prognoz. Biblioteka Sejmowa, Pałac Prezydencki i centrala partii są z wyobraźni. Audiencja u prezydenta: prośba o podpis albo weto (`engine/src/gra/audiencja.ts`), dostępna w Pałacu i w dziale o Trybunale. Kod nowych sal: `app/ui/scena3d/miejsca.ts`. Proponowana kolejność dalszych miejsc: studio telewizyjne, Trybunał Konstytucyjny, ratusz lub urząd wojewódzki, Parlament Europejski.
 
 Nowe w 3.0: spacer po Sejmie z pierwszej osoby. Zwykłe menu zostaje, a po załatwieniu spraw z biurka gra pyta „Czy chcesz iść do Sejmu?” albo, gdy są głosowania, proponuje „Przejdź do Sejmu”. Strefy: gmach (hol ze schodami, galeria, miejsce na konferencje, reporterzy na żywo, media na kanapach, korytarz klubów i kół, biuro, gabinety marszałków; układ i wygląd według zdjęć od gracza), Sala Kolumnowa, stołówka, sale Sejmu, Senatu i komisji, galeria, plac, kancelaria premiera, 19 ministerstw. Kod: `app/ui/scena3d/teren.ts` (kolizje), `budynki.ts` (układ), `silnik.ts` (chodzenie), `app/ui/ekrany/Swiat.tsx` i `Pokoje.tsx` (działania). Test `tests/app/swiat.test.ts` sprawdza, że wszędzie da się dojść. Gabinety, Sala Kolumnowa, stołówka, kancelaria i ministerstwa są urządzone z wyobraźni, bez zdjęć. Rozmowy w stołówce liczy `engine/src/gra/stolowka.ts` (test `tests/engine/stolowka.test.ts`). Szybkości na prawdziwym telefonie nie zmierzono.
 
