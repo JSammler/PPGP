@@ -81,7 +81,7 @@ function sztabPilnuje(w: Swiat, s: StanGry): void {
     raport(s, `${on.nazwa} szykowała coś przeciwko nam`, 'Sztab im przeszkadza', `${z.nazwa}. ${z.opis} Uprzedziliśmy ich ruch, więc trudniej będzie im to dokończyć.`, zmianyPoDecyzji(w, przed, s).slice(0, 5));
   }
 }
-/** Ślady cudzych planów: plotki do sejmowego bufetu. */
+/** Ślady cudzych planów: plotki z kuluarów. */
 export function widokRywali(w: Swiat, s: StanGry) {
   return grajace(w, s).filter((p) => p.id !== s.gracz).flatMap((p) => {
     const x = s.ludzie?.plany[p.id];
