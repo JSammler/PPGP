@@ -6,7 +6,7 @@ import { marynarka, twarz } from './tekstury.ts';
 
 /** Miejsce na sali. `kat`: obrót wokół pionu, zero patrzy w stronę +z. */
 export interface Miejsce { x: number; y: number; z: number; kat: number; siedzi: boolean }
-export interface Figura { id: string; nazwa: string; partia: string; plec: 'k' | 'm'; wiek: number; /** Kolor ubrania. */ kolor: string; miejsce: Miejsce; rola: string; glosuje: boolean; teczka?: boolean }
+export interface Figura { id: string; nazwa: string; partia: string; plec: 'k' | 'm'; wiek: number; /** Kolor ubrania. */ kolor: string; miejsce: Miejsce; rola: string; glosuje: boolean; teczka?: boolean; /** Trzyma mikrofon w uniesionej ręce. */ mikrofon?: boolean }
 export type Znacznik = 'za' | 'przeciw' | 'wstrzymuje' | 'kandydat';
 
 const BIODRA = { siedzi: 0.47, stoi: 0.9 };
@@ -88,7 +88,7 @@ export class Tlum {
       barwa('koszula', f.plec === 'k' ? ['#fbf7ef', '#f0dfe0', '#e6ecf5'][w.h % 3]! : '#fdfdfd'); barwa('krawat', ['#2a2f45', '#6d1f2b', '#26333d', '#3d3d42'][(w.h >>> 6) % 4]!);
       barwa('glowa', w.skora); barwa('szyja', w.skora, 0.93); for (const k of ['krotkie', 'dlugie', 'kok', 'broda'] as const) barwa(k, w.wlosy); barwa('okulary', '#26262a'); barwa('teczka', '#c4122f');
       barwa('za', '#2fbf5c'); barwa('przeciw', '#e5383b'); barwa('wstrzymuje', '#f2c14e'); barwa('kandydat', '#ffffff');
-      return { miejsce: f.miejsce, baza: new Matrix4(), skala: (f.plec === 'k' ? 0.94 : 1) * (0.97 + ((w.h >>> 16) % 7) * 0.01), reka: 0, gest: 0, klaszcze: -1, ukryta: false, teczka: !!f.teczka, glowa: 0, znak: null };
+      return { miejsce: f.miejsce, baza: new Matrix4(), skala: (f.plec === 'k' ? 0.94 : 1) * (0.97 + ((w.h >>> 16) % 7) * 0.01), reka: 0, gest: f.mikrofon ? 0.35 : 0, klaszcze: -1, ukryta: false, teczka: !!f.teczka, glowa: 0, znak: null };
     });
     this.stany.forEach((_, i) => this.ustaw(i));
     this.gotowe();

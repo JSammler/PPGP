@@ -1,5 +1,5 @@
 /** Budynki do chodzenia: gmach Sejmu z kuluarami i gabinetami, plac przed nim, kancelaria premiera i ministerstwo. Wymiary w metrach. */
-import { type BufferGeometry, CanvasTexture, BoxGeometry, CapsuleGeometry, ConeGeometry, CylinderGeometry, DoubleSide, IcosahedronGeometry, PlaneGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, type Group, type Material } from 'three';
+import { type BufferGeometry, CanvasTexture, BoxGeometry, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, IcosahedronGeometry, PlaneGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, type Group, type Material } from 'three';
 import { naKolorze } from '../czesci.tsx';
 import type { Miejsce } from './ludzie.ts';
 import { drewno, elewacja, etykieta, godlo, kamien, kratka, meander, okno, pejzaz, regal, szachownica, sztukateria, szyld, tablicaMarmur, wykladzina, zlobki } from './tekstury.ts';
@@ -180,7 +180,7 @@ class Dom extends Budowa {
 
 // ---------- Gmach Sejmu i Senatu ----------
 
-export interface DaneGmachu { kluby: readonly PokojKlubu[]; moje: PokojKlubu; mojeBiuro: string; marszalkowie: readonly [string, string] }
+export interface DaneGmachu { kluby: readonly PokojKlubu[]; moje: PokojKlubu; mojeBiuro: string; marszalkowie: readonly [string, string]; /** Czyje kostki są na mikrofonach. */ redakcje: readonly { skrot: string; kolor: string }[] }
 const WYS = 4.1;
 const GLEBIA = 6.6;
 /** Szerokość korytarza i galerii przed gabinetami. */
@@ -294,16 +294,47 @@ export function gmach(d: DaneGmachu): Strefa {
   for (const s of [-1, 1]) b.slup(kolumna, 15.5, 3.6 + s * 2.05, WYS, 0.26).kwiat(15.4, 3.6 + s * 3.1, 1.7);
   b.blok(stopien, 15.75, 3.15, 3.6, 0.35, 0.55, 3.9).tabliczka('SALA POSIEDZEŃ', '#7a1f2b', 15.55, 3.43, 3.6, -PI / 2, 1.9);
   b.tabliczka('GALERIA DLA GOŚCI', '#7a1f2b', 13.5, 2.95, POLUDNIE - 0.14, PI, 1.9);
-  // Media: kanapy przy wejściu w korytarz i kamery koło schodów
+  // Media: konferencje przy balustradzie, a dalej kanapy. Mówca ma za plecami hol, więc kamery patrzą w głąb gmachu, a nie na ścianę
   const skora = mat({ color: 0x2b211c }, true);
+  const lampaTv = jasny(0xcfe4ff);
+  /** Kamera na statywie. `kat`: w którą stronę patrzy obiektyw. */
+  const kamera = (x: number, z: number, kat: number, wys = 1.42, reflektor = false): void => {
+    const [sx, sz] = [Math.sin(kat), Math.cos(kat)];
+    for (let i = 0; i < 3; i++) { const a = kat + PI + (i * 2 * PI) / 3; b.pret(b.czarny, [x + Math.sin(a) * 0.38, 0, z + Math.cos(a) * 0.38], [x, wys - 0.12, z], 0.014, 5); }
+    b.dodaj(b.czarny, new BoxGeometry(0.17, 0.22, 0.46).rotateY(kat).translate(x, wys, z)).dodaj(b.czarny, new CylinderGeometry(0.085, 0.06, 0.2, 12).rotateX(PI / 2).rotateY(kat).translate(x + sx * 0.32, wys, z + sz * 0.32)).dodaj(b.zelazo, new BoxGeometry(0.05, 0.05, 0.3).rotateY(kat).translate(x, wys + 0.17, z)).zderz(x, z, 0.55, 0.55);
+    if (reflektor) b.dodaj(lampaTv, new BoxGeometry(0.22, 0.13, 0.05).rotateY(kat).translate(x + sx * 0.12, wys + 0.28, z + sz * 0.12));
+  };
+  const KM = 5.2; // środek stanowiska konferencyjnego
+  const kostki = d.redakcje.map((r) => { const t = new CanvasTexture(etykieta(r.skrot, r.kolor, naKolorze(r.kolor))); t.colorSpace = SRGBColorSpace; return [mat({ color: new Color(r.kolor) }), obraz(t, true)] as const; });
+  /** Mikrofon z kostką redakcji: gąbka, kostka i uchwyt. `kat`: skąd widać napis. */
+  const mikrofon = (x: number, y: number, z: number, kat: number, nr: number): void => {
+    b.dodaj(nr % 4 === 2 ? mat({ color: 0xb3202e }) : b.czarny, new CapsuleGeometry(0.036, 0.05, 4, 8).translate(x, y + 0.1, z)).walec(b.czarny, x, y - 0.12, z, 0.015, 0.16, 0.018, 8);
+    const k = kostki[nr % Math.max(1, kostki.length)];
+    if (!k) return;
+    b.dodaj(k[0], new BoxGeometry(0.095, 0.07, 0.095).rotateY(kat).translate(x, y + 0.035, z));
+    for (const s of [0, PI]) b.dodaj(k[1], new PlaneGeometry(0.16, 0.04).rotateY(kat + s).translate(x + Math.sin(kat + s) * 0.05, y + 0.035, z + Math.cos(kat + s) * 0.05));
+  };
+  for (let i = 0; i < 13; i++) {
+    const [u, rzad] = [(i - 6) / 6, i % 3];
+    const [x, y, zz] = [-10.12 - rzad * 0.11 - 0.12 * u * u, 1.2 - rzad * 0.09 + (i % 2) * 0.04, KM + u * 0.72];
+    mikrofon(x, y, zz, -PI / 2, i);
+    b.pret(b.czarny, [x, y - 0.1, zz], [-10.85 - rzad * 0.08, 0.02, KM + u * 1], 0.011, 5);
+  }
+  b.zderz(-10.5, KM, 0.75, 1.9);
+  for (const [i, dz] of [-1.35, 0, 1.35].entries()) kamera(-12.65, KM + dz, PI / 2 - dz * 0.35, 1.46 + (i % 2) * 0.12, i !== 1);
   const siedzaMedia: Miejsce[] = [];
-  for (const z of [6.2, 11]) {
+  for (const z of [10, 14.2]) {
     b.kanapa(skora, -13.15, z, PI / 2, 2.5).kanapa(skora, -10.15, z, -PI / 2, 2.5).mebel(b.czarny, -11.65, 0, z, 0.65, 0.42, 1.3).blok(b.papier, -11.6, 0.42, z + 0.2, 0.24, 0.02, 0.32).blok(b.zelazo, -11.7, 0.42, z - 0.25, 0.3, 0.02, 0.22);
     for (const [x, dz, kat] of [[-13.02, -0.6, PI / 2], [-13.02, 0.6, PI / 2], [-10.28, 0.4, -PI / 2]] as const) siedzaMedia.push({ x, y: 0, z: z + dz, kat, siedzi: true });
   }
-  for (const [x, z] of [[-13.1, 2.3], [-12.1, 1.7], [-10.2, 3.5]] as const) { for (let i = 0; i < 3; i++) b.dodaj(b.czarny, new CylinderGeometry(0.014, 0.014, 1.35, 5).rotateZ(0.22).rotateY((i * 2 * PI) / 3).translate(x, 0.67, z)); b.blok(b.czarny, x, 1.35, z, 0.16, 0.2, 0.46).dodaj(b.czarny, new CylinderGeometry(0.07, 0.05, 0.12, 12).rotateX(PI / 2).translate(x, 1.46, z + 0.28)).zderz(x, z, 0.5, 0.5); }
-  b.miejsca['dziennikarze'] = [{ x: -13.1, y: 0, z: 1.65, kat: 0.2, siedzi: false }, { x: -10.2, y: 0, z: 2.85, kat: 0, siedzi: false }, { x: -12.4, y: 0, z: 4, kat: PI - 0.5, siedzi: false }, ...siedzaMedia];
-  b.zderz(-12.4, 4, 0.3, 0.3);
+  // Wejścia na żywo: reporter stoi tyłem do korytarza, twarzą do schodów i kamery
+  b.miejsca['reporterzy'] = []; b.miejsca['operatorzy'] = [-1.35, 0, 1.35].map((dz) => ({ x: -13.35, y: 0, z: KM + dz, kat: PI / 2, siedzi: false }));
+  for (const [i, [x, z]] of ([[-12.3, -1.25], [-9.7, -4.15]] as const).entries()) {
+    b.miejsca['reporterzy'].push({ x, y: 0, z, kat: PI / 2, siedzi: false }); b.miejsca['operatorzy'].push({ x: x + 2.65, y: 0, z, kat: -PI / 2, siedzi: false });
+    kamera(x + 1.95, z, -PI / 2, 1.5, true); mikrofon(x + 0.37, 1.38, z + 0.16, PI / 2, i + 1);
+  }
+  b.miejsca['dziennikarze'] = [{ x: -11.5, y: 0, z: KM - 0.75, kat: PI / 2, siedzi: false }, { x: -11.55, y: 0, z: KM + 0.7, kat: PI / 2, siedzi: false }, ...siedzaMedia];
+  for (const m of [...b.miejsca['reporterzy'], ...b.miejsca['operatorzy'], ...b.miejsca['dziennikarze'].slice(0, 2)]) b.zderz(m.x, m.z, 0.3, 0.3);
 
   // ----- Balustrady i schody -----
   const [G, P] = [-DOL, PODEST - DOL];
@@ -373,13 +404,15 @@ export function gmach(d: DaneGmachu): Strefa {
 
   b.cel('sejm', 'Sala posiedzeń Sejmu', 'Wejdź na salę', 15.7, 3.6, { x: 13.7, z: 3.6, kat: -PI / 2 }, 2.3)
     .cel('galeria', 'Galeria dla gości', 'Wejdź na galerię', 13.5, 16.8, { x: 13.5, z: 15.3, kat: PI }, 1.8)
-    .cel('dziennikarze', 'Media na kanapach', 'Podejdź do dziennikarzy', -11.6, 4.4, { x: -11.3, z: 2.4, kat: 0 }, 2.3)
+    .cel('dziennikarze', 'Media na kanapach', 'Podejdź do dziennikarzy', -11.6, 8.9, { x: -11.65, z: 7.7, kat: 0 }, 1.9)
+    .cel('konferencja', 'Miejsce na konferencje', 'Stań przed mikrofonami', -9.9, KM, { x: -9.62, z: KM, kat: -PI / 2 }, 1.5)
+    .cel('relacja', 'Reporterzy na żywo', 'Udziel komentarza', -11.9, -1.6, { x: -11, z: -2.55, kat: -PI / 4 }, 1.7)
     .cel('komisje', 'Sale komisji', 'Wybierz komisję', L, -KOR / 2, { x: L + 1.5, z: -KOR / 2, kat: PI / 2 }, 2)
     .cel('senat', 'Sala posiedzeń Senatu', 'Przejdź do Senatu', 3, 0.2, { x: 3, z: 1.5, kat: 0 }, 1.6)
     .cel('kolumnowa', 'Sala Kolumnowa', 'Wejdź za zasłonę', -8.9, 9.4, { x: -7.4, z: 9.4, kat: PI / 2 }, 2)
     .cel('stolowka', 'Stołówka sejmowa', 'Wejdź na obiad', 10.9, 11, { x: 9.5, z: 11, kat: -PI / 2 }, 1.8)
     .cel('wyjscie', 'Wyjście na plac', 'Wyjdź z gmachu', 2, 17, { x: 2, z: 15.8, kat: PI }, 1.6);
-  b.napisy.push({ x: 1.5, z: 10, tekst: 'Hol' }, { x: -11.6, z: 8.9, tekst: 'Media' }, { x: 18.6, z: 3.9, tekst: 'Sejm' }, { x: 3, z: 2.2, tekst: 'Senat' }, { x: -5.2, z: 9.8, tekst: 'Kolumnowa' }, { x: 7.8, z: 11.4, tekst: 'Stołówka' }, { x: 13.5, z: 14.6, tekst: 'Galeria' }, { x: L - 2.8, z: -2.5, tekst: 'Komisje' });
+  b.napisy.push({ x: 1.5, z: 10, tekst: 'Hol' }, { x: -11.6, z: 12.4, tekst: 'Media' }, { x: 18.6, z: 3.9, tekst: 'Sejm' }, { x: 3, z: 2.2, tekst: 'Senat' }, { x: -5.2, z: 9.8, tekst: 'Kolumnowa' }, { x: 7.8, z: 11.4, tekst: 'Stołówka' }, { x: 13.5, z: 14.6, tekst: 'Galeria' }, { x: L - 2.8, z: -2.5, tekst: 'Komisje' });
   const tam = (...l: [number, number][]): Trasa => [...l, ...l.slice(1, -1).reverse()];
   return b.skoncz({
     wejscie: { x: 2, z: 13.4, kat: PI }, gdzie: (x, z) => x > L && x < WSCH && z > -KOR - GLEBIA && z < POLUDNIE, y: wysokosc,

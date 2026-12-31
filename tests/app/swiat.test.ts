@@ -54,10 +54,10 @@ describe('chodzenie', () => {
   it('ściana zasłania ludzi za sobą, ale nie obok', () => { expect(t.zaslania(0, 0, 0, 4)).toBe(true); expect(t.zaslania(0, 0, 0, 1.5)).toBe(false); expect(t.zaslania(5, 0, 5, 4)).toBe(false); });
 });
 describe('budynki', () => {
-  it.each([0, 1, 5, 9, 14])('w gmachu z %i klubami da się wejść wszędzie', (n) => sprawdz(B.gmach({ kluby: Array.from({ length: n }, (_, i) => klub(i)), moje: klub(99), mojeBiuro: 'Twoje biuro', marszalkowie: ['A', 'B'] })));
+  it.each([0, 1, 5, 9, 14])('w gmachu z %i klubami da się wejść wszędzie', (n) => sprawdz(B.gmach({ kluby: Array.from({ length: n }, (_, i) => klub(i)), moje: klub(99), mojeBiuro: 'Twoje biuro', marszalkowie: ['A', 'B'], redakcje: [{ skrot: 'TV', kolor: '#112233' }] })));
   it('plac, stołówka, Sala Kolumnowa i kancelaria', () => { sprawdz(B.plac()); sprawdz(B.stolowka()); sprawdz(B.salaKolumnowa()); sprawdz(B.kancelaria()); });
   it('hol leży niżej niż piętro, a schody łączą je bez skoków', () => {
-    const { teren: t, cele } = B.gmach({ kluby: [klub(1)], moje: klub(99), mojeBiuro: 'x', marszalkowie: ['A', 'B'] });
+    const { teren: t, cele } = B.gmach({ kluby: [klub(1)], moje: klub(99), mojeBiuro: 'x', marszalkowie: ['A', 'B'], redakcje: [{ skrot: 'TV', kolor: '#112233' }] });
     expect(t.y(2, 13)).toBeCloseTo(-3.3); expect(t.y(-7, 1.5)).toBe(0); expect(t.y(13, 3)).toBe(0);
     for (const c of cele.filter((x) => ['stolowka', 'kolumnowa', 'wyjscie'].includes(x.id))) expect(t.y(c.stan.x, c.stan.z), c.id).toBeCloseTo(-3.3);
     // Gdziekolwiek da się zrobić krok, podłoga nie ucieka spod nóg

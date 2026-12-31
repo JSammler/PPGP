@@ -133,3 +133,6 @@
 .drazek { display: none; position: absolute; left: 1.1rem; bottom: 1.3rem; z-index: 3; width: 8rem; height: 8rem; border-radius: 50%; background: #14130f80; border: 2px solid #ffffff66; touch-action: none; place-items: center; } .drazek > span { width: 3.2rem; height: 3.2rem; border-radius: 50%; background: #ffffffb3; pointer-events: none; }
 @media (pointer: coarse) { .drazek { display: grid; } .podpowiedz-ruchu .palce { display: inline; } .podpowiedz-ruchu .mysz, .swiat kbd { display: none; } .akcja-swiata { left: auto; right: 1.1rem; transform: none; min-width: 0; max-width: calc(100% - 11.5rem); } }
 @media (max-width: 760px) { .do-sejmu article { grid-template-columns: 1fr; } .swiat .miejsca-kamery { top: .6rem; max-width: calc(100% - 1.2rem); } .swiat .ster-kamery { top: 3.4rem; } .swiat .ster-kamery button:nth-of-type(n + 4) { display: none; } .nazwa-strefy { top: 6.4rem; font-size: 1rem; } .sala3d.pelna .plan-swiata { top: 3.4rem; } .swiat .wybrana-osoba { left: .6rem; max-width: none; } }
+.karty-akcji { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } .karty-akcji > * { margin: 0; }
+/* W spacerze na dole jest przycisk działania, więc dymek z wynikiem idzie pod górny pasek */
+body:has(.swiat) .dymki { top: 4.2rem; bottom: auto; }

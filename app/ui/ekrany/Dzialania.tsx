@@ -26,7 +26,7 @@ function uzyjCelow(a: Akcja): readonly { grupa?: string; id: string; nazwa: stri
     default: return [];
   }
 }
-function KartaAkcji({ a }: { a: Akcja }) {
+export function KartaAkcji({ a }: { a: Akcja }) {
   const { rob, zajete, sl } = uzyjGry();
   const cele = uzyjCelow(a);
   const [cel, ustawCel] = useState('');

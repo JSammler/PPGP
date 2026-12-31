@@ -3,6 +3,7 @@ import type { WidokParlamentu } from '../../../engine/src/index.ts';
 import { useState } from 'react';
 import { Czlowiek, Info, Karta, Kropka, Pasek, uzyjDanych, uzyjGry, uzyjPartii, type Ekran } from '../czesci.tsx';
 import { ETAP, GLOS, ile, koszt, MANDATY, TYGODNIE } from '../format.ts';
+import { KartaAkcji } from './Dzialania.tsx';
 import { Kuluary } from './Parlament.tsx';
 import { Resort } from './Rzad.tsx';
 import { Skrzynka } from './Skrzynka.tsx';
@@ -54,6 +55,17 @@ export function Dziennikarze({ otworz }: { otworz: Otworz }) {
     <h3>Redakcje</h3>{rozmowa && <p className="powod">{rozmowa}</p>}
     <ul className="inicjatywy">{[...sl.media].sort((a, b) => b.zasieg - a.zasieg).slice(0, 8).map((m) => <li key={m.id}><button type="button" disabled={zajete || rozmowa !== null} onClick={() => void rob('rozmowaZNaczelnym', { medium: m.id })}>{m.nazwa}</button><span className="drobne">stosunek do nas: {Math.round(relacje[m.id] ?? 0)}</span></li>)}</ul>
     <p className="przyciski lewo"><button type="button" onClick={() => otworz('dzialania')}>Umów wywiad</button><button type="button" onClick={() => otworz('media')}>Biuro prasowe</button></p></>;
+}
+/** Karty tych samych działań, które są w zwykłym menu. */
+const Karty = ({ id }: { id: readonly string[] }) => { const { v } = uzyjGry(); return <div className="karty-akcji">{id.flatMap((x) => v.akcje.filter((a) => a.id === x)).map((a) => <KartaAkcji key={a.id} a={a} />)}</div>; };
+export function Konferencja() {
+  const { v } = uzyjGry();
+  return <><p>Trzynaście mikrofonów, trzy kamery i hol za plecami. Czekają, o czym będziesz mówić.</p>
+    {v.wiadomosci.length > 0 && <><h3>O to dziś zapytają</h3><ul className="punkty">{v.wiadomosci.slice(0, 3).map((x, i) => <li key={i}>{x.tekst}</li>)}</ul></>}
+    <Karty id={['temat', 'transmisja_z_sejmu', 'obietnica']} /></>;
+}
+export function Relacja() {
+  return <><p>„Za chwilę wchodzimy na żywo. Trzydzieści sekund, jedno pytanie, proszę nie patrzeć w dół”.</p><Karty id={['wywiad', 'sniadanie_prasowe']} /></>;
 }
 /** Plotki są prawdziwe: to ślady planów rywali i kluby, które się wahają. */
 export function Bufet({ p, otworz }: Parl) {
