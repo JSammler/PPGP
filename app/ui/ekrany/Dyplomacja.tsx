@@ -5,7 +5,7 @@ import { Info, Karta, Kropka, Liczba, Pasek, uzyjDanych, uzyjGry, uzyjPartii, Za
 import { dataKrotka, ile, TYGODNIE } from '../format.ts';
 
 const STAN = { czeka: ['…', 'czeka na podpis', ''], zgoda: ['✓', 'podpisany', 'dobrze'], odmowa: ['✕', 'odmowa', 'zle'] } as const;
-const stosunki = (x: number): string => (x > 45 ? 'bardzo dobre' : x > 15 ? 'dobre' : x > -15 ? 'chłodne' : x > -45 ? 'złe' : 'wrogie');
+export const stosunki = (x: number): string => (x > 45 ? 'bardzo dobre' : x > 15 ? 'dobre' : x > -15 ? 'chłodne' : x > -45 ? 'złe' : 'wrogie');
 export const Ptaszek = ({ co, tak, opis }: { co: 'poprawki' | 'spolki' | 'dyplomacja'; tak: boolean; opis: string }) => { const { rob, zajete } = uzyjGry(); return <label className="wiersz"><input type="checkbox" checked={tak} disabled={zajete} onChange={(e) => void rob('automat', { co, tak: e.target.checked })} />{opis}</label>; };
 
 function Ambasadorowie({ d }: { d: WidokDyplomacji }) {
@@ -31,10 +31,10 @@ function Ambasadorowie({ d }: { d: WidokDyplomacji }) {
         {d.moj && <td>{!p.wniosek && <button type="button" className="maly" onClick={() => { ustaw(p.id); document.querySelector('main')?.scrollTo(0, 0); }}>{p.ambasador ? 'Zmień' : 'Wskaż'}</button>}</td>}</tr>)}</tbody></table></div>
     <p className="drobne">{d.zrodlo}</p></>;
 }
-function Wizyty({ d }: { d: WidokDyplomacji }) {
+export function Wizyty({ d, kraj0 = '' }: { d: WidokDyplomacji; /** Kraj wybrany od razu, gdy gracz siedzi w ambasadzie. */ kraj0?: string }) {
   const { v, rob, zajete } = uzyjGry();
   const partia = uzyjPartii();
-  const [kraj, ustawKraj] = useState('');
+  const [kraj, ustawKraj] = useState(kraj0);
   const [kto, ustawKto] = useState(d.kto[0]?.id ?? 'lider');
   const [temat, ustawTemat] = useState(d.tematy[0]!.id);
   const p = d.placowki.find((x) => x.id === kraj);
@@ -48,7 +48,7 @@ function Wizyty({ d }: { d: WidokDyplomacji }) {
       <label className="pole">Temat<select value={temat} onChange={(e) => ustawTemat(e.target.value)}>{d.tematy.map((x) => <option key={x.id} value={x.id}>{x.nazwa}</option>)}</select></label>
       <p className="drobne">{d.tematy.find((x) => x.id === temat)?.opis}{p && ` Stosunki: ${stosunki(p.stosunki)}.`}</p>
       <button type="submit" className="glowny" disabled={zajete || !kraj || v.moja.dni < osoba.dni}>Umów wizytę</button></form>
-    {plan.length > 0 && <><h3>W planie</h3><ul className="programy">{plan.map((x) => <li key={x.nr}><b>{x.nazwa}</b><small>{x.ktoNazwa}{x.partia && ` (${partia(x.partia)?.skrot})`} · {x.tematNazwa} · {x.zostalo <= 0 ? 'w tym tygodniu' : `za ${ile(x.zostalo, TYGODNIE)}`}</small></li>)}</ul></>}</Karta>
+    {plan.length > 0 && <><h3>W planie</h3><ul className="programy">{plan.map((x) => <li key={x.nr}><b>{x.nazwa}</b><small>{x.ktoNazwa}{x.partia && ` (${partia(x.partia)?.skrot})`} · {x.tematNazwa} · {x.zostalo <= 0 ? 'w tym tygodniu' : `za ${ile(x.zostalo, TYGODNIE)}`}</small>{x.kierunek === 'tam' && x.partia === v.gracz && <label className="wiersz">Program<select value={x.program ?? ''} disabled={zajete} onChange={(e) => void rob('programWizyty', { nr: x.nr, program: e.target.value as WidokDyplomacji['programy'][number]['id'] })}><option value="" disabled>zwyczajny</option>{d.programy.map((q) => <option key={q.id} value={q.id} title={q.opis}>{q.nazwa}</option>)}</select></label>}</li>)}</ul></>}</Karta>
     <Karta tytul="Ostatnie wizyty">{byly.length ? <ul className="programy">{byly.slice(0, 14).map((x) => <li key={x.nr}><b>{x.kierunek === 'tam' ? '→' : '←'} {x.nazwa} <small>{x.data && dataKrotka(x.data)}</small></b><small>{x.kierunek === 'tam' ? `Jedzie: ${x.ktoNazwa}` : `Rozmówca u nas: ${x.ktoNazwa}`}{x.tematNazwa && ` · ${x.tematNazwa}`}</small><p>{x.wynik}</p></li>)}</ul> : <p className="drobne">Nikt jeszcze nie wyjeżdżał ani nie przyjeżdżał.</p>}<p className="drobne">Strzałka w prawo to nasz wyjazd, w lewo wizyta gościa. Zagraniczni politycy nie mają nazwisk.</p></Karta></div>;
 }
 function Podpisy({ d }: { d: WidokDyplomacji }) {

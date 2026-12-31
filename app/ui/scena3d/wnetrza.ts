@@ -125,6 +125,12 @@ export function krzesla(g: Group, l: readonly Miejsce[]): void {
     pret(-0.18, 0.47, -0.19, 0.17, 0.86, -0.21, 0.013), pret(0.18, 0.47, -0.19, -0.17, 0.86, -0.21, 0.013), pret(-0.17, 0.2, 0.16, 0.17, 0.2, 0.16, 0.01), pret(-0.18, 0.2, -0.2, 0.18, 0.2, -0.2, 0.01),
   ].map((x) => (x.index ? x.toNonIndexed() : x))), polysk({ color: 0x1d1c1f, specular: 0x555555 }), l);
 }
+/** Złocone krzesła na czterech nogach, z tapicerowanym siedziskiem i oparciem. */
+export function krzeslaPalacowe(g: Group, l: readonly Miejsce[]): void {
+  const nogi = [-1, 1].flatMap((x) => [-1, 1].map((q) => new CylinderGeometry(0.024, 0.015, 0.42, 7).translate(x * 0.2, 0.21, q * 0.19)));
+  powiel(g, mergeGeometries([...nogi, new BoxGeometry(0.48, 0.05, 0.46).translate(0, 0.41, 0), new BoxGeometry(0.46, 0.5, 0.035).rotateX(-0.12).translate(0, 0.78, -0.25), new CylinderGeometry(0.02, 0.02, 0.4, 6).translate(-0.2, 0.55, -0.22), new CylinderGeometry(0.02, 0.02, 0.4, 6).translate(0.2, 0.55, -0.22)]), polysk({ color: 0xc9a24a, specular: 0xffe0a0 }), l);
+  powiel(g, mergeGeometries([new BoxGeometry(0.42, 0.06, 0.4).translate(0, 0.45, 0.01), new BoxGeometry(0.36, 0.4, 0.05).rotateX(-0.12).translate(0, 0.78, -0.24)]), mat({ color: 0xc8c39c }, true), l);
+}
 /** Fotele: jedna siatka powielona na wszystkie miejsca. */
 export function fotele(g: Group, l: readonly Miejsce[], kolor: number, nogi: number, porecze: boolean): void {
   const czesci: [BufferGeometry[], number][] = [[[new BoxGeometry(0.46, 0.09, 0.46).translate(0, 0.42, 0), new BoxGeometry(0.46, 0.6, 0.08).rotateX(-0.12).translate(0, 0.76, -0.25)], kolor], [[new CylinderGeometry(0.03, 0.03, 0.4, 6).translate(0, 0.2, 0), new BoxGeometry(0.4, 0.03, 0.4).translate(0, 0.02, 0), ...(porecze ? [-1, 1].map((s) => new BoxGeometry(0.05, 0.04, 0.38).translate(s * 0.27, 0.64, 0)) : [])], nogi]];
@@ -135,7 +141,7 @@ export function fotele(g: Group, l: readonly Miejsce[], kolor: number, nogi: num
 
 interface Amfiteatr { r0: number; krok: number; stopien: number; naOsobe: number; kat: readonly [number, number]; przejscia: number; szerPrzejscia: number; minRzedow: number; maxRzedow: number }
 /** Rzędy w półkolu z promienistymi przejściami. Miejsca wracają od lewej strony sali do prawej, tak samo jak na schemacie. */
-function amfiteatr(b: Budowa, ile: number, a: Amfiteatr, m: { podloga: Material; pulpit: Material; blat: Material; papier: Material }): { miejsca: Miejsce[]; promien: number; wys: number; /** Między rzędami chodzi się tylko promienistymi przejściami. */ wolno: (x: number, z: number) => boolean; y: (x: number, z: number) => number } {
+export function amfiteatr(b: Budowa, ile: number, a: Amfiteatr, m: { podloga: Material; pulpit: Material; blat: Material; papier: Material }): { miejsca: Miejsce[]; promien: number; wys: number; /** Między rzędami chodzi się tylko promienistymi przejściami. */ wolno: (x: number, z: number) => boolean; y: (x: number, z: number) => number } {
   const [od, doo] = a.kat;
   const uzytek = (r: number): number => (doo - od) * r - a.przejscia * a.szerPrzejscia;
   let n = a.minRzedow;

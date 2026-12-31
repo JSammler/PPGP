@@ -296,3 +296,54 @@ export const litery = (wiersze: readonly string[], kolor = '#4b4e50'): CanvasTex
   c.clearRect(0, 0, w, h); c.fillStyle = kolor; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 84px Georgia, "Times New Roman", serif';
   wiersze.forEach((x, i) => c.fillText(x, w / 2, (i + 0.5) * 128, w - 24));
 });
+/** Polerowany marmur w grubych żyłach, na kolumny i fryzy. */
+export const marmurZylkowany = (kolor: string, zyla: string, metry: readonly [number, number] = [1.6, 1.6], ziarno = 81): CanvasTexture => tekstura(512, 512, (c, w, h) => {
+  const r = los(ziarno);
+  c.fillStyle = kolor; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 60; i++) { c.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.05)'; c.beginPath(); c.ellipse(r() * w, r() * h, 20 + r() * 80, 12 + r() * 40, r() * 3, 0, 7); c.fill(); }
+  c.strokeStyle = zyla;
+  for (let i = 0; i < 46; i++) { c.lineWidth = 0.7 + r() * 2.2; c.globalAlpha = 0.25 + r() * 0.5; let [x, y] = [r() * w, r() * h]; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 120; y += (r() - 0.4) * 110; c.lineTo(x, y); } c.stroke(); }
+  c.globalAlpha = 1;
+}, metry);
+/** Zielonkawy dywan w drobne złote romby. */
+export const dywanRomby = (): CanvasTexture => tekstura(256, 256, (c, w, h) => {
+  const r = los(91);
+  c.fillStyle = '#93ab9c'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) { c.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.09)' : 'rgba(30,60,50,.09)'; c.fillRect(r() * w, r() * h, 2, 2); }
+  for (const [x, y] of [[64, 64], [192, 192], [192, 64], [64, 192]] as const) { c.fillStyle = '#b98f3e'; c.beginPath(); c.moveTo(x, y - 13); c.lineTo(x + 13, y); c.lineTo(x, y + 13); c.lineTo(x - 13, y); c.fill(); c.fillStyle = '#7a5a24'; c.fillRect(x - 3, y - 3, 6, 6); c.fillStyle = 'rgba(120,90,40,.6)'; c.fillRect((x + 64) % w - 2, (y + 64) % h - 2, 4, 4); }
+}, [1.1, 1.1]);
+/** Kolorowa mozaika z sali szczytów. `jasna`: sufit z białymi listwami, inaczej dywan. */
+export const mozaika = (jasna: boolean): CanvasTexture => tekstura(1024, 1024, (c, w) => {
+  const r = los(jasna ? 103 : 107);
+  const barwy = ['#d92f3a', '#f07f2a', '#f6c52e', '#9cc53b', '#2f9e57', '#35b3c9', '#2a6fc4', '#7b4fa8', '#e85c9a', '#f4e9d8', '#bfe0ea', '#ffffff'];
+  const n = jasna ? 22 : 30; const k = w / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = barwy[Math.floor(r() * barwy.length)]!; c.fillRect(i * k, j * k, k + 1, k + 1); if (r() > 0.55) { c.fillStyle = barwy[Math.floor(r() * barwy.length)]!; c.fillRect(i * k, j * k, r() > 0.5 ? k / 2 : k, k / 2); } }
+  c.fillStyle = `rgba(255,255,255,${jasna ? 0.18 : 0.24})`; c.fillRect(0, 0, w, w);
+  if (jasna) { c.strokeStyle = 'rgba(250,250,250,.9)'; c.lineWidth = 5; for (let i = -n; i < n * 2; i += 2) { c.beginPath(); c.moveTo(i * k, 0); c.lineTo(i * k + w, w); c.moveTo(i * k, 0); c.lineTo(i * k - w, w); c.stroke(); } }
+});
+const PI2 = Math.PI * 2;
+/** Szklana ściana z czarnych ram i złotych gałązek, z orłem nad drzwiami. */
+export const zlotaKrata = (): CanvasTexture => tekstura(1024, 640, (c, w, h) => {
+  const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#5a4c3c'); g.addColorStop(0.5, '#cbb78f'); g.addColorStop(1, '#4e4336'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const [kol, wier] = [6, 4]; const [a, b] = [w / kol, (h - 120) / (wier - 1)];
+  c.strokeStyle = '#d2a35c'; c.lineCap = 'round';
+  for (let i = 0; i < kol; i++) for (let j = 0; j < wier - 1; j++) {
+    const [x, y] = [i * a + a / 2, 120 + j * b + b / 2];
+    c.lineWidth = 6;
+    if ((i + j) % 2) for (const s of [-1, 1]) { c.beginPath(); c.arc(x + s * a * 0.22, y - 10, 24, s > 0 ? PI2 / 2 : 0, s > 0 ? PI2 * 1.25 : PI2 * 0.75, s < 0); c.stroke(); c.beginPath(); c.moveTo(x, y + b * 0.36); c.quadraticCurveTo(x + s * 10, y - 20, x + s * a * 0.4, y - b * 0.3); c.stroke(); }
+    else { c.beginPath(); c.moveTo(x, y + b * 0.3); c.lineTo(x, y - b * 0.2); c.stroke(); for (const s of [-1, 0, 1]) { c.beginPath(); c.ellipse(x + s * 15, y - b * 0.2, 8, 22, s * 0.5, 0, 7); c.stroke(); } c.lineWidth = 4; c.beginPath(); c.arc(x - 38, y + 4, 26, 0.3, 2.8); c.arc(x + 38, y + 4, 26, 0.3, 2.8); c.stroke(); }
+  }
+  c.save(); c.translate(w / 2, 62); c.fillStyle = '#d2a35c'; c.beginPath(); c.ellipse(0, 8, 17, 38, 0, 0, 7); c.fill(); c.beginPath(); c.arc(4, -36, 12, 0, 7); c.fill(); c.lineWidth = 7; for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(s * 12, -8 + i * 6); c.quadraticCurveTo(s * (56 + i * 6), -52 + i * 12, s * (112 - i * 13), -22 + i * 14); c.stroke(); } c.restore();
+  c.fillStyle = '#23262e'; for (let i = 0; i <= kol; i++) c.fillRect(Math.min(w - 14, Math.max(0, i * a - 7)), 0, 14, h); for (let j = 0; j < wier; j++) c.fillRect(0, 112 + j * b, w, 12); c.fillRect(0, 0, w, 14); c.fillRect(0, h - 16, w, 16);
+});
+/** Białe, podświetlone żaluzje na ścianie sali plenarnej. */
+export const zaluzje = (): CanvasTexture => tekstura(128, 128, (c, w, h) => {
+  c.fillStyle = '#f2f6fa'; c.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 16) { const g = c.createLinearGradient(0, y, 0, y + 16); g.addColorStop(0, '#ffffff'); g.addColorStop(0.7, '#dfe7ee'); g.addColorStop(1, '#9fadba'); c.fillStyle = g; c.fillRect(0, y, w, 16); }
+  c.fillStyle = 'rgba(110,125,140,.75)'; c.fillRect(0, 0, 9, h);
+}, [1.5, 0.8]);
+/** Rozciągnięta flaga unijna na ścianę. */
+export const flagaPozioma = (): CanvasTexture => tekstura(768, 512, (c, w, h) => {
+  c.fillStyle = '#123f9b'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffd400';
+  for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; const [x, y] = [w / 2 + Math.sin(a) * 160, h / 2 - Math.cos(a) * 160]; c.beginPath(); for (let k = 0; k < 10; k++) { const [q, r] = [(k * Math.PI) / 5, k % 2 ? 11 : 28]; c.lineTo(x + Math.sin(q) * r, y - Math.cos(q) * r); } c.fill(); }
+});

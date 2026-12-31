@@ -36,7 +36,9 @@ export interface KryzysMiniony { id: string; data: string; koniec: string; opano
 
 export interface Ambasador { nazwa: string; plec: 'k' | 'm'; rodzaj: 'zawodowy' | 'polityczny'; partia: string | null; od: string; klasa: number; osoba?: string }
 interface WniosekAmbasadorski { nr: number; placowka: string; kandydat: Ambasador; etap: 'premier' | 'glowa'; termin: number }
-export interface Wizyta { nr: number; panstwo: string; kierunek: 'tam' | 'tu'; kto: 'szef' | 'glowa' | 'minister' | 'lider'; temat: string; termin: number; stan: 'plan' | 'odbyta' | 'odwolana'; wynik?: string; data?: string; ocena?: number }
+export interface Wizyta { nr: number; panstwo: string; kierunek: 'tam' | 'tu'; kto: 'szef' | 'glowa' | 'minister' | 'lider'; temat: string; termin: number; stan: 'plan' | 'odbyta' | 'odwolana'; wynik?: string; data?: string; ocena?: number; /** Program ułożony z ambasadą. Bez wyboru wizyta jest zwyczajna. */ program?: ProgramWizyty }
+/** Długie rozmowy są pewniejsze, kamery ryzykowne, a rodacy życzliwi, choć gospodarze mają wtedy mniej czasu. */
+export type ProgramWizyty = 'rozmowy' | 'kamery' | 'rodacy'
 export interface AktPanstwa { nr: number; wzor: string; od: 'rzad' | 'glowa'; data: string; termin: number; stan: 'czeka' | 'zgoda' | 'odmowa'; odpowiedz?: string; ambasadorowie?: number[] }
 export interface Dyplomacja {
   relacje: Record<string, number>; ambasadorowie: Record<string, Ambasador | null>; nabor: 'zawodowi' | 'mieszani' | 'partyjni'; wnioski: WniosekAmbasadorski[]; wizyty: Wizyta[]; akty: AktPanstwa[]; numer: number; ostatnio: Record<string, number>;

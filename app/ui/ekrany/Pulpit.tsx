@@ -4,6 +4,7 @@ import type { Widok } from '../../../engine/src/index.ts';
 import { RaportSztabu } from './Dzialania.tsx';
 import { WspolneListy } from './Sondaze.tsx';
 import { PrzegladPrasy, Skrzynka, ZalatwioneSztabu } from './Skrzynka.tsx';
+import { DoAmbasady } from './Urzedy.tsx';
 import { BanerEpoki } from './Historie.tsx';
 import { Odznaka, Scena } from '../Sceny.tsx';
 import { PasekKryzysu } from './Kryzys.tsx';
@@ -124,13 +125,13 @@ function DoSejmu() {
   return <section className="skrzynka do-sejmu" aria-label="Wyjście do Sejmu"><article><Scena nazwa="izba" kolor={v.moja.kolor} />
     <div><h2>{n ? 'Biurko puste, a w parlamencie głosują' : 'Czy chcesz iść do Sejmu?'}</h2>
       <p>{n ? `Na tym posiedzeniu: ${ile(n, ['głosowanie', 'głosowania', 'głosowań'])}${wazne.length ? `, w tym „${wazne[0]!.tytul}”` : ''}.${jako}` : `Dziś nie ma głosowań, ale w kuluarach stoją posłowie i dziennikarze, a drzwi gabinetów są otwarte.${jako}`}</p>
-      <p className="przyciski lewo"><button type="button" className="glowny" onClick={doSejmu}>{n ? 'Przejdź do Sejmu' : 'Tak, idę do Sejmu'}</button>{n > 0 && <button type="button" onClick={() => idz('parlament')}>Wolę listę głosowań</button>}<button type="button" className="cichy" onClick={() => ukryj(true)}>{n ? 'Nie teraz' : 'Nie, zostaję w biurze'}</button></p></div></article></section>;
+      <p className="przyciski lewo"><button type="button" className="glowny" onClick={() => doSejmu()}>{n ? 'Przejdź do Sejmu' : 'Tak, idę do Sejmu'}</button>{n > 0 && <button type="button" onClick={() => idz('parlament')}>Wolę listę głosowań</button>}<button type="button" className="cichy" onClick={() => ukryj(true)}>{n ? 'Nie teraz' : 'Nie, zostaję w biurze'}</button></p></div></article></section>;
 }
 export function Pulpit() {
   const { v, idz, wynik } = uzyjGry();
   const partie = [...v.partie].filter((p) => !p.zbiorcza && p.wycofana === null).sort((a, b) => b.sondaz - a.sondaz);
   const spokojnie = !v.wydarzenia.length && !v.sprawy.length && !v.oferty.length;
-  return <><h1 className="ukryte">Biuro</h1><div id="decyzje"><Skrzynka />{spokojnie && !wynik && <DoSejmu />}</div><Gabinet /><Kafle /><BanerEpoki /><Nowosci /><WToku /><Fale /><div className="pulpit">
+  return <><h1 className="ukryte">Biuro</h1><div id="decyzje"><Skrzynka />{spokojnie && !wynik && <DoSejmu />}<DoAmbasady /></div><Gabinet /><Kafle /><BanerEpoki /><Nowosci /><WToku /><Fale /><div className="pulpit">
     <div className="kolumna">
       <BanerWyborow />
       <NaPosiedzeniu />

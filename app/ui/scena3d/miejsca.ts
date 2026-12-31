@@ -1,4 +1,4 @@
-/** Kolejne miejsca do chodzenia: Sala Kolumnowa, hol Senatu, stołówka, Pałac Prezydencki i centrala partii. Wymiary w metrach. */
+/** Kolejne miejsca do chodzenia: Sala Kolumnowa, hol Senatu, stołówka i centrala partii. Wymiary w metrach. */
 import { BoxGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, type Material } from 'three';
 import { Dom, type Redakcja, type Strefa } from './budynki.ts';
 import type { Miejsce } from './ludzie.ts';
@@ -6,9 +6,9 @@ import { azur, drewno, godlo, kamien, litery, marmurRamki, marmurSenatu, medalio
 import { flagi, jasny, mat, obraz, polysk } from './wnetrza.ts';
 
 const PI = Math.PI;
-const stoi = (x: number, z: number, kat: number): Miejsce => ({ x, y: 0, z, kat, siedzi: false });
+export const stoi = (x: number, z: number, kat: number): Miejsce => ({ x, y: 0, z, kat, siedzi: false });
 /** Wieniec świec na mosiężnej obręczy. */
-function zyrandol(b: Dom, x: number, z: number, h: number, zwis = 1.3, r = 0.75): void {
+export function zyrandol(b: Dom, x: number, z: number, h: number, zwis = 1.3, r = 0.75): void {
   b.dodaj(b.mosiadz, new TorusGeometry(r, 0.03, 6, 28).rotateX(PI / 2).translate(x, h - zwis, z)).walec(b.mosiadz, x, h - zwis, z, 0.02, zwis, 0.02, 6);
   for (let i = 0; i < 12; i++) { const a = (i * PI) / 6; b.dodaj(b.lampa, new SphereGeometry(0.075, 8, 6).translate(x + Math.sin(a) * r, h - zwis + 0.1, z + Math.cos(a) * r)); }
 }
@@ -186,46 +186,6 @@ export function stolowka(): Strefa {
     .cel('drzwi', 'Wyjście', 'Wróć do holu', X, 1, { x: X - 1.3, z: 1.4, kat: -PI / 2 }, 1.7);
   b.napisy.push({ x: 0, z: -5.7, tekst: 'Lada' }, { x: 12.8, z: 1.3, tekst: 'Hol' });
   return b.skoncz({ wejscie: { x: X - 1.3, z: 2.2, kat: -PI / 2 - 0.12 }, gdzie: (x, z) => Math.abs(x) < X && z > Z0 && z < Z1, trasy: [[[9.8, 2.5], [-9.6, 2.5]], [[4.2, -2.4], [-4.4, -2.4]]], zasieg: 13, sila: 0.75, niebo: 2.05, slonce: [4, 16, 12] });
-}
-
-// ---------- Pałac Prezydencki ----------
-
-/** Hol z czerwonym chodnikiem, po lewej gabinet głowy państwa, po prawej kancelaria. */
-export function palacPrezydencki(tytul: string): Strefa {
-  const b = new Dom();
-  const [H, Z] = [5, 10];
-  const [kremowa, zolta, zielona, marmur, dywan, parkiet, bialyMarmur, chodnik, blekit] = [mat({ map: sztukateria('#f7f2e4', '#f1e8d0', H) }), mat({ map: sztukateria('#f3e6bd', '#eed9a0', H) }), mat({ map: sztukateria('#dfe6da', '#cfdacb', H) }), mat({ map: kamien('#e4dccb', [1.4, 1.4], 9, true) }), mat({ map: wykladzina('#a01c2c') }), mat({ map: drewno('#a8743f', 23) }), mat({ map: zlobki(), color: 0xffffff, emissive: 0x4a463c }), mat({ map: wykladzina('#7d2230') }), mat({ map: wykladzina('#3d5a7d') })];
-  b.biel.emissive.setHex(0x55524a);
-  b.podloga(marmur, -6, 0, 6, Z).sufit(-6, 0, 6, Z, H).blok(dywan, 0, 0, 5.4, 2, 0.012, 9).podloga(parkiet, -18, 0, -6, Z).sufit(-18, 0, -6, Z, H).podloga(parkiet, 6, 0, 17, Z).sufit(6, 0, 17, Z, H);
-  b.sciana('x', 0, -18, -6, H, zolta, [], null).sciana('x', 0, -6, 6, H, kremowa, [], null).sciana('x', 0, 6, 17, H, zielona, [], null).sciana('x', Z, -18, -6, H, zolta, [], null).sciana('x', Z, -6, 6, H, kremowa, [{ gdzie: 0, szer: 2.8, wys: 3.2, zamkniete: true }], null).sciana('x', Z, 6, 17, H, zielona, [], null);
-  b.sciana('z', -18, 0, Z, H, zolta, [], null).sciana('z', 17, 0, Z, H, zielona, [], null);
-  for (const [x, s] of [[-6, -1], [6, 1]] as const) b.sciana('z', x, 0, Z, H, kremowa, [{ gdzie: 6.6, szer: 2, wys: 2.9, skrzydla: s }], null);
-  for (const s of [-1, 1]) { for (const z of [2, 4.6, 8.8]) b.slup(bialyMarmur, s * 4.3, z, H, 0.32); b.kwiat(s * 5.3, 0.7, 1.9); }
-  zyrandol(b, 0, 5, H, 1.4, 0.9); zyrandol(b, -12, 5, H, 1.3, 0.8); zyrandol(b, 11.5, 5, H, 1.3, 0.7);
-  b.godloNa(0, 3.3, 0.14, 0, 1.4).tabliczka(tytul, '#7a1f2b', 0, 2, 0.14, 0, 2.6); flagi(b, [[-2.6, 0, 0.6, false], [-1.7, 0, 0.6, false], [1.7, 0, 0.6, false], [2.6, 0, 0.6, true]], 2.9, true);
-  b.tabliczka('GABINET', '#7a1f2b', -5.86, 3.4, 6.6, PI / 2, 1.6).tabliczka('KANCELARIA', '#2c3d72', 5.86, 3.4, 6.6, -PI / 2, 1.7);
-  // Gabinet: biurko, portrety, para foteli do rozmowy przy kominku
-  b.blok(chodnik, -12, 0, 4.8, 8, 0.015, 6);
-  const { za, goscie } = b.biurko(-12, 2.6, 1, 2.9);
-  b.godloNa(-12, 3.3, 0.14, 0, 1.1).obrazek(0, -15.4, 2.6, 0.15, 0, 2).obrazek(2, -8.4, 2.6, 0.15, 0, 2); flagi(b, [[-13.6, 0, 0.7, false], [-14.1, 0, 0.7, false], [-10.4, 0, 0.7, false], [-9.9, 0, 0.7, true]], 2.8, true);
-  b.mebel(marmur, -17.6, 0, 5, 0.6, 1.25, 2.2).blok(b.czarny, -17.28, 0, 5, 0.05, 0.85, 1.3).blok(b.zloto, -17.6, 1.25, 5, 0.7, 0.05, 2.4).obrazek(1, -17.86, 2.6, 5, PI / 2, 1.8);
-  const fotel = mat({ color: 0xc9b487 }, true);
-  b.kanapa(fotel, -15.6, 3.6, 0, 1.1).kanapa(fotel, -15.6, 6.4, PI, 1.1).mebel(b.jasneDrewno, -15.6, 0, 5, 0.8, 0.5, 0.8).walec(b.zloto, -15.6, 0.5, 5, 0.1, 0.18, 0.06, 12);
-  for (const x of [-15.2, -12, -8.8]) b.naScianie(b.szyba, x, 2.7, Z - 0.13, 1.7, 3, PI);
-  // Kancelaria: ministrowie przy biurkach i stół z dokumentami do podpisu
-  b.blok(blekit, 11.5, 0, 4.6, 8, 0.015, 5.4);
-  const biurka = [b.biurko(9, 2.5, 1, 2), b.biurko(14, 2.5, 1, 2)];
-  const narada = b.stol(11.7, 7, 3.6, 1.2, 'x', 5);
-  b.regalNa(11.5, 0.34, 0, 2.2).regalNa(16.66, 4.6, -PI / 2, 2.4).kwiat(16.3, 9.2, 1.7).obrazek(1, 14, 2.8, 0.15, 0, 1.5).obrazek(0, 9, 2.8, 0.15, 0, 1.5);
-  for (const x of [8.8, 11.6, 14.4]) b.naScianie(b.szyba, x, 2.7, Z - 0.13, 1.6, 3, PI);
-  b.miejsca['glowa'] = [za]; b.miejsca['kancelaria'] = [...biurka.map((x) => x.za), ...narada, goscie[1]!];
-  b.miejsca['straz'] = [stoi(-1.9, 8.9, PI), stoi(1.9, 8.9, PI)]; b.miejsca['kuluary'] = [stoi(-2.7, 3.4, 1.2), stoi(-1.9, 3.7, 1.2 + PI)];
-  for (const m of [...b.miejsca['straz'], ...b.miejsca['kuluary']]) b.zderz(m.x, m.z, 0.3, 0.3);
-  b.cel('audiencja', 'Gabinet prezydencki', 'Poproś o podpis albo o weto', -12, 4, { x: -12, z: 5.8, kat: PI }, 2.5)
-    .cel('kancelariaGlowy', 'Kancelaria', 'Ambasadorowie i drugi podpis', 9, 3.6, { x: 9, z: 5, kat: PI }, 1.9)
-    .cel('wyjazd', 'Wyjście z pałacu', 'Wróć na plac albo jedź dalej', 0, Z, { x: 0, z: Z - 1.3, kat: PI }, 1.8);
-  b.napisy.push({ x: -12, z: 5.2, tekst: 'Gabinet' }, { x: 11.5, z: 4.6, tekst: 'Kancelaria' }, { x: 0, z: 5, tekst: 'Hol' });
-  return b.skoncz({ wejscie: { x: 0, z: 8.4, kat: PI }, gdzie: (x, z) => x > -18 && x < 17 && z > 0 && z < Z, trasy: [[[1.2, 7.8], [1.2, 2.6]], [[-2, 6.6], [-8.2, 6.6]]], zasieg: 20, sila: 0.85, niebo: 2.05 });
 }
 
 // ---------- Centrala partii ----------

@@ -11,7 +11,7 @@ const TERMIN: Record<string, string> = { odwolanie: 'głosowanie nad odwołaniem
 const mld = (mln: number): string => (mln >= 1000 ? `${dziesiate(mln / 1000)} mld zł` : `${liczba(mln)} mln zł`);
 const stanOceny = (x: number): string => (x >= 60 ? 'dobra' : x >= 52 ? 'raczej dobra' : x > 47 ? 'przeciętna' : x > 40 ? 'słaba' : 'zła');
 
-function Jednostka({ id, w }: { id: string; w: WidokSamorzadu }) {
+export function Jednostka({ id, w, czesc }: { id: string; w: WidokSamorzadu; /** Bez wyboru widać wszystko. */ czesc?: 'rada' | 'urzad' }) {
   const { v, rob, zajete, osoba } = uzyjGry();
   const partia = uzyjPartii();
   const j: WidokJednostki | undefined = uzyjDanych('samorzadJednostka', { id });
@@ -24,7 +24,7 @@ function Jednostka({ id, w }: { id: string; w: WidokSamorzadu }) {
   const k = j.kierunki.find((x) => x.id === j.kierunek)!;
   const miejsce = j.rada[0]!.toUpperCase() + j.rada.slice(1);
   return <div className="kolumna boczna">
-    <Karta tytul={j.nazwa} dodatek={<span className="drobne">{liczba(j.ludnosc)} mieszkańców</span>}>
+    {czesc !== 'rada' && <Karta tytul={j.nazwa} dodatek={<span className="drobne">{liczba(j.ludnosc)} mieszkańców</span>}>
       {j.szef ? <p><Kropka kolor={partia(j.szef.partia)?.kolor ?? '#888'} /><b>{j.funkcja}</b>: {j.szef.osoba ? <button type="button" className="lacze" onClick={() => osoba(j.szef!.osoba!)}>{j.szef.nazwa}</button> : j.szef.nazwa}, {j.szef.wiek} l. ({skrot(j.szef.partia)}){j.szef.ostatniaKadencja && <span className="drobne"> Ostatnia kadencja: prawo pozwala na dwie.</span>}</p> : <p className="zle">Urząd pusty. Miastem kieruje komisarz wyznaczony przez rząd.</p>}
       {j.termin && <p className="wyroznione">{dataDluga(j.termin.data)}: {TERMIN[j.termin.typ]}.</p>}
       <dl className="liczby">
@@ -38,30 +38,30 @@ function Jednostka({ id, w }: { id: string; w: WidokSamorzadu }) {
       <div className="wiersz">{j.opieka ? <button type="button" disabled={blokada} onClick={() => void rob('opieka', { id, tak: false })}>Oddaj w ręce miejscowych</button> : j.mozeOpieka && <button type="button" className="glowny" disabled={blokada || w.opieka.length >= w.maksOpieka} onClick={() => void rob('opieka', { id, tak: true })}>Kieruj osobiście</button>}
         <Info>Możesz osobiście prowadzić najwyżej {w.maksOpieka} miejsca. Wtedy lokalne spory trafiają na Twój pulpit, a tam, gdzie na czele stoi Twoja partia, wybierasz też kierunek wydatków. W pozostałych decydują ludzie na miejscu.</Info>
         {!j.opieka && j.mozeOpieka && w.opieka.length >= w.maksOpieka && <span className="drobne">Masz już {w.maksOpieka} miejsca pod opieką.</span>}</div>
-    </Karta>
-    <Karta tytul={miejsce} dodatek={<span className={j.wiekszosc ? 'drobne' : 'zle'}>{rzadza} z {razem}, większość {j.potrzeba}</span>}>
+    </Karta>}
+    {czesc !== 'urzad' && <Karta tytul={miejsce} dodatek={<span className={j.wiekszosc ? 'drobne' : 'zle'}>{rzadza} z {razem}, większość {j.potrzeba}</span>}>
       <Sala razem={razem} kluby={j.sklad.map((x) => ({ id: x.partia, nazwa: partia(x.partia)?.nazwa ?? x.partia, kolor: partia(x.partia)?.kolor ?? '#888', ile: x.ile, strona: strona([x.partia]) }))} />
       <ul className="legenda">{j.sklad.map((x) => <li key={x.partia}><Kropka kolor={partia(x.partia)?.kolor ?? '#888'} />{skrot(x.partia)} <b>{x.ile}</b>{x.rzadzi && <span className="drobne">rządzi</span>}</li>)}</ul>
       {!j.wiekszosc && <p className="drobne">Rządzący nie mają większości. Rada może nie uchwalić budżetu i odmówić absolutorium.</p>}
-    </Karta>
-    <Karta tytul="Na co idą pieniądze">
+    </Karta>}
+    {czesc !== 'rada' && <Karta tytul="Na co idą pieniądze">
       {j.kieruje ? <label className="pole">Kierunek<select value={j.kierunek} disabled={blokada} onChange={(e) => void rob('kierunekSamorzadu', { id, kierunek: e.target.value })}>{j.kierunki.map((x) => <option key={x.id} value={x.id}>{x.nazwa}</option>)}</select></label> : <p><b>{k.nazwa}</b></p>}
       <p>{k.opis}</p>
       <p className="drobne">Pomaga na: {k.problemy.filter((x) => x.sila > 0).map((x) => x.nazwa.toLowerCase()).join(', ')}.{k.problemy.some((x) => x.sila < 0) ? ` Szkodzi: ${k.problemy.filter((x) => x.sila < 0).map((x) => x.nazwa.toLowerCase()).join(', ')}.` : ''} Dług: {k.koszt > 0.4 ? `rośnie o ok. ${dziesiate(k.koszt - 0.4)} pkt rocznie` : `spada o ok. ${dziesiate(0.4 - k.koszt)} pkt rocznie`}.</p>
       <h3>Gdzie jest gorzej niż w kraju</h3>
       <Tabela opis="Problemy regionu wobec średniej krajowej" glowka={['Problem', 'Tutaj', 'Kraj']} wiersze={j.problemy.map((p) => [p.nazwa, p.poziom, p.kraj])} />
-    </Karta>
+    </Karta>}
     {j.wybieraniPrzezLudzi && <Karta tytul="Najbliższe wybory prezydenta miasta">
       <label className="pole">Twój kandydat<select value={j.kandydat ?? ''} disabled={blokada} onChange={(e) => void rob('kandydatSamorzadu', { id, kto: e.target.value || null })}><option value="">Wybiorą lokalne władze partii</option>{w.ludzie.slice(0, 60).map((o) => <option key={o.id} value={o.id}>{o.nazwa}: {o.sila}{o.mandat ? ', po wygranej odda mandat' : ''}</option>)}</select></label>
       <p className="drobne">Liczba to średnia kompetencji i medialności. Urzędująca osoba ma dużą przewagę, zwłaszcza przy dobrej ocenie.</p>
     </Karta>}
-    {j.szef && j.szef.partia !== v.gracz && <Karta tytul="Odwołanie" dodatek={<Info>{j.wybieraniPrzezLudzi ? 'Prezydenta miasta odwołują tylko mieszkańcy w referendum. Zarządza je rada (3/5 składu) albo jedna dziesiąta wyborców podpisami. Wynik wiąże, gdy przyjdzie co najmniej 3/5 tych, którzy głosowali w ostatnich wyborach. Gdy rada przegra ważne referendum, sama zostaje rozwiązana.' : 'Wniosek podpisuje jedna czwarta rady. Po miesiącu rada głosuje tajnie i potrzebuje 3/5 ustawowego składu.'}</Info>}>
+    {czesc !== 'urzad' && j.szef && j.szef.partia !== v.gracz && <Karta tytul="Odwołanie" dodatek={<Info>{j.wybieraniPrzezLudzi ? 'Prezydenta miasta odwołują tylko mieszkańcy w referendum. Zarządza je rada (3/5 składu) albo jedna dziesiąta wyborców podpisami. Wynik wiąże, gdy przyjdzie co najmniej 3/5 tych, którzy głosowali w ostatnich wyborach. Gdy rada przegra ważne referendum, sama zostaje rozwiązana.' : 'Wniosek podpisuje jedna czwarta rady. Po miesiącu rada głosuje tajnie i potrzebuje 3/5 ustawowego składu.'}</Info>}>
       {j.odwolanie.prognoza && <p>Sztab liczy głosy w radzie: {j.odwolanie.prognoza.za}, potrzeba {j.odwolanie.prognoza.potrzeba}.</p>}
       <div className="wiersz"><button type="button" disabled={blokada || j.odwolanie.rada !== null} onClick={() => void rob('odwolanieSamorzadu', { id, sposob: 'rada' })}>{j.wybieraniPrzezLudzi ? 'Wniosek rady o referendum' : 'Złóż wniosek'}</button>
         {j.wybieraniPrzezLudzi && <button type="button" disabled={blokada || j.odwolanie.podpisy !== null} onClick={() => void rob('odwolanieSamorzadu', { id, sposob: 'podpisy' })}>Zbierz podpisy ({zl(j.odwolanie.koszt)})</button>}</div>
       {[...new Set([j.odwolanie.rada, j.odwolanie.podpisy])].filter(Boolean).map((x) => <p key={x} className="drobne">{x}</p>)}
     </Karta>}
-    {j.historia.length > 0 && <Karta tytul="Ostatnio"><ul className="bez-numerow">{j.historia.map((h, i) => <li key={i}><span className="drobne">{dataDluga(h.data)}</span> {h.tekst}</li>)}</ul></Karta>}
+    {czesc !== 'rada' && j.historia.length > 0 && <Karta tytul="Ostatnio"><ul className="bez-numerow">{j.historia.map((h, i) => <li key={i}><span className="drobne">{dataDluga(h.data)}</span> {h.tekst}</li>)}</ul></Karta>}
   </div>;
 }
 
@@ -135,10 +135,10 @@ function Wojewodowie({ w }: { w: WidokSamorzadu }) {
   </Karta>;
 }
 
-export function Samorzad() {
+export function Samorzad({ start = 'mapa' }: { start?: string }) {
   const { v } = uzyjGry();
   const w = uzyjDanych('samorzad');
-  const [z, ustawZ] = useState('mapa');
+  const [z, ustawZ] = useState(start);
   if (!w) return <Stan tytul="Samorząd" />;
   const m = w.stan[v.gracz] ?? { region: 0, powiat: 0, miasto: 0, szefowie: 0 };
   const rzadzimy = (r: Rodzaj): number => w.jednostki.filter((j) => j.rodzaj === r && j.szef?.partia === v.gracz).length;

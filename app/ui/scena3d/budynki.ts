@@ -1,10 +1,10 @@
-/** Budynki do chodzenia: gmach Sejmu z kuluarami i gabinetami, plac przed nim, kancelaria premiera i ministerstwo. Wymiary w metrach. */
-import { type BufferGeometry, CanvasTexture, BoxGeometry, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, IcosahedronGeometry, PlaneGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, type Group, type Material } from 'three';
+/** Budynki do chodzenia: gmach Sejmu z kuluarami i gabinetami, plac przed nim, gabinet ministra. Wymiary w metrach. */
+import { type BufferGeometry, CanvasTexture, BoxGeometry, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, IcosahedronGeometry, PlaneGeometry, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, type Group, type Material } from 'three';
 import { naKolorze } from '../czesci.tsx';
 import type { Miejsce } from './ludzie.ts';
-import { drewno, elewacja, etykieta, godlo, kamien, kratka, meander, okno, pejzaz, regal, szachownica, sztukateria, szyld, tablicaMarmur, wykladzina, zlobki } from './tekstury.ts';
+import { drewno, elewacja, etykieta, godlo, kamien, kratka, meander, okno, pejzaz, regal, sztukateria, szyld, tablicaMarmur, wykladzina, zlobki } from './tekstury.ts';
 import { prostokat, teren, type Prostokat, type Punkt, type Teren } from './teren.ts';
-import { Budowa, flagi, fotele, jasny, krzesla, mat, obraz, pierscien, polysk, swiatlo } from './wnetrza.ts';
+import { Budowa, flagi, fotele, jasny, krzesla, krzeslaPalacowe, mat, obraz, pierscien, polysk, swiatlo } from './wnetrza.ts';
 
 /** Miejsce, w którym da się coś zrobić. `stan`: gdzie staje gracz, który przenosi się tu z planu budynku. */
 export interface Cel { id: string; nazwa: string; akcja: string; x: number; z: number; zasieg: number; stan: Punkt }
@@ -23,6 +23,7 @@ type Punkt3 = readonly [number, number, number];
 const pow = <T,>(n: number, f: (i: number) => T): T[] => Array.from({ length: n }, (_, i) => f(i));
 interface Drzwi { gdzie: number; szer?: number; wys?: number; /** Zamknięte prowadzą do innej części budynku, a otwarte do pokoju. */ zamkniete?: boolean; od?: number; /** Po której stronie stoją otwarte skrzydła. */ skrzydla?: -1 | 1; rama?: Material }
 
+type Krzeslo = 'skora' | 'goscie' | 'stol' | 'bistro' | 'bezowe' | 'zlote' | 'czarne';
 /** Budowa z kolizjami: każda ściana i każdy mebel zostawia ślad na planie. */
 export class Dom extends Budowa {
   readonly plan: Prostokat[] = [];
@@ -31,7 +32,7 @@ export class Dom extends Budowa {
   /** Ściany niższego piętra nie zasłaniają ludzi na wyższym. */
   niska = false;
   override dodaj(m: Material, g: BufferGeometry): this { return super.dodaj(m, this.poziom ? g.translate(0, this.poziom, 0) : g); }
-  readonly siedzenia: Record<'skora' | 'goscie' | 'stol' | 'bistro', Miejsce[]> = { skora: [], goscie: [], stol: [], bistro: [] };
+  readonly siedzenia: Record<Krzeslo, Miejsce[]> = { skora: [], goscie: [], stol: [], bistro: [], bezowe: [], zlote: [], czarne: [] };
   readonly cele: Cel[] = [];
   readonly miejsca: Record<string, Miejsce[]> = {};
   readonly napisy: Strefa['napisy'] = [];
@@ -137,12 +138,18 @@ export class Dom extends Budowa {
     if (kolizja) this.zderz((a[0] + b[0]) / 2, (a[2] + b[2]) / 2, Math.max(0.1, Math.abs(b[0] - a[0])), Math.max(0.1, Math.abs(b[2] - a[2])));
     return this;
   }
+  /** Arkada: półkole wycięte w prostokącie, do wstawienia nad otworem. `kat`: 0, gdy ściana biegnie wzdłuż x. */
+  arkada(m: Material, x: number, y: number, z: number, w: number, kat: number, gr = 0.22): this {
+    const [r, s] = [w / 2, new Shape()];
+    s.moveTo(-r - 0.12, 0); s.lineTo(-r - 0.12, r + 0.12); s.lineTo(r + 0.12, r + 0.12); s.lineTo(r + 0.12, 0); s.lineTo(r, 0); s.absarc(0, 0, r, 0, PI, false); s.lineTo(-r - 0.12, 0);
+    return this.dodaj(m, new ExtrudeGeometry(s, { depth: gr, bevelEnabled: false, curveSegments: 20 }).translate(0, 0, -gr / 2).rotateY(kat).translate(x, y, z)).dodaj(this.bialy, new TorusGeometry(r + 0.05, 0.06, 6, 28, PI).rotateY(kat).translate(x + (Math.sin(kat) * gr) / 2, y, z + (Math.cos(kat) * gr) / 2));
+  }
   regalNa(x: number, z: number, kat: number, w = 2.2): this {
     const bok = Math.abs(Math.sin(kat)) > 0.5;
     this.mebel(this.drewno, x, 0, z, bok ? 0.38 : w, 2.35, bok ? w : 0.38);
     return this.naScianie(this.ksiazki, x + Math.sin(kat) * 0.2, 1.2, z + Math.cos(kat) * 0.2, w - 0.12, 2.16, kat);
   }
-  siedzenie(rodzaj: 'skora' | 'goscie' | 'stol' | 'bistro', x: number, z: number, kat: number): Miejsce { const m = { x, y: this.poziom, z, kat, siedzi: true }; this.siedzenia[rodzaj].push(m); this.zderz(x, z, 0.5, 0.5); return m; }
+  siedzenie(rodzaj: Krzeslo, x: number, z: number, kat: number): Miejsce { const m = { x, y: this.poziom, z, kat, siedzi: true }; this.siedzenia[rodzaj].push(m); this.zderz(x, z, 0.5, 0.5); return m; }
   kanapa(m: Material, x: number, z: number, kat: number, w = 2): this {
     const bok = Math.abs(Math.sin(kat)) > 0.5;
     const [sx, sz] = [Math.sin(kat), Math.cos(kat)];
@@ -205,6 +212,8 @@ export class Dom extends Budowa {
     if (this.siedzenia.skora.length) fotele(g, this.siedzenia.skora, 0x3a211a, 0x2a2522, true);
     if (this.siedzenia.goscie.length) fotele(g, this.siedzenia.goscie, 0x7a2430, 0x4a3322, false);
     if (this.siedzenia.stol.length) fotele(g, this.siedzenia.stol, 0x3b4658, 0x8a8d92, true);
+    for (const [k, kolor, nogi] of [['bezowe', 0xc4ab96, 0x4a3a30], ['czarne', 0x24262b, 0x8a8d92]] as const) if (this.siedzenia[k].length) fotele(g, this.siedzenia[k], kolor, nogi, true);
+    if (this.siedzenia.zlote.length) krzeslaPalacowe(g, this.siedzenia.zlote);
     if (this.siedzenia.bistro.length) krzesla(g, this.siedzenia.bistro);
     swiatlo(g, o.slonce ?? [6, 18, 7], o.zasieg, o.sila ?? 0.95, o.niebo ?? 2, o.ziemia ?? 0xb8a890, o.srodek);
     return { grupa: g, teren: teren(this.plan, o.gdzie, o.y), wejscie: o.wejscie, cele: this.cele, miejsca: this.miejsca, trasy: o.trasy, tlo: o.tlo ?? 0x1c1a17, napisy: this.napisy };
@@ -487,39 +496,6 @@ export function plac(): Strefa {
   return b.skoncz({ wejscie: { x: 0, z: 1.2, kat: 0 }, gdzie: (x, z) => Math.abs(x) < 38 && z > -0.1 && z < 18.4, trasy: [[[-34, 15.4], [34, 15.4]], [[30, 14.6], [-30, 14.6]], [[1.6, 3.4], [1.6, 14.8], [22, 15.9], [1.6, 14.8]]], tlo: 0xbfd9ec, slonce: [14, 26, 24], zasieg: 36, sila: 2.1, niebo: 1.7, ziemia: 0x8a8f7a });
 }
 
-// ---------- Kancelaria premiera ----------
-
-export function kancelaria(): Strefa {
-  const b = new Dom();
-  const [sciana, zielona, posadzka, dywan, parkiet, trzon] = [mat({ color: 0xf0e7d2 }), mat({ color: 0xb9cbb8 }), mat({ map: szachownica() }), mat({ map: wykladzina('#8a1f2c') }), mat({ map: drewno('#8f5f39', 23) }), mat({ map: kamien('#d9d0bd', [0.8, 2.4], 33, true) })];
-  const [H, Z] = [4.6, 10];
-  // Hol, po lewej gabinet premiera, po prawej sala Rady Ministrów
-  b.podloga(posadzka, -6, 0, 6, Z).blok(dywan, 0, 0, 5, 2.2, 0.012, 9.6).sufit(-6, 0, 6, Z, H).podloga(parkiet, -17, 0, -6, Z).sufit(-17, 0, -6, Z, H).podloga(parkiet, 6, 0, 21, Z).sufit(6, 0, 21, Z, H);
-  b.sciana('x', 0, -17, 21, H, sciana).sciana('x', Z, -17, 21, H, sciana, [{ gdzie: 0, szer: 2.6, wys: 3, zamkniete: true }]).sciana('z', -17, 0, Z, H, zielona).sciana('z', 21, 0, Z, H, zielona).sciana('z', -6, 0, Z, H, sciana, [{ gdzie: 6.5, szer: 1.7, wys: 2.7 }]).sciana('z', 6, 0, Z, H, sciana, [{ gdzie: 6.5, szer: 1.7, wys: 2.7 }]);
-  for (const s of [-1, 1]) { b.kolumna(trzon, s * 3.6, 2.4, H, 0.34).kolumna(trzon, s * 3.6, 7.6, H, 0.34).kwiat(s * 5.3, 0.7, 1.8).obrazek(s + 1, s * 5.86, 2.2, 2.6, -s * PI / 2, 1.8); b.blok(b.lampa, 0, H - 0.07, 5 + s * 2.4, 1.6, 0.06, 1); }
-  b.godloNa(0, 3.15, 0.14, 0, 1.3).tabliczka('KANCELARIA PREMIERA', '#7a1f2b', 0, 2, 0.14, 0, 2.6); flagi(b, [[-1.7, 0, 0.7, false], [1.7, 0, 0.7, true]], 2.7);
-  b.tabliczka('GABINET PREMIERA', '#7a1f2b', -5.86, 3.1, 6.5, PI / 2, 2).tabliczka('RADA MINISTRÓW', '#2c3d72', 5.86, 3.1, 6.5, -PI / 2, 2);
-  b.mebel(b.drewno, 4.4, 0, 4.9, 0.8, 1.05, 2).blok(b.bialy, 4.4, 1.05, 4.9, 0.9, 0.04, 2.1);
-  // Gabinet premiera
-  b.blok(dywan, -11.5, 0, 4.6, 7, 0.015, 5.6).blok(b.lampa, -11.5, H - 0.07, 5, 2.4, 0.06, 1.2);
-  const { za, goscie } = b.biurko(-11.5, 2.6, 1, 2.8);
-  b.godloNa(-11.5, 3.1, 0.14, 0, 1).regalNa(-14.6, 0.34, 0, 2.8).regalNa(-8.4, 0.34, 0, 2.8).kwiat(-16.3, 0.8, 1.8); flagi(b, [[-12.9, 0, 0.8, false], [-13.35, 0, 0.8, false], [-10.1, 0, 0.8, true], [-9.65, 0, 0.8, true]], 2.6);
-  const skora = mat({ color: 0x6b2f25 }, true);
-  b.kanapa(skora, -14.3, 7.2, 0, 2.4).kanapa(skora, -14.3, 9.2, PI, 2.4).mebel(b.jasneDrewno, -14.3, 0, 8.2, 1.4, 0.42, 0.6).obrazek(0, -16.86, 2.2, 5, PI / 2, 2.2);
-  for (const x of [-14.6, -11.5, -8.4]) b.naScianie(b.szyba, x, 2.6, Z - 0.14, 1.7, 2.6, PI);
-  b.miejsca['premier'] = [za, ...goscie, { x: -8.6, y: 0, z: 4.2, kat: -PI / 2, siedzi: false }];
-  // Sala Rady Ministrów: długi stół, premier na czele
-  b.blok(mat({ map: wykladzina('#33486b') }), 13.5, 0, 4.6, 13, 0.015, 7);
-  b.miejsca['rada'] = b.stol(13.5, 4.6, 10.6, 1.9, 'x', 21, 'skora');
-  for (const s of [-1, 1]) b.blok(b.lampa, 13.5 + s * 3, H - 0.07, 4.8, 2.4, 0.06, 1); b.godloNa(20.86, 3, 4.6, -PI / 2, 1); flagi(b, [[20.4, 0, 3, false], [20.4, 0, 6.2, true]], 2.6);
-  for (const x of [8.6, 11.9, 15.2, 18.5]) b.naScianie(b.szyba, x, 2.6, Z - 0.14, 1.7, 2.6, PI); b.obrazek(2, 10, 2.4, 0.14, 0, 2).obrazek(1, 17, 2.4, 0.14, 0, 2);
-  b.miejsca['straz'] = [{ x: 1.9, y: 0, z: 9.2, kat: PI, siedzi: false }]; b.miejsca['kuluary'] = [{ x: 5.25, y: 0, z: 4.9, kat: -PI / 2, siedzi: false }, { x: -2, y: 0, z: 4.2, kat: 1.3, siedzi: false }, { x: -1.2, y: 0, z: 4.4, kat: 1.3 + PI, siedzi: false }];
-  for (const m of b.miejsca['kuluary'].slice(1)) b.zderz(m.x, m.z, 0.3, 0.3);
-  b.cel('premier', 'Gabinet premiera', 'Sprawy rządu', -11.5, 4, { x: -11.5, z: 5.6, kat: PI }, 2.5).cel('rada', 'Sala Rady Ministrów', 'Rząd i jego programy', 8.2, 5.8, { x: 7.1, z: 6.5, kat: PI / 2 + 0.2 }, 2).cel('wyjazd', 'Wyjście z kancelarii', 'Wróć na plac albo jedź dalej', 0, Z, { x: 0, z: Z - 1.3, kat: PI }, 1.8);
-  b.napisy.push({ x: -11.5, z: 5, tekst: 'Gabinet premiera' }, { x: 13.5, z: 8.2, tekst: 'Rada Ministrów' }, { x: 0, z: 5, tekst: 'Hol' });
-  return b.skoncz({ wejscie: { x: 0, z: 8.4, kat: PI }, gdzie: (x, z) => x > -17 && x < 21 && z > 0 && z < Z, trasy: [[[1.6, 8], [1.6, 3], [-0.4, 2.4], [1.6, 3]], [[-2, 6.5], [-7.4, 6.5]]], zasieg: 20 });
-}
-
 // ---------- Ministerstwo ----------
 
 type Rekwizyt = 'globus' | 'sejf' | 'makieta' | 'pojazd' | 'rosliny' | 'ksiazki' | 'ekrany' | 'puchar' | 'waga' | 'apteczka';
@@ -529,6 +505,7 @@ const RESORTY: Record<string, readonly [string, string, Rekwizyt]> = {
   infrastruktura: ['#6b5a2a', '🚆', 'pojazd'], rolnictwo: ['#6f7a26', '🌾', 'rosliny'], klimat: ['#2f7a4a', '🌳', 'rosliny'], energia: ['#b5891f', '⚡', 'makieta'], aktywa: ['#3f4757', '🏭', 'makieta'], cyfryzacja: ['#3a3f9a', '💻', 'ekrany'], rozwoj: ['#8a4a2a', '🏗️', 'makieta'], fundusze: ['#1f3f8f', '🇪🇺', 'globus'],
   nauka: ['#4a3f8a', '🔬', 'ksiazki'], kultura: ['#8a2f3f', '🎭', 'ksiazki'], sport: ['#b0382a', '🏅', 'puchar'],
 };
+export const kolorResortu = (id: string): string => RESORTY[id]?.[0] ?? '#3f4757';
 function rekwizyt(b: Dom, co: Rekwizyt, kolor: Material, x: number, z: number): void {
   b.mebel(b.drewno, x, 0, z, 1.5, 0.75, 0.9);
   const y = 0.75;
@@ -561,7 +538,7 @@ export function ministerstwo(id: string, nazwa: string): Strefa {
   rekwizyt(b, co, barwa, 13.4, 4.8); b.stol(7.2, 7.7, 2, 1.1, 'x', 3);
   for (const x of [-0.2, 2.6, 7.2, 10, 12.8]) b.naScianie(b.szyba, x, 2.1, Z - 0.14, 1.6, 2.1, PI); for (const x of [-0.5, 9.8]) b.blok(b.lampa, x, H - 0.07, 4.6, 2.2, 0.06, 1);
   b.miejsca['sekretariat'] = [s.za]; b.miejsca['minister'] = [g.za, { x: 12, y: 0, z: 4.2, kat: -2.2, siedzi: false }]; b.miejsca['kuluary'] = [{ x: 2.3, y: 0, z: 7.8, kat: -2, siedzi: false }];
-  b.cel('minister', 'Gabinet ministra', 'Sprawy resortu', 9.8, 4.1, { x: 9.8, z: 5.7, kat: PI }, 2.5).cel('sekretariat', 'Sekretariat', 'Zapytaj, nad czym pracuje resort', 0.4, 3.6, { x: 0.4, z: 5, kat: PI }, 1.8).cel('wyjazd', 'Wyjście z ministerstwa', 'Wróć na plac albo jedź dalej', -2.4, Z, { x: -2.4, z: Z - 1.3, kat: PI }, 1.8);
+  b.cel('minister', 'Gabinet ministra', 'Sprawy resortu', 9.8, 4.1, { x: 9.8, z: 5.7, kat: PI }, 2.5).cel('sekretariat', 'Sekretariat', 'Zapytaj, nad czym pracuje resort', 0.4, 3.6, { x: 0.4, z: 5, kat: PI }, 1.8).cel('drzwi', 'Wyjście z gabinetu', 'Wróć na korytarz kancelarii', -2.4, Z, { x: -2.4, z: Z - 1.3, kat: 0 }, 1.8);
   b.napisy.push({ x: -0.5, z: 6.4, tekst: 'Sekretariat' }, { x: 9.6, z: 6, tekst: 'Gabinet' });
   return b.skoncz({ wejscie: { x: -2.4, z: 7.6, kat: PI - 0.4 }, gdzie: (x, z) => x > -5 && x < 15 && z > 0 && z < Z, trasy: [[[-3, 6.2], [5.6, 6.2]]], zasieg: 15 });
 }

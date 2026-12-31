@@ -276,10 +276,10 @@ function WyboryUE({ w, rob }: { w: WidokUnii; rob: Rob }) {
   </div>;
 }
 
-export function Unia() {
+export function Unia({ start }: { start?: string }) {
   const { v, sl, rob } = uzyjGry();
   const w = uzyjDanych('unia');
-  const [zakladka, ustaw] = useState(v.unia.glosowania.length || v.unia.ostatnie.length ? 'akty' : 'delegacja');
+  const [zakladka, ustaw] = useState(start ?? (v.unia.glosowania.length || v.unia.ostatnie.length ? 'akty' : 'delegacja'));
   const [pokaz, ustawPokaz] = useState<{ akt: WidokAktu; gdzie: 'rada' | 'parlament' } | null>(null);
   konce = Object.fromEntries(sl.osie.map((o) => [o.nazwa, [`w stronę: ${o.lewy}`, `w stronę: ${o.prawy}`] as const]));
   if (!w) return <Stan tytul="Unia Europejska" />;

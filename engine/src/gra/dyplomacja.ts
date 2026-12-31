@@ -6,7 +6,7 @@ import { losujPolityka, osoba } from './osoby.ts';
 import { partiaResortu } from './rzad.ts';
 import { faza, zastosuj, zmienOcene } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
-import { nazwaOsoby, ogranicz, partia, zapisz, znajdz, type AktPanstwa, type Ambasador, type Dyplomacja, type Sprawa, type StanGry, type Swiat, type Wizyta } from './stan.ts';
+import { nazwaOsoby, ogranicz, partia, zapisz, znajdz, type AktPanstwa, type Ambasador, type Dyplomacja, type ProgramWizyty, type Sprawa, type StanGry, type Swiat, type Wizyta } from './stan.ts';
 import { zmienRelacje } from './unia.ts';
 import { duza, szefRzadu } from './ustawy.ts';
 
@@ -168,6 +168,20 @@ function planuj(s: StanGry, x: Omit<Wizyta, 'nr' | 'stan'>): void {
   s.dyplomacja.wizyty = [...s.dyplomacja.wizyty, { nr: ++s.dyplomacja.numer, stan: 'plan' as const, ...x }].slice(-50);
   odnotuj(s, `wizyta/${x.panstwo}`);
 }
+export const PROGRAMY_WIZYT: readonly { id: ProgramWizyty; nazwa: string; opis: string; los: number; stosunki: number; lider: number; premia: number }[] = [
+  { id: 'rozmowy', nazwa: 'Długie rozmowy', opis: 'Mniej zdjęć, więcej godzin przy stole. Trudniej o wpadkę i o wielki sukces wizerunkowy.', los: 0.4, stosunki: 1.15, lider: 0.5, premia: 0.15 },
+  { id: 'kamery', nazwa: 'Dużo kamer', opis: 'Każdy uścisk dłoni na żywo. Udana wizyta mocno pomaga, a nieudana mocno szkodzi.', los: 1.2, stosunki: 1, lider: 2, premia: 0 },
+  { id: 'rodacy', nazwa: 'Spotkanie z rodakami', opis: 'Ciepłe przyjęcie i pewne punkty w kraju. Gospodarze dostają mniej czasu.', los: 0.7, stosunki: 0.6, lider: 1, premia: 0 },
+];
+/** Program można zmieniać aż do wyjazdu. Nic nie kosztuje, bo układa go ambasada. */
+export function ulozProgram(w: Swiat, s: StanGry, nr: number, program: ProgramWizyty): Odpowiedz {
+  const x = s.dyplomacja.wizyty.find((y) => y.nr === nr && y.stan === 'plan' && y.kierunek === 'tam');
+  const p = PROGRAMY_WIZYT.find((y) => y.id === program);
+  if (!x || !p) return { ok: false, powod: 'Tego wyjazdu nie ma już w planie.' };
+  if (partiaPodrozy(s, x.kto) !== s.gracz) return { ok: false, powod: 'To nie Wasza wizyta.' };
+  x.program = program;
+  return { ok: true, opis: `${placowka(w, x.panstwo).stolica}, program wizyty: ${p.nazwa.toLowerCase()}.` };
+}
 const partiaPodrozy = (s: StanGry, kto: Wizyta['kto']): string => (kto === 'glowa' ? s.glowa.partia : kto === 'minister' ? resortDyplomacji(s) : kto === 'szef' ? szefRzadu(s) : s.gracz);
 const WYNIKI = ['Rozmowy zakończyły się wcześniej, niż planowano. Zdjęć prawie nie ma.', 'Poprawna wizyta: uściski dłoni i komunikat na pół strony.', 'Udana wizyta. Delegacje podpisują wspólny plan.', 'Przełom. Zagraniczna prasa pisze o nowym otwarciu.'] as const;
 function odbadz(w: Swiat, s: StanGry, x: Wizyta): void {
@@ -177,14 +191,15 @@ function odbadz(w: Swiat, s: StanGry, x: Wizyta): void {
   if (!id || !o) { x.stan = 'odwolana'; x.wynik = 'Wyjazd odwołany.'; return; }
   const los = strumien(s.ziarno, `wizyta/${x.nr}`);
   const amb = s.dyplomacja.ambasadorowie[x.panstwo];
+  const program = PROGRAMY_WIZYT.find((q) => q.id === x.program);
   // Dobry ambasador przygotowuje wizytę miesiącami. Bez niego łatwiej o wpadkę
-  const y = (o.cechy.negocjacje + 0.7 * o.cechy.charyzma + 0.4 * o.cechy.kompetencje - 115) / 45 + stosunki(s, x.panstwo) / 75 + (amb ? (amb.klasa - 45) / 60 : -0.45) + 0.8 * normalna(los) + (x.kto === 'lider' ? -0.2 : 0);
+  const y = (o.cechy.negocjacje + 0.7 * o.cechy.charyzma + 0.4 * o.cechy.kompetencje - 115) / 45 + stosunki(s, x.panstwo) / 75 + (amb ? (amb.klasa - 45) / 60 : -0.45) + (program?.los ?? 0.8) * normalna(los) + (program?.premia ?? 0) + (x.kto === 'lider' ? -0.2 : 0);
   const ocena = y < -0.7 ? 0 : y < 0.35 ? 1 : y < 1.7 ? 2 : 3;
   const t = znajdz(w.t.dyplomacja.tematy, x.temat, 'temat');
   const urzad = x.kto === 'lider' ? 0.35 : x.kto === 'minister' ? 0.6 : 1;
-  zmienStosunki(s, x.panstwo, [-6, 1, 4, 8][ocena]! * urzad + (ocena > 1 ? t.relacje * 0.5 * urzad : 0));
+  zmienStosunki(s, x.panstwo, [-6, 1, 4, 8][ocena]! * urzad * (ocena ? program?.stosunki ?? 1 : 1) + (ocena > 1 ? t.relacje * 0.5 * urzad : 0));
   if (ocena > 1) zastosuj(w, s, x.kto === 'lider' ? t.skutki.filter((q) => q.co !== 'problem') : t.skutki, id, `Wizyta ${p.w}`, (ocena - 1) * 0.6 * urzad * (0.5 + p.ranga / 4));
-  zmienOcene(s, id, 'lider', [-0.8, 0, 0.5, 1.2][ocena]! * (x.kto === 'minister' ? 0.4 : 1));
+  zmienOcene(s, id, 'lider', ([-0.8, 0, 0.5, 1.2][ocena]! * (program?.lider ?? 1) + (x.program === 'rodacy' ? 0.3 : 0)) * (x.kto === 'minister' ? 0.4 : 1));
   x.stan = 'odbyta'; x.data = s.data; x.ocena = ocena; x.wynik = WYNIKI[ocena]!;
   zapisz(s, 'unia', `Wizyta ${p.w} (${NAZWA_KTO[x.kto]}: ${nazwaOsoby(o)}). Temat: ${t.nazwa.toLowerCase()}. ${WYNIKI[ocena]}`, id, id === s.gracz && p.ranga >= 2);
 }
@@ -307,6 +322,7 @@ export function widokDyplomacji(w: Swiat, s: StanGry) {
     obsadzone: Object.values(d.ambasadorowie).filter(Boolean).length,
     akty: [...d.akty].reverse().map((a) => ({ nr: a.nr, od: a.od, data: a.data, stan: a.stan, odpowiedz: a.odpowiedz ?? null, ...(a.wzor === AMBASADORZY && a.stan !== 'czeka' ? { nazwa: `Nominacje ambasadorskie (${a.ambasadorowie?.length ?? 0})`, opis: '', podstawa: 'ustawa o służbie zagranicznej, art. 39 ust. 1' } : opisAktu(w, s, a)), nasz: (a.od === 'rzad' ? szefRzadu(s) : s.glowa.partia) === s.gracz, szansa: a.stan === 'czeka' ? (szansaPodpisu(s, a) > 0.75 ? 'duża' : szansaPodpisu(s, a) > 0.4 ? 'umiarkowana' : 'mała') : null, prosba: !niedawno(s, `prosba/${a.nr}`, 20) })),
     mozliwe: mozliweAkty(w, s), kto: ktoMozeJechac(w, s), tematy: w.t.dyplomacja.tematy.map((t) => ({ id: t.id, nazwa: t.nazwa, opis: t.opis })),
+    programy: PROGRAMY_WIZYT.map(({ id, nazwa, opis }) => ({ id, nazwa, opis })),
     wizyty: [...d.wizyty].reverse().map((x) => ({ ...x, nazwa: placowka(w, x.panstwo).nazwa, ktoNazwa: x.kto === 'glowa' ? w.t.kraj.ustroj.glowa : NAZWA_KTO[x.kto], partia: x.stan === 'plan' ? partiaPodrozy(s, x.kto) : null, tematNazwa: w.t.dyplomacja.tematy.find((t) => t.id === x.temat)?.nazwa ?? '', zostalo: x.termin - s.tydzien })),
   };
 }

@@ -69,7 +69,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const [wieczor, ustawWieczor] = useState(v.faza === 'po');
   const [czlowiek, ustawCzlowieka] = useState<string | null>(null);
   const [sala, ustawSale] = useState<{ relacje: number[]; koniec: boolean; izba?: 0 | 1 | undefined } | null>(null);
-  const [spacer, ustawSpacer] = useState(false);
+  const [spacer, ustawSpacer] = useState<{ dokad?: string | undefined } | null>(null);
   const [rozmowaPominieta, ustawRozmowe] = useState(false);
   const [archiwalny, ustawArchiwalny] = useState<string | null>(null);
   const [dawnaUroczystosc, ustawUroczystosc] = useState<number | null>(null);
@@ -124,7 +124,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       const r = await wolaj('tura');
       ustawWynik(null);
       ustawPominiete(false);
-      ustawSpacer(false);
+      ustawSpacer(null);
       ustawPoprzedni(v);
       ustawRozmowe(false);
       if (r.widok.noweOsiagniecia.some((o) => !v.noweOsiagniecia.some((y) => y.id === o.id))) zagraj('sukces');
@@ -136,8 +136,8 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
     });
   }, [v, zablokuj, ustawV, idz, transmisje]);
   const naSale = useCallback((relacje: number[] = [], izba?: 0 | 1) => ustawSale({ relacje, koniec: !relacje.length, izba }), []);
-  const doSejmu = useCallback(() => { ustawDymek(null); ustawSpacer(true); }, []);
-  const zSejmu = useCallback(() => { ustawSpacer(false); idz('pulpit'); }, [idz]);
+  const doSejmu = useCallback((dokad?: string) => { ustawDymek(null); ustawSpacer({ dokad }); }, []);
+  const zSejmu = useCallback(() => { ustawSpacer(null); idz('pulpit'); }, [idz]);
   // Przed końcem tygodnia ważne głosowanie odbywa się na oczach gracza
   const doSali = !v.dzienna && sama && v.posiedzenie.some((p) => p.wazny || transmisje === 'wszystkie');
   const dalej = useCallback(() => { ustawWieczor(false); koniecTury(); }, [koniecTury]);
@@ -176,7 +176,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   if (uroczystosc !== null && !sala) return <Gra.Provider value={kontekst}><Oslona><Suspense fallback={<p aria-busy>Goście zajmują miejsca…</p>}><Uroczystosc key={uroczystosc} numer={uroczystosc} zamknij={poUroczystosci} /></Suspense></Oslona></Gra.Provider>;
   if (v.studio && !rozmowaPominieta && !sala) return <Gra.Provider value={kontekst}><RozmowaWStudiu pomin={() => ustawRozmowe(true)} />{dymki}</Gra.Provider>;
   if (sala) return <Gra.Provider value={kontekst}><Posiedzenie key={sala.relacje.join()} relacje={sala.relacje} izba={sala.izba} zamknij={() => ustawSale(null)} koniec={sala.koniec ? koniecTury : null} />{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
-  if (spacer && v.faza !== 'po') return <Gra.Provider value={kontekst}><Oslona><Suspense fallback={<main className="swiat-czeka" aria-busy>Idziemy na Wiejską…</main>}><Swiat zamknij={zSejmu} ekrany={TRESC} /></Suspense></Oslona>{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
+  if (spacer && v.faza !== 'po') return <Gra.Provider value={kontekst}><Oslona><Suspense fallback={<main className="swiat-czeka" aria-busy>{spacer.dokad ? 'Samochód już czeka…' : 'Idziemy na Wiejską…'}</main>}><Swiat start={spacer} zamknij={zSejmu} ekrany={TRESC} /></Suspense></Oslona>{dymki}{czlowiek && <Oslona key={czlowiek}><OknoOsoby id={czlowiek} zamknij={() => ustawCzlowieka(null)} /></Oslona>}</Gra.Provider>;
   return <Gra.Provider value={kontekst}>
     <a className="pomin" href="#tresc">Przejdź do treści</a>
     <div className="uklad" style={{ ['--moj' as string]: ja.kolor }}>

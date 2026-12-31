@@ -6,6 +6,7 @@ import { prostokat, przesun, teren, type Punkt, type Teren } from '../../app/ui/
 const pedzel: unknown = new Proxy(() => undefined, { get: (_, k) => (k === Symbol.toPrimitive ? () => 1 : k === 'width' ? 10 : pedzel), apply: () => pedzel, set: () => true });
 let B: typeof import('../../app/ui/scena3d/budynki.ts');
 let M: typeof import('../../app/ui/scena3d/miejsca.ts');
+let U: typeof import('../../app/ui/scena3d/urzedy.ts');
 const TV = [{ skrot: 'TV', kolor: '#112233' }];
 let W: typeof import('../../app/ui/scena3d/wnetrza.ts');
 beforeAll(async () => {
@@ -13,6 +14,7 @@ beforeAll(async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   B = await import('../../app/ui/scena3d/budynki.ts');
   M = await import('../../app/ui/scena3d/miejsca.ts');
+  U = await import('../../app/ui/scena3d/urzedy.ts');
   W = await import('../../app/ui/scena3d/wnetrza.ts');
 });
 
@@ -58,9 +60,14 @@ describe('chodzenie', () => {
 });
 describe('budynki', () => {
   it.each([0, 1, 5, 9, 14])('w gmachu z %i klubami da się wejść wszędzie', (n) => sprawdz(B.gmach({ kluby: Array.from({ length: n }, (_, i) => klub(i)), moje: klub(99), mojeBiuro: 'Twoje biuro', marszalek: 'A', redakcje: TV })));
-  it('plac i kancelaria', () => { sprawdz(B.plac()); sprawdz(B.kancelaria()); });
+  it('plac', () => sprawdz(B.plac()));
+  it('Pałac Prezydencki', () => sprawdz(U.palacPrezydencki('PREZYDENT')));
+  it('kancelaria premiera z drzwiami każdego ministerstwa', async () => { const { wczytajTresc } = await import('../../engine/node/gra.ts'); const { resorty } = wczytajTresc(); const s = U.kancelaria(resorty); sprawdz(s); expect(s.cele.filter((c) => c.id.startsWith('ministerstwo/'))).toHaveLength(resorty.length); expect(s.miejsca['rada']!.length).toBeGreaterThan(resorty.length); });
+  it('Parlament Europejski i sala szczytów', () => { sprawdz(U.europarlament()); sprawdz(U.salaSzczytow(29)); });
+  it.each([30, 39, 51])('urząd marszałkowski z %i radnymi', (n) => { const s = U.urzadMarszalkowski('WOJEWÓDZTWO', n); sprawdz(s); expect(s.miejsca['radni']).toHaveLength(n); });
+  it('ambasada', () => sprawdz(U.ambasada('Berlin')));
   it.each([true, false])('Sala Kolumnowa i hol Senatu (konferencja: %s)', (trwa) => { for (const s of [M.salaKolumnowa(TV, trwa), M.holSenatu(TV, trwa)]) { sprawdz(s); expect(s.miejsca['mowca']).toHaveLength(trwa ? 1 : 0); } });
-  it('stołówka, Pałac Prezydencki i centrala partii', () => { sprawdz(M.stolowka()); sprawdz(M.palacPrezydencki('PREZYDENT')); sprawdz(M.centrala(klub(1), '#fff', TV)); });
+  it('stołówka i centrala partii', () => { sprawdz(M.stolowka()); sprawdz(M.centrala(klub(1), '#fff', TV)); });
   it('hol leży niżej niż piętro, a schody łączą je bez skoków', () => {
     const { teren: t, cele } = B.gmach({ kluby: [klub(1)], moje: klub(99), mojeBiuro: 'x', marszalek: 'A', redakcje: TV });
     expect(t.y(2, 13)).toBeCloseTo(-3.3); expect(t.y(-7, 1.5)).toBe(0); expect(t.y(13, 3)).toBe(0);
