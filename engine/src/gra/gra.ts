@@ -63,7 +63,7 @@ import { tydzienGwiazd } from './gwiazdy.ts';
 import { pustaUnia, ROZMOWY_W_TYGODNIU, tydzienUnii, uniaNaStart } from './unia.ts';
 import { obsadzZarzad, posiedzeniaZarzadow } from './zarzad.ts';
 import { noweWydarzenia, poTerminie } from './wydarzenia.ts';
-import { budzetNaStart, porzadekObradTygodnia, tydzienBudzetu } from './posiedzenie.ts';
+import { budzetNaStart, porzadekObradTygodnia, prowadziNaObrady, tydzienBudzetu } from './posiedzenie.ts';
 import { tydzienRozpedu } from './rozped.ts';
 import { tydzienDawnychSpraw } from './dawneSprawy.ts';
 import { pustePrzeplywy, tydzienPrzeplywow, zmianaPokolen } from './przeplywy.ts';
@@ -353,6 +353,11 @@ export function dlugoscTury(w: Swiat, s: StanGry): { ile: number; dni: boolean; 
   const pewne = CO_ILE_POSIEDZENIE - ((s.tydzien + 1) % CO_ILE_POSIEDZENIE);
   return { ile: pewne + CO_ILE_POSIEDZENIE * (POSIEDZEN[tempoGry(s)] - 1), dni: false, pewne };
 }
+/** Głosowania, dla których warto zatrzymać czas. Partia bez mandatów czeka tylko na własny projekt. */
+const waznePunkty = (w: Swiat, s: StanGry) => {
+  const naSali = prowadziNaObrady(s);
+  return porzadekObradTygodnia(w, s).filter((p) => p.wazny && (naSali || s.parlament.druki.find((d) => d.id === p.druk)?.kto === s.gracz));
+};
 /** Tura gracza: kilka tygodni albo dni naraz. Kończy się tym wcześniej, im więcej się dzieje. */
 export function turaGracza(w: Swiat, stan: StanGry): { stan: StanGry; krokow: number } {
   const { ile, dni, pewne } = dlugoscTury(w, stan);
@@ -388,7 +393,7 @@ export function turaGracza(w: Swiat, stan: StanGry): { stan: StanGry; krokow: nu
     if (czeka.some((x) => NIE_POCZEKA.test(x.klucz) && x.termin <= s.tydzien + 1)) break;
     if (i >= ile) break;
     // Cudza ustawa z niepewnym wynikiem nie zatrzymuje czasu zaraz po poprzednim przystanku. Zawsze zatrzymują go wotum, absolutorium i własna ustawa opozycji: rząd ma ich na każdym posiedzeniu kilka
-    if (porzadekObradTygodnia(w, s).some((p) => p.wazny && (i > pewne || tempoGry(s) === 'wszystko' || p.druk === null || (!s.rzad.udzial[s.gracz] && s.parlament.druki.find((d) => d.id === p.druk)?.kto === s.gracz)))) break;
+    if (waznePunkty(w, s).some((p) => (i > pewne || tempoGry(s) === 'wszystko' || p.druk === null || (!s.rzad.udzial[s.gracz] && s.parlament.druki.find((d) => d.id === p.druk)?.kto === s.gracz)))) break;
     if ((s.tydzien + 1) % CO_ILE_POSIEDZENIE) continue;
     // Na posiedzeniu: tura kończy się wcześniej, gdy czeka kilka dużych spraw albo od dwóch miesięcy leży pełne biurko
     const duze = czeka.filter((x) => 'typ' in x && zawszeDlaLidera(x)).length;
@@ -414,7 +419,7 @@ export function powodPauzy(w: Swiat, przed: StanGry, s: StanGry): string | null 
   if (s.sprawy.some((a) => !przed.sprawy.some((b) => b.klucz === a.klucz))) return `Do decyzji: ${s.sprawy.find((a) => !przed.sprawy.some((b) => b.klucz === a.klucz))!.tytul}.`;
   if (s.parlament.kadencja !== przed.parlament.kadencja) return 'Zaczyna się nowa kadencja.';
   if (s.aktywne.some((a) => a.termin <= s.tydzien + dlugoscTury(w, s).pewne)) return 'W tej turze mija termin decyzji.';
-  const wazny = porzadekObradTygodnia(w, s).find((p) => p.wazny);
+  const wazny = waznePunkty(w, s)[0];
   if (wazny) return `Zaczyna się posiedzenie. Głosowanie: ${wazny.tytul}.`;
   if (s.oferty.some((o) => !przed.oferty.some((q) => q.od === o.od && q.arena === o.arena))) return 'Inna partia proponuje wspólną listę.';
   if (faza(s) !== faza(przed)) return 'Zarządzono wybory.';

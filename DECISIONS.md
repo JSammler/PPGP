@@ -180,3 +180,4 @@
 | 176 | 2026-12-31 | Na biurko trafiają zwykle trzy sprawy, w tym jedno zwykłe wydarzenie, a resztę rozstrzyga sztab i zapisuje skutki. Gracz może wybrać jedną albo wszystkie | Treści może być dużo bez klikania |
 | 177 | 2026-12-31 | Własna ustawa zatrzymuje czas opozycji zawsze, a partii rządzącej dopiero po pierwszym posiedzeniu | Rząd ma własne druki prawie na każdym posiedzeniu |
 | 178 | 2026-12-31 | Częstość wydarzeń spadła z 1,5 do 1,05, gdy przybyło 195 wydarzeń | Więcej różnorodności przy tej samej liczbie zdarzeń, bez zmiany balansu |
+| 179 | 2026-12-31 | Do pierwszych wyborów gra zawsze pokazuje ważne głosowania, a potem prowadzi na obrady i zatrzymuje na nich czas tylko wtedy, gdy partia ma mandat w Sejmie albo w Senacie. Własny projekt zatrzymuje czas zawsze | Prośba gracza |

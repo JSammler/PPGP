@@ -20,6 +20,12 @@ const FAZA_DRUKU: Partial<Record<Druk['etap'], string>> = { komisja: 'komisja', 
 const blisko = (p: { za: number; przeciw: number; potrzeba: number }): boolean => Math.abs(p.za - p.potrzeba) <= 8;
 
 /** Głosowania, które odbędą się przed końcem tego tygodnia. */
+/**
+ * Czy gra ma prowadzić gracza na obrady. Do pierwszych wyborów zawsze, a potem tylko wtedy, gdy partia ma kogoś w którejkolwiek izbie.
+ * Salę można otworzyć samemu także bez mandatów.
+ */
+export const prowadziNaObrady = (s: StanGry): boolean => !s.archiwum.length || ([0, 1] as const).some((i) => (mandaty(s, i)[s.gracz] ?? 0) > 0);
+
 export function porzadekObradTygodnia(w: Swiat, s: StanGry): Punkt[] {
   if (faza(s) === 'po') return [];
   const punkty: Punkt[] = przedGlosowaniem(s).map((d) => {

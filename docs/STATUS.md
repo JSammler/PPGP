@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 2.2.0, 31.12.2026.** Zapisy z wersji 1.0-2.1 działają.
+**Wersja 2.2.1, 31.12.2026.** Zapisy z wersji 1.0-2.2 działają.
+
+2.2.1: po pierwszych wyborach partia bez mandatów w Sejmie i Senacie nie trafia sama na obrady (`prowadziNaObrady`). Salę może otworzyć przyciskiem.
 
 Nowe w 2.2: jeden przycisk „Dalej”, a gra sama dobiera długość tury (`dlugoscTury`, `turaGracza`); sztab odsiewa sprawy i zostawia raport ze skutkami (`engine/src/gra/sztab.ts`); po decyzji zostaje na ekranie panel „Co się zmieniło”; przegląd prasy z wieściami bez decyzji (`wiesci.ts`, `wiesci.json`). Nowa treść: 195 wydarzeń, 138 wieści, 24 działania, 15 spraw zarządu, 12 spotkań z rywalami, 16 większych kryzysów. Naprawione: komisja nie wyznacza już głosowania poza posiedzeniem.
 

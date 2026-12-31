@@ -71,6 +71,8 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
   const [archiwalny, ustawArchiwalny] = useState<string | null>(null);
   const [dawnaUroczystosc, ustawUroczystosc] = useState<number | null>(null);
   const { transmisje } = ustawienia[0];
+  // Bez mandatów salę otwiera tylko gracz: przyciskiem w Sejmie albo na pulpicie
+  const sama = transmisje !== 'nigdy' && v.naObrady;
   const uroczystosc = dawnaUroczystosc ?? (transmisje === 'nigdy' ? null : v.uroczystosci.czeka);
   const blokada = useRef(false);
   const main = useRef<HTMLElement>(null);
@@ -91,7 +93,7 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       const odp: Odp = { ok: o.ok, tekst: o.ok ? o.opis : o.powod, ...(o.powody ? { powody: o.powody } : {}), nowe: r.nowe, zmiany: r.zmiany };
       const wSali = m === 'glosujTeraz' || m === 'glosujUE' || m === 'expose';
       // Wota, wybory marszałka i inne głosowania wywołane decyzją gracza od razu widać na sali
-      if (!wSali && r.nowe.length && transmisje !== 'nigdy') ustawSale((x) => x ?? { relacje: r.nowe.map((y) => y.id), koniec: false });
+      if (!wSali && r.nowe.length && transmisje !== 'nigdy' && r.widok.naObrady) ustawSale((x) => x ?? { relacje: r.nowe.map((y) => y.id), koniec: false });
       if (m === 'decyzja') {
         const { klucz, opcja } = d[0] as { klucz: string; opcja: number };
         const w = v.wydarzenia.find((y) => y.klucz === klucz)!;
@@ -124,14 +126,14 @@ function Rozgrywka({ sl, v, ustawV, ustawienia }: { sl: Slowniki; v: Widok; usta
       if (r.widok.noweOsiagniecia.some((o) => !v.noweOsiagniecia.some((y) => y.id === o.id))) zagraj('sukces');
       ustawV(r.widok);
       ustawDymek({ ok: true, tekst: `${ile(r.tur, v.dzienna ? DNI : TYGODNIE)} dalej. ${r.powod ?? 'Spokojny czas: nic nie wymagało Twojej decyzji.'}` });
-      const pokaz = transmisje === 'nigdy' ? [] : r.nowe.filter((x) => x.ludzie || transmisje === 'wszystkie').map((x) => x.id);
+      const pokaz = transmisje === 'nigdy' || !r.widok.naObrady ? [] : r.nowe.filter((x) => x.ludzie || transmisje === 'wszystkie').map((x) => x.id);
       ustawSale(pokaz.length && r.widok.faza !== 'po' ? { relacje: pokaz, koniec: false } : null);
       if (r.widok.faza === 'po') { ustawDymek(null); ustawWieczor(true); } else idz('pulpit');
     });
   }, [v, zablokuj, ustawV, idz, transmisje]);
   const naSale = useCallback((relacje: number[] = []) => ustawSale({ relacje, koniec: !relacje.length }), []);
   // Przed końcem tygodnia ważne głosowanie odbywa się na oczach gracza
-  const doSali = !v.dzienna && transmisje !== 'nigdy' && v.posiedzenie.some((p) => p.wazny || transmisje === 'wszystkie');
+  const doSali = !v.dzienna && sama && v.posiedzenie.some((p) => p.wazny || transmisje === 'wszystkie');
   const dalej = useCallback(() => { ustawWieczor(false); koniecTury(); }, [koniecTury]);
   const zakoncz = useCallback(() => { if (uwagi.length && !pominiete) ustawPominiete(true); else if (doSali) { ustawPominiete(false); ustawSale({ relacje: [], koniec: true }); } else koniecTury(); }, [uwagi, pominiete, koniecTury, doSali]);
 
