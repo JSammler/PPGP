@@ -5,7 +5,7 @@ import { wolaj } from '../klient.ts';
 import { Kropka, Okno } from '../czesci.tsx';
 import { dataDluga } from '../format.ts';
 
-interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean; /** Które głosowania otwierają salę obrad. */ transmisje: 'wszystkie' | 'wazne' | 'nigdy'; /** Jak ogłaszany jest exit poll. */ noc: 'sztaby' | 'slupki' | 'bez'; dzwiek: boolean }
+interface Ustawienia { motyw: 'auto' | 'jasny' | 'ciemny'; kontrast: boolean; tekst: 90 | 100 | 115 | 130; ruch: boolean; /** Przy których głosowaniach gra pokazuje listę i pyta, czy iść do Sejmu. */ transmisje: 'wszystkie' | 'wazne' | 'nigdy'; /** Jak ogłaszany jest exit poll. */ noc: 'sztaby' | 'slupki' | 'bez'; dzwiek: boolean }
 const DOMYSLNE: Ustawienia = { motyw: 'auto', kontrast: false, tekst: 100, ruch: true, transmisje: 'wazne', noc: 'sztaby', dzwiek: true };
 export const KontekstUstawien = createContext<ReturnType<typeof uzyjUstawien>>([DOMYSLNE, () => {}]);
 export const uzyjWspolnych = (): ReturnType<typeof uzyjUstawien> => useContext(KontekstUstawien);
@@ -31,7 +31,7 @@ export function PanelUstawien({ ustawienia: [u, zmien] }: { ustawienia: ReturnTy
     <label>Wieczór wyborczy<select value={u.noc} onChange={(e) => zmien({ noc: e.target.value as Ustawienia['noc'] })}><option value="sztaby">Sztaby na żywo, wynik po wyniku</option><option value="slupki">Słupki z liderami</option><option value="bez">Od razu liczenie głosów</option></select></label>
     <label>Motyw<select value={u.motyw} onChange={(e) => zmien({ motyw: e.target.value as Ustawienia['motyw'] })}><option value="auto">Jak w systemie</option><option value="jasny">Jasny</option><option value="ciemny">Ciemny</option></select></label>
     <label>Wielkość tekstu<select value={u.tekst} onChange={(e) => zmien({ tekst: Number(e.target.value) as Ustawienia['tekst'] })}>{[90, 100, 115, 130].map((x) => <option key={x} value={x}>{x}%</option>)}</select></label>
-    <label>Głosowania na żywo<select value={u.transmisje} onChange={(e) => zmien({ transmisje: e.target.value as Ustawienia['transmisje'] })}><option value="wazne">Tylko ważne</option><option value="wszystkie">Wszystkie</option><option value="nigdy">Nie otwieraj sali</option></select></label>
+    <label>Lista głosowań i pytanie o Sejm<select value={u.transmisje} onChange={(e) => zmien({ transmisje: e.target.value as Ustawienia['transmisje'] })}><option value="wazne">Gdy jest ważne głosowanie</option><option value="wszystkie">Przy każdym głosowaniu</option><option value="nigdy">Nie pytaj</option></select></label>
     <label className="tak"><input type="checkbox" checked={u.kontrast} onChange={(e) => zmien({ kontrast: e.target.checked })} />Wysoki kontrast</label>
     <label className="tak"><input type="checkbox" checked={u.ruch} onChange={(e) => zmien({ ruch: e.target.checked })} />Animacje</label>
     <label className="tak"><input type="checkbox" checked={u.dzwiek} onChange={(e) => zmien({ dzwiek: e.target.checked })} />Dźwięki (dżingiel, gwar sali, laska marszałkowska)</label>

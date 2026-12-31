@@ -1,12 +1,12 @@
-/** Plany partii komputera na najbliższe miesiące. Gracz widzi ślady, może plan rozpracować i mu przeszkodzić. */
+/** Plany partii komputera na najbliższe miesiące. Tym, które celują w gracza, przeszkadza sztab. */
 import { strumien } from '../losowosc.ts';
-import type { Odpowiedz } from './akcje.ts';
-import { nazwaOsoby, grajace, ogranicz, partia, zapisz, znajdz, type Partia, type StanGry, type Swiat } from './stan.ts';
+import { nazwaOsoby, grajace, ogranicz, partia, zapisz, znajdz, type Partia, type StanGry, type Swiat, type ZmianaSladu } from './stan.ts';
 import type { PlanRywala } from './stanOpowiesci.ts';
 import { mandaty, przenies } from './osoby.ts';
 import { pchnij } from './rozped.ts';
 import { faza, najblizszyRywal, zastosuj } from './skutki.ts';
 import { srednia } from './sondazeGry.ts';
+import { zmianyPoDecyzji } from './slady.ts';
 import { ludzieGry, zmienWiez } from './wiezi.ts';
 
 const wzor = (w: Swiat, id: string) => znajdz(w.t.charaktery.plany, id, 'plan');
@@ -39,6 +39,7 @@ export function tydzienRywali(w: Swiat, s: StanGry): void {
     if (x.id === 'sojusz' && x.cel) { p.relacje[x.cel] = ogranicz((p.relacje[x.cel] ?? 0) + 0.5, -100, 100); const c = partia(s, x.cel); c.relacje[p.id] = ogranicz((c.relacje[p.id] ?? 0) + 0.4, -100, 100); }
     if (s.tydzien >= x.do) koniecPlanu(w, s, p, x);
   }
+  sztabPilnuje(w, s);
 }
 function koniecPlanu(w: Swiat, s: StanGry, p: Partia, x: PlanRywala): void {
   const l = ludzieGry(s);
@@ -56,41 +57,34 @@ function koniecPlanu(w: Swiat, s: StanGry, p: Partia, x: PlanRywala): void {
   if (x.id === 'sojusz' && cel) zmienWiez(s, p.lider.id, cel.lider.id, udany ? 25 : -12, udany ? 'miesiące cichych rozmów' : 'przeciek o cichych rozmowach');
   zastosuj(w, s, udany ? z.skutki : z.kara, p.id, z.nazwa, 1, 0.5);
   if ((srednia(w, s)[p.id] ?? 0) > 0.04 || cel?.id === s.gracz) zapisz(s, 'partie', `${p.nazwa}: ${z.nazwa.toLowerCase()}${cel ? ` (cel: ${cel.skrot})` : ''}. ${udany ? z.udany : z.nieudany}${dopisek}`, p.id, cel?.id === s.gracz);
+  if (cel?.id === s.gracz && x.skontrowany) raport(s, `${p.nazwa}: ${z.nazwa.toLowerCase()}`, udany ? 'Mimo naszych starań dopięli swego' : 'Udało się ich zatrzymać', `${udany ? z.udany : z.nieudany}${dopisek}`);
   l.planyMinione = [...l.planyMinione, { partia: p.id, plan: z.id, udany, data: s.data }].slice(-30);
   delete l.plany[p.id];
 }
-/** Dzień pracy ludzi lidera: rozmowy, prasa, dawni znajomi. Zwykle wystarcza, żeby poznać plan. */
-export function rozpracujRywala(w: Swiat, s: StanGry, id: string): Odpowiedz {
+/** Sztab zostawia raport na biurku, wśród spraw załatwionych bez lidera. */
+const raport = (s: StanGry, tytul: string, wybor: string, opis: string, zmiany: ZmianaSladu[] = []): void => { s.zalatwione = [...(s.zalatwione ?? []), { tydzien: s.tydzien, data: s.data, tytul, wybor, opis, zmiany }].slice(-60); };
+/** Sztab sam pilnuje planów wymierzonych w partię gracza: szuka śladów i przeszkadza. Lider nie traci na to czasu. */
+function sztabPilnuje(w: Swiat, s: StanGry): void {
   const ja = partia(s, s.gracz);
-  const x = ludzieGry(s).plany[id];
-  if (id === s.gracz || !grajace(w, s).some((p) => p.id === id)) return { ok: false, powod: 'Wybierz inną partię.' };
-  if (x?.odkryty) return { ok: false, powod: 'Ten plan już znacie.' };
-  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' };
-  ja.dni -= 1;
-  if (!x) return { ok: true, opis: 'Sztab wraca z niczym: ta partia żyje dziś z dnia na dzień.' };
-  if (strumien(s.ziarno, `rozpracuj/${s.tydzien}/${id}/${ja.dni}`).ulamek() > 0.45 + ja.lider.cechy.negocjacje / 180 + 0.08 * ja.zaplecze.eksperci) return { ok: true, opis: 'Na razie same plotki. Warto spróbować jeszcze raz.' };
-  x.odkryty = true;
-  const z = wzor(w, x.id);
-  return { ok: true, opis: `Wiemy: ${z.nazwa.toLowerCase()}. ${z.opis}${x.cel ? ` Cel: ${partia(s, x.cel).skrot}.` : ''}` };
+  if (ja.wycofana !== undefined) return;
+  for (const [id, x] of Object.entries(ludzieGry(s).plany)) {
+    if (x.cel !== s.gracz || x.skontrowany || s.tydzien - x.od <= 3) continue;
+    // Lepszy negocjator i eksperci szybciej dowiadują się, co się szykuje
+    if (!x.odkryty && strumien(s.ziarno, `sztabPilnuje/${s.tydzien}/${id}`).ulamek() > 0.05 + ja.lider.cechy.negocjacje / 1200 + 0.015 * ja.zaplecze.eksperci) continue;
+    const przed = JSON.parse(JSON.stringify(s)) as StanGry;
+    przed.ludnosc = s.ludnosc; przed.sondaze = s.sondaze;
+    const on = partia(s, id);
+    x.odkryty = true; x.skontrowany = true; x.postep *= 0.6;
+    zmienWiez(s, ja.lider.id, on.lider.id, -10, 'pokrzyżowane plany');
+    pchnij(s, s.gracz, 2, 'O krok przed konkurencją');
+    const z = wzor(w, x.id);
+    raport(s, `${on.nazwa} szykowała coś przeciwko nam`, 'Sztab im przeszkadza', `${z.nazwa}. ${z.opis} Uprzedziliśmy ich ruch, więc trudniej będzie im to dokończyć.`, zmianyPoDecyzji(w, przed, s).slice(0, 5));
+  }
 }
-export function skontrujRywala(w: Swiat, s: StanGry, id: string): Odpowiedz {
-  const ja = partia(s, s.gracz);
-  const x = ludzieGry(s).plany[id];
-  if (!x?.odkryty) return { ok: false, powod: 'Najpierw trzeba poznać ich plan.' };
-  if (x.skontrowany) return { ok: false, powod: 'Już im przeszkadzamy.' };
-  if (ja.dni < 1) return { ok: false, powod: 'Lider nie ma w tej turze czasu.' };
-  ja.dni -= 1; x.skontrowany = true; x.postep *= 0.6;
-  zmienWiez(s, ja.lider.id, partia(s, id).lider.id, -10, 'pokrzyżowane plany');
-  pchnij(s, s.gracz, 2, 'O krok przed konkurencją');
-  return { ok: true, opis: `Uprzedzamy ich ruch: ${wzor(w, x.id).nazwa.toLowerCase()} traci rozpęd, zanim na dobre się zacznie.` };
-}
+/** Ślady cudzych planów: plotki do sejmowego bufetu. */
 export function widokRywali(w: Swiat, s: StanGry) {
-  return grajace(w, s).filter((p) => p.id !== s.gracz).map((p) => {
+  return grajace(w, s).filter((p) => p.id !== s.gracz).flatMap((p) => {
     const x = s.ludzie?.plany[p.id];
-    const z = x && wzor(w, x.id);
-    return {
-      partia: p.id, styl: p.styl, slad: x && z && s.tydzien - x.od > 3 ? z.slad : null, przeszly: (s.ludzie?.planyMinione ?? []).filter((q) => q.partia === p.id).slice(-3).reverse().map((q) => ({ nazwa: wzor(w, q.plan).nazwa, udany: q.udany, data: q.data })),
-      plan: x?.odkryty && z ? { nazwa: z.nazwa, opis: z.opis, cel: x.cel, postep: Math.round(x.postep), tygodni: x.do - s.tydzien, skontrowany: !!x.skontrowany } : null,
-    };
+    return x && s.tydzien - x.od > 3 ? [{ partia: p.id, slad: wzor(w, x.id).slad }] : [];
   });
 }

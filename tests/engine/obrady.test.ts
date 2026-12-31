@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { wczytajTresc } from '../../engine/node/gra.ts';
-import { mandaty, nowaGra, porzadekObradTygodnia, powodPauzy, prowadziNaObrady, Swiat, widok, type StanGry } from '../../engine/src/index.ts';
+import { mandaty, nowaGra, porzadekObradTygodnia, powodPauzy, prowadziNaObrady, Swiat, tura, widok, wynikiGlosowan, type StanGry } from '../../engine/src/index.ts';
 
 let w: Swiat;
 beforeAll(() => { w = new Swiat(wczytajTresc()); });
@@ -32,5 +32,33 @@ describe('kiedy gra prowadzi na obrady', () => {
     s.aktywne = []; s.sprawy = [];
     expect(powodPauzy(w, s, s)).toMatch(/Zaczyna się posiedzenie/);
     expect(powodPauzy(w, poWyborach(s), s) ?? '').not.toMatch(/Zaczyna się posiedzenie/);
+  });
+});
+describe('lista głosowań', () => {
+  it('przy każdym ważnym głosowaniu podaje powód, a wyniki zgadzają się z protokołem', () => {
+    let s: StanGry = nowaGra(w, 'lista', { rodzaj: 'istniejaca', partia: 'lewica' });
+    let ile = 0;
+    for (let i = 0; i < 24; i++) {
+      for (const p of porzadekObradTygodnia(w, s)) { if (p.rodzaj !== 'wotum') expect(p.wazny).toBe(p.waga !== null); if (p.druk !== null && s.parlament.druki.find((d) => d.id === p.druk)!.kto === s.gracz) expect(p.waga).toBe('nasz projekt'); }
+      const przed = s.parlament.numer;
+      s = tura(w, s);
+      const l = wynikiGlosowan(s, przed);
+      ile += l.length;
+      for (const x of l) { expect(x.id).toBeGreaterThan(przed); if (x.komisja) expect(x.waga).toBeNull(); if (x.ludzie) expect(x.waga).not.toBeNull(); }
+      expect(wynikiGlosowan(s, s.parlament.numer)).toEqual([]);
+    }
+    expect(ile).toBeGreaterThan(5);
+  });
+});
+describe('plany rywali', () => {
+  it('sztab sam przeszkadza w planie wymierzonym w gracza, nie zabiera liderowi dni i zostawia raport', () => {
+    let s: StanGry = nowaGra(w, 'sztab-rywale', { rodzaj: 'istniejaca', partia: 'lewica' });
+    s = tura(w, s);
+    s.ludzie!.plany = { ko: { id: 'wojna', cel: 'lewica', od: s.tydzien - 5, do: s.tydzien + 60, postep: 10, odkryty: true } };
+    s = tura(w, s);
+    expect(s.ludzie!.plany['ko']!.skontrowany).toBe(true);
+    expect(s.zalatwione!.filter((x) => x.wybor === 'Sztab im przeszkadza')).toHaveLength(1);
+    s = tura(w, s);
+    expect(s.zalatwione!.filter((x) => x.wybor === 'Sztab im przeszkadza')).toHaveLength(1);
   });
 });

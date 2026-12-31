@@ -15,9 +15,21 @@ import { glosyKlubow, przeszkodaMowy } from './wystapienia.ts';
 
 // ---------- Porządek obrad ----------
 
-interface Punkt { klucz: string; rodzaj: 'druk' | 'wotum' | 'absolutorium'; druk: number | null; izba: Izba; komisja: string | null; tytul: string; faza: string; wazny: boolean }
+interface Punkt { klucz: string; rodzaj: 'druk' | 'wotum' | 'absolutorium'; druk: number | null; izba: Izba; komisja: string | null; tytul: string; faza: string; wazny: boolean; /** Dlaczego ważne, w kilku słowach. */ waga: string | null }
 const FAZA_DRUKU: Partial<Record<Druk['etap'], string>> = { komisja: 'komisja', czytanie: 'trzecie czytanie', druga: 'druga izba', ponownie: 'stanowisko drugiej izby', weto: 'ponowne uchwalenie po wecie' };
 const blisko = (p: { za: number; przeciw: number; potrzeba: number }): boolean => Math.abs(p.za - p.potrzeba) <= 8;
+
+/** Powód, dla którego głosowania nad drukiem nie warto przegapić, niezależnie od układu sił. */
+const wagaDruku = (s: StanGry, d: Druk): string | null => (d.kto === s.gracz ? 'nasz projekt' : d.rodzaj === 'budzet' ? 'budżet państwa' : d.rodzaj === 'konstytucja' ? 'zmiana konstytucji' : null);
+/** Głosowania, które już się odbyły, od podanego numeru: co, z jakim wynikiem i czy było ważne. */
+export function wynikiGlosowan(s: StanGry, po: number) {
+  const p = s.parlament;
+  return [...p.glosowania.map((g) => ({ g, d: null as Druk | null })), ...p.druki.flatMap((d) => d.glosowania.map((g) => ({ g, d: d as Druk | null })))].filter(({ g }) => g.id > po).sort((a, b) => a.g.id - b.g.id).map(({ g, d }) => {
+    const waga = g.komisja ? null : !d ? (g.kandydaci ? 'wybór osoby' : 'decyzja izby') : wagaDruku(s, d) ?? (g.izba === 0 && blisko(g) ? 'na styku' : null);
+    return { id: g.id, ludzie: !d, sprawa: g.sprawa, izba: g.izba, komisja: !!g.komisja, za: g.za, przeciw: g.przeciw, przyjete: g.przyjete, wybor: !!g.kandydaci, my: g.kandydaci ? null : g.kluby[s.gracz]?.stanowisko ?? null, waga };
+  });
+}
+export type WynikGlosowaniaKrotko = ReturnType<typeof wynikiGlosowan>[number];
 
 /** Głosowania, które odbędą się przed końcem tego tygodnia. */
 /**
@@ -31,16 +43,16 @@ export function porzadekObradTygodnia(w: Swiat, s: StanGry): Punkt[] {
   const punkty: Punkt[] = przedGlosowaniem(s).map((d) => {
     const izba: Izba = d.etap === 'druga' ? 1 : 0;
     const wKomisji = d.etap === 'komisja';
-    const wielki = d.kto === s.gracz || d.rodzaj === 'budzet' || d.rodzaj === 'konstytucja' || d.etap === 'weto';
+    const waga = wagaDruku(s, d) ?? (d.etap === 'weto' ? 'odrzucenie weta' : !wKomisji && izba === 0 && blisko(prognozaDruku(w, s, d, izba)) ? 'na styku' : null);
     return {
       klucz: `druk/${d.id}`, rodzaj: 'druk', druk: d.id, izba, komisja: wKomisji ? prognozaKomisji(w, s, d, 0).id : null, tytul: d.nazwa, faza: FAZA_DRUKU[d.etap]!,
-      wazny: wielki || (!wKomisji && izba === 0 && blisko(prognozaDruku(w, s, d, izba))),
+      wazny: waga !== null, waga,
     };
   });
   const p = s.rzad.proces;
-  if (p?.kandydat && (p.termin <= s.tydzien + 1 || p.kandydat === s.gracz)) punkty.unshift({ klucz: 'wotum', rodzaj: 'wotum', druk: null, izba: 0, komisja: null, tytul: `Wotum zaufania: ${nazwaOsoby(partia(s, p.kandydat).lider)}`, faza: 'exposé i wotum', wazny: p.termin <= s.tydzien + 1 });
+  if (p?.kandydat && (p.termin <= s.tydzien + 1 || p.kandydat === s.gracz)) punkty.unshift({ klucz: 'wotum', rodzaj: 'wotum', druk: null, izba: 0, komisja: null, tytul: `Wotum zaufania: ${nazwaOsoby(partia(s, p.kandydat).lider)}`, faza: 'exposé i wotum', wazny: p.termin <= s.tydzien + 1, waga: 'los rządu' });
   const a = s.parlament.absolutorium;
-  if (a && a.termin <= s.tydzien + 1) punkty.push({ klucz: 'absolutorium', rodzaj: 'absolutorium', druk: null, izba: 0, komisja: null, tytul: `Absolutorium za budżet ${a.rok}`, faza: 'uchwała', wazny: true });
+  if (a && a.termin <= s.tydzien + 1) punkty.push({ klucz: 'absolutorium', rodzaj: 'absolutorium', druk: null, izba: 0, komisja: null, tytul: `Absolutorium za budżet ${a.rok}`, faza: 'uchwała', wazny: true, waga: 'ocena rządu' });
   return punkty;
 }
 

@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 3.3.0, 31.12.2026.** Zapisy z wersji 1.0-3.2 działają.
+**Wersja 3.4.0, 31.12.2026.** Zapisy z wersji 1.0-3.3 działają.
+
+Nowe w 3.4: zamiast samoczynnego przejścia na salę jest lista głosowań z wagą (`PytanieOGlosowania`, `WynikiGlosowan` w `app/ui/panstwo.tsx`, `wynikiGlosowan` w `engine/src/gra/posiedzenie.ts`). Dział „Rywale” zniknął, a planom wymierzonym w gracza przeszkadza sztab (`sztabPilnuje` w `engine/src/gra/rywale.ts`).
 
 Nowe w 3.3: ludzie sami podchodzą do lidera (`engine/src/gra/zaczepki.ts`, `app/ui/ekrany/Rozmowy.tsx`), goście z zagranicy czekają w kancelarii, Pałacu albo centrali z flagą swojego kraju, rundy szczytu rozgrywa się przy okrągłym stole, minister pyta o zdanie na posiedzeniu rządu. Przed Sejmem stają protesty, w grudniu jest choinka i śnieg, a centrala wygląda inaczej po klęsce i po sukcesie. Nowe miejsce: studio telewizyjne (`app/ui/scena3d/studio.ts`). Ekrany w Parlamencie Europejskim i na szczycie pokazują ostatnie głosowanie i temat rozmów. W sieni Pałacu jest trzeci łuk.
 

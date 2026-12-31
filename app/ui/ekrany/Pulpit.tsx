@@ -8,7 +8,7 @@ import { DoAmbasady } from './Urzedy.tsx';
 import { BanerEpoki } from './Historie.tsx';
 import { Odznaka, Scena } from '../Sceny.tsx';
 import { PasekKryzysu } from './Kryzys.tsx';
-import { KtoRzadzi, NaPosiedzeniu } from '../panstwo.tsx';
+import { KtoRzadzi, ListaGlosowan, NaPosiedzeniu } from '../panstwo.tsx';
 import { KtosCzeka } from './Rozmowy.tsx';
 import { DziennikDecyzji, Fale, Gabinet, Kafle } from './Biuro.tsx';
 import { OdOstatniejTury, WToku } from './Ruch.tsx';
@@ -117,7 +117,7 @@ function DebataNaPulpicie() {
 const partiaKolor = (v: Widok, id: string): string => v.partie.find((p) => p.id === id)?.kolor ?? '#888';
 /** Gdy na biurku nic już nie leży: pytanie, czy iść do Sejmu. Zwykłe menu wystarcza do całej gry. */
 function DoSejmu() {
-  const { v, doSejmu, idz } = uzyjGry();
+  const { v, doSejmu } = uzyjGry();
   const [ukryte, ukryj] = useState(false);
   if (v.faza === 'po' || ukryte) return null;
   const n = v.posiedzenie.length;
@@ -125,8 +125,8 @@ function DoSejmu() {
   const jako = v.naObrady ? '' : ' Bez mandatów wejdziesz jako gość.';
   return <section className="skrzynka do-sejmu" aria-label="Wyjście do Sejmu"><article><Scena nazwa="izba" kolor={v.moja.kolor} />
     <div><h2>{n ? 'Biurko puste, a w parlamencie głosują' : 'Czy chcesz iść do Sejmu?'}</h2>
-      <p>{n ? `Na tym posiedzeniu: ${ile(n, ['głosowanie', 'głosowania', 'głosowań'])}${wazne.length ? `, w tym „${wazne[0]!.tytul}”` : ''}.${jako}` : `Dziś nie ma głosowań, ale w kuluarach stoją posłowie i dziennikarze, a drzwi gabinetów są otwarte.${jako}`}</p>
-      <p className="przyciski lewo"><button type="button" className="glowny" onClick={() => doSejmu()}>{n ? 'Przejdź do Sejmu' : 'Tak, idę do Sejmu'}</button>{n > 0 && <button type="button" onClick={() => idz('parlament')}>Wolę listę głosowań</button>}<button type="button" className="cichy" onClick={() => ukryj(true)}>{n ? 'Nie teraz' : 'Nie, zostaję w biurze'}</button></p></div></article></section>;
+      <p>{n ? `Na tym posiedzeniu: ${ile(n, ['głosowanie', 'głosowania', 'głosowań'])}${wazne.length ? `, ważne: ${wazne.length}` : ', same zwykłe'}.${jako}` : `Dziś nie ma głosowań, ale w kuluarach stoją posłowie i dziennikarze, a drzwi gabinetów są otwarte.${jako}`}</p>{n > 0 && <ListaGlosowan />}
+      <p className="przyciski lewo"><button type="button" className="glowny" onClick={() => doSejmu()}>{n ? 'Przejdź do Sejmu' : 'Tak, idę do Sejmu'}</button><button type="button" className="cichy" onClick={() => ukryj(true)}>{n ? 'Nie teraz' : 'Nie, zostaję w biurze'}</button></p></div></article></section>;
 }
 export function Pulpit() {
   const { v, idz, wynik } = uzyjGry();
@@ -135,7 +135,7 @@ export function Pulpit() {
   return <><h1 className="ukryte">Biuro</h1><div id="decyzje"><Skrzynka />{spokojnie && !wynik && <DoSejmu />}<KtosCzeka /><DoAmbasady /></div><Gabinet /><Kafle /><BanerEpoki /><Nowosci /><WToku /><Fale /><div className="pulpit">
     <div className="kolumna">
       <BanerWyborow />
-      <NaPosiedzeniu />
+      {!(spokojnie && !wynik) && <NaPosiedzeniu />}
       <PasekKryzysu />
       <OdOstatniejTury />
       {spokojnie && <Karta tytul={v.faza === 'po' ? 'Wyniki są znane' : 'Nic nie czeka na decyzję'}><p>{v.faza === 'po' ? 'Wyniki znajdziesz w wieczorze wyborczym. Przycisk „Nowa kadencja” przenosi do pierwszego posiedzenia Sejmu.' : 'Sztab pracuje według stałego planu. Możesz zająć się projektami w Sejmie, rozmowami albo przewinąć czas do następnej sprawy.'}</p>{v.faza !== 'po' && <p className="przyciski"><button type="button" onClick={() => idz('parlament')}>Sejm i Senat</button><button type="button" onClick={() => idz('dzialania')}>Działania</button></p>}</Karta>}

@@ -105,14 +105,14 @@ export function Biblioteka({ p, otworz }: Parl) {
 }
 /** Plotki są prawdziwe: to ślady planów rywali i kluby, które się wahają. */
 export function Bufet({ p, otworz }: Parl) {
-  const { v, rob, zajete } = uzyjGry();
+  const { v } = uzyjGry();
   const partia = uzyjPartii();
   const waha = [...new Set(v.partie.map((x) => x.id))].filter((x) => x !== v.gracz).flatMap((id) => sprawyKlubu(p, id).filter((y) => y.x.niepewny && !y.x.umowa).slice(0, 1).map((y) => ({ id, ...y }))).slice(0, 4);
-  const slady = v.rywale.filter((r) => r.slad && !r.plan && partia(r.partia)).slice(0, 4);
+  const slady = v.rywale.filter((r) => partia(r.partia)).slice(0, 4);
   return <><p>Przy pierogach mówi się więcej niż z mównicy.</p>
     <h3>Kto się waha</h3>{waha.length ? <ul className="punkty">{waha.map(({ id, d }) => <li key={id}><Kropka kolor={partia(id)?.kolor ?? '#888'} /><b>{partia(id)?.skrot}</b> nie wie, co zrobić z projektem „{d.nazwa}”.</li>)}</ul> : <p className="drobne">Wszyscy udają, że od dawna wiedzą, jak zagłosują.</p>}
-    <h3>Kto coś knuje</h3>{slady.length ? <ul className="inicjatywy">{slady.map((r) => <li key={r.partia}><span><b>{partia(r.partia)!.lider}</b>: {r.slad}</span><button type="button" disabled={zajete} onClick={() => void rob('rywal', { partia: r.partia, co: 'rozpracuj' })}>Rozpracuj plan</button></li>)}</ul> : <p className="drobne">Cisza. Albo nikt nic nie planuje, albo zamilkli na Twój widok.</p>}
-    <p className="przyciski lewo"><button type="button" onClick={() => otworz('rywale')}>Plany rywali</button></p></>;
+    <h3>Kto coś knuje</h3>{slady.length ? <><ul className="punkty">{slady.map((r) => <li key={r.partia}><b>{partia(r.partia)!.lider}</b>: {r.slad}</li>)}</ul><p className="drobne">Jeśli to wymierzone w nas, zajmie się tym sztab.</p></> : <p className="drobne">Cisza. Albo nikt nic nie planuje, albo zamilkli na Twój widok.</p>}
+    <p className="przyciski lewo"><button type="button" onClick={() => otworz('partie')}>Porozmawiaj z innymi partiami</button></p></>;
 }
 export interface Gosc { id: string; nazwa: string; partia: string }
 const SZANSA = { dobra: ['dobrze', 'powinno pójść dobrze'], niepewna: ['', 'może pójść różnie'], slaba: ['zle', 'łatwo o zgrzyt'] } as const;
