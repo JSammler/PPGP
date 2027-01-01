@@ -34,9 +34,11 @@ export function Sondaze() {
   const data = (t: number): string => dataKrotka(v.historia.find((h) => h.tydzien === t)?.data ?? v.data);
   const szansa = (x: number): string => (x > 0.99 ? 'prawie pewna' : x < 0.01 ? 'prawie zerowa' : `${Math.round(100 * x)}%`);
   const serie = partie.slice(0, 9).concat(partie.slice(9).filter((p) => p.id === v.gracz));
+  // W kampanii codziennej średnia zmienia się w środku tygodnia: ostatni punkt to dzisiaj, tak jak liczba u góry ekranu
+  const wykres = v.historia.length && v.historia.at(-1)!.data < v.data ? [...v.historia, { data: v.data, sondaze: Object.fromEntries(partie.map((p) => [p.id, p.sondaz / 100])) as Record<string, number> }] : v.historia;
   return <><h1>Sondaże</h1>
     <Karta tytul="Średnia sondaży" dodatek={<Info>Nowsze i większe badania ważą więcej. Pracownie mylą się po swojemu, a czasem wszystkie w tę samą stronę. Prawdziwe poparcie poznasz dopiero w dniu wyborów.</Info>}>
-      {v.historia.length > 1 ? <Linie opis="Średnia sondaży partii w kolejnych tygodniach. Dokładne liczby są w tabeli poniżej." wysokosc={360} x={v.historia.map((h) => h.data)} podpisX={dataKrotka} prog={{ y: v.prog.komitet, tekst: `próg ${v.prog.komitet}%` }} serie={serie.map((p) => ({ id: p.id, nazwa: p.skrot, kolor: p.kolor, gruba: p.id === v.gracz, punkty: v.historia.map((h) => (h.sondaze[p.id] === undefined ? null : 100 * h.sondaze[p.id]!)) }))} />
+      {v.historia.length > 1 ? <Linie opis="Średnia sondaży partii w kolejnych tygodniach. Dokładne liczby są w tabeli poniżej." wysokosc={360} x={wykres.map((h) => h.data)} podpisX={dataKrotka} prog={{ y: v.prog.komitet, tekst: `próg ${v.prog.komitet}%` }} serie={serie.map((p) => ({ id: p.id, nazwa: p.skrot, kolor: p.kolor, gruba: p.id === v.gracz, punkty: wykres.map((h) => (h.sondaze[p.id] === undefined ? null : 100 * h.sondaze[p.id]!)) }))} />
         : <Slupki opis="Średnia sondaży" linia={{ ile: v.prog.komitet, tekst: `próg ${v.prog.komitet}%` }} dane={partie.map((p) => ({ id: p.id, nazwa: p.skrot, kolor: p.kolor, ile: p.sondaz, tekst: `${dziesiate(p.sondaz)}%`, mocny: p.id === v.gracz }))} />}
       <WspolneListy />
     </Karta>

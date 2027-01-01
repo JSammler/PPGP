@@ -1,6 +1,8 @@
 # Status
 
-**Wersja 3.4.0, 31.12.2026.** Zapisy z wersji 1.0-3.3 działają.
+**Wersja 3.4.1, 1.01.2027.** Zapisy z wersji 1.0-3.4 działają.
+
+Poprawka 3.4.1: partia gracza nie rośnie już w każdej kampanii na samym finiszu (DECISIONS 203), a wykres sondaży zgadza się z liczbą u góry.
 
 Nowe w 3.4: zamiast samoczynnego przejścia na salę jest lista głosowań z wagą (`PytanieOGlosowania`, `WynikiGlosowan` w `app/ui/panstwo.tsx`, `wynikiGlosowan` w `engine/src/gra/posiedzenie.ts`). Dział „Rywale” zniknął, a planom wymierzonym w gracza przeszkadza sztab (`sztabPilnuje` w `engine/src/gra/rywale.ts`).
 

@@ -82,6 +82,9 @@ export function ruchKomputera(w: Swiat, s: StanGry, p: Partia, zlecenie?: Zlecen
   const styl = zlecenie ? {} : STYLE[p.styl] ?? {};
   const dostepne = (a: Akcja): number => (a.id === 'podpisy' ? p.kasa : DUZE.has(a.id) ? Math.max(zostalo, zapas) : zostalo);
   const powtorki: Record<string, number> = {};
+  // W kampanii codziennej sztab pamięta, co zrobił już wcześniej w tym samym tygodniu
+  const raport = zlecenie ? s.raporty.at(-1) : undefined;
+  if (raport?.tydzien === s.tydzien) for (const x of raport.wpisy) powtorki[x.akcja] = (powtorki[x.akcja] ?? 0) + 1;
   for (let krok = 0; krok < 9; krok++) {
     const mozliwe = w.t.akcje.filter((a) => (!zlecenie || zlecenie.lider || a.dni === 0) && kosztAkcji(w, s, p, a) <= dostepne(a) && przeszkoda(w, s, p, a) === null)
       .map((a) => [chec(a.id) * (zlecenie?.mnozniki[a.id] ?? 1) * (styl[a.id] ?? 1) * (0.4 + 1.2 * los.ulamek()) * (a.id === 'podpisy' ? 1 : 0.6 ** (powtorki[a.id] ?? 0)), a] as const).filter(([v]) => v > 0.15).sort((a, b) => b[0] - a[0]);

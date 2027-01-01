@@ -101,11 +101,15 @@ export function wykonaj(w: Swiat, s: StanGry, id: string, akcjaId: string, cel?:
       const m = znajdz(w.t.media, cel!, 'medium');
       const szansa = ogranicz(0.62 + (cecha - 50) / 130 - (m.ostrosc - 0.5) * 0.4 + stosunekRedakcji(s, m.id, id) / 350, 0.15, 0.95);
       const dobrze = los.ulamek() < szansa;
-      kampania(a.efekt * (dobrze ? jakosc : -0.7) * (0.5 + 2 * m.zasieg), { wiek: m.wiek });
+      // Trzeci wywiad w tym samym tygodniu to już powtórka: mało kto słucha jeszcze raz tego samego
+      const ktory = Math.floor(p.ostatnio['wywiadyTygodnia'] ?? -1) === s.tydzien ? Math.round(10 * ((p.ostatnio['wywiadyTygodnia'] ?? 0) % 1)) : 0;
+      p.ostatnio['wywiadyTygodnia'] = s.tydzien + Math.min(9, ktory + 1) / 10;
+      const swieze = dobrze ? 0.6 ** ktory : 1;
+      kampania(a.efekt * (dobrze ? jakosc : -0.7) * (0.5 + 2 * m.zasieg) * swieze, { wiek: m.wiek });
       poznaj(3 * m.zasieg);
       zmienOcene(s, id, 'lider', dobrze ? 0.6 : -1);
-      s.rozglos[id] = (s.rozglos[id] ?? 0) + (dobrze ? 0.8 : -1);
-      pchnij(s, id, dobrze ? 2 + 5 * m.zasieg : -3, `Wywiad: ${m.nazwa}`);
+      s.rozglos[id] = (s.rozglos[id] ?? 0) + (dobrze ? 0.8 * swieze : -1);
+      pchnij(s, id, dobrze ? (2 + 5 * m.zasieg) * swieze : -3, `Wywiad: ${m.nazwa}`);
       opis = dobrze ? `${m.nazwa}: rozmowa wypadła dobrze.` : `${m.nazwa}: jedno pytanie wytrąciło lidera z równowagi i o nim się mówi.`;
       break;
     }

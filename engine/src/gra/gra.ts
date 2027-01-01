@@ -209,7 +209,8 @@ export function przebiegTury(w: Swiat, s: StanGry, o: { wyjasniaj?: boolean } = 
     s.data = dodajDni(s.data, 1);
     s.dzien += 1;
     const ja = partia(s, s.gracz);
-    ja.dni = Math.min(3, ja.dni + 1);
+    // Dwa dni zostają z początku tygodnia, resztę lider dostaje co drugi dzień. Razem tyle samo, ile liderzy innych partii
+    if (s.dzien % 2 === 1 && s.dzien < 2 * (w.t.parametry.dniLidera - 2)) ja.dni = Math.min(3, ja.dni + 1);
     if (s.wybory.data && s.data >= s.wybory.data) { dzienWyborow(w, s); return; }
     dzienDebat(w, s, (x) => dodajSprawe(s, x));
     if (s.dzien === 3 || s.dzien === 5) { probyDebaty(s); ruchSztabu(w, s, 0.3); }
